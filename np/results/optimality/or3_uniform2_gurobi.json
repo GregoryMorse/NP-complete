@@ -1,0 +1,124 @@
+{
+  "specification": {
+    "boundary": 3,
+    "auxiliary": 1,
+    "width": 3,
+    "relation": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "contract": "uniform",
+    "factor": 2
+  },
+  "resources": {
+    "assignment_rows": 16,
+    "candidate_clauses": 65,
+    "falsification_incidences": 240
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 2000000000
+  },
+  "synthesis": {
+    "backend": "Gurobi",
+    "version": [
+      13,
+      0,
+      2
+    ],
+    "status_code": 2,
+    "has_incumbent": true,
+    "numerical_solver_optimal": true,
+    "independent_proof": false,
+    "elapsed_seconds": 0.006664399988949299,
+    "model_variables": 79,
+    "model_constraints": 233,
+    "model_nonzeros": 688,
+    "clauses": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "objective_clauses": 1,
+    "objective_literals": 3,
+    "lex_weight": 153,
+    "numerical_scalar_objective": 156.0,
+    "numerical_scalar_bound": 156.0
+  },
+  "status": "solver_finished",
+  "certificate": {
+    "schema_version": 1,
+    "kind": "cnf_projection_minimum_clause_v1",
+    "specification": {
+      "boundary": 3,
+      "auxiliary": 1,
+      "width": 3,
+      "relation": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "contract": "uniform",
+      "factor": 2
+    },
+    "specification_sha256": "3b4ca84d9ac17f0d3fe0499cd90f08141b805f5fadb816c51dea744ae83e1aee",
+    "clauses": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "fiber_counts": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "size": {
+      "variables": 4,
+      "auxiliary": 1,
+      "clauses": 1,
+      "literals": 3,
+      "maximum_width": 3
+    },
+    "lower_bound": {
+      "status": "no_gadget_within_bound",
+      "complete_through": 0,
+      "nodes": 1,
+      "elapsed_seconds": 0.0005688000237569213,
+      "admissible_clauses": 1,
+      "total_clauses": 65
+    },
+    "independently_proven": true,
+    "scope": "Full frozen clause universe at declared slots; minimum clause count only.",
+    "global_reduction_optimality": false,
+    "literal_lower_bound": {
+      "status": "no_gadget_within_bound",
+      "complete_through": 1,
+      "nodes": 2,
+      "elapsed_seconds": 0.0005911999614909291,
+      "admissible_clauses": 1,
+      "total_clauses": 65
+    },
+    "literal_optimal_at_minimum_clauses": true
+  },
+  "peak_job_commit_bytes": 40345600
+}

@@ -1,0 +1,237 @@
+{
+  "successful": true,
+  "snapshot": "2026-11-04",
+  "scope": "Research prototype source and all declaration axioms checked; not admitted to production audit, registry, Python refinement or k=50 closure.",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "production_verification_sha256": "4fa0fd1b1688a6ffd282e979ed247cc591fcba0a31fb1a907bbe8340707cf3b2",
+  "production_dependency_sources_current": true,
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1200000000
+  },
+  "peak_job_commit_bytes": 925134848,
+  "elapsed_seconds": 7.059795800014399,
+  "files": [
+    {
+      "source": "research/polarity_followup/CheckedPolarity.lean",
+      "sha256": "e51a949a5e712388e25bf8e49e773cb75b16ee08c3ae93acae0e89d36924726d",
+      "audited_declarations": {
+        "NPFormal.CheckedPolarityPrototype.witnesses": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NPFormal.CheckedPolarityPrototype.never_worse_than_prefix": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NPFormal.CheckedPolarityPrototype.rhs_capacity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NPFormal.CheckedPolarityPrototype.acceptable": [
+          "propext"
+        ],
+        "NPFormal.CheckedPolarityPrototype.chosenMask": [
+          "propext",
+          "Quot.sound"
+        ],
+        "NPFormal.CheckedPolarityPrototype.target": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NPFormal.CheckedPolarityPrototype.accepted_rhs": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NPFormal.CheckedPolarityPrototype.accepted_optimal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "elapsed_seconds": 4.869895000010729,
+      "successful": true
+    },
+    {
+      "source": "research/polarity_followup/CliquePartitionCertificate.lean",
+      "sha256": "b978e3aa74ca992f92c1197b6d86cc5454d5b05299207dc194d135d39c196b89",
+      "audited_declarations": {
+        "NPFormal.CliquePartitionPrototype.independent_upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NPFormal.CliquePartitionPrototype.independent_sizes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NPFormal.CliquePartitionPrototype.cover_sizes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NPFormal.CliquePartitionPrototype.certified_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NPFormal.CliquePartitionPrototype.certified_two_optimal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NPFormal.CliquePartitionPrototype.candidate_facts": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NPFormal.CliquePartitionPrototype.certified_optimal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NPFormal.CliquePartitionPrototype.candidateMask": [
+          "propext",
+          "Quot.sound"
+        ],
+        "NPFormal.CliquePartitionPrototype.candidate_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NPFormal.CliquePartitionPrototype.optimalMask": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "elapsed_seconds": 0.937120699963998,
+      "successful": true
+    },
+    {
+      "source": "research/polarity_followup/ILPCountBounds.lean",
+      "sha256": "d2365f1e041eef1c706a393565b638ab130b70c626cdab310dcbe3668ad1e5ff",
+      "audited_declarations": {
+        "NPFormal.ILPCountBoundsPrototype.odd_factor_power": [
+          "propext",
+          "Quot.sound"
+        ],
+        "NPFormal.ILPCountBoundsPrototype.vector_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NPFormal.ILPCountBoundsPrototype.negative_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NPFormal.ILPCountBoundsPrototype.dense_optimal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NPFormal.ILPCountBoundsPrototype.strict_vector_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NPFormal.ILPCountBoundsPrototype.strict_count": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NPFormal.ILPCountBoundsPrototype.strict_dense_optimal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NPFormal.ILPCountBoundsPrototype.exactWitnesses": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NPFormal.ILPCountBoundsPrototype.strictWitnesses": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NPFormal.ILPCountBoundsPrototype.mersenne_odd": [
+          "propext",
+          "Quot.sound"
+        ],
+        "NPFormal.ILPCountBoundsPrototype.mersenne_not_power": [
+          "propext",
+          "Quot.sound"
+        ],
+        "NPFormal.ILPCountBoundsPrototype.positive_capacity": [
+          "propext",
+          "Quot.sound"
+        ],
+        "NPFormal.ILPCountBoundsPrototype.strict_capacity": [
+          "propext",
+          "Quot.sound"
+        ],
+        "NPFormal.ILPCountBoundsPrototype.truth": [],
+        "NPFormal.ILPCountBoundsPrototype.models": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NPFormal.ILPCountBoundsPrototype.row_required": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NPFormal.ILPCountBoundsPrototype.negativeOR": [
+          "propext"
+        ],
+        "NPFormal.ILPCountBoundsPrototype.negative_truth": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NPFormal.ILPCountBoundsPrototype.negative_parameters": [
+          "propext",
+          "Quot.sound"
+        ],
+        "NPFormal.ILPCountBoundsPrototype.strictOR": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NPFormal.ILPCountBoundsPrototype.strict_truth": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NPFormal.ILPCountBoundsPrototype.strict_parameters": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NPFormal.ILPCountBoundsPrototype.rebuild": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "elapsed_seconds": 1.108381099998951,
+      "successful": true
+    }
+  ],
+  "total_declarations": 41,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "archived": true,
+  "current_production_dependency": false,
+  "superseded_by": "formal/verification.json"
+}

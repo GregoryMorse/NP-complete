@@ -1,0 +1,1314 @@
+{
+  "successful": true,
+  "audited_declarations": {
+    "NPFormal.DeletionTupleGraph.conflict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.Candidate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.Vertex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.owner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.vertex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.candidate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.vertex_candidate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.owner_vertex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.in_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.same_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.distinct_blocks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.different_block_cases": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.conflict_offdiagonal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.no_conflict_between_blocks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.at_incidence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.mismatch_edge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.baseEdges": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.edge_member_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.conflict_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.clique_blocks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.cast_injective": [],
+    "NPFormal.DeletionTupleGraph.variable_index_injective": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.row_index_injective": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.variable_label_injective": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.distinct_row_column": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.protect_row_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.protect_variable_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.onlyNeighbor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.only_neighbor_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.isolated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.used": [],
+    "NPFormal.DeletionTupleGraph.binary_labels": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.unused_only_neighbor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.unused_isolated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.fan": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.fan_edge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.width_from_isolation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.bundle_cases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.protect_one_copy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTupleGraph.partition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatSource.Tables": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatSource.Live": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatSource.capacity_with_variables": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatSource.capacity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatSource.partition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatSource.checker_accepts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatSource.cover_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatSource.coreFromIndependent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatSource.coreWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatSource.Target": [],
+    "NPFormal.DeletionSatSource.impossible": [],
+    "NPFormal.DeletionSatSource.liveTarget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatSource.output": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatSource.problem": [],
+    "NPFormal.DeletionSatSource.witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatSource.fanProblem": [],
+    "NPFormal.DeletionSatSource.portProblem": [],
+    "NPFormal.DeletionSatSource.fanReduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatSource.portReduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatIsolation.variableLabel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatIsolation.variable_labels_differ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatIsolation.variableVertex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatIsolation.variable_owner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatIsolation.variable_vertices_differ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatIsolation.inhabited_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatIsolation.protector_excludes_isolation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatIsolation.incidence_or_same_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatIsolation.variable_has_other": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatIsolation.isolated_within_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatIsolation.isolated_edge_is_unused_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatIsolation.variableEdge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatIsolation.variable_edge_cases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatIsolation.variable_edge_member": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatIsolation.variable_edge_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatIsolation.variable_edge_isolated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatIsolation.variable_edge_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatIsolation.unusedBit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatIsolation.unused_bit_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatIsolation.used_in_normalized_clause": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatIsolation.unusedCount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatIsolation.doubled_isolated_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatIsolation.base_edges_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatIsolation.doubled_unused": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatIsolation.base_dimensions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatIsolation.live_sizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatIsolation.no_larger_than_uniform_reference": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatDecision.oneCopy": [],
+    "NPFormal.DeletionSatDecision.output": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatDecision.cover_iff_sat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatDecision.nonempty_at_nat": [],
+    "NPFormal.DeletionSatDecision.correctness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatDecision.fanDecision": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatDecision.portDecision": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatDecision.one_copy_sizes": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatDecision.positive_bundle_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_sat_feedback_vertex_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_sat_feedback_vertex_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_sat_feedback_vertex_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_sat_directed_feedback_arc_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_sat_directed_feedback_arc_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_sat_directed_feedback_arc_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_sat_odd_cycle_transversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_sat_odd_cycle_transversal_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_sat_odd_cycle_transversal_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_directed_hamiltonian_cycle_feedback_vertex_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_directed_hamiltonian_cycle_feedback_vertex_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_directed_hamiltonian_cycle_feedback_vertex_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_directed_hamiltonian_cycle_directed_feedback_arc_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_directed_hamiltonian_cycle_directed_feedback_arc_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_directed_hamiltonian_cycle_directed_feedback_arc_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_directed_hamiltonian_cycle_odd_cycle_transversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_directed_hamiltonian_cycle_odd_cycle_transversal_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_directed_hamiltonian_cycle_odd_cycle_transversal_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_undirected_hamiltonian_cycle_feedback_vertex_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_undirected_hamiltonian_cycle_feedback_vertex_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_undirected_hamiltonian_cycle_feedback_vertex_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_undirected_hamiltonian_cycle_directed_feedback_arc_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_undirected_hamiltonian_cycle_directed_feedback_arc_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_undirected_hamiltonian_cycle_directed_feedback_arc_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_undirected_hamiltonian_cycle_odd_cycle_transversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_undirected_hamiltonian_cycle_odd_cycle_transversal_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_undirected_hamiltonian_cycle_odd_cycle_transversal_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_binary_ilp_feedback_vertex_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_binary_ilp_feedback_vertex_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_binary_ilp_feedback_vertex_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_binary_ilp_directed_feedback_arc_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_binary_ilp_directed_feedback_arc_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_binary_ilp_directed_feedback_arc_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_binary_ilp_odd_cycle_transversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_binary_ilp_odd_cycle_transversal_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_binary_ilp_odd_cycle_transversal_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_vertex_cover_feedback_vertex_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_vertex_cover_feedback_vertex_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_vertex_cover_feedback_vertex_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_vertex_cover_directed_feedback_arc_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_vertex_cover_directed_feedback_arc_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_vertex_cover_directed_feedback_arc_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_vertex_cover_odd_cycle_transversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_vertex_cover_odd_cycle_transversal_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_vertex_cover_odd_cycle_transversal_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_independent_set_feedback_vertex_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_independent_set_feedback_vertex_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_independent_set_feedback_vertex_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_independent_set_directed_feedback_arc_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_independent_set_directed_feedback_arc_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_independent_set_directed_feedback_arc_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_independent_set_odd_cycle_transversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_independent_set_odd_cycle_transversal_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_independent_set_odd_cycle_transversal_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_clique_feedback_vertex_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_clique_feedback_vertex_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_clique_feedback_vertex_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_clique_directed_feedback_arc_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_clique_directed_feedback_arc_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_clique_directed_feedback_arc_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_clique_odd_cycle_transversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_clique_odd_cycle_transversal_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_clique_odd_cycle_transversal_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_exact_cover_feedback_vertex_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_exact_cover_feedback_vertex_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_exact_cover_feedback_vertex_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_exact_cover_directed_feedback_arc_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_exact_cover_directed_feedback_arc_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_exact_cover_directed_feedback_arc_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_exact_cover_odd_cycle_transversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_exact_cover_odd_cycle_transversal_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_exact_cover_odd_cycle_transversal_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_subset_sum_feedback_vertex_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_subset_sum_feedback_vertex_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_subset_sum_feedback_vertex_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_subset_sum_directed_feedback_arc_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_subset_sum_directed_feedback_arc_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_subset_sum_directed_feedback_arc_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_subset_sum_odd_cycle_transversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_subset_sum_odd_cycle_transversal_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_subset_sum_odd_cycle_transversal_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_knapsack_feedback_vertex_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_knapsack_feedback_vertex_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_knapsack_feedback_vertex_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_knapsack_directed_feedback_arc_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_knapsack_directed_feedback_arc_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_knapsack_directed_feedback_arc_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_knapsack_odd_cycle_transversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_knapsack_odd_cycle_transversal_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_knapsack_odd_cycle_transversal_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_partition_feedback_vertex_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_partition_feedback_vertex_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_partition_feedback_vertex_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_partition_directed_feedback_arc_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_partition_directed_feedback_arc_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_partition_directed_feedback_arc_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_partition_odd_cycle_transversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_partition_odd_cycle_transversal_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_partition_odd_cycle_transversal_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_set_packing_feedback_vertex_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_set_packing_feedback_vertex_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_set_packing_feedback_vertex_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_set_packing_directed_feedback_arc_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_set_packing_directed_feedback_arc_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_set_packing_directed_feedback_arc_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_set_packing_odd_cycle_transversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_set_packing_odd_cycle_transversal_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_set_packing_odd_cycle_transversal_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_finite_csp_feedback_vertex_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_finite_csp_feedback_vertex_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_finite_csp_feedback_vertex_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_finite_csp_directed_feedback_arc_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_finite_csp_directed_feedback_arc_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_finite_csp_directed_feedback_arc_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_finite_csp_odd_cycle_transversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_finite_csp_odd_cycle_transversal_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_finite_csp_odd_cycle_transversal_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_binary_csp_feedback_vertex_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_binary_csp_feedback_vertex_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_binary_csp_feedback_vertex_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_binary_csp_directed_feedback_arc_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_binary_csp_directed_feedback_arc_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_binary_csp_directed_feedback_arc_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_binary_csp_odd_cycle_transversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_binary_csp_odd_cycle_transversal_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_binary_csp_odd_cycle_transversal_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_graph_homomorphism_feedback_vertex_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_graph_homomorphism_feedback_vertex_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_graph_homomorphism_feedback_vertex_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_graph_homomorphism_directed_feedback_arc_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_graph_homomorphism_directed_feedback_arc_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_graph_homomorphism_directed_feedback_arc_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_graph_homomorphism_odd_cycle_transversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_graph_homomorphism_odd_cycle_transversal_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_graph_homomorphism_odd_cycle_transversal_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_subgraph_isomorphism_feedback_vertex_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_subgraph_isomorphism_feedback_vertex_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_subgraph_isomorphism_feedback_vertex_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_subgraph_isomorphism_directed_feedback_arc_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_subgraph_isomorphism_directed_feedback_arc_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_subgraph_isomorphism_directed_feedback_arc_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_subgraph_isomorphism_odd_cycle_transversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_subgraph_isomorphism_odd_cycle_transversal_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_subgraph_isomorphism_odd_cycle_transversal_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_induced_subgraph_isomorphism_feedback_vertex_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_induced_subgraph_isomorphism_feedback_vertex_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_induced_subgraph_isomorphism_feedback_vertex_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_induced_subgraph_isomorphism_directed_feedback_arc_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_induced_subgraph_isomorphism_directed_feedback_arc_set_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_induced_subgraph_isomorphism_directed_feedback_arc_set_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_induced_subgraph_isomorphism_odd_cycle_transversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_induced_subgraph_isomorphism_odd_cycle_transversal_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredDeletionRoutes.r_C10_induced_subgraph_isomorphism_odd_cycle_transversal_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "replay": {
+    "source_profiles": 11,
+    "target_profiles": 33,
+    "complete_target_inventories": 27,
+    "accepted_words": 66,
+    "decision_target_profiles": 33,
+    "decision_inventories": 27,
+    "isolated_one_copy_counts": {
+      "feedback-vertex-set": 3,
+      "odd-cycle-transversal": 3,
+      "directed-feedback-arc-set": 4
+    },
+    "typed_routes": 51
+  },
+  "sha256": {
+    "research/graph_deletion/TightCoverBudget.lean": "97cb8fa54071219a510af7a9a056a18400cae43dcb5cbec907f883f4526805ba",
+    "research/graph_deletion/DeletionFan.lean": "a8fe8554cc10b6f89c6c91d249dd49f5b5d0978d3ee7436f08f8cc5263056d99",
+    "research/graph_deletion/DeletionPorts.lean": "3d529d270f6fab3d2cad2f312fcbdb79589f1c2b05e71f6e1ed6121e018a72b2",
+    "research/graph_deletion/DeletionCliqueBudget.lean": "e10c7d62ae7cce7d1505d103c69ff16972fdea2ca5b49674ea43cc7788acc1fd",
+    "research/graph_deletion/DeletionCliqueAdapters.lean": "a45afe42ba8db754ba17e0b266b6ef03079657cd1405b73386445e4647dfd357",
+    "research/graph_deletion/DeletionTupleGraph.lean": "180bc93fba6989ebcc6fb63099124c9914a34962f18b3be533b520ed3f236015",
+    "research/graph_deletion/DeletionSatSource.lean": "23befb4340ab3e73dc99265c92ab257e1d03d57e27a59eb7dd8d6b990188beb7",
+    "research/graph_deletion/DeletionSatIsolationEdges.lean": "68301482cb2e0d51b7914f186b60245b17785a9d93e488e5683f5c416a5e0e8f",
+    "research/graph_deletion/DeletionSatIsolation.lean": "24196fcd2a37cae1959cfed9835607de25f1ef4600c6489bfae024f6d6ee753a",
+    "research/graph_deletion/DeletionSatDecision.lean": "8b22dc9086462d83ba8ba9cc146436bd5c6918b37024962f438e60b048012940",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "research/graph_deletion/verify_fan.py": "4d28f8047455ccb5b40acd1f48dfec4a7b470bc031aefede54e3288f4b7e156f",
+    "research/graph_deletion/tight_cover.py": "829a5cf0ffd8ad3b58488a2f6155682769acbc329e810fcadb3df4f19185a86d",
+    "encodings/deletion_layout.py": "b848c9c426d470ac6bf1db5b29cbbd0a19bd79c8628456fa6f18abafc33b83a6",
+    "transforms/deletions.py": "d1af19dc9c456f6b8799c5d74e119d0bded95253ed35f07bf326e77e089bffc8",
+    "encodings/local_tuples.py": "85fa8bb017a0046ba87aedf63faff7a6b9dad933c1eccb1aefc81d1dff30a9c7",
+    "families/deletions.py": "32a92c29b7134579c2c01453d804b72fdc166e8cc2594ffc753b999e56d0bf2a",
+    "graphs.py": "a7f7c58d90fc79f593c0b955821f1b6ecdccfcf3901dc57b4d1b9755ff6bccf6",
+    "classic.py": "17ee6726d6cbc22a3c3728fbc7368ab1152f45abbd3354cdc01bfc0704318f8e",
+    "model.py": "22a1bf4f8749270ecd1e7ffa60c4f3c3143f3b035d186043485dbe1c5af506c1",
+    "research/graph_deletion/check_tight_cover.py": "bb5e12831a6828209aa4c4c1de8e294fa68e76adb73597b40cd4cc39953489c4",
+    "tests/test_deletion_native.py": "0a6280aeccca2c86727cdae9c26ac93b5c1a2d76267fc60703aabe88bd88b16a",
+    "formal/verification.json": "66404e7224bce3359faeea9e53dce61c0ad83ee52e883d9a215dbb19e337a308",
+    "research/graph_deletion/typed_routes.py": "10e59d6da4caaf264d34097ebf5c54652515f71b61462711df3e5f39e55ea388",
+    "registry.py": "b393592ea81ecab4a8f72a706522a9d1f628d4558ce2bcc3ee8a528f6a784710",
+    "routing.py": "2a8132f8bab6d113cea548ceb3ed0d06eec4e7d9a77773d73a1e8ce1a4eb78e5",
+    "formulas.py": "5ba36617c9fba0d7f51e8420af79146bae90a635e58404a7f1d4e2adab0a353a",
+    "routes.json": "75435f252ab5ab8f8deb8e262edcd23aa5925d91c77bffec3d81c84ce2e918ab",
+    "reductions.json": "c06db22f6c79ed604bf618eaa5cc2be7214937f45753a352c95e2a7bf03337da",
+    "encodings/deletion_sizes.py": "d49b985085eb696a6b3754bb42418c18f6c8fd50bbf3321e18e69427c44b41d4",
+    "formal/generate_cover_routes.py": "e9ad43c35423de30d1c67a7aaa08345386cf9f8763508517ac1cbf3ec204cc1d",
+    "formal/generate_csp_routes.py": "7e636196a10a13c5107052f047ade26b9a403ad3e22609d5c471546d4aa574f5",
+    "formal/generate_graph_map_routes.py": "e95c1885d6e284a80e768bf1075db1bf5e425e6aacde5ce496c0871d9c93d51a",
+    "formal/generate_graph_routes.py": "e648f690bd2245cba716a1e4ae16636a3dcde8bb94d51885e36b56b7ef51db10",
+    "formal/generate_numeric_routes.py": "71b818441707036c4287f5628e3b1f2b90ebc3e717251cb6654796cb48199e27",
+    "formal/generate_subset_destinations.py": "0e6ad21646e7975e9217e42b9aa764706020a520415dce50b4d0608527a1f01d",
+    "formal/generate_subset_routes.py": "4c426cbd503e729206078a69e4ab4bb9cd43a4266486556621ba65d7a2266ff3",
+    "formal/generate_typed_routes.py": "f94a95f258ef4f897ac1c2045a1ec73de7fa4bccf9d75f94bfb64ddba2a83bfb"
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1500000000
+  },
+  "peak_job_commit_bytes": 1006665728,
+  "typed_route_ids": [
+    "C10-sat-feedback-vertex-set",
+    "C10-sat-directed-feedback-arc-set",
+    "C10-sat-odd-cycle-transversal",
+    "C10-directed-hamiltonian-cycle-feedback-vertex-set",
+    "C10-directed-hamiltonian-cycle-directed-feedback-arc-set",
+    "C10-directed-hamiltonian-cycle-odd-cycle-transversal",
+    "C10-undirected-hamiltonian-cycle-feedback-vertex-set",
+    "C10-undirected-hamiltonian-cycle-directed-feedback-arc-set",
+    "C10-undirected-hamiltonian-cycle-odd-cycle-transversal",
+    "C10-binary-ilp-feedback-vertex-set",
+    "C10-binary-ilp-directed-feedback-arc-set",
+    "C10-binary-ilp-odd-cycle-transversal",
+    "C10-vertex-cover-feedback-vertex-set",
+    "C10-vertex-cover-directed-feedback-arc-set",
+    "C10-vertex-cover-odd-cycle-transversal",
+    "C10-independent-set-feedback-vertex-set",
+    "C10-independent-set-directed-feedback-arc-set",
+    "C10-independent-set-odd-cycle-transversal",
+    "C10-clique-feedback-vertex-set",
+    "C10-clique-directed-feedback-arc-set",
+    "C10-clique-odd-cycle-transversal",
+    "C10-exact-cover-feedback-vertex-set",
+    "C10-exact-cover-directed-feedback-arc-set",
+    "C10-exact-cover-odd-cycle-transversal",
+    "C10-subset-sum-feedback-vertex-set",
+    "C10-subset-sum-directed-feedback-arc-set",
+    "C10-subset-sum-odd-cycle-transversal",
+    "C10-knapsack-feedback-vertex-set",
+    "C10-knapsack-directed-feedback-arc-set",
+    "C10-knapsack-odd-cycle-transversal",
+    "C10-partition-feedback-vertex-set",
+    "C10-partition-directed-feedback-arc-set",
+    "C10-partition-odd-cycle-transversal",
+    "C10-set-packing-feedback-vertex-set",
+    "C10-set-packing-directed-feedback-arc-set",
+    "C10-set-packing-odd-cycle-transversal",
+    "C10-finite-csp-feedback-vertex-set",
+    "C10-finite-csp-directed-feedback-arc-set",
+    "C10-finite-csp-odd-cycle-transversal",
+    "C10-binary-csp-feedback-vertex-set",
+    "C10-binary-csp-directed-feedback-arc-set",
+    "C10-binary-csp-odd-cycle-transversal",
+    "C10-graph-homomorphism-feedback-vertex-set",
+    "C10-graph-homomorphism-directed-feedback-arc-set",
+    "C10-graph-homomorphism-odd-cycle-transversal",
+    "C10-subgraph-isomorphism-feedback-vertex-set",
+    "C10-subgraph-isomorphism-directed-feedback-arc-set",
+    "C10-subgraph-isomorphism-odd-cycle-transversal",
+    "C10-induced-subgraph-isomorphism-feedback-vertex-set",
+    "C10-induced-subgraph-isomorphism-directed-feedback-arc-set",
+    "C10-induced-subgraph-isomorphism-odd-cycle-transversal"
+  ]
+}

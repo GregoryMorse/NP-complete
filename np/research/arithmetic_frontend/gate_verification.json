@@ -1,0 +1,321 @@
+{
+  "successful": true,
+  "production_admission": false,
+  "scope": "Standalone fresh false/AND/OR/XOR gates, sequential programs, assertion transport and exact five-gate full-adder identity/BitVec.adcb bridge: universal ordinary witness/count/size proofs. Functional ripple recurrence reuses core adc_spec for all widths, modular addition, carry, exact integer recovery and explicit no-overflow bounds. Complete small Python gate/program/adder comparisons and word boundary checks are separate evidence. Concrete general circuit-log/whole-word CNF refinement, arithmetic row compilation and solver performance remain open.",
+  "audited_declarations": {
+    "NPFormal.Research.FunctionalGates.Op.eval": [],
+    "NPFormal.Research.FunctionalGates.lift": [],
+    "NPFormal.Research.FunctionalGates.fresh": [],
+    "NPFormal.Research.FunctionalGates.read": [],
+    "NPFormal.Research.FunctionalGates.lift_eval": [],
+    "NPFormal.Research.FunctionalGates.fresh_eval": [],
+    "NPFormal.Research.FunctionalGates.rows": [],
+    "NPFormal.Research.FunctionalGates.semantics": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.extend": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.read_extend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.last_extend": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.extend_valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.restore": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.output": [],
+    "NPFormal.Research.FunctionalGates.ordinaryWitnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.clauses": [
+      "propext"
+    ],
+    "NPFormal.Research.FunctionalGates.occurrences": [
+      "propext"
+    ],
+    "NPFormal.Research.FunctionalGates.row_parameters": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.output_parameters": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.count_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.liftOld": [],
+    "NPFormal.Research.FunctionalGates.liftOld_eval": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.stepRows": [],
+    "NPFormal.Research.FunctionalGates.step_valid_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.stepWitnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.step_parameters": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.programRows": [],
+    "NPFormal.Research.FunctionalGates.programEval": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.programWitnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.program_encode_eval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.programOutput": [],
+    "NPFormal.Research.FunctionalGates.programOrdinaryWitnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.programClauses": [
+      "propext"
+    ],
+    "NPFormal.Research.FunctionalGates.programOccurrences": [
+      "propext"
+    ],
+    "NPFormal.Research.FunctionalGates.program_row_parameters": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.program_parameters": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.program_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.appendWitnesses": [
+      "propext"
+    ],
+    "NPFormal.Research.FunctionalGates.assertedOutput": [],
+    "NPFormal.Research.FunctionalGates.assertedWitnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.asserted_parameters": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.fullAdder": [],
+    "NPFormal.Research.FunctionalGates.sumPort": [],
+    "NPFormal.Research.FunctionalGates.carryPort": [],
+    "NPFormal.Research.FunctionalGates.fullAdder_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.fullAdder_carry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.fullAdder_bit_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.fullAdder_adcb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.fullAdder_parameters": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.fullAdder_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.bitStep": [],
+    "NPFormal.Research.FunctionalGates.bitStep_adcb": [],
+    "NPFormal.Research.FunctionalGates.fullAdder_bitStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.ripple": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.ripple_adc": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.ripple_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.ripple_mod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.ripple_no_overflow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.ripple_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.FunctionalGates.Op": [],
+    "NPFormal.Research.FunctionalGates.Op.falseValue": [],
+    "NPFormal.Research.FunctionalGates.Op.conj": [],
+    "NPFormal.Research.FunctionalGates.Op.disj": [],
+    "NPFormal.Research.FunctionalGates.Op.xor": [],
+    "NPFormal.Research.FunctionalGates.Program": [],
+    "NPFormal.Research.FunctionalGates.Program.nil": [],
+    "NPFormal.Research.FunctionalGates.Program.snoc": []
+  },
+  "axiom_log": "'NPFormal.Research.FunctionalGates.Op.eval' does not depend on any axioms\n'NPFormal.Research.FunctionalGates.lift' does not depend on any axioms\n'NPFormal.Research.FunctionalGates.fresh' does not depend on any axioms\n'NPFormal.Research.FunctionalGates.read' does not depend on any axioms\n'NPFormal.Research.FunctionalGates.lift_eval' does not depend on any axioms\n'NPFormal.Research.FunctionalGates.fresh_eval' does not depend on any axioms\n'NPFormal.Research.FunctionalGates.rows' does not depend on any axioms\n'NPFormal.Research.FunctionalGates.semantics' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.FunctionalGates.extend' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.FunctionalGates.read_extend' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.FunctionalGates.last_extend' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.FunctionalGates.extend_valid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.FunctionalGates.restore' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.FunctionalGates.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.FunctionalGates.output' does not depend on any axioms\n'NPFormal.Research.FunctionalGates.ordinaryWitnesses' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.FunctionalGates.clauses' depends on axioms: [propext]\n'NPFormal.Research.FunctionalGates.occurrences' depends on axioms: [propext]\n'NPFormal.Research.FunctionalGates.row_parameters' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.FunctionalGates.output_parameters' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.FunctionalGates.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.FunctionalGates.liftOld' does not depend on any axioms\n'NPFormal.Research.FunctionalGates.liftOld_eval' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.FunctionalGates.stepRows' does not depend on any axioms\n'NPFormal.Research.FunctionalGates.step_valid_iff' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.FunctionalGates.stepWitnesses' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.FunctionalGates.step_parameters' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.FunctionalGates.programRows' does not depend on any axioms\n'NPFormal.Research.FunctionalGates.programEval' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.FunctionalGates.programWitnesses' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.FunctionalGates.program_encode_eval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.FunctionalGates.programOutput' does not depend on any axioms\n'NPFormal.Research.FunctionalGates.programOrdinaryWitnesses' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.FunctionalGates.programClauses' depends on axioms: [propext]\n'NPFormal.Research.FunctionalGates.programOccurrences' depends on axioms: [propext]\n'NPFormal.Research.FunctionalGates.program_row_parameters' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.FunctionalGates.program_parameters' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.FunctionalGates.program_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.FunctionalGates.appendWitnesses' depends on axioms: [propext]\n'NPFormal.Research.FunctionalGates.assertedOutput' does not depend on any axioms\n'NPFormal.Research.FunctionalGates.assertedWitnesses' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.FunctionalGates.asserted_parameters' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.FunctionalGates.fullAdder' does not depend on any axioms\n'NPFormal.Research.FunctionalGates.sumPort' does not depend on any axioms\n'NPFormal.Research.FunctionalGates.carryPort' does not depend on any axioms\n'NPFormal.Research.FunctionalGates.fullAdder_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.FunctionalGates.fullAdder_carry' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.FunctionalGates.fullAdder_bit_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.FunctionalGates.fullAdder_adcb' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.FunctionalGates.fullAdder_parameters' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.FunctionalGates.fullAdder_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.FunctionalGates.bitStep' does not depend on any axioms\n'NPFormal.Research.FunctionalGates.bitStep_adcb' does not depend on any axioms\n'NPFormal.Research.FunctionalGates.fullAdder_bitStep' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.FunctionalGates.ripple' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.FunctionalGates.ripple_adc' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.FunctionalGates.ripple_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.FunctionalGates.ripple_mod' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.FunctionalGates.ripple_no_overflow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.FunctionalGates.ripple_total' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.FunctionalGates.Op' does not depend on any axioms\n'NPFormal.Research.FunctionalGates.Op.falseValue' does not depend on any axioms\n'NPFormal.Research.FunctionalGates.Op.conj' does not depend on any axioms\n'NPFormal.Research.FunctionalGates.Op.disj' does not depend on any axioms\n'NPFormal.Research.FunctionalGates.Op.xor' does not depend on any axioms\n'NPFormal.Research.FunctionalGates.Program' does not depend on any axioms\n'NPFormal.Research.FunctionalGates.Program.nil' does not depend on any axioms\n'NPFormal.Research.FunctionalGates.Program.snoc' does not depend on any axioms\n",
+  "finite_checks": {
+    "profiles": 172,
+    "source_valuations": 1095,
+    "target_valuations": 2190,
+    "models": 1095,
+    "source_inverses": 1095,
+    "target_inverses": 1095
+  },
+  "rejected_corruptions": [
+    "missing-empty-domain",
+    "wrong-declared-size",
+    "wrong-clause-sign",
+    "wrong-clause-cost",
+    "wrong-occurrence-cost",
+    "missing-signed-alias-profile",
+    "wrong-source-helper",
+    "wrong-source-inverse",
+    "wrong-target-truth",
+    "wrong-target-inverse",
+    "omitted-target-world",
+    "lost-unused-source-coordinate"
+  ],
+  "program_checks": {
+    "profiles": 12,
+    "source_valuations": 52,
+    "target_valuations": 294,
+    "source_models": 44,
+    "target_models": 44,
+    "source_inverses": 44,
+    "target_inverses": 44
+  },
+  "program_rejected_corruptions": [
+    "missing-empty-program",
+    "wrong-program-helper-count",
+    "wrong-program-size",
+    "wrong-program-gate-row",
+    "wrong-program-operational-value",
+    "wrong-asserted-source-predicate",
+    "wrong-program-source-inverse",
+    "wrong-program-target-inverse",
+    "omitted-program-target-world",
+    "false-node-confused-with-false-formula"
+  ],
+  "adder_checks": {
+    "profiles": 288,
+    "source_valuations": 2000,
+    "target_valuations": 64000,
+    "source_models": 2000,
+    "target_models": 2000,
+    "source_inverses": 2000,
+    "target_inverses": 2000,
+    "bit_identities": 2000
+  },
+  "adder_rejected_corruptions": [
+    "missing-signed-alias-adder",
+    "wrong-adder-helper-count",
+    "wrong-adder-clause-cost",
+    "wrong-adder-occurrence-cost",
+    "wrong-adder-gate-row",
+    "wrong-adder-sum-coordinate",
+    "wrong-adder-carry-coordinate",
+    "wrong-adder-source-inverse",
+    "wrong-adder-target-truth",
+    "wrong-adder-target-inverse",
+    "omitted-adder-target-world"
+  ],
+  "word_checks": {
+    "profiles": 682,
+    "zero_width_profiles": 2,
+    "overflow_profiles": 341,
+    "no_overflow_profiles": 341,
+    "native_source_images": 341
+  },
+  "word_rejected_corruptions": [
+    "omitted-zero-width-word",
+    "duplicate-word-profile",
+    "wrong-overflow-sum",
+    "wrong-final-carry",
+    "wrong-word-width",
+    "untyped-word-carry",
+    "wrong-zero-width-carry"
+  ],
+  "native_word_target_checks": {
+    "widths": 3,
+    "source_valuations": 21,
+    "target_valuations": 33026,
+    "source_models": 21,
+    "target_models": 21,
+    "source_inverses": 21,
+    "target_inverses": 21
+  },
+  "hard_memory_bytes": 1100000000,
+  "peak_job_commit_bytes": 931135488,
+  "elapsed_seconds": 102.5058982000337,
+  "temporary_fixture_removed": true,
+  "sha256": {
+    "np/research/arithmetic_frontend/FunctionalGates.lean": "a52a71366b765e517bc91595c09390c4175940bb26171da9f840ca2f29a4ff73",
+    "np/research/arithmetic_frontend/verify_gates.py": "825d7e18c7d6bc5cf4c66115dead8ff65a0f800bea74e82000abe69959de5c3c",
+    "np/circuits.py": "bed3d1003320e59c5be20038c641386bdae5080e7e80873a9a52c72d480b443b",
+    "np/encodings/cell_inputs.py": "272152eb8ff2b876535962a9318ee972f4c656c60eb063ee69126fa779fc1a79",
+    "np/formal/verification.json": "b6008462ad8095bf3733f763d43d57bd2138173239ade945eb81d8df800c8a96"
+  }
+}

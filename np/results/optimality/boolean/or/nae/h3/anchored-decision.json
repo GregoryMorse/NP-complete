@@ -1,0 +1,189 @@
+{
+  "certificate": {
+    "schema_version": 1,
+    "kind": "unbounded_specialization_v1",
+    "basis": {
+      "schema_version": 1,
+      "kind": "witness_columns_minimum_v1",
+      "specification": {
+        "boundary": 3,
+        "auxiliary": 1,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "contract": "decision",
+        "factor": 1,
+        "family": "nae",
+        "reference_mode": "anchored"
+      },
+      "specification_sha256": "978184fe6ad41df4b43679ebb94eda3ffb8f189049847f5cac23013b6451d445",
+      "canonical_specification": {
+        "boundary": 3,
+        "auxiliary": 5,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "contract": "decision",
+        "factor": 1,
+        "family": "nae",
+        "reference_mode": "anchored"
+      },
+      "canonical_witnesses": 1725449750734099516507026205323057104283738043392985082036969613033600,
+      "column_matrix": {
+        "positive_boundary_rows": [
+          0,
+          5,
+          6,
+          7
+        ],
+        "boundary_columns": [
+          10,
+          12,
+          14
+        ],
+        "represented_column_pairs": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "missing_column_pairs": [
+          2,
+          4,
+          6,
+          7
+        ],
+        "required_helpers": 5
+      },
+      "lower_bound": {
+        "status": "no_gadget_within_bound",
+        "nodes": 7,
+        "witness_nodes": 0,
+        "cover_nodes": 7,
+        "elapsed_seconds": 0.10840529995039105,
+        "method": "witness_cover"
+      },
+      "clauses": [
+        [
+          1,
+          2,
+          -3
+        ],
+        [
+          -1,
+          3,
+          4
+        ],
+        [
+          -2,
+          3,
+          4
+        ]
+      ],
+      "fiber_counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "size": {
+        "variables": 4,
+        "auxiliary": 1,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "independently_proven": true,
+      "global_reduction_optimality": false,
+      "unbounded_auxiliary_minimum_constraints": true,
+      "unbounded_lower_contract": {
+        "kind": "decision"
+      },
+      "literal_optimal_at_minimum_clauses": true,
+      "scope": "Minimum constraints over every finite helper count in this full signed catalog and retained-boundary/reference interface. No arbitrary NP-reduction claim."
+    },
+    "basis_sha256": "82ca1b0674401857d9445af43ce77cdaed327c290a4ac1ae701794e00ea69624",
+    "specification": {
+      "boundary": 3,
+      "auxiliary": 3,
+      "width": 3,
+      "relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "contract": "decision",
+      "factor": 1,
+      "family": "nae",
+      "reference_mode": "anchored"
+    },
+    "specification_sha256": "e84ffb59e6c40c5f0ed5190f91e4ad3c8f7e6ea2f960d1a01e4a44065c90eaf3",
+    "clauses": [
+      [
+        1,
+        2,
+        -3
+      ],
+      [
+        -1,
+        3,
+        4
+      ],
+      [
+        -2,
+        3,
+        4
+      ]
+    ],
+    "fiber_counts": [
+      4,
+      0,
+      0,
+      0,
+      0,
+      4,
+      4,
+      4
+    ],
+    "size": {
+      "variables": 6,
+      "auxiliary": 3,
+      "clauses": 3,
+      "literals": 9,
+      "maximum_width": 3
+    },
+    "independently_proven": true,
+    "global_reduction_optimality": false,
+    "unbounded_auxiliary_minimum_constraints": true,
+    "unbounded_lower_contract": {
+      "kind": "decision"
+    },
+    "literal_optimal_at_minimum_clauses": true,
+    "scope": "A checked upper bound attains the inherited minimum over all helper counts in this interface and counting contract."
+  }
+}

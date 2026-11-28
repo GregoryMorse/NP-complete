@@ -1,0 +1,450 @@
+[
+  {
+    "K": 1,
+    "L": 1,
+    "M": 1,
+    "case": {
+      "bound": 0,
+      "id": "seed/0000",
+      "label": "complete-small-modular",
+      "n": 0,
+      "terms": [],
+      "width": 0
+    },
+    "clauses": [
+      [
+        -1
+      ]
+    ],
+    "division": false,
+    "factor": 1,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [
+          false
+        ],
+        "modular": 0,
+        "total": 0,
+        "u": 0
+      }
+    ],
+    "sources": [
+      {
+        "image": [
+          false
+        ],
+        "source": {
+          "bits": [],
+          "tag": null
+        },
+        "source_back": {
+          "bits": [],
+          "tag": null
+        }
+      }
+    ],
+    "target_mode": "complete",
+    "target_n": 1,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": null
+        },
+        "target_back": [
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      }
+    ]
+  },
+  {
+    "K": 1,
+    "L": 1,
+    "M": 1,
+    "case": {
+      "bound": 0,
+      "id": "seed/0000",
+      "label": "complete-small-modular",
+      "n": 0,
+      "terms": [],
+      "width": 0
+    },
+    "clauses": [
+      [
+        -1
+      ]
+    ],
+    "division": true,
+    "factor": 2,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [
+          false
+        ],
+        "modular": 0,
+        "total": 0,
+        "u": 0
+      }
+    ],
+    "sources": [
+      {
+        "image": [
+          false,
+          false
+        ],
+        "source": {
+          "bits": [],
+          "tag": false
+        },
+        "source_back": {
+          "bits": [],
+          "tag": false
+        }
+      },
+      {
+        "image": [
+          false,
+          true
+        ],
+        "source": {
+          "bits": [],
+          "tag": true
+        },
+        "source_back": {
+          "bits": [],
+          "tag": true
+        }
+      }
+    ],
+    "target_mode": "complete",
+    "target_n": 2,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": false
+        },
+        "target_back": [
+          false,
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": true
+        },
+        "target_back": [
+          false,
+          true
+        ],
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      }
+    ]
+  },
+  {
+    "K": 1,
+    "L": 1,
+    "M": 1,
+    "case": {
+      "bound": 0,
+      "id": "seed/0007",
+      "label": "complete-small-modular",
+      "n": 0,
+      "terms": [
+        [
+          1,
+          0
+        ]
+      ],
+      "width": 0
+    },
+    "clauses": [
+      [
+        -1
+      ]
+    ],
+    "division": false,
+    "factor": 1,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [
+          false
+        ],
+        "modular": 0,
+        "total": 0,
+        "u": 0
+      }
+    ],
+    "sources": [
+      {
+        "image": [
+          false
+        ],
+        "source": {
+          "bits": [],
+          "tag": null
+        },
+        "source_back": {
+          "bits": [],
+          "tag": null
+        }
+      }
+    ],
+    "target_mode": "complete",
+    "target_n": 1,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": null
+        },
+        "target_back": [
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      }
+    ]
+  },
+  {
+    "K": 1,
+    "L": 1,
+    "M": 1,
+    "case": {
+      "bound": 0,
+      "id": "seed/0007",
+      "label": "complete-small-modular",
+      "n": 0,
+      "terms": [
+        [
+          1,
+          0
+        ]
+      ],
+      "width": 0
+    },
+    "clauses": [
+      [
+        -1
+      ]
+    ],
+    "division": true,
+    "factor": 2,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [
+          false
+        ],
+        "modular": 0,
+        "total": 0,
+        "u": 0
+      }
+    ],
+    "sources": [
+      {
+        "image": [
+          false,
+          false
+        ],
+        "source": {
+          "bits": [],
+          "tag": false
+        },
+        "source_back": {
+          "bits": [],
+          "tag": false
+        }
+      },
+      {
+        "image": [
+          false,
+          true
+        ],
+        "source": {
+          "bits": [],
+          "tag": true
+        },
+        "source_back": {
+          "bits": [],
+          "tag": true
+        }
+      }
+    ],
+    "target_mode": "complete",
+    "target_n": 2,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": false
+        },
+        "target_back": [
+          false,
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": true
+        },
+        "target_back": [
+          false,
+          true
+        ],
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      }
+    ]
+  },
+  {
+    "K": 2,
+    "L": 3,
+    "M": 2,
+    "case": {
+      "bound": 0,
+      "id": "seed/0036",
+      "label": "complete-small-modular",
+      "n": 0,
+      "terms": [
+        [
+          -1,
+          1
+        ]
+      ],
+      "width": 1
+    },
+    "clauses": [
+      [
+        -1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "division": false,
+    "factor": 1,
+    "forward": [
+      {
+        "accepted": false,
+        "image": [
+          false
+        ],
+        "modular": 1,
+        "total": 1,
+        "u": 0
+      }
+    ],
+    "sources": [],
+    "target_mode": "complete",
+    "target_n": 1,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      }
+    ]
+  },
+  {
+    "K": 2,
+    "L": 3,
+    "M": 2,
+    "case": {
+      "bound": 0,
+      "id": "seed/0036",
+      "label": "complete-small-modular",
+      "n": 0,
+      "terms": [
+        [
+          -1,
+          1
+        ]
+      ],
+      "width": 1
+    },
+    "clauses": [
+      [
+        -1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "division": true,
+    "factor": 2,
+    "forward": [
+      {
+        "accepted": false,
+        "image": [
+          false
+        ],
+        "modular": 1,
+        "total": 1,
+        "u": 0
+      }
+    ],
+    "sources": [],
+    "target_mode": "complete",
+    "target_n": 2,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      }
+    ]
+  }
+]

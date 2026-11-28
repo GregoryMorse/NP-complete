@@ -1,0 +1,315 @@
+{
+  "certificate": {
+    "schema_version": 1,
+    "kind": "count_cube_minimum_v1",
+    "basis": {
+      "schema_version": 1,
+      "kind": "cnf_projection_minimum_clause_v1",
+      "specification": {
+        "boundary": 4,
+        "auxiliary": 1,
+        "width": 3,
+        "relation": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "contract": "exact",
+        "factor": 1
+      },
+      "specification_sha256": "8197280d559b8228454eba40d8f87a2bdef0ff10c382b288bd78dfc76a849eb5",
+      "clauses": [
+        [
+          -1,
+          -5
+        ],
+        [
+          -2,
+          -5
+        ],
+        [
+          1,
+          2,
+          5
+        ],
+        [
+          3,
+          4,
+          -5
+        ]
+      ],
+      "fiber_counts": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "size": {
+        "variables": 5,
+        "auxiliary": 1,
+        "clauses": 4,
+        "literals": 10,
+        "maximum_width": 3
+      },
+      "lower_bound": {
+        "status": "no_gadget_within_bound",
+        "complete_through": 3,
+        "nodes": 13162,
+        "elapsed_seconds": 0.04662650008685887,
+        "admissible_clauses": 66,
+        "total_clauses": 131
+      },
+      "independently_proven": true,
+      "scope": "Full frozen clause universe at declared slots; minimum clause count only.",
+      "global_reduction_optimality": false,
+      "literal_lower_bound": {
+        "status": "no_gadget_within_bound",
+        "complete_through": 4,
+        "nodes": 25559,
+        "elapsed_seconds": 0.09851280006114393,
+        "admissible_clauses": 66,
+        "total_clauses": 131
+      },
+      "literal_optimal_at_minimum_clauses": true
+    },
+    "basis_sha256": "4af133f9dfc8d0407fc30f114eb124201af5133fc1f6041c3c3a33a426b4e6f1",
+    "exclusions": [
+      {
+        "schema_version": 1,
+        "kind": "boolean_constraint_exclusion_v1",
+        "specification": {
+          "boundary": 4,
+          "auxiliary": 0,
+          "width": 3,
+          "relation": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "contract": "exact",
+          "factor": 1
+        },
+        "specification_sha256": "b5f209f18ef425488b73dfb4d176f0db5fd25363f9875d7f161c0ba0483fdfca",
+        "max_clauses": 3,
+        "max_literals": null,
+        "lower_bound": {
+          "status": "infeasible_entire_template",
+          "complete_through": 0,
+          "nodes": 1,
+          "elapsed_seconds": 0.0011451999889686704,
+          "admissible_clauses": 0,
+          "total_clauses": 65
+        },
+        "independently_proven": true,
+        "global_reduction_optimality": false,
+        "scope": "No formula inside the stated clause/literal budget at fixed slots."
+      },
+      {
+        "schema_version": 1,
+        "kind": "boolean_constraint_exclusion_v1",
+        "specification": {
+          "boundary": 4,
+          "auxiliary": 1,
+          "width": 3,
+          "relation": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "contract": "exact",
+          "factor": 1
+        },
+        "specification_sha256": "8197280d559b8228454eba40d8f87a2bdef0ff10c382b288bd78dfc76a849eb5",
+        "max_clauses": 3,
+        "max_literals": null,
+        "lower_bound": {
+          "status": "no_gadget_within_bound",
+          "complete_through": 3,
+          "nodes": 13162,
+          "elapsed_seconds": 0.06422149995341897,
+          "admissible_clauses": 66,
+          "total_clauses": 131
+        },
+        "independently_proven": true,
+        "global_reduction_optimality": false,
+        "scope": "No formula inside the stated clause/literal budget at fixed slots."
+      },
+      {
+        "schema_version": 1,
+        "kind": "boolean_constraint_exclusion_v1",
+        "specification": {
+          "boundary": 4,
+          "auxiliary": 2,
+          "width": 3,
+          "relation": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "contract": "exact",
+          "factor": 1
+        },
+        "specification_sha256": "df99fe1c5152cc0bf19500486bb31d2f7ffb6cfbd4f19c01444bb3a505f66118",
+        "max_clauses": 3,
+        "max_literals": null,
+        "lower_bound": {
+          "status": "no_gadget_within_bound",
+          "complete_through": 3,
+          "nodes": 504788,
+          "elapsed_seconds": 2.2029912000289187,
+          "admissible_clauses": 168,
+          "total_clauses": 233
+        },
+        "independently_proven": true,
+        "global_reduction_optimality": false,
+        "scope": "No formula inside the stated clause/literal budget at fixed slots."
+      }
+    ],
+    "specification": {
+      "boundary": 4,
+      "auxiliary": 1,
+      "width": 3,
+      "relation": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "contract": "exact",
+      "factor": 1
+    },
+    "specification_sha256": "8197280d559b8228454eba40d8f87a2bdef0ff10c382b288bd78dfc76a849eb5",
+    "clauses": [
+      [
+        -1,
+        -5
+      ],
+      [
+        -2,
+        -5
+      ],
+      [
+        1,
+        2,
+        5
+      ],
+      [
+        3,
+        4,
+        -5
+      ]
+    ],
+    "fiber_counts": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "size": {
+      "variables": 5,
+      "auxiliary": 1,
+      "clauses": 4,
+      "literals": 10,
+      "maximum_width": 3
+    },
+    "independently_proven": true,
+    "global_reduction_optimality": false,
+    "target_model_count": 15,
+    "maximum_competing_helpers": 2,
+    "unbounded_auxiliary_minimum_constraints": true,
+    "unbounded_lower_contract": {
+      "kind": "uniform",
+      "factor": 1
+    },
+    "literal_optimal_at_minimum_clauses": true,
+    "scope": "Minimum CNF clauses for every finite private-helper count, fixed projection/factor/width. No unrestricted transformation claim."
+  }
+}

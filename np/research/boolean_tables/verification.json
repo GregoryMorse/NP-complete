@@ -1,0 +1,105 @@
+{
+  "successful": true,
+  "canonical_admission": true,
+  "adds_lean_coverage": false,
+  "scoped_arity_and_tuple_minima": true,
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1100000000
+  },
+  "peak_job_commit_bytes": 875859968,
+  "audited_declarations": {
+    "Table": [],
+    "accepts": [],
+    "table_closed": [
+      "propext"
+    ],
+    "projected_closed": [
+      "propext"
+    ],
+    "orTrue": [],
+    "hot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "not_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "arity_minimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "live": [],
+    "live_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "acceptedWords": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "words_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "orTable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "or_table_correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "or_table_parameters": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "retained_tuple_minimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "sha256": {
+    "np/formal/verification.json": "b6008462ad8095bf3733f763d43d57bd2138173239ade945eb81d8df800c8a96",
+    "np/formal/NPFormal/CSP/BooleanTables.lean": "eee9fa4216c7bb25317149ca871dab80a0a6c58decb65f4c57ae9f920bc8e16e",
+    "np/research/boolean_tables/compiler.py": "ac15729208eff288712863745e2e3d288db396a15444a8537ba7055d99ad897e",
+    "np/research/boolean_tables/verify.py": "d21bd2c4d2ee7b046a70602e915aaef762afc284f9fcec75040c563fb3801cab",
+    "np/families/csp.py": "51ae559eeaad6c416bdcd13e13d3b93d66203d6c68f5b3c1161fdc229ef6b58c",
+    "np/transforms/constraints.py": "fed164a3f8f6fdf8da0b9168d4ddb6542bbcea07d141fb9466b61414560de073"
+  },
+  "profiles": 617,
+  "target_worlds": 70408,
+  "reference_smaller_cells": 303,
+  "direct_smaller_cells": 240,
+  "example_fields": [
+    "n",
+    "c",
+    "r_max",
+    "T",
+    "table_entries"
+  ],
+  "example_direct": [
+    3,
+    1,
+    3,
+    7,
+    21
+  ],
+  "example_reference": [
+    4,
+    2,
+    3,
+    7,
+    18
+  ]
+}

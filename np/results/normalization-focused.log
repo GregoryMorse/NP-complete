@@ -1,0 +1,442 @@
+test_all_two_port_relations_against_independent_naive_minima (np.tests.test_optimality.OptimalityTests.test_all_two_port_relations_against_independent_naive_minima) ... ok
+test_current_four_clause_reduction_has_a_complete_local_lower_bound (np.tests.test_optimality.OptimalityTests.test_current_four_clause_reduction_has_a_complete_local_lower_bound) ... ok
+test_empty_true_false_declared_free_slots_and_width_boundaries (np.tests.test_optimality.OptimalityTests.test_empty_true_false_declared_free_slots_and_width_boundaries) ... ok
+test_finite_pareto_frontier_and_partial_search_scope (np.tests.test_optimality.OptimalityTests.test_finite_pareto_frontier_and_partial_search_scope) ... ok
+test_forged_infeasibility_and_literal_lower_bounds_are_rejected (np.tests.test_optimality.OptimalityTests.test_forged_infeasibility_and_literal_lower_bounds_are_rejected) ... ok
+test_forged_witness_counts_and_scope_are_rejected (np.tests.test_optimality.OptimalityTests.test_forged_witness_counts_and_scope_are_rejected) ... ok
+test_incomplete_search_is_never_an_optimality_proof (np.tests.test_optimality.OptimalityTests.test_incomplete_search_is_never_an_optimality_proof) ... ok
+test_nonparsimonious_minimum_has_strict_increase_and_same_source_exact (np.tests.test_optimality.OptimalityTests.test_nonparsimonious_minimum_has_strict_increase_and_same_source_exact) ... ok
+test_os_memory_limit_rejects_an_oversized_allocation_in_a_child (np.tests.test_optimality.OptimalityTests.test_os_memory_limit_rejects_an_oversized_allocation_in_a_child) ... ok
+test_saved_certificates_replay_and_atlas_has_no_inherited_global_claims (np.tests.test_optimality.OptimalityTests.test_saved_certificates_replay_and_atlas_has_no_inherited_global_claims) ... ok
+test_uniform_factor_and_accidental_integer_total_ratio_are_distinct (np.tests.test_optimality.OptimalityTests.test_uniform_factor_and_accidental_integer_total_ratio_are_distinct) ... ok
+test_a_shared_reference_contributes_one_global_factor (np.tests.test_optimality_families.BooleanOptimalityFamilyTests.test_a_shared_reference_contributes_one_global_factor) ... ok
+test_canonical_witness_columns_close_arbitrary_helper_counts (np.tests.test_optimality_families.BooleanOptimalityFamilyTests.test_canonical_witness_columns_close_arbitrary_helper_counts) ... ok
+test_count_cube_bound_closes_or4_over_every_helper_count (np.tests.test_optimality_families.BooleanOptimalityFamilyTests.test_count_cube_bound_closes_or4_over_every_helper_count) ... ok
+test_counting_scope_cannot_be_broadened_by_fixed_capacity (np.tests.test_optimality_families.BooleanOptimalityFamilyTests.test_counting_scope_cannot_be_broadened_by_fixed_capacity) ... ok
+test_cover_and_representability_match_complete_small_libraries (np.tests.test_optimality_families.BooleanOptimalityFamilyTests.test_cover_and_representability_match_complete_small_libraries) ... ok
+test_cover_literal_budgets_against_exhaustive_subset_search (np.tests.test_optimality_families.BooleanOptimalityFamilyTests.test_cover_literal_budgets_against_exhaustive_subset_search) ... ok
+test_every_signed_triple_and_reference_domain_against_tuple_oracle (np.tests.test_optimality_families.BooleanOptimalityFamilyTests.test_every_signed_triple_and_reference_domain_against_tuple_oracle) ... ok
+test_existing_or_and_new_xor_kernels_have_minimum_helpers_and_constraints (np.tests.test_optimality_families.BooleanOptimalityFamilyTests.test_existing_or_and_new_xor_kernels_have_minimum_helpers_and_constraints) ... ok
+test_fixed_witness_cover_is_not_silently_a_full_template_exclusion (np.tests.test_optimality_families.BooleanOptimalityFamilyTests.test_fixed_witness_cover_is_not_silently_a_full_template_exclusion) ... ok
+test_forged_scope_factor_and_infeasibility_witnesses_are_rejected (np.tests.test_optimality_families.BooleanOptimalityFamilyTests.test_forged_scope_factor_and_infeasibility_witnesses_are_rejected) ... ok
+test_full_factor_spectrum_and_search_interruptions (np.tests.test_optimality_families.BooleanOptimalityFamilyTests.test_full_factor_spectrum_and_search_interruptions) ... ok
+test_nae_reference_pairing_for_every_small_formula (np.tests.test_optimality_families.BooleanOptimalityFamilyTests.test_nae_reference_pairing_for_every_small_formula) ... ok
+test_nae_symmetry_obstructions_and_vacuous_false_relation (np.tests.test_optimality_families.BooleanOptimalityFamilyTests.test_nae_symmetry_obstructions_and_vacuous_false_relation) ... ok
+test_one_nae_or_physical_gadget_has_three_checked_contract_views (np.tests.test_optimality_families.BooleanOptimalityFamilyTests.test_one_nae_or_physical_gadget_has_three_checked_contract_views) ... ok
+test_or4_minimal_unsat_core_three_and_four_classification (np.tests.test_optimality_families.BooleanOptimalityFamilyTests.test_or4_minimal_unsat_core_three_and_four_classification) ... ok
+test_or4_uniform_core_two_with_every_possible_extra_clause (np.tests.test_optimality_families.BooleanOptimalityFamilyTests.test_or4_uniform_core_two_with_every_possible_extra_clause) ... ok
+test_portfolio_frontiers_drop_division_when_exact_is_no_larger (np.tests.test_optimality_families.BooleanOptimalityFamilyTests.test_portfolio_frontiers_drop_division_when_exact_is_no_larger) ... ok
+test_portfolio_profiles_have_positive_fibers_and_exact_comparators (np.tests.test_optimality_families.BooleanOptimalityFamilyTests.test_portfolio_profiles_have_positive_fibers_and_exact_comparators) ... ok
+test_semantic_deduplication_preserves_full_library_and_cost (np.tests.test_optimality_families.BooleanOptimalityFamilyTests.test_semantic_deduplication_preserves_full_library_and_cost) ... ok
+test_signed_port_substitution_shares_or_and_and_proofs (np.tests.test_optimality_families.BooleanOptimalityFamilyTests.test_signed_port_substitution_shares_or_and_and_proofs) ... ok
+test_signed_terminal_forcing_reduces_anchors_but_changes_positive_cost (np.tests.test_optimality_families.BooleanOptimalityFamilyTests.test_signed_terminal_forcing_reduces_anchors_but_changes_positive_cost) ... ok
+test_xor_nae_cover_proves_eight_constraints_and_exact_count (np.tests.test_optimality_families.BooleanOptimalityFamilyTests.test_xor_nae_cover_proves_eight_constraints_and_exact_count) ... ok
+test_xor_port_symmetry_reduces_negative_wires_without_another_search (np.tests.test_optimality_families.BooleanOptimalityFamilyTests.test_xor_port_symmetry_reduces_negative_wires_without_another_search) ... ok
+test_replay_all_lower_bound_cores_and_saved_certificate (np.tests.test_optimality_scope.IsolatedOptimalityTests.test_replay_all_lower_bound_cores_and_saved_certificate) ... ok
+test_strict_division_has_two_models_for_every_source (np.tests.test_optimality_scope.IsolatedOptimalityTests.test_strict_division_has_two_models_for_every_source) ... ok
+test_smaller_isolated_or4_codec_is_bijective_but_not_a_projection_gadget (np.tests.test_optimality_scope.NonprojectiveScopeTests.test_smaller_isolated_or4_codec_is_bijective_but_not_a_projection_gadget) ... ok
+test_all_eight_three_variable_clauses_and_every_subset (np.tests.test_component_recoding.ComponentRecodingTests.test_all_eight_three_variable_clauses_and_every_subset) ... ok
+test_all_signed_port_orders (np.tests.test_component_recoding.ComponentRecodingTests.test_all_signed_port_orders) ... ok
+test_boundary_library (np.tests.test_component_recoding.ComponentRecodingTests.test_boundary_library) ... ok
+test_shared_repeated_tautological_and_duplicate_rows_fall_back (np.tests.test_component_recoding.ComponentRecodingTests.test_shared_repeated_tautological_and_duplicate_rows_fall_back) ... ok
+test_boundary_mixed_components_free_variables_and_prefix_fallback (np.tests.test_or5_optimality.OR5CompilerTests.test_boundary_mixed_components_free_variables_and_prefix_fallback) ... ok
+test_every_signed_port_order_for_or5 (np.tests.test_or5_optimality.OR5CompilerTests.test_every_signed_port_order_for_or5) ... ok
+test_complete_four_binary_spectrum_and_saved_cores (np.tests.test_or5_optimality.OR5OptimalityTests.test_complete_four_binary_spectrum_and_saved_cores) ... ok
+test_fixed_codec_all_assignments_and_strict_fibers (np.tests.test_or5_optimality.OR5OptimalityTests.test_fixed_codec_all_assignments_and_strict_fibers) ... ok
+test_profile_rejections_and_unrealizable_sign_superset (np.tests.test_or5_optimality.OR5OptimalityTests.test_profile_rejections_and_unrealizable_sign_superset) ... ok
+test_signature_semantics_all_three_clause_formulas_on_four_variables (np.tests.test_or5_optimality.OR5OptimalityTests.test_signature_semantics_all_three_clause_formulas_on_four_variables) ... ok
+test_large_indices_no_enumeration_and_power_of_two_variable_bound (np.tests.test_or_family.ORFamilyTests.test_large_indices_no_enumeration_and_power_of_two_variable_bound) ... ok
+test_or6_optimality_cores_and_guarded_generic_compiler (np.tests.test_or_family.ORFamilyTests.test_or6_optimality_cores_and_guarded_generic_compiler) ... ok
+test_plus_codecs_all_small_domains_and_crossing_objectives (np.tests.test_or_family.ORFamilyTests.test_plus_codecs_all_small_domains_and_crossing_objectives) ... ok
+test_small_full_counts_and_all_inverse_laws (np.tests.test_or_family.ORFamilyTests.test_small_full_counts_and_all_inverse_laws) ... ok
+test_type_domains_empty_model_and_bad_target_witnesses (np.tests.test_or_family.ORFamilyTests.test_type_domains_empty_model_and_bad_target_witnesses) ... ok
+test_accidental_integer_ratio_is_not_uniform_and_xor_is_recognized (np.tests.test_gadget_unfold.GadgetUnfoldTests.test_accidental_integer_ratio_is_not_uniform_and_xor_is_recognized) ... ok
+test_budgets_protected_variables_empty_and_unsat_boundaries (np.tests.test_gadget_unfold.GadgetUnfoldTests.test_budgets_protected_variables_empty_and_unsat_boundaries) ... ok
+test_every_boolean_relation_with_two_ports_and_one_private_bit (np.tests.test_gadget_unfold.GadgetUnfoldTests.test_every_boolean_relation_with_two_ports_and_one_private_bit) ... ok
+test_exact_pipeline_reverses_every_prefix_through_eight_and_preserves_free_variables (np.tests.test_gadget_unfold.GadgetUnfoldTests.test_exact_pipeline_reverses_every_prefix_through_eight_and_preserves_free_variables) ... ok
+test_parsimonious_uniform_and_nonuniform_on_same_or4 (np.tests.test_gadget_unfold.GadgetUnfoldTests.test_parsimonious_uniform_and_nonuniform_on_same_or4) ... ok
+test_published_gate_environment_counterexample_retains_unsatisfiability (np.tests.test_gadget_unfold.GadgetUnfoldTests.test_published_gate_environment_counterexample_retains_unsatisfiability) ... ok
+test_redundant_gadgets_aliases_signed_renaming_and_all_occurrences (np.tests.test_gadget_unfold.GadgetUnfoldTests.test_redundant_gadgets_aliases_signed_renaming_and_all_occurrences) ... ok
+test_closed_forms_and_large_forest_counts_without_model_enumeration (np.tests.test_or_recurrence.ORRecurrenceTests.test_closed_forms_and_large_forest_counts_without_model_enumeration) ... ok
+test_every_tiny_successor_model_and_inverse_independently (np.tests.test_or_recurrence.ORRecurrenceTests.test_every_tiny_successor_model_and_inverse_independently) ... ok
+test_forest_oracle_against_complete_raw_binary_formula_spaces (np.tests.test_or_recurrence.ORRecurrenceTests.test_forest_oracle_against_complete_raw_binary_formula_spaces) ... ok
+test_isolation_reasons_and_context_sensitive_frontiers (np.tests.test_or_recurrence.ORRecurrenceTests.test_isolation_reasons_and_context_sensitive_frontiers) ... ok
+test_empty_small_graphs_and_invalid_tags_and_options (np.tests.test_hamiltonian_counting.HamiltonianCountingTests.test_empty_small_graphs_and_invalid_tags_and_options) ... ok
+test_factor_contract_whitelist_rejects_forged_sources_and_expressions (np.tests.test_hamiltonian_counting.HamiltonianCountingTests.test_factor_contract_whitelist_rejects_forged_sources_and_expressions) ... ok
+test_mixed_radix_composition_and_dynamic_route_factor_program (np.tests.test_hamiltonian_counting.HamiltonianCountingTests.test_mixed_radix_composition_and_dynamic_route_factor_program) ... ok
+test_registry_admission_is_idempotent_and_keeps_size_scope (np.tests.test_hamiltonian_counting.HamiltonianCountingTests.test_registry_admission_is_idempotent_and_keeps_size_scope) ... ok
+test_registry_products_and_source_factors_on_complete_small_graphs (np.tests.test_hamiltonian_counting.HamiltonianCountingTests.test_registry_products_and_source_factors_on_complete_small_graphs) ... ok
+test_tag_contract_corruptions_are_rejected_even_when_counts_match (np.tests.test_hamiltonian_counting.HamiltonianCountingTests.test_tag_contract_corruptions_are_rejected_even_when_counts_match) ... ok
+test_bit_boundaries_and_unsigned_input_validation (np.tests.test_tsp_costs.TSPCostTests.test_bit_boundaries_and_unsigned_input_validation) ... ok
+test_both_encodings_all_1100_graphs_with_independent_counts (np.tests.test_tsp_costs.TSPCostTests.test_both_encodings_all_1100_graphs_with_independent_counts) ... ok
+test_cost_shift_and_tight_support_all_729_four_vertex_matrices (np.tests.test_tsp_costs.TSPCostTests.test_cost_shift_and_tight_support_all_729_four_vertex_matrices) ... ok
+test_ordinary_routes_prefer_one_bit_and_metric_references_remain (np.tests.test_tsp_costs.TSPCostTests.test_ordinary_routes_prefer_one_bit_and_metric_references_remain) ... ok
+test_positive_metric_scenario_and_nonmetric_positive_control (np.tests.test_tsp_costs.TSPCostTests.test_positive_metric_scenario_and_nonmetric_positive_control) ... ok
+test_scenario_registry_migration_is_idempotent (np.tests.test_tsp_costs.TSPCostTests.test_scenario_registry_migration_is_idempotent) ... ok
+test_declared_parameters (np.tests.test_tsp.TSPTests.test_declared_parameters) ... ok
+test_hamiltonian_bijection_all_1100_undirected_graphs (np.tests.test_tsp.TSPTests.test_hamiltonian_bijection_all_1100_undirected_graphs) ... ok
+test_weight_budget_and_bit_boundaries (np.tests.test_tsp.TSPTests.test_weight_budget_and_bit_boundaries) ... ok
+test_all_six_maps_on_all_1100_graphs_and_every_small_threshold (np.tests.test_subset_duality.SubsetDualityTests.test_all_six_maps_on_all_1100_graphs_and_every_small_threshold) ... ok
+test_graph_identification_needs_labelled_witnesses_and_loose_thresholds (np.tests.test_subset_duality.SubsetDualityTests.test_graph_identification_needs_labelled_witnesses_and_loose_thresholds) ... ok
+test_signed_field_minima_include_empty_lists_and_negative_powers (np.tests.test_subset_duality.SubsetDualityTests.test_signed_field_minima_include_empty_lists_and_negative_powers) ... ok
+test_wide_signed_bounds_and_large_free_counts_without_enumeration (np.tests.test_subset_duality.SubsetDualityTests.test_wide_signed_bounds_and_large_free_counts_without_enumeration) ... ok
+test_all_small_graphs_signed_bounds_both_forms_and_full_inverse_maps (np.tests.test_subset_ilp.SubsetILPTests.test_all_small_graphs_signed_bounds_both_forms_and_full_inverse_maps) ... ok
+test_compaction_is_exact_and_raw_reference_has_no_registry_variants (np.tests.test_subset_ilp.SubsetILPTests.test_compaction_is_exact_and_raw_reference_has_no_registry_variants) ... ok
+test_constant_outputs_attain_positive_format_minima (np.tests.test_subset_ilp.SubsetILPTests.test_constant_outputs_attain_positive_format_minima) ... ok
+test_resolved_cases_skip_conflict_enumeration_and_lazy_source_reconstruction (np.tests.test_subset_ilp.SubsetILPTests.test_resolved_cases_skip_conflict_enumeration_and_lazy_source_reconstruction) ... ok
+test_vacuous_bounds_remove_rhs_bits_and_preserve_large_free_counts (np.tests.test_subset_ilp.SubsetILPTests.test_vacuous_bounds_remove_rhs_bits_and_preserve_large_free_counts) ... ok
+test_complete_conflict_free_mask_field_frontiers (np.tests.test_ilp_polarity.ILPPolarityTests.test_complete_conflict_free_mask_field_frontiers) ... ok
+test_every_mask_conflict_field_optima_and_prefix_counterexamples (np.tests.test_ilp_polarity.ILPPolarityTests.test_every_mask_conflict_field_optima_and_prefix_counterexamples) ... ok
+test_generic_small_signed_rows_all_masks_models_and_inverse_maps (np.tests.test_ilp_polarity.ILPPolarityTests.test_generic_small_signed_rows_all_masks_models_and_inverse_maps) ... ok
+test_invalid_options_masks_and_literal_reference (np.tests.test_ilp_polarity.ILPPolarityTests.test_invalid_options_masks_and_literal_reference) ... ok
+test_large_counts_wide_bounds_and_positive_field_tradeoffs (np.tests.test_ilp_polarity.ILPPolarityTests.test_large_counts_wide_bounds_and_positive_field_tradeoffs) ... ok
+test_registered_forms_all_small_graphs_signed_bounds_and_complete_models (np.tests.test_ilp_polarity.ILPPolarityTests.test_registered_forms_all_small_graphs_signed_bounds_and_complete_models) ... ok
+test_shape_statistics_are_needed_even_with_equal_n_m_k_and_counts (np.tests.test_ilp_polarity.ILPPolarityTests.test_shape_statistics_are_needed_even_with_equal_n_m_k_and_counts) ... ok
+test_certificate_checks_all_small_labelings_and_malformed_inputs (np.tests.test_checked_masks.CheckedMaskTests.test_certificate_checks_all_small_labelings_and_malformed_inputs) ... ok
+test_certified_masks_attain_all_small_fixed_row_optima (np.tests.test_checked_masks.CheckedMaskTests.test_certified_masks_attain_all_small_fixed_row_optima) ... ok
+test_hints_match_independent_naive_degree_orders (np.tests.test_checked_masks.CheckedMaskTests.test_hints_match_independent_naive_degree_orders) ... ok
+test_isolated_or_exact_strict_and_decision_complete_worlds (np.tests.test_checked_masks.CheckedMaskTests.test_isolated_or_exact_strict_and_decision_complete_worlds) ... ok
+test_lazy_boundaries_bad_options_and_untrusted_proposals (np.tests.test_checked_masks.CheckedMaskTests.test_lazy_boundaries_bad_options_and_untrusted_proposals) ... ok
+test_positive_greedy_failure_and_default_shape_statistics (np.tests.test_checked_masks.CheckedMaskTests.test_positive_greedy_failure_and_default_shape_statistics) ... ok
+test_small_selectors_dominate_prefix_with_complete_model_inverses (np.tests.test_checked_masks.CheckedMaskTests.test_small_selectors_dominate_prefix_with_complete_model_inverses) ... ok
+test_all_small_rows_both_encodings_and_ordinary_model_inverses (np.tests.test_weighted_rows.WeightedRowTests.test_all_small_rows_both_encodings_and_ordinary_model_inverses) ... ok
+test_cnf_ilp_roundtrip_raw_occurrences_and_all_eight_clause_subsets (np.tests.test_weighted_rows.WeightedRowTests.test_cnf_ilp_roundtrip_raw_occurrences_and_all_eight_clause_subsets) ... ok
+test_complete_recognition_against_every_signed_clause (np.tests.test_weighted_rows.WeightedRowTests.test_complete_recognition_against_every_signed_clause) ... ok
+test_constructor_avoids_search_and_clausal_arithmetic_and_retains_width_tradeoff (np.tests.test_weighted_rows.WeightedRowTests.test_constructor_avoids_search_and_clausal_arithmetic_and_retains_width_tradeoff) ... ok
+test_mixed_layouts_seeded_rows_and_retained_free_coordinates (np.tests.test_weighted_rows.WeightedRowTests.test_mixed_layouts_seeded_rows_and_retained_free_coordinates) ... ok
+test_options_types_and_portable_boundary_cases (np.tests.test_weighted_rows.WeightedRowTests.test_options_types_and_portable_boundary_cases) ... ok
+test_all_saved_full_adder_certificates_replay (np.tests.test_witness_cover.WitnessCoverTests.test_all_saved_full_adder_certificates_replay) ... ok
+test_forged_branches_worlds_budgets_and_contracts_are_rejected (np.tests.test_witness_cover.WitnessCoverTests.test_forged_branches_worlds_budgets_and_contracts_are_rejected) ... ok
+test_incomplete_discovery_never_returns_a_certificate (np.tests.test_witness_cover.WitnessCoverTests.test_incomplete_discovery_never_returns_a_certificate) ... ok
+test_joint_cell_all_signed_alias_profiles_counts_and_both_inverses (np.tests.test_witness_cover.WitnessCoverTests.test_joint_cell_all_signed_alias_profiles_counts_and_both_inverses) ... ok
+test_tiny_catalogues_against_complete_subset_enumeration (np.tests.test_witness_cover.WitnessCoverTests.test_tiny_catalogues_against_complete_subset_enumeration) ... ok
+test_word_encodings_and_invalid_inputs_preserve_empty_and_free_cases (np.tests.test_witness_cover.WitnessCoverTests.test_word_encodings_and_invalid_inputs_preserve_empty_and_free_cases) ... ok
+test_all_signed_alias_half_cells_exact_and_strict_models (np.tests.test_functional_blocks.FunctionalBlockTests.test_all_signed_alias_half_cells_exact_and_strict_models) ... ok
+test_count_division_does_not_replace_retained_output_semantics (np.tests.test_functional_blocks.FunctionalBlockTests.test_count_division_does_not_replace_retained_output_semantics) ... ok
+test_coupled_program_source_constraints_and_final_assertions (np.tests.test_functional_blocks.FunctionalBlockTests.test_coupled_program_source_constraints_and_final_assertions) ... ok
+test_existing_constants_and_unused_source_coordinates_are_counted (np.tests.test_functional_blocks.FunctionalBlockTests.test_existing_constants_and_unused_source_coordinates_are_counted) ... ok
+test_invalid_references_are_atomic_and_wide_ids_keep_exact_costs (np.tests.test_functional_blocks.FunctionalBlockTests.test_invalid_references_are_atomic_and_wide_ids_keep_exact_costs) ... ok
+test_saved_half_adder_exclusions_have_exact_scopes_and_replay (np.tests.test_functional_blocks.FunctionalBlockTests.test_saved_half_adder_exclusions_have_exact_scopes_and_replay) ... ok
+test_atomic_input_validation_and_large_width_fields (np.tests.test_arithmetic_circuits.ArithmeticCircuitTests.test_atomic_input_validation_and_large_width_fields) ... ok
+test_empty_zero_blocks_and_all_eight_ternary_clauses (np.tests.test_arithmetic_circuits.ArithmeticCircuitTests.test_empty_zero_blocks_and_all_eight_ternary_clauses) ... ok
+test_reusable_inventory_exhausts_stated_small_word_spaces (np.tests.test_arithmetic_circuits.ArithmeticCircuitTests.test_reusable_inventory_exhausts_stated_small_word_spaces) ... ok
+test_sum_comparison_and_explicit_failed_no_overflow_premise (np.tests.test_arithmetic_circuits.ArithmeticCircuitTests.test_sum_comparison_and_explicit_failed_no_overflow_premise) ... ok
+test_unsigned_comparisons_all_words_bounds_and_initial_flags (np.tests.test_arithmetic_circuits.ArithmeticCircuitTests.test_unsigned_comparisons_all_words_bounds_and_initial_flags) ... ok
+test_words_all_small_models_both_inverses_and_known_division (np.tests.test_arithmetic_circuits.ArithmeticCircuitTests.test_words_all_small_models_both_inverses_and_known_division) ... ok
+test_all_small_signed_rows_models_inverses_and_division (np.tests.test_ilp_frontend.ILPFrontendTests.test_all_small_signed_rows_models_inverses_and_division) ... ok
+test_inventory_exhausts_declared_small_integer_rows (np.tests.test_ilp_frontend.ILPFrontendTests.test_inventory_exhausts_declared_small_integer_rows) ... ok
+test_mixed_ordering_prefixes_free_coordinates_and_cube_boundaries (np.tests.test_ilp_frontend.ILPFrontendTests.test_mixed_ordering_prefixes_free_coordinates_and_cube_boundaries) ... ok
+test_modular_default_dominance_and_exact_arithmetic_only_savings (np.tests.test_ilp_frontend.ILPFrontendTests.test_modular_default_dominance_and_exact_arithmetic_only_savings) ... ok
+test_wide_coefficients_and_huge_cost_only_declared_headers (np.tests.test_ilp_frontend.ILPFrontendTests.test_wide_coefficients_and_huge_cost_only_declared_headers) ... ok
+test_all_522_normalized_formulas_complete_transport_models_and_aliased_ports (np.tests.test_cell_widths.CellWidthTests.test_all_522_normalized_formulas_complete_transport_models_and_aliased_ports) ... ok
+test_codec_inventory_power_boundaries_and_wide_samples_without_world_enumeration (np.tests.test_cell_widths.CellWidthTests.test_codec_inventory_power_boundaries_and_wide_samples_without_world_enumeration) ... ok
+test_native_and_catalogue_cells_all_boundary_fibers_and_same_source_division (np.tests.test_cell_widths.CellWidthTests.test_native_and_catalogue_cells_all_boundary_fibers_and_same_source_division) ... ok
+test_saved_typed_inverse_examples_and_all_corruption_guards (np.tests.test_cell_widths.CellWidthTests.test_saved_typed_inverse_examples_and_all_corruption_guards) ... ok
+test_complete_small_rows_integer_oracle_counts_and_inverse_maps (np.tests.test_seeded_rows.SeededRowsTests.test_complete_small_rows_integer_oracle_counts_and_inverse_maps) ... ok
+test_exact_savings_against_reference_and_wide_integer_semantics (np.tests.test_seeded_rows.SeededRowsTests.test_exact_savings_against_reference_and_wide_integer_semantics) ... ok
+test_input_validation_is_atomic (np.tests.test_seeded_rows.SeededRowsTests.test_input_validation_is_atomic) ... ok
+test_pinned_inventory_and_cross_language_corruption_guards (np.tests.test_seeded_rows.SeededRowsTests.test_pinned_inventory_and_cross_language_corruption_guards) ... ok
+test_exhaustive_census_matches_independent_pair_partition_constructions (np.tests.test_parity_sum_context.ParitySumContextTests.test_exhaustive_census_matches_independent_pair_partition_constructions) ... ok
+test_canonical_width_three_frontier_and_nonuniform_control (np.tests.test_parity_slices.ParitySliceTests.test_canonical_width_three_frontier_and_nonuniform_control) ... ok
+test_complete_suffix_restriction_worlds_and_fibers (np.tests.test_parity_slices.ParitySliceTests.test_complete_suffix_restriction_worlds_and_fibers) ... ok
+test_every_small_signed_cell_models_and_both_inverse_maps (np.tests.test_parity_slices.ParitySliceTests.test_every_small_signed_cell_models_and_both_inverse_maps) ... ok
+test_pinned_inventory_examples_and_corruption_rejection (np.tests.test_parity_slices.ParitySliceTests.test_pinned_inventory_examples_and_corruption_rejection) ... ok
+test_validation_is_atomic_and_restricts_declared_dimensions (np.tests.test_parity_slices.ParitySliceTests.test_validation_is_atomic_and_restricts_declared_dimensions) ... ok
+test_all_native_integer_results_model_sets_and_both_count_contracts (np.tests.test_word_programs.WordProgramTests.test_all_native_integer_results_model_sets_and_both_count_contracts) ... ok
+test_invalid_inputs_are_atomic_and_large_ids_do_not_enumerate_sources (np.tests.test_word_programs.WordProgramTests.test_invalid_inputs_are_atomic_and_large_ids_do_not_enumerate_sources) ... ok
+test_pinned_inventory_examples_and_corruption_guards (np.tests.test_word_programs.WordProgramTests.test_pinned_inventory_examples_and_corruption_guards) ... ok
+test_reference_savings_and_independent_alias_constant_cases (np.tests.test_word_programs.WordProgramTests.test_reference_savings_and_independent_alias_constant_cases) ... ok
+test_zero_and_one_bit_words_need_no_false_coordinate (np.tests.test_word_programs.WordProgramTests.test_zero_and_one_bit_words_need_no_false_coordinate) ... ok
+test_certificate_does_not_claim_an_unrestricted_or_clause_cost_optimum (np.tests.test_word_addition.WordAdditionMinimumTests.test_certificate_does_not_claim_an_unrestricted_or_clause_cost_optimum) ... ok
+test_complete_certificate_native_counts_and_typed_inverse_examples (np.tests.test_word_addition.WordAdditionMinimumTests.test_complete_certificate_native_counts_and_typed_inverse_examples) ... ok
+test_actual_projected_matrices_exact_and_division_inverse_maps (np.tests.test_numeric_ilp.NumericBridgeTests.test_actual_projected_matrices_exact_and_division_inverse_maps) ... ok
+test_complete_boundary_inventory_and_native_ordinary_bijections (np.tests.test_numeric_ilp.NumericBridgeTests.test_complete_boundary_inventory_and_native_ordinary_bijections) ... ok
+test_no_small_signed_single_row_projects_to_xor (np.tests.test_numeric_ilp.NumericBridgeTests.test_no_small_signed_single_row_projects_to_xor) ... ok
+test_nonprojective_codec_has_a_smaller_zero_row_target (np.tests.test_numeric_ilp.NumericBridgeTests.test_nonprojective_codec_has_a_smaller_zero_row_target) ... ok
+test_registry_regeneration_retains_current_count_certification (np.tests.test_numeric_ilp.NumericBridgeTests.test_registry_regeneration_retains_current_count_certification) ... ok
+test_typed_numeric_examples_and_all_corruptions (np.tests.test_numeric_ilp.NumericBridgeTests.test_typed_numeric_examples_and_all_corruptions) ... ok
+test_actual_typed_inverse_examples_and_corruptions (np.tests.test_linear_equality.LinearEqualityTests.test_actual_typed_inverse_examples_and_corruptions) ... ok
+test_complete_signed_inventory_native_models_exact_and_strict (np.tests.test_linear_equality.LinearEqualityTests.test_complete_signed_inventory_native_models_exact_and_strict) ... ok
+test_generic_free_bit_for_all_tiny_signed_rows_and_empty_systems (np.tests.test_linear_equality.LinearEqualityTests.test_generic_free_bit_for_all_tiny_signed_rows_and_empty_systems) ... ok
+test_projected_xor_worlds_and_ordinary_tag_inverses (np.tests.test_linear_equality.LinearEqualityTests.test_projected_xor_worlds_and_ordinary_tag_inverses) ... ok
+test_signed_validation_and_inputs_preserved (np.tests.test_linear_equality.LinearEqualityTests.test_signed_validation_and_inputs_preserved) ... ok
+test_complete_library_native_models_maps_and_parameter_dominance (np.tests.test_sum_normalization.SumNormalizationTests.test_complete_library_native_models_maps_and_parameter_dominance) ... ok
+test_empty_false_free_and_removed_maximum_boundaries (np.tests.test_sum_normalization.SumNormalizationTests.test_empty_false_free_and_removed_maximum_boundaries) ... ok
+test_saved_typed_codecs_corruptions_and_regenerated_library (np.tests.test_sum_normalization.SumNormalizationTests.test_saved_typed_codecs_corruptions_and_regenerated_library) ... ok
+test_all_small_graphs_against_permutations (np.tests.test_hamiltonian.NativeGraphTests.test_all_small_graphs_against_permutations) ... ok
+test_witness_and_graph_boundaries (np.tests.test_hamiltonian.NativeGraphTests.test_witness_and_graph_boundaries) ... ok
+test_reverse_encodings_both_domains_and_widths (np.tests.test_hamiltonian.HamiltonianReductionTests.test_reverse_encodings_both_domains_and_widths) ... ok
+test_directed_to_undirected_bijection (np.tests.test_hamiltonian.HamiltonianReductionTests.test_directed_to_undirected_bijection) ... ok
+test_nonparsimonious_variants_have_unequal_counts (np.tests.test_hamiltonian.HamiltonianReductionTests.test_nonparsimonious_variants_have_unequal_counts) ... ok
+test_reverse_graph_direction_factor_two_and_small_graph_exceptions (np.tests.test_hamiltonian.HamiltonianReductionTests.test_reverse_graph_direction_factor_two_and_small_graph_exceptions) ... ok
+
+----------------------------------------------------------------------
+Ran 171 tests in 307.422s
+
+OK
+
+{
+  "schema_version": 1,
+  "successful": true,
+  "tests_run": 171,
+  "unittest_names": [
+    "np.tests.test_optimality",
+    "np.tests.test_optimality_families",
+    "np.tests.test_optimality_scope",
+    "np.tests.test_component_recoding",
+    "np.tests.test_or5_optimality",
+    "np.tests.test_or_family",
+    "np.tests.test_gadget_unfold",
+    "np.tests.test_or_recurrence",
+    "np.tests.test_hamiltonian_counting",
+    "np.tests.test_tsp_costs",
+    "np.tests.test_tsp",
+    "np.tests.test_subset_duality",
+    "np.tests.test_subset_ilp",
+    "np.tests.test_ilp_polarity",
+    "np.tests.test_checked_masks",
+    "np.tests.test_weighted_rows",
+    "np.tests.test_witness_cover",
+    "np.tests.test_functional_blocks",
+    "np.tests.test_arithmetic_circuits",
+    "np.tests.test_ilp_frontend",
+    "np.tests.test_cell_widths",
+    "np.tests.test_seeded_rows",
+    "np.tests.test_parity_sum_context",
+    "np.tests.test_parity_slices",
+    "np.tests.test_word_programs",
+    "np.tests.test_word_addition",
+    "np.tests.test_numeric_ilp",
+    "np.tests.test_linear_equality",
+    "np.tests.test_sum_normalization",
+    "np.tests.test_hamiltonian.NativeGraphTests.test_all_small_graphs_against_permutations",
+    "np.tests.test_hamiltonian.NativeGraphTests.test_witness_and_graph_boundaries",
+    "np.tests.test_hamiltonian.HamiltonianReductionTests.test_reverse_encodings_both_domains_and_widths",
+    "np.tests.test_hamiltonian.HamiltonianReductionTests.test_directed_to_undirected_bijection",
+    "np.tests.test_hamiltonian.HamiltonianReductionTests.test_nonparsimonious_variants_have_unequal_counts",
+    "np.tests.test_hamiltonian.HamiltonianReductionTests.test_reverse_graph_direction_factor_two_and_small_graph_exceptions"
+  ],
+  "focused_hamiltonian_methods": 6,
+  "failures": 0,
+  "errors": 0,
+  "elapsed_seconds": 343.54196319999755,
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 200000000
+  },
+  "peak_job_commit_bytes": 157532160,
+  "independently_replayed_certificates": [
+    "and_gate.json",
+    "boolean/and/exact-one/h0/decision.json",
+    "boolean/and/exact-one/h0/exact.json",
+    "boolean/and/exact-one/h1/decision.json",
+    "boolean/and/exact-one/h1/exact.json",
+    "boolean/and/exact-one/h1/uniform-2.json",
+    "boolean/and/exact-one/h2/decision.json",
+    "boolean/and/exact-one/h2/exact.json",
+    "boolean/and/exact-one/h2/uniform-2.json",
+    "boolean/and/exact-one/h2/uniform-3.json",
+    "boolean/and/exact-one/h2/uniform-4.json",
+    "boolean/and/exact-one/h3/decision.json",
+    "boolean/and/exact-one/h3/exact.json",
+    "boolean/and/exact-one/h3/uniform-2.json",
+    "boolean/and/exact-one/h3/uniform-3.json",
+    "boolean/and/exact-one/h3/uniform-4.json",
+    "boolean/and/exact-one/h3/uniform-5.json",
+    "boolean/and/exact-one/h3/uniform-6.json",
+    "boolean/and/exact-one/h3/uniform-7.json",
+    "boolean/and/exact-one/h3/uniform-8.json",
+    "boolean/and/exact-one/h4/uniform-2.json",
+    "boolean/and/nae/h1/anchored-decision.json",
+    "boolean/and/nae/h1/anchored-exact.json",
+    "boolean/and/nae/h1/raw-decision.json",
+    "boolean/and/nae/h1/raw-exact.json",
+    "boolean/and/nae/h1/raw-uniform-1.json",
+    "boolean/and/nae/h1/raw-uniform-2.json",
+    "boolean/and/nae/h2/anchored-decision.json",
+    "boolean/and/nae/h2/anchored-exact.json",
+    "boolean/and/nae/h2/anchored-uniform-2.json",
+    "boolean/and/nae/h2/raw-decision.json",
+    "boolean/and/nae/h2/raw-exact.json",
+    "boolean/and/nae/h2/raw-uniform-1.json",
+    "boolean/and/nae/h2/raw-uniform-2.json",
+    "boolean/and/nae/h2/raw-uniform-3.json",
+    "boolean/and/nae/h2/raw-uniform-4.json",
+    "boolean/and/nae/h3/anchored-decision.json",
+    "boolean/and/nae/h3/anchored-exact.json",
+    "boolean/and/nae/h3/anchored-uniform-2.json",
+    "boolean/and/nae/h3/anchored-uniform-3.json",
+    "boolean/and/nae/h3/anchored-uniform-4.json",
+    "boolean/and/nae/h3/raw-decision.json",
+    "boolean/and/nae/h3/raw-exact.json",
+    "boolean/and/nae/h3/raw-uniform-1.json",
+    "boolean/and/nae/h3/raw-uniform-2.json",
+    "boolean/and/nae/h3/raw-uniform-3.json",
+    "boolean/and/nae/h3/raw-uniform-4.json",
+    "boolean/and/nae/h3/raw-uniform-5.json",
+    "boolean/and/nae/h3/raw-uniform-6.json",
+    "boolean/and/nae/h3/raw-uniform-7.json",
+    "boolean/and/nae/h3/raw-uniform-8.json",
+    "boolean/and/nae-projection/h0/decision.json",
+    "boolean/and/nae-projection/h0/exact.json",
+    "boolean/and/nae-projection/h1/decision.json",
+    "boolean/and/nae-projection/h1/exact.json",
+    "boolean/and/nae-projection/h2/decision.json",
+    "boolean/and/nae-projection/h2/exact.json",
+    "boolean/and/nae-projection/h3/decision.json",
+    "boolean/and/nae-projection/h3/exact.json",
+    "boolean/bounds/or-exact-one-all-helpers.json",
+    "boolean/bounds/or-nae-all-helpers.json",
+    "boolean/bounds/or4-all-helpers.json",
+    "boolean/bounds/or4-h0-below-four.json",
+    "boolean/bounds/or4-h1-below-four.json",
+    "boolean/bounds/or4-h2-below-four.json",
+    "boolean/bounds/xor-exact-one-all-helpers.json",
+    "boolean/bounds/xor-nae-all-helpers.json",
+    "boolean/crosschecks/gurobi-or-exact-one.json",
+    "boolean/crosschecks/gurobi-or-nae-division.json",
+    "boolean/crosschecks/gurobi-or4-division.json",
+    "boolean/crosschecks/gurobi-xor-nae-exact.json",
+    "boolean/or/exact-one/h0/decision.json",
+    "boolean/or/exact-one/h0/exact.json",
+    "boolean/or/exact-one/h1/decision.json",
+    "boolean/or/exact-one/h1/exact.json",
+    "boolean/or/exact-one/h1/uniform-2.json",
+    "boolean/or/exact-one/h2/decision.json",
+    "boolean/or/exact-one/h2/exact.json",
+    "boolean/or/exact-one/h2/uniform-2.json",
+    "boolean/or/exact-one/h2/uniform-3.json",
+    "boolean/or/exact-one/h2/uniform-4.json",
+    "boolean/or/exact-one/h3/decision.json",
+    "boolean/or/exact-one/h3/exact.json",
+    "boolean/or/exact-one/h3/uniform-2.json",
+    "boolean/or/exact-one/h3/uniform-3.json",
+    "boolean/or/exact-one/h3/uniform-4.json",
+    "boolean/or/exact-one/h3/uniform-5.json",
+    "boolean/or/exact-one/h3/uniform-6.json",
+    "boolean/or/exact-one/h3/uniform-7.json",
+    "boolean/or/exact-one/h3/uniform-8.json",
+    "boolean/or/exact-one/h4/uniform-2.json",
+    "boolean/or/nae/h1/anchored-decision.json",
+    "boolean/or/nae/h1/anchored-exact.json",
+    "boolean/or/nae/h1/raw-decision.json",
+    "boolean/or/nae/h1/raw-exact.json",
+    "boolean/or/nae/h1/raw-uniform-1.json",
+    "boolean/or/nae/h1/raw-uniform-2.json",
+    "boolean/or/nae/h2/anchored-decision.json",
+    "boolean/or/nae/h2/anchored-exact.json",
+    "boolean/or/nae/h2/anchored-uniform-2.json",
+    "boolean/or/nae/h2/raw-decision.json",
+    "boolean/or/nae/h2/raw-exact.json",
+    "boolean/or/nae/h2/raw-uniform-1.json",
+    "boolean/or/nae/h2/raw-uniform-2.json",
+    "boolean/or/nae/h2/raw-uniform-3.json",
+    "boolean/or/nae/h2/raw-uniform-4.json",
+    "boolean/or/nae/h3/anchored-decision.json",
+    "boolean/or/nae/h3/anchored-exact.json",
+    "boolean/or/nae/h3/anchored-uniform-2.json",
+    "boolean/or/nae/h3/anchored-uniform-3.json",
+    "boolean/or/nae/h3/anchored-uniform-4.json",
+    "boolean/or/nae/h3/raw-decision.json",
+    "boolean/or/nae/h3/raw-exact.json",
+    "boolean/or/nae/h3/raw-uniform-1.json",
+    "boolean/or/nae/h3/raw-uniform-2.json",
+    "boolean/or/nae/h3/raw-uniform-3.json",
+    "boolean/or/nae/h3/raw-uniform-4.json",
+    "boolean/or/nae/h3/raw-uniform-5.json",
+    "boolean/or/nae/h3/raw-uniform-6.json",
+    "boolean/or/nae/h3/raw-uniform-7.json",
+    "boolean/or/nae/h3/raw-uniform-8.json",
+    "boolean/or/nae-projection/h0/decision.json",
+    "boolean/or/nae-projection/h0/exact.json",
+    "boolean/or/nae-projection/h1/decision.json",
+    "boolean/or/nae-projection/h1/exact.json",
+    "boolean/or/nae-projection/h2/decision.json",
+    "boolean/or/nae-projection/h2/exact.json",
+    "boolean/or/nae-projection/h3/decision.json",
+    "boolean/or/nae-projection/h3/exact.json",
+    "boolean/or4/cnf/decision.json",
+    "boolean/or4/cnf/exact.json",
+    "boolean/or4/cnf/uniform-2.json",
+    "boolean/xor/exact-one/h0/decision.json",
+    "boolean/xor/exact-one/h0/exact.json",
+    "boolean/xor/exact-one/h1/decision.json",
+    "boolean/xor/exact-one/h1/exact.json",
+    "boolean/xor/exact-one/h1/uniform-2.json",
+    "boolean/xor/exact-one/h2/decision.json",
+    "boolean/xor/exact-one/h2/exact.json",
+    "boolean/xor/exact-one/h2/uniform-2.json",
+    "boolean/xor/exact-one/h2/uniform-3.json",
+    "boolean/xor/exact-one/h2/uniform-4.json",
+    "boolean/xor/exact-one/h3/decision.json",
+    "boolean/xor/exact-one/h3/exact.json",
+    "boolean/xor/exact-one/h3/uniform-2.json",
+    "boolean/xor/exact-one/h3/uniform-3.json",
+    "boolean/xor/exact-one/h3/uniform-4.json",
+    "boolean/xor/exact-one/h3/uniform-5.json",
+    "boolean/xor/exact-one/h3/uniform-6.json",
+    "boolean/xor/exact-one/h3/uniform-7.json",
+    "boolean/xor/exact-one/h3/uniform-8.json",
+    "boolean/xor/exact-one/h4/uniform-2.json",
+    "boolean/xor/nae/h1/anchored-decision.json",
+    "boolean/xor/nae/h1/anchored-exact.json",
+    "boolean/xor/nae/h1/raw-decision.json",
+    "boolean/xor/nae/h1/raw-exact.json",
+    "boolean/xor/nae/h1/raw-uniform-1.json",
+    "boolean/xor/nae/h1/raw-uniform-2.json",
+    "boolean/xor/nae/h2/anchored-decision.json",
+    "boolean/xor/nae/h2/anchored-exact.json",
+    "boolean/xor/nae/h2/anchored-uniform-2.json",
+    "boolean/xor/nae/h2/raw-decision.json",
+    "boolean/xor/nae/h2/raw-exact.json",
+    "boolean/xor/nae/h2/raw-uniform-1.json",
+    "boolean/xor/nae/h2/raw-uniform-2.json",
+    "boolean/xor/nae/h2/raw-uniform-3.json",
+    "boolean/xor/nae/h2/raw-uniform-4.json",
+    "boolean/xor/nae/h3/anchored-decision.json",
+    "boolean/xor/nae/h3/anchored-exact.json",
+    "boolean/xor/nae/h3/anchored-uniform-2.json",
+    "boolean/xor/nae/h3/anchored-uniform-3.json",
+    "boolean/xor/nae/h3/anchored-uniform-4.json",
+    "boolean/xor/nae/h3/raw-decision.json",
+    "boolean/xor/nae/h3/raw-exact.json",
+    "boolean/xor/nae/h3/raw-uniform-1.json",
+    "boolean/xor/nae/h3/raw-uniform-2.json",
+    "boolean/xor/nae/h3/raw-uniform-3.json",
+    "boolean/xor/nae/h3/raw-uniform-4.json",
+    "boolean/xor/nae/h3/raw-uniform-5.json",
+    "boolean/xor/nae/h3/raw-uniform-6.json",
+    "boolean/xor/nae/h3/raw-uniform-7.json",
+    "boolean/xor/nae/h3/raw-uniform-8.json",
+    "boolean/xor/nae/h4/anchored-uniform-2.json",
+    "boolean/xor/nae-projection/h0/decision.json",
+    "boolean/xor/nae-projection/h0/exact.json",
+    "boolean/xor/nae-projection/h1/decision.json",
+    "boolean/xor/nae-projection/h1/exact.json",
+    "boolean/xor/nae-projection/h2/decision.json",
+    "boolean/xor/nae-projection/h2/exact.json",
+    "boolean/xor/nae-projection/h3/decision.json",
+    "boolean/xor/nae-projection/h3/exact.json",
+    "circuits/full_adder/l29-n6.json",
+    "circuits/full_adder/l29-n7.json",
+    "circuits/full_adder/m9-n6.json",
+    "circuits/full_adder/m9-n7.json",
+    "circuits/half_adder/l15-n4.json",
+    "circuits/half_adder/l15-n5.json",
+    "circuits/half_adder/m5-n4.json",
+    "circuits/half_adder/m5-n5.json",
+    "or3_exact_no_aux.json",
+    "or3_exact_one_aux.json",
+    "or3_uniform2.json",
+    "or3_uniform2_gurobi.json",
+    "or4_decision.json",
+    "or4_decision_gurobi.json",
+    "or4_exact.json",
+    "or4_gurobi.json",
+    "or4_no_aux.json",
+    "or4_uniform2_one_aux.json",
+    "or_gate.json",
+    "xor_gate.json"
+  ],
+  "full_grid_global_optimality": false
+}

@@ -1,0 +1,191 @@
+{
+    "successful":  true,
+    "production_admission":  false,
+    "lean":  "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "scope":  "Universal uniquely functional fresh blocks, arbitrary existing raw CNF framing, both ordinary witness inverses, exact/factor-two counts, additive parameters and widths; absolute-index heterogeneous sequential programs; existing joint full-adder atom and signed/aliased six-clause half-adder semantics/costs. No half-adder lower bound, concrete production word/circuit-log refinement, machine runtime or whole-grid optimality.",
+    "audited_declarations":  {
+                                 "NPFormal.Research.FreshBlocks.Block":  [
+                                                                             "propext",
+                                                                             "Quot.sound"
+                                                                         ],
+                                 "NPFormal.Research.FreshBlocks.read":  [
+                                                                            "propext",
+                                                                            "Quot.sound"
+                                                                        ],
+                                 "NPFormal.Research.FreshBlocks.extend":  [
+                                                                              "propext",
+                                                                              "Quot.sound"
+                                                                          ],
+                                 "NPFormal.Research.FreshBlocks.read_extend":  [
+                                                                                   "propext",
+                                                                                   "Quot.sound"
+                                                                               ],
+                                 "NPFormal.Research.FreshBlocks.extend_satisfies":  [
+                                                                                        "propext",
+                                                                                        "Quot.sound"
+                                                                                    ],
+                                 "NPFormal.Research.FreshBlocks.extend_read":  [
+                                                                                   "propext",
+                                                                                   "Quot.sound"
+                                                                               ],
+                                 "NPFormal.Research.FreshBlocks.lift":  [
+
+                                                                        ],
+                                 "NPFormal.Research.FreshBlocks.frame":  [
+                                                                             "propext",
+                                                                             "Quot.sound"
+                                                                         ],
+                                 "NPFormal.Research.FreshBlocks.frame_semantics":  [
+                                                                                       "propext",
+                                                                                       "Quot.sound"
+                                                                                   ],
+                                 "NPFormal.Research.FreshBlocks.witnesses":  [
+                                                                                 "propext",
+                                                                                 "Quot.sound"
+                                                                             ],
+                                 "NPFormal.Research.FreshBlocks.ordinaryWitnesses":  [
+                                                                                         "propext",
+                                                                                         "Quot.sound"
+                                                                                     ],
+                                 "NPFormal.Research.FreshBlocks.strictWitnesses":  [
+                                                                                       "propext",
+                                                                                       "Classical.choice",
+                                                                                       "Quot.sound"
+                                                                                   ],
+                                 "NPFormal.Research.FreshBlocks.count_eq":  [
+                                                                                "propext",
+                                                                                "Classical.choice",
+                                                                                "Quot.sound"
+                                                                            ],
+                                 "NPFormal.Research.FreshBlocks.strict_count_eq":  [
+                                                                                       "propext",
+                                                                                       "Classical.choice",
+                                                                                       "Quot.sound"
+                                                                                   ],
+                                 "NPFormal.Research.FreshBlocks.parameters":  [
+                                                                                  "propext",
+                                                                                  "Quot.sound"
+                                                                              ],
+                                 "NPFormal.Research.FreshBlocks.width":  [
+                                                                             "propext",
+                                                                             "Quot.sound"
+                                                                         ],
+                                 "NPFormal.Research.FreshBlocks.fullAdder":  [
+                                                                                 "propext",
+                                                                                 "Quot.sound"
+                                                                             ],
+                                 "NPFormal.Research.FreshBlocks.empty":  [
+                                                                             "propext",
+                                                                             "Quot.sound"
+                                                                         ],
+                                 "NPFormal.Research.FreshBlocks.Program":  [
+                                                                               "propext",
+                                                                               "Quot.sound"
+                                                                           ],
+                                 "NPFormal.Research.FreshBlocks.Program.rows":  [
+                                                                                    "propext",
+                                                                                    "Quot.sound"
+                                                                                ],
+                                 "NPFormal.Research.FreshBlocks.Program.witnesses":  [
+                                                                                         "propext",
+                                                                                         "Quot.sound"
+                                                                                     ],
+                                 "NPFormal.Research.FreshBlocks.Program.ordinaryWitnesses":  [
+                                                                                                 "propext",
+                                                                                                 "Quot.sound"
+                                                                                             ],
+                                 "NPFormal.Research.FreshBlocks.Program.count_eq":  [
+                                                                                        "propext",
+                                                                                        "Classical.choice",
+                                                                                        "Quot.sound"
+                                                                                    ],
+                                 "NPFormal.Research.FreshBlocks.Program.clauseCost":  [
+                                                                                          "propext",
+                                                                                          "Quot.sound"
+                                                                                      ],
+                                 "NPFormal.Research.FreshBlocks.Program.occurrenceCost":  [
+                                                                                              "propext",
+                                                                                              "Quot.sound"
+                                                                                          ],
+                                 "NPFormal.Research.FreshBlocks.Program.parameters":  [
+                                                                                          "propext",
+                                                                                          "Quot.sound"
+                                                                                      ],
+                                 "NPFormal.Research.FreshBlocks.Program.source_le_target":  [
+                                                                                                "propext",
+                                                                                                "Quot.sound"
+                                                                                            ],
+                                 "NPFormal.Research.FreshBlocks.Program.Bounded":  [
+                                                                                       "propext",
+                                                                                       "Quot.sound"
+                                                                                   ],
+                                 "NPFormal.Research.FreshBlocks.Program.width":  [
+                                                                                     "propext",
+                                                                                     "Quot.sound"
+                                                                                 ],
+                                 "NPFormal.Research.FreshBlocks.signedInput":  [
+
+                                                                               ],
+                                 "NPFormal.Research.FreshBlocks.helper":  [
+
+                                                                          ],
+                                 "NPFormal.Research.FreshBlocks.signedInput_eval":  [
+                                                                                        "propext",
+                                                                                        "Quot.sound"
+                                                                                    ],
+                                 "NPFormal.Research.FreshBlocks.helper_eval":  [
+                                                                                   "propext",
+                                                                                   "Quot.sound"
+                                                                               ],
+                                 "NPFormal.Research.FreshBlocks.HalfAdder.values":  [
+
+                                                                                    ],
+                                 "NPFormal.Research.FreshBlocks.HalfAdder.rows":  [
+                                                                                      "propext"
+                                                                                  ],
+                                 "NPFormal.Research.FreshBlocks.HalfAdder.ext_two":  [
+                                                                                         "propext",
+                                                                                         "Quot.sound"
+                                                                                     ],
+                                 "NPFormal.Research.FreshBlocks.HalfAdder.values_iff":  [
+                                                                                            "propext",
+                                                                                            "Quot.sound"
+                                                                                        ],
+                                 "NPFormal.Research.FreshBlocks.HalfAdder.semantics":  [
+                                                                                           "propext",
+                                                                                           "Quot.sound"
+                                                                                       ],
+                                 "NPFormal.Research.FreshBlocks.HalfAdder.block":  [
+                                                                                       "propext",
+                                                                                       "Quot.sound"
+                                                                                   ],
+                                 "NPFormal.Research.FreshBlocks.HalfAdder.parameters":  [
+                                                                                            "propext",
+                                                                                            "Quot.sound"
+                                                                                        ],
+                                 "NPFormal.Research.FreshBlocks.HalfAdder.arithmetic":  [
+                                                                                            "propext"
+                                                                                        ]
+                             },
+    "axiom_log":  "\u0027NPFormal.Research.FreshBlocks.Block\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.read\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.extend\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.read_extend\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.extend_satisfies\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.extend_read\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.lift\u0027 does not depend on any axioms\n\u0027NPFormal.Research.FreshBlocks.frame\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.frame_semantics\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.witnesses\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.ordinaryWitnesses\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.strictWitnesses\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.count_eq\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.strict_count_eq\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.parameters\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.width\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.fullAdder\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.empty\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.Program\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.Program.rows\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.Program.witnesses\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.Program.ordinaryWitnesses\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.Program.count_eq\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.Program.clauseCost\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.Program.occurrenceCost\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.Program.parameters\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.Program.source_le_target\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.Program.Bounded\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.Program.width\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.signedInput\u0027 does not depend on any axioms\n\u0027NPFormal.Research.FreshBlocks.helper\u0027 does not depend on any axioms\n\u0027NPFormal.Research.FreshBlocks.signedInput_eval\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.helper_eval\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.HalfAdder.values\u0027 does not depend on any axioms\n\u0027NPFormal.Research.FreshBlocks.HalfAdder.rows\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.FreshBlocks.HalfAdder.ext_two\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.HalfAdder.values_iff\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.HalfAdder.semantics\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.HalfAdder.block\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.HalfAdder.parameters\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.FreshBlocks.HalfAdder.arithmetic\u0027 depends on axioms: [propext]\n",
+    "memory":  {
+                   "kind":  "Windows Job Object commit limit",
+                   "hard_bytes":  1000000000
+               },
+    "peak_job_commit_bytes":  898613248,
+    "elapsed_seconds":  5.584518800023943,
+    "archived":  true,
+    "current_production_dependency":  false,
+    "archival_note":  "Historical successful standalone audit. Sources and certificates were promoted, extended and independently checked in the canonical NPFormal library. Duplicate staging files were removed after their hashes were verified; original evidence and conclusions are retained here. This receipt adds no separate production coverage.",
+    "superseded_by":  "np/formal/verification.json",
+    "historical_source_hashes":  {
+                                     "np/research/arithmetic_frontend/FreshBlocks.lean":  "9c8f332123a767a09390f2e61d55cfe21b388ff76a3633d5616c5964a85925a2",
+                                     "np/research/arithmetic_frontend/verify_blocks.py":  "fa69cbc83ab826241db58407f42bb8b64dc58ee7cc1a9e37705d8b425728eb11",
+                                     "np/research/arithmetic_frontend/FRESH_BLOCKS.md":  "ca109b40e271ef6056bbbe8d65db50d6dc0f9b6a3dc597dbe8ff0042614a5f80",
+                                     "np/formal/verification.json":  "4d4e008c9aa5deada09f37c78e21719c7793dc03208689ea79a0b22ff17e19e2"
+                                 },
+    "source_files_removed":  [
+                                 "np/research/arithmetic_frontend/FreshBlocks.lean",
+                                 "np/research/arithmetic_frontend/verify_blocks.py"
+                             ]
+}

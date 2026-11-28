@@ -1,0 +1,11 @@
+# Half-adder bounds: promoted to the canonical library
+
+The former staged source, exporter, generated modules and certificate copies have been removed after their hashes were checked. The [122-declaration, 46-module receipt](verification.json) is explicitly historical; it preserves the successful audit, four certificate replays, original hashes and removed-file inventory. Its recorded peak was 972,267,520 bytes under a one-billion-byte cap. It adds no separate coverage to the canonical atlas.
+
+The maintained proof is [HalfAdderBounds](../../../formal/NPFormal/HalfAdderBounds.lean), using [HalfAdderCell](../../../formal/NPFormal/HalfAdderCell.lean) and [FunctionalBlocks](../../../formal/NPFormal/FunctionalBlocks.lean). Generated proof data now lives under `np/formal/NPFormal/HalfAdder`; the sole four canonical certificates are under `np/results/optimality/circuits/half_adder`. The reusable exporter is [formal/catalogue_export.py](../../../formal/catalogue_export.py), used by [export_half_adder.py](../../../formal/export_half_adder.py).
+
+For four distinct retained ports A,B,S,T with A+B=S+2T and arbitrary raw CNF of width at most three, the minimum-variable Pareto points are (4,6,16) for decision/exact and (5,6,16) for strict positive multiplicity at least two, attained at factor two. M/L minima apply at these minimum dimensions. The exact form dominates the strict reference, which remains outside the primitive registry. Larger-helper M/L tradeoffs, other widths/codecs, contextual aliases and whole-word optima are separate.
+
+Both ordinary witness maps, counts four/eight, parameters and raw-row completeness are proved. The generic signed/aliased construction and its native emitter now have independent complete small-model fixtures. The six-clause construction is established prior art, P108; no construction novelty is claimed. Comparison with earlier formal minimum proofs remains pending.
+
+[Current contracts and evidence](../../../ARITHMETIC_CIRCUITS.md). [Canonical audit](../../../formal/verification.json). Reproduce from the repository root with `python np/formal/verify.py`. Concrete word/comparator/mixed-row refinement remains open; this does not certify the whole k=50 grid.

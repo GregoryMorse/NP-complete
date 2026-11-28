@@ -1,0 +1,90 @@
+{
+  "snapshot": "2026-10-27",
+  "python": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "source_parameters": {
+    "n": 6,
+    "m": 2,
+    "nnz": 9,
+    "b_A": 3,
+    "b_rhs": 4,
+    "integer_payload_bits": 44,
+    "signed": true,
+    "representation": "dense",
+    "witness_bits": 6
+  },
+  "target_parameters": {
+    "n": 161,
+    "m": 526,
+    "k": 3,
+    "k_bound": null,
+    "L": 1385,
+    "variable_id_bits": 8,
+    "witness_bits": 161
+  },
+  "runs": [
+    {
+      "check_every": null,
+      "models": 15,
+      "seconds": 0.09094479994382709,
+      "stats": {
+        "nodes": 61,
+        "decisions": 30,
+        "boolean_conflicts": 16,
+        "structural_calls": 0,
+        "reasons": 0,
+        "learned_clauses": 0,
+        "structural_conflicts": 0
+      }
+    },
+    {
+      "check_every": 1,
+      "models": 15,
+      "seconds": 0.0722828001016751,
+      "stats": {
+        "nodes": 39,
+        "decisions": 19,
+        "boolean_conflicts": 5,
+        "structural_calls": 39,
+        "reasons": 29,
+        "learned_clauses": 17,
+        "structural_conflicts": 0
+      }
+    },
+    {
+      "check_every": 8,
+      "models": 15,
+      "seconds": 0.0785494000883773,
+      "stats": {
+        "nodes": 49,
+        "decisions": 24,
+        "boolean_conflicts": 10,
+        "structural_calls": 7,
+        "reasons": 8,
+        "learned_clauses": 8,
+        "structural_conflicts": 0
+      }
+    },
+    {
+      "check_every": 32,
+      "models": 15,
+      "seconds": 0.08936040010303259,
+      "stats": {
+        "nodes": 61,
+        "decisions": 30,
+        "boolean_conflicts": 16,
+        "structural_calls": 2,
+        "reasons": 0,
+        "learned_clauses": 0,
+        "structural_conflicts": 0
+      }
+    }
+  ],
+  "scope": "One tiny fixed count instance, one timing run per schedule; no general speedup or competition claim.",
+  "sha256": {
+    "classic.py": "3e9110fb067e2915c0fcceb2f32dab37251ef2848e053150d2270bbacc7c54f9",
+    "linear_transfer.py": "81fc7ad0d6bb82ee5aa0116a263fecb4be84c54555e672e24f78e993c26e9350",
+    "structural.py": "2a8ddb6f0124d75e2b5a73e16d214cc8ae1932d8193eb9d1db7d07c794ced251",
+    "tools/benchmark_linear.py": "6f4c6875b9e66050571f2d95d2b47cf4fee030cf833be7f3012034bb60fe80c8"
+  }
+}

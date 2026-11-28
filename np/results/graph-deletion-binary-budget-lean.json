@@ -1,0 +1,3152 @@
+{
+  "successful": true,
+  "audited_declarations": {
+    "NPFormal.DeletionBinaryAdder.sumBit": [],
+    "NPFormal.DeletionBinaryAdder.carryBit": [],
+    "NPFormal.DeletionBinaryAdder.sum_cell": [
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryAdder.carry_cell": [
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryAdder.emitCarry": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryAdder.Digit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryAdder.digit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryAdder.pads": [],
+    "NPFormal.DeletionBinaryAdder.padded": [],
+    "NPFormal.DeletionBinaryAdder.pad_length": [
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryAdder.pads_first": [
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryAdder.pads_second": [
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryAdder.padded_value": [
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryAdder.pure": [
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryAdder.pure_length": [
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryAdder.pure_value": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryAdder.pure_next": [
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryAdder.unused_carry": [
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryAdder.read_tail": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryAdder.read_head": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryAdder.ripple": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryAdder.ripple_width": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryTree.Word": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryTree.Word.value": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryTree.Word.lift": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryTree.lift_value": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryTree.zeroWord": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryTree.leaf": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryTree.leaf_value": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryTree.width_monotone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryTree.Combined": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryTree.merge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryTree.aggregate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryTree.massSum": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryTree.lift_aggregate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryTree.lift_mass": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryTree.Level": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryTree.level": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryTree.Counter": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryTree.reduce": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryTree.seeds": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryTree.seed_mass": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryTree.leaf_aggregate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryTree.compile": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryTree.mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryTree.sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionClauseLogic.tautology": [
+      "propext"
+    ],
+    "NPFormal.DeletionClauseLogic.clean": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionClauseLogic.normalizeRow": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionClauseLogic.normalize": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionClauseLogic.clean_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionClauseLogic.tautology_truth": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionClauseLogic.clean_truth": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionClauseLogic.normalized_truth": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryBudget.value_snoc": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryBudget.encode_ofFn": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryBudget.boundRows": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryBudget.bound_rows_truth": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryBudget.comparison": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryBudget.comparison_truth": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryBudget.compile": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryBudget.initial_valid": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryBudget.valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryBudget.output": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryBudget.witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryBudget.attachedScript": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryBudget.attached": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryBudget.attached_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryBudget.attachedWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBinaryBudget.minimum_sum_register": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBlockerOptimum.Supports": [],
+    "NPFormal.DeletionBlockerOptimum.Antichain": [],
+    "NPFormal.DeletionBlockerOptimum.clauses": [],
+    "NPFormal.DeletionBlockerOptimum.accepts": [],
+    "NPFormal.DeletionBlockerOptimum.clause_semantics": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBlockerOptimum.mask": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBlockerOptimum.absent_good": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBlockerOptimum.rejected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBlockerOptimum.rejectingRow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBlockerOptimum.required": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBlockerOptimum.rejection_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBlockerOptimum.rejection_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBlockerOptimum.weighted_subset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBlockerOptimum.size_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionComparatorOptimum.stretch": [],
+    "NPFormal.DeletionComparatorOptimum.stretch_old": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionComparatorOptimum.stretch_high": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionComparatorOptimum.stretch_subset": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionComparatorOptimum.stretch_injective": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionComparatorOptimum.stretch_simple": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionComparatorOptimum.stretch_nonempty": [
+      "propext"
+    ],
+    "NPFormal.DeletionComparatorOptimum.stretch_antichain": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionComparatorOptimum.supports": [],
+    "NPFormal.DeletionComparatorOptimum.nonempty": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionComparatorOptimum.append_last_support": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionComparatorOptimum.certified": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionComparatorOptimum.borrow_rows": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionComparatorOptimum.clause_tape": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionComparatorOptimum.minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "replay": {
+    "profiles": 194,
+    "large_profiles": 94,
+    "comparator_profiles": 127,
+    "minimal_rejections": 321,
+    "raw_graph_fixtures": 6,
+    "round_trips": 4684,
+    "complete_target_censuses": 18,
+    "checks": [
+      {
+        "n": 1,
+        "bound": 0,
+        "width_three": false,
+        "parameters": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "round_trips": 1,
+        "complete_target": true,
+        "fixture": "budget"
+      },
+      {
+        "n": 1,
+        "bound": 0,
+        "width_three": true,
+        "parameters": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "round_trips": 1,
+        "complete_target": true,
+        "fixture": "budget"
+      },
+      {
+        "n": 1,
+        "bound": 1,
+        "width_three": false,
+        "parameters": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "round_trips": 2,
+        "complete_target": true,
+        "fixture": "budget"
+      },
+      {
+        "n": 1,
+        "bound": 1,
+        "width_three": true,
+        "parameters": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "round_trips": 2,
+        "complete_target": true,
+        "fixture": "budget"
+      },
+      {
+        "n": 2,
+        "bound": 0,
+        "width_three": false,
+        "parameters": [
+          5,
+          10,
+          22,
+          3
+        ],
+        "round_trips": 1,
+        "complete_target": true,
+        "fixture": "budget"
+      },
+      {
+        "n": 2,
+        "bound": 0,
+        "width_three": true,
+        "parameters": [
+          5,
+          10,
+          22,
+          3
+        ],
+        "round_trips": 1,
+        "complete_target": true,
+        "fixture": "budget"
+      },
+      {
+        "n": 2,
+        "bound": 1,
+        "width_three": false,
+        "parameters": [
+          5,
+          9,
+          21,
+          3
+        ],
+        "round_trips": 3,
+        "complete_target": true,
+        "fixture": "budget"
+      },
+      {
+        "n": 2,
+        "bound": 1,
+        "width_three": true,
+        "parameters": [
+          5,
+          9,
+          21,
+          3
+        ],
+        "round_trips": 3,
+        "complete_target": true,
+        "fixture": "budget"
+      },
+      {
+        "n": 2,
+        "bound": 2,
+        "width_three": false,
+        "parameters": [
+          5,
+          9,
+          22,
+          3
+        ],
+        "round_trips": 4,
+        "complete_target": true,
+        "fixture": "budget"
+      },
+      {
+        "n": 2,
+        "bound": 2,
+        "width_three": true,
+        "parameters": [
+          5,
+          9,
+          22,
+          3
+        ],
+        "round_trips": 4,
+        "complete_target": true,
+        "fixture": "budget"
+      },
+      {
+        "n": 3,
+        "bound": 0,
+        "width_three": false,
+        "parameters": [
+          9,
+          21,
+          53,
+          3
+        ],
+        "round_trips": 1,
+        "complete_target": true,
+        "fixture": "budget"
+      },
+      {
+        "n": 3,
+        "bound": 0,
+        "width_three": true,
+        "parameters": [
+          9,
+          21,
+          53,
+          3
+        ],
+        "round_trips": 1,
+        "complete_target": true,
+        "fixture": "budget"
+      },
+      {
+        "n": 3,
+        "bound": 1,
+        "width_three": false,
+        "parameters": [
+          9,
+          20,
+          52,
+          3
+        ],
+        "round_trips": 4,
+        "complete_target": true,
+        "fixture": "budget"
+      },
+      {
+        "n": 3,
+        "bound": 1,
+        "width_three": true,
+        "parameters": [
+          9,
+          20,
+          52,
+          3
+        ],
+        "round_trips": 4,
+        "complete_target": true,
+        "fixture": "budget"
+      },
+      {
+        "n": 3,
+        "bound": 2,
+        "width_three": false,
+        "parameters": [
+          9,
+          20,
+          53,
+          3
+        ],
+        "round_trips": 7,
+        "complete_target": true,
+        "fixture": "budget"
+      },
+      {
+        "n": 3,
+        "bound": 2,
+        "width_three": true,
+        "parameters": [
+          9,
+          20,
+          53,
+          3
+        ],
+        "round_trips": 7,
+        "complete_target": true,
+        "fixture": "budget"
+      },
+      {
+        "n": 3,
+        "bound": 3,
+        "width_three": false,
+        "parameters": [
+          9,
+          19,
+          51,
+          3
+        ],
+        "round_trips": 8,
+        "complete_target": true,
+        "fixture": "budget"
+      },
+      {
+        "n": 3,
+        "bound": 3,
+        "width_three": true,
+        "parameters": [
+          9,
+          19,
+          51,
+          3
+        ],
+        "round_trips": 8,
+        "complete_target": true,
+        "fixture": "budget"
+      },
+      {
+        "n": 4,
+        "bound": 0,
+        "width_three": false,
+        "parameters": [
+          16,
+          42,
+          106,
+          3
+        ],
+        "round_trips": 1,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 4,
+        "bound": 0,
+        "width_three": true,
+        "parameters": [
+          16,
+          42,
+          106,
+          3
+        ],
+        "round_trips": 1,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 4,
+        "bound": 1,
+        "width_three": false,
+        "parameters": [
+          16,
+          41,
+          105,
+          3
+        ],
+        "round_trips": 5,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 4,
+        "bound": 1,
+        "width_three": true,
+        "parameters": [
+          16,
+          41,
+          105,
+          3
+        ],
+        "round_trips": 5,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 4,
+        "bound": 2,
+        "width_three": false,
+        "parameters": [
+          16,
+          41,
+          106,
+          3
+        ],
+        "round_trips": 11,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 4,
+        "bound": 2,
+        "width_three": true,
+        "parameters": [
+          16,
+          41,
+          106,
+          3
+        ],
+        "round_trips": 11,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 4,
+        "bound": 3,
+        "width_three": false,
+        "parameters": [
+          16,
+          40,
+          104,
+          3
+        ],
+        "round_trips": 15,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 4,
+        "bound": 3,
+        "width_three": true,
+        "parameters": [
+          16,
+          40,
+          104,
+          3
+        ],
+        "round_trips": 15,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 4,
+        "bound": 4,
+        "width_three": false,
+        "parameters": [
+          16,
+          41,
+          107,
+          3
+        ],
+        "round_trips": 16,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 4,
+        "bound": 4,
+        "width_three": true,
+        "parameters": [
+          16,
+          41,
+          107,
+          3
+        ],
+        "round_trips": 16,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 5,
+        "bound": 0,
+        "width_three": false,
+        "parameters": [
+          22,
+          60,
+          156,
+          3
+        ],
+        "round_trips": 1,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 5,
+        "bound": 0,
+        "width_three": true,
+        "parameters": [
+          22,
+          60,
+          156,
+          3
+        ],
+        "round_trips": 1,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 5,
+        "bound": 1,
+        "width_three": false,
+        "parameters": [
+          22,
+          59,
+          155,
+          3
+        ],
+        "round_trips": 6,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 5,
+        "bound": 1,
+        "width_three": true,
+        "parameters": [
+          22,
+          59,
+          155,
+          3
+        ],
+        "round_trips": 6,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 5,
+        "bound": 2,
+        "width_three": false,
+        "parameters": [
+          22,
+          59,
+          156,
+          3
+        ],
+        "round_trips": 16,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 5,
+        "bound": 2,
+        "width_three": true,
+        "parameters": [
+          22,
+          59,
+          156,
+          3
+        ],
+        "round_trips": 16,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 5,
+        "bound": 3,
+        "width_three": false,
+        "parameters": [
+          22,
+          58,
+          154,
+          3
+        ],
+        "round_trips": 26,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 5,
+        "bound": 3,
+        "width_three": true,
+        "parameters": [
+          22,
+          58,
+          154,
+          3
+        ],
+        "round_trips": 26,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 5,
+        "bound": 4,
+        "width_three": false,
+        "parameters": [
+          22,
+          59,
+          157,
+          3
+        ],
+        "round_trips": 31,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 5,
+        "bound": 4,
+        "width_three": true,
+        "parameters": [
+          22,
+          59,
+          157,
+          3
+        ],
+        "round_trips": 31,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 5,
+        "bound": 5,
+        "width_three": false,
+        "parameters": [
+          22,
+          58,
+          155,
+          3
+        ],
+        "round_trips": 32,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 5,
+        "bound": 5,
+        "width_three": true,
+        "parameters": [
+          22,
+          58,
+          155,
+          3
+        ],
+        "round_trips": 32,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 6,
+        "bound": 0,
+        "width_three": false,
+        "parameters": [
+          28,
+          77,
+          201,
+          3
+        ],
+        "round_trips": 1,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 6,
+        "bound": 0,
+        "width_three": true,
+        "parameters": [
+          28,
+          77,
+          201,
+          3
+        ],
+        "round_trips": 1,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 6,
+        "bound": 1,
+        "width_three": false,
+        "parameters": [
+          28,
+          76,
+          200,
+          3
+        ],
+        "round_trips": 7,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 6,
+        "bound": 1,
+        "width_three": true,
+        "parameters": [
+          28,
+          76,
+          200,
+          3
+        ],
+        "round_trips": 7,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 6,
+        "bound": 2,
+        "width_three": false,
+        "parameters": [
+          28,
+          76,
+          201,
+          3
+        ],
+        "round_trips": 22,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 6,
+        "bound": 2,
+        "width_three": true,
+        "parameters": [
+          28,
+          76,
+          201,
+          3
+        ],
+        "round_trips": 22,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 6,
+        "bound": 3,
+        "width_three": false,
+        "parameters": [
+          28,
+          75,
+          199,
+          3
+        ],
+        "round_trips": 42,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 6,
+        "bound": 3,
+        "width_three": true,
+        "parameters": [
+          28,
+          75,
+          199,
+          3
+        ],
+        "round_trips": 42,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 6,
+        "bound": 4,
+        "width_three": false,
+        "parameters": [
+          28,
+          76,
+          202,
+          3
+        ],
+        "round_trips": 57,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 6,
+        "bound": 4,
+        "width_three": true,
+        "parameters": [
+          28,
+          76,
+          202,
+          3
+        ],
+        "round_trips": 57,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 6,
+        "bound": 5,
+        "width_three": false,
+        "parameters": [
+          28,
+          75,
+          200,
+          3
+        ],
+        "round_trips": 63,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 6,
+        "bound": 5,
+        "width_three": true,
+        "parameters": [
+          28,
+          75,
+          200,
+          3
+        ],
+        "round_trips": 63,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 6,
+        "bound": 6,
+        "width_three": false,
+        "parameters": [
+          28,
+          75,
+          201,
+          3
+        ],
+        "round_trips": 64,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 6,
+        "bound": 6,
+        "width_three": true,
+        "parameters": [
+          28,
+          75,
+          201,
+          3
+        ],
+        "round_trips": 64,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 7,
+        "bound": 0,
+        "width_three": false,
+        "parameters": [
+          32,
+          88,
+          232,
+          3
+        ],
+        "round_trips": 1,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 7,
+        "bound": 0,
+        "width_three": true,
+        "parameters": [
+          32,
+          88,
+          232,
+          3
+        ],
+        "round_trips": 1,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 7,
+        "bound": 1,
+        "width_three": false,
+        "parameters": [
+          32,
+          87,
+          231,
+          3
+        ],
+        "round_trips": 8,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 7,
+        "bound": 1,
+        "width_three": true,
+        "parameters": [
+          32,
+          87,
+          231,
+          3
+        ],
+        "round_trips": 8,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 7,
+        "bound": 2,
+        "width_three": false,
+        "parameters": [
+          32,
+          87,
+          232,
+          3
+        ],
+        "round_trips": 29,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 7,
+        "bound": 2,
+        "width_three": true,
+        "parameters": [
+          32,
+          87,
+          232,
+          3
+        ],
+        "round_trips": 29,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 7,
+        "bound": 3,
+        "width_three": false,
+        "parameters": [
+          32,
+          86,
+          230,
+          3
+        ],
+        "round_trips": 64,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 7,
+        "bound": 3,
+        "width_three": true,
+        "parameters": [
+          32,
+          86,
+          230,
+          3
+        ],
+        "round_trips": 64,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 7,
+        "bound": 4,
+        "width_three": false,
+        "parameters": [
+          32,
+          87,
+          233,
+          3
+        ],
+        "round_trips": 99,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 7,
+        "bound": 4,
+        "width_three": true,
+        "parameters": [
+          32,
+          87,
+          233,
+          3
+        ],
+        "round_trips": 99,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 7,
+        "bound": 5,
+        "width_three": false,
+        "parameters": [
+          32,
+          86,
+          231,
+          3
+        ],
+        "round_trips": 120,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 7,
+        "bound": 5,
+        "width_three": true,
+        "parameters": [
+          32,
+          86,
+          231,
+          3
+        ],
+        "round_trips": 120,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 7,
+        "bound": 6,
+        "width_three": false,
+        "parameters": [
+          32,
+          86,
+          232,
+          3
+        ],
+        "round_trips": 127,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 7,
+        "bound": 6,
+        "width_three": true,
+        "parameters": [
+          32,
+          86,
+          232,
+          3
+        ],
+        "round_trips": 127,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 7,
+        "bound": 7,
+        "width_three": false,
+        "parameters": [
+          32,
+          85,
+          229,
+          3
+        ],
+        "round_trips": 128,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 7,
+        "bound": 7,
+        "width_three": true,
+        "parameters": [
+          32,
+          85,
+          229,
+          3
+        ],
+        "round_trips": 128,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 8,
+        "bound": 0,
+        "width_three": false,
+        "parameters": [
+          43,
+          122,
+          318,
+          3
+        ],
+        "round_trips": 1,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 8,
+        "bound": 0,
+        "width_three": true,
+        "parameters": [
+          43,
+          122,
+          318,
+          3
+        ],
+        "round_trips": 1,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 8,
+        "bound": 1,
+        "width_three": false,
+        "parameters": [
+          43,
+          121,
+          317,
+          3
+        ],
+        "round_trips": 9,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 8,
+        "bound": 1,
+        "width_three": true,
+        "parameters": [
+          43,
+          121,
+          317,
+          3
+        ],
+        "round_trips": 9,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 8,
+        "bound": 2,
+        "width_three": false,
+        "parameters": [
+          43,
+          121,
+          318,
+          3
+        ],
+        "round_trips": 37,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 8,
+        "bound": 2,
+        "width_three": true,
+        "parameters": [
+          43,
+          121,
+          318,
+          3
+        ],
+        "round_trips": 37,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 8,
+        "bound": 3,
+        "width_three": false,
+        "parameters": [
+          43,
+          120,
+          316,
+          3
+        ],
+        "round_trips": 93,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 8,
+        "bound": 3,
+        "width_three": true,
+        "parameters": [
+          43,
+          120,
+          316,
+          3
+        ],
+        "round_trips": 93,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 8,
+        "bound": 4,
+        "width_three": false,
+        "parameters": [
+          43,
+          121,
+          319,
+          3
+        ],
+        "round_trips": 163,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 8,
+        "bound": 4,
+        "width_three": true,
+        "parameters": [
+          43,
+          121,
+          319,
+          3
+        ],
+        "round_trips": 163,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 8,
+        "bound": 5,
+        "width_three": false,
+        "parameters": [
+          43,
+          120,
+          317,
+          3
+        ],
+        "round_trips": 219,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 8,
+        "bound": 5,
+        "width_three": true,
+        "parameters": [
+          43,
+          120,
+          317,
+          3
+        ],
+        "round_trips": 219,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 8,
+        "bound": 6,
+        "width_three": false,
+        "parameters": [
+          43,
+          120,
+          318,
+          3
+        ],
+        "round_trips": 247,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 8,
+        "bound": 6,
+        "width_three": true,
+        "parameters": [
+          43,
+          120,
+          318,
+          3
+        ],
+        "round_trips": 247,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 8,
+        "bound": 7,
+        "width_three": false,
+        "parameters": [
+          43,
+          119,
+          315,
+          3
+        ],
+        "round_trips": 255,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 8,
+        "bound": 7,
+        "width_three": true,
+        "parameters": [
+          43,
+          119,
+          315,
+          3
+        ],
+        "round_trips": 255,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 8,
+        "bound": 8,
+        "width_three": false,
+        "parameters": [
+          43,
+          121,
+          320,
+          3
+        ],
+        "round_trips": 256,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 8,
+        "bound": 8,
+        "width_three": true,
+        "parameters": [
+          43,
+          121,
+          320,
+          3
+        ],
+        "round_trips": 256,
+        "complete_target": false,
+        "fixture": "budget"
+      },
+      {
+        "n": 9,
+        "bound": 0,
+        "width_three": false,
+        "parameters": [
+          51,
+          147,
+          387,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 9,
+        "bound": 0,
+        "width_three": true,
+        "parameters": [
+          51,
+          147,
+          387,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 9,
+        "bound": 4,
+        "width_three": false,
+        "parameters": [
+          51,
+          146,
+          388,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 9,
+        "bound": 4,
+        "width_three": true,
+        "parameters": [
+          51,
+          146,
+          388,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 9,
+        "bound": 8,
+        "width_three": false,
+        "parameters": [
+          51,
+          146,
+          389,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 9,
+        "bound": 8,
+        "width_three": true,
+        "parameters": [
+          51,
+          146,
+          389,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 9,
+        "bound": 9,
+        "width_three": false,
+        "parameters": [
+          51,
+          145,
+          387,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 9,
+        "bound": 9,
+        "width_three": true,
+        "parameters": [
+          51,
+          145,
+          387,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 15,
+        "bound": 0,
+        "width_three": false,
+        "parameters": [
+          87,
+          251,
+          667,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 15,
+        "bound": 0,
+        "width_three": true,
+        "parameters": [
+          87,
+          251,
+          667,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 15,
+        "bound": 7,
+        "width_three": false,
+        "parameters": [
+          87,
+          248,
+          664,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 15,
+        "bound": 7,
+        "width_three": true,
+        "parameters": [
+          87,
+          248,
+          664,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 15,
+        "bound": 14,
+        "width_three": false,
+        "parameters": [
+          87,
+          248,
+          667,
+          4
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 15,
+        "bound": 14,
+        "width_three": true,
+        "parameters": [
+          88,
+          251,
+          673,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 15,
+        "bound": 15,
+        "width_three": false,
+        "parameters": [
+          87,
+          247,
+          663,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 15,
+        "bound": 15,
+        "width_three": true,
+        "parameters": [
+          87,
+          247,
+          663,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 16,
+        "bound": 0,
+        "width_three": false,
+        "parameters": [
+          102,
+          298,
+          786,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 16,
+        "bound": 0,
+        "width_three": true,
+        "parameters": [
+          102,
+          298,
+          786,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 16,
+        "bound": 8,
+        "width_three": false,
+        "parameters": [
+          102,
+          297,
+          788,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 16,
+        "bound": 8,
+        "width_three": true,
+        "parameters": [
+          102,
+          297,
+          788,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 16,
+        "bound": 15,
+        "width_three": false,
+        "parameters": [
+          102,
+          294,
+          782,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 16,
+        "bound": 15,
+        "width_three": true,
+        "parameters": [
+          102,
+          294,
+          782,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 16,
+        "bound": 16,
+        "width_three": false,
+        "parameters": [
+          102,
+          297,
+          789,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 16,
+        "bound": 16,
+        "width_three": true,
+        "parameters": [
+          102,
+          297,
+          789,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 17,
+        "bound": 0,
+        "width_three": false,
+        "parameters": [
+          112,
+          330,
+          874,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 17,
+        "bound": 0,
+        "width_three": true,
+        "parameters": [
+          112,
+          330,
+          874,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 17,
+        "bound": 8,
+        "width_three": false,
+        "parameters": [
+          112,
+          329,
+          876,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 17,
+        "bound": 8,
+        "width_three": true,
+        "parameters": [
+          112,
+          329,
+          876,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 17,
+        "bound": 16,
+        "width_three": false,
+        "parameters": [
+          112,
+          329,
+          877,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 17,
+        "bound": 16,
+        "width_three": true,
+        "parameters": [
+          112,
+          329,
+          877,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 17,
+        "bound": 17,
+        "width_three": false,
+        "parameters": [
+          112,
+          328,
+          875,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 17,
+        "bound": 17,
+        "width_three": true,
+        "parameters": [
+          112,
+          328,
+          875,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 31,
+        "bound": 0,
+        "width_three": false,
+        "parameters": [
+          206,
+          606,
+          1614,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 31,
+        "bound": 0,
+        "width_three": true,
+        "parameters": [
+          206,
+          606,
+          1614,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 31,
+        "bound": 15,
+        "width_three": false,
+        "parameters": [
+          206,
+          602,
+          1610,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 31,
+        "bound": 15,
+        "width_three": true,
+        "parameters": [
+          206,
+          602,
+          1610,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 31,
+        "bound": 30,
+        "width_three": false,
+        "parameters": [
+          206,
+          602,
+          1614,
+          5
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 31,
+        "bound": 30,
+        "width_three": true,
+        "parameters": [
+          208,
+          608,
+          1626,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 31,
+        "bound": 31,
+        "width_three": false,
+        "parameters": [
+          206,
+          601,
+          1609,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 31,
+        "bound": 31,
+        "width_three": true,
+        "parameters": [
+          206,
+          601,
+          1609,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 32,
+        "bound": 0,
+        "width_three": false,
+        "parameters": [
+          225,
+          666,
+          1766,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 32,
+        "bound": 0,
+        "width_three": true,
+        "parameters": [
+          225,
+          666,
+          1766,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 32,
+        "bound": 16,
+        "width_three": false,
+        "parameters": [
+          225,
+          665,
+          1769,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 32,
+        "bound": 16,
+        "width_three": true,
+        "parameters": [
+          225,
+          665,
+          1769,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 32,
+        "bound": 31,
+        "width_three": false,
+        "parameters": [
+          225,
+          661,
+          1761,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 32,
+        "bound": 31,
+        "width_three": true,
+        "parameters": [
+          225,
+          661,
+          1761,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 32,
+        "bound": 32,
+        "width_three": false,
+        "parameters": [
+          225,
+          665,
+          1770,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 32,
+        "bound": 32,
+        "width_three": true,
+        "parameters": [
+          225,
+          665,
+          1770,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 33,
+        "bound": 0,
+        "width_three": false,
+        "parameters": [
+          237,
+          705,
+          1873,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 33,
+        "bound": 0,
+        "width_three": true,
+        "parameters": [
+          237,
+          705,
+          1873,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 33,
+        "bound": 16,
+        "width_three": false,
+        "parameters": [
+          237,
+          704,
+          1876,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 33,
+        "bound": 16,
+        "width_three": true,
+        "parameters": [
+          237,
+          704,
+          1876,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 33,
+        "bound": 32,
+        "width_three": false,
+        "parameters": [
+          237,
+          704,
+          1877,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 33,
+        "bound": 32,
+        "width_three": true,
+        "parameters": [
+          237,
+          704,
+          1877,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 33,
+        "bound": 33,
+        "width_three": false,
+        "parameters": [
+          237,
+          703,
+          1875,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 33,
+        "bound": 33,
+        "width_three": true,
+        "parameters": [
+          237,
+          703,
+          1875,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 63,
+        "bound": 0,
+        "width_three": false,
+        "parameters": [
+          453,
+          1345,
+          3585,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 63,
+        "bound": 0,
+        "width_three": true,
+        "parameters": [
+          453,
+          1345,
+          3585,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 63,
+        "bound": 31,
+        "width_three": false,
+        "parameters": [
+          453,
+          1340,
+          3580,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 63,
+        "bound": 31,
+        "width_three": true,
+        "parameters": [
+          453,
+          1340,
+          3580,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 63,
+        "bound": 62,
+        "width_three": false,
+        "parameters": [
+          453,
+          1340,
+          3585,
+          6
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 63,
+        "bound": 62,
+        "width_three": true,
+        "parameters": [
+          456,
+          1349,
+          3603,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 63,
+        "bound": 63,
+        "width_three": false,
+        "parameters": [
+          453,
+          1339,
+          3579,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 63,
+        "bound": 63,
+        "width_three": true,
+        "parameters": [
+          453,
+          1339,
+          3579,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 64,
+        "bound": 0,
+        "width_three": false,
+        "parameters": [
+          476,
+          1418,
+          3770,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 64,
+        "bound": 0,
+        "width_three": true,
+        "parameters": [
+          476,
+          1418,
+          3770,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 64,
+        "bound": 32,
+        "width_three": false,
+        "parameters": [
+          476,
+          1417,
+          3774,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 64,
+        "bound": 32,
+        "width_three": true,
+        "parameters": [
+          476,
+          1417,
+          3774,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 64,
+        "bound": 63,
+        "width_three": false,
+        "parameters": [
+          476,
+          1412,
+          3764,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 64,
+        "bound": 63,
+        "width_three": true,
+        "parameters": [
+          476,
+          1412,
+          3764,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 64,
+        "bound": 64,
+        "width_three": false,
+        "parameters": [
+          476,
+          1417,
+          3775,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 64,
+        "bound": 64,
+        "width_three": true,
+        "parameters": [
+          476,
+          1417,
+          3775,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 65,
+        "bound": 0,
+        "width_three": false,
+        "parameters": [
+          490,
+          1464,
+          3896,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 65,
+        "bound": 0,
+        "width_three": true,
+        "parameters": [
+          490,
+          1464,
+          3896,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 65,
+        "bound": 32,
+        "width_three": false,
+        "parameters": [
+          490,
+          1463,
+          3900,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 65,
+        "bound": 32,
+        "width_three": true,
+        "parameters": [
+          490,
+          1463,
+          3900,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 65,
+        "bound": 64,
+        "width_three": false,
+        "parameters": [
+          490,
+          1463,
+          3901,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 65,
+        "bound": 64,
+        "width_three": true,
+        "parameters": [
+          490,
+          1463,
+          3901,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 65,
+        "bound": 65,
+        "width_three": false,
+        "parameters": [
+          490,
+          1462,
+          3899,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 65,
+        "bound": 65,
+        "width_three": true,
+        "parameters": [
+          490,
+          1462,
+          3899,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 100,
+        "bound": 0,
+        "width_three": false,
+        "parameters": [
+          760,
+          2270,
+          6046,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 100,
+        "bound": 0,
+        "width_three": true,
+        "parameters": [
+          760,
+          2270,
+          6046,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 100,
+        "bound": 50,
+        "width_three": false,
+        "parameters": [
+          760,
+          2267,
+          6050,
+          4
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 100,
+        "bound": 50,
+        "width_three": true,
+        "parameters": [
+          761,
+          2270,
+          6056,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 100,
+        "bound": 99,
+        "width_three": false,
+        "parameters": [
+          760,
+          2266,
+          6048,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 100,
+        "bound": 99,
+        "width_three": true,
+        "parameters": [
+          760,
+          2266,
+          6048,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 100,
+        "bound": 100,
+        "width_three": false,
+        "parameters": [
+          760,
+          2267,
+          6053,
+          4
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 100,
+        "bound": 100,
+        "width_three": true,
+        "parameters": [
+          762,
+          2273,
+          6065,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "large_budget"
+      },
+      {
+        "n": 17,
+        "bound": 14,
+        "width_three": false,
+        "parameters": [
+          112,
+          327,
+          874,
+          4
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "wide_comparison"
+      },
+      {
+        "n": 17,
+        "bound": 14,
+        "width_three": true,
+        "parameters": [
+          113,
+          330,
+          880,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "wide_comparison"
+      },
+      {
+        "n": 32,
+        "bound": 30,
+        "width_three": false,
+        "parameters": [
+          225,
+          662,
+          1766,
+          5
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "wide_comparison"
+      },
+      {
+        "n": 32,
+        "bound": 30,
+        "width_three": true,
+        "parameters": [
+          227,
+          668,
+          1778,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "wide_comparison"
+      },
+      {
+        "n": 65,
+        "bound": 62,
+        "width_three": false,
+        "parameters": [
+          490,
+          1459,
+          3896,
+          6
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "wide_comparison"
+      },
+      {
+        "n": 65,
+        "bound": 62,
+        "width_three": true,
+        "parameters": [
+          493,
+          1468,
+          3914,
+          3
+        ],
+        "round_trips": 0,
+        "complete_target": false,
+        "fixture": "wide_comparison"
+      },
+      {
+        "n": 5,
+        "bound": 2,
+        "width_three": false,
+        "parameters": [
+          22,
+          60,
+          158,
+          3
+        ],
+        "round_trips": 9,
+        "complete_target": false,
+        "fixture": "slack_fan"
+      },
+      {
+        "n": 5,
+        "bound": 2,
+        "width_three": true,
+        "parameters": [
+          22,
+          60,
+          158,
+          3
+        ],
+        "round_trips": 9,
+        "complete_target": false,
+        "fixture": "slack_fan"
+      },
+      {
+        "n": 4,
+        "bound": 2,
+        "width_three": false,
+        "parameters": [
+          16,
+          42,
+          108,
+          3
+        ],
+        "round_trips": 7,
+        "complete_target": false,
+        "fixture": "slack_bidirected"
+      },
+      {
+        "n": 4,
+        "bound": 2,
+        "width_three": true,
+        "parameters": [
+          16,
+          42,
+          108,
+          3
+        ],
+        "round_trips": 7,
+        "complete_target": false,
+        "fixture": "slack_bidirected"
+      },
+      {
+        "n": 4,
+        "bound": 1,
+        "width_three": false,
+        "parameters": [
+          16,
+          42,
+          109,
+          4
+        ],
+        "round_trips": 4,
+        "complete_target": false,
+        "fixture": "forest_cycle"
+      },
+      {
+        "n": 4,
+        "bound": 1,
+        "width_three": true,
+        "parameters": [
+          17,
+          45,
+          115,
+          3
+        ],
+        "round_trips": 4,
+        "complete_target": false,
+        "fixture": "forest_cycle"
+      },
+      {
+        "n": 4,
+        "bound": 2,
+        "width_three": false,
+        "parameters": [
+          16,
+          42,
+          110,
+          4
+        ],
+        "round_trips": 10,
+        "complete_target": false,
+        "fixture": "directed_v_cycle"
+      },
+      {
+        "n": 4,
+        "bound": 2,
+        "width_three": true,
+        "parameters": [
+          17,
+          45,
+          116,
+          3
+        ],
+        "round_trips": 10,
+        "complete_target": false,
+        "fixture": "directed_v_cycle"
+      },
+      {
+        "n": 4,
+        "bound": 1,
+        "width_three": false,
+        "parameters": [
+          16,
+          42,
+          109,
+          4
+        ],
+        "round_trips": 4,
+        "complete_target": false,
+        "fixture": "directed_a_cycle"
+      },
+      {
+        "n": 4,
+        "bound": 1,
+        "width_three": true,
+        "parameters": [
+          17,
+          45,
+          115,
+          3
+        ],
+        "round_trips": 4,
+        "complete_target": false,
+        "fixture": "directed_a_cycle"
+      },
+      {
+        "n": 5,
+        "bound": 1,
+        "width_three": false,
+        "parameters": [
+          22,
+          60,
+          160,
+          5
+        ],
+        "round_trips": 5,
+        "complete_target": false,
+        "fixture": "odd_cycle"
+      },
+      {
+        "n": 5,
+        "bound": 1,
+        "width_three": true,
+        "parameters": [
+          24,
+          66,
+          172,
+          3
+        ],
+        "round_trips": 5,
+        "complete_target": false,
+        "fixture": "odd_cycle"
+      }
+    ]
+  },
+  "sha256": {
+    "research/graph_deletion/TightCoverBudget.lean": "97cb8fa54071219a510af7a9a056a18400cae43dcb5cbec907f883f4526805ba",
+    "research/graph_deletion/DeletionCliqueBudget.lean": "e10c7d62ae7cce7d1505d103c69ff16972fdea2ca5b49674ea43cc7788acc1fd",
+    "research/graph_deletion/TightCoverCNF.lean": "0231c32555fa491f674bed2697e0029628e3918bd33b1a1fd8ef30d2efe0fe7a",
+    "research/graph_deletion/DeletionDirectBudget.lean": "d7313b66b783bb5c85c9437262d37cf30db48ff3bc72261f7fdb9f0060408e93",
+    "research/graph_deletion/DeletionLogic.lean": "2fead5ae7d8c820e4bb0a514461762bfb95f41b5aa052892af747def83445b82",
+    "research/graph_deletion/DeletionUnaryBudget.lean": "77f52e2b362acf5a4c0ac542fc06b7fad1ce283e58affdb74345ddda245678a9",
+    "research/graph_deletion/DeletionBudgetAttach.lean": "4211a3f9455133df830924b5951e17c2079adc09303716b573d55d9ab5819651",
+    "research/graph_deletion/DeletionBinaryAdder.lean": "47d9db030ef6dfd87bee5c6863b78512785a341e4812b43cec04057a6be06362",
+    "research/graph_deletion/DeletionBinaryTree.lean": "f3d195865bd89856403c041f3a430e6f5d0a686e0dc0dbb90a4729e9fd942535",
+    "research/graph_deletion/DeletionClauseLogic.lean": "ce4b99b7679e126a3da647f66cab983680d671d654ac609bd098a8400d65e349",
+    "research/graph_deletion/DeletionBinaryBudget.lean": "3c2363b82277b115b4b6e5f3bc19c318f6894813b3bec1a9a2c7c0e1ad6be300",
+    "research/graph_deletion/DeletionBlockerOptimum.lean": "5d6b5608e1f022cde6f485a09f8e9381044000212d974752e27c591bc5f26121",
+    "research/graph_deletion/DeletionComparatorOptimum.lean": "d3a0376311c3d9b4370f5a2c98d1581f1ef66f91fb81d1baa1e7c402046ca364",
+    "formal/verification.json": "66404e7224bce3359faeea9e53dce61c0ad83ee52e883d9a215dbb19e337a308",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "research/graph_deletion/lean_replay.py": "673253cc92800ae3e324dd74bded7192800049f437a29b2474a137aa11977317",
+    "optimality/memory.py": "7b6e2379566e9dce19063bbb9a7e48e5203dd50707c1c573b333cf5033fb09de",
+    "research/graph_deletion/verify_binary_budget_cnf.py": "1dda645fd4f04ad1caa93495e9c5a73e0426836af14e8fd2a1bdfedbb6d6968a",
+    "research/graph_deletion/verify_budget_cnf.py": "50dae3a5b1cdfab41ba25951f7d63d218c95398fd1423e8b1d6dd4d37e4371db",
+    "research/graph_deletion/verify_tight_cnf.py": "92651a76c6eb37dee10761fe7709a265a95311ab3b696ddf0b66a30ff563a880",
+    "research/graph_deletion/check_tight_cover.py": "bb5e12831a6828209aa4c4c1de8e294fa68e76adb73597b40cd4cc39953489c4",
+    "model.py": "22a1bf4f8749270ecd1e7ffa60c4f3c3143f3b035d186043485dbe1c5af506c1",
+    "circuits.py": "bed3d1003320e59c5be20038c641386bdae5080e7e80873a9a52c72d480b443b",
+    "encodings/cardinality.py": "c6cd076869620297dd50921ad1e5809c4a04972c49a3a93186fa65e3779927d9",
+    "encodings/logic.py": "ca5528b2614c7cdc8dfb25f8188d44f56505e0353cc138158241e33dbe0a2d03",
+    "encodings/binary_domains.py": "06998583c8cecba1512bea76a4d81417c1cf5e62974ff4f0632a6489893c9cbb",
+    "encodings/deletion_cnf.py": "5d8207a743531208e428cfef50514b3f6484877f285d82aca851857d194ae518",
+    "transforms/deletions.py": "d1af19dc9c456f6b8799c5d74e119d0bded95253ed35f07bf326e77e089bffc8",
+    "encodings/deletion_layout.py": "b848c9c426d470ac6bf1db5b29cbbd0a19bd79c8628456fa6f18abafc33b83a6",
+    "graphs.py": "a7f7c58d90fc79f593c0b955821f1b6ecdccfcf3901dc57b4d1b9755ff6bccf6",
+    "families/deletion_views.py": "b1e5b55a9a741201a641bf585e538a89ef073028d0618efcb9ced65312e43823",
+    "families/deletions.py": "32a92c29b7134579c2c01453d804b72fdc166e8cc2594ffc753b999e56d0bf2a",
+    "families/independent_sets.py": "a1552ae1d587f9e086bfdf299c9039bafe17c8c4bc5d5f58c48afd66aa3438f9"
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1140000000
+  },
+  "peak_job_commit_bytes": 972443648
+}

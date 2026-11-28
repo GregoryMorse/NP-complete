@@ -1,0 +1,75 @@
+"""Truthful optimality scope for every selected ordered pair and primitive."""
+from collections import defaultdict
+import json
+from pathlib import Path
+from np.registry import registry
+from np.routing import route_registry
+
+
+def manifest():
+    data = registry()
+    selected = data['frontier']['implemented_problem_ids']
+    if len(selected) != len(set(selected)):
+        raise ValueError('duplicate selected problem IDs')
+    from .proof_reuse import formal_components
+    formal = formal_components(data)
+    proofs_by_primitive = defaultdict(list)
+    for component in formal['components']:
+        if component['evidence'] == 'kernel_checked_component':
+            for identifier in component.get('primitive_consumers', []):
+                proofs_by_primitive[identifier].append(component['id'])
+    primitives = []
+    for entry in data['implementations']:
+        components = []
+        if entry['function'] == 'cnf_to_3cnf':
+            parsimonious = entry.get('options', {}).get('parsimonious', True)
+            components = ['or4_exact.json' if parsimonious else 'or4_decision.json']
+        if entry['function'] in ('sat_to_exact_one','cnf_to_directed_cycle','cnf_to_undirected_cycle'):
+            components += ['boolean/or/exact-one/h3/exact.json']
+        if entry['function']=='sat_to_nae':
+            normalized=entry.get('options',{}).get('normalized',True)
+            components += ['boolean/or/nae/h1/anchored-exact.json' if normalized
+                           else 'boolean/or/nae/h1/raw-uniform-2.json']
+        if entry['function']=='circuit_to_cnf':
+            components += ['and_gate.json','or_gate.json','xor_gate.json']
+        primitives.append(dict(id=entry['id'], source=entry['source'], target=entry['target'],
+                               counting=entry['counting'], global_optimality='not_proven',
+                               local_component_certificates=components,
+                               lean_scoped_components=proofs_by_primitive.get(entry['id'], []),
+                               component_scope='Local Boolean interface kernels only; neither whole reduction nor Hamiltonian graph size is certified by these components. Shared NAE reference phase contributes one global factor, not one per gate.' if components else None))
+    routes_by_cell = defaultdict(list)
+    exact_ids = {route for group in ('numeric_route_semantics', 'graph_route_semantics', 'csp_route_semantics',
+                                    'subset_route_semantics', 'subset_destination_route_semantics','exact_cover_route_semantics',
+                                    'graph_map_route_semantics')
+                 for route in formal.get(group, {}).get('exact_routes', [])}
+    if exact_ids:
+        for route in route_registry()['routes']:
+            if route['id'] in exact_ids:
+                routes_by_cell[route['source'], route['target']].append(route['id'])
+    cells = [dict(source=source, target=target,
+                  decision_global_optimality='not_proven',
+                  exact_global_optimality='not_proven',
+                  uniform_division_global_optimality='not_proven')
+             for source in selected for target in selected]
+    for cell in cells:
+        verified_routes = routes_by_cell.get((cell['source'], cell['target']))
+        if verified_routes:
+            cell['lean_verified_exact_routes'] = verified_routes
+    program_path=Path(__file__).resolve().parents[1]/'results/optimality/boolean/index.json'
+    program=json.loads(program_path.read_text(encoding='utf-8')) if program_path.exists() else None
+    return dict(schema_version=1, shared_formal_components=formal, selected_problems=selected, problem_count=len(selected),
+                ordered_cells=len(cells), globally_proven_cells=0,
+                interpretation='Unproved is not a claim of suboptimality or existence under each raw count contract. Normalized variants remain separately named.',
+                cells=cells, primitives=primitives,
+                proof_directory='results/optimality',
+                local_boolean_program=(dict(profiles=len(program['profiles']),
+                    status_counts=program['status_counts'],reused_proofs=program['reused_proofs'],
+                    index='results/optimality/boolean/index.json') if program else None),
+                expansion_priority='Audit templates, exact lower bounds and composition arguments before further square expansion.')
+
+
+def write_manifest():
+    import json
+    path = Path(__file__).resolve().parents[1] / 'optimality_atlas.json'
+    path.write_text(json.dumps(manifest(), indent=2) + '\n', encoding='utf-8')
+    return path

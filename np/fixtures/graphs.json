@@ -1,0 +1,3388 @@
+{
+  "schema_version": 1,
+  "family": "graphs",
+  "cases": [
+    {
+      "id": "vertex-cover/nontrivial",
+      "problem": "vertex-cover",
+      "instance": {
+        "model": "VertexSubset",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 1,
+          "kind": "vertex-cover"
+        }
+      },
+      "expected_count": 2,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "independent-set/nontrivial",
+      "problem": "independent-set",
+      "instance": {
+        "model": "VertexSubset",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 1,
+          "kind": "independent-set"
+        }
+      },
+      "expected_count": 2,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "clique/nontrivial",
+      "problem": "clique",
+      "instance": {
+        "model": "VertexSubset",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 1,
+          "kind": "clique"
+        }
+      },
+      "expected_count": 3,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "directed-hamiltonian-cycle/nontrivial",
+      "problem": "directed-hamiltonian-cycle",
+      "instance": {
+        "model": "Graph",
+        "fields": {
+          "nvertices": 2,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "directed": true
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "undirected-hamiltonian-cycle/nontrivial",
+      "problem": "undirected-hamiltonian-cycle",
+      "instance": {
+        "model": "Graph",
+        "fields": {
+          "nvertices": 3,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "directed": false
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "tsp/nontrivial",
+      "problem": "tsp",
+      "instance": {
+        "model": "TSP",
+        "fields": {
+          "weights": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          "budget": 3,
+          "bit_width": 1,
+          "budget_bits": 2
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "graph-coloring/nontrivial",
+      "problem": "graph-coloring",
+      "instance": {
+        "model": "Coloring",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "colors": 3,
+          "fixed": [],
+          "kind": "graph-coloring"
+        }
+      },
+      "expected_count": 6,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "3-coloring/nontrivial",
+      "problem": "3-coloring",
+      "instance": {
+        "model": "Coloring",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "colors": 3,
+          "fixed": [],
+          "kind": "3-coloring"
+        }
+      },
+      "expected_count": 6,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "normalized-graph-coloring/nontrivial",
+      "problem": "normalized-graph-coloring",
+      "instance": {
+        "model": "Coloring",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "colors": 3,
+          "fixed": [],
+          "kind": "normalized-graph-coloring"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "normalized-3-coloring/nontrivial",
+      "problem": "normalized-3-coloring",
+      "instance": {
+        "model": "Coloring",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "colors": 3,
+          "fixed": [],
+          "kind": "normalized-3-coloring"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "max-cut/nontrivial",
+      "problem": "max-cut",
+      "instance": {
+        "model": "MaxCut",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 1
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "directed-hamiltonian-path/nontrivial",
+      "problem": "directed-hamiltonian-path",
+      "instance": {
+        "model": "HamiltonianPath",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "directed": true
+            }
+          }
+        }
+      },
+      "expected_count": 2,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "undirected-hamiltonian-path/nontrivial",
+      "problem": "undirected-hamiltonian-path",
+      "instance": {
+        "model": "HamiltonianPath",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "directed": false
+            }
+          }
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "st-directed-hamiltonian-path/nontrivial",
+      "problem": "st-directed-hamiltonian-path",
+      "instance": {
+        "model": "STPath",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "start": 0,
+          "end": 1
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "steiner-tree/nontrivial",
+      "problem": "steiner-tree",
+      "instance": {
+        "model": "SteinerTree",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "weights": [
+            1,
+            1,
+            1
+          ],
+          "terminals": [
+            0,
+            2
+          ],
+          "budget": 2,
+          "weight_bits": 1,
+          "budget_bits": 2
+        }
+      },
+      "expected_count": 4,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "dominating-set/nontrivial",
+      "problem": "dominating-set",
+      "instance": {
+        "model": "DominatingSet",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 1
+        }
+      },
+      "expected_count": 2,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "vertex-cover/positive-minimal",
+      "problem": "vertex-cover",
+      "instance": {
+        "model": "VertexSubset",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 0,
+          "kind": "vertex-cover"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "independent-set/positive-minimal",
+      "problem": "independent-set",
+      "instance": {
+        "model": "VertexSubset",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 0,
+          "kind": "independent-set"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "clique/positive-minimal",
+      "problem": "clique",
+      "instance": {
+        "model": "VertexSubset",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 0,
+          "kind": "clique"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "directed-hamiltonian-cycle/positive-minimal",
+      "problem": "directed-hamiltonian-cycle",
+      "instance": {
+        "model": "Graph",
+        "fields": {
+          "nvertices": 2,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "directed": true
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "undirected-hamiltonian-cycle/positive-minimal",
+      "problem": "undirected-hamiltonian-cycle",
+      "instance": {
+        "model": "Graph",
+        "fields": {
+          "nvertices": 3,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "directed": false
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "tsp/positive-minimal",
+      "problem": "tsp",
+      "instance": {
+        "model": "TSP",
+        "fields": {
+          "weights": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          "budget": 3,
+          "bit_width": 1,
+          "budget_bits": 2
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "graph-coloring/positive-minimal",
+      "problem": "graph-coloring",
+      "instance": {
+        "model": "Coloring",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "colors": 3,
+          "fixed": [],
+          "kind": "graph-coloring"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "3-coloring/positive-minimal",
+      "problem": "3-coloring",
+      "instance": {
+        "model": "Coloring",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "colors": 3,
+          "fixed": [],
+          "kind": "3-coloring"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "normalized-graph-coloring/positive-minimal",
+      "problem": "normalized-graph-coloring",
+      "instance": {
+        "model": "Coloring",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "colors": 3,
+          "fixed": [],
+          "kind": "normalized-graph-coloring"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "normalized-3-coloring/positive-minimal",
+      "problem": "normalized-3-coloring",
+      "instance": {
+        "model": "Coloring",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "colors": 3,
+          "fixed": [],
+          "kind": "normalized-3-coloring"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "max-cut/positive-minimal",
+      "problem": "max-cut",
+      "instance": {
+        "model": "MaxCut",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 0
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "directed-hamiltonian-path/positive-minimal",
+      "problem": "directed-hamiltonian-path",
+      "instance": {
+        "model": "HamiltonianPath",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": true
+            }
+          }
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "undirected-hamiltonian-path/positive-minimal",
+      "problem": "undirected-hamiltonian-path",
+      "instance": {
+        "model": "HamiltonianPath",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          }
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "st-directed-hamiltonian-path/positive-minimal",
+      "problem": "st-directed-hamiltonian-path",
+      "instance": {
+        "model": "STPath",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "start": 0,
+          "end": 0
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "steiner-tree/positive-minimal",
+      "problem": "steiner-tree",
+      "instance": {
+        "model": "SteinerTree",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "weights": [],
+          "terminals": [],
+          "budget": 0,
+          "weight_bits": 1,
+          "budget_bits": 1
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "dominating-set/positive-minimal",
+      "problem": "dominating-set",
+      "instance": {
+        "model": "DominatingSet",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 0
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "vertex-cover/negative-minimal",
+      "problem": "vertex-cover",
+      "instance": {
+        "model": "VertexSubset",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": -1,
+          "kind": "vertex-cover"
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "independent-set/negative-minimal",
+      "problem": "independent-set",
+      "instance": {
+        "model": "VertexSubset",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 1,
+          "kind": "independent-set"
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "clique/negative-minimal",
+      "problem": "clique",
+      "instance": {
+        "model": "VertexSubset",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 1,
+          "kind": "clique"
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "directed-hamiltonian-cycle/negative-minimal",
+      "problem": "directed-hamiltonian-cycle",
+      "instance": {
+        "model": "Graph",
+        "fields": {
+          "nvertices": 0,
+          "edges": [],
+          "directed": true
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "undirected-hamiltonian-cycle/negative-minimal",
+      "problem": "undirected-hamiltonian-cycle",
+      "instance": {
+        "model": "Graph",
+        "fields": {
+          "nvertices": 0,
+          "edges": [],
+          "directed": false
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "tsp/negative-minimal",
+      "problem": "tsp",
+      "instance": {
+        "model": "TSP",
+        "fields": {
+          "weights": [],
+          "budget": 0,
+          "bit_width": 1,
+          "budget_bits": 1
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "graph-coloring/negative-minimal",
+      "problem": "graph-coloring",
+      "instance": {
+        "model": "Coloring",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "colors": 3,
+          "fixed": [],
+          "kind": "graph-coloring"
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "3-coloring/negative-minimal",
+      "problem": "3-coloring",
+      "instance": {
+        "model": "Coloring",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "colors": 3,
+          "fixed": [],
+          "kind": "3-coloring"
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "normalized-graph-coloring/negative-minimal",
+      "problem": "normalized-graph-coloring",
+      "instance": {
+        "model": "Coloring",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "colors": 3,
+          "fixed": [],
+          "kind": "normalized-graph-coloring"
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "normalized-3-coloring/negative-minimal",
+      "problem": "normalized-3-coloring",
+      "instance": {
+        "model": "Coloring",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "colors": 3,
+          "fixed": [],
+          "kind": "normalized-3-coloring"
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "max-cut/negative-minimal",
+      "problem": "max-cut",
+      "instance": {
+        "model": "MaxCut",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 1
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "directed-hamiltonian-path/negative-minimal",
+      "problem": "directed-hamiltonian-path",
+      "instance": {
+        "model": "HamiltonianPath",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [],
+              "directed": true
+            }
+          }
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "undirected-hamiltonian-path/negative-minimal",
+      "problem": "undirected-hamiltonian-path",
+      "instance": {
+        "model": "HamiltonianPath",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [],
+              "directed": false
+            }
+          }
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "st-directed-hamiltonian-path/negative-minimal",
+      "problem": "st-directed-hamiltonian-path",
+      "instance": {
+        "model": "STPath",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "start": 0,
+          "end": 1
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "steiner-tree/negative-minimal",
+      "problem": "steiner-tree",
+      "instance": {
+        "model": "SteinerTree",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "weights": [],
+          "terminals": [
+            0,
+            1
+          ],
+          "budget": 0,
+          "weight_bits": 1,
+          "budget_bits": 1
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "dominating-set/negative-minimal",
+      "problem": "dominating-set",
+      "instance": {
+        "model": "DominatingSet",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": -1
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "undirected-hamiltonian-cycle/dense-k4-size-advantage",
+      "problem": "undirected-hamiltonian-cycle",
+      "instance": {
+        "model": "Graph",
+        "fields": {
+          "nvertices": 4,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "directed": false
+        }
+      },
+      "expected_count": 3,
+      "roles": [],
+      "categories": [
+        "strict-multiplicity",
+        "size-frontier"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "graph-coloring/bva/single-vertex",
+      "problem": "graph-coloring",
+      "instance": {
+        "model": "Coloring",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "colors": 3,
+          "fixed": [],
+          "kind": "graph-coloring"
+        }
+      },
+      "expected_count": 3,
+      "roles": [],
+      "categories": [
+        "singleton",
+        "palette-symmetry"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "graph-coloring/bva/edgeless-three",
+      "problem": "graph-coloring",
+      "instance": {
+        "model": "Coloring",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "colors": 3,
+          "fixed": [],
+          "kind": "graph-coloring"
+        }
+      },
+      "expected_count": 27,
+      "roles": [],
+      "categories": [
+        "free-choices",
+        "palette-symmetry"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "graph-coloring/bva/triangle",
+      "problem": "graph-coloring",
+      "instance": {
+        "model": "Coloring",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "colors": 3,
+          "fixed": [],
+          "kind": "graph-coloring"
+        }
+      },
+      "expected_count": 6,
+      "roles": [],
+      "categories": [
+        "complete-graph",
+        "palette-symmetry"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "3-coloring/bva/single-vertex",
+      "problem": "3-coloring",
+      "instance": {
+        "model": "Coloring",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "colors": 3,
+          "fixed": [],
+          "kind": "3-coloring"
+        }
+      },
+      "expected_count": 3,
+      "roles": [],
+      "categories": [
+        "singleton",
+        "palette-symmetry"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "3-coloring/bva/edgeless-three",
+      "problem": "3-coloring",
+      "instance": {
+        "model": "Coloring",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "colors": 3,
+          "fixed": [],
+          "kind": "3-coloring"
+        }
+      },
+      "expected_count": 27,
+      "roles": [],
+      "categories": [
+        "free-choices",
+        "palette-symmetry"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "3-coloring/bva/triangle",
+      "problem": "3-coloring",
+      "instance": {
+        "model": "Coloring",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "colors": 3,
+          "fixed": [],
+          "kind": "3-coloring"
+        }
+      },
+      "expected_count": 6,
+      "roles": [],
+      "categories": [
+        "complete-graph",
+        "palette-symmetry"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "normalized-graph-coloring/bva/single-vertex",
+      "problem": "normalized-graph-coloring",
+      "instance": {
+        "model": "Coloring",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "colors": 3,
+          "fixed": [],
+          "kind": "normalized-graph-coloring"
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "singleton",
+        "palette-symmetry"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "normalized-graph-coloring/bva/edgeless-three",
+      "problem": "normalized-graph-coloring",
+      "instance": {
+        "model": "Coloring",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "colors": 3,
+          "fixed": [],
+          "kind": "normalized-graph-coloring"
+        }
+      },
+      "expected_count": 5,
+      "roles": [],
+      "categories": [
+        "free-choices",
+        "palette-symmetry"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "normalized-graph-coloring/bva/triangle",
+      "problem": "normalized-graph-coloring",
+      "instance": {
+        "model": "Coloring",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "colors": 3,
+          "fixed": [],
+          "kind": "normalized-graph-coloring"
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "complete-graph",
+        "palette-symmetry"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "normalized-3-coloring/bva/single-vertex",
+      "problem": "normalized-3-coloring",
+      "instance": {
+        "model": "Coloring",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "colors": 3,
+          "fixed": [],
+          "kind": "normalized-3-coloring"
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "singleton",
+        "palette-symmetry"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "normalized-3-coloring/bva/edgeless-three",
+      "problem": "normalized-3-coloring",
+      "instance": {
+        "model": "Coloring",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "colors": 3,
+          "fixed": [],
+          "kind": "normalized-3-coloring"
+        }
+      },
+      "expected_count": 5,
+      "roles": [],
+      "categories": [
+        "free-choices",
+        "palette-symmetry"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "normalized-3-coloring/bva/triangle",
+      "problem": "normalized-3-coloring",
+      "instance": {
+        "model": "Coloring",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "colors": 3,
+          "fixed": [],
+          "kind": "normalized-3-coloring"
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "complete-graph",
+        "palette-symmetry"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "graph-coloring/bva/palette-0-vertices-0",
+      "problem": "graph-coloring",
+      "instance": {
+        "model": "Coloring",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "colors": 0,
+          "fixed": [],
+          "kind": "graph-coloring"
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "palette-boundary",
+        "zero-or-one-palette"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "graph-coloring/bva/palette-0-vertices-1",
+      "problem": "graph-coloring",
+      "instance": {
+        "model": "Coloring",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "colors": 0,
+          "fixed": [],
+          "kind": "graph-coloring"
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "palette-boundary",
+        "zero-or-one-palette"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "graph-coloring/bva/palette-1-vertices-2",
+      "problem": "graph-coloring",
+      "instance": {
+        "model": "Coloring",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "colors": 1,
+          "fixed": [],
+          "kind": "graph-coloring"
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "palette-boundary",
+        "zero-or-one-palette"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "max-cut/bva/triangle-threshold--1",
+      "problem": "max-cut",
+      "instance": {
+        "model": "MaxCut",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": -1
+        }
+      },
+      "expected_count": 4,
+      "roles": [],
+      "categories": [
+        "threshold-boundary",
+        "complementation"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "max-cut/bva/triangle-threshold-0",
+      "problem": "max-cut",
+      "instance": {
+        "model": "MaxCut",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 0
+        }
+      },
+      "expected_count": 4,
+      "roles": [],
+      "categories": [
+        "threshold-boundary",
+        "complementation"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "max-cut/bva/triangle-threshold-2",
+      "problem": "max-cut",
+      "instance": {
+        "model": "MaxCut",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 2
+        }
+      },
+      "expected_count": 3,
+      "roles": [],
+      "categories": [
+        "threshold-boundary",
+        "complementation"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "max-cut/bva/triangle-threshold-3",
+      "problem": "max-cut",
+      "instance": {
+        "model": "MaxCut",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 3
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "threshold-boundary",
+        "complementation"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "max-cut/bva/edgeless-three",
+      "problem": "max-cut",
+      "instance": {
+        "model": "MaxCut",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 0
+        }
+      },
+      "expected_count": 4,
+      "roles": [],
+      "categories": [
+        "free-choices",
+        "complementation"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "steiner-tree/bva/terminal-count-0",
+      "problem": "steiner-tree",
+      "instance": {
+        "model": "SteinerTree",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "weights": [
+            1,
+            1,
+            1
+          ],
+          "terminals": [],
+          "budget": 2,
+          "weight_bits": 1,
+          "budget_bits": 2
+        }
+      },
+      "expected_count": 7,
+      "roles": [],
+      "categories": [
+        "terminal-boundary",
+        "nonminimal-trees"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "steiner-tree/bva/terminal-count-1",
+      "problem": "steiner-tree",
+      "instance": {
+        "model": "SteinerTree",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "weights": [
+            1,
+            1,
+            1
+          ],
+          "terminals": [
+            0
+          ],
+          "budget": 2,
+          "weight_bits": 1,
+          "budget_bits": 2
+        }
+      },
+      "expected_count": 6,
+      "roles": [],
+      "categories": [
+        "terminal-boundary",
+        "nonminimal-trees"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "steiner-tree/bva/terminal-count-2",
+      "problem": "steiner-tree",
+      "instance": {
+        "model": "SteinerTree",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "weights": [
+            1,
+            1,
+            1
+          ],
+          "terminals": [
+            0,
+            2
+          ],
+          "budget": 2,
+          "weight_bits": 1,
+          "budget_bits": 2
+        }
+      },
+      "expected_count": 4,
+      "roles": [],
+      "categories": [
+        "terminal-boundary",
+        "nonminimal-trees"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "steiner-tree/bva/terminal-count-3",
+      "problem": "steiner-tree",
+      "instance": {
+        "model": "SteinerTree",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "weights": [
+            1,
+            1,
+            1
+          ],
+          "terminals": [
+            0,
+            1,
+            2
+          ],
+          "budget": 2,
+          "weight_bits": 1,
+          "budget_bits": 2
+        }
+      },
+      "expected_count": 3,
+      "roles": [],
+      "categories": [
+        "terminal-boundary",
+        "nonminimal-trees"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "steiner-tree/bva/zero-cost-edges",
+      "problem": "steiner-tree",
+      "instance": {
+        "model": "SteinerTree",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "weights": [
+            0,
+            0,
+            0
+          ],
+          "terminals": [
+            0,
+            2
+          ],
+          "budget": 0,
+          "weight_bits": 1,
+          "budget_bits": 1
+        }
+      },
+      "expected_count": 4,
+      "roles": [],
+      "categories": [
+        "zero-cost",
+        "budget-boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "steiner-tree/bva/insufficient-budget",
+      "problem": "steiner-tree",
+      "instance": {
+        "model": "SteinerTree",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "weights": [
+            1,
+            1,
+            1
+          ],
+          "terminals": [
+            0,
+            2
+          ],
+          "budget": 0,
+          "weight_bits": 1,
+          "budget_bits": 1
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "budget-boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "dominating-set/bva/triangle-threshold-0",
+      "problem": "dominating-set",
+      "instance": {
+        "model": "DominatingSet",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 0
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "threshold-boundary",
+        "nonminimal-subsets"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "dominating-set/bva/triangle-threshold-1",
+      "problem": "dominating-set",
+      "instance": {
+        "model": "DominatingSet",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 1
+        }
+      },
+      "expected_count": 3,
+      "roles": [],
+      "categories": [
+        "threshold-boundary",
+        "nonminimal-subsets"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "dominating-set/bva/triangle-threshold-3",
+      "problem": "dominating-set",
+      "instance": {
+        "model": "DominatingSet",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 3
+        }
+      },
+      "expected_count": 7,
+      "roles": [],
+      "categories": [
+        "threshold-boundary",
+        "nonminimal-subsets"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "dominating-set/bva/triangle-threshold-4",
+      "problem": "dominating-set",
+      "instance": {
+        "model": "DominatingSet",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 4
+        }
+      },
+      "expected_count": 7,
+      "roles": [],
+      "categories": [
+        "threshold-boundary",
+        "nonminimal-subsets"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "dominating-set/bva/isolated-threshold-2",
+      "problem": "dominating-set",
+      "instance": {
+        "model": "DominatingSet",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 2
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "isolated-vertices",
+        "threshold-boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "dominating-set/bva/isolated-threshold-3",
+      "problem": "dominating-set",
+      "instance": {
+        "model": "DominatingSet",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 3
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "isolated-vertices",
+        "threshold-boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "directed-hamiltonian-cycle/bva/singleton-no-cycle",
+      "problem": "directed-hamiltonian-cycle",
+      "instance": {
+        "model": "Graph",
+        "fields": {
+          "nvertices": 1,
+          "edges": [],
+          "directed": true
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "singleton",
+        "minimum-order"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "undirected-hamiltonian-cycle/bva/singleton-no-cycle",
+      "problem": "undirected-hamiltonian-cycle",
+      "instance": {
+        "model": "Graph",
+        "fields": {
+          "nvertices": 1,
+          "edges": [],
+          "directed": false
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "singleton",
+        "minimum-order"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "undirected-hamiltonian-cycle/bva/single-edge-no-cycle",
+      "problem": "undirected-hamiltonian-cycle",
+      "instance": {
+        "model": "Graph",
+        "fields": {
+          "nvertices": 2,
+          "edges": [
+            [
+              0,
+              1
+            ]
+          ],
+          "directed": false
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "minimum-order"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "directed-hamiltonian-cycle/bva/complete-three",
+      "problem": "directed-hamiltonian-cycle",
+      "instance": {
+        "model": "Graph",
+        "fields": {
+          "nvertices": 3,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "directed": true
+        }
+      },
+      "expected_count": 2,
+      "roles": [],
+      "categories": [
+        "complete-graph",
+        "orientation"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "directed-hamiltonian-path/bva/complete-three",
+      "problem": "directed-hamiltonian-path",
+      "instance": {
+        "model": "HamiltonianPath",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "directed": true
+            }
+          }
+        }
+      },
+      "expected_count": 6,
+      "roles": [],
+      "categories": [
+        "complete-graph",
+        "reversal"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "directed-hamiltonian-path/bva/singleton",
+      "problem": "directed-hamiltonian-path",
+      "instance": {
+        "model": "HamiltonianPath",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": true
+            }
+          }
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "singleton"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "undirected-hamiltonian-path/bva/complete-three",
+      "problem": "undirected-hamiltonian-path",
+      "instance": {
+        "model": "HamiltonianPath",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          }
+        }
+      },
+      "expected_count": 3,
+      "roles": [],
+      "categories": [
+        "complete-graph",
+        "reversal"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "undirected-hamiltonian-path/bva/singleton",
+      "problem": "undirected-hamiltonian-path",
+      "instance": {
+        "model": "HamiltonianPath",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": false
+            }
+          }
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "singleton"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "st-directed-hamiltonian-path/bva/same-endpoints-nonsingleton",
+      "problem": "st-directed-hamiltonian-path",
+      "instance": {
+        "model": "STPath",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "start": 0,
+          "end": 0
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "endpoint-boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "tsp/bva/max-weight-below-budget",
+      "problem": "tsp",
+      "instance": {
+        "model": "TSP",
+        "fields": {
+          "weights": [
+            [
+              0,
+              7,
+              7
+            ],
+            [
+              7,
+              0,
+              7
+            ],
+            [
+              7,
+              7,
+              0
+            ]
+          ],
+          "budget": 20,
+          "bit_width": 3,
+          "budget_bits": 5
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "bit-boundary",
+        "budget-boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "tsp/bva/max-weight-exact-budget",
+      "problem": "tsp",
+      "instance": {
+        "model": "TSP",
+        "fields": {
+          "weights": [
+            [
+              0,
+              7,
+              7
+            ],
+            [
+              7,
+              0,
+              7
+            ],
+            [
+              7,
+              7,
+              0
+            ]
+          ],
+          "budget": 21,
+          "bit_width": 3,
+          "budget_bits": 5
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "bit-boundary",
+        "budget-boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "tsp/bva/zero-cost-triangle",
+      "problem": "tsp",
+      "instance": {
+        "model": "TSP",
+        "fields": {
+          "weights": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "budget": 0,
+          "bit_width": 1,
+          "budget_bits": 1
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "zero-cost",
+        "budget-boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    }
+  ]
+}

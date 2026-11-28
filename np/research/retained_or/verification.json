@@ -1,0 +1,317 @@
+{
+  "successful": true,
+  "canonical_admission": false,
+  "axis_worlds": 21844,
+  "complete_arities": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "complete_target_worlds": 419328,
+  "wider_profiles": {
+    "16": {
+      "decision": [
+        12,
+        36,
+        92
+      ],
+      "exact": [
+        12,
+        60,
+        152
+      ],
+      "strict": [
+        13,
+        60,
+        152
+      ]
+    },
+    "17": {
+      "decision": [
+        14,
+        44,
+        110
+      ],
+      "exact": [
+        14,
+        73,
+        181
+      ],
+      "strict": [
+        15,
+        73,
+        181
+      ]
+    },
+    "18": {
+      "decision": [
+        14,
+        44,
+        111
+      ],
+      "exact": [
+        14,
+        74,
+        185
+      ],
+      "strict": [
+        15,
+        74,
+        185
+      ]
+    },
+    "31": {
+      "decision": [
+        20,
+        72,
+        183
+      ],
+      "exact": [
+        20,
+        128,
+        321
+      ],
+      "strict": [
+        21,
+        128,
+        321
+      ]
+    },
+    "32": {
+      "decision": [
+        20,
+        72,
+        184
+      ],
+      "exact": [
+        20,
+        129,
+        325
+      ],
+      "strict": [
+        21,
+        129,
+        325
+      ]
+    },
+    "33": {
+      "decision": [
+        20,
+        72,
+        185
+      ],
+      "exact": [
+        20,
+        130,
+        329
+      ],
+      "strict": [
+        21,
+        130,
+        329
+      ]
+    },
+    "63": {
+      "decision": [
+        28,
+        116,
+        307
+      ],
+      "exact": [
+        28,
+        228,
+        587
+      ],
+      "strict": [
+        29,
+        228,
+        587
+      ]
+    },
+    "64": {
+      "decision": [
+        28,
+        116,
+        308
+      ],
+      "exact": [
+        28,
+        228,
+        588
+      ],
+      "strict": [
+        29,
+        228,
+        588
+      ]
+    },
+    "65": {
+      "decision": [
+        30,
+        128,
+        334
+      ],
+      "exact": [
+        30,
+        249,
+        633
+      ],
+      "strict": [
+        31,
+        249,
+        633
+      ]
+    },
+    "100": {
+      "decision": [
+        36,
+        168,
+        452
+      ],
+      "exact": [
+        36,
+        348,
+        902
+      ],
+      "strict": [
+        37,
+        348,
+        902
+      ]
+    },
+    "256": {
+      "decision": [
+        60,
+        372,
+        1028
+      ],
+      "exact": [
+        60,
+        852,
+        2228
+      ],
+      "strict": [
+        61,
+        852,
+        2228
+      ]
+    },
+    "1024": {
+      "decision": [
+        124,
+        1268,
+        3620
+      ],
+      "exact": [
+        124,
+        3252,
+        8580
+      ],
+      "strict": [
+        125,
+        3252,
+        8580
+      ]
+    },
+    "4096": {
+      "decision": [
+        252,
+        4596,
+        13412
+      ],
+      "exact": [
+        252,
+        12660,
+        33572
+      ],
+      "strict": [
+        253,
+        12660,
+        33572
+      ]
+    }
+  },
+  "wider_widths": {
+    "4": {
+      "exhaustive_arity": 5,
+      "worlds": 8192,
+      "wider_vectors": {
+        "decision": [
+          12,
+          45,
+          141
+        ],
+        "exact": [
+          12,
+          92,
+          278
+        ],
+        "strict": [
+          13,
+          92,
+          278
+        ]
+      }
+    },
+    "5": {
+      "exhaustive_arity": 9,
+      "worlds": 524288,
+      "wider_vectors": {
+        "decision": [
+          14,
+          74,
+          296
+        ],
+        "exact": [
+          14,
+          179,
+          638
+        ],
+        "strict": [
+          15,
+          179,
+          638
+        ]
+      }
+    },
+    "6": {
+      "exhaustive_arity": 8,
+      "worlds": 65536,
+      "wider_vectors": {
+        "decision": [
+          12,
+          62,
+          302
+        ],
+        "exact": [
+          12,
+          162,
+          672
+        ],
+        "strict": [
+          13,
+          162,
+          672
+        ]
+      }
+    }
+  },
+  "hosts": {
+    "profiles": 265,
+    "target_worlds": 139400
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 100000000
+  },
+  "peak_job_commit_bytes": 37769216,
+  "sha256": {
+    "grid.py": "39a65cdfe74588b2a73675160625a1193210688ed37946d0ce8f2ec5e117ebdf",
+    "compiler.py": "8cae0c2dcc49ce71a31271b2da164221b08765a6bcabe2ac37c80c8ae7743579",
+    "verify.py": "934a61eee77cc5aa3fcb0046989a084b286d239a6d37db8dc0ce278b726210d0",
+    "README.md": "8c0b0de116815e61bb77012c0de0b85fe37adca7b272fc17349e0e6a683d6ad6"
+  }
+}

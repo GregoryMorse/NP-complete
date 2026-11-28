@@ -1,0 +1,531 @@
+{
+  "schema_version": 1,
+  "family": "numeric",
+  "cases": [
+    {
+      "id": "subset-sum/nontrivial",
+      "problem": "subset-sum",
+      "instance": {
+        "model": "SubsetSum",
+        "fields": {
+          "items": [
+            0,
+            1,
+            1
+          ],
+          "target": 1,
+          "item_bits": 1,
+          "target_bits": 1
+        }
+      },
+      "expected_count": 4,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "knapsack/nontrivial",
+      "problem": "knapsack",
+      "instance": {
+        "model": "Knapsack",
+        "fields": {
+          "weights": [
+            0,
+            1
+          ],
+          "profits": [
+            0,
+            1
+          ],
+          "capacity": 1,
+          "goal": 1,
+          "weight_bits": 1,
+          "profit_bits": 1,
+          "capacity_bits": 1,
+          "goal_bits": 1
+        }
+      },
+      "expected_count": 2,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "partition/nontrivial",
+      "problem": "partition",
+      "instance": {
+        "model": "Partition",
+        "fields": {
+          "items": [
+            1,
+            1,
+            2
+          ],
+          "item_bits": 2
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "subset-sum/positive-minimal",
+      "problem": "subset-sum",
+      "instance": {
+        "model": "SubsetSum",
+        "fields": {
+          "items": [],
+          "target": 0,
+          "item_bits": 1,
+          "target_bits": 1
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "knapsack/positive-minimal",
+      "problem": "knapsack",
+      "instance": {
+        "model": "Knapsack",
+        "fields": {
+          "weights": [],
+          "profits": [],
+          "capacity": 0,
+          "goal": 0,
+          "weight_bits": 1,
+          "profit_bits": 1,
+          "capacity_bits": 1,
+          "goal_bits": 1
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "partition/positive-minimal",
+      "problem": "partition",
+      "instance": {
+        "model": "Partition",
+        "fields": {
+          "items": [],
+          "item_bits": 1
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "subset-sum/negative-minimal",
+      "problem": "subset-sum",
+      "instance": {
+        "model": "SubsetSum",
+        "fields": {
+          "items": [],
+          "target": 1,
+          "item_bits": 1,
+          "target_bits": 1
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "knapsack/negative-minimal",
+      "problem": "knapsack",
+      "instance": {
+        "model": "Knapsack",
+        "fields": {
+          "weights": [],
+          "profits": [],
+          "capacity": 0,
+          "goal": 1,
+          "weight_bits": 1,
+          "profit_bits": 1,
+          "capacity_bits": 1,
+          "goal_bits": 1
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "partition/negative-minimal",
+      "problem": "partition",
+      "instance": {
+        "model": "Partition",
+        "fields": {
+          "items": [
+            1
+          ],
+          "item_bits": 1
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "subset-sum/bva/zero-items",
+      "problem": "subset-sum",
+      "instance": {
+        "model": "SubsetSum",
+        "fields": {
+          "items": [
+            0,
+            0,
+            0
+          ],
+          "target": 0,
+          "item_bits": 1,
+          "target_bits": 1
+        }
+      },
+      "expected_count": 8,
+      "roles": [],
+      "categories": [
+        "indexed-zeros",
+        "target-zero",
+        "free-choices"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "subset-sum/bva/duplicate-items",
+      "problem": "subset-sum",
+      "instance": {
+        "model": "SubsetSum",
+        "fields": {
+          "items": [
+            2,
+            2
+          ],
+          "target": 2,
+          "item_bits": 2,
+          "target_bits": 2
+        }
+      },
+      "expected_count": 2,
+      "roles": [],
+      "categories": [
+        "duplicates",
+        "indexed-choices"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "subset-sum/bva/unreachable-target",
+      "problem": "subset-sum",
+      "instance": {
+        "model": "SubsetSum",
+        "fields": {
+          "items": [
+            2,
+            2
+          ],
+          "target": 3,
+          "item_bits": 2,
+          "target_bits": 2
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "infeasible-target"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "subset-sum/bva/128-bit-values",
+      "problem": "subset-sum",
+      "instance": {
+        "model": "SubsetSum",
+        "fields": {
+          "items": [
+            0,
+            170141183460469231731687303715884105728
+          ],
+          "target": 170141183460469231731687303715884105728,
+          "item_bits": 128,
+          "target_bits": 128
+        }
+      },
+      "expected_count": 2,
+      "roles": [],
+      "categories": [
+        "bit-boundary",
+        "indexed-zeros"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "knapsack/bva/free-zero-items",
+      "problem": "knapsack",
+      "instance": {
+        "model": "Knapsack",
+        "fields": {
+          "weights": [
+            0,
+            0
+          ],
+          "profits": [
+            0,
+            0
+          ],
+          "capacity": 0,
+          "goal": 0,
+          "weight_bits": 1,
+          "profit_bits": 1,
+          "capacity_bits": 1,
+          "goal_bits": 1
+        }
+      },
+      "expected_count": 4,
+      "roles": [],
+      "categories": [
+        "zero-weight",
+        "zero-profit",
+        "free-choices"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "knapsack/bva/impossible-profit",
+      "problem": "knapsack",
+      "instance": {
+        "model": "Knapsack",
+        "fields": {
+          "weights": [
+            0,
+            0
+          ],
+          "profits": [
+            0,
+            0
+          ],
+          "capacity": 0,
+          "goal": 1,
+          "weight_bits": 1,
+          "profit_bits": 1,
+          "capacity_bits": 1,
+          "goal_bits": 1
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "infeasible-profit"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "knapsack/bva/128-bit-profit",
+      "problem": "knapsack",
+      "instance": {
+        "model": "Knapsack",
+        "fields": {
+          "weights": [
+            0,
+            0
+          ],
+          "profits": [
+            170141183460469231731687303715884105728,
+            0
+          ],
+          "capacity": 0,
+          "goal": 170141183460469231731687303715884105728,
+          "weight_bits": 1,
+          "profit_bits": 128,
+          "capacity_bits": 1,
+          "goal_bits": 128
+        }
+      },
+      "expected_count": 2,
+      "roles": [],
+      "categories": [
+        "bit-boundary",
+        "zero-weight"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "partition/bva/four-indexed-equal-items",
+      "problem": "partition",
+      "instance": {
+        "model": "Partition",
+        "fields": {
+          "items": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "item_bits": 1
+        }
+      },
+      "expected_count": 3,
+      "roles": [],
+      "categories": [
+        "duplicates",
+        "complementation",
+        "indexed-choices"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "partition/bva/odd-total",
+      "problem": "partition",
+      "instance": {
+        "model": "Partition",
+        "fields": {
+          "items": [
+            1,
+            2
+          ],
+          "item_bits": 2
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "odd-total"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "partition/bva/128-bit-equal-items",
+      "problem": "partition",
+      "instance": {
+        "model": "Partition",
+        "fields": {
+          "items": [
+            170141183460469231731687303715884105728,
+            170141183460469231731687303715884105728
+          ],
+          "item_bits": 128
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "bit-boundary",
+        "complementation"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    }
+  ]
+}

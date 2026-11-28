@@ -1,0 +1,92 @@
+{
+  "successful": true,
+  "canonical_admission": false,
+  "source_sha256": "4568edd8b6da3fc7fbeb53b638167053d3826a3cf9a417a067716af92e0bd66b",
+  "sha256": {
+    "np/research/partition_tags/AnchorCore.lean": "ef22690da21323031f745e785878322f1ed37943677bc2290d9d00b1e4c5b35b",
+    "np/research/partition_tags/BooleanBranches.lean": "2b8976f36f237dfe25a55982ca8d7a9383926f38702b9472f4acdb4ab8d836f8",
+    "np/research/partition_tags/MarkerFrame.lean": "9c242f388c03c50456b84a7f49f15d2ee9fcf0a04d7fbac7d2926063ffb39217",
+    "np/research/partition_tags/ArithmeticScale.lean": "252df6624744ccaf2961ab39988494529f1ded64cef9b8e8d82c3d1adac7ddbe",
+    "np/research/partition_tags/Superincreasing.lean": "d77f4677516d859f7c0107ad281717795fbcf48e60eebfe23e966cea4a0c2bee",
+    "np/research/partition_tags/ZeroLayout.lean": "61bf2f054265a752d63ad94ceaa95c5973580f716cb52349395ca7cab515d29a",
+    "np/research/partition_tags/ZeroWeights.lean": "eefd56263ffff86e61fc28cb827498c081bb78ea15bd711f090866f2d0a52c2d",
+    "np/research/partition_tags/ZeroSound.lean": "8c30484efdc955151752bf92f7116208a3a3514702a8f0a7eef203bb5874324e",
+    "np/research/partition_tags/AnchorPartition.lean": "a5e954f06acb6531db95020c063d421ff659b991af7e872f7814d67a43f2ff5e",
+    "np/research/partition_tags/PositiveSubsetOrder.lean": "019f7ac63db7fe42e5861bd0c8e05e88b2a60a04bb3c4440aa593089b0570d2e",
+    "np/research/partition_tags/SumFields.lean": "c618535cff1fc875f1bc37d6ce680039cc9567e76d9a2cd235c9865c8c39c144",
+    "np/research/partition_tags/MaskColumns.lean": "21d39f097cbc1d7c051c49a2a0daa51292aff93ef2e72bce6524a46168db5420",
+    "np/research/partition_tags/SpernerFour.lean": "b60af24ccc0f8dd3a59e92e66934fe63edbe02ee577a3fdcc035a31b931ce82d",
+    "np/research/partition_tags/FreeCodes.lean": "acd3d3c19950e3db1d68ececfb1396c40156a80b481219591cff1369ceae4d74",
+    "np/research/partition_tags/SingleAnchor.lean": "e7b9d40fce59aa7543aeac8966740a50913ba3833c5ebf718f42cab12c3e4178",
+    "np/research/partition_tags/BalancedMarkers.lean": "616cff130e6c08f545643829938cc17868b7135be65bab4eda8e8889dbea0753",
+    "np/research/partition_tags/FreeThree.lean": "f84996f2d47fa063996c697038c6c3df69374623aa5b57a82410ec2af3dc34a1",
+    "np/research/partition_tags/FreeThreeOneHot.lean": "4568edd8b6da3fc7fbeb53b638167053d3826a3cf9a417a067716af92e0bd66b",
+    "np/formal/verification.json": "a316deb33336c670ea6f12c63d2bef8cbddf688dc4e5ff5dd3533fb6a49cefb5",
+    "np/formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "np/tmp/verify_partition_modules.py": "ff049bb6757b1249dd257d75536c08c59b8b976269f48060719541451f0d4a6d",
+    "np/optimality/memory.py": "7b6e2379566e9dce19063bbb9a7e48e5203dd50707c1c573b333cf5033fb09de"
+  },
+  "audited_declarations": {
+    "NPFormal.FreeThreeOneHot.output": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FreeThreeOneHot.masks": [],
+    "NPFormal.FreeThreeOneHot.encodeCode": [
+      "propext"
+    ],
+    "NPFormal.FreeThreeOneHot.decodeCode": [],
+    "NPFormal.FreeThreeOneHot.codedTruth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FreeThreeOneHot.encode_valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FreeThreeOneHot.code_source_inverse": [
+      "propext"
+    ],
+    "NPFormal.FreeThreeOneHot.code_target_inverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FreeThreeOneHot.freeWitnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FreeThreeOneHot.witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FreeThreeOneHot.count_eight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FreeThreeOneHot.positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FreeThreeOneHot.parameters": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axiom_log": "'NPFormal.FreeThreeOneHot.output' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.FreeThreeOneHot.masks' does not depend on any axioms\n'NPFormal.FreeThreeOneHot.encodeCode' depends on axioms: [propext]\n'NPFormal.FreeThreeOneHot.decodeCode' does not depend on any axioms\n'NPFormal.FreeThreeOneHot.codedTruth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.FreeThreeOneHot.encode_valid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.FreeThreeOneHot.code_source_inverse' depends on axioms: [propext]\n'NPFormal.FreeThreeOneHot.code_target_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.FreeThreeOneHot.freeWitnesses' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.FreeThreeOneHot.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.FreeThreeOneHot.count_eight' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.FreeThreeOneHot.positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.FreeThreeOneHot.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1100000000
+  },
+  "peak_job_commit_bytes": 956649472,
+  "elapsed_seconds": 40.34413399998448,
+  "scope": "Staged shared Boolean branch, arbitrary marker-frame and arithmetic/counting results. Exact scope is the checked theorem hypotheses; no whole-grid, unrestricted encoding, production or canonical admission follows."
+}

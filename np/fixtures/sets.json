@@ -1,0 +1,427 @@
+{
+  "schema_version": 1,
+  "family": "sets",
+  "cases": [
+    {
+      "id": "exact-cover/nontrivial",
+      "problem": "exact-cover",
+      "instance": {
+        "model": "ExactCover",
+        "fields": {
+          "universe": 2,
+          "sets": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            []
+          ]
+        }
+      },
+      "expected_count": 4,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "set-cover/nontrivial",
+      "problem": "set-cover",
+      "instance": {
+        "model": "BoundedSetSystem",
+        "fields": {
+          "universe": 2,
+          "sets": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            []
+          ],
+          "threshold": 2,
+          "kind": "set-cover"
+        }
+      },
+      "expected_count": 5,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "hitting-set/nontrivial",
+      "problem": "hitting-set",
+      "instance": {
+        "model": "BoundedSetSystem",
+        "fields": {
+          "universe": 2,
+          "sets": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "threshold": 2,
+          "kind": "hitting-set"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive",
+        "forced-elements"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "exact-cover/positive-minimal",
+      "problem": "exact-cover",
+      "instance": {
+        "model": "ExactCover",
+        "fields": {
+          "universe": 0,
+          "sets": []
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "set-cover/positive-minimal",
+      "problem": "set-cover",
+      "instance": {
+        "model": "BoundedSetSystem",
+        "fields": {
+          "universe": 0,
+          "sets": [],
+          "threshold": 0,
+          "kind": "set-cover"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "hitting-set/positive-minimal",
+      "problem": "hitting-set",
+      "instance": {
+        "model": "BoundedSetSystem",
+        "fields": {
+          "universe": 0,
+          "sets": [],
+          "threshold": 0,
+          "kind": "hitting-set"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "exact-cover/negative-minimal",
+      "problem": "exact-cover",
+      "instance": {
+        "model": "ExactCover",
+        "fields": {
+          "universe": 1,
+          "sets": []
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "set-cover/negative-minimal",
+      "problem": "set-cover",
+      "instance": {
+        "model": "BoundedSetSystem",
+        "fields": {
+          "universe": 0,
+          "sets": [],
+          "threshold": -1,
+          "kind": "set-cover"
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "hitting-set/negative-minimal",
+      "problem": "hitting-set",
+      "instance": {
+        "model": "BoundedSetSystem",
+        "fields": {
+          "universe": 0,
+          "sets": [],
+          "threshold": -1,
+          "kind": "hitting-set"
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "exact-cover/bva/indexed-empty-sets",
+      "problem": "exact-cover",
+      "instance": {
+        "model": "ExactCover",
+        "fields": {
+          "universe": 0,
+          "sets": [
+            [],
+            []
+          ]
+        }
+      },
+      "expected_count": 4,
+      "roles": [],
+      "categories": [
+        "empty-universe",
+        "indexed-empty-sets"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "exact-cover/bva/duplicate-singletons",
+      "problem": "exact-cover",
+      "instance": {
+        "model": "ExactCover",
+        "fields": {
+          "universe": 1,
+          "sets": [
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ]
+        }
+      },
+      "expected_count": 2,
+      "roles": [],
+      "categories": [
+        "duplicates",
+        "indexed-choices"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "set-cover/bva/empty-set-budget",
+      "problem": "set-cover",
+      "instance": {
+        "model": "BoundedSetSystem",
+        "fields": {
+          "universe": 0,
+          "sets": [
+            [],
+            []
+          ],
+          "threshold": 1,
+          "kind": "set-cover"
+        }
+      },
+      "expected_count": 3,
+      "roles": [],
+      "categories": [
+        "empty-universe",
+        "indexed-empty-sets",
+        "threshold-boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "set-cover/bva/duplicate-covering-sets",
+      "problem": "set-cover",
+      "instance": {
+        "model": "BoundedSetSystem",
+        "fields": {
+          "universe": 1,
+          "sets": [
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "threshold": 2,
+          "kind": "set-cover"
+        }
+      },
+      "expected_count": 3,
+      "roles": [],
+      "categories": [
+        "duplicates",
+        "nonminimal-subsets"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "hitting-set/bva/empty-constraint",
+      "problem": "hitting-set",
+      "instance": {
+        "model": "BoundedSetSystem",
+        "fields": {
+          "universe": 2,
+          "sets": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            []
+          ],
+          "threshold": 2,
+          "kind": "hitting-set"
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "empty-constraint"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "hitting-set/bva/no-constraints",
+      "problem": "hitting-set",
+      "instance": {
+        "model": "BoundedSetSystem",
+        "fields": {
+          "universe": 2,
+          "sets": [],
+          "threshold": 1,
+          "kind": "hitting-set"
+        }
+      },
+      "expected_count": 3,
+      "roles": [],
+      "categories": [
+        "empty-conjunction",
+        "threshold-boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    }
+  ]
+}

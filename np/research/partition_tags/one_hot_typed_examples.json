@@ -1,0 +1,1395 @@
+[
+  {
+    "case": {
+      "bits": 1,
+      "id": "free-three-one-hot",
+      "items": [
+        0,
+        0,
+        0
+      ],
+      "label": "three-indexed-free-bits",
+      "target": 0,
+      "target_bits": 1
+    },
+    "forward": [
+      {
+        "accepted": true,
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "u": 1
+      },
+      {
+        "accepted": true,
+        "u": 2
+      },
+      {
+        "accepted": true,
+        "u": 3
+      },
+      {
+        "accepted": true,
+        "u": 4
+      },
+      {
+        "accepted": true,
+        "u": 5
+      },
+      {
+        "accepted": true,
+        "u": 6
+      },
+      {
+        "accepted": true,
+        "u": 7
+      }
+    ],
+    "parameters": {
+      "item_bits": 1,
+      "items": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "n": 8,
+      "payload": 9,
+      "target": 1,
+      "target_bits": 1
+    },
+    "route": "one_hot_sum",
+    "source_count": 8,
+    "sources": [
+      {
+        "image": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "source": [
+          false,
+          false,
+          false
+        ],
+        "source_back": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "image": [
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "source": [
+          true,
+          false,
+          false
+        ],
+        "source_back": [
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "image": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "source": [
+          false,
+          true,
+          false
+        ],
+        "source_back": [
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "image": [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "source": [
+          true,
+          true,
+          false
+        ],
+        "source_back": [
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "image": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "source": [
+          false,
+          false,
+          true
+        ],
+        "source_back": [
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "image": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        "source": [
+          true,
+          false,
+          true
+        ],
+        "source_back": [
+          true,
+          false,
+          true
+        ]
+      },
+      {
+        "image": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        "source": [
+          false,
+          true,
+          true
+        ],
+        "source_back": [
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "image": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "source": [
+          true,
+          true,
+          true
+        ],
+        "source_back": [
+          true,
+          true,
+          true
+        ]
+      }
+    ],
+    "target_count": 8,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          false,
+          false,
+          false
+        ],
+        "target_back": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "u": 1
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          true,
+          false,
+          false
+        ],
+        "target_back": [
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          false,
+          true,
+          false
+        ],
+        "target_back": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          true,
+          true,
+          false
+        ],
+        "target_back": [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "u": 8
+      },
+      {
+        "accepted": false,
+        "u": 9
+      },
+      {
+        "accepted": false,
+        "u": 10
+      },
+      {
+        "accepted": false,
+        "u": 11
+      },
+      {
+        "accepted": false,
+        "u": 12
+      },
+      {
+        "accepted": false,
+        "u": 13
+      },
+      {
+        "accepted": false,
+        "u": 14
+      },
+      {
+        "accepted": false,
+        "u": 15
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          false,
+          false,
+          true
+        ],
+        "target_back": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "u": 16
+      },
+      {
+        "accepted": false,
+        "u": 17
+      },
+      {
+        "accepted": false,
+        "u": 18
+      },
+      {
+        "accepted": false,
+        "u": 19
+      },
+      {
+        "accepted": false,
+        "u": 20
+      },
+      {
+        "accepted": false,
+        "u": 21
+      },
+      {
+        "accepted": false,
+        "u": 22
+      },
+      {
+        "accepted": false,
+        "u": 23
+      },
+      {
+        "accepted": false,
+        "u": 24
+      },
+      {
+        "accepted": false,
+        "u": 25
+      },
+      {
+        "accepted": false,
+        "u": 26
+      },
+      {
+        "accepted": false,
+        "u": 27
+      },
+      {
+        "accepted": false,
+        "u": 28
+      },
+      {
+        "accepted": false,
+        "u": 29
+      },
+      {
+        "accepted": false,
+        "u": 30
+      },
+      {
+        "accepted": false,
+        "u": 31
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          true,
+          false,
+          true
+        ],
+        "target_back": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        "u": 32
+      },
+      {
+        "accepted": false,
+        "u": 33
+      },
+      {
+        "accepted": false,
+        "u": 34
+      },
+      {
+        "accepted": false,
+        "u": 35
+      },
+      {
+        "accepted": false,
+        "u": 36
+      },
+      {
+        "accepted": false,
+        "u": 37
+      },
+      {
+        "accepted": false,
+        "u": 38
+      },
+      {
+        "accepted": false,
+        "u": 39
+      },
+      {
+        "accepted": false,
+        "u": 40
+      },
+      {
+        "accepted": false,
+        "u": 41
+      },
+      {
+        "accepted": false,
+        "u": 42
+      },
+      {
+        "accepted": false,
+        "u": 43
+      },
+      {
+        "accepted": false,
+        "u": 44
+      },
+      {
+        "accepted": false,
+        "u": 45
+      },
+      {
+        "accepted": false,
+        "u": 46
+      },
+      {
+        "accepted": false,
+        "u": 47
+      },
+      {
+        "accepted": false,
+        "u": 48
+      },
+      {
+        "accepted": false,
+        "u": 49
+      },
+      {
+        "accepted": false,
+        "u": 50
+      },
+      {
+        "accepted": false,
+        "u": 51
+      },
+      {
+        "accepted": false,
+        "u": 52
+      },
+      {
+        "accepted": false,
+        "u": 53
+      },
+      {
+        "accepted": false,
+        "u": 54
+      },
+      {
+        "accepted": false,
+        "u": 55
+      },
+      {
+        "accepted": false,
+        "u": 56
+      },
+      {
+        "accepted": false,
+        "u": 57
+      },
+      {
+        "accepted": false,
+        "u": 58
+      },
+      {
+        "accepted": false,
+        "u": 59
+      },
+      {
+        "accepted": false,
+        "u": 60
+      },
+      {
+        "accepted": false,
+        "u": 61
+      },
+      {
+        "accepted": false,
+        "u": 62
+      },
+      {
+        "accepted": false,
+        "u": 63
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          false,
+          true,
+          true
+        ],
+        "target_back": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        "u": 64
+      },
+      {
+        "accepted": false,
+        "u": 65
+      },
+      {
+        "accepted": false,
+        "u": 66
+      },
+      {
+        "accepted": false,
+        "u": 67
+      },
+      {
+        "accepted": false,
+        "u": 68
+      },
+      {
+        "accepted": false,
+        "u": 69
+      },
+      {
+        "accepted": false,
+        "u": 70
+      },
+      {
+        "accepted": false,
+        "u": 71
+      },
+      {
+        "accepted": false,
+        "u": 72
+      },
+      {
+        "accepted": false,
+        "u": 73
+      },
+      {
+        "accepted": false,
+        "u": 74
+      },
+      {
+        "accepted": false,
+        "u": 75
+      },
+      {
+        "accepted": false,
+        "u": 76
+      },
+      {
+        "accepted": false,
+        "u": 77
+      },
+      {
+        "accepted": false,
+        "u": 78
+      },
+      {
+        "accepted": false,
+        "u": 79
+      },
+      {
+        "accepted": false,
+        "u": 80
+      },
+      {
+        "accepted": false,
+        "u": 81
+      },
+      {
+        "accepted": false,
+        "u": 82
+      },
+      {
+        "accepted": false,
+        "u": 83
+      },
+      {
+        "accepted": false,
+        "u": 84
+      },
+      {
+        "accepted": false,
+        "u": 85
+      },
+      {
+        "accepted": false,
+        "u": 86
+      },
+      {
+        "accepted": false,
+        "u": 87
+      },
+      {
+        "accepted": false,
+        "u": 88
+      },
+      {
+        "accepted": false,
+        "u": 89
+      },
+      {
+        "accepted": false,
+        "u": 90
+      },
+      {
+        "accepted": false,
+        "u": 91
+      },
+      {
+        "accepted": false,
+        "u": 92
+      },
+      {
+        "accepted": false,
+        "u": 93
+      },
+      {
+        "accepted": false,
+        "u": 94
+      },
+      {
+        "accepted": false,
+        "u": 95
+      },
+      {
+        "accepted": false,
+        "u": 96
+      },
+      {
+        "accepted": false,
+        "u": 97
+      },
+      {
+        "accepted": false,
+        "u": 98
+      },
+      {
+        "accepted": false,
+        "u": 99
+      },
+      {
+        "accepted": false,
+        "u": 100
+      },
+      {
+        "accepted": false,
+        "u": 101
+      },
+      {
+        "accepted": false,
+        "u": 102
+      },
+      {
+        "accepted": false,
+        "u": 103
+      },
+      {
+        "accepted": false,
+        "u": 104
+      },
+      {
+        "accepted": false,
+        "u": 105
+      },
+      {
+        "accepted": false,
+        "u": 106
+      },
+      {
+        "accepted": false,
+        "u": 107
+      },
+      {
+        "accepted": false,
+        "u": 108
+      },
+      {
+        "accepted": false,
+        "u": 109
+      },
+      {
+        "accepted": false,
+        "u": 110
+      },
+      {
+        "accepted": false,
+        "u": 111
+      },
+      {
+        "accepted": false,
+        "u": 112
+      },
+      {
+        "accepted": false,
+        "u": 113
+      },
+      {
+        "accepted": false,
+        "u": 114
+      },
+      {
+        "accepted": false,
+        "u": 115
+      },
+      {
+        "accepted": false,
+        "u": 116
+      },
+      {
+        "accepted": false,
+        "u": 117
+      },
+      {
+        "accepted": false,
+        "u": 118
+      },
+      {
+        "accepted": false,
+        "u": 119
+      },
+      {
+        "accepted": false,
+        "u": 120
+      },
+      {
+        "accepted": false,
+        "u": 121
+      },
+      {
+        "accepted": false,
+        "u": 122
+      },
+      {
+        "accepted": false,
+        "u": 123
+      },
+      {
+        "accepted": false,
+        "u": 124
+      },
+      {
+        "accepted": false,
+        "u": 125
+      },
+      {
+        "accepted": false,
+        "u": 126
+      },
+      {
+        "accepted": false,
+        "u": 127
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          true,
+          true,
+          true
+        ],
+        "target_back": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "u": 128
+      },
+      {
+        "accepted": false,
+        "u": 129
+      },
+      {
+        "accepted": false,
+        "u": 130
+      },
+      {
+        "accepted": false,
+        "u": 131
+      },
+      {
+        "accepted": false,
+        "u": 132
+      },
+      {
+        "accepted": false,
+        "u": 133
+      },
+      {
+        "accepted": false,
+        "u": 134
+      },
+      {
+        "accepted": false,
+        "u": 135
+      },
+      {
+        "accepted": false,
+        "u": 136
+      },
+      {
+        "accepted": false,
+        "u": 137
+      },
+      {
+        "accepted": false,
+        "u": 138
+      },
+      {
+        "accepted": false,
+        "u": 139
+      },
+      {
+        "accepted": false,
+        "u": 140
+      },
+      {
+        "accepted": false,
+        "u": 141
+      },
+      {
+        "accepted": false,
+        "u": 142
+      },
+      {
+        "accepted": false,
+        "u": 143
+      },
+      {
+        "accepted": false,
+        "u": 144
+      },
+      {
+        "accepted": false,
+        "u": 145
+      },
+      {
+        "accepted": false,
+        "u": 146
+      },
+      {
+        "accepted": false,
+        "u": 147
+      },
+      {
+        "accepted": false,
+        "u": 148
+      },
+      {
+        "accepted": false,
+        "u": 149
+      },
+      {
+        "accepted": false,
+        "u": 150
+      },
+      {
+        "accepted": false,
+        "u": 151
+      },
+      {
+        "accepted": false,
+        "u": 152
+      },
+      {
+        "accepted": false,
+        "u": 153
+      },
+      {
+        "accepted": false,
+        "u": 154
+      },
+      {
+        "accepted": false,
+        "u": 155
+      },
+      {
+        "accepted": false,
+        "u": 156
+      },
+      {
+        "accepted": false,
+        "u": 157
+      },
+      {
+        "accepted": false,
+        "u": 158
+      },
+      {
+        "accepted": false,
+        "u": 159
+      },
+      {
+        "accepted": false,
+        "u": 160
+      },
+      {
+        "accepted": false,
+        "u": 161
+      },
+      {
+        "accepted": false,
+        "u": 162
+      },
+      {
+        "accepted": false,
+        "u": 163
+      },
+      {
+        "accepted": false,
+        "u": 164
+      },
+      {
+        "accepted": false,
+        "u": 165
+      },
+      {
+        "accepted": false,
+        "u": 166
+      },
+      {
+        "accepted": false,
+        "u": 167
+      },
+      {
+        "accepted": false,
+        "u": 168
+      },
+      {
+        "accepted": false,
+        "u": 169
+      },
+      {
+        "accepted": false,
+        "u": 170
+      },
+      {
+        "accepted": false,
+        "u": 171
+      },
+      {
+        "accepted": false,
+        "u": 172
+      },
+      {
+        "accepted": false,
+        "u": 173
+      },
+      {
+        "accepted": false,
+        "u": 174
+      },
+      {
+        "accepted": false,
+        "u": 175
+      },
+      {
+        "accepted": false,
+        "u": 176
+      },
+      {
+        "accepted": false,
+        "u": 177
+      },
+      {
+        "accepted": false,
+        "u": 178
+      },
+      {
+        "accepted": false,
+        "u": 179
+      },
+      {
+        "accepted": false,
+        "u": 180
+      },
+      {
+        "accepted": false,
+        "u": 181
+      },
+      {
+        "accepted": false,
+        "u": 182
+      },
+      {
+        "accepted": false,
+        "u": 183
+      },
+      {
+        "accepted": false,
+        "u": 184
+      },
+      {
+        "accepted": false,
+        "u": 185
+      },
+      {
+        "accepted": false,
+        "u": 186
+      },
+      {
+        "accepted": false,
+        "u": 187
+      },
+      {
+        "accepted": false,
+        "u": 188
+      },
+      {
+        "accepted": false,
+        "u": 189
+      },
+      {
+        "accepted": false,
+        "u": 190
+      },
+      {
+        "accepted": false,
+        "u": 191
+      },
+      {
+        "accepted": false,
+        "u": 192
+      },
+      {
+        "accepted": false,
+        "u": 193
+      },
+      {
+        "accepted": false,
+        "u": 194
+      },
+      {
+        "accepted": false,
+        "u": 195
+      },
+      {
+        "accepted": false,
+        "u": 196
+      },
+      {
+        "accepted": false,
+        "u": 197
+      },
+      {
+        "accepted": false,
+        "u": 198
+      },
+      {
+        "accepted": false,
+        "u": 199
+      },
+      {
+        "accepted": false,
+        "u": 200
+      },
+      {
+        "accepted": false,
+        "u": 201
+      },
+      {
+        "accepted": false,
+        "u": 202
+      },
+      {
+        "accepted": false,
+        "u": 203
+      },
+      {
+        "accepted": false,
+        "u": 204
+      },
+      {
+        "accepted": false,
+        "u": 205
+      },
+      {
+        "accepted": false,
+        "u": 206
+      },
+      {
+        "accepted": false,
+        "u": 207
+      },
+      {
+        "accepted": false,
+        "u": 208
+      },
+      {
+        "accepted": false,
+        "u": 209
+      },
+      {
+        "accepted": false,
+        "u": 210
+      },
+      {
+        "accepted": false,
+        "u": 211
+      },
+      {
+        "accepted": false,
+        "u": 212
+      },
+      {
+        "accepted": false,
+        "u": 213
+      },
+      {
+        "accepted": false,
+        "u": 214
+      },
+      {
+        "accepted": false,
+        "u": 215
+      },
+      {
+        "accepted": false,
+        "u": 216
+      },
+      {
+        "accepted": false,
+        "u": 217
+      },
+      {
+        "accepted": false,
+        "u": 218
+      },
+      {
+        "accepted": false,
+        "u": 219
+      },
+      {
+        "accepted": false,
+        "u": 220
+      },
+      {
+        "accepted": false,
+        "u": 221
+      },
+      {
+        "accepted": false,
+        "u": 222
+      },
+      {
+        "accepted": false,
+        "u": 223
+      },
+      {
+        "accepted": false,
+        "u": 224
+      },
+      {
+        "accepted": false,
+        "u": 225
+      },
+      {
+        "accepted": false,
+        "u": 226
+      },
+      {
+        "accepted": false,
+        "u": 227
+      },
+      {
+        "accepted": false,
+        "u": 228
+      },
+      {
+        "accepted": false,
+        "u": 229
+      },
+      {
+        "accepted": false,
+        "u": 230
+      },
+      {
+        "accepted": false,
+        "u": 231
+      },
+      {
+        "accepted": false,
+        "u": 232
+      },
+      {
+        "accepted": false,
+        "u": 233
+      },
+      {
+        "accepted": false,
+        "u": 234
+      },
+      {
+        "accepted": false,
+        "u": 235
+      },
+      {
+        "accepted": false,
+        "u": 236
+      },
+      {
+        "accepted": false,
+        "u": 237
+      },
+      {
+        "accepted": false,
+        "u": 238
+      },
+      {
+        "accepted": false,
+        "u": 239
+      },
+      {
+        "accepted": false,
+        "u": 240
+      },
+      {
+        "accepted": false,
+        "u": 241
+      },
+      {
+        "accepted": false,
+        "u": 242
+      },
+      {
+        "accepted": false,
+        "u": 243
+      },
+      {
+        "accepted": false,
+        "u": 244
+      },
+      {
+        "accepted": false,
+        "u": 245
+      },
+      {
+        "accepted": false,
+        "u": 246
+      },
+      {
+        "accepted": false,
+        "u": 247
+      },
+      {
+        "accepted": false,
+        "u": 248
+      },
+      {
+        "accepted": false,
+        "u": 249
+      },
+      {
+        "accepted": false,
+        "u": 250
+      },
+      {
+        "accepted": false,
+        "u": 251
+      },
+      {
+        "accepted": false,
+        "u": 252
+      },
+      {
+        "accepted": false,
+        "u": 253
+      },
+      {
+        "accepted": false,
+        "u": 254
+      },
+      {
+        "accepted": false,
+        "u": 255
+      }
+    ],
+    "valid_input": true
+  }
+]

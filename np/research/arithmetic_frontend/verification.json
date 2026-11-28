@@ -1,0 +1,151 @@
+{
+  "successful": true,
+  "scope": "Exhaustive production-classifier recognition and legacy arithmetic commutation; universal proof scope is recorded in ../../ILP_CNF.md.",
+  "coefficient_range": [
+    -3,
+    3
+  ],
+  "max_variables": 4,
+  "counts": {
+    "rows": 26811,
+    "worlds": 402345,
+    "true": 5602,
+    "false": 2801,
+    "clause": 5584,
+    "general": 12824,
+    "reduced_support": 1896
+  },
+  "legacy_commutations": 1170,
+  "valid_source_image_comparisons": 2668,
+  "examples": [
+    {
+      "row": [
+        -1,
+        -1,
+        -1
+      ],
+      "rhs": -1,
+      "recognition": {
+        "kind": "clause",
+        "clause": [
+          1,
+          2,
+          3
+        ],
+        "degree": 1,
+        "light_weight": 0
+      },
+      "legacy_parameters": {
+        "n": 23,
+        "m": 65,
+        "k": 3,
+        "k_bound": null,
+        "L": 190,
+        "variable_id_bits": 5,
+        "witness_bits": 23
+      },
+      "retained_direct_parameters": {
+        "n": 3,
+        "m": 1,
+        "L": 3
+      }
+    },
+    {
+      "row": [
+        1,
+        1
+      ],
+      "rhs": 1,
+      "recognition": {
+        "kind": "clause",
+        "clause": [
+          -1,
+          -2
+        ],
+        "degree": 1,
+        "light_weight": 0
+      },
+      "legacy_parameters": {
+        "n": 16,
+        "m": 45,
+        "k": 3,
+        "k_bound": null,
+        "L": 130,
+        "variable_id_bits": 5,
+        "witness_bits": 16
+      },
+      "retained_direct_parameters": {
+        "n": 2,
+        "m": 1,
+        "L": 2
+      }
+    },
+    {
+      "row": [
+        100,
+        1
+      ],
+      "rhs": 1,
+      "recognition": {
+        "kind": "clause",
+        "clause": [
+          -1
+        ],
+        "degree": 100,
+        "light_weight": 1
+      },
+      "legacy_parameters": {
+        "n": 51,
+        "m": 165,
+        "k": 3,
+        "k_bound": null,
+        "L": 475,
+        "variable_id_bits": 6,
+        "witness_bits": 51
+      },
+      "retained_direct_parameters": {
+        "n": 2,
+        "m": 1,
+        "L": 1
+      }
+    },
+    {
+      "row": [
+        1,
+        1,
+        1
+      ],
+      "rhs": 1,
+      "recognition": {
+        "kind": "general",
+        "clause": [],
+        "degree": 2,
+        "light_weight": 3
+      },
+      "legacy_parameters": {
+        "n": 23,
+        "m": 65,
+        "k": 3,
+        "k_bound": null,
+        "L": 190,
+        "variable_id_bits": 5,
+        "witness_bits": 23
+      },
+      "retained_direct_parameters": null
+    }
+  ],
+  "elapsed_seconds": 0.6855155999946874,
+  "peak_job_commit_bytes": 38670336,
+  "memory_limit_bytes": 1000000000,
+  "source_sha256": "f819c734c19186260884cfb21f65322a0e42ddd1c64ece6d6138bed3b708645c",
+  "dependencies_sha256": {
+    "encodings/weighted_rows.py": "6002ef3a1180bb26b2eaabaca93d9b19ae272796a4d7e30f7f08d283f45bd96d",
+    "encodings/full_adder.py": "5355b5f603396bd03ed96c9fac2760fbb19d67727f20f6d77e583e27d37aad58",
+    "encodings/cell_inputs.py": "272152eb8ff2b876535962a9318ee972f4c656c60eb063ee69126fa779fc1a79",
+    "encodings/functional.py": "b999141c66be5d2a14883e9f4a1d9570c4e9af226399fff4455a52173a48bb8b",
+    "transforms/ilp_cnf.py": "cdc73cac514dd6670555cc34151ef30f14f25c5d8a671b3ecebac99c6d3c3a1f",
+    "classic.py": "ab6feb889b52e0815b81bad928c1f5dd9510fdc0393993c532f9b15e822f411d",
+    "circuits.py": "bed3d1003320e59c5be20038c641386bdae5080e7e80873a9a52c72d480b443b"
+  },
+  "novelty": "unestablished; elementary argument and prior-art comparison pending"
+}

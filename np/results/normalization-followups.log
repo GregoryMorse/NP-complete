@@ -1,0 +1,11 @@
+Checking np/research/word_addition/verify.py
+Passed np/research/word_addition/verify.py
+Checking np/research/majority_closure/verify.py
+Passed np/research/majority_closure/verify.py
+Checking np/research/arithmetic_frontend/verify_gates.py
+Passed np/research/arithmetic_frontend/verify_gates.py
+Checking np/research/arithmetic_frontend/verify_parity_aliases.py
+Passed np/research/arithmetic_frontend/verify_parity_aliases.py
+Checking np/research/arithmetic_frontend/row_clauses.py
+Passed np/research/arithmetic_frontend/row_clauses.py
+All auxiliary receipts refreshed

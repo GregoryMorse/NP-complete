@@ -1,0 +1,27 @@
+{
+  "successful": true,
+  "canonical_admission": false,
+  "production_admission": false,
+  "stats": {
+    "directed": {
+      "profiles": 4166,
+      "smaller_output": 2443,
+      "positive_smaller_output": 1664
+    },
+    "undirected": {
+      "profiles": 1100,
+      "smaller_output": 296,
+      "positive_smaller_output": 135
+    }
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 100000000
+  },
+  "peak_job_commit_bytes": 39321600,
+  "sha256": {
+    "path_masks.py": "e613dc56e8de87fe381dc928aae62fd5bb246ce0b599c0f945f0c7f4d076d96f",
+    "verify_path_masks.py": "05d9296c5149cb4e7926322f2ff4cbc5dcdd4c28fef3542e9d98584306c5daf4",
+    "path_masks.md": "b7b08c66123ffad6f640bb29f7c3890d2df41eb9e2ae657a592673ec1bcdf2dc"
+  }
+}

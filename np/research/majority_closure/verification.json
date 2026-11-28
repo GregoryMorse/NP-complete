@@ -1,0 +1,190 @@
+{
+  "successful": true,
+  "production_admission": true,
+  "canonical_verification": "formal/verification.json",
+  "scope": "Universal majority closure of arbitrary raw width-at-most-two CNF and every coordinate projection, with an arbitrary target coordinate type and no helper-count bound. Explicit half/full-adder and XOR/AND/OR retained-boundary obstructions hold already at decision/existence level. An actual complete-domain fiber-count adapter proves every positive exact/uniform contract implies that decision contract, with a q=0 counterexample. Actual emitter exact/tagged upper fibers are independently checked on every boundary; The existing coded FormulaValid contract also transports through explicit complete-world and codec compatibility premises; The canonical CellWidths/CellWidthCodecs modules separately prove universal matching-upper fibers and concrete adder catalogue instantiations; this focused report audits the generic obstruction module. Nonlocal codecs, contextual aliases/constant restrictions and unrestricted reductions are outside the result.",
+  "novelty": "Established bijunctive closure property; no mathematical novelty claim. Canonical proof admission is recorded in formal/verification.json; comparison with prior formal libraries remains unestablished.",
+  "audited_declarations": {
+    "NPFormal.MajorityClosure.majority": [],
+    "NPFormal.MajorityClosure.combine": [],
+    "NPFormal.MajorityClosure.Closed": [],
+    "NPFormal.MajorityClosure.signed_eval": [
+      "propext"
+    ],
+    "NPFormal.MajorityClosure.binary_or": [
+      "propext"
+    ],
+    "NPFormal.MajorityClosure.row_closed": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.MajorityClosure.evaluate_eq": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.MajorityClosure.formula_closed": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.MajorityClosure.project": [],
+    "NPFormal.MajorityClosure.Projected": [],
+    "NPFormal.MajorityClosure.projected_closed": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.MajorityClosure.obstruction": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.MajorityClosure.width_lower": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.MajorityClosure.fiberCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.MajorityClosure.fiberCount_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.MajorityClosure.Counted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.MajorityClosure.counted_projected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.MajorityClosure.counted_width_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.MajorityClosure.coded_projected": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.MajorityClosure.coded_width_lower": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.MajorityClosure.bits": [
+      "propext"
+    ],
+    "NPFormal.MajorityClosure.halfAdder": [
+      "propext"
+    ],
+    "NPFormal.MajorityClosure.fullAdder": [
+      "propext"
+    ],
+    "NPFormal.MajorityClosure.xorGate": [
+      "propext"
+    ],
+    "NPFormal.MajorityClosure.andGate": [
+      "propext"
+    ],
+    "NPFormal.MajorityClosure.orGate": [
+      "propext"
+    ],
+    "NPFormal.MajorityClosure.halfAdder_not_closed": [
+      "propext"
+    ],
+    "NPFormal.MajorityClosure.fullAdder_not_closed": [
+      "propext"
+    ],
+    "NPFormal.MajorityClosure.xorGate_not_closed": [
+      "propext"
+    ],
+    "NPFormal.MajorityClosure.andGate_not_closed": [
+      "propext"
+    ],
+    "NPFormal.MajorityClosure.orGate_not_closed": [
+      "propext"
+    ],
+    "NPFormal.MajorityClosure.halfAdder_no_width_two": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.MajorityClosure.fullAdder_no_width_two": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.MajorityClosure.xorGate_no_width_two": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.MajorityClosure.andGate_no_width_two": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.MajorityClosure.orGate_no_width_two": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.MajorityClosure.zero_factor_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axiom_log": "'NPFormal.MajorityClosure.majority' does not depend on any axioms\n'NPFormal.MajorityClosure.combine' does not depend on any axioms\n'NPFormal.MajorityClosure.Closed' does not depend on any axioms\n'NPFormal.MajorityClosure.signed_eval' depends on axioms: [propext]\n'NPFormal.MajorityClosure.binary_or' depends on axioms: [propext]\n'NPFormal.MajorityClosure.row_closed' depends on axioms: [propext, Quot.sound]\n'NPFormal.MajorityClosure.evaluate_eq' depends on axioms: [propext, Quot.sound]\n'NPFormal.MajorityClosure.formula_closed' depends on axioms: [propext, Quot.sound]\n'NPFormal.MajorityClosure.project' does not depend on any axioms\n'NPFormal.MajorityClosure.Projected' does not depend on any axioms\n'NPFormal.MajorityClosure.projected_closed' depends on axioms: [propext, Quot.sound]\n'NPFormal.MajorityClosure.obstruction' depends on axioms: [propext, Quot.sound]\n'NPFormal.MajorityClosure.width_lower' depends on axioms: [propext, Quot.sound]\n'NPFormal.MajorityClosure.fiberCount' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.MajorityClosure.fiberCount_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.MajorityClosure.Counted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.MajorityClosure.counted_projected' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.MajorityClosure.counted_width_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.MajorityClosure.coded_projected' depends on axioms: [propext, Quot.sound]\n'NPFormal.MajorityClosure.coded_width_lower' depends on axioms: [propext, Quot.sound]\n'NPFormal.MajorityClosure.bits' depends on axioms: [propext]\n'NPFormal.MajorityClosure.halfAdder' depends on axioms: [propext]\n'NPFormal.MajorityClosure.fullAdder' depends on axioms: [propext]\n'NPFormal.MajorityClosure.xorGate' depends on axioms: [propext]\n'NPFormal.MajorityClosure.andGate' depends on axioms: [propext]\n'NPFormal.MajorityClosure.orGate' depends on axioms: [propext]\n'NPFormal.MajorityClosure.halfAdder_not_closed' depends on axioms: [propext]\n'NPFormal.MajorityClosure.fullAdder_not_closed' depends on axioms: [propext]\n'NPFormal.MajorityClosure.xorGate_not_closed' depends on axioms: [propext]\n'NPFormal.MajorityClosure.andGate_not_closed' depends on axioms: [propext]\n'NPFormal.MajorityClosure.orGate_not_closed' depends on axioms: [propext]\n'NPFormal.MajorityClosure.halfAdder_no_width_two' depends on axioms: [propext, Quot.sound]\n'NPFormal.MajorityClosure.fullAdder_no_width_two' depends on axioms: [propext, Quot.sound]\n'NPFormal.MajorityClosure.xorGate_no_width_two' depends on axioms: [propext, Quot.sound]\n'NPFormal.MajorityClosure.andGate_no_width_two' depends on axioms: [propext, Quot.sound]\n'NPFormal.MajorityClosure.orGate_no_width_two' depends on axioms: [propext, Quot.sound]\n'NPFormal.MajorityClosure.zero_factor_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "finite_checks": {
+    "counterexamples": 5,
+    "boundary_worlds": 72,
+    "relation_profiles": 278,
+    "relation_triples": 132130,
+    "raw_rows": 72,
+    "row_triples": 23417,
+    "closed_relation_counts": {
+      "0": 2,
+      "1": 4,
+      "2": 16,
+      "3": 166
+    }
+  },
+  "rejected_corruptions": [
+    "wrong-boundary-truth",
+    "wrong-majority-world",
+    "accepted-majority",
+    "invalid-positive-source",
+    "untyped-source-coordinate",
+    "untyped-dimension",
+    "missing-obstruction",
+    "duplicate-obstruction"
+  ],
+  "ordinary_fiber_checks": {
+    "profiles": 10,
+    "boundary_fibers": 144,
+    "target_worlds": 312,
+    "exact_models": 24,
+    "strict_models": 48
+  },
+  "fiber_rejected_corruptions": [
+    "wrong-fiber-count",
+    "missing-boundary-fiber",
+    "duplicate-boundary-fiber",
+    "wrong-retained-dimension",
+    "untyped-fiber-count",
+    "untyped-division-flag"
+  ],
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1000000000
+  },
+  "peak_job_commit_bytes": 919339008,
+  "elapsed_seconds": 3.3752009000163525,
+  "temporary_fixture_removed": true,
+  "sha256": {
+    "np/formal/NPFormal/MajorityClosure.lean": "230e4011a344183bd5146e65086421d9cc1ad4012fe458a39c2288b4c6f5c30a",
+    "np/research/majority_closure/MajorityClosure.lean": "1a0df45a9f4dc845972b55ce178f7a6169830b74edf29cf9370b467db5a89a23",
+    "np/research/majority_closure/verify.py": "1c5f13d77e847ae54cf25b1bc5ee535fb9a71975d4d4a33462532e9cf6f39d9a",
+    "np/research/majority_closure/README.md": "3566340bb2018958ead81af1ae8b9ee9177bc147bfcfda7700dad7c1594095a8",
+    "np/formal/verification.json": "b6008462ad8095bf3733f763d43d57bd2138173239ade945eb81d8df800c8a96",
+    "np/circuits.py": "bed3d1003320e59c5be20038c641386bdae5080e7e80873a9a52c72d480b443b"
+  }
+}

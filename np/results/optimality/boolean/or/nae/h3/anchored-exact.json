@@ -1,0 +1,86 @@
+{
+  "certificate": {
+    "schema_version": 1,
+    "kind": "boolean_constraint_cover_minimum_v1",
+    "specification": {
+      "boundary": 3,
+      "auxiliary": 3,
+      "width": 3,
+      "relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "contract": "exact",
+      "factor": 1,
+      "family": "nae",
+      "reference_mode": "anchored"
+    },
+    "specification_sha256": "975c0f0d42978644061de02e20bbb060e45293fd42ba6c76ea488f2811d78805",
+    "clauses": [
+      [
+        -1,
+        -2,
+        3
+      ],
+      [
+        -1,
+        3,
+        4
+      ],
+      [
+        -2,
+        3,
+        4
+      ],
+      [
+        -4,
+        -4,
+        5
+      ],
+      [
+        -4,
+        -4,
+        6
+      ]
+    ],
+    "fiber_counts": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "size": {
+      "variables": 6,
+      "auxiliary": 3,
+      "clauses": 5,
+      "literals": 15,
+      "maximum_width": 3
+    },
+    "lower_bound": {
+      "status": "no_gadget_within_bound",
+      "nodes": 3679,
+      "witness_nodes": 341,
+      "cover_nodes": 3338,
+      "elapsed_seconds": 0.10037350002676249,
+      "method": "witness_cover"
+    },
+    "independently_proven": true,
+    "scope": "Full frozen constraint universe and explicit decoder/witness domain at declared slots; minimum constraint count only.",
+    "global_reduction_optimality": false,
+    "literal_lower_bound": {
+      "status": "fixed_arity",
+      "arity": 3
+    },
+    "literal_optimal_at_minimum_clauses": true
+  }
+}

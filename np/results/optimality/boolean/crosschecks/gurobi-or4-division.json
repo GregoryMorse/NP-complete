@@ -1,0 +1,178 @@
+{
+  "specification": {
+    "boundary": 4,
+    "auxiliary": 2,
+    "width": 3,
+    "relation": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "contract": "uniform",
+    "factor": 2,
+    "family": "cnf",
+    "reference_mode": "none"
+  },
+  "resources": {
+    "assignment_rows": 64,
+    "candidate_clauses": 233,
+    "falsification_incidences": 2688
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 2000000000
+  },
+  "synthesis": {
+    "backend": "Gurobi",
+    "version": [
+      13,
+      0,
+      2
+    ],
+    "status_code": 2,
+    "has_incumbent": true,
+    "numerical_solver_optimal": true,
+    "independent_proof": false,
+    "elapsed_seconds": 0.15115249995142221,
+    "model_variables": 293,
+    "model_constraints": 2599,
+    "model_nonzeros": 7848,
+    "clauses": [
+      [
+        -1,
+        -6
+      ],
+      [
+        -3,
+        -6
+      ],
+      [
+        1,
+        3,
+        6
+      ],
+      [
+        2,
+        4,
+        -6
+      ]
+    ],
+    "objective_clauses": 4,
+    "objective_literals": 10,
+    "lex_weight": 613,
+    "numerical_scalar_objective": 2462.0,
+    "numerical_scalar_bound": 2462.0
+  },
+  "status": "solver_finished",
+  "certificate": {
+    "schema_version": 1,
+    "kind": "boolean_constraint_minimum_v1",
+    "specification": {
+      "boundary": 4,
+      "auxiliary": 2,
+      "width": 3,
+      "relation": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "contract": "uniform",
+      "factor": 2,
+      "family": "cnf",
+      "reference_mode": "none"
+    },
+    "specification_sha256": "6a00cc51da1c02103684abe9700e0e926ee5aca4765c08ef553d559999d91352",
+    "clauses": [
+      [
+        -1,
+        -6
+      ],
+      [
+        -3,
+        -6
+      ],
+      [
+        1,
+        3,
+        6
+      ],
+      [
+        2,
+        4,
+        -6
+      ]
+    ],
+    "fiber_counts": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "size": {
+      "variables": 6,
+      "auxiliary": 2,
+      "clauses": 4,
+      "literals": 10,
+      "maximum_width": 3
+    },
+    "lower_bound": {
+      "status": "no_gadget_within_bound",
+      "complete_through": 3,
+      "nodes": 136736,
+      "elapsed_seconds": 0.6853932000230998,
+      "admissible_clauses": 168,
+      "total_clauses": 233
+    },
+    "independently_proven": true,
+    "scope": "Full frozen constraint universe and explicit decoder/witness domain at declared slots; minimum constraint count only.",
+    "global_reduction_optimality": false,
+    "literal_lower_bound": {
+      "status": "no_gadget_within_bound",
+      "complete_through": 4,
+      "nodes": 272563,
+      "elapsed_seconds": 1.5768202999606729,
+      "admissible_clauses": 168,
+      "total_clauses": 233
+    },
+    "literal_optimal_at_minimum_clauses": true
+  },
+  "peak_job_commit_bytes": 47886336
+}

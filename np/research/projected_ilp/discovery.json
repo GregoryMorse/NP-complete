@@ -1,0 +1,472 @@
+{
+  "successful": true,
+  "canonical_admission": false,
+  "discovery_only": true,
+  "scope": "Two retained XOR ports, 0..2 private Boolean bits, at most two signed rows, coefficient/RHS fields at most two bits. Every field-cap threshold truth table and unordered pair is searched. For each cap, a minimum-nonzero representative per row truth table suffices for size discovery; this is not an inventory of all syntactic gadgets.",
+  "cost_coordinates": [
+    "variables",
+    "rows",
+    "nonzeros",
+    "coefficient_bits",
+    "rhs_bits",
+    "dense_payload_bits"
+  ],
+  "profiles": [
+    {
+      "h": 0,
+      "coefficient_cap": 1,
+      "rhs_cap": 1,
+      "distinct_threshold_rows": 5,
+      "tested_pairs": 15,
+      "decision_pairs": 0,
+      "one_row_encodings": 0
+    },
+    {
+      "h": 0,
+      "coefficient_cap": 1,
+      "rhs_cap": 2,
+      "distinct_threshold_rows": 6,
+      "tested_pairs": 21,
+      "decision_pairs": 0,
+      "one_row_encodings": 0
+    },
+    {
+      "h": 0,
+      "coefficient_cap": 2,
+      "rhs_cap": 1,
+      "distinct_threshold_rows": 12,
+      "tested_pairs": 78,
+      "decision_pairs": 0,
+      "one_row_encodings": 0
+    },
+    {
+      "h": 0,
+      "coefficient_cap": 2,
+      "rhs_cap": 2,
+      "distinct_threshold_rows": 14,
+      "tested_pairs": 105,
+      "decision_pairs": 1,
+      "one_row_encodings": 0
+    },
+    {
+      "h": 1,
+      "coefficient_cap": 1,
+      "rhs_cap": 1,
+      "distinct_threshold_rows": 9,
+      "tested_pairs": 45,
+      "decision_pairs": 0,
+      "one_row_encodings": 0
+    },
+    {
+      "h": 1,
+      "coefficient_cap": 1,
+      "rhs_cap": 2,
+      "distinct_threshold_rows": 13,
+      "tested_pairs": 91,
+      "decision_pairs": 0,
+      "one_row_encodings": 0
+    },
+    {
+      "h": 1,
+      "coefficient_cap": 2,
+      "rhs_cap": 1,
+      "distinct_threshold_rows": 52,
+      "tested_pairs": 1378,
+      "decision_pairs": 3,
+      "one_row_encodings": 0
+    },
+    {
+      "h": 1,
+      "coefficient_cap": 2,
+      "rhs_cap": 2,
+      "distinct_threshold_rows": 75,
+      "tested_pairs": 2850,
+      "decision_pairs": 20,
+      "one_row_encodings": 0
+    },
+    {
+      "h": 2,
+      "coefficient_cap": 1,
+      "rhs_cap": 1,
+      "distinct_threshold_rows": 17,
+      "tested_pairs": 153,
+      "decision_pairs": 0,
+      "one_row_encodings": 0
+    },
+    {
+      "h": 2,
+      "coefficient_cap": 1,
+      "rhs_cap": 2,
+      "distinct_threshold_rows": 28,
+      "tested_pairs": 406,
+      "decision_pairs": 0,
+      "one_row_encodings": 0
+    },
+    {
+      "h": 2,
+      "coefficient_cap": 2,
+      "rhs_cap": 1,
+      "distinct_threshold_rows": 248,
+      "tested_pairs": 30876,
+      "decision_pairs": 74,
+      "one_row_encodings": 0
+    },
+    {
+      "h": 2,
+      "coefficient_cap": 2,
+      "rhs_cap": 2,
+      "distinct_threshold_rows": 406,
+      "tested_pairs": 82621,
+      "decision_pairs": 279,
+      "one_row_encodings": 0
+    }
+  ],
+  "frontier": [
+    {
+      "contract": "decision",
+      "cost": [
+        2,
+        2,
+        4,
+        2,
+        2,
+        12
+      ],
+      "helper_bits": 0,
+      "factor": 1,
+      "boundary_counts": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "rows": [
+        {
+          "coefficients": [
+            -1,
+            -1
+          ],
+          "rhs": -1,
+          "nnz": 2,
+          "coefficient_l1": 2,
+          "a_bits": 1,
+          "r_bits": 1
+        },
+        {
+          "coefficients": [
+            1,
+            1
+          ],
+          "rhs": 1,
+          "nnz": 2,
+          "coefficient_l1": 2,
+          "a_bits": 2,
+          "r_bits": 2
+        }
+      ],
+      "helper_completions": [
+        [],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        []
+      ]
+    },
+    {
+      "contract": "decision",
+      "cost": [
+        3,
+        2,
+        5,
+        2,
+        1,
+        14
+      ],
+      "helper_bits": 1,
+      "factor": 1,
+      "boundary_counts": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "rows": [
+        {
+          "coefficients": [
+            -2,
+            1,
+            1
+          ],
+          "rhs": -1,
+          "nnz": 3,
+          "coefficient_l1": 4,
+          "a_bits": 2,
+          "r_bits": 1
+        },
+        {
+          "coefficients": [
+            0,
+            -1,
+            -1
+          ],
+          "rhs": -1,
+          "nnz": 2,
+          "coefficient_l1": 2,
+          "a_bits": 1,
+          "r_bits": 1
+        }
+      ],
+      "helper_completions": [
+        [],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        []
+      ]
+    },
+    {
+      "contract": "exact",
+      "cost": [
+        2,
+        2,
+        4,
+        2,
+        2,
+        12
+      ],
+      "helper_bits": 0,
+      "factor": 1,
+      "boundary_counts": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "rows": [
+        {
+          "coefficients": [
+            -1,
+            -1
+          ],
+          "rhs": -1,
+          "nnz": 2,
+          "coefficient_l1": 2,
+          "a_bits": 1,
+          "r_bits": 1
+        },
+        {
+          "coefficients": [
+            1,
+            1
+          ],
+          "rhs": 1,
+          "nnz": 2,
+          "coefficient_l1": 2,
+          "a_bits": 2,
+          "r_bits": 2
+        }
+      ],
+      "helper_completions": [
+        [],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        []
+      ]
+    },
+    {
+      "contract": "exact",
+      "cost": [
+        3,
+        2,
+        5,
+        2,
+        1,
+        14
+      ],
+      "helper_bits": 1,
+      "factor": 1,
+      "boundary_counts": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "rows": [
+        {
+          "coefficients": [
+            -2,
+            1,
+            1
+          ],
+          "rhs": -1,
+          "nnz": 3,
+          "coefficient_l1": 4,
+          "a_bits": 2,
+          "r_bits": 1
+        },
+        {
+          "coefficients": [
+            0,
+            -1,
+            -1
+          ],
+          "rhs": -1,
+          "nnz": 2,
+          "coefficient_l1": 2,
+          "a_bits": 1,
+          "r_bits": 1
+        }
+      ],
+      "helper_completions": [
+        [],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        []
+      ]
+    },
+    {
+      "contract": "strict_uniform",
+      "cost": [
+        3,
+        2,
+        4,
+        2,
+        2,
+        16
+      ],
+      "helper_bits": 1,
+      "factor": 2,
+      "boundary_counts": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "rows": [
+        {
+          "coefficients": [
+            0,
+            -1,
+            -1
+          ],
+          "rhs": -1,
+          "nnz": 2,
+          "coefficient_l1": 2,
+          "a_bits": 1,
+          "r_bits": 1
+        },
+        {
+          "coefficients": [
+            0,
+            1,
+            1
+          ],
+          "rhs": 1,
+          "nnz": 2,
+          "coefficient_l1": 2,
+          "a_bits": 2,
+          "r_bits": 2
+        }
+      ],
+      "helper_completions": [
+        [],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        []
+      ]
+    },
+    {
+      "contract": "strict_uniform",
+      "cost": [
+        4,
+        2,
+        5,
+        2,
+        1,
+        18
+      ],
+      "helper_bits": 2,
+      "factor": 2,
+      "boundary_counts": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "rows": [
+        {
+          "coefficients": [
+            -2,
+            0,
+            1,
+            1
+          ],
+          "rhs": -1,
+          "nnz": 3,
+          "coefficient_l1": 4,
+          "a_bits": 2,
+          "r_bits": 1
+        },
+        {
+          "coefficients": [
+            0,
+            0,
+            -1,
+            -1
+          ],
+          "rhs": -1,
+          "nnz": 2,
+          "coefficient_l1": 2,
+          "a_bits": 1,
+          "r_bits": 1
+        }
+      ],
+      "helper_completions": [
+        [],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        []
+      ]
+    }
+  ],
+  "novelty": "unestablished; elementary slack-bit reformulation",
+  "proof_obligations": [
+    "All-helper source-polarity and coefficient-field bounds",
+    "No-helper RHS width bound and all-helper dense-payload lower bound",
+    "RHS-one exact and strict-helper lower bounds and attained ordinary codecs",
+    "Canonical Lean proof and native integration before admission"
+  ],
+  "source_sha256": "0929b5cc40ec7ec747ddb73a9564aeb28576cf711747441e6eb6a783a5b23ce1",
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 200000000
+  },
+  "peak_job_commit_bytes": 36622336,
+  "elapsed_seconds": 0.048739399993792176
+}

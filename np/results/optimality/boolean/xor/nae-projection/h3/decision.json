@@ -1,0 +1,31 @@
+{
+  "certificate": {
+    "schema_version": 1,
+    "kind": "nae_symmetry_obstruction_v1",
+    "rule": "boundary_complement_closure",
+    "specification": {
+      "boundary": 3,
+      "auxiliary": 3,
+      "width": 3,
+      "relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "contract": "decision",
+      "factor": 1,
+      "family": "nae",
+      "reference_mode": "none"
+    },
+    "specification_sha256": "cf2212ddb8d70fc986c789023b8727750023b13730ee48fee0a140293edde080",
+    "witness_boundary": 0,
+    "independently_proven": true,
+    "global_reduction_optimality": false,
+    "scope": "All unanchored signed NAE formulas under this decoder; same obstruction for every number of additional private variables."
+  }
+}

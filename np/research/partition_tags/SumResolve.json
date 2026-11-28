@@ -1,0 +1,94 @@
+{
+  "successful": true,
+  "canonical_admission": false,
+  "source_sha256": "12c18c872eb6acccfffa2e814d633def477b350669f5aebd08db8fdab31ec844",
+  "canonical_parent_sha256": "8769b881ce8a57eb7b53262e2e637a70d53c4603ae7ad10f062969795bde20c8",
+  "dependencies_sha256": {
+    "np/research/partition_tags/UnsignedFields.lean": "34a5b297e943170491cfa3674579163e48d341c052b7129d9b9f40259224a330",
+    "np/research/partition_tags/SumNormalize.lean": "494e3c6bde7740ca75c0732fdb7245bae819d8a86fc343929bd337e2cd4bd967",
+    "np/research/partition_tags/SumResolve.lean": "12c18c872eb6acccfffa2e814d633def477b350669f5aebd08db8fdab31ec844",
+    "np/research/partition_tags/PartitionPacked.lean": "e8a967afe9aab32bf156abb224804861a477fa002e7b5e818a1555075d18be86",
+    "np/formal/verification.json": "8769b881ce8a57eb7b53262e2e637a70d53c4603ae7ad10f062969795bde20c8",
+    "np/formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "audited_declarations": {
+    "NPFormal.SumResolve.mass": [],
+    "NPFormal.SumResolve.falseInstance": [],
+    "NPFormal.SumResolve.value_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.SumResolve.oversized_rejects": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.SumResolve.false_rejects": [
+      "propext"
+    ],
+    "NPFormal.SumResolve.output": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SumResolve.output_large": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SumResolve.output_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SumResolve.witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SumResolve.reduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SumResolve.count_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SumResolve.dominance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SumResolve.resolved_optimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SumResolve.packed_fields": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SumResolve.false_fixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SumResolve.idempotent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axiom_log": "'NPFormal.SumResolve.mass' does not depend on any axioms\n'NPFormal.SumResolve.falseInstance' does not depend on any axioms\n'NPFormal.SumResolve.value_bound' depends on axioms: [propext, Quot.sound]\n'NPFormal.SumResolve.oversized_rejects' depends on axioms: [propext, Quot.sound]\n'NPFormal.SumResolve.false_rejects' depends on axioms: [propext]\n'NPFormal.SumResolve.output' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.SumResolve.output_large' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.SumResolve.output_small' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.SumResolve.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.SumResolve.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.SumResolve.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.SumResolve.dominance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.SumResolve.resolved_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.SumResolve.packed_fields' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.SumResolve.false_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.SumResolve.idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1100000000
+  },
+  "peak_job_commit_bytes": 894210048,
+  "elapsed_seconds": 5.013459099980537,
+  "scope": "Generic unsigned common-field minima and witness/count-preserving Subset Sum header/empty-target normalization, complete parameters and payload dominance. No unrestricted whole-reduction optimum follows.",
+  "historical": true,
+  "historical_reason": "Superseded by the canonical NPFormal module; this staged receipt adds no current coverage."
+}

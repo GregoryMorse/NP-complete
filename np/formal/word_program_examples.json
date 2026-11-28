@@ -1,0 +1,5412 @@
+[
+  {
+    "K": 0,
+    "L": 0,
+    "M": 0,
+    "case": {
+      "bound": 0,
+      "constant": false,
+      "extra": [],
+      "id": "word/0000",
+      "kind": "word",
+      "label": "complete-small-signed-words",
+      "left": [],
+      "n": 0,
+      "right": [],
+      "terms": [],
+      "width": 0
+    },
+    "clauses": [],
+    "division": false,
+    "factor": 1,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      }
+    ],
+    "ports": [],
+    "sources": [
+      {
+        "image": [],
+        "source": {
+          "bits": [],
+          "tag": null
+        },
+        "source_back": {
+          "bits": [],
+          "tag": null
+        }
+      }
+    ],
+    "target_mode": "complete",
+    "target_n": 0,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": null
+        },
+        "target_back": [],
+        "u": 0
+      }
+    ]
+  },
+  {
+    "K": 0,
+    "L": 0,
+    "M": 0,
+    "case": {
+      "bound": 0,
+      "constant": false,
+      "extra": [],
+      "id": "word/0000",
+      "kind": "word",
+      "label": "complete-small-signed-words",
+      "left": [],
+      "n": 0,
+      "right": [],
+      "terms": [],
+      "width": 0
+    },
+    "clauses": [],
+    "division": true,
+    "factor": 2,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      }
+    ],
+    "ports": [],
+    "sources": [
+      {
+        "image": [
+          false
+        ],
+        "source": {
+          "bits": [],
+          "tag": false
+        },
+        "source_back": {
+          "bits": [],
+          "tag": false
+        }
+      },
+      {
+        "image": [
+          true
+        ],
+        "source": {
+          "bits": [],
+          "tag": true
+        },
+        "source_back": {
+          "bits": [],
+          "tag": true
+        }
+      }
+    ],
+    "target_mode": "complete",
+    "target_n": 1,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": false
+        },
+        "target_back": [
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": true
+        },
+        "target_back": [
+          true
+        ],
+        "u": 1
+      }
+    ]
+  },
+  {
+    "K": 0,
+    "L": 0,
+    "M": 1,
+    "case": {
+      "bound": 0,
+      "constant": false,
+      "extra": [
+        []
+      ],
+      "id": "word/0001",
+      "kind": "word",
+      "label": "complete-small-signed-words",
+      "left": [],
+      "n": 0,
+      "right": [],
+      "terms": [],
+      "width": 0
+    },
+    "clauses": [
+      []
+    ],
+    "division": false,
+    "factor": 1,
+    "forward": [
+      {
+        "accepted": false,
+        "image": [],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      }
+    ],
+    "ports": [],
+    "sources": [],
+    "target_mode": "complete",
+    "target_n": 0,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      }
+    ]
+  },
+  {
+    "K": 0,
+    "L": 0,
+    "M": 1,
+    "case": {
+      "bound": 0,
+      "constant": false,
+      "extra": [
+        []
+      ],
+      "id": "word/0001",
+      "kind": "word",
+      "label": "complete-small-signed-words",
+      "left": [],
+      "n": 0,
+      "right": [],
+      "terms": [],
+      "width": 0
+    },
+    "clauses": [
+      []
+    ],
+    "division": true,
+    "factor": 2,
+    "forward": [
+      {
+        "accepted": false,
+        "image": [],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      }
+    ],
+    "ports": [],
+    "sources": [],
+    "target_mode": "complete",
+    "target_n": 1,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      }
+    ]
+  },
+  {
+    "K": 1,
+    "L": 1,
+    "M": 1,
+    "case": {
+      "bound": 0,
+      "constant": true,
+      "extra": [],
+      "id": "word/0002",
+      "kind": "word",
+      "label": "complete-small-signed-words",
+      "left": [],
+      "n": 0,
+      "right": [],
+      "terms": [],
+      "width": 0
+    },
+    "clauses": [
+      [
+        -1
+      ]
+    ],
+    "division": false,
+    "factor": 1,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      }
+    ],
+    "ports": [],
+    "sources": [
+      {
+        "image": [
+          false
+        ],
+        "source": {
+          "bits": [],
+          "tag": null
+        },
+        "source_back": {
+          "bits": [],
+          "tag": null
+        }
+      }
+    ],
+    "target_mode": "complete",
+    "target_n": 1,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": null
+        },
+        "target_back": [
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      }
+    ]
+  },
+  {
+    "K": 1,
+    "L": 1,
+    "M": 1,
+    "case": {
+      "bound": 0,
+      "constant": true,
+      "extra": [],
+      "id": "word/0002",
+      "kind": "word",
+      "label": "complete-small-signed-words",
+      "left": [],
+      "n": 0,
+      "right": [],
+      "terms": [],
+      "width": 0
+    },
+    "clauses": [
+      [
+        -1
+      ]
+    ],
+    "division": true,
+    "factor": 2,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      }
+    ],
+    "ports": [],
+    "sources": [
+      {
+        "image": [
+          false,
+          false
+        ],
+        "source": {
+          "bits": [],
+          "tag": false
+        },
+        "source_back": {
+          "bits": [],
+          "tag": false
+        }
+      },
+      {
+        "image": [
+          false,
+          true
+        ],
+        "source": {
+          "bits": [],
+          "tag": true
+        },
+        "source_back": {
+          "bits": [],
+          "tag": true
+        }
+      }
+    ],
+    "target_mode": "complete",
+    "target_n": 2,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": false
+        },
+        "target_back": [
+          false,
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": true
+        },
+        "target_back": [
+          false,
+          true
+        ],
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      }
+    ]
+  },
+  {
+    "K": 1,
+    "L": 1,
+    "M": 2,
+    "case": {
+      "bound": 0,
+      "constant": true,
+      "extra": [
+        []
+      ],
+      "id": "word/0003",
+      "kind": "word",
+      "label": "complete-small-signed-words",
+      "left": [],
+      "n": 0,
+      "right": [],
+      "terms": [],
+      "width": 0
+    },
+    "clauses": [
+      [
+        -1
+      ],
+      []
+    ],
+    "division": false,
+    "factor": 1,
+    "forward": [
+      {
+        "accepted": false,
+        "image": [
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      }
+    ],
+    "ports": [],
+    "sources": [],
+    "target_mode": "complete",
+    "target_n": 1,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      }
+    ]
+  },
+  {
+    "K": 1,
+    "L": 1,
+    "M": 2,
+    "case": {
+      "bound": 0,
+      "constant": true,
+      "extra": [
+        []
+      ],
+      "id": "word/0003",
+      "kind": "word",
+      "label": "complete-small-signed-words",
+      "left": [],
+      "n": 0,
+      "right": [],
+      "terms": [],
+      "width": 0
+    },
+    "clauses": [
+      [
+        -1
+      ],
+      []
+    ],
+    "division": true,
+    "factor": 2,
+    "forward": [
+      {
+        "accepted": false,
+        "image": [
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      }
+    ],
+    "ports": [],
+    "sources": [],
+    "target_mode": "complete",
+    "target_n": 2,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 13,
+    "M": 5,
+    "case": {
+      "bound": 0,
+      "constant": true,
+      "extra": [],
+      "id": "word/0004",
+      "kind": "word",
+      "label": "complete-small-signed-words",
+      "left": [
+        1
+      ],
+      "n": 0,
+      "right": [
+        1
+      ],
+      "terms": [],
+      "width": 1
+    },
+    "clauses": [
+      [
+        -1
+      ],
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        -1,
+        -1,
+        -2
+      ],
+      [
+        1,
+        -1,
+        2
+      ],
+      [
+        -1,
+        1,
+        2
+      ]
+    ],
+    "division": false,
+    "factor": 1,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [
+          false,
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      }
+    ],
+    "ports": [
+      2
+    ],
+    "sources": [
+      {
+        "image": [
+          false,
+          false
+        ],
+        "source": {
+          "bits": [],
+          "tag": null
+        },
+        "source_back": {
+          "bits": [],
+          "tag": null
+        }
+      }
+    ],
+    "target_mode": "complete",
+    "target_n": 2,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": null
+        },
+        "target_back": [
+          false,
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 13,
+    "M": 5,
+    "case": {
+      "bound": 0,
+      "constant": true,
+      "extra": [],
+      "id": "word/0004",
+      "kind": "word",
+      "label": "complete-small-signed-words",
+      "left": [
+        1
+      ],
+      "n": 0,
+      "right": [
+        1
+      ],
+      "terms": [],
+      "width": 1
+    },
+    "clauses": [
+      [
+        -1
+      ],
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        -1,
+        -1,
+        -2
+      ],
+      [
+        1,
+        -1,
+        2
+      ],
+      [
+        -1,
+        1,
+        2
+      ]
+    ],
+    "division": true,
+    "factor": 2,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [
+          false,
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      }
+    ],
+    "ports": [
+      2
+    ],
+    "sources": [
+      {
+        "image": [
+          false,
+          false,
+          false
+        ],
+        "source": {
+          "bits": [],
+          "tag": false
+        },
+        "source_back": {
+          "bits": [],
+          "tag": false
+        }
+      },
+      {
+        "image": [
+          false,
+          false,
+          true
+        ],
+        "source": {
+          "bits": [],
+          "tag": true
+        },
+        "source_back": {
+          "bits": [],
+          "tag": true
+        }
+      }
+    ],
+    "target_mode": "complete",
+    "target_n": 3,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": false
+        },
+        "target_back": [
+          false,
+          false,
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": true
+        },
+        "target_back": [
+          false,
+          false,
+          true
+        ],
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 13,
+    "M": 6,
+    "case": {
+      "bound": 0,
+      "constant": true,
+      "extra": [
+        []
+      ],
+      "id": "word/0005",
+      "kind": "word",
+      "label": "complete-small-signed-words",
+      "left": [
+        1
+      ],
+      "n": 0,
+      "right": [
+        1
+      ],
+      "terms": [],
+      "width": 1
+    },
+    "clauses": [
+      [
+        -1
+      ],
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        -1,
+        -1,
+        -2
+      ],
+      [
+        1,
+        -1,
+        2
+      ],
+      [
+        -1,
+        1,
+        2
+      ],
+      []
+    ],
+    "division": false,
+    "factor": 1,
+    "forward": [
+      {
+        "accepted": false,
+        "image": [
+          false,
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      }
+    ],
+    "ports": [
+      2
+    ],
+    "sources": [],
+    "target_mode": "complete",
+    "target_n": 2,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 13,
+    "M": 6,
+    "case": {
+      "bound": 0,
+      "constant": true,
+      "extra": [
+        []
+      ],
+      "id": "word/0005",
+      "kind": "word",
+      "label": "complete-small-signed-words",
+      "left": [
+        1
+      ],
+      "n": 0,
+      "right": [
+        1
+      ],
+      "terms": [],
+      "width": 1
+    },
+    "clauses": [
+      [
+        -1
+      ],
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        -1,
+        -1,
+        -2
+      ],
+      [
+        1,
+        -1,
+        2
+      ],
+      [
+        -1,
+        1,
+        2
+      ],
+      []
+    ],
+    "division": true,
+    "factor": 2,
+    "forward": [
+      {
+        "accepted": false,
+        "image": [
+          false,
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      }
+    ],
+    "ports": [
+      2
+    ],
+    "sources": [],
+    "target_mode": "complete",
+    "target_n": 3,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 41,
+    "M": 15,
+    "case": {
+      "bound": 0,
+      "constant": true,
+      "extra": [],
+      "id": "word/0012",
+      "kind": "word",
+      "label": "complete-small-signed-words",
+      "left": [
+        1,
+        1
+      ],
+      "n": 0,
+      "right": [
+        1,
+        1
+      ],
+      "terms": [],
+      "width": 2
+    },
+    "clauses": [
+      [
+        -1
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        -2,
+        -3
+      ],
+      [
+        -1,
+        1,
+        2
+      ],
+      [
+        1,
+        -1,
+        2
+      ],
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        -1,
+        -1,
+        3
+      ],
+      [
+        1,
+        1,
+        -4
+      ],
+      [
+        -1,
+        -1,
+        -4
+      ],
+      [
+        1,
+        -1,
+        4
+      ],
+      [
+        -1,
+        1,
+        4
+      ],
+      [
+        4,
+        3,
+        -5
+      ],
+      [
+        -4,
+        -3,
+        -5
+      ],
+      [
+        4,
+        -3,
+        5
+      ],
+      [
+        -4,
+        3,
+        5
+      ]
+    ],
+    "division": false,
+    "factor": 1,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      }
+    ],
+    "ports": [
+      2,
+      5
+    ],
+    "sources": [
+      {
+        "image": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "source": {
+          "bits": [],
+          "tag": null
+        },
+        "source_back": {
+          "bits": [],
+          "tag": null
+        }
+      }
+    ],
+    "target_mode": "complete",
+    "target_n": 5,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": null
+        },
+        "target_back": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      },
+      {
+        "accepted": false,
+        "u": 8
+      },
+      {
+        "accepted": false,
+        "u": 9
+      },
+      {
+        "accepted": false,
+        "u": 10
+      },
+      {
+        "accepted": false,
+        "u": 11
+      },
+      {
+        "accepted": false,
+        "u": 12
+      },
+      {
+        "accepted": false,
+        "u": 13
+      },
+      {
+        "accepted": false,
+        "u": 14
+      },
+      {
+        "accepted": false,
+        "u": 15
+      },
+      {
+        "accepted": false,
+        "u": 16
+      },
+      {
+        "accepted": false,
+        "u": 17
+      },
+      {
+        "accepted": false,
+        "u": 18
+      },
+      {
+        "accepted": false,
+        "u": 19
+      },
+      {
+        "accepted": false,
+        "u": 20
+      },
+      {
+        "accepted": false,
+        "u": 21
+      },
+      {
+        "accepted": false,
+        "u": 22
+      },
+      {
+        "accepted": false,
+        "u": 23
+      },
+      {
+        "accepted": false,
+        "u": 24
+      },
+      {
+        "accepted": false,
+        "u": 25
+      },
+      {
+        "accepted": false,
+        "u": 26
+      },
+      {
+        "accepted": false,
+        "u": 27
+      },
+      {
+        "accepted": false,
+        "u": 28
+      },
+      {
+        "accepted": false,
+        "u": 29
+      },
+      {
+        "accepted": false,
+        "u": 30
+      },
+      {
+        "accepted": false,
+        "u": 31
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 41,
+    "M": 15,
+    "case": {
+      "bound": 0,
+      "constant": true,
+      "extra": [],
+      "id": "word/0012",
+      "kind": "word",
+      "label": "complete-small-signed-words",
+      "left": [
+        1,
+        1
+      ],
+      "n": 0,
+      "right": [
+        1,
+        1
+      ],
+      "terms": [],
+      "width": 2
+    },
+    "clauses": [
+      [
+        -1
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        -2,
+        -3
+      ],
+      [
+        -1,
+        1,
+        2
+      ],
+      [
+        1,
+        -1,
+        2
+      ],
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        -1,
+        -1,
+        3
+      ],
+      [
+        1,
+        1,
+        -4
+      ],
+      [
+        -1,
+        -1,
+        -4
+      ],
+      [
+        1,
+        -1,
+        4
+      ],
+      [
+        -1,
+        1,
+        4
+      ],
+      [
+        4,
+        3,
+        -5
+      ],
+      [
+        -4,
+        -3,
+        -5
+      ],
+      [
+        4,
+        -3,
+        5
+      ],
+      [
+        -4,
+        3,
+        5
+      ]
+    ],
+    "division": true,
+    "factor": 2,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      }
+    ],
+    "ports": [
+      2,
+      5
+    ],
+    "sources": [
+      {
+        "image": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "source": {
+          "bits": [],
+          "tag": false
+        },
+        "source_back": {
+          "bits": [],
+          "tag": false
+        }
+      },
+      {
+        "image": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "source": {
+          "bits": [],
+          "tag": true
+        },
+        "source_back": {
+          "bits": [],
+          "tag": true
+        }
+      }
+    ],
+    "target_mode": "complete",
+    "target_n": 6,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": false
+        },
+        "target_back": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      },
+      {
+        "accepted": false,
+        "u": 8
+      },
+      {
+        "accepted": false,
+        "u": 9
+      },
+      {
+        "accepted": false,
+        "u": 10
+      },
+      {
+        "accepted": false,
+        "u": 11
+      },
+      {
+        "accepted": false,
+        "u": 12
+      },
+      {
+        "accepted": false,
+        "u": 13
+      },
+      {
+        "accepted": false,
+        "u": 14
+      },
+      {
+        "accepted": false,
+        "u": 15
+      },
+      {
+        "accepted": false,
+        "u": 16
+      },
+      {
+        "accepted": false,
+        "u": 17
+      },
+      {
+        "accepted": false,
+        "u": 18
+      },
+      {
+        "accepted": false,
+        "u": 19
+      },
+      {
+        "accepted": false,
+        "u": 20
+      },
+      {
+        "accepted": false,
+        "u": 21
+      },
+      {
+        "accepted": false,
+        "u": 22
+      },
+      {
+        "accepted": false,
+        "u": 23
+      },
+      {
+        "accepted": false,
+        "u": 24
+      },
+      {
+        "accepted": false,
+        "u": 25
+      },
+      {
+        "accepted": false,
+        "u": 26
+      },
+      {
+        "accepted": false,
+        "u": 27
+      },
+      {
+        "accepted": false,
+        "u": 28
+      },
+      {
+        "accepted": false,
+        "u": 29
+      },
+      {
+        "accepted": false,
+        "u": 30
+      },
+      {
+        "accepted": false,
+        "u": 31
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": true
+        },
+        "target_back": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "u": 32
+      },
+      {
+        "accepted": false,
+        "u": 33
+      },
+      {
+        "accepted": false,
+        "u": 34
+      },
+      {
+        "accepted": false,
+        "u": 35
+      },
+      {
+        "accepted": false,
+        "u": 36
+      },
+      {
+        "accepted": false,
+        "u": 37
+      },
+      {
+        "accepted": false,
+        "u": 38
+      },
+      {
+        "accepted": false,
+        "u": 39
+      },
+      {
+        "accepted": false,
+        "u": 40
+      },
+      {
+        "accepted": false,
+        "u": 41
+      },
+      {
+        "accepted": false,
+        "u": 42
+      },
+      {
+        "accepted": false,
+        "u": 43
+      },
+      {
+        "accepted": false,
+        "u": 44
+      },
+      {
+        "accepted": false,
+        "u": 45
+      },
+      {
+        "accepted": false,
+        "u": 46
+      },
+      {
+        "accepted": false,
+        "u": 47
+      },
+      {
+        "accepted": false,
+        "u": 48
+      },
+      {
+        "accepted": false,
+        "u": 49
+      },
+      {
+        "accepted": false,
+        "u": 50
+      },
+      {
+        "accepted": false,
+        "u": 51
+      },
+      {
+        "accepted": false,
+        "u": 52
+      },
+      {
+        "accepted": false,
+        "u": 53
+      },
+      {
+        "accepted": false,
+        "u": 54
+      },
+      {
+        "accepted": false,
+        "u": 55
+      },
+      {
+        "accepted": false,
+        "u": 56
+      },
+      {
+        "accepted": false,
+        "u": 57
+      },
+      {
+        "accepted": false,
+        "u": 58
+      },
+      {
+        "accepted": false,
+        "u": 59
+      },
+      {
+        "accepted": false,
+        "u": 60
+      },
+      {
+        "accepted": false,
+        "u": 61
+      },
+      {
+        "accepted": false,
+        "u": 62
+      },
+      {
+        "accepted": false,
+        "u": 63
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 41,
+    "M": 16,
+    "case": {
+      "bound": 0,
+      "constant": true,
+      "extra": [
+        []
+      ],
+      "id": "word/0013",
+      "kind": "word",
+      "label": "complete-small-signed-words",
+      "left": [
+        1,
+        1
+      ],
+      "n": 0,
+      "right": [
+        1,
+        1
+      ],
+      "terms": [],
+      "width": 2
+    },
+    "clauses": [
+      [
+        -1
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        -2,
+        -3
+      ],
+      [
+        -1,
+        1,
+        2
+      ],
+      [
+        1,
+        -1,
+        2
+      ],
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        -1,
+        -1,
+        3
+      ],
+      [
+        1,
+        1,
+        -4
+      ],
+      [
+        -1,
+        -1,
+        -4
+      ],
+      [
+        1,
+        -1,
+        4
+      ],
+      [
+        -1,
+        1,
+        4
+      ],
+      [
+        4,
+        3,
+        -5
+      ],
+      [
+        -4,
+        -3,
+        -5
+      ],
+      [
+        4,
+        -3,
+        5
+      ],
+      [
+        -4,
+        3,
+        5
+      ],
+      []
+    ],
+    "division": false,
+    "factor": 1,
+    "forward": [
+      {
+        "accepted": false,
+        "image": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      }
+    ],
+    "ports": [
+      2,
+      5
+    ],
+    "sources": [],
+    "target_mode": "complete",
+    "target_n": 5,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      },
+      {
+        "accepted": false,
+        "u": 8
+      },
+      {
+        "accepted": false,
+        "u": 9
+      },
+      {
+        "accepted": false,
+        "u": 10
+      },
+      {
+        "accepted": false,
+        "u": 11
+      },
+      {
+        "accepted": false,
+        "u": 12
+      },
+      {
+        "accepted": false,
+        "u": 13
+      },
+      {
+        "accepted": false,
+        "u": 14
+      },
+      {
+        "accepted": false,
+        "u": 15
+      },
+      {
+        "accepted": false,
+        "u": 16
+      },
+      {
+        "accepted": false,
+        "u": 17
+      },
+      {
+        "accepted": false,
+        "u": 18
+      },
+      {
+        "accepted": false,
+        "u": 19
+      },
+      {
+        "accepted": false,
+        "u": 20
+      },
+      {
+        "accepted": false,
+        "u": 21
+      },
+      {
+        "accepted": false,
+        "u": 22
+      },
+      {
+        "accepted": false,
+        "u": 23
+      },
+      {
+        "accepted": false,
+        "u": 24
+      },
+      {
+        "accepted": false,
+        "u": 25
+      },
+      {
+        "accepted": false,
+        "u": 26
+      },
+      {
+        "accepted": false,
+        "u": 27
+      },
+      {
+        "accepted": false,
+        "u": 28
+      },
+      {
+        "accepted": false,
+        "u": 29
+      },
+      {
+        "accepted": false,
+        "u": 30
+      },
+      {
+        "accepted": false,
+        "u": 31
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 41,
+    "M": 16,
+    "case": {
+      "bound": 0,
+      "constant": true,
+      "extra": [
+        []
+      ],
+      "id": "word/0013",
+      "kind": "word",
+      "label": "complete-small-signed-words",
+      "left": [
+        1,
+        1
+      ],
+      "n": 0,
+      "right": [
+        1,
+        1
+      ],
+      "terms": [],
+      "width": 2
+    },
+    "clauses": [
+      [
+        -1
+      ],
+      [
+        1,
+        -3
+      ],
+      [
+        -2,
+        -3
+      ],
+      [
+        -1,
+        1,
+        2
+      ],
+      [
+        1,
+        -1,
+        2
+      ],
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        -1,
+        -1,
+        3
+      ],
+      [
+        1,
+        1,
+        -4
+      ],
+      [
+        -1,
+        -1,
+        -4
+      ],
+      [
+        1,
+        -1,
+        4
+      ],
+      [
+        -1,
+        1,
+        4
+      ],
+      [
+        4,
+        3,
+        -5
+      ],
+      [
+        -4,
+        -3,
+        -5
+      ],
+      [
+        4,
+        -3,
+        5
+      ],
+      [
+        -4,
+        3,
+        5
+      ],
+      []
+    ],
+    "division": true,
+    "factor": 2,
+    "forward": [
+      {
+        "accepted": false,
+        "image": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      }
+    ],
+    "ports": [
+      2,
+      5
+    ],
+    "sources": [],
+    "target_mode": "complete",
+    "target_n": 6,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      },
+      {
+        "accepted": false,
+        "u": 8
+      },
+      {
+        "accepted": false,
+        "u": 9
+      },
+      {
+        "accepted": false,
+        "u": 10
+      },
+      {
+        "accepted": false,
+        "u": 11
+      },
+      {
+        "accepted": false,
+        "u": 12
+      },
+      {
+        "accepted": false,
+        "u": 13
+      },
+      {
+        "accepted": false,
+        "u": 14
+      },
+      {
+        "accepted": false,
+        "u": 15
+      },
+      {
+        "accepted": false,
+        "u": 16
+      },
+      {
+        "accepted": false,
+        "u": 17
+      },
+      {
+        "accepted": false,
+        "u": 18
+      },
+      {
+        "accepted": false,
+        "u": 19
+      },
+      {
+        "accepted": false,
+        "u": 20
+      },
+      {
+        "accepted": false,
+        "u": 21
+      },
+      {
+        "accepted": false,
+        "u": 22
+      },
+      {
+        "accepted": false,
+        "u": 23
+      },
+      {
+        "accepted": false,
+        "u": 24
+      },
+      {
+        "accepted": false,
+        "u": 25
+      },
+      {
+        "accepted": false,
+        "u": 26
+      },
+      {
+        "accepted": false,
+        "u": 27
+      },
+      {
+        "accepted": false,
+        "u": 28
+      },
+      {
+        "accepted": false,
+        "u": 29
+      },
+      {
+        "accepted": false,
+        "u": 30
+      },
+      {
+        "accepted": false,
+        "u": 31
+      },
+      {
+        "accepted": false,
+        "u": 32
+      },
+      {
+        "accepted": false,
+        "u": 33
+      },
+      {
+        "accepted": false,
+        "u": 34
+      },
+      {
+        "accepted": false,
+        "u": 35
+      },
+      {
+        "accepted": false,
+        "u": 36
+      },
+      {
+        "accepted": false,
+        "u": 37
+      },
+      {
+        "accepted": false,
+        "u": 38
+      },
+      {
+        "accepted": false,
+        "u": 39
+      },
+      {
+        "accepted": false,
+        "u": 40
+      },
+      {
+        "accepted": false,
+        "u": 41
+      },
+      {
+        "accepted": false,
+        "u": 42
+      },
+      {
+        "accepted": false,
+        "u": 43
+      },
+      {
+        "accepted": false,
+        "u": 44
+      },
+      {
+        "accepted": false,
+        "u": 45
+      },
+      {
+        "accepted": false,
+        "u": 46
+      },
+      {
+        "accepted": false,
+        "u": 47
+      },
+      {
+        "accepted": false,
+        "u": 48
+      },
+      {
+        "accepted": false,
+        "u": 49
+      },
+      {
+        "accepted": false,
+        "u": 50
+      },
+      {
+        "accepted": false,
+        "u": 51
+      },
+      {
+        "accepted": false,
+        "u": 52
+      },
+      {
+        "accepted": false,
+        "u": 53
+      },
+      {
+        "accepted": false,
+        "u": 54
+      },
+      {
+        "accepted": false,
+        "u": 55
+      },
+      {
+        "accepted": false,
+        "u": 56
+      },
+      {
+        "accepted": false,
+        "u": 57
+      },
+      {
+        "accepted": false,
+        "u": 58
+      },
+      {
+        "accepted": false,
+        "u": 59
+      },
+      {
+        "accepted": false,
+        "u": 60
+      },
+      {
+        "accepted": false,
+        "u": 61
+      },
+      {
+        "accepted": false,
+        "u": 62
+      },
+      {
+        "accepted": false,
+        "u": 63
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 12,
+    "M": 4,
+    "case": {
+      "bound": 0,
+      "constant": false,
+      "extra": [],
+      "id": "word/0047",
+      "kind": "word",
+      "label": "complete-small-signed-words",
+      "left": [
+        1
+      ],
+      "n": 1,
+      "right": [
+        1
+      ],
+      "terms": [],
+      "width": 1
+    },
+    "clauses": [
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        -1,
+        -1,
+        -2
+      ],
+      [
+        1,
+        -1,
+        2
+      ],
+      [
+        -1,
+        1,
+        2
+      ]
+    ],
+    "division": false,
+    "factor": 1,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [
+          false,
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "image": [
+          true,
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 2,
+        "u": 1
+      }
+    ],
+    "ports": [
+      2
+    ],
+    "sources": [
+      {
+        "image": [
+          false,
+          false
+        ],
+        "source": {
+          "bits": [
+            false
+          ],
+          "tag": null
+        },
+        "source_back": {
+          "bits": [
+            false
+          ],
+          "tag": null
+        }
+      },
+      {
+        "image": [
+          true,
+          false
+        ],
+        "source": {
+          "bits": [
+            true
+          ],
+          "tag": null
+        },
+        "source_back": {
+          "bits": [
+            true
+          ],
+          "tag": null
+        }
+      }
+    ],
+    "target_mode": "complete",
+    "target_n": 2,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            false
+          ],
+          "tag": null
+        },
+        "target_back": [
+          false,
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            true
+          ],
+          "tag": null
+        },
+        "target_back": [
+          true,
+          false
+        ],
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 12,
+    "M": 4,
+    "case": {
+      "bound": 0,
+      "constant": false,
+      "extra": [],
+      "id": "word/0047",
+      "kind": "word",
+      "label": "complete-small-signed-words",
+      "left": [
+        1
+      ],
+      "n": 1,
+      "right": [
+        1
+      ],
+      "terms": [],
+      "width": 1
+    },
+    "clauses": [
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        -1,
+        -1,
+        -2
+      ],
+      [
+        1,
+        -1,
+        2
+      ],
+      [
+        -1,
+        1,
+        2
+      ]
+    ],
+    "division": true,
+    "factor": 2,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [
+          false,
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "image": [
+          true,
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 2,
+        "u": 1
+      }
+    ],
+    "ports": [
+      2
+    ],
+    "sources": [
+      {
+        "image": [
+          false,
+          false,
+          false
+        ],
+        "source": {
+          "bits": [
+            false
+          ],
+          "tag": false
+        },
+        "source_back": {
+          "bits": [
+            false
+          ],
+          "tag": false
+        }
+      },
+      {
+        "image": [
+          false,
+          false,
+          true
+        ],
+        "source": {
+          "bits": [
+            false
+          ],
+          "tag": true
+        },
+        "source_back": {
+          "bits": [
+            false
+          ],
+          "tag": true
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          false
+        ],
+        "source": {
+          "bits": [
+            true
+          ],
+          "tag": false
+        },
+        "source_back": {
+          "bits": [
+            true
+          ],
+          "tag": false
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          true
+        ],
+        "source": {
+          "bits": [
+            true
+          ],
+          "tag": true
+        },
+        "source_back": {
+          "bits": [
+            true
+          ],
+          "tag": true
+        }
+      }
+    ],
+    "target_mode": "complete",
+    "target_n": 3,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            false
+          ],
+          "tag": false
+        },
+        "target_back": [
+          false,
+          false,
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            true
+          ],
+          "tag": false
+        },
+        "target_back": [
+          true,
+          false,
+          false
+        ],
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            false
+          ],
+          "tag": true
+        },
+        "target_back": [
+          false,
+          false,
+          true
+        ],
+        "u": 4
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            true
+          ],
+          "tag": true
+        },
+        "target_back": [
+          true,
+          false,
+          true
+        ],
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 12,
+    "M": 5,
+    "case": {
+      "bound": 0,
+      "constant": false,
+      "extra": [
+        []
+      ],
+      "id": "word/0048",
+      "kind": "word",
+      "label": "complete-small-signed-words",
+      "left": [
+        1
+      ],
+      "n": 1,
+      "right": [
+        1
+      ],
+      "terms": [],
+      "width": 1
+    },
+    "clauses": [
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        -1,
+        -1,
+        -2
+      ],
+      [
+        1,
+        -1,
+        2
+      ],
+      [
+        -1,
+        1,
+        2
+      ],
+      []
+    ],
+    "division": false,
+    "factor": 1,
+    "forward": [
+      {
+        "accepted": false,
+        "image": [
+          false,
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "image": [
+          true,
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 2,
+        "u": 1
+      }
+    ],
+    "ports": [
+      2
+    ],
+    "sources": [],
+    "target_mode": "complete",
+    "target_n": 2,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 12,
+    "M": 5,
+    "case": {
+      "bound": 0,
+      "constant": false,
+      "extra": [
+        []
+      ],
+      "id": "word/0048",
+      "kind": "word",
+      "label": "complete-small-signed-words",
+      "left": [
+        1
+      ],
+      "n": 1,
+      "right": [
+        1
+      ],
+      "terms": [],
+      "width": 1
+    },
+    "clauses": [
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        -1,
+        -1,
+        -2
+      ],
+      [
+        1,
+        -1,
+        2
+      ],
+      [
+        -1,
+        1,
+        2
+      ],
+      []
+    ],
+    "division": true,
+    "factor": 2,
+    "forward": [
+      {
+        "accepted": false,
+        "image": [
+          false,
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "image": [
+          true,
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 2,
+        "u": 1
+      }
+    ],
+    "ports": [
+      2
+    ],
+    "sources": [],
+    "target_mode": "complete",
+    "target_n": 3,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 40,
+    "M": 14,
+    "case": {
+      "bound": 0,
+      "constant": false,
+      "extra": [],
+      "id": "word/0056",
+      "kind": "word",
+      "label": "complete-small-signed-words",
+      "left": [
+        1,
+        1
+      ],
+      "n": 1,
+      "right": [
+        1,
+        1
+      ],
+      "terms": [],
+      "width": 2
+    },
+    "clauses": [
+      [
+        1,
+        -3
+      ],
+      [
+        -2,
+        -3
+      ],
+      [
+        -1,
+        1,
+        2
+      ],
+      [
+        1,
+        -1,
+        2
+      ],
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        -1,
+        -1,
+        3
+      ],
+      [
+        1,
+        1,
+        -4
+      ],
+      [
+        -1,
+        -1,
+        -4
+      ],
+      [
+        1,
+        -1,
+        4
+      ],
+      [
+        -1,
+        1,
+        4
+      ],
+      [
+        4,
+        3,
+        -5
+      ],
+      [
+        -4,
+        -3,
+        -5
+      ],
+      [
+        4,
+        -3,
+        5
+      ],
+      [
+        -4,
+        3,
+        5
+      ]
+    ],
+    "division": false,
+    "factor": 1,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "image": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "modular": 2,
+        "result": 2,
+        "total": 6,
+        "u": 1
+      }
+    ],
+    "ports": [
+      2,
+      5
+    ],
+    "sources": [
+      {
+        "image": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "source": {
+          "bits": [
+            false
+          ],
+          "tag": null
+        },
+        "source_back": {
+          "bits": [
+            false
+          ],
+          "tag": null
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "source": {
+          "bits": [
+            true
+          ],
+          "tag": null
+        },
+        "source_back": {
+          "bits": [
+            true
+          ],
+          "tag": null
+        }
+      }
+    ],
+    "target_mode": "complete",
+    "target_n": 5,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            false
+          ],
+          "tag": null
+        },
+        "target_back": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      },
+      {
+        "accepted": false,
+        "u": 8
+      },
+      {
+        "accepted": false,
+        "u": 9
+      },
+      {
+        "accepted": false,
+        "u": 10
+      },
+      {
+        "accepted": false,
+        "u": 11
+      },
+      {
+        "accepted": false,
+        "u": 12
+      },
+      {
+        "accepted": false,
+        "u": 13
+      },
+      {
+        "accepted": false,
+        "u": 14
+      },
+      {
+        "accepted": false,
+        "u": 15
+      },
+      {
+        "accepted": false,
+        "u": 16
+      },
+      {
+        "accepted": false,
+        "u": 17
+      },
+      {
+        "accepted": false,
+        "u": 18
+      },
+      {
+        "accepted": false,
+        "u": 19
+      },
+      {
+        "accepted": false,
+        "u": 20
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            true
+          ],
+          "tag": null
+        },
+        "target_back": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "u": 21
+      },
+      {
+        "accepted": false,
+        "u": 22
+      },
+      {
+        "accepted": false,
+        "u": 23
+      },
+      {
+        "accepted": false,
+        "u": 24
+      },
+      {
+        "accepted": false,
+        "u": 25
+      },
+      {
+        "accepted": false,
+        "u": 26
+      },
+      {
+        "accepted": false,
+        "u": 27
+      },
+      {
+        "accepted": false,
+        "u": 28
+      },
+      {
+        "accepted": false,
+        "u": 29
+      },
+      {
+        "accepted": false,
+        "u": 30
+      },
+      {
+        "accepted": false,
+        "u": 31
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 40,
+    "M": 14,
+    "case": {
+      "bound": 0,
+      "constant": false,
+      "extra": [],
+      "id": "word/0056",
+      "kind": "word",
+      "label": "complete-small-signed-words",
+      "left": [
+        1,
+        1
+      ],
+      "n": 1,
+      "right": [
+        1,
+        1
+      ],
+      "terms": [],
+      "width": 2
+    },
+    "clauses": [
+      [
+        1,
+        -3
+      ],
+      [
+        -2,
+        -3
+      ],
+      [
+        -1,
+        1,
+        2
+      ],
+      [
+        1,
+        -1,
+        2
+      ],
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        -1,
+        -1,
+        3
+      ],
+      [
+        1,
+        1,
+        -4
+      ],
+      [
+        -1,
+        -1,
+        -4
+      ],
+      [
+        1,
+        -1,
+        4
+      ],
+      [
+        -1,
+        1,
+        4
+      ],
+      [
+        4,
+        3,
+        -5
+      ],
+      [
+        -4,
+        -3,
+        -5
+      ],
+      [
+        4,
+        -3,
+        5
+      ],
+      [
+        -4,
+        3,
+        5
+      ]
+    ],
+    "division": true,
+    "factor": 2,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "image": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "modular": 2,
+        "result": 2,
+        "total": 6,
+        "u": 1
+      }
+    ],
+    "ports": [
+      2,
+      5
+    ],
+    "sources": [
+      {
+        "image": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "source": {
+          "bits": [
+            false
+          ],
+          "tag": false
+        },
+        "source_back": {
+          "bits": [
+            false
+          ],
+          "tag": false
+        }
+      },
+      {
+        "image": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "source": {
+          "bits": [
+            false
+          ],
+          "tag": true
+        },
+        "source_back": {
+          "bits": [
+            false
+          ],
+          "tag": true
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "source": {
+          "bits": [
+            true
+          ],
+          "tag": false
+        },
+        "source_back": {
+          "bits": [
+            true
+          ],
+          "tag": false
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          true
+        ],
+        "source": {
+          "bits": [
+            true
+          ],
+          "tag": true
+        },
+        "source_back": {
+          "bits": [
+            true
+          ],
+          "tag": true
+        }
+      }
+    ],
+    "target_mode": "complete",
+    "target_n": 6,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            false
+          ],
+          "tag": false
+        },
+        "target_back": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      },
+      {
+        "accepted": false,
+        "u": 8
+      },
+      {
+        "accepted": false,
+        "u": 9
+      },
+      {
+        "accepted": false,
+        "u": 10
+      },
+      {
+        "accepted": false,
+        "u": 11
+      },
+      {
+        "accepted": false,
+        "u": 12
+      },
+      {
+        "accepted": false,
+        "u": 13
+      },
+      {
+        "accepted": false,
+        "u": 14
+      },
+      {
+        "accepted": false,
+        "u": 15
+      },
+      {
+        "accepted": false,
+        "u": 16
+      },
+      {
+        "accepted": false,
+        "u": 17
+      },
+      {
+        "accepted": false,
+        "u": 18
+      },
+      {
+        "accepted": false,
+        "u": 19
+      },
+      {
+        "accepted": false,
+        "u": 20
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            true
+          ],
+          "tag": false
+        },
+        "target_back": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "u": 21
+      },
+      {
+        "accepted": false,
+        "u": 22
+      },
+      {
+        "accepted": false,
+        "u": 23
+      },
+      {
+        "accepted": false,
+        "u": 24
+      },
+      {
+        "accepted": false,
+        "u": 25
+      },
+      {
+        "accepted": false,
+        "u": 26
+      },
+      {
+        "accepted": false,
+        "u": 27
+      },
+      {
+        "accepted": false,
+        "u": 28
+      },
+      {
+        "accepted": false,
+        "u": 29
+      },
+      {
+        "accepted": false,
+        "u": 30
+      },
+      {
+        "accepted": false,
+        "u": 31
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            false
+          ],
+          "tag": true
+        },
+        "target_back": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "u": 32
+      },
+      {
+        "accepted": false,
+        "u": 33
+      },
+      {
+        "accepted": false,
+        "u": 34
+      },
+      {
+        "accepted": false,
+        "u": 35
+      },
+      {
+        "accepted": false,
+        "u": 36
+      },
+      {
+        "accepted": false,
+        "u": 37
+      },
+      {
+        "accepted": false,
+        "u": 38
+      },
+      {
+        "accepted": false,
+        "u": 39
+      },
+      {
+        "accepted": false,
+        "u": 40
+      },
+      {
+        "accepted": false,
+        "u": 41
+      },
+      {
+        "accepted": false,
+        "u": 42
+      },
+      {
+        "accepted": false,
+        "u": 43
+      },
+      {
+        "accepted": false,
+        "u": 44
+      },
+      {
+        "accepted": false,
+        "u": 45
+      },
+      {
+        "accepted": false,
+        "u": 46
+      },
+      {
+        "accepted": false,
+        "u": 47
+      },
+      {
+        "accepted": false,
+        "u": 48
+      },
+      {
+        "accepted": false,
+        "u": 49
+      },
+      {
+        "accepted": false,
+        "u": 50
+      },
+      {
+        "accepted": false,
+        "u": 51
+      },
+      {
+        "accepted": false,
+        "u": 52
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            true
+          ],
+          "tag": true
+        },
+        "target_back": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          true
+        ],
+        "u": 53
+      },
+      {
+        "accepted": false,
+        "u": 54
+      },
+      {
+        "accepted": false,
+        "u": 55
+      },
+      {
+        "accepted": false,
+        "u": 56
+      },
+      {
+        "accepted": false,
+        "u": 57
+      },
+      {
+        "accepted": false,
+        "u": 58
+      },
+      {
+        "accepted": false,
+        "u": 59
+      },
+      {
+        "accepted": false,
+        "u": 60
+      },
+      {
+        "accepted": false,
+        "u": 61
+      },
+      {
+        "accepted": false,
+        "u": 62
+      },
+      {
+        "accepted": false,
+        "u": 63
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 40,
+    "M": 15,
+    "case": {
+      "bound": 0,
+      "constant": false,
+      "extra": [
+        []
+      ],
+      "id": "word/0057",
+      "kind": "word",
+      "label": "complete-small-signed-words",
+      "left": [
+        1,
+        1
+      ],
+      "n": 1,
+      "right": [
+        1,
+        1
+      ],
+      "terms": [],
+      "width": 2
+    },
+    "clauses": [
+      [
+        1,
+        -3
+      ],
+      [
+        -2,
+        -3
+      ],
+      [
+        -1,
+        1,
+        2
+      ],
+      [
+        1,
+        -1,
+        2
+      ],
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        -1,
+        -1,
+        3
+      ],
+      [
+        1,
+        1,
+        -4
+      ],
+      [
+        -1,
+        -1,
+        -4
+      ],
+      [
+        1,
+        -1,
+        4
+      ],
+      [
+        -1,
+        1,
+        4
+      ],
+      [
+        4,
+        3,
+        -5
+      ],
+      [
+        -4,
+        -3,
+        -5
+      ],
+      [
+        4,
+        -3,
+        5
+      ],
+      [
+        -4,
+        3,
+        5
+      ],
+      []
+    ],
+    "division": false,
+    "factor": 1,
+    "forward": [
+      {
+        "accepted": false,
+        "image": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "image": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "modular": 2,
+        "result": 2,
+        "total": 6,
+        "u": 1
+      }
+    ],
+    "ports": [
+      2,
+      5
+    ],
+    "sources": [],
+    "target_mode": "complete",
+    "target_n": 5,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      },
+      {
+        "accepted": false,
+        "u": 8
+      },
+      {
+        "accepted": false,
+        "u": 9
+      },
+      {
+        "accepted": false,
+        "u": 10
+      },
+      {
+        "accepted": false,
+        "u": 11
+      },
+      {
+        "accepted": false,
+        "u": 12
+      },
+      {
+        "accepted": false,
+        "u": 13
+      },
+      {
+        "accepted": false,
+        "u": 14
+      },
+      {
+        "accepted": false,
+        "u": 15
+      },
+      {
+        "accepted": false,
+        "u": 16
+      },
+      {
+        "accepted": false,
+        "u": 17
+      },
+      {
+        "accepted": false,
+        "u": 18
+      },
+      {
+        "accepted": false,
+        "u": 19
+      },
+      {
+        "accepted": false,
+        "u": 20
+      },
+      {
+        "accepted": false,
+        "u": 21
+      },
+      {
+        "accepted": false,
+        "u": 22
+      },
+      {
+        "accepted": false,
+        "u": 23
+      },
+      {
+        "accepted": false,
+        "u": 24
+      },
+      {
+        "accepted": false,
+        "u": 25
+      },
+      {
+        "accepted": false,
+        "u": 26
+      },
+      {
+        "accepted": false,
+        "u": 27
+      },
+      {
+        "accepted": false,
+        "u": 28
+      },
+      {
+        "accepted": false,
+        "u": 29
+      },
+      {
+        "accepted": false,
+        "u": 30
+      },
+      {
+        "accepted": false,
+        "u": 31
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 40,
+    "M": 15,
+    "case": {
+      "bound": 0,
+      "constant": false,
+      "extra": [
+        []
+      ],
+      "id": "word/0057",
+      "kind": "word",
+      "label": "complete-small-signed-words",
+      "left": [
+        1,
+        1
+      ],
+      "n": 1,
+      "right": [
+        1,
+        1
+      ],
+      "terms": [],
+      "width": 2
+    },
+    "clauses": [
+      [
+        1,
+        -3
+      ],
+      [
+        -2,
+        -3
+      ],
+      [
+        -1,
+        1,
+        2
+      ],
+      [
+        1,
+        -1,
+        2
+      ],
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        -1,
+        -1,
+        3
+      ],
+      [
+        1,
+        1,
+        -4
+      ],
+      [
+        -1,
+        -1,
+        -4
+      ],
+      [
+        1,
+        -1,
+        4
+      ],
+      [
+        -1,
+        1,
+        4
+      ],
+      [
+        4,
+        3,
+        -5
+      ],
+      [
+        -4,
+        -3,
+        -5
+      ],
+      [
+        4,
+        -3,
+        5
+      ],
+      [
+        -4,
+        3,
+        5
+      ],
+      []
+    ],
+    "division": true,
+    "factor": 2,
+    "forward": [
+      {
+        "accepted": false,
+        "image": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "image": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "modular": 2,
+        "result": 2,
+        "total": 6,
+        "u": 1
+      }
+    ],
+    "ports": [
+      2,
+      5
+    ],
+    "sources": [],
+    "target_mode": "complete",
+    "target_n": 6,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      },
+      {
+        "accepted": false,
+        "u": 8
+      },
+      {
+        "accepted": false,
+        "u": 9
+      },
+      {
+        "accepted": false,
+        "u": 10
+      },
+      {
+        "accepted": false,
+        "u": 11
+      },
+      {
+        "accepted": false,
+        "u": 12
+      },
+      {
+        "accepted": false,
+        "u": 13
+      },
+      {
+        "accepted": false,
+        "u": 14
+      },
+      {
+        "accepted": false,
+        "u": 15
+      },
+      {
+        "accepted": false,
+        "u": 16
+      },
+      {
+        "accepted": false,
+        "u": 17
+      },
+      {
+        "accepted": false,
+        "u": 18
+      },
+      {
+        "accepted": false,
+        "u": 19
+      },
+      {
+        "accepted": false,
+        "u": 20
+      },
+      {
+        "accepted": false,
+        "u": 21
+      },
+      {
+        "accepted": false,
+        "u": 22
+      },
+      {
+        "accepted": false,
+        "u": 23
+      },
+      {
+        "accepted": false,
+        "u": 24
+      },
+      {
+        "accepted": false,
+        "u": 25
+      },
+      {
+        "accepted": false,
+        "u": 26
+      },
+      {
+        "accepted": false,
+        "u": 27
+      },
+      {
+        "accepted": false,
+        "u": 28
+      },
+      {
+        "accepted": false,
+        "u": 29
+      },
+      {
+        "accepted": false,
+        "u": 30
+      },
+      {
+        "accepted": false,
+        "u": 31
+      },
+      {
+        "accepted": false,
+        "u": 32
+      },
+      {
+        "accepted": false,
+        "u": 33
+      },
+      {
+        "accepted": false,
+        "u": 34
+      },
+      {
+        "accepted": false,
+        "u": 35
+      },
+      {
+        "accepted": false,
+        "u": 36
+      },
+      {
+        "accepted": false,
+        "u": 37
+      },
+      {
+        "accepted": false,
+        "u": 38
+      },
+      {
+        "accepted": false,
+        "u": 39
+      },
+      {
+        "accepted": false,
+        "u": 40
+      },
+      {
+        "accepted": false,
+        "u": 41
+      },
+      {
+        "accepted": false,
+        "u": 42
+      },
+      {
+        "accepted": false,
+        "u": 43
+      },
+      {
+        "accepted": false,
+        "u": 44
+      },
+      {
+        "accepted": false,
+        "u": 45
+      },
+      {
+        "accepted": false,
+        "u": 46
+      },
+      {
+        "accepted": false,
+        "u": 47
+      },
+      {
+        "accepted": false,
+        "u": 48
+      },
+      {
+        "accepted": false,
+        "u": 49
+      },
+      {
+        "accepted": false,
+        "u": 50
+      },
+      {
+        "accepted": false,
+        "u": 51
+      },
+      {
+        "accepted": false,
+        "u": 52
+      },
+      {
+        "accepted": false,
+        "u": 53
+      },
+      {
+        "accepted": false,
+        "u": 54
+      },
+      {
+        "accepted": false,
+        "u": 55
+      },
+      {
+        "accepted": false,
+        "u": 56
+      },
+      {
+        "accepted": false,
+        "u": 57
+      },
+      {
+        "accepted": false,
+        "u": 58
+      },
+      {
+        "accepted": false,
+        "u": 59
+      },
+      {
+        "accepted": false,
+        "u": 60
+      },
+      {
+        "accepted": false,
+        "u": 61
+      },
+      {
+        "accepted": false,
+        "u": 62
+      },
+      {
+        "accepted": false,
+        "u": 63
+      }
+    ]
+  },
+  {
+    "K": 1,
+    "L": 1,
+    "M": 1,
+    "case": {
+      "bound": 0,
+      "constant": true,
+      "extra": [],
+      "id": "row/1054",
+      "kind": "row",
+      "label": "complete-small-modular",
+      "left": [],
+      "n": 0,
+      "right": [],
+      "terms": [],
+      "width": 0
+    },
+    "clauses": [
+      [
+        -1
+      ]
+    ],
+    "division": false,
+    "factor": 1,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      }
+    ],
+    "ports": [],
+    "sources": [
+      {
+        "image": [
+          false
+        ],
+        "source": {
+          "bits": [],
+          "tag": null
+        },
+        "source_back": {
+          "bits": [],
+          "tag": null
+        }
+      }
+    ],
+    "target_mode": "complete",
+    "target_n": 1,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": null
+        },
+        "target_back": [
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      }
+    ]
+  },
+  {
+    "K": 1,
+    "L": 1,
+    "M": 1,
+    "case": {
+      "bound": 0,
+      "constant": true,
+      "extra": [],
+      "id": "row/1054",
+      "kind": "row",
+      "label": "complete-small-modular",
+      "left": [],
+      "n": 0,
+      "right": [],
+      "terms": [],
+      "width": 0
+    },
+    "clauses": [
+      [
+        -1
+      ]
+    ],
+    "division": true,
+    "factor": 2,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      }
+    ],
+    "ports": [],
+    "sources": [
+      {
+        "image": [
+          false,
+          false
+        ],
+        "source": {
+          "bits": [],
+          "tag": false
+        },
+        "source_back": {
+          "bits": [],
+          "tag": false
+        }
+      },
+      {
+        "image": [
+          false,
+          true
+        ],
+        "source": {
+          "bits": [],
+          "tag": true
+        },
+        "source_back": {
+          "bits": [],
+          "tag": true
+        }
+      }
+    ],
+    "target_mode": "complete",
+    "target_n": 2,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": false
+        },
+        "target_back": [
+          false,
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": true
+        },
+        "target_back": [
+          false,
+          true
+        ],
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      }
+    ]
+  },
+  {
+    "K": 2,
+    "L": 3,
+    "M": 2,
+    "case": {
+      "bound": 0,
+      "constant": true,
+      "extra": [],
+      "id": "row/1055",
+      "kind": "row",
+      "label": "complete-small-modular",
+      "left": [],
+      "n": 0,
+      "right": [],
+      "terms": [],
+      "width": 1
+    },
+    "clauses": [
+      [
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "division": false,
+    "factor": 1,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      }
+    ],
+    "ports": [
+      1
+    ],
+    "sources": [
+      {
+        "image": [
+          false
+        ],
+        "source": {
+          "bits": [],
+          "tag": null
+        },
+        "source_back": {
+          "bits": [],
+          "tag": null
+        }
+      }
+    ],
+    "target_mode": "complete",
+    "target_n": 1,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": null
+        },
+        "target_back": [
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      }
+    ]
+  },
+  {
+    "K": 2,
+    "L": 3,
+    "M": 2,
+    "case": {
+      "bound": 0,
+      "constant": true,
+      "extra": [],
+      "id": "row/1055",
+      "kind": "row",
+      "label": "complete-small-modular",
+      "left": [],
+      "n": 0,
+      "right": [],
+      "terms": [],
+      "width": 1
+    },
+    "clauses": [
+      [
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "division": true,
+    "factor": 2,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [
+          false
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      }
+    ],
+    "ports": [
+      1
+    ],
+    "sources": [
+      {
+        "image": [
+          false,
+          false
+        ],
+        "source": {
+          "bits": [],
+          "tag": false
+        },
+        "source_back": {
+          "bits": [],
+          "tag": false
+        }
+      },
+      {
+        "image": [
+          false,
+          true
+        ],
+        "source": {
+          "bits": [],
+          "tag": true
+        },
+        "source_back": {
+          "bits": [],
+          "tag": true
+        }
+      }
+    ],
+    "target_mode": "complete",
+    "target_n": 2,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": false
+        },
+        "target_back": [
+          false,
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": true
+        },
+        "target_back": [
+          false,
+          true
+        ],
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 12,
+    "M": 6,
+    "case": {
+      "bound": 0,
+      "constant": true,
+      "extra": [],
+      "id": "row/1057",
+      "kind": "row",
+      "label": "complete-small-modular",
+      "left": [],
+      "n": 0,
+      "right": [],
+      "terms": [],
+      "width": 2
+    },
+    "clauses": [
+      [
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        -1,
+        -2
+      ],
+      [
+        -1,
+        -2
+      ],
+      [
+        -2,
+        -1
+      ]
+    ],
+    "division": false,
+    "factor": 1,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [
+          false,
+          true
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      }
+    ],
+    "ports": [
+      1,
+      1
+    ],
+    "sources": [
+      {
+        "image": [
+          false,
+          true
+        ],
+        "source": {
+          "bits": [],
+          "tag": null
+        },
+        "source_back": {
+          "bits": [],
+          "tag": null
+        }
+      }
+    ],
+    "target_mode": "complete",
+    "target_n": 2,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": null
+        },
+        "target_back": [
+          false,
+          true
+        ],
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 12,
+    "M": 6,
+    "case": {
+      "bound": 0,
+      "constant": true,
+      "extra": [],
+      "id": "row/1057",
+      "kind": "row",
+      "label": "complete-small-modular",
+      "left": [],
+      "n": 0,
+      "right": [],
+      "terms": [],
+      "width": 2
+    },
+    "clauses": [
+      [
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        -1,
+        -2
+      ],
+      [
+        -1,
+        -2
+      ],
+      [
+        -2,
+        -1
+      ]
+    ],
+    "division": true,
+    "factor": 2,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [
+          false,
+          true
+        ],
+        "modular": 0,
+        "result": 0,
+        "total": 0,
+        "u": 0
+      }
+    ],
+    "ports": [
+      1,
+      1
+    ],
+    "sources": [
+      {
+        "image": [
+          false,
+          true,
+          false
+        ],
+        "source": {
+          "bits": [],
+          "tag": false
+        },
+        "source_back": {
+          "bits": [],
+          "tag": false
+        }
+      },
+      {
+        "image": [
+          false,
+          true,
+          true
+        ],
+        "source": {
+          "bits": [],
+          "tag": true
+        },
+        "source_back": {
+          "bits": [],
+          "tag": true
+        }
+      }
+    ],
+    "target_mode": "complete",
+    "target_n": 3,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": false
+        },
+        "target_back": [
+          false,
+          true,
+          false
+        ],
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": true
+        },
+        "target_back": [
+          false,
+          true,
+          true
+        ],
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ]
+  },
+  {
+    "K": 2,
+    "L": 3,
+    "M": 2,
+    "case": {
+      "bound": 0,
+      "constant": true,
+      "extra": [],
+      "id": "row/1090",
+      "kind": "row",
+      "label": "complete-small-modular",
+      "left": [],
+      "n": 0,
+      "right": [],
+      "terms": [
+        [
+          -1,
+          1
+        ]
+      ],
+      "width": 1
+    },
+    "clauses": [
+      [
+        -1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "division": false,
+    "factor": 1,
+    "forward": [
+      {
+        "accepted": false,
+        "image": [
+          false
+        ],
+        "modular": 1,
+        "result": 1,
+        "total": 1,
+        "u": 0
+      }
+    ],
+    "ports": [
+      -1
+    ],
+    "sources": [],
+    "target_mode": "complete",
+    "target_n": 1,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      }
+    ]
+  },
+  {
+    "K": 2,
+    "L": 3,
+    "M": 2,
+    "case": {
+      "bound": 0,
+      "constant": true,
+      "extra": [],
+      "id": "row/1090",
+      "kind": "row",
+      "label": "complete-small-modular",
+      "left": [],
+      "n": 0,
+      "right": [],
+      "terms": [
+        [
+          -1,
+          1
+        ]
+      ],
+      "width": 1
+    },
+    "clauses": [
+      [
+        -1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "division": true,
+    "factor": 2,
+    "forward": [
+      {
+        "accepted": false,
+        "image": [
+          false
+        ],
+        "modular": 1,
+        "result": 1,
+        "total": 1,
+        "u": 0
+      }
+    ],
+    "ports": [
+      -1
+    ],
+    "sources": [],
+    "target_mode": "complete",
+    "target_n": 2,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 12,
+    "M": 6,
+    "case": {
+      "bound": 0,
+      "constant": true,
+      "extra": [],
+      "id": "row/1092",
+      "kind": "row",
+      "label": "complete-small-modular",
+      "left": [],
+      "n": 0,
+      "right": [],
+      "terms": [
+        [
+          -1,
+          1
+        ]
+      ],
+      "width": 2
+    },
+    "clauses": [
+      [
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        -1,
+        -2
+      ],
+      [
+        -1,
+        -2
+      ],
+      [
+        -2,
+        1
+      ]
+    ],
+    "division": false,
+    "factor": 1,
+    "forward": [
+      {
+        "accepted": false,
+        "image": [
+          false,
+          true
+        ],
+        "modular": 1,
+        "result": 1,
+        "total": 1,
+        "u": 0
+      }
+    ],
+    "ports": [
+      -1,
+      1
+    ],
+    "sources": [],
+    "target_mode": "complete",
+    "target_n": 2,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 12,
+    "M": 6,
+    "case": {
+      "bound": 0,
+      "constant": true,
+      "extra": [],
+      "id": "row/1092",
+      "kind": "row",
+      "label": "complete-small-modular",
+      "left": [],
+      "n": 0,
+      "right": [],
+      "terms": [
+        [
+          -1,
+          1
+        ]
+      ],
+      "width": 2
+    },
+    "clauses": [
+      [
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        -1,
+        -2
+      ],
+      [
+        -1,
+        -2
+      ],
+      [
+        -2,
+        1
+      ]
+    ],
+    "division": true,
+    "factor": 2,
+    "forward": [
+      {
+        "accepted": false,
+        "image": [
+          false,
+          true
+        ],
+        "modular": 1,
+        "result": 1,
+        "total": 1,
+        "u": 0
+      }
+    ],
+    "ports": [
+      -1,
+      1
+    ],
+    "sources": [],
+    "target_mode": "complete",
+    "target_n": 3,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ]
+  }
+]

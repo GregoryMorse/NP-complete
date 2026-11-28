@@ -1,0 +1,338 @@
+{
+  "successful": true,
+  "audited_declarations": {
+    "NPFormal.DeletionFanCells.Mark": [],
+    "NPFormal.DeletionFanCells.satellite": [],
+    "NPFormal.DeletionFanCells.slot": [
+      "propext"
+    ],
+    "NPFormal.DeletionFanCells.label": [
+      "propext"
+    ],
+    "NPFormal.DeletionFanCells.three": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanCells.label_core": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanCells.label_slot": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanCells.satellite_unique": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanCells.slot_label": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanCells.readCode": [
+      "propext"
+    ],
+    "NPFormal.DeletionFanCells.read": [
+      "propext"
+    ],
+    "NPFormal.DeletionFanCells.replace": [
+      "propext"
+    ],
+    "NPFormal.DeletionFanCells.OnePer": [
+      "propext"
+    ],
+    "NPFormal.DeletionFanCells.local_code": [
+      "propext"
+    ],
+    "NPFormal.DeletionFanCells.from_local_counts": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanCells.from_inventory": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanCells.replace_at": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanCells.read_replace": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanCells.replaced_one": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanCells.replace_read": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanCells.replace_twice": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanCutTransport.members": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanCutTransport.vertices_nodup": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanCutTransport.cuts": [],
+    "NPFormal.DeletionFanCutTransport.cut_size": [
+      "propext"
+    ],
+    "NPFormal.DeletionFanCutTransport.move": [
+      "propext"
+    ],
+    "NPFormal.DeletionFanCutTransport.cut_move": [
+      "propext"
+    ],
+    "NPFormal.DeletionFanCutTransport.cut_backward": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanCutTransport.cuts_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanCutTransport.same_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanCutTransport.replacement_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanState.State": [
+      "propext"
+    ],
+    "NPFormal.DeletionFanState.of_inventory": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanState.of_cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanState.outside_origin": [
+      "propext"
+    ],
+    "NPFormal.DeletionFanState.replacement_state": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanState.satellite_cut_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanState.retained_direction": [
+      "propext"
+    ],
+    "NPFormal.DeletionFanState.retained_neighbors": [
+      "propext"
+    ],
+    "NPFormal.DeletionFanState.satellite_leaf": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanState.forest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanState.color": [],
+    "NPFormal.DeletionFanState.neighbor_color": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanState.bipartite": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanState.valid_graph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanProduct.FanWords": [],
+    "NPFormal.DeletionFanProduct.widen": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanProduct.binary": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanProduct.readBinary": [
+      "propext"
+    ],
+    "NPFormal.DeletionFanProduct.coreTags": [
+      "propext"
+    ],
+    "NPFormal.DeletionFanProduct.binary_no_satellites": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanProduct.no_auxiliary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanProduct.to_cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanProduct.binary_read": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanProduct.read_core": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanProduct.lift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanProduct.witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatFanCounts.tagIndex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatFanCounts.indexed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatFanCounts.coreForWidth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatFanCounts.witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatFanCounts.count_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatFanCounts.recover_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatFanCounts.three_power_odd": [
+      "propext"
+    ],
+    "NPFormal.DeletionSatFanCounts.no_integer_factor": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "replay": {
+    "source_profiles": 8,
+    "complete_target_inventories": 16,
+    "complete_exact_inventories": 16,
+    "tagged_round_trips": 156,
+    "source_multipliers_and_divisors": [
+      [
+        4,
+        9
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "sha256": {
+    "research/graph_deletion/TightCoverBudget.lean": "97cb8fa54071219a510af7a9a056a18400cae43dcb5cbec907f883f4526805ba",
+    "research/graph_deletion/DeletionFan.lean": "a8fe8554cc10b6f89c6c91d249dd49f5b5d0978d3ee7436f08f8cc5263056d99",
+    "research/graph_deletion/DeletionPorts.lean": "3d529d270f6fab3d2cad2f312fcbdb79589f1c2b05e71f6e1ed6121e018a72b2",
+    "research/graph_deletion/DeletionCliqueBudget.lean": "e10c7d62ae7cce7d1505d103c69ff16972fdea2ca5b49674ea43cc7788acc1fd",
+    "research/graph_deletion/DeletionCliqueAdapters.lean": "a45afe42ba8db754ba17e0b266b6ef03079657cd1405b73386445e4647dfd357",
+    "research/graph_deletion/DeletionArcTag.lean": "cb30ce4579db767a43f8c16e863352f8b775dd22057216c4996c96fb69a83194",
+    "research/graph_deletion/DeletionTupleGraph.lean": "180bc93fba6989ebcc6fb63099124c9914a34962f18b3be533b520ed3f236015",
+    "research/graph_deletion/DeletionSatSource.lean": "23befb4340ab3e73dc99265c92ab257e1d03d57e27a59eb7dd8d6b990188beb7",
+    "research/graph_deletion/DeletionSatIsolationEdges.lean": "68301482cb2e0d51b7914f186b60245b17785a9d93e488e5683f5c416a5e0e8f",
+    "research/graph_deletion/DeletionSatIsolation.lean": "24196fcd2a37cae1959cfed9835607de25f1ef4600c6489bfae024f6d6ee753a",
+    "research/graph_deletion/DeletionSatDecision.lean": "8b22dc9086462d83ba8ba9cc146436bd5c6918b37024962f438e60b048012940",
+    "research/graph_deletion/DeletionPortInventory.lean": "dab8209bfbc92b456398f0179eeee01782a9c4ed6b364e140b34460880770489",
+    "research/graph_deletion/DeletionPortSwitches.lean": "c35b2c26e0acc841bd362ee08d4fdb1067634827455cb2624a1c144db7793f08",
+    "research/graph_deletion/DeletionPortProduct.lean": "99fc992929b6a38c4ec8f5a80e454a6fa089639e4c15687449e60965a6f1f80b",
+    "research/graph_deletion/DeletionSatDivision.lean": "d2b2cebe111da833f6d6aed292ff07e6b8a30c2daf6cd04118e155c4aa8efc4d",
+    "research/graph_deletion/DeletionPortLayout.lean": "bb204a10b29ebde879b21d65c29f296c74aebff4a662c50e193f05bf55c5faec",
+    "research/graph_deletion/DeletionSatPortOptimum.lean": "d53ac0a404738e21087c76e74b852b707df525c7bd950c3c049040155e898aee",
+    "research/graph_deletion/DeletionFanSingle.lean": "b6436ad518cde772e807c3dba1ea9a05e066fc8d128c602b2ee4b127a1cc4465",
+    "research/graph_deletion/DeletionFanLayout.lean": "6813fc68b6fc984f909d7b2ad563d050825c271701b8ccb2836c104768d2d41c",
+    "research/graph_deletion/DeletionFanInventory.lean": "7d41c89ea3861ed1f8e3bb1dad294fadef9d9f4678315f34ec310a9d503a7b43",
+    "research/graph_deletion/DeletionSatFanOptimum.lean": "8e4a190ed20bc6dff816980cd246279190ebee516fde3ec1b3224a525269cf8f",
+    "research/graph_deletion/DeletionFanCells.lean": "fd5ff700ee0b55da74096fb9afbb1987c71dc166e327cca4366a23b3d8529b2e",
+    "research/graph_deletion/DeletionFanCutTransport.lean": "6dc934875c618408b0765a7e8e547137697396e018ddf3ca89ad091b524f9cd6",
+    "research/graph_deletion/DeletionFanState.lean": "02e4159685f8669634d2d713545207b44855281977300c453bb10a39b9fc5145",
+    "research/graph_deletion/DeletionFanProduct.lean": "86c84f06e941c8dbea49ede6d41d18f802f799cd2476b861ab18b940a916c1d8",
+    "research/graph_deletion/DeletionSatFanCounts.lean": "b14fd6ed6414a4980fa00e811efa061f36e59e0fc3488a9d4a2f10be861fa462",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "research/graph_deletion/verify_fan.py": "4d28f8047455ccb5b40acd1f48dfec4a7b470bc031aefede54e3288f4b7e156f",
+    "research/graph_deletion/tight_cover.py": "829a5cf0ffd8ad3b58488a2f6155682769acbc329e810fcadb3df4f19185a86d",
+    "encodings/deletion_layout.py": "b848c9c426d470ac6bf1db5b29cbbd0a19bd79c8628456fa6f18abafc33b83a6",
+    "transforms/deletions.py": "d1af19dc9c456f6b8799c5d74e119d0bded95253ed35f07bf326e77e089bffc8",
+    "encodings/local_tuples.py": "85fa8bb017a0046ba87aedf63faff7a6b9dad933c1eccb1aefc81d1dff30a9c7",
+    "families/deletions.py": "32a92c29b7134579c2c01453d804b72fdc166e8cc2594ffc753b999e56d0bf2a",
+    "graphs.py": "a7f7c58d90fc79f593c0b955821f1b6ecdccfcf3901dc57b4d1b9755ff6bccf6",
+    "classic.py": "17ee6726d6cbc22a3c3728fbc7368ab1152f45abbd3354cdc01bfc0704318f8e",
+    "model.py": "22a1bf4f8749270ecd1e7ffa60c4f3c3143f3b035d186043485dbe1c5af506c1",
+    "research/graph_deletion/check_tight_cover.py": "bb5e12831a6828209aa4c4c1de8e294fa68e76adb73597b40cd4cc39953489c4",
+    "tests/test_deletion_native.py": "0a6280aeccca2c86727cdae9c26ac93b5c1a2d76267fc60703aabe88bd88b16a",
+    "formal/verification.json": "66404e7224bce3359faeea9e53dce61c0ad83ee52e883d9a215dbb19e337a308"
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1240000000
+  },
+  "peak_job_commit_bytes": 976175104
+}

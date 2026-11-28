@@ -1,0 +1,44 @@
+<stdin>:33:2: error: `simp` made no progress
+<stdin>:42:2: error: `simp` made no progress
+<stdin>:59:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  d ≥ 0
+  c ≥ 0
+  c - e ≥ 1
+  b ≥ 0
+  b + d + e ≥ 0
+  b + c ≥ 0
+  b + c + d ≥ 0
+where
+ b := ↑(weight a w)
+ c := ↑(weight a (complement w))
+ d := ↑shift
+ e := ↑(weight (fun i => a i) (complement w))
+<stdin>:68:2: error: `simp` made no progress
+<stdin>:130:43: error: unsolved goals
+n : Nat
+a : Fin n → Nat
+target : Nat
+feasible : target ≤ mass a
+⊢ 2 * weight (items a target 0) extra = 2 * mass a
+'NPFormal.AnchorCore.items' depends on axioms: [propext]
+'NPFormal.AnchorCore.encode' depends on axioms: [propext]
+'NPFormal.AnchorCore.decode' does not depend on any axioms
+'NPFormal.AnchorCore.mass_cons' depends on axioms: [propext, Quot.sound]
+'NPFormal.AnchorCore.weight_cons_data' depends on axioms: [propext, Quot.sound]
+'NPFormal.AnchorCore.selected_bound' depends on axioms: [propext, Quot.sound]
+'NPFormal.AnchorCore.mass_items' depends on axioms: [propext, sorryAx]
+'NPFormal.AnchorCore.forced_second' depends on axioms: [propext, sorryAx]
+'NPFormal.AnchorCore.encode_valid' depends on axioms: [propext, sorryAx, Quot.sound]
+'NPFormal.AnchorCore.decode_valid' depends on axioms: [propext, sorryAx]
+'NPFormal.AnchorCore.decode_encode' depends on axioms: [propext, Quot.sound]
+'NPFormal.AnchorCore.encode_decode' depends on axioms: [propext, sorryAx, Quot.sound]
+'NPFormal.AnchorCore.witnesses' depends on axioms: [propext, sorryAx, Quot.sound]
+'NPFormal.AnchorCore.positive_items' depends on axioms: [propext, Quot.sound]
+'NPFormal.AnchorCore.shift_minimum' depends on axioms: [propext, Quot.sound]
+'NPFormal.AnchorCore.extra' depends on axioms: [propext]
+'NPFormal.AnchorCore.all_selected' depends on axioms: [propext, Quot.sound]
+'NPFormal.AnchorCore.zero_shift_extra' depends on axioms: [propext, sorryAx]
+'NPFormal.AnchorCore.zero_shift_not_image' depends on axioms: [propext]
+

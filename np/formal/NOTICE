@@ -1,0 +1,39 @@
+NPFormal prefix adaptation
+
+NPFormal/Prefix.lean adapts the prefix-valuation argument from
+DescriptiveComplexity/OccurrencePrefix.lean by Pierre Senellart,
+Copyright (c) 2026 Pierre Senellart. All rights reserved.
+https://github.com/PierreSenellart/descriptive-complexity
+Commit: fc068f65d3c07d48539238f54afccd7c5da240fc
+
+The upstream file is released under Apache License 2.0; its license and
+copyright notice are retained. See licenses/Apache-2.0.txt and the unmodified
+review reference in references/OccurrencePrefix.lean.
+
+Changes: replace first-order relational structures and occurrence orders with
+executable Boolean lists; retain declared original variables; allocate only
+max(width-3,0) prefix variables; prove local equations and uniqueness anew.
+The original upstream compiler and its transitive dependencies are not imported.
+
+Palomar SAT semantics and codec
+
+vendor/palomar/Complexity/SAT.lean is an unmodified copy of Complexity/SAT.lean
+from RBarish-UTokyo/NPCompleteness-Lean4, maintained by Robert D. Barish.
+https://github.com/RBarish-UTokyo/NPCompleteness-Lean4
+Commit: 3e603e795b44fedcf7d6dd65b7d1e30547ead925
+Registered as PALOMAR-2026-10-02-000013 v1.
+Apache License 2.0; the exact upstream license is retained in
+licenses/NPCompleteness-Lean4-Apache-2.0.txt. No upstream NOTICE was present.
+PalomarBridge.lean is a new local adapter. Upstream machine, completeness and
+chain-compiler modules are not imported. See UPSTREAM_REVIEW.json.
+
+EncodingBounds.lean adapts elementary unary codec size recurrences from the
+fully reviewed Complexity/SATBounds.lean at the same pinned Barish commit.
+The unmodified reference is retained as references/PalomarSATBounds.lean.
+Changes: a declared-variable header, fresh-prefix compiler bounds, finite
+model counting, and a polynomial output-size proof specific to our compiler.
+No upstream machine-time proof is adopted. The same Apache-2.0 license applies
+to these adapted arguments.
+
+Other NPFormal modules are newly written for this project. This notice does
+not assign an upstream license to unrelated pre-existing repository files.

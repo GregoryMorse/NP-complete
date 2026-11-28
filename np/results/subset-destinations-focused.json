@@ -1,0 +1,1233 @@
+{
+  "successful": true,
+  "canonical_admission_pending": true,
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1250000000
+  },
+  "peak_job_commit_bytes": 981508096,
+  "audited_declarations": {
+    "NPFormal.BlockTransversals.codec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.BlockTransversals.exact_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CliqueTransversals.independentWitnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.LocalTupleClauses.satisfied": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.LocalTupleClauses.shape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.LocalTupleGraph.liveWitnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.LocalTupleGraph.block_edges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SatIndependentSet.reduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SatIndependentSet.count_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SatIndependentSet.emitted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SatIndependentSet.expected_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrCubeBounds.decision_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrCubeBounds.uniform_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrCubeBounds.decision_support": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrCubeBounds.prefix_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrCubeBounds.decision_size_optimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrCubeBounds.uniform_size_optimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SetPackingBridge.toIndependent": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.SetPackingBridge.toPacking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SetPackingBridge.round_graph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SetPackingBridge.frequency_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SetPackingBridge.incidence_parameters": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SetPackingBridge.intersection_parameters": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.SetPackingBridge.two_user_minimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SetPackingBridge.triangle_free_minimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SetPackingBridge.graph_valid": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.SetPackingBridge.exact_overlap_signature": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.SetPackingBridge.fixed_rows_packing_minimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SetPackingBridge.fixed_rows_intersection_edges": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_sat_vertex_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_sat_vertex_cover_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_sat_vertex_cover_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_sat_independent_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_sat_independent_set_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_sat_independent_set_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_sat_clique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_sat_clique_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_sat_clique_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_3sat_vertex_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_3sat_vertex_cover_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_3sat_vertex_cover_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_3sat_clique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_3sat_clique_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_3sat_clique_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_3sat_set_packing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_3sat_set_packing_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_3sat_set_packing_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_directed_hamiltonian_cycle_vertex_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_directed_hamiltonian_cycle_vertex_cover_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_directed_hamiltonian_cycle_vertex_cover_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_directed_hamiltonian_cycle_independent_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_directed_hamiltonian_cycle_independent_set_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_directed_hamiltonian_cycle_independent_set_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_directed_hamiltonian_cycle_clique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_directed_hamiltonian_cycle_clique_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_directed_hamiltonian_cycle_clique_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_directed_hamiltonian_cycle_set_packing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_directed_hamiltonian_cycle_set_packing_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_directed_hamiltonian_cycle_set_packing_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_undirected_hamiltonian_cycle_vertex_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_undirected_hamiltonian_cycle_vertex_cover_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_undirected_hamiltonian_cycle_vertex_cover_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_undirected_hamiltonian_cycle_independent_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_undirected_hamiltonian_cycle_independent_set_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_undirected_hamiltonian_cycle_independent_set_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_undirected_hamiltonian_cycle_clique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_undirected_hamiltonian_cycle_clique_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_undirected_hamiltonian_cycle_clique_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_undirected_hamiltonian_cycle_set_packing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_undirected_hamiltonian_cycle_set_packing_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_undirected_hamiltonian_cycle_set_packing_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_binary_ilp_vertex_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_binary_ilp_vertex_cover_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_binary_ilp_vertex_cover_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_binary_ilp_independent_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_binary_ilp_independent_set_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_binary_ilp_independent_set_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_binary_ilp_clique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_binary_ilp_clique_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_binary_ilp_clique_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_binary_ilp_set_packing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_binary_ilp_set_packing_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_binary_ilp_set_packing_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_vertex_cover_set_packing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_vertex_cover_set_packing_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_vertex_cover_set_packing_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_clique_set_packing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_clique_set_packing_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_clique_set_packing_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_subset_sum_vertex_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_subset_sum_vertex_cover_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_subset_sum_vertex_cover_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_subset_sum_independent_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_subset_sum_independent_set_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_subset_sum_independent_set_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_subset_sum_clique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_subset_sum_clique_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_subset_sum_clique_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_subset_sum_set_packing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_subset_sum_set_packing_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_subset_sum_set_packing_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_knapsack_vertex_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_knapsack_vertex_cover_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_knapsack_vertex_cover_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_knapsack_independent_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_knapsack_independent_set_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_knapsack_independent_set_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_knapsack_clique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_knapsack_clique_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_knapsack_clique_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_knapsack_set_packing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_knapsack_set_packing_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_knapsack_set_packing_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_partition_vertex_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_partition_vertex_cover_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_partition_vertex_cover_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_partition_independent_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_partition_independent_set_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_partition_independent_set_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_partition_clique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_partition_clique_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_partition_clique_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_partition_set_packing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_partition_set_packing_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_partition_set_packing_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_sat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_sat_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_sat_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_3sat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_3sat_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_3sat_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_vertex_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_vertex_cover_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_vertex_cover_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_clique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_clique_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_clique_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_subset_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_subset_sum_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_subset_sum_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_knapsack": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_knapsack_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_knapsack_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_partition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_partition_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_partition_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_finite_csp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_finite_csp_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_finite_csp_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_binary_csp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_binary_csp_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_binary_csp_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_graph_homomorphism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_graph_homomorphism_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_graph_homomorphism_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_subgraph_isomorphism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_subgraph_isomorphism_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_subgraph_isomorphism_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_induced_subgraph_isomorphism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_induced_subgraph_isomorphism_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_set_packing_induced_subgraph_isomorphism_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_finite_csp_vertex_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_finite_csp_vertex_cover_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_finite_csp_vertex_cover_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_finite_csp_independent_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_finite_csp_independent_set_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_finite_csp_independent_set_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_finite_csp_clique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_finite_csp_clique_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_finite_csp_clique_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_finite_csp_set_packing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_finite_csp_set_packing_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_finite_csp_set_packing_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_binary_csp_vertex_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_binary_csp_vertex_cover_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_binary_csp_vertex_cover_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_binary_csp_independent_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_binary_csp_independent_set_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_binary_csp_independent_set_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_binary_csp_clique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_binary_csp_clique_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_binary_csp_clique_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_binary_csp_set_packing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_binary_csp_set_packing_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_binary_csp_set_packing_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_graph_homomorphism_vertex_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_graph_homomorphism_vertex_cover_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_graph_homomorphism_vertex_cover_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_graph_homomorphism_independent_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_graph_homomorphism_independent_set_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_graph_homomorphism_independent_set_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_graph_homomorphism_clique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_graph_homomorphism_clique_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_graph_homomorphism_clique_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_graph_homomorphism_set_packing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_graph_homomorphism_set_packing_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_graph_homomorphism_set_packing_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_subgraph_isomorphism_vertex_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_subgraph_isomorphism_vertex_cover_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_subgraph_isomorphism_vertex_cover_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_subgraph_isomorphism_independent_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_subgraph_isomorphism_independent_set_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_subgraph_isomorphism_independent_set_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_subgraph_isomorphism_clique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_subgraph_isomorphism_clique_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_subgraph_isomorphism_clique_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_subgraph_isomorphism_set_packing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_subgraph_isomorphism_set_packing_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_subgraph_isomorphism_set_packing_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_induced_subgraph_isomorphism_vertex_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_induced_subgraph_isomorphism_vertex_cover_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_induced_subgraph_isomorphism_vertex_cover_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_induced_subgraph_isomorphism_independent_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_induced_subgraph_isomorphism_independent_set_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_induced_subgraph_isomorphism_independent_set_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_induced_subgraph_isomorphism_clique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_induced_subgraph_isomorphism_clique_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_induced_subgraph_isomorphism_clique_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_induced_subgraph_isomorphism_set_packing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_induced_subgraph_isomorphism_set_packing_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RegisteredSubsetDestinations.r_C10_induced_subgraph_isomorphism_set_packing_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "direct_sat": {
+    "profiles": 760,
+    "target_worlds": 151317,
+    "forward": 3484,
+    "reverse": 2020
+  },
+  "set_packing": {
+    "profiles": 654,
+    "source_worlds": 4485,
+    "target_worlds": 4485,
+    "complete_profiles": 654,
+    "forward_pairs": 1873,
+    "reverse_pairs": 1873,
+    "rejected_corruptions": 2,
+    "primitives": 2
+  },
+  "routes": {
+    "routes": 64,
+    "profiles": 322,
+    "source_worlds": 1512,
+    "target_worlds": 2454,
+    "complete_profiles": 233,
+    "forward_pairs": 400,
+    "reverse_pairs": 226,
+    "rejected_corruptions": 2
+  },
+  "route_ids": [
+    "C10-sat-vertex-cover",
+    "C10-sat-independent-set",
+    "C10-sat-clique",
+    "C10-3sat-vertex-cover",
+    "C10-3sat-clique",
+    "C10-3sat-set-packing",
+    "C10-directed-hamiltonian-cycle-vertex-cover",
+    "C10-directed-hamiltonian-cycle-independent-set",
+    "C10-directed-hamiltonian-cycle-clique",
+    "C10-directed-hamiltonian-cycle-set-packing",
+    "C10-undirected-hamiltonian-cycle-vertex-cover",
+    "C10-undirected-hamiltonian-cycle-independent-set",
+    "C10-undirected-hamiltonian-cycle-clique",
+    "C10-undirected-hamiltonian-cycle-set-packing",
+    "C10-binary-ilp-vertex-cover",
+    "C10-binary-ilp-independent-set",
+    "C10-binary-ilp-clique",
+    "C10-binary-ilp-set-packing",
+    "C10-vertex-cover-set-packing",
+    "C10-clique-set-packing",
+    "C10-subset-sum-vertex-cover",
+    "C10-subset-sum-independent-set",
+    "C10-subset-sum-clique",
+    "C10-subset-sum-set-packing",
+    "C10-knapsack-vertex-cover",
+    "C10-knapsack-independent-set",
+    "C10-knapsack-clique",
+    "C10-knapsack-set-packing",
+    "C10-partition-vertex-cover",
+    "C10-partition-independent-set",
+    "C10-partition-clique",
+    "C10-partition-set-packing",
+    "C10-set-packing-sat",
+    "C10-set-packing-3sat",
+    "C10-set-packing-vertex-cover",
+    "C10-set-packing-clique",
+    "C10-set-packing-subset-sum",
+    "C10-set-packing-knapsack",
+    "C10-set-packing-partition",
+    "C10-set-packing-finite-csp",
+    "C10-set-packing-binary-csp",
+    "C10-set-packing-graph-homomorphism",
+    "C10-set-packing-subgraph-isomorphism",
+    "C10-set-packing-induced-subgraph-isomorphism",
+    "C10-finite-csp-vertex-cover",
+    "C10-finite-csp-independent-set",
+    "C10-finite-csp-clique",
+    "C10-finite-csp-set-packing",
+    "C10-binary-csp-vertex-cover",
+    "C10-binary-csp-independent-set",
+    "C10-binary-csp-clique",
+    "C10-binary-csp-set-packing",
+    "C10-graph-homomorphism-vertex-cover",
+    "C10-graph-homomorphism-independent-set",
+    "C10-graph-homomorphism-clique",
+    "C10-graph-homomorphism-set-packing",
+    "C10-subgraph-isomorphism-vertex-cover",
+    "C10-subgraph-isomorphism-independent-set",
+    "C10-subgraph-isomorphism-clique",
+    "C10-subgraph-isomorphism-set-packing",
+    "C10-induced-subgraph-isomorphism-vertex-cover",
+    "C10-induced-subgraph-isomorphism-independent-set",
+    "C10-induced-subgraph-isomorphism-clique",
+    "C10-induced-subgraph-isomorphism-set-packing"
+  ],
+  "primitives": [
+    "S01",
+    "SM01",
+    "SM02"
+  ],
+  "sha256": {
+    "formal/NPFormal/GraphSubset/BlockTransversals.lean": "36e1154f36d4a6219f0aafacdcbf34229008d20be12363d5e548b1a1080196e8",
+    "formal/NPFormal/GraphSubset/CliqueTransversals.lean": "8bf88aa99e191670b4559f19a2f1afc79c46521ba800ddffbd759802f822d86d",
+    "formal/NPFormal/GraphSubset/LocalTupleClauses.lean": "2d0d9ecc985f6e5a07544bdf99ed763dd8935e04ee4ea5c92efd5d6c2921ad73",
+    "formal/NPFormal/GraphSubset/LocalTupleRowCounts.lean": "83547d1d6d409070775bfc7eea4a6a3680cd5a436f6a74b52ce5c136a1b3c974",
+    "formal/NPFormal/GraphSubset/LocalTupleGraph.lean": "5c67866957b6202c229933035a2f6f5a3bb3b16813a0adfd4fdae39032cac9a9",
+    "formal/NPFormal/GraphSubset/SatIndependentSet.lean": "99042c4bc0b0fc46e350d57fea7344936133c7dea31163fe62b5a0dafcc20920",
+    "formal/NPFormal/GraphSubset/OrCubeBounds.lean": "c1e467c93dff7448c91df26dbab50efd3b729adbef633d34762f95cf6c703b42",
+    "formal/NPFormal/GraphSubset/OrCubeAttainment.lean": "fe34a03b0614c23ab84e947cdec77c94ef9b9841db2197694e0138940e5963c3",
+    "formal/NPFormal/GraphSubset/SetPackingBridge.lean": "1bcfa271d67d8a444c3e86fe7b4ac1b894acee1655642df1ec1d077dee5a928e",
+    "formal/NPFormal/GraphSubset/SetPackingSizes.lean": "b96c1c54f385ed700cc7a1158bc8e3d6add631a4a4da90c8e4f072368211bb09",
+    "formal/NPFormal/GraphSubset/SetPackingMinimum.lean": "b6730e7b38b7004e7e2b6ff632536e154b05f0d5d191a870b9038b235597280b",
+    "formal/NPFormal/GraphSubset/SetPackingFixedRows.lean": "91a075f4068e549adc93d9bd02f2af9fddc3ec9d6887167e0c821175460f6fd4",
+    "formal/NPFormal/GraphSubset/RegisteredSubsetDestinations.lean": "31db6b1f5cba129ae2ce443b4053dfdce75155089823643a4b252ce0fb5ce73c",
+    "formal/NPFormal/Testing/SetPackingProbes.lean": "ebba633f92ce55771ce89457198858febbc72e401498c07d6db94bc14967df1e",
+    "formal/LocalTupleGraphFixtures.lean": "8ea67234179a1036318a760bbf318c898600be056674b64888b6749fb2e7d4d9",
+    "formal/SetPackingBridgeFixtures.lean": "d60d08a496e1bdb8a5716e66acc6f8e0d6aaa66a4c50f2564758fd56cf6d5596",
+    "formal/SubsetDestinationFixtures.lean": "0ef0f784ccd5616d474a2f77f8a864551fc464ff9ec5b814e93bfcd7b4cb913d",
+    "formal/check_subset_destinations.py": "7b832dc7f25dbb8855130e4aaba6d73a117038e3482a2586436bfa9cce5461c4",
+    "formal/generate_subset_destinations.py": "0e6ad21646e7975e9217e42b9aa764706020a520415dce50b4d0608527a1f01d",
+    "reductions.json": "c06db22f6c79ed604bf618eaa5cc2be7214937f45753a352c95e2a7bf03337da",
+    "routes.json": "7145c2f270c651510c1dc2247027b75e7b601de3584b7900fb175325ac902280",
+    "classic.py": "0b1c2f1be8b3728770679be96e2864d640acfac6d4a3e4b03fd0411bdb023ac8",
+    "families/set_matching.py": "4bf9099218fcff674feac53986b665bc78080c1c1e2f2bec5c8e644877749bbc",
+    "transforms/set_matching.py": "80c47459b3c1c2ada586a22caae53e56e3c86dbbfffe82831e155a6d06e91ab2"
+  }
+}

@@ -1,0 +1,4043 @@
+{
+  "schema_version": 1,
+  "successful": true,
+  "primitive_variants": 328,
+  "positive_cases": 328,
+  "strict_count_increase_cases": 25,
+  "records": [
+    {
+      "variant": "R01-sat",
+      "positive_fixture": "sat/nontrivial",
+      "positive": {
+        "reduction_id": "R01",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "R02P",
+      "positive_fixture": "sat/nontrivial",
+      "positive": {
+        "reduction_id": "R02P",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "R02D",
+      "positive_fixture": "sat/nontrivial",
+      "positive": {
+        "reduction_id": "R02D",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "strict_fixture": "sat/four-literal-count-increase",
+      "strict": {
+        "reduction_id": "R02D",
+        "source_count": 15,
+        "target_count": 24,
+        "minimum_fiber": 1,
+        "maximum_fiber": 2
+      },
+      "exact_comparison": "R02P",
+      "exact": {
+        "reduction_id": "R02P",
+        "source_count": 15,
+        "target_count": 15,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": false
+    },
+    {
+      "variant": "R03",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "R03",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "R01-3sat",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "R01",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "H00-dhc",
+      "positive_fixture": "directed-hamiltonian-cycle/nontrivial",
+      "positive": {
+        "reduction_id": "H00",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "H01-dhc-sat",
+      "positive_fixture": "directed-hamiltonian-cycle/nontrivial",
+      "positive": {
+        "reduction_id": "H01",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "H01-dhc-3sat",
+      "positive_fixture": "directed-hamiltonian-cycle/nontrivial",
+      "positive": {
+        "reduction_id": "H01-3",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "H00-uhc",
+      "positive_fixture": "undirected-hamiltonian-cycle/nontrivial",
+      "positive": {
+        "reduction_id": "H00",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "H01-uhc-sat",
+      "positive_fixture": "undirected-hamiltonian-cycle/nontrivial",
+      "positive": {
+        "reduction_id": "H01",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "H01-uhc-3sat",
+      "positive_fixture": "undirected-hamiltonian-cycle/nontrivial",
+      "positive": {
+        "reduction_id": "H01-3",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "H03-sat",
+      "positive_fixture": "sat/nontrivial",
+      "positive": {
+        "reduction_id": "H03",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "H03D-sat",
+      "positive_fixture": "sat/nontrivial",
+      "positive": {
+        "reduction_id": "H03D",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "strict_fixture": "sat/two-literal-count-increase",
+      "strict": {
+        "reduction_id": "H03D",
+        "source_count": 3,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 2
+      },
+      "exact_comparison": "H03-sat",
+      "exact": {
+        "reduction_id": "H03",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": false
+    },
+    {
+      "variant": "H03-3sat",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "H03",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "H03D-3sat",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "H03D",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "strict_fixture": "3sat/two-literal-count-increase",
+      "strict": {
+        "reduction_id": "H03D",
+        "source_count": 3,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 2
+      },
+      "exact_comparison": "H03-3sat",
+      "exact": {
+        "reduction_id": "H03",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": false
+    },
+    {
+      "variant": "H02",
+      "positive_fixture": "directed-hamiltonian-cycle/nontrivial",
+      "positive": {
+        "reduction_id": "H02",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "H04D",
+      "positive_fixture": "undirected-hamiltonian-cycle/nontrivial",
+      "positive": {
+        "reduction_id": "H04D",
+        "source_count": 1,
+        "target_count": 2,
+        "minimum_fiber": 2,
+        "maximum_fiber": 2
+      },
+      "strict_fixture": "undirected-hamiltonian-cycle/nontrivial",
+      "strict": {
+        "reduction_id": "H04D",
+        "source_count": 1,
+        "target_count": 2,
+        "minimum_fiber": 2,
+        "maximum_fiber": 2
+      },
+      "exact_comparison": "H07",
+      "exact": {
+        "reduction_id": "H07",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": false
+    },
+    {
+      "variant": "H05",
+      "positive_fixture": "undirected-hamiltonian-cycle/nontrivial",
+      "positive": {
+        "reduction_id": "H05",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "H05Z",
+      "positive_fixture": "undirected-hamiltonian-cycle/nontrivial",
+      "positive": {
+        "reduction_id": "H05Z",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "H06-sat",
+      "positive_fixture": "sat/nontrivial",
+      "positive": {
+        "reduction_id": "H06",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "H06D-sat",
+      "positive_fixture": "sat/nontrivial",
+      "positive": {
+        "reduction_id": "H06D",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "strict_fixture": "sat/two-literal-count-increase",
+      "strict": {
+        "reduction_id": "H06D",
+        "source_count": 3,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 2
+      },
+      "exact_comparison": "H06-sat",
+      "exact": {
+        "reduction_id": "H06",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": false
+    },
+    {
+      "variant": "H06-3sat",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "H06",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "H06D-3sat",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "H06D",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "strict_fixture": "3sat/two-literal-count-increase",
+      "strict": {
+        "reduction_id": "H06D",
+        "source_count": 3,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 2
+      },
+      "exact_comparison": "H06-3sat",
+      "exact": {
+        "reduction_id": "H06",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": false
+    },
+    {
+      "variant": "H07",
+      "positive_fixture": "undirected-hamiltonian-cycle/nontrivial",
+      "positive": {
+        "reduction_id": "H07",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "H01D-dhc-sat",
+      "positive_fixture": "directed-hamiltonian-cycle/nontrivial",
+      "positive": {
+        "reduction_id": "H01",
+        "source_count": 1,
+        "target_count": 2,
+        "minimum_fiber": 2,
+        "maximum_fiber": 2
+      },
+      "strict_fixture": "directed-hamiltonian-cycle/nontrivial",
+      "strict": {
+        "reduction_id": "H01",
+        "source_count": 1,
+        "target_count": 2,
+        "minimum_fiber": 2,
+        "maximum_fiber": 2
+      },
+      "exact_comparison": "H01-dhc-sat",
+      "exact": {
+        "reduction_id": "H01",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": false
+    },
+    {
+      "variant": "H01D-dhc-3sat",
+      "positive_fixture": "directed-hamiltonian-cycle/nontrivial",
+      "positive": {
+        "reduction_id": "H01-3",
+        "source_count": 1,
+        "target_count": 2,
+        "minimum_fiber": 2,
+        "maximum_fiber": 2
+      },
+      "strict_fixture": "directed-hamiltonian-cycle/nontrivial",
+      "strict": {
+        "reduction_id": "H01-3",
+        "source_count": 1,
+        "target_count": 2,
+        "minimum_fiber": 2,
+        "maximum_fiber": 2
+      },
+      "exact_comparison": "H01-dhc-3sat",
+      "exact": {
+        "reduction_id": "H01-3",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": false
+    },
+    {
+      "variant": "H01D-uhc-sat",
+      "positive_fixture": "undirected-hamiltonian-cycle/nontrivial",
+      "positive": {
+        "reduction_id": "H01",
+        "source_count": 1,
+        "target_count": 2,
+        "minimum_fiber": 2,
+        "maximum_fiber": 2
+      },
+      "strict_fixture": "undirected-hamiltonian-cycle/nontrivial",
+      "strict": {
+        "reduction_id": "H01",
+        "source_count": 1,
+        "target_count": 2,
+        "minimum_fiber": 2,
+        "maximum_fiber": 2
+      },
+      "exact_comparison": "H01-uhc-sat",
+      "exact": {
+        "reduction_id": "H01",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": false
+    },
+    {
+      "variant": "H01U-uhc-sat",
+      "positive_fixture": "undirected-hamiltonian-cycle/nontrivial",
+      "positive": {
+        "reduction_id": "H01",
+        "source_count": 1,
+        "target_count": 6,
+        "minimum_fiber": 6,
+        "maximum_fiber": 6
+      },
+      "strict_fixture": "undirected-hamiltonian-cycle/nontrivial",
+      "strict": {
+        "reduction_id": "H01",
+        "source_count": 1,
+        "target_count": 6,
+        "minimum_fiber": 6,
+        "maximum_fiber": 6
+      },
+      "exact_comparison": "H01-uhc-sat",
+      "exact": {
+        "reduction_id": "H01",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": false
+    },
+    {
+      "variant": "H01D-uhc-3sat",
+      "positive_fixture": "undirected-hamiltonian-cycle/nontrivial",
+      "positive": {
+        "reduction_id": "H01-3",
+        "source_count": 1,
+        "target_count": 2,
+        "minimum_fiber": 2,
+        "maximum_fiber": 2
+      },
+      "strict_fixture": "undirected-hamiltonian-cycle/nontrivial",
+      "strict": {
+        "reduction_id": "H01-3",
+        "source_count": 1,
+        "target_count": 2,
+        "minimum_fiber": 2,
+        "maximum_fiber": 2
+      },
+      "exact_comparison": "H01-uhc-3sat",
+      "exact": {
+        "reduction_id": "H01-3",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": false
+    },
+    {
+      "variant": "H01U-uhc-3sat",
+      "positive_fixture": "undirected-hamiltonian-cycle/nontrivial",
+      "positive": {
+        "reduction_id": "H01-3",
+        "source_count": 1,
+        "target_count": 6,
+        "minimum_fiber": 6,
+        "maximum_fiber": 6
+      },
+      "strict_fixture": "undirected-hamiltonian-cycle/nontrivial",
+      "strict": {
+        "reduction_id": "H01-3",
+        "source_count": 1,
+        "target_count": 6,
+        "minimum_fiber": 6,
+        "maximum_fiber": 6
+      },
+      "exact_comparison": "H01-uhc-3sat",
+      "exact": {
+        "reduction_id": "H01-3",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": false
+    },
+    {
+      "variant": "RB01-dhp",
+      "positive_fixture": "directed-hamiltonian-path/nontrivial",
+      "positive": {
+        "reduction_id": "RB01",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "RB01-uhp",
+      "positive_fixture": "undirected-hamiltonian-path/nontrivial",
+      "positive": {
+        "reduction_id": "RB01",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "T01-sat",
+      "positive_fixture": "tsp/nontrivial",
+      "positive": {
+        "reduction_id": "T01",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "T01-3sat",
+      "positive_fixture": "tsp/nontrivial",
+      "positive": {
+        "reduction_id": "T01",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "SC01-set-cover",
+      "positive_fixture": "set-cover/nontrivial",
+      "positive": {
+        "reduction_id": "set_duality",
+        "source_count": 5,
+        "target_count": 5,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "SC02-set-cover",
+      "positive_fixture": "set-cover/nontrivial",
+      "positive": {
+        "reduction_id": "set_to_ilp",
+        "source_count": 5,
+        "target_count": 5,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "SC03-set-cover",
+      "positive_fixture": "vertex-cover/nontrivial",
+      "positive": {
+        "reduction_id": "vertex_cover_to_set",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "SC01-hitting-set",
+      "positive_fixture": "hitting-set/nontrivial",
+      "positive": {
+        "reduction_id": "set_duality",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "SC02-hitting-set",
+      "positive_fixture": "hitting-set/nontrivial",
+      "positive": {
+        "reduction_id": "set_to_ilp",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "SC03-hitting-set",
+      "positive_fixture": "vertex-cover/nontrivial",
+      "positive": {
+        "reduction_id": "vertex_cover_to_set",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "B01-1-in-3sat-sat",
+      "positive_fixture": "1-in-3sat/nontrivial",
+      "positive": {
+        "reduction_id": "triple_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "B01-1-in-3sat-3sat",
+      "positive_fixture": "1-in-3sat/nontrivial",
+      "positive": {
+        "reduction_id": "triple_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "B01-positive-1-in-3sat-sat",
+      "positive_fixture": "positive-1-in-3sat/nontrivial",
+      "positive": {
+        "reduction_id": "triple_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "B01-positive-1-in-3sat-3sat",
+      "positive_fixture": "positive-1-in-3sat/nontrivial",
+      "positive": {
+        "reduction_id": "triple_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "B01-nae-3sat-sat",
+      "positive_fixture": "nae-3sat/nontrivial",
+      "positive": {
+        "reduction_id": "triple_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "B01-nae-3sat-3sat",
+      "positive_fixture": "nae-3sat/nontrivial",
+      "positive": {
+        "reduction_id": "triple_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "B01-positive-nae-3sat-sat",
+      "positive_fixture": "positive-nae-3sat/nontrivial",
+      "positive": {
+        "reduction_id": "triple_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "B01-positive-nae-3sat-3sat",
+      "positive_fixture": "positive-nae-3sat/nontrivial",
+      "positive": {
+        "reduction_id": "triple_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "B01-normalized-nae-3sat-sat",
+      "positive_fixture": "normalized-nae-3sat/nontrivial",
+      "positive": {
+        "reduction_id": "triple_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "B01-normalized-nae-3sat-3sat",
+      "positive_fixture": "normalized-nae-3sat/nontrivial",
+      "positive": {
+        "reduction_id": "triple_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "B01-normalized-positive-nae-3sat-sat",
+      "positive_fixture": "normalized-positive-nae-3sat/nontrivial",
+      "positive": {
+        "reduction_id": "triple_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "B01-normalized-positive-nae-3sat-3sat",
+      "positive_fixture": "normalized-positive-nae-3sat/nontrivial",
+      "positive": {
+        "reduction_id": "triple_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "B02-sat",
+      "positive_fixture": "sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_exact_one",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "B03-sat-nae-3sat",
+      "positive_fixture": "sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_nae",
+        "source_count": 1,
+        "target_count": 2,
+        "minimum_fiber": 2,
+        "maximum_fiber": 2
+      },
+      "strict_fixture": "sat/nontrivial",
+      "strict": {
+        "reduction_id": "sat_to_nae",
+        "source_count": 1,
+        "target_count": 2,
+        "minimum_fiber": 2,
+        "maximum_fiber": 2
+      },
+      "exact_comparison": "B03-sat-normalized-nae-3sat",
+      "exact": {
+        "reduction_id": "sat_to_nae",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": true
+    },
+    {
+      "variant": "B03-sat-normalized-nae-3sat",
+      "positive_fixture": "sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_nae",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "B08-sat",
+      "positive_fixture": "sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_circuit",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "B02-3sat",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_exact_one",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "B03-3sat-nae-3sat",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_nae",
+        "source_count": 1,
+        "target_count": 2,
+        "minimum_fiber": 2,
+        "maximum_fiber": 2
+      },
+      "strict_fixture": "3sat/nontrivial",
+      "strict": {
+        "reduction_id": "sat_to_nae",
+        "source_count": 1,
+        "target_count": 2,
+        "minimum_fiber": 2,
+        "maximum_fiber": 2
+      },
+      "exact_comparison": "B03-3sat-normalized-nae-3sat",
+      "exact": {
+        "reduction_id": "sat_to_nae",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": true
+    },
+    {
+      "variant": "B03-3sat-normalized-nae-3sat",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_nae",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "B08-3sat",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_circuit",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "B04-exact-positive",
+      "positive_fixture": "1-in-3sat/nontrivial",
+      "positive": {
+        "reduction_id": "exact_one_positive",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "B05-positive-1-in-3sat",
+      "positive_fixture": "positive-1-in-3sat/nontrivial",
+      "positive": {
+        "reduction_id": "triple_inclusion",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "B05-positive-nae-3sat",
+      "positive_fixture": "positive-nae-3sat/nontrivial",
+      "positive": {
+        "reduction_id": "triple_inclusion",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "B05-normalized-positive-nae-3sat",
+      "positive_fixture": "normalized-positive-nae-3sat/nontrivial",
+      "positive": {
+        "reduction_id": "triple_inclusion",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "B06-nae-3sat",
+      "positive_fixture": "nae-3sat/nontrivial",
+      "positive": {
+        "reduction_id": "nae_positive",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "B06-normalized-nae-3sat",
+      "positive_fixture": "normalized-nae-3sat/nontrivial",
+      "positive": {
+        "reduction_id": "nae_positive",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "B07-sat",
+      "positive_fixture": "circuit-sat/nontrivial",
+      "positive": {
+        "reduction_id": "circuit_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "B07-3sat",
+      "positive_fixture": "circuit-sat/nontrivial",
+      "positive": {
+        "reduction_id": "circuit_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "C01-sat",
+      "positive_fixture": "sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_pb",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "C04-sat",
+      "positive_fixture": "sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_qubo",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "C06-sat",
+      "positive_fixture": "sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_csp",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "C01-3sat",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_pb",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "C04-3sat",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_qubo",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "C06-3sat",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_csp",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "C02",
+      "positive_fixture": "pseudo-boolean-sat/nontrivial",
+      "positive": {
+        "reduction_id": "pb_to_ilp",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "C03",
+      "positive_fixture": "binary-ilp/nontrivial",
+      "positive": {
+        "reduction_id": "ilp_to_pb",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "C05",
+      "positive_fixture": "qubo-threshold/nontrivial",
+      "positive": {
+        "reduction_id": "qubo_to_ilp",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "C07",
+      "positive_fixture": "finite-csp/nontrivial",
+      "positive": {
+        "reduction_id": "csp_to_binary",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "C08",
+      "positive_fixture": "binary-csp/nontrivial",
+      "positive": {
+        "reduction_id": "binary_to_csp",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "C09-finite-csp-sat",
+      "positive_fixture": "finite-csp/nontrivial",
+      "positive": {
+        "reduction_id": "csp_to_cnf",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "C09-finite-csp-3sat",
+      "positive_fixture": "finite-csp/nontrivial",
+      "positive": {
+        "reduction_id": "csp_to_cnf",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "C09-binary-csp-sat",
+      "positive_fixture": "binary-csp/nontrivial",
+      "positive": {
+        "reduction_id": "csp_to_cnf",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "C09-binary-csp-3sat",
+      "positive_fixture": "binary-csp/nontrivial",
+      "positive": {
+        "reduction_id": "csp_to_cnf",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM01-sat",
+      "positive_fixture": "sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_precoloring",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM01-3sat",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_precoloring",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM02",
+      "positive_fixture": "precoloring-extension-3/nontrivial",
+      "positive": {
+        "reduction_id": "precoloring_to_lists",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM03",
+      "positive_fixture": "list-3-coloring/nontrivial",
+      "positive": {
+        "reduction_id": "lists_to_precoloring",
+        "source_count": 5,
+        "target_count": 5,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM04-list-3-coloring",
+      "positive_fixture": "list-3-coloring/nontrivial",
+      "positive": {
+        "reduction_id": "lists_to_csp",
+        "source_count": 5,
+        "target_count": 5,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM04-precoloring-extension-3",
+      "positive_fixture": "precoloring-extension-3/nontrivial",
+      "positive": {
+        "reduction_id": "lists_to_csp",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM05E-finite-csp-graph-homomorphism",
+      "positive_fixture": "finite-csp/nontrivial",
+      "positive": {
+        "reduction_id": "csp_to_typed_map",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM05F-finite-csp-graph-homomorphism",
+      "positive_fixture": "finite-csp/nontrivial",
+      "positive": {
+        "reduction_id": "csp_to_compact_map",
+        "source_count": 4,
+        "target_count": 96,
+        "minimum_fiber": 24,
+        "maximum_fiber": 24
+      },
+      "strict_fixture": "finite-csp/nontrivial",
+      "strict": {
+        "reduction_id": "csp_to_compact_map",
+        "source_count": 4,
+        "target_count": 96,
+        "minimum_fiber": 24,
+        "maximum_fiber": 24
+      },
+      "exact_comparison": "GM05E-finite-csp-graph-homomorphism",
+      "exact": {
+        "reduction_id": "csp_to_typed_map",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": false
+    },
+    {
+      "variant": "GM05E-finite-csp-subgraph-isomorphism",
+      "positive_fixture": "finite-csp/nontrivial",
+      "positive": {
+        "reduction_id": "csp_to_typed_map",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM05F-finite-csp-subgraph-isomorphism",
+      "positive_fixture": "finite-csp/nontrivial",
+      "positive": {
+        "reduction_id": "csp_to_compact_map",
+        "source_count": 4,
+        "target_count": 96,
+        "minimum_fiber": 24,
+        "maximum_fiber": 24
+      },
+      "strict_fixture": "finite-csp/nontrivial",
+      "strict": {
+        "reduction_id": "csp_to_compact_map",
+        "source_count": 4,
+        "target_count": 96,
+        "minimum_fiber": 24,
+        "maximum_fiber": 24
+      },
+      "exact_comparison": "GM05E-finite-csp-subgraph-isomorphism",
+      "exact": {
+        "reduction_id": "csp_to_typed_map",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": false
+    },
+    {
+      "variant": "GM05E-finite-csp-induced-subgraph-isomorphism",
+      "positive_fixture": "finite-csp/nontrivial",
+      "positive": {
+        "reduction_id": "csp_to_typed_map",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM05F-finite-csp-induced-subgraph-isomorphism",
+      "positive_fixture": "finite-csp/nontrivial",
+      "positive": {
+        "reduction_id": "csp_to_compact_map",
+        "source_count": 4,
+        "target_count": 96,
+        "minimum_fiber": 24,
+        "maximum_fiber": 24
+      },
+      "strict_fixture": "finite-csp/nontrivial",
+      "strict": {
+        "reduction_id": "csp_to_compact_map",
+        "source_count": 4,
+        "target_count": 96,
+        "minimum_fiber": 24,
+        "maximum_fiber": 24
+      },
+      "exact_comparison": "GM05E-finite-csp-induced-subgraph-isomorphism",
+      "exact": {
+        "reduction_id": "csp_to_typed_map",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": false
+    },
+    {
+      "variant": "GM05E-binary-csp-graph-homomorphism",
+      "positive_fixture": "binary-csp/nontrivial",
+      "positive": {
+        "reduction_id": "csp_to_typed_map",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM05F-binary-csp-graph-homomorphism",
+      "positive_fixture": "binary-csp/nontrivial",
+      "positive": {
+        "reduction_id": "csp_to_compact_map",
+        "source_count": 2,
+        "target_count": 48,
+        "minimum_fiber": 24,
+        "maximum_fiber": 24
+      },
+      "strict_fixture": "binary-csp/nontrivial",
+      "strict": {
+        "reduction_id": "csp_to_compact_map",
+        "source_count": 2,
+        "target_count": 48,
+        "minimum_fiber": 24,
+        "maximum_fiber": 24
+      },
+      "exact_comparison": "GM05E-binary-csp-graph-homomorphism",
+      "exact": {
+        "reduction_id": "csp_to_typed_map",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": false
+    },
+    {
+      "variant": "GM05E-binary-csp-subgraph-isomorphism",
+      "positive_fixture": "binary-csp/nontrivial",
+      "positive": {
+        "reduction_id": "csp_to_typed_map",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM05F-binary-csp-subgraph-isomorphism",
+      "positive_fixture": "binary-csp/nontrivial",
+      "positive": {
+        "reduction_id": "csp_to_compact_map",
+        "source_count": 2,
+        "target_count": 48,
+        "minimum_fiber": 24,
+        "maximum_fiber": 24
+      },
+      "strict_fixture": "binary-csp/nontrivial",
+      "strict": {
+        "reduction_id": "csp_to_compact_map",
+        "source_count": 2,
+        "target_count": 48,
+        "minimum_fiber": 24,
+        "maximum_fiber": 24
+      },
+      "exact_comparison": "GM05E-binary-csp-subgraph-isomorphism",
+      "exact": {
+        "reduction_id": "csp_to_typed_map",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": false
+    },
+    {
+      "variant": "GM05E-binary-csp-induced-subgraph-isomorphism",
+      "positive_fixture": "binary-csp/nontrivial",
+      "positive": {
+        "reduction_id": "csp_to_typed_map",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM05F-binary-csp-induced-subgraph-isomorphism",
+      "positive_fixture": "binary-csp/nontrivial",
+      "positive": {
+        "reduction_id": "csp_to_compact_map",
+        "source_count": 2,
+        "target_count": 48,
+        "minimum_fiber": 24,
+        "maximum_fiber": 24
+      },
+      "strict_fixture": "binary-csp/nontrivial",
+      "strict": {
+        "reduction_id": "csp_to_compact_map",
+        "source_count": 2,
+        "target_count": 48,
+        "minimum_fiber": 24,
+        "maximum_fiber": 24
+      },
+      "exact_comparison": "GM05E-binary-csp-induced-subgraph-isomorphism",
+      "exact": {
+        "reduction_id": "csp_to_typed_map",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": false
+    },
+    {
+      "variant": "GM06-graph-homomorphism",
+      "positive_fixture": "graph-homomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_csp",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-graph-homomorphism-sat-direct-forbidden",
+      "positive_fixture": "graph-homomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-graph-homomorphism-sat-direct-supports",
+      "positive_fixture": "graph-homomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-graph-homomorphism-sat-compact-forbidden",
+      "positive_fixture": "graph-homomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-graph-homomorphism-sat-compact-supports",
+      "positive_fixture": "graph-homomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-graph-homomorphism-sat-binary-forbidden",
+      "positive_fixture": "graph-homomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-graph-homomorphism-sat-binary-supports",
+      "positive_fixture": "graph-homomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-graph-homomorphism-3sat-compact-forbidden",
+      "positive_fixture": "graph-homomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-graph-homomorphism-3sat-compact-supports",
+      "positive_fixture": "graph-homomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-graph-homomorphism-3sat-binary-forbidden",
+      "positive_fixture": "graph-homomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-graph-homomorphism-3sat-binary-supports",
+      "positive_fixture": "graph-homomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM06-subgraph-isomorphism",
+      "positive_fixture": "subgraph-isomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_csp",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-subgraph-isomorphism-sat-direct-forbidden",
+      "positive_fixture": "subgraph-isomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-subgraph-isomorphism-sat-direct-supports",
+      "positive_fixture": "subgraph-isomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-subgraph-isomorphism-sat-compact-forbidden",
+      "positive_fixture": "subgraph-isomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-subgraph-isomorphism-sat-compact-supports",
+      "positive_fixture": "subgraph-isomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-subgraph-isomorphism-sat-binary-forbidden",
+      "positive_fixture": "subgraph-isomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-subgraph-isomorphism-sat-binary-supports",
+      "positive_fixture": "subgraph-isomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-subgraph-isomorphism-3sat-compact-forbidden",
+      "positive_fixture": "subgraph-isomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-subgraph-isomorphism-3sat-compact-supports",
+      "positive_fixture": "subgraph-isomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-subgraph-isomorphism-3sat-binary-forbidden",
+      "positive_fixture": "subgraph-isomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-subgraph-isomorphism-3sat-binary-supports",
+      "positive_fixture": "subgraph-isomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM06-induced-subgraph-isomorphism",
+      "positive_fixture": "induced-subgraph-isomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_csp",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-induced-subgraph-isomorphism-sat-direct-forbidden",
+      "positive_fixture": "induced-subgraph-isomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-induced-subgraph-isomorphism-sat-direct-supports",
+      "positive_fixture": "induced-subgraph-isomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-induced-subgraph-isomorphism-sat-compact-forbidden",
+      "positive_fixture": "induced-subgraph-isomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-induced-subgraph-isomorphism-sat-compact-supports",
+      "positive_fixture": "induced-subgraph-isomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-induced-subgraph-isomorphism-sat-binary-forbidden",
+      "positive_fixture": "induced-subgraph-isomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-induced-subgraph-isomorphism-sat-binary-supports",
+      "positive_fixture": "induced-subgraph-isomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-induced-subgraph-isomorphism-3sat-compact-forbidden",
+      "positive_fixture": "induced-subgraph-isomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-induced-subgraph-isomorphism-3sat-compact-supports",
+      "positive_fixture": "induced-subgraph-isomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-induced-subgraph-isomorphism-3sat-binary-forbidden",
+      "positive_fixture": "induced-subgraph-isomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GM07-induced-subgraph-isomorphism-3sat-binary-supports",
+      "positive_fixture": "induced-subgraph-isomorphism/nontrivial",
+      "positive": {
+        "reduction_id": "graph_map_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "SM01",
+      "positive_fixture": "set-packing/nontrivial",
+      "positive": {
+        "reduction_id": "packing_to_independent",
+        "source_count": 7,
+        "target_count": 7,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "SM02",
+      "positive_fixture": "independent-set/nontrivial",
+      "positive": {
+        "reduction_id": "independent_to_packing",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "SM03",
+      "positive_fixture": "x3c/nontrivial",
+      "positive": {
+        "reduction_id": "x3c_to_exact",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "SM04-sat-auto",
+      "positive_fixture": "x3c/nontrivial",
+      "positive": {
+        "reduction_id": "x3c_to_cnf",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "SM04-sat-direct",
+      "positive_fixture": "x3c/nontrivial",
+      "positive": {
+        "reduction_id": "x3c_to_cnf",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "SM04-sat-counter",
+      "positive_fixture": "x3c/nontrivial",
+      "positive": {
+        "reduction_id": "x3c_to_cnf",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "SM04-3sat-auto",
+      "positive_fixture": "x3c/nontrivial",
+      "positive": {
+        "reduction_id": "x3c_to_cnf",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "SM04-3sat-direct",
+      "positive_fixture": "x3c/nontrivial",
+      "positive": {
+        "reduction_id": "x3c_to_cnf",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "SM04-3sat-counter",
+      "positive_fixture": "x3c/nontrivial",
+      "positive": {
+        "reduction_id": "x3c_to_cnf",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "SM05",
+      "positive_fixture": "perfect-3-dimensional-matching/nontrivial",
+      "positive": {
+        "reduction_id": "perfect_matching_to_x3c",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "SM06",
+      "positive_fixture": "perfect-3-dimensional-matching/nontrivial",
+      "positive": {
+        "reduction_id": "perfect_to_matching",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "SM07-3-dimensional-matching",
+      "positive_fixture": "3-dimensional-matching/nontrivial",
+      "positive": {
+        "reduction_id": "matching_to_packing",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "SM07-perfect-3-dimensional-matching",
+      "positive_fixture": "perfect-3-dimensional-matching/nontrivial",
+      "positive": {
+        "reduction_id": "matching_to_packing",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "SM08",
+      "positive_fixture": "x3c/nontrivial",
+      "positive": {
+        "reduction_id": "x3c_to_packing",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "SM09-set-packing",
+      "positive_fixture": "set-packing/nontrivial",
+      "positive": {
+        "reduction_id": "set_relation_to_ilp",
+        "source_count": 7,
+        "target_count": 7,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "SM09-x3c",
+      "positive_fixture": "x3c/nontrivial",
+      "positive": {
+        "reduction_id": "set_relation_to_ilp",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "SM09-3-dimensional-matching",
+      "positive_fixture": "3-dimensional-matching/nontrivial",
+      "positive": {
+        "reduction_id": "set_relation_to_ilp",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "SM09-perfect-3-dimensional-matching",
+      "positive_fixture": "perfect-3-dimensional-matching/nontrivial",
+      "positive": {
+        "reduction_id": "set_relation_to_ilp",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "SM10-1-in-3sat",
+      "positive_fixture": "1-in-3sat/nontrivial",
+      "positive": {
+        "reduction_id": "exact_one_to_perfect_matching",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "SM10-positive-1-in-3sat",
+      "positive_fixture": "positive-1-in-3sat/nontrivial",
+      "positive": {
+        "reduction_id": "exact_one_to_perfect_matching",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD01",
+      "positive_fixture": "vertex-cover/nontrivial",
+      "positive": {
+        "reduction_id": "cover_to_directed_deletion",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD02-feedback-vertex-set",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "threecnf_to_deletion",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-feedback-vertex-set-sat-cycles-auto",
+      "positive_fixture": "feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-feedback-vertex-set-sat-cycles-binary",
+      "positive_fixture": "feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-feedback-vertex-set-sat-cycles-unary",
+      "positive_fixture": "feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-feedback-vertex-set-sat-cycles-direct",
+      "positive_fixture": "feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-feedback-vertex-set-sat-reachability-auto",
+      "positive_fixture": "feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-feedback-vertex-set-sat-reachability-binary",
+      "positive_fixture": "feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-feedback-vertex-set-sat-reachability-unary",
+      "positive_fixture": "feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-feedback-vertex-set-sat-reachability-direct",
+      "positive_fixture": "feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-feedback-vertex-set-3sat-cycles-auto",
+      "positive_fixture": "feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-feedback-vertex-set-3sat-cycles-binary",
+      "positive_fixture": "feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-feedback-vertex-set-3sat-cycles-unary",
+      "positive_fixture": "feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-feedback-vertex-set-3sat-cycles-direct",
+      "positive_fixture": "feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-feedback-vertex-set-3sat-reachability-auto",
+      "positive_fixture": "feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-feedback-vertex-set-3sat-reachability-binary",
+      "positive_fixture": "feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-feedback-vertex-set-3sat-reachability-unary",
+      "positive_fixture": "feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-feedback-vertex-set-3sat-reachability-direct",
+      "positive_fixture": "feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD02-directed-feedback-vertex-set",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "threecnf_to_deletion",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-vertex-set-sat-cycles-auto",
+      "positive_fixture": "directed-feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-vertex-set-sat-cycles-binary",
+      "positive_fixture": "directed-feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-vertex-set-sat-cycles-unary",
+      "positive_fixture": "directed-feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-vertex-set-sat-cycles-direct",
+      "positive_fixture": "directed-feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-vertex-set-sat-reachability-auto",
+      "positive_fixture": "directed-feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-vertex-set-sat-reachability-binary",
+      "positive_fixture": "directed-feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-vertex-set-sat-reachability-unary",
+      "positive_fixture": "directed-feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-vertex-set-sat-reachability-direct",
+      "positive_fixture": "directed-feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-vertex-set-3sat-cycles-auto",
+      "positive_fixture": "directed-feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-vertex-set-3sat-cycles-binary",
+      "positive_fixture": "directed-feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-vertex-set-3sat-cycles-unary",
+      "positive_fixture": "directed-feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-vertex-set-3sat-cycles-direct",
+      "positive_fixture": "directed-feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-vertex-set-3sat-reachability-auto",
+      "positive_fixture": "directed-feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-vertex-set-3sat-reachability-binary",
+      "positive_fixture": "directed-feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-vertex-set-3sat-reachability-unary",
+      "positive_fixture": "directed-feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-vertex-set-3sat-reachability-direct",
+      "positive_fixture": "directed-feedback-vertex-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD02-directed-feedback-arc-set",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "threecnf_to_deletion",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-arc-set-sat-cycles-auto",
+      "positive_fixture": "directed-feedback-arc-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-arc-set-sat-cycles-binary",
+      "positive_fixture": "directed-feedback-arc-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-arc-set-sat-cycles-unary",
+      "positive_fixture": "directed-feedback-arc-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-arc-set-sat-cycles-direct",
+      "positive_fixture": "directed-feedback-arc-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-arc-set-sat-reachability-auto",
+      "positive_fixture": "directed-feedback-arc-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-arc-set-sat-reachability-binary",
+      "positive_fixture": "directed-feedback-arc-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-arc-set-sat-reachability-unary",
+      "positive_fixture": "directed-feedback-arc-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-arc-set-sat-reachability-direct",
+      "positive_fixture": "directed-feedback-arc-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-arc-set-3sat-cycles-auto",
+      "positive_fixture": "directed-feedback-arc-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-arc-set-3sat-cycles-binary",
+      "positive_fixture": "directed-feedback-arc-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-arc-set-3sat-cycles-unary",
+      "positive_fixture": "directed-feedback-arc-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-arc-set-3sat-cycles-direct",
+      "positive_fixture": "directed-feedback-arc-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-arc-set-3sat-reachability-auto",
+      "positive_fixture": "directed-feedback-arc-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-arc-set-3sat-reachability-binary",
+      "positive_fixture": "directed-feedback-arc-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-arc-set-3sat-reachability-unary",
+      "positive_fixture": "directed-feedback-arc-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-directed-feedback-arc-set-3sat-reachability-direct",
+      "positive_fixture": "directed-feedback-arc-set/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD02-odd-cycle-transversal",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "threecnf_to_deletion",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-odd-cycle-transversal-sat-cycles-auto",
+      "positive_fixture": "odd-cycle-transversal/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-odd-cycle-transversal-sat-cycles-binary",
+      "positive_fixture": "odd-cycle-transversal/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-odd-cycle-transversal-sat-cycles-unary",
+      "positive_fixture": "odd-cycle-transversal/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-odd-cycle-transversal-sat-cycles-direct",
+      "positive_fixture": "odd-cycle-transversal/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-odd-cycle-transversal-sat-reachability-auto",
+      "positive_fixture": "odd-cycle-transversal/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-odd-cycle-transversal-sat-reachability-binary",
+      "positive_fixture": "odd-cycle-transversal/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-odd-cycle-transversal-sat-reachability-unary",
+      "positive_fixture": "odd-cycle-transversal/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-odd-cycle-transversal-sat-reachability-direct",
+      "positive_fixture": "odd-cycle-transversal/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-odd-cycle-transversal-3sat-cycles-auto",
+      "positive_fixture": "odd-cycle-transversal/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-odd-cycle-transversal-3sat-cycles-binary",
+      "positive_fixture": "odd-cycle-transversal/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-odd-cycle-transversal-3sat-cycles-unary",
+      "positive_fixture": "odd-cycle-transversal/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-odd-cycle-transversal-3sat-cycles-direct",
+      "positive_fixture": "odd-cycle-transversal/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-odd-cycle-transversal-3sat-reachability-auto",
+      "positive_fixture": "odd-cycle-transversal/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-odd-cycle-transversal-3sat-reachability-binary",
+      "positive_fixture": "odd-cycle-transversal/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-odd-cycle-transversal-3sat-reachability-unary",
+      "positive_fixture": "odd-cycle-transversal/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "GD03-odd-cycle-transversal-3sat-reachability-direct",
+      "positive_fixture": "odd-cycle-transversal/nontrivial",
+      "positive": {
+        "reduction_id": "deletion_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "CP01-sat-palette",
+      "positive_fixture": "sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_clique_partition",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "CP01-sat-matching",
+      "positive_fixture": "sat/free-three-for-partitions",
+      "positive": {
+        "reduction_id": "sat_to_clique_partition",
+        "source_count": 8,
+        "target_count": 8,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "CP01-3sat-palette",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_clique_partition",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "CP01-3sat-matching",
+      "positive_fixture": "3sat/free-three-for-partitions",
+      "positive": {
+        "reduction_id": "sat_to_clique_partition",
+        "source_count": 8,
+        "target_count": 8,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "CP02-normalized-graph-coloring",
+      "positive_fixture": "normalized-graph-coloring/nontrivial",
+      "positive": {
+        "reduction_id": "normalized_coloring_to_partition",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "CP02-normalized-3-coloring",
+      "positive_fixture": "normalized-3-coloring/nontrivial",
+      "positive": {
+        "reduction_id": "normalized_coloring_to_partition",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "CP03",
+      "positive_fixture": "vertex-clique-partition/nontrivial",
+      "positive": {
+        "reduction_id": "clique_partition_to_coloring",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "CP04-sat-direct",
+      "positive_fixture": "vertex-clique-partition/nontrivial",
+      "positive": {
+        "reduction_id": "clique_partition_to_cnf",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "CP04-sat-compact",
+      "positive_fixture": "vertex-clique-partition/nontrivial",
+      "positive": {
+        "reduction_id": "clique_partition_to_cnf",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "CP04-sat-binary",
+      "positive_fixture": "vertex-clique-partition/nontrivial",
+      "positive": {
+        "reduction_id": "clique_partition_to_cnf",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "CP04-3sat-compact",
+      "positive_fixture": "vertex-clique-partition/nontrivial",
+      "positive": {
+        "reduction_id": "clique_partition_to_cnf",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "CP04-3sat-binary",
+      "positive_fixture": "vertex-clique-partition/nontrivial",
+      "positive": {
+        "reduction_id": "clique_partition_to_cnf",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "LW01-longest-path",
+      "positive_fixture": "undirected-hamiltonian-path/nontrivial",
+      "positive": {
+        "reduction_id": "hamiltonian_to_longest_walk",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "LW02-longest-path-sat-direct",
+      "positive_fixture": "longest-path/nontrivial",
+      "positive": {
+        "reduction_id": "longest_walk_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "LW02-longest-path-sat-compact",
+      "positive_fixture": "longest-path/nontrivial",
+      "positive": {
+        "reduction_id": "longest_walk_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "LW02-longest-path-3sat-compact",
+      "positive_fixture": "longest-path/nontrivial",
+      "positive": {
+        "reduction_id": "longest_walk_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "LW01-longest-cycle",
+      "positive_fixture": "undirected-hamiltonian-cycle/nontrivial",
+      "positive": {
+        "reduction_id": "hamiltonian_to_longest_walk",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "LW02-longest-cycle-sat-direct",
+      "positive_fixture": "longest-cycle/nontrivial",
+      "positive": {
+        "reduction_id": "longest_walk_to_cnf",
+        "source_count": 7,
+        "target_count": 7,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "LW02-longest-cycle-sat-compact",
+      "positive_fixture": "longest-cycle/nontrivial",
+      "positive": {
+        "reduction_id": "longest_walk_to_cnf",
+        "source_count": 7,
+        "target_count": 7,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "LW02-longest-cycle-3sat-compact",
+      "positive_fixture": "longest-cycle/nontrivial",
+      "positive": {
+        "reduction_id": "longest_walk_to_cnf",
+        "source_count": 7,
+        "target_count": 7,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "L01-sat",
+      "positive_fixture": "sat/nontrivial",
+      "positive": {
+        "reduction_id": "cnf_to_ilp",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "L01-3sat",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "cnf_to_ilp",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "L02-sat",
+      "positive_fixture": "binary-ilp/wide-clause",
+      "positive": {
+        "reduction_id": "ilp_to_cnf",
+        "source_count": 30,
+        "target_count": 30,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "L02-3sat",
+      "positive_fixture": "binary-ilp/wide-clause",
+      "positive": {
+        "reduction_id": "ilp_to_cnf",
+        "source_count": 30,
+        "target_count": 30,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "L02P-sat",
+      "positive_fixture": "binary-ilp/wide-clause",
+      "positive": {
+        "reduction_id": "ilp_to_cnf",
+        "source_count": 30,
+        "target_count": 30,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "V01-vertex-cover-independent-set",
+      "positive_fixture": "vertex-cover/nontrivial",
+      "positive": {
+        "reduction_id": "subset_duality",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "V01-vertex-cover-clique",
+      "positive_fixture": "vertex-cover/nontrivial",
+      "positive": {
+        "reduction_id": "subset_duality",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "V02-vertex-cover-sat",
+      "positive_fixture": "vertex-cover/nontrivial",
+      "positive": {
+        "reduction_id": "subset_to_cnf",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "V02-vertex-cover-3sat",
+      "positive_fixture": "vertex-cover/nontrivial",
+      "positive": {
+        "reduction_id": "subset_to_cnf",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "V03-vertex-cover",
+      "positive_fixture": "vertex-cover/prefix-suboptimal",
+      "positive": {
+        "reduction_id": "subset_to_ilp",
+        "source_count": 5,
+        "target_count": 5,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "V03U-vertex-cover",
+      "positive_fixture": "vertex-cover/prefix-suboptimal",
+      "positive": {
+        "reduction_id": "subset_to_ilp",
+        "source_count": 5,
+        "target_count": 5,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "V01-independent-set-vertex-cover",
+      "positive_fixture": "independent-set/nontrivial",
+      "positive": {
+        "reduction_id": "subset_duality",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "V01-independent-set-clique",
+      "positive_fixture": "independent-set/nontrivial",
+      "positive": {
+        "reduction_id": "subset_duality",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "V02-independent-set-sat",
+      "positive_fixture": "independent-set/nontrivial",
+      "positive": {
+        "reduction_id": "subset_to_cnf",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "V02-independent-set-3sat",
+      "positive_fixture": "independent-set/nontrivial",
+      "positive": {
+        "reduction_id": "subset_to_cnf",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "V03-independent-set",
+      "positive_fixture": "independent-set/prefix-suboptimal",
+      "positive": {
+        "reduction_id": "subset_to_ilp",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "V03U-independent-set",
+      "positive_fixture": "independent-set/prefix-suboptimal",
+      "positive": {
+        "reduction_id": "subset_to_ilp",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "V01-clique-vertex-cover",
+      "positive_fixture": "clique/nontrivial",
+      "positive": {
+        "reduction_id": "subset_duality",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "V01-clique-independent-set",
+      "positive_fixture": "clique/nontrivial",
+      "positive": {
+        "reduction_id": "subset_duality",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "V02-clique-sat",
+      "positive_fixture": "clique/nontrivial",
+      "positive": {
+        "reduction_id": "subset_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "V02-clique-3sat",
+      "positive_fixture": "clique/nontrivial",
+      "positive": {
+        "reduction_id": "subset_to_cnf",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "V03-clique",
+      "positive_fixture": "clique/prefix-suboptimal",
+      "positive": {
+        "reduction_id": "subset_to_ilp",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "V03U-clique",
+      "positive_fixture": "clique/prefix-suboptimal",
+      "positive": {
+        "reduction_id": "subset_to_ilp",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "S01",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "threecnf_to_independent_set",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "X01",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "threecnf_to_exact_cover",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "X02-sat",
+      "positive_fixture": "exact-cover/nontrivial",
+      "positive": {
+        "reduction_id": "exact_cover_to_cnf",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "X02-sat-direct",
+      "positive_fixture": "exact-cover/nontrivial",
+      "positive": {
+        "reduction_id": "exact_cover_to_cnf",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "X02-sat-counter",
+      "positive_fixture": "exact-cover/nontrivial",
+      "positive": {
+        "reduction_id": "exact_cover_to_cnf",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "X02-3sat",
+      "positive_fixture": "exact-cover/nontrivial",
+      "positive": {
+        "reduction_id": "exact_cover_to_cnf",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "X02-3sat-direct",
+      "positive_fixture": "exact-cover/nontrivial",
+      "positive": {
+        "reduction_id": "exact_cover_to_cnf",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "X02-3sat-counter",
+      "positive_fixture": "exact-cover/nontrivial",
+      "positive": {
+        "reduction_id": "exact_cover_to_cnf",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "X03",
+      "positive_fixture": "exact-cover/nontrivial",
+      "positive": {
+        "reduction_id": "exact_cover_to_ilp",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-verifier-graph-coloring-sat",
+      "positive_fixture": "graph-coloring/nontrivial",
+      "positive": {
+        "reduction_id": "domain_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-verifier-graph-coloring-3sat",
+      "positive_fixture": "graph-coloring/nontrivial",
+      "positive": {
+        "reduction_id": "domain_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-verifier-3-coloring-sat",
+      "positive_fixture": "3-coloring/nontrivial",
+      "positive": {
+        "reduction_id": "domain_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-verifier-3-coloring-3sat",
+      "positive_fixture": "3-coloring/nontrivial",
+      "positive": {
+        "reduction_id": "domain_to_cnf",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-verifier-normalized-graph-coloring-sat",
+      "positive_fixture": "normalized-graph-coloring/nontrivial",
+      "positive": {
+        "reduction_id": "domain_to_cnf",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-verifier-normalized-graph-coloring-3sat",
+      "positive_fixture": "normalized-graph-coloring/nontrivial",
+      "positive": {
+        "reduction_id": "domain_to_cnf",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-verifier-normalized-3-coloring-sat",
+      "positive_fixture": "normalized-3-coloring/nontrivial",
+      "positive": {
+        "reduction_id": "domain_to_cnf",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-verifier-normalized-3-coloring-3sat",
+      "positive_fixture": "normalized-3-coloring/nontrivial",
+      "positive": {
+        "reduction_id": "domain_to_cnf",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-verifier-maxsat-sat",
+      "positive_fixture": "maxsat/nontrivial",
+      "positive": {
+        "reduction_id": "domain_to_cnf",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-verifier-maxsat-3sat",
+      "positive_fixture": "maxsat/nontrivial",
+      "positive": {
+        "reduction_id": "domain_to_cnf",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-verifier-weighted-partial-maxsat-sat",
+      "positive_fixture": "weighted-partial-maxsat/nontrivial",
+      "positive": {
+        "reduction_id": "domain_to_cnf",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-verifier-weighted-partial-maxsat-3sat",
+      "positive_fixture": "weighted-partial-maxsat/nontrivial",
+      "positive": {
+        "reduction_id": "domain_to_cnf",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-verifier-directed-hamiltonian-path-sat",
+      "positive_fixture": "directed-hamiltonian-path/nontrivial",
+      "positive": {
+        "reduction_id": "domain_to_cnf",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-verifier-directed-hamiltonian-path-3sat",
+      "positive_fixture": "directed-hamiltonian-path/nontrivial",
+      "positive": {
+        "reduction_id": "domain_to_cnf",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-verifier-undirected-hamiltonian-path-sat",
+      "positive_fixture": "undirected-hamiltonian-path/nontrivial",
+      "positive": {
+        "reduction_id": "domain_to_cnf",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-verifier-undirected-hamiltonian-path-3sat",
+      "positive_fixture": "undirected-hamiltonian-path/nontrivial",
+      "positive": {
+        "reduction_id": "domain_to_cnf",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-verifier-st-directed-hamiltonian-path-sat",
+      "positive_fixture": "st-directed-hamiltonian-path/nontrivial",
+      "positive": {
+        "reduction_id": "domain_to_cnf",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-verifier-st-directed-hamiltonian-path-3sat",
+      "positive_fixture": "st-directed-hamiltonian-path/nontrivial",
+      "positive": {
+        "reduction_id": "domain_to_cnf",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-verifier-steiner-tree-sat",
+      "positive_fixture": "steiner-tree/nontrivial",
+      "positive": {
+        "reduction_id": "domain_to_cnf",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-verifier-steiner-tree-3sat",
+      "positive_fixture": "steiner-tree/nontrivial",
+      "positive": {
+        "reduction_id": "domain_to_cnf",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-sum-sat",
+      "positive_fixture": "sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_subset_sum",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-dom-sat",
+      "positive_fixture": "sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_dominating",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-cut-sat",
+      "positive_fixture": "sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_cut",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-maxsat-sat",
+      "positive_fixture": "sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_maxsat",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-maxsat-sat-weighted",
+      "positive_fixture": "sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_maxsat",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-color-sat-graph-coloring",
+      "positive_fixture": "sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_coloring",
+        "source_count": 1,
+        "target_count": 6,
+        "minimum_fiber": 6,
+        "maximum_fiber": 6
+      },
+      "strict_fixture": "sat/nontrivial",
+      "strict": {
+        "reduction_id": "sat_to_coloring",
+        "source_count": 1,
+        "target_count": 6,
+        "minimum_fiber": 6,
+        "maximum_fiber": 6
+      },
+      "exact_comparison": "K25-color-sat-normalized-graph-coloring",
+      "exact": {
+        "reduction_id": "sat_to_coloring",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": true
+    },
+    {
+      "variant": "K25-color-sat-3-coloring",
+      "positive_fixture": "sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_coloring",
+        "source_count": 1,
+        "target_count": 6,
+        "minimum_fiber": 6,
+        "maximum_fiber": 6
+      },
+      "strict_fixture": "sat/nontrivial",
+      "strict": {
+        "reduction_id": "sat_to_coloring",
+        "source_count": 1,
+        "target_count": 6,
+        "minimum_fiber": 6,
+        "maximum_fiber": 6
+      },
+      "exact_comparison": "K25-color-sat-normalized-3-coloring",
+      "exact": {
+        "reduction_id": "sat_to_coloring",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": true
+    },
+    {
+      "variant": "K25-color-sat-normalized-graph-coloring",
+      "positive_fixture": "sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_coloring",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-color-sat-normalized-3-coloring",
+      "positive_fixture": "sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_coloring",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-sum-3sat",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_subset_sum",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-dom-3sat",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_dominating",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-cut-3sat",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_cut",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-maxsat-3sat",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_maxsat",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-maxsat-3sat-weighted",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_maxsat",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-color-3sat-graph-coloring",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_coloring",
+        "source_count": 1,
+        "target_count": 6,
+        "minimum_fiber": 6,
+        "maximum_fiber": 6
+      },
+      "strict_fixture": "3sat/nontrivial",
+      "strict": {
+        "reduction_id": "sat_to_coloring",
+        "source_count": 1,
+        "target_count": 6,
+        "minimum_fiber": 6,
+        "maximum_fiber": 6
+      },
+      "exact_comparison": "K25-color-3sat-normalized-graph-coloring",
+      "exact": {
+        "reduction_id": "sat_to_coloring",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": true
+    },
+    {
+      "variant": "K25-color-3sat-3-coloring",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_coloring",
+        "source_count": 1,
+        "target_count": 6,
+        "minimum_fiber": 6,
+        "maximum_fiber": 6
+      },
+      "strict_fixture": "3sat/nontrivial",
+      "strict": {
+        "reduction_id": "sat_to_coloring",
+        "source_count": 1,
+        "target_count": 6,
+        "minimum_fiber": 6,
+        "maximum_fiber": 6
+      },
+      "exact_comparison": "K25-color-3sat-normalized-3-coloring",
+      "exact": {
+        "reduction_id": "sat_to_coloring",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": true
+    },
+    {
+      "variant": "K25-color-3sat-normalized-graph-coloring",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_coloring",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-color-3sat-normalized-3-coloring",
+      "positive_fixture": "3sat/nontrivial",
+      "positive": {
+        "reduction_id": "sat_to_coloring",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-ilp-subset-sum",
+      "positive_fixture": "subset-sum/nontrivial",
+      "positive": {
+        "reduction_id": "numeric_to_ilp",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-ilp-knapsack",
+      "positive_fixture": "knapsack/nontrivial",
+      "positive": {
+        "reduction_id": "numeric_to_ilp",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-sum-knapsack",
+      "positive_fixture": "subset-sum/nontrivial",
+      "positive": {
+        "reduction_id": "sum_to_knapsack",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-sum-partition",
+      "positive_fixture": "subset-sum/nontrivial",
+      "positive": {
+        "reduction_id": "sum_to_partition",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-partition-sum",
+      "positive_fixture": "partition/nontrivial",
+      "positive": {
+        "reduction_id": "partition_to_sum",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-cut-ilp",
+      "positive_fixture": "max-cut/nontrivial",
+      "positive": {
+        "reduction_id": "cut_to_ilp",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-dom-cover",
+      "positive_fixture": "dominating-set/nontrivial",
+      "positive": {
+        "reduction_id": "dominating_to_cover",
+        "source_count": 2,
+        "target_count": 2,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-exact-steiner",
+      "positive_fixture": "exact-cover/nontrivial",
+      "positive": {
+        "reduction_id": "exact_to_steiner",
+        "source_count": 4,
+        "target_count": 4,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-dhc-st",
+      "positive_fixture": "directed-hamiltonian-cycle/nontrivial",
+      "positive": {
+        "reduction_id": "cycle_to_st_path",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-st-dhc",
+      "positive_fixture": "st-directed-hamiltonian-path/nontrivial",
+      "positive": {
+        "reduction_id": "st_path_to_cycle",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-dhc-dhp",
+      "positive_fixture": "directed-hamiltonian-cycle/nontrivial",
+      "positive": {
+        "reduction_id": "cycle_to_directed_path",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-dhc-uhp",
+      "positive_fixture": "directed-hamiltonian-cycle/nontrivial",
+      "positive": {
+        "reduction_id": "directed_cycle_to_undirected_path",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-color-inclusion-raw",
+      "positive_fixture": "3-coloring/nontrivial",
+      "positive": {
+        "reduction_id": "color_inclusion",
+        "source_count": 6,
+        "target_count": 6,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "K25-color-inclusion-normalized-",
+      "positive_fixture": "normalized-3-coloring/nontrivial",
+      "positive": {
+        "reduction_id": "color_inclusion",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      }
+    },
+    {
+      "variant": "H04F",
+      "positive_fixture": "undirected-hamiltonian-cycle/nontrivial",
+      "positive": {
+        "reduction_id": "H04F",
+        "source_count": 1,
+        "target_count": 2,
+        "minimum_fiber": 2,
+        "maximum_fiber": 2
+      },
+      "strict_fixture": "undirected-hamiltonian-cycle/dense-k4-size-advantage",
+      "strict": {
+        "reduction_id": "H04F",
+        "source_count": 3,
+        "target_count": 6,
+        "minimum_fiber": 2,
+        "maximum_fiber": 2
+      },
+      "exact_comparison": "H07",
+      "exact": {
+        "reduction_id": "H07",
+        "source_count": 3,
+        "target_count": 3,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": false
+    }
+  ],
+  "scope": "Complete finite native target enumeration and independent source oracles on named fixtures; not an unrestricted proof."
+}

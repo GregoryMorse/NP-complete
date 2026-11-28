@@ -1,0 +1,661 @@
+{
+  "schema_version": 1,
+  "modules": [
+    {
+      "source": "research/partition_tags/AnchorCore.lean",
+      "destination": "NPFormal/Numeric/AnchorCore.lean",
+      "source_sha256": "ef22690da21323031f745e785878322f1ed37943677bc2290d9d00b1e4c5b35b",
+      "destination_sha256": "ef22690da21323031f745e785878322f1ed37943677bc2290d9d00b1e4c5b35b",
+      "declarations": [
+        "NPFormal.AnchorCore.items",
+        "NPFormal.AnchorCore.encode",
+        "NPFormal.AnchorCore.decode",
+        "NPFormal.AnchorCore.mass_cons",
+        "NPFormal.AnchorCore.weight_cons_data",
+        "NPFormal.AnchorCore.selected_bound",
+        "NPFormal.AnchorCore.mass_items",
+        "NPFormal.AnchorCore.weight_items",
+        "NPFormal.AnchorCore.forced_second",
+        "NPFormal.AnchorCore.encode_valid",
+        "NPFormal.AnchorCore.decode_valid",
+        "NPFormal.AnchorCore.decode_encode",
+        "NPFormal.AnchorCore.encode_decode",
+        "NPFormal.AnchorCore.witnesses",
+        "NPFormal.AnchorCore.positive_items",
+        "NPFormal.AnchorCore.shift_minimum",
+        "NPFormal.AnchorCore.extra",
+        "NPFormal.AnchorCore.all_selected",
+        "NPFormal.AnchorCore.zero_shift_extra",
+        "NPFormal.AnchorCore.zero_shift_not_image"
+      ]
+    },
+    {
+      "source": "research/partition_tags/AnchorPartition.lean",
+      "destination": "NPFormal/Numeric/AnchorPartition.lean",
+      "source_sha256": "a5e954f06acb6531db95020c063d421ff659b991af7e872f7814d67a43f2ff5e",
+      "destination_sha256": "5d789d6e61512b3401aa31b8635334262815d4e4d6734be7eb5e14d4324f8a42",
+      "declarations": [
+        "NPFormal.AnchorPartition.data",
+        "NPFormal.AnchorPartition.packed",
+        "NPFormal.AnchorPartition.falsePartition",
+        "NPFormal.AnchorPartition.false_rejects",
+        "NPFormal.AnchorPartition.output",
+        "NPFormal.AnchorPartition.output_good",
+        "NPFormal.AnchorPartition.output_bad",
+        "NPFormal.AnchorPartition.sourceWitnesses",
+        "NPFormal.AnchorPartition.witnesses",
+        "NPFormal.AnchorPartition.count_eq",
+        "NPFormal.AnchorPartition.data_vector",
+        "NPFormal.AnchorPartition.bit_formula",
+        "NPFormal.AnchorPartition.parameters",
+        "NPFormal.AnchorPartition.field_minimum",
+        "NPFormal.AnchorPartition.shift_field_minimum",
+        "NPFormal.AnchorPartition.shift_payload_minimum",
+        "NPFormal.AnchorPartition.member_le_sum",
+        "NPFormal.AnchorPartition.item_bound",
+        "NPFormal.AnchorPartition.width_bound",
+        "NPFormal.AnchorPartition.payload",
+        "NPFormal.AnchorPartition.payload_bound",
+        "NPFormal.AnchorPartition.raw_count_factor",
+        "NPFormal.AnchorPartition.raw_count_division",
+        "NPFormal.AnchorPartition.zero_shift_decision_counterexample",
+        "NPFormal.AnchorPartition.false_variables_minimum",
+        "NPFormal.AnchorPartition.false_format_minimum"
+      ]
+    },
+    {
+      "source": "research/partition_tags/SingleAnchor.lean",
+      "destination": "NPFormal/Numeric/SingleAnchor.lean",
+      "source_sha256": "e7b9d40fce59aa7543aeac8966740a50913ba3833c5ebf718f42cab12c3e4178",
+      "destination_sha256": "a11ddd46fd0e6d242f91d23865aa3750d93b7e51b4deb2eec5b67d2c43975aa4",
+      "declarations": [
+        "NPFormal.SingleAnchor.flip",
+        "NPFormal.SingleAnchor.lowItems",
+        "NPFormal.SingleAnchor.highItems",
+        "NPFormal.SingleAnchor.low_mass",
+        "NPFormal.SingleAnchor.high_mass",
+        "NPFormal.SingleAnchor.low_tail",
+        "NPFormal.SingleAnchor.high_tail",
+        "NPFormal.SingleAnchor.lowWitnesses",
+        "NPFormal.SingleAnchor.highWitnesses",
+        "NPFormal.SingleAnchor.one_anchor_equation",
+        "NPFormal.SingleAnchor.identity_anchor_unique",
+        "NPFormal.SingleAnchor.complement_anchor_unique",
+        "NPFormal.SingleAnchor.balanced_one_anchor_impossible",
+        "NPFormal.SingleAnchor.pack",
+        "NPFormal.SingleAnchor.lowOutput",
+        "NPFormal.SingleAnchor.highOutput",
+        "NPFormal.SingleAnchor.lowOrdinary",
+        "NPFormal.SingleAnchor.highOrdinary",
+        "NPFormal.SingleAnchor.packed_cons_parameters",
+        "NPFormal.SingleAnchor.field_minimum",
+        "NPFormal.SingleAnchor.low_count",
+        "NPFormal.SingleAnchor.high_count",
+        "NPFormal.SingleAnchor.low_raw_count",
+        "NPFormal.SingleAnchor.high_raw_count",
+        "NPFormal.SingleAnchor.anchor_field_dominance",
+        "NPFormal.SingleAnchor.one_anchor_payload_strict",
+        "NPFormal.SingleAnchor.low_payload_strict",
+        "NPFormal.SingleAnchor.high_payload_strict",
+        "NPFormal.SingleAnchor.emptyPartition",
+        "NPFormal.SingleAnchor.emptyOrdinary",
+        "NPFormal.SingleAnchor.empty_parameters",
+        "NPFormal.SingleAnchor.empty_counts",
+        "NPFormal.SingleAnchor.empty_format_minimum"
+      ]
+    },
+    {
+      "source": "research/partition_tags/Superincreasing.lean",
+      "destination": "NPFormal/Numeric/Superincreasing.lean",
+      "source_sha256": "d77f4677516d859f7c0107ad281717795fbcf48e60eebfe23e966cea4a0c2bee",
+      "destination_sha256": "7a9e49b9f01ac7606d8626a90e8d78ab032bee23c20bac44aa32218f0794e1be",
+      "declarations": [
+        "NPFormal.PartitionTags.Separates",
+        "NPFormal.PartitionTags.tagsFrom",
+        "NPFormal.PartitionTags.tags_length",
+        "NPFormal.PartitionTags.tags_get",
+        "NPFormal.PartitionTags.binary_separates",
+        "NPFormal.PartitionTags.minimum",
+        "NPFormal.PartitionTags.sum_balance",
+        "NPFormal.PartitionTags.source_separates",
+        "NPFormal.PartitionTags.exact_class_minimum",
+        "NPFormal.PartitionTags.dominant_digit",
+        "NPFormal.PartitionTags.signedSum",
+        "NPFormal.PartitionTags.no_cancellation",
+        "NPFormal.PartitionTags.boolean_pair"
+      ]
+    },
+    {
+      "source": "research/partition_tags/BooleanBranches.lean",
+      "destination": "NPFormal/Numeric/BooleanBranches.lean",
+      "source_sha256": "2b8976f36f237dfe25a55982ca8d7a9383926f38702b9472f4acdb4ab8d836f8",
+      "destination_sha256": "2b8976f36f237dfe25a55982ca8d7a9383926f38702b9472f4acdb4ab8d836f8",
+      "declarations": [
+        "NPFormal.BooleanBranches.prepend",
+        "NPFormal.BooleanBranches.count_head",
+        "NPFormal.BooleanBranches.count_zero_iff"
+      ]
+    },
+    {
+      "source": "research/partition_tags/MarkerFrame.lean",
+      "destination": "NPFormal/Numeric/MarkerFrame.lean",
+      "source_sha256": "9c242f388c03c50456b84a7f49f15d2ee9fcf0a04d7fbac7d2926063ffb39217",
+      "destination_sha256": "ec8315edb059bde9d3c28cfdda64f70e9ee886a2e94dd46e5d95bde48fe4671c",
+      "declarations": [
+        "NPFormal.MarkerFrame.items",
+        "NPFormal.MarkerFrame.encode",
+        "NPFormal.MarkerFrame.decode",
+        "NPFormal.MarkerFrame.positive_items",
+        "NPFormal.MarkerFrame.data_vector",
+        "NPFormal.MarkerFrame.mass_items",
+        "NPFormal.MarkerFrame.weight_items",
+        "NPFormal.MarkerFrame.forced_second",
+        "NPFormal.MarkerFrame.encode_valid",
+        "NPFormal.MarkerFrame.decode_valid",
+        "NPFormal.MarkerFrame.decode_encode",
+        "NPFormal.MarkerFrame.encode_decode",
+        "NPFormal.MarkerFrame.witnesses",
+        "NPFormal.MarkerFrame.half_total",
+        "NPFormal.MarkerFrame.tail_false",
+        "NPFormal.MarkerFrame.tail_true",
+        "NPFormal.MarkerFrame.count_law",
+        "NPFormal.MarkerFrame.exact_count_iff_gap"
+      ]
+    },
+    {
+      "source": "research/partition_tags/ArithmeticScale.lean",
+      "destination": "NPFormal/Numeric/ArithmeticScale.lean",
+      "source_sha256": "252df6624744ccaf2961ab39988494529f1ded64cef9b8e8d82c3d1adac7ddbe",
+      "destination_sha256": "d4fceffcc197864b6d6bde4804002a96b2ebe0b84e05cd45a0112fb41102d067",
+      "declarations": [
+        "NPFormal.ArithmeticScale.scaled",
+        "NPFormal.ArithmeticScale.mass_scaled",
+        "NPFormal.ArithmeticScale.weight_scaled",
+        "NPFormal.ArithmeticScale.witnesses",
+        "NPFormal.ArithmeticScale.multiple_not_succ",
+        "NPFormal.ArithmeticScale.scaled_gap",
+        "NPFormal.ArithmeticScale.weight_divisible",
+        "NPFormal.ArithmeticScale.divisible_gap",
+        "NPFormal.ArithmeticScale.maximum_scaled"
+      ]
+    },
+    {
+      "source": "research/partition_tags/BalancedMarkers.lean",
+      "destination": "NPFormal/Numeric/BalancedMarkers.lean",
+      "source_sha256": "616cff130e6c08f545643829938cc17868b7135be65bab4eda8e8889dbea0753",
+      "destination_sha256": "956ac904e4fa8b76ec8aebb19f36a33dd7edd8109434bc60312ba7a4115c1845",
+      "declarations": [
+        "NPFormal.BalancedMarkers.output",
+        "NPFormal.BalancedMarkers.balance_scaled",
+        "NPFormal.BalancedMarkers.witnesses",
+        "NPFormal.BalancedMarkers.count_eq",
+        "NPFormal.BalancedMarkers.raw_count_factor",
+        "NPFormal.BalancedMarkers.raw_count_division",
+        "NPFormal.BalancedMarkers.parameters",
+        "NPFormal.BalancedMarkers.payload",
+        "NPFormal.BalancedMarkers.payload_vector",
+        "NPFormal.BalancedMarkers.fields_minimum",
+        "NPFormal.BalancedMarkers.dilation_minimum",
+        "NPFormal.BalancedMarkers.binary_width_bound",
+        "NPFormal.BalancedMarkers.binary_payload_bound",
+        "NPFormal.BalancedMarkers.unscaled",
+        "NPFormal.BalancedMarkers.unscaled_count",
+        "NPFormal.BalancedMarkers.gapWitnesses",
+        "NPFormal.BalancedMarkers.unscaled_exact_iff"
+      ]
+    },
+    {
+      "source": "research/partition_tags/SumFields.lean",
+      "destination": "NPFormal/Numeric/SumFields.lean",
+      "source_sha256": "c618535cff1fc875f1bc37d6ce680039cc9567e76d9a2cd235c9865c8c39c144",
+      "destination_sha256": "e1b761a8ff408ab7621d5b58359c98b0a56e0c19e6bb6af9569dc33ffbe88e62",
+      "declarations": [
+        "NPFormal.SumFields.pack",
+        "NPFormal.SumFields.witnesses",
+        "NPFormal.SumFields.parameters",
+        "NPFormal.SumFields.fields_minimum",
+        "NPFormal.SumFields.mass_bound",
+        "NPFormal.SumFields.payload",
+        "NPFormal.SumFields.payload_minimum"
+      ]
+    },
+    {
+      "source": "research/partition_tags/ZeroLayout.lean",
+      "destination": "NPFormal/Numeric/ZeroLayout.lean",
+      "source_sha256": "61bf2f054265a752d63ad94ceaa95c5973580f716cb52349395ca7cab515d29a",
+      "destination_sha256": "55b472f7cd73bd44661c23f99deafb176a6ebe3e674b16801e7590463660616b",
+      "declarations": [
+        "NPFormal.ZeroLayout.source",
+        "NPFormal.ZeroLayout.expanded",
+        "NPFormal.ZeroLayout.zeros",
+        "NPFormal.ZeroLayout.tagMass",
+        "NPFormal.ZeroLayout.encode",
+        "NPFormal.ZeroLayout.decode",
+        "NPFormal.ZeroLayout.digit",
+        "NPFormal.ZeroLayout.terms",
+        "NPFormal.ZeroLayout.dimension",
+        "NPFormal.ZeroLayout.positive_expanded",
+        "NPFormal.ZeroLayout.decode_encode",
+        "NPFormal.ZeroLayout.digit_range",
+        "NPFormal.ZeroLayout.digit_zero",
+        "NPFormal.ZeroLayout.terms_range",
+        "NPFormal.ZeroLayout.term_weights",
+        "NPFormal.ZeroLayout.tag_sum",
+        "NPFormal.ZeroLayout.geometric_balance",
+        "NPFormal.ZeroLayout.reconstruct",
+        "NPFormal.ZeroLayout.expanded_mono",
+        "NPFormal.ZeroLayout.tag_mass_mono"
+      ]
+    },
+    {
+      "source": "research/partition_tags/ZeroWeights.lean",
+      "destination": "NPFormal/Numeric/ZeroWeights.lean",
+      "source_sha256": "eefd56263ffff86e61fc28cb827498c081bb78ea15bd711f090866f2d0a52c2d",
+      "destination_sha256": "25e2d0e4adb2f873259e04ee411bc1e86c5c9f48bc7c620035a89658cc26111c",
+      "declarations": [
+        "NPFormal.ZeroWeights.mass_expanded",
+        "NPFormal.ZeroWeights.zeros_le",
+        "NPFormal.ZeroWeights.encode_weight",
+        "NPFormal.ZeroWeights.decomposition",
+        "NPFormal.ZeroWeights.Description",
+        "NPFormal.ZeroWeights.Description.mk",
+        "NPFormal.ZeroWeights.Description.size",
+        "NPFormal.ZeroWeights.Description.pattern",
+        "NPFormal.ZeroWeights.Description.original",
+        "NPFormal.ZeroWeights.describe",
+        "NPFormal.ZeroWeights.described_dimension"
+      ]
+    },
+    {
+      "source": "research/partition_tags/ZeroSound.lean",
+      "destination": "NPFormal/Numeric/ZeroSound.lean",
+      "source_sha256": "8c30484efdc955151752bf92f7116208a3a3514702a8f0a7eef203bb5874324e",
+      "destination_sha256": "473c9d74f3f3d9ea4b6ae581f4c6df1bbda27ac84405b8ef0124f5e404ebc1b3",
+      "declarations": [
+        "NPFormal.ZeroSound.radius",
+        "NPFormal.ZeroSound.base",
+        "NPFormal.ZeroSound.goal",
+        "NPFormal.ZeroSound.residual_bound",
+        "NPFormal.ZeroSound.no_extra_models",
+        "NPFormal.ZeroSound.witnesses",
+        "NPFormal.ZeroSound.base_positive",
+        "NPFormal.ZeroSound.goal_bound",
+        "NPFormal.ZeroSound.tag_mass_formula",
+        "NPFormal.ZeroSound.base_le_reference",
+        "NPFormal.ZeroSound.false_weight",
+        "NPFormal.ZeroSound.minimum_radius",
+        "NPFormal.ZeroSound.tag_class_minimum"
+      ]
+    },
+    {
+      "source": "research/partition_tags/ZeroStats.lean",
+      "destination": "NPFormal/Numeric/ZeroStats.lean",
+      "source_sha256": "a7679ec598eea063f23ecfc51644eb4e36286e6afeb33db442f79d357b9ff5e9",
+      "destination_sha256": "0eb42f94ba108d1d971d71da59f25cdbf938a64d6cb2fed4d070098757f36487",
+      "declarations": [
+        "NPFormal.ZeroStats.originalValues",
+        "NPFormal.ZeroStats.sourceMax",
+        "NPFormal.ZeroStats.tagLargest",
+        "NPFormal.ZeroStats.original_values",
+        "NPFormal.ZeroStats.zero_count",
+        "NPFormal.ZeroStats.maximum_source",
+        "NPFormal.ZeroStats.maximum_expanded",
+        "NPFormal.ZeroStats.tag_largest_formula"
+      ]
+    },
+    {
+      "source": "research/partition_tags/ZeroSum.lean",
+      "destination": "NPFormal/Numeric/ZeroSum.lean",
+      "source_sha256": "fcf02b30397d452fa26543840d6b6fcf242bff985d748929ca1e8458d9524d71",
+      "destination_sha256": "3428d5b33c6285c9616ef56f6c230df788a3db42789450d0dad3e2f61a8e92fb",
+      "declarations": [
+        "NPFormal.ZeroSum.description",
+        "NPFormal.ZeroSum.zeroCount",
+        "NPFormal.ZeroSum.radius",
+        "NPFormal.ZeroSum.base",
+        "NPFormal.ZeroSum.tagMass",
+        "NPFormal.ZeroSum.output",
+        "NPFormal.ZeroSum.original",
+        "NPFormal.ZeroSum.witnesses",
+        "NPFormal.ZeroSum.reduction",
+        "NPFormal.ZeroSum.count_eq",
+        "NPFormal.ZeroSum.positive_items",
+        "NPFormal.ZeroSum.zero_count",
+        "NPFormal.ZeroSum.zeros_le",
+        "NPFormal.ZeroSum.base_formula",
+        "NPFormal.ZeroSum.tag_mass_formula",
+        "NPFormal.ZeroSum.parameters",
+        "NPFormal.ZeroSum.mass_formula",
+        "NPFormal.ZeroSum.fields_minimum"
+      ]
+    },
+    {
+      "source": "research/partition_tags/ZeroBounds.lean",
+      "destination": "NPFormal/Numeric/ZeroBounds.lean",
+      "source_sha256": "31c8dbc60f36ea1a3dd68bc2b547dad6532a6e14f06b233d40d9d7d5a02940d7",
+      "destination_sha256": "aa5afba67d471a205fea0a1721f40bc4e21873cdcade375962a5a374776ba231",
+      "declarations": [
+        "NPFormal.ZeroBounds.exponent",
+        "NPFormal.ZeroBounds.base_bound",
+        "NPFormal.ZeroBounds.mass_twice_base",
+        "NPFormal.ZeroBounds.capacity",
+        "NPFormal.ZeroBounds.tag_balance",
+        "NPFormal.ZeroBounds.target_bound",
+        "NPFormal.ZeroBounds.mass_bound",
+        "NPFormal.ZeroBounds.fields_bound",
+        "NPFormal.ZeroBounds.payload_bound",
+        "NPFormal.ZeroBounds.polynomial_payload"
+      ]
+    },
+    {
+      "source": "research/partition_tags/ZeroDominance.lean",
+      "destination": "NPFormal/Numeric/ZeroDominance.lean",
+      "source_sha256": "cd0464572f149de68609981ec23fbe1253f58b4da3aaf5e36c38d4c76c3d9cae",
+      "destination_sha256": "ee5453ea55c68e1a614d4036d0771d6da6cd4c9411a615e29fd973591b30de78",
+      "declarations": [
+        "NPFormal.ZeroDominance.no_extra_at",
+        "NPFormal.ZeroDominance.witnessesAt",
+        "NPFormal.ZeroDominance.outputAt",
+        "NPFormal.ZeroDominance.ordinaryAt",
+        "NPFormal.ZeroDominance.admissible_minimum",
+        "NPFormal.ZeroDominance.values_mono",
+        "NPFormal.ZeroDominance.target_mono",
+        "NPFormal.ZeroDominance.fields_mono",
+        "NPFormal.ZeroDominance.payload_mono",
+        "NPFormal.ZeroDominance.default_eq",
+        "NPFormal.ZeroDominance.fields_optimum",
+        "NPFormal.ZeroDominance.payload_optimum",
+        "NPFormal.ZeroDominance.reference_admissible",
+        "NPFormal.ZeroDominance.referenceWitnesses",
+        "NPFormal.ZeroDominance.reference_dominance"
+      ]
+    },
+    {
+      "source": "research/partition_tags/ReductionChoice.lean",
+      "destination": "NPFormal/Numeric/ReductionChoice.lean",
+      "source_sha256": "e9e41dcefb0f51a80b65fa5a6514186850cea42e7b2e3d2edca0455a323c1444",
+      "destination_sha256": "f949f0da08ec284b10177b8bae3d80f4de638efb79f694ab0ca134fbd23d72b9",
+      "declarations": [
+        "NPFormal.ReductionChoice.Candidate",
+        "NPFormal.ReductionChoice.Candidate.mk",
+        "NPFormal.ReductionChoice.Candidate.destination",
+        "NPFormal.ReductionChoice.Candidate.witnesses",
+        "NPFormal.ReductionChoice.prefer",
+        "NPFormal.ReductionChoice.prefer_left",
+        "NPFormal.ReductionChoice.prefer_right",
+        "NPFormal.ReductionChoice.prefer_min",
+        "NPFormal.ReductionChoice.reduction"
+      ]
+    },
+    {
+      "source": "research/partition_tags/PartitionForward.lean",
+      "destination": "NPFormal/Numeric/PartitionForward.lean",
+      "source_sha256": "7a66e785092ae3fb35a52fecb845f951e9aede91848b9347ea0cd8b208bc2522",
+      "destination_sha256": "1e296ee17a42d7dbe88516a474ef28e5c584ce0758abf37865089d7f7b19b592",
+      "declarations": [
+        "NPFormal.PartitionForward.payload",
+        "NPFormal.PartitionForward.positive",
+        "NPFormal.PartitionForward.expanded",
+        "NPFormal.PartitionForward.impossible",
+        "NPFormal.PartitionForward.candidate",
+        "NPFormal.PartitionForward.output",
+        "NPFormal.PartitionForward.witnesses",
+        "NPFormal.PartitionForward.reduction",
+        "NPFormal.PartitionForward.count_eq",
+        "NPFormal.PartitionForward.raw_recovery",
+        "NPFormal.PartitionForward.raw_division"
+      ]
+    },
+    {
+      "source": "research/partition_tags/ForwardCosts.lean",
+      "destination": "NPFormal/Numeric/ForwardCosts.lean",
+      "source_sha256": "e86dae960f9ff09f565e2b76a3fba0e162c424c86d3984e77604033442598f6b",
+      "destination_sha256": "ad067b3913af65347cfd9076f39ea483356f9ed2310555955465bdae4307690e",
+      "declarations": [
+        "NPFormal.ForwardCosts.expanded_feasible",
+        "NPFormal.ForwardCosts.positive_reference_bound",
+        "NPFormal.ForwardCosts.budget",
+        "NPFormal.ForwardCosts.budget_positive",
+        "NPFormal.ForwardCosts.expanded_payload_bound",
+        "NPFormal.ForwardCosts.polynomial_payload"
+      ]
+    },
+    {
+      "source": "research/partition_tags/PartitionOrientation.lean",
+      "destination": "NPFormal/Numeric/PartitionOrientation.lean",
+      "source_sha256": "1b49ff7ca3bbecd44b688a48f9b6d34be5d54e82022c417d036c242404ad65d8",
+      "destination_sha256": "d57e2b38efdc5d39e93b0a884533a5909c4e2947b223e4522a694bbd642541cd",
+      "declarations": [
+        "NPFormal.PartitionOrientation.factor",
+        "NPFormal.PartitionOrientation.factor_positive",
+        "NPFormal.PartitionOrientation.witnesses",
+        "NPFormal.PartitionOrientation.problem",
+        "NPFormal.PartitionOrientation.reduction"
+      ]
+    },
+    {
+      "source": "research/partition_tags/CountedSpan.lean",
+      "destination": "NPFormal/Numeric/CountedSpan.lean",
+      "source_sha256": "75989a3ddd359f9b85fb823c91401982e51cf5955cb44c6d28a532c7203e0556",
+      "destination_sha256": "75989a3ddd359f9b85fb823c91401982e51cf5955cb44c6d28a532c7203e0556",
+      "declarations": [
+        "NPFormal.CountedSpan.Span",
+        "NPFormal.CountedSpan.Span.mk",
+        "NPFormal.CountedSpan.Span.leftTags",
+        "NPFormal.CountedSpan.Span.rightTags",
+        "NPFormal.CountedSpan.Span.leftPositive",
+        "NPFormal.CountedSpan.Span.rightPositive",
+        "NPFormal.CountedSpan.Span.witnesses",
+        "NPFormal.CountedSpan.rotate",
+        "NPFormal.CountedSpan.transWitnesses",
+        "NPFormal.CountedSpan.trans",
+        "NPFormal.CountedSpan.nonempty",
+        "NPFormal.CountedSpan.count_balance",
+        "NPFormal.CountedSpan.count_recover",
+        "NPFormal.CountedSpan.ofExact",
+        "NPFormal.CountedSpan.ofUniform",
+        "NPFormal.CountedSpan.Reduction",
+        "NPFormal.CountedSpan.Reduction.mk",
+        "NPFormal.CountedSpan.Reduction.map",
+        "NPFormal.CountedSpan.Reduction.certificate",
+        "NPFormal.CountedSpan.toDecision",
+        "NPFormal.CountedSpan.ofParsimonious",
+        "NPFormal.CountedSpan.ofUniformReduction",
+        "NPFormal.CountedSpan.compose"
+      ]
+    },
+    {
+      "source": "research/partition_tags/FreeThree.lean",
+      "destination": "NPFormal/Numeric/FreeThree.lean",
+      "source_sha256": "f84996f2d47fa063996c697038c6c3df69374623aa5b57a82410ec2af3dc34a1",
+      "destination_sha256": "6095ca6983c6ca61f070a1ba3569e1b738197ab9505a5f47e91c5f3d0fabc0b1",
+      "declarations": [
+        "NPFormal.FreeThree.source",
+        "NPFormal.FreeThree.output",
+        "NPFormal.FreeThree.masks",
+        "NPFormal.FreeThree.encodeCode",
+        "NPFormal.FreeThree.decodeCode",
+        "NPFormal.FreeThree.codedTruth",
+        "NPFormal.FreeThree.encode_valid",
+        "NPFormal.FreeThree.code_source_inverse",
+        "NPFormal.FreeThree.code_target_inverse",
+        "NPFormal.FreeThree.codedWitnesses",
+        "NPFormal.FreeThree.coding",
+        "NPFormal.FreeThree.freeWitnesses",
+        "NPFormal.FreeThree.sourceFree",
+        "NPFormal.FreeThree.witnesses",
+        "NPFormal.FreeThree.count_eight",
+        "NPFormal.FreeThree.positive",
+        "NPFormal.FreeThree.parameters",
+        "NPFormal.FreeThree.balanced",
+        "NPFormal.FreeThree.partition",
+        "NPFormal.FreeThree.partitionWitnesses",
+        "NPFormal.FreeThree.partition_count",
+        "NPFormal.FreeThree.raw_partition_count",
+        "NPFormal.FreeThree.partition_parameters"
+      ]
+    },
+    {
+      "source": "research/partition_tags/NumericTable.lean",
+      "destination": "NPFormal/Numeric/NumericTable.lean",
+      "source_sha256": "aeeeee3220f0a8628272ccc68cf98d0f25df73f68fc0dc163ad0608da611bab8",
+      "destination_sha256": "aeeeee3220f0a8628272ccc68cf98d0f25df73f68fc0dc163ad0608da611bab8",
+      "declarations": [
+        "NPFormal.NumericTable.cache",
+        "NPFormal.NumericTable.cache_eq",
+        "NPFormal.NumericTable.weight_eq",
+        "NPFormal.NumericTable.partition_eq"
+      ]
+    },
+    {
+      "source": "research/partition_tags/CachedNumeric.lean",
+      "destination": "NPFormal/Numeric/CachedNumeric.lean",
+      "source_sha256": "124bc50623edc00f7e5b3bdf7838803c792a5af21d0f8b4834ca5debca073554",
+      "destination_sha256": "0a3ea6b9860c4fc8d014e4e7b011c2f9da604a708ddf9015c6d659cf838731cd",
+      "declarations": [
+        "NPFormal.CachedNumeric.sum",
+        "NPFormal.CachedNumeric.partition",
+        "NPFormal.CachedNumeric.sum_truth",
+        "NPFormal.CachedNumeric.partition_truth",
+        "NPFormal.CachedNumeric.partition_raw",
+        "NPFormal.CachedNumeric.sumWitnesses",
+        "NPFormal.CachedNumeric.partitionWitnesses",
+        "NPFormal.CachedNumeric.sum_count",
+        "NPFormal.CachedNumeric.partition_count",
+        "NPFormal.CachedNumeric.raw_count"
+      ]
+    },
+    {
+      "source": "research/partition_tags/MaskColumns.lean",
+      "destination": "NPFormal/Numeric/MaskColumns.lean",
+      "source_sha256": "21d39f097cbc1d7c051c49a2a0daa51292aff93ef2e72bce6524a46168db5420",
+      "destination_sha256": "21d39f097cbc1d7c051c49a2a0daa51292aff93ef2e72bce6524a46168db5420",
+      "declarations": [
+        "NPFormal.MaskColumns.columns",
+        "NPFormal.MaskColumns.length",
+        "NPFormal.MaskColumns.count",
+        "NPFormal.MaskColumns.count_eq"
+      ]
+    },
+    {
+      "source": "research/partition_tags/PositiveSubsetOrder.lean",
+      "destination": "NPFormal/Numeric/PositiveSubsetOrder.lean",
+      "source_sha256": "019f7ac63db7fe42e5861bd0c8e05e88b2a60a04bb3c4440aa593089b0570d2e",
+      "destination_sha256": "73a4beab904f07d8b5c3fc449af545050593ac92bc2edfd70797cd8612d9fb3e",
+      "declarations": [
+        "NPFormal.PositiveSubsetOrder.weight_succ",
+        "NPFormal.PositiveSubsetOrder.weight_le",
+        "NPFormal.PositiveSubsetOrder.weight_lt",
+        "NPFormal.PositiveSubsetOrder.count_lt_of_false",
+        "NPFormal.PositiveSubsetOrder.mass_positive",
+        "NPFormal.PositiveSubsetOrder.count_not_full"
+      ]
+    },
+    {
+      "source": "research/partition_tags/SpernerFour.lean",
+      "destination": "NPFormal/Numeric/SpernerFour.lean",
+      "source_sha256": "b60af24ccc0f8dd3a59e92e66934fe63edbe02ee577a3fdcc035a31b931ce82d",
+      "destination_sha256": "faf6c63b0218269b32889de73374aa595a4ae62ff6907da8fa1b8957cc5537a7",
+      "declarations": [
+        "NPFormal.SpernerFour.chainIds",
+        "NPFormal.SpernerFour.chain",
+        "NPFormal.SpernerFour.below",
+        "NPFormal.SpernerFour.below_spec",
+        "NPFormal.SpernerFour.comparable",
+        "NPFormal.SpernerFour.color",
+        "NPFormal.SpernerFour.color_injective",
+        "NPFormal.SpernerFour.count_le_six",
+        "NPFormal.SpernerFour.item_count_minimum",
+        "NPFormal.SpernerFour.uniform_item_minimum"
+      ]
+    },
+    {
+      "source": "research/partition_tags/FreeCodes.lean",
+      "destination": "NPFormal/Numeric/FreeCodes.lean",
+      "source_sha256": "acd3d3c19950e3db1d68ececfb1396c40156a80b481219591cff1369ceae4d74",
+      "destination_sha256": "acd3d3c19950e3db1d68ececfb1396c40156a80b481219591cff1369ceae4d74",
+      "declarations": [
+        "NPFormal.FreeCodes.coding",
+        "NPFormal.FreeCodes.free"
+      ]
+    },
+    {
+      "source": "research/partition_tags/FreeThreeOneHot.lean",
+      "destination": "NPFormal/Numeric/FreeThreeOneHot.lean",
+      "source_sha256": "4568edd8b6da3fc7fbeb53b638167053d3826a3cf9a417a067716af92e0bd66b",
+      "destination_sha256": "c2caadf2af1a23163a1fa6d4045e8e4c061d879dc27f02993b1fa5e3c0eaed17",
+      "declarations": [
+        "NPFormal.FreeThreeOneHot.output",
+        "NPFormal.FreeThreeOneHot.masks",
+        "NPFormal.FreeThreeOneHot.encodeCode",
+        "NPFormal.FreeThreeOneHot.decodeCode",
+        "NPFormal.FreeThreeOneHot.codedTruth",
+        "NPFormal.FreeThreeOneHot.encode_valid",
+        "NPFormal.FreeThreeOneHot.code_source_inverse",
+        "NPFormal.FreeThreeOneHot.code_target_inverse",
+        "NPFormal.FreeThreeOneHot.freeWitnesses",
+        "NPFormal.FreeThreeOneHot.witnesses",
+        "NPFormal.FreeThreeOneHot.count_eight",
+        "NPFormal.FreeThreeOneHot.positive",
+        "NPFormal.FreeThreeOneHot.parameters"
+      ]
+    },
+    {
+      "source": "research/partition_tags/LowTargetCounts.lean",
+      "destination": "NPFormal/Numeric/LowTargetCounts.lean",
+      "source_sha256": "900eac3050ce0b09160b67469a328a63aca8ffab16d1267ade9ce6a9d1177915",
+      "destination_sha256": "4f683cc1d26e3cce0f0b73f4e6acc95cbe15f76ded970fc67502649561348eb6",
+      "declarations": [
+        "NPFormal.LowTargetCounts.count_injection",
+        "NPFormal.LowTargetCounts.zero_forces_false",
+        "NPFormal.LowTargetCounts.count_zero",
+        "NPFormal.LowTargetCounts.selected_exists",
+        "NPFormal.LowTargetCounts.atom",
+        "NPFormal.LowTargetCounts.selected_unique",
+        "NPFormal.LowTargetCounts.count_one"
+      ]
+    },
+    {
+      "source": "research/partition_tags/SmallOnes.lean",
+      "destination": "NPFormal/Numeric/SmallOnes.lean",
+      "source_sha256": "8ac998b5638cde6079ffaca9547d9b97e4a4f1c00372a70e72db5ba6184f123b",
+      "destination_sha256": "4c6d27b13451cf06d0f3a4b6a8f9ca63f8989d9bcd4080f445b6573de9d14eae",
+      "declarations": [
+        "NPFormal.SmallOnes.selected_bound",
+        "NPFormal.SmallOnes.target_bound",
+        "NPFormal.SmallOnes.binomial",
+        "NPFormal.SmallOnes.binomial_zero",
+        "NPFormal.SmallOnes.head_false",
+        "NPFormal.SmallOnes.head_true",
+        "NPFormal.SmallOnes.count_binomial",
+        "NPFormal.SmallOnes.small_binomials_not_multiple",
+        "NPFormal.SmallOnes.small_counts_not_multiple",
+        "NPFormal.SmallOnes.unit_items",
+        "NPFormal.SmallOnes.item_field_minimum"
+      ]
+    },
+    {
+      "source": "research/partition_tags/FreeThreeFrontier.lean",
+      "destination": "NPFormal/Numeric/FreeThreeFrontier.lean",
+      "source_sha256": "18d972711a339fffc6648b50b7f39138844abe6868d091d5f18a74d391f9bc19",
+      "destination_sha256": "e2a74530141154b886daf1736b260af86be58fced02205ffb093c1b0910d7a9e",
+      "declarations": [
+        "NPFormal.FreeThreeFrontier.target_field_minimum",
+        "NPFormal.FreeThreeFrontier.Dominates",
+        "NPFormal.FreeThreeFrontier.frontier_cover",
+        "NPFormal.FreeThreeFrontier.five_attains",
+        "NPFormal.FreeThreeFrontier.one_hot_attains",
+        "NPFormal.FreeThreeFrontier.five_not_one_hot",
+        "NPFormal.FreeThreeFrontier.one_hot_not_five"
+      ]
+    }
+  ],
+  "functional_declarations": 392,
+  "additional_inductive_declarations": [
+    "NPFormal.ZeroLayout.Pattern",
+    "NPFormal.ZeroLayout.Pattern.empty",
+    "NPFormal.ZeroLayout.Pattern.keep",
+    "NPFormal.ZeroLayout.Pattern.zero"
+  ],
+  "scope": "First-party research sources promoted by import-path rewriting only. Kernel admission requires the canonical verifier and explicit axiom audit. Historical staging receipts remain historical; they do not certify the new build or production emitter."
+}

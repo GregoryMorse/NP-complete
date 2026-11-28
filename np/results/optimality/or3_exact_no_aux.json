@@ -1,0 +1,111 @@
+{
+  "specification": {
+    "boundary": 3,
+    "auxiliary": 0,
+    "width": 3,
+    "relation": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "contract": "exact",
+    "factor": 1
+  },
+  "resources": {
+    "assignment_rows": 8,
+    "candidate_clauses": 27,
+    "falsification_incidences": 64
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 2000000000
+  },
+  "synthesis": {
+    "status": "minimum_found",
+    "clauses": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "minimum_clauses": 1,
+    "complete_through": 0,
+    "nodes": 3,
+    "elapsed_seconds": 0.00014070002362132072,
+    "admissible_clauses": 1,
+    "total_clauses": 27
+  },
+  "certificate": {
+    "schema_version": 1,
+    "kind": "cnf_projection_minimum_clause_v1",
+    "specification": {
+      "boundary": 3,
+      "auxiliary": 0,
+      "width": 3,
+      "relation": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "contract": "exact",
+      "factor": 1
+    },
+    "specification_sha256": "e20eb0b60f9646b5284434a39315559b10e28ecf057f4692b62b6edf51f5d897",
+    "clauses": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "fiber_counts": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "size": {
+      "variables": 3,
+      "auxiliary": 0,
+      "clauses": 1,
+      "literals": 3,
+      "maximum_width": 3
+    },
+    "lower_bound": {
+      "status": "no_gadget_within_bound",
+      "complete_through": 0,
+      "nodes": 1,
+      "elapsed_seconds": 0.00012500002048909664,
+      "admissible_clauses": 1,
+      "total_clauses": 27
+    },
+    "independently_proven": true,
+    "scope": "Full frozen clause universe at declared slots; minimum clause count only.",
+    "global_reduction_optimality": false,
+    "literal_lower_bound": {
+      "status": "no_gadget_within_bound",
+      "complete_through": 1,
+      "nodes": 2,
+      "elapsed_seconds": 0.00012669991701841354,
+      "admissible_clauses": 1,
+      "total_clauses": 27
+    },
+    "literal_optimal_at_minimum_clauses": true
+  },
+  "peak_job_commit_bytes": 35999744
+}

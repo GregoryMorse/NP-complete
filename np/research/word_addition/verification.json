@@ -1,0 +1,769 @@
+{
+  "successful": true,
+  "canonical_admission": true,
+  "scope": "Retained six-port two-bit modular addition; width-three private-variable minimum only. No clause/literal or whole-reduction optimum.",
+  "source_base": "workspace",
+  "source_sha256": {
+    "np/formal/NPFormal/ProjectedCatalogue.lean": "b5f50a812a821c6ddab95748b6b43096ceee71d2b4eabcda4234c312b9864869",
+    "np/formal/NPFormal/TwoBitAddition/Exclusion.lean": "ff1152e6869220a2e7c0e08a2340fcbf31a389118ae45721c128cde6e11af1a3",
+    "np/formal/NPFormal/TwoBitAddition/Bounds.lean": "5058e1861d52fe0817dbde3e18225a8ad9d24770b8335e3b301bbac6acf56187",
+    "np/research/word_addition/Fixtures.lean": "23bbc5632e1e7959fdaf10604a6aa43739f690b05e7fdd9a762c0856e0c89fff",
+    "np/research/word_addition/build_certificate.py": "3ceb507337e15692907797835b897f00f5e3ab557595f48f262ecf6b1016b6fa",
+    "np/research/word_addition/certificate.json": "19466a8f111d22f25ed12e2d1a7613358bf4595bb160598293cad1435416f28d",
+    "np/research/word_addition/examples.json": "678a19f6cff85da61218fc6947f4c8712844f33a5ea6ff2be492cc9db1c8037a",
+    "np/research/word_addition/verify.py": "dad73f96b5b1a142b732ec0a6606eb9e6a3dc26fe536a157462c143d8cea7641",
+    "np/research/word_addition/README.md": "556dd726deee38c75f97ba861765fe3bb13a68bb5f8937331cc515dfdbe2fd8b"
+  },
+  "canonical_parent_sha256": "b6008462ad8095bf3733f763d43d57bd2138173239ade945eb81d8df800c8a96",
+  "audited_declarations": {
+    "NPFormal.ProjectedCatalogue.bad_checked": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.ProjectedCatalogue.decision_valid": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.ProjectedCatalogue.free_projected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.project": [],
+    "NPFormal.TwoBitAddition.wanted": [
+      "propext"
+    ],
+    "NPFormal.TwoBitAddition.pool118": [],
+    "NPFormal.TwoBitAddition.node118": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool117": [],
+    "NPFormal.TwoBitAddition.node117": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool116": [],
+    "NPFormal.TwoBitAddition.node116": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool115": [],
+    "NPFormal.TwoBitAddition.node115": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool114": [],
+    "NPFormal.TwoBitAddition.node114": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool113": [],
+    "NPFormal.TwoBitAddition.node113": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool112": [],
+    "NPFormal.TwoBitAddition.node112": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool111": [],
+    "NPFormal.TwoBitAddition.node111": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool110": [],
+    "NPFormal.TwoBitAddition.node110": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool109": [],
+    "NPFormal.TwoBitAddition.node109": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool108": [],
+    "NPFormal.TwoBitAddition.node108": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool107": [],
+    "NPFormal.TwoBitAddition.node107": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool106": [],
+    "NPFormal.TwoBitAddition.node106": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool105": [],
+    "NPFormal.TwoBitAddition.node105": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool104": [],
+    "NPFormal.TwoBitAddition.node104": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool103": [],
+    "NPFormal.TwoBitAddition.node103": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool102": [],
+    "NPFormal.TwoBitAddition.node102": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool101": [],
+    "NPFormal.TwoBitAddition.node101": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool100": [],
+    "NPFormal.TwoBitAddition.node100": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool99": [],
+    "NPFormal.TwoBitAddition.node99": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool98": [],
+    "NPFormal.TwoBitAddition.node98": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool97": [],
+    "NPFormal.TwoBitAddition.node97": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool96": [],
+    "NPFormal.TwoBitAddition.node96": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool95": [],
+    "NPFormal.TwoBitAddition.node95": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool94": [],
+    "NPFormal.TwoBitAddition.node94": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool93": [],
+    "NPFormal.TwoBitAddition.node93": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool92": [],
+    "NPFormal.TwoBitAddition.node92": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool91": [],
+    "NPFormal.TwoBitAddition.node91": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool90": [],
+    "NPFormal.TwoBitAddition.node90": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool89": [],
+    "NPFormal.TwoBitAddition.node89": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool88": [],
+    "NPFormal.TwoBitAddition.node88": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool87": [],
+    "NPFormal.TwoBitAddition.node87": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool86": [],
+    "NPFormal.TwoBitAddition.node86": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool85": [],
+    "NPFormal.TwoBitAddition.node85": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool84": [],
+    "NPFormal.TwoBitAddition.node84": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool83": [],
+    "NPFormal.TwoBitAddition.node83": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool82": [],
+    "NPFormal.TwoBitAddition.node82": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool81": [],
+    "NPFormal.TwoBitAddition.node81": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool80": [],
+    "NPFormal.TwoBitAddition.node80": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool79": [],
+    "NPFormal.TwoBitAddition.node79": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool78": [],
+    "NPFormal.TwoBitAddition.node78": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool77": [],
+    "NPFormal.TwoBitAddition.node77": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool76": [],
+    "NPFormal.TwoBitAddition.node76": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool75": [],
+    "NPFormal.TwoBitAddition.node75": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool74": [],
+    "NPFormal.TwoBitAddition.node74": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool73": [],
+    "NPFormal.TwoBitAddition.node73": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool72": [],
+    "NPFormal.TwoBitAddition.node72": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool71": [],
+    "NPFormal.TwoBitAddition.node71": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool70": [],
+    "NPFormal.TwoBitAddition.node70": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool69": [],
+    "NPFormal.TwoBitAddition.node69": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool68": [],
+    "NPFormal.TwoBitAddition.node68": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool67": [],
+    "NPFormal.TwoBitAddition.node67": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool66": [],
+    "NPFormal.TwoBitAddition.node66": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool65": [],
+    "NPFormal.TwoBitAddition.node65": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool64": [],
+    "NPFormal.TwoBitAddition.node64": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool63": [],
+    "NPFormal.TwoBitAddition.node63": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool62": [],
+    "NPFormal.TwoBitAddition.node62": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool61": [],
+    "NPFormal.TwoBitAddition.node61": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool60": [],
+    "NPFormal.TwoBitAddition.node60": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool59": [],
+    "NPFormal.TwoBitAddition.node59": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool58": [],
+    "NPFormal.TwoBitAddition.node58": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool57": [],
+    "NPFormal.TwoBitAddition.node57": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool56": [],
+    "NPFormal.TwoBitAddition.node56": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool55": [],
+    "NPFormal.TwoBitAddition.node55": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool54": [],
+    "NPFormal.TwoBitAddition.node54": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool53": [],
+    "NPFormal.TwoBitAddition.node53": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool52": [],
+    "NPFormal.TwoBitAddition.node52": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool51": [],
+    "NPFormal.TwoBitAddition.node51": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool50": [],
+    "NPFormal.TwoBitAddition.node50": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool49": [],
+    "NPFormal.TwoBitAddition.node49": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool48": [],
+    "NPFormal.TwoBitAddition.node48": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool47": [],
+    "NPFormal.TwoBitAddition.node47": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool46": [],
+    "NPFormal.TwoBitAddition.node46": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool45": [],
+    "NPFormal.TwoBitAddition.node45": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool44": [],
+    "NPFormal.TwoBitAddition.node44": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool43": [],
+    "NPFormal.TwoBitAddition.node43": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool42": [],
+    "NPFormal.TwoBitAddition.node42": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool41": [],
+    "NPFormal.TwoBitAddition.node41": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool40": [],
+    "NPFormal.TwoBitAddition.node40": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool39": [],
+    "NPFormal.TwoBitAddition.node39": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool38": [],
+    "NPFormal.TwoBitAddition.node38": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool37": [],
+    "NPFormal.TwoBitAddition.node37": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool36": [],
+    "NPFormal.TwoBitAddition.node36": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool35": [],
+    "NPFormal.TwoBitAddition.node35": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool34": [],
+    "NPFormal.TwoBitAddition.node34": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool33": [],
+    "NPFormal.TwoBitAddition.node33": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool32": [],
+    "NPFormal.TwoBitAddition.node32": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool31": [],
+    "NPFormal.TwoBitAddition.node31": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool30": [],
+    "NPFormal.TwoBitAddition.node30": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool29": [],
+    "NPFormal.TwoBitAddition.node29": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool28": [],
+    "NPFormal.TwoBitAddition.node28": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool27": [],
+    "NPFormal.TwoBitAddition.node27": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool26": [],
+    "NPFormal.TwoBitAddition.node26": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool25": [],
+    "NPFormal.TwoBitAddition.node25": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool24": [],
+    "NPFormal.TwoBitAddition.node24": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool23": [],
+    "NPFormal.TwoBitAddition.node23": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool22": [],
+    "NPFormal.TwoBitAddition.node22": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool21": [],
+    "NPFormal.TwoBitAddition.node21": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool20": [],
+    "NPFormal.TwoBitAddition.node20": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool19": [],
+    "NPFormal.TwoBitAddition.node19": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool18": [],
+    "NPFormal.TwoBitAddition.node18": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool17": [],
+    "NPFormal.TwoBitAddition.node17": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool16": [],
+    "NPFormal.TwoBitAddition.node16": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool15": [],
+    "NPFormal.TwoBitAddition.node15": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool14": [],
+    "NPFormal.TwoBitAddition.node14": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool13": [],
+    "NPFormal.TwoBitAddition.node13": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool12": [],
+    "NPFormal.TwoBitAddition.node12": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool11": [],
+    "NPFormal.TwoBitAddition.node11": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool10": [],
+    "NPFormal.TwoBitAddition.node10": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool9": [],
+    "NPFormal.TwoBitAddition.node9": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool8": [],
+    "NPFormal.TwoBitAddition.node8": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool7": [],
+    "NPFormal.TwoBitAddition.node7": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool6": [],
+    "NPFormal.TwoBitAddition.node6": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool5": [],
+    "NPFormal.TwoBitAddition.node5": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool4": [],
+    "NPFormal.TwoBitAddition.node4": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool3": [],
+    "NPFormal.TwoBitAddition.node3": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool2": [],
+    "NPFormal.TwoBitAddition.node2": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool1": [],
+    "NPFormal.TwoBitAddition.node1": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.pool0": [],
+    "NPFormal.TwoBitAddition.node0": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.checked": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.no_one_helper": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.Relation": [
+      "propext"
+    ],
+    "NPFormal.TwoBitAddition.relationDecidable": [
+      "propext"
+    ],
+    "NPFormal.TwoBitAddition.integer_meaning": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.Decision": [
+      "propext"
+    ],
+    "NPFormal.TwoBitAddition.Valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.codec_checked": [
+      "propext"
+    ],
+    "NPFormal.TwoBitAddition.no_one_decision": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.decision_helper_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.counted_helper_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.inputs": [
+      "propext"
+    ],
+    "NPFormal.TwoBitAddition.permutation": [
+      "propext"
+    ],
+    "NPFormal.TwoBitAddition.construction": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.construction_parameters": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.construction_width": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.uniform_checked": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.construction_valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.construction_minimum_helpers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.strictConstruction": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.strict_valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.strict_parameters": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.ordinaryWitnesses": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.strictWitnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.ordinary_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TwoBitAddition.strict_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "proof_source": "current canonical kernel audit",
+  "certificate": {
+    "nodes": 119,
+    "negative_leaves": 60,
+    "complete_catalogue_rows": 379,
+    "clause_count_bound": null
+  },
+  "native": {
+    "exact_target_worlds": 256,
+    "strict_target_worlds": 512,
+    "boundary_fibers": 64,
+    "exact_models": 16,
+    "strict_models": 32,
+    "source_inverse_pairs": 48,
+    "target_inverse_pairs": 48,
+    "n": 8,
+    "m": 14,
+    "occurrences": 40,
+    "maximum_width": 3,
+    "strict_reference_is_not_a_useful_smaller_variant": true
+  },
+  "rejected_corruptions": 8,
+  "native_rejected_corruptions": 8,
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1800000000
+  },
+  "peak_job_commit_bytes": 919932928,
+  "elapsed_seconds": 1.3716828000033274
+}

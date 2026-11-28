@@ -1,0 +1,60 @@
+{
+  "certificate": {
+    "schema_version": 1,
+    "kind": "boolean_infeasibility_lift_v1",
+    "rule": "decision_infeasibility_inclusion",
+    "basis": {
+      "schema_version": 1,
+      "kind": "nae_symmetry_obstruction_v1",
+      "rule": "boundary_complement_closure",
+      "specification": {
+        "boundary": 3,
+        "auxiliary": 3,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "contract": "decision",
+        "factor": 1,
+        "family": "nae",
+        "reference_mode": "none"
+      },
+      "specification_sha256": "cf2212ddb8d70fc986c789023b8727750023b13730ee48fee0a140293edde080",
+      "witness_boundary": 0,
+      "independently_proven": true,
+      "global_reduction_optimality": false,
+      "scope": "All unanchored signed NAE formulas under this decoder; same obstruction for every number of additional private variables."
+    },
+    "basis_sha256": "4d3a87981166834eca1e1844b3b9987b3aa43250f51b2314af469b9b2819b18f",
+    "specification": {
+      "boundary": 3,
+      "auxiliary": 3,
+      "width": 3,
+      "relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "contract": "exact",
+      "factor": 1,
+      "family": "nae",
+      "reference_mode": "none"
+    },
+    "specification_sha256": "e8cb9a7555b154b9f6507ec51230dee238abc64d6b12af17d6356ab56d9d450d",
+    "independently_proven": true,
+    "global_reduction_optimality": false,
+    "scope": "Whole finite-slot constraint template; inherited decision infeasibility."
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "successful": true,
+  "canonical_admission": false,
+  "source_sha256": "9c242f388c03c50456b84a7f49f15d2ee9fcf0a04d7fbac7d2926063ffb39217",
+  "sha256": {
+    "np/research/partition_tags/BooleanBranches.lean": "2b8976f36f237dfe25a55982ca8d7a9383926f38702b9472f4acdb4ab8d836f8",
+    "np/research/partition_tags/AnchorCore.lean": "ef22690da21323031f745e785878322f1ed37943677bc2290d9d00b1e4c5b35b",
+    "np/research/partition_tags/MarkerFrame.lean": "9c242f388c03c50456b84a7f49f15d2ee9fcf0a04d7fbac7d2926063ffb39217",
+    "np/research/partition_tags/ArithmeticScale.lean": "252df6624744ccaf2961ab39988494529f1ded64cef9b8e8d82c3d1adac7ddbe",
+    "np/research/partition_tags/AnchorPartition.lean": "a5e954f06acb6531db95020c063d421ff659b991af7e872f7814d67a43f2ff5e",
+    "np/research/partition_tags/SingleAnchor.lean": "e7b9d40fce59aa7543aeac8966740a50913ba3833c5ebf718f42cab12c3e4178",
+    "np/research/partition_tags/BalancedMarkers.lean": "616cff130e6c08f545643829938cc17868b7135be65bab4eda8e8889dbea0753",
+    "np/research/partition_tags/SumFields.lean": "c618535cff1fc875f1bc37d6ce680039cc9567e76d9a2cd235c9865c8c39c144",
+    "np/research/partition_tags/Superincreasing.lean": "d77f4677516d859f7c0107ad281717795fbcf48e60eebfe23e966cea4a0c2bee",
+    "np/research/partition_tags/ZeroLayout.lean": "61bf2f054265a752d63ad94ceaa95c5973580f716cb52349395ca7cab515d29a",
+    "np/research/partition_tags/ZeroWeights.lean": "eefd56263ffff86e61fc28cb827498c081bb78ea15bd711f090866f2d0a52c2d",
+    "np/research/partition_tags/ZeroSound.lean": "8c30484efdc955151752bf92f7116208a3a3514702a8f0a7eef203bb5874324e",
+    "np/research/partition_tags/ZeroStats.lean": "a7679ec598eea063f23ecfc51644eb4e36286e6afeb33db442f79d357b9ff5e9",
+    "np/research/partition_tags/ZeroSum.lean": "fcf02b30397d452fa26543840d6b6fcf242bff985d748929ca1e8458d9524d71",
+    "np/research/partition_tags/ZeroBounds.lean": "31c8dbc60f36ea1a3dd68bc2b547dad6532a6e14f06b233d40d9d7d5a02940d7",
+    "np/research/partition_tags/ZeroDominance.lean": "cd0464572f149de68609981ec23fbe1253f58b4da3aaf5e36c38d4c76c3d9cae",
+    "np/research/partition_tags/ReductionChoice.lean": "e9e41dcefb0f51a80b65fa5a6514186850cea42e7b2e3d2edca0455a323c1444",
+    "np/research/partition_tags/PartitionForward.lean": "7a66e785092ae3fb35a52fecb845f951e9aede91848b9347ea0cd8b208bc2522",
+    "np/research/partition_tags/ForwardCosts.lean": "e86dae960f9ff09f565e2b76a3fba0e162c424c86d3984e77604033442598f6b",
+    "np/research/partition_tags/PartitionOrientation.lean": "1b49ff7ca3bbecd44b688a48f9b6d34be5d54e82022c417d036c242404ad65d8",
+    "np/research/partition_tags/CountedSpan.lean": "75989a3ddd359f9b85fb823c91401982e51cf5955cb44c6d28a532c7203e0556",
+    "np/research/partition_tags/FreeThree.lean": "f84996f2d47fa063996c697038c6c3df69374623aa5b57a82410ec2af3dc34a1",
+    "np/research/partition_tags/NumericTable.lean": "aeeeee3220f0a8628272ccc68cf98d0f25df73f68fc0dc163ad0608da611bab8",
+    "np/research/partition_tags/CachedNumeric.lean": "124bc50623edc00f7e5b3bdf7838803c792a5af21d0f8b4834ca5debca073554",
+    "np/research/partition_tags/MaskColumns.lean": "21d39f097cbc1d7c051c49a2a0daa51292aff93ef2e72bce6524a46168db5420",
+    "np/formal/verification.json": "a316deb33336c670ea6f12c63d2bef8cbddf688dc4e5ff5dd3533fb6a49cefb5",
+    "np/formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "np/tmp/verify_partition_modules.py": "ff049bb6757b1249dd257d75536c08c59b8b976269f48060719541451f0d4a6d",
+    "np/optimality/memory.py": "7b6e2379566e9dce19063bbb9a7e48e5203dd50707c1c573b333cf5033fb09de"
+  },
+  "audited_declarations": {
+    "NPFormal.MarkerFrame.items": [
+      "propext"
+    ],
+    "NPFormal.MarkerFrame.encode": [
+      "propext"
+    ],
+    "NPFormal.MarkerFrame.decode": [],
+    "NPFormal.MarkerFrame.positive_items": [
+      "propext"
+    ],
+    "NPFormal.MarkerFrame.data_vector": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.MarkerFrame.mass_items": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.MarkerFrame.weight_items": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.MarkerFrame.forced_second": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.MarkerFrame.encode_valid": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.MarkerFrame.decode_valid": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.MarkerFrame.decode_encode": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.MarkerFrame.encode_decode": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.MarkerFrame.witnesses": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.MarkerFrame.half_total": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.MarkerFrame.tail_false": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.MarkerFrame.tail_true": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.MarkerFrame.count_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.MarkerFrame.exact_count_iff_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axiom_log": "'NPFormal.MarkerFrame.items' depends on axioms: [propext]\n'NPFormal.MarkerFrame.encode' depends on axioms: [propext]\n'NPFormal.MarkerFrame.decode' does not depend on any axioms\n'NPFormal.MarkerFrame.positive_items' depends on axioms: [propext]\n'NPFormal.MarkerFrame.data_vector' depends on axioms: [propext, Quot.sound]\n'NPFormal.MarkerFrame.mass_items' depends on axioms: [propext, Quot.sound]\n'NPFormal.MarkerFrame.weight_items' depends on axioms: [propext, Quot.sound]\n'NPFormal.MarkerFrame.forced_second' depends on axioms: [propext, Quot.sound]\n'NPFormal.MarkerFrame.encode_valid' depends on axioms: [propext, Quot.sound]\n'NPFormal.MarkerFrame.decode_valid' depends on axioms: [propext, Quot.sound]\n'NPFormal.MarkerFrame.decode_encode' depends on axioms: [propext, Quot.sound]\n'NPFormal.MarkerFrame.encode_decode' depends on axioms: [propext, Quot.sound]\n'NPFormal.MarkerFrame.witnesses' depends on axioms: [propext, Quot.sound]\n'NPFormal.MarkerFrame.half_total' depends on axioms: [propext, Quot.sound]\n'NPFormal.MarkerFrame.tail_false' depends on axioms: [propext, Quot.sound]\n'NPFormal.MarkerFrame.tail_true' depends on axioms: [propext, Quot.sound]\n'NPFormal.MarkerFrame.count_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.MarkerFrame.exact_count_iff_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1100000000
+  },
+  "peak_job_commit_bytes": 909488128,
+  "elapsed_seconds": 5.223250100010773,
+  "scope": "Staged shared Boolean branch, arbitrary marker-frame and arithmetic/counting results. Exact scope is the checked theorem hypotheses; no whole-grid, unrestricted encoding, production or canonical admission follows."
+}

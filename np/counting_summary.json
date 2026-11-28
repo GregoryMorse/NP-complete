@@ -1,0 +1,27 @@
+{
+  "records": 144,
+  "kinds": {
+    "C": 40,
+    "M": 88,
+    "F": 8,
+    "A": 8
+  },
+  "sources": {
+    "V79P": "https://www.cs.bu.edu/faculty/gacs/courses/cs535/papers/Valiant_permanent.pdf",
+    "V79E": "https://www.math.cmu.edu/~af1p/Teaching/MCC17/Papers/enumerate.pdf",
+    "CH96": "https://doi.org/10.1006/inco.1996.0016",
+    "DR13": "https://arxiv.org/abs/1003.3879",
+    "DG00": "https://pages.cs.wisc.edu/~jyc/880/Dyer-Greenhill.pdf",
+    "PB83": "https://doi.org/10.1137/0212053",
+    "BW91": "https://doi.org/10.1145/103418.103441",
+    "JVW90": "https://doi.org/10.1017/S0305004100068936",
+    "POWER09": "https://doi.org/10.1016/j.tcs.2008.09.034",
+    "EO08": "https://www.kurims.kyoto-u.ac.jp/EMIS/journals/EJC/Volume_15/PDF/v15i1r77.pdf",
+    "H21": "LOCAL_SOURCES.md",
+    "DGH26": "https://hardness.mit.edu/drafts/2026-02-16.pdf",
+    "CSES": "https://cses.fi/problemset/task/1628/",
+    "MC26": "https://mccompetition.org/2026/mc_description",
+    "LOCAL": "DESIGN.md"
+  },
+  "note": "Membership-only rows are useful explicit associated counts, not claims of separately published hardness theorems."
+}

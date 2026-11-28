@@ -1,0 +1,3915 @@
+[
+  {
+    "coefficient_bits": 2,
+    "factor": 1,
+    "fiber_counts": [
+      0,
+      1,
+      1,
+      0
+    ],
+    "forward": [
+      {
+        "accepted": false,
+        "ports": [
+          false,
+          false
+        ]
+      },
+      {
+        "accepted": true,
+        "ports": [
+          false,
+          true
+        ]
+      },
+      {
+        "accepted": true,
+        "ports": [
+          true,
+          false
+        ]
+      },
+      {
+        "accepted": false,
+        "ports": [
+          true,
+          true
+        ]
+      }
+    ],
+    "h": 0,
+    "matrix": [
+      [
+        1,
+        1
+      ],
+      [
+        -1,
+        -1
+      ]
+    ],
+    "n": 2,
+    "nonzeros": 4,
+    "payload_bits": 12,
+    "rhs": [
+      1,
+      -1
+    ],
+    "rhs_bits": 2,
+    "sources": [
+      {
+        "image": [
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": []
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": []
+        }
+      },
+      {
+        "image": [
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": []
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": []
+        }
+      }
+    ],
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": []
+        },
+        "target_back": [
+          true,
+          false
+        ],
+        "u": 1
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": []
+        },
+        "target_back": [
+          false,
+          true
+        ],
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      }
+    ]
+  },
+  {
+    "coefficient_bits": 2,
+    "factor": 2,
+    "fiber_counts": [
+      0,
+      2,
+      2,
+      0
+    ],
+    "forward": [
+      {
+        "accepted": false,
+        "ports": [
+          false,
+          false
+        ]
+      },
+      {
+        "accepted": true,
+        "ports": [
+          false,
+          true
+        ]
+      },
+      {
+        "accepted": true,
+        "ports": [
+          true,
+          false
+        ]
+      },
+      {
+        "accepted": false,
+        "ports": [
+          true,
+          true
+        ]
+      }
+    ],
+    "h": 1,
+    "matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        -1,
+        -1
+      ]
+    ],
+    "n": 3,
+    "nonzeros": 4,
+    "payload_bits": 16,
+    "rhs": [
+      1,
+      -1
+    ],
+    "rhs_bits": 2,
+    "sources": [
+      {
+        "image": [
+          false,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true
+          ]
+        }
+      },
+      {
+        "image": [
+          false,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true
+          ]
+        }
+      }
+    ],
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false
+          ]
+        },
+        "target_back": [
+          false,
+          true,
+          false
+        ],
+        "u": 2
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true
+          ]
+        },
+        "target_back": [
+          true,
+          true,
+          false
+        ],
+        "u": 3
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false
+          ]
+        },
+        "target_back": [
+          false,
+          false,
+          true
+        ],
+        "u": 4
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true
+          ]
+        },
+        "target_back": [
+          true,
+          false,
+          true
+        ],
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ]
+  },
+  {
+    "coefficient_bits": 2,
+    "factor": 4,
+    "fiber_counts": [
+      0,
+      4,
+      4,
+      0
+    ],
+    "forward": [
+      {
+        "accepted": false,
+        "ports": [
+          false,
+          false
+        ]
+      },
+      {
+        "accepted": true,
+        "ports": [
+          false,
+          true
+        ]
+      },
+      {
+        "accepted": true,
+        "ports": [
+          true,
+          false
+        ]
+      },
+      {
+        "accepted": false,
+        "ports": [
+          true,
+          true
+        ]
+      }
+    ],
+    "h": 2,
+    "matrix": [
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        -1,
+        -1
+      ]
+    ],
+    "n": 4,
+    "nonzeros": 4,
+    "payload_bits": 20,
+    "rhs": [
+      1,
+      -1
+    ],
+    "rhs_bits": 2,
+    "sources": [
+      {
+        "image": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            true
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            true
+          ]
+        }
+      },
+      {
+        "image": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            true
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            true
+          ]
+        }
+      }
+    ],
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            false
+          ]
+        },
+        "target_back": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "u": 4
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            false
+          ]
+        },
+        "target_back": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "u": 5
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            true
+          ]
+        },
+        "target_back": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "u": 6
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            true
+          ]
+        },
+        "target_back": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "u": 7
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            false
+          ]
+        },
+        "target_back": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "u": 8
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            false
+          ]
+        },
+        "target_back": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "u": 9
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            true
+          ]
+        },
+        "target_back": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "u": 10
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            true
+          ]
+        },
+        "target_back": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "u": 11
+      },
+      {
+        "accepted": false,
+        "u": 12
+      },
+      {
+        "accepted": false,
+        "u": 13
+      },
+      {
+        "accepted": false,
+        "u": 14
+      },
+      {
+        "accepted": false,
+        "u": 15
+      }
+    ]
+  },
+  {
+    "coefficient_bits": 2,
+    "factor": 8,
+    "fiber_counts": [
+      0,
+      8,
+      8,
+      0
+    ],
+    "forward": [
+      {
+        "accepted": false,
+        "ports": [
+          false,
+          false
+        ]
+      },
+      {
+        "accepted": true,
+        "ports": [
+          false,
+          true
+        ]
+      },
+      {
+        "accepted": true,
+        "ports": [
+          true,
+          false
+        ]
+      },
+      {
+        "accepted": false,
+        "ports": [
+          true,
+          true
+        ]
+      }
+    ],
+    "h": 3,
+    "matrix": [
+      [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        -1,
+        -1
+      ]
+    ],
+    "n": 5,
+    "nonzeros": 4,
+    "payload_bits": 24,
+    "rhs": [
+      1,
+      -1
+    ],
+    "rhs_bits": 2,
+    "sources": [
+      {
+        "image": [
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            false,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          false,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            false,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          false,
+          true,
+          false,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            true,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            true,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          false,
+          false,
+          true,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            false,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            false,
+            true
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            false,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            false,
+            true
+          ]
+        }
+      },
+      {
+        "image": [
+          false,
+          true,
+          true,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            true,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            true,
+            true
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            true,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            true,
+            true
+          ]
+        }
+      },
+      {
+        "image": [
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            false,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          false,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            false,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            true,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            true,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          false,
+          false,
+          true,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            false,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            false,
+            true
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            false,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            false,
+            true
+          ]
+        }
+      },
+      {
+        "image": [
+          false,
+          true,
+          true,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            true,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            true,
+            true
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            true,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            true,
+            true
+          ]
+        }
+      }
+    ],
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            false,
+            false
+          ]
+        },
+        "target_back": [
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        "u": 8
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            false,
+            false
+          ]
+        },
+        "target_back": [
+          true,
+          false,
+          false,
+          true,
+          false
+        ],
+        "u": 9
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            true,
+            false
+          ]
+        },
+        "target_back": [
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "u": 10
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            true,
+            false
+          ]
+        },
+        "target_back": [
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "u": 11
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            false,
+            true
+          ]
+        },
+        "target_back": [
+          false,
+          false,
+          true,
+          true,
+          false
+        ],
+        "u": 12
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            false,
+            true
+          ]
+        },
+        "target_back": [
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "u": 13
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            true,
+            true
+          ]
+        },
+        "target_back": [
+          false,
+          true,
+          true,
+          true,
+          false
+        ],
+        "u": 14
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            true,
+            true
+          ]
+        },
+        "target_back": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "u": 15
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            false,
+            false
+          ]
+        },
+        "target_back": [
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "u": 16
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            false,
+            false
+          ]
+        },
+        "target_back": [
+          true,
+          false,
+          false,
+          false,
+          true
+        ],
+        "u": 17
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            true,
+            false
+          ]
+        },
+        "target_back": [
+          false,
+          true,
+          false,
+          false,
+          true
+        ],
+        "u": 18
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            true,
+            false
+          ]
+        },
+        "target_back": [
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        "u": 19
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            false,
+            true
+          ]
+        },
+        "target_back": [
+          false,
+          false,
+          true,
+          false,
+          true
+        ],
+        "u": 20
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            false,
+            true
+          ]
+        },
+        "target_back": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "u": 21
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            true,
+            true
+          ]
+        },
+        "target_back": [
+          false,
+          true,
+          true,
+          false,
+          true
+        ],
+        "u": 22
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            true,
+            true
+          ]
+        },
+        "target_back": [
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "u": 23
+      },
+      {
+        "accepted": false,
+        "u": 24
+      },
+      {
+        "accepted": false,
+        "u": 25
+      },
+      {
+        "accepted": false,
+        "u": 26
+      },
+      {
+        "accepted": false,
+        "u": 27
+      },
+      {
+        "accepted": false,
+        "u": 28
+      },
+      {
+        "accepted": false,
+        "u": 29
+      },
+      {
+        "accepted": false,
+        "u": 30
+      },
+      {
+        "accepted": false,
+        "u": 31
+      }
+    ]
+  },
+  {
+    "coefficient_bits": 2,
+    "factor": 16,
+    "fiber_counts": [
+      0,
+      16,
+      16,
+      0
+    ],
+    "forward": [
+      {
+        "accepted": false,
+        "ports": [
+          false,
+          false
+        ]
+      },
+      {
+        "accepted": true,
+        "ports": [
+          false,
+          true
+        ]
+      },
+      {
+        "accepted": true,
+        "ports": [
+          true,
+          false
+        ]
+      },
+      {
+        "accepted": false,
+        "ports": [
+          true,
+          true
+        ]
+      }
+    ],
+    "h": 4,
+    "matrix": [
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        -1,
+        -1
+      ]
+    ],
+    "n": 6,
+    "nonzeros": 4,
+    "payload_bits": 28,
+    "rhs": [
+      1,
+      -1
+    ],
+    "rhs_bits": 2,
+    "sources": [
+      {
+        "image": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            false,
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          false,
+          true,
+          false,
+          false,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            true,
+            false,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            true,
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            true,
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            false,
+            true,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            false,
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          true,
+          false,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            false,
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            true,
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            true,
+            true,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            true,
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          false,
+          false,
+          false,
+          true,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            false,
+            false,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            false,
+            false,
+            true
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          false,
+          true,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            false,
+            false,
+            true
+          ]
+        }
+      },
+      {
+        "image": [
+          false,
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            true,
+            false,
+            true
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            true,
+            false,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            true,
+            false,
+            true
+          ]
+        }
+      },
+      {
+        "image": [
+          false,
+          false,
+          true,
+          true,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            false,
+            true,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            false,
+            true,
+            true
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          true,
+          true,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            false,
+            true,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            false,
+            true,
+            true
+          ]
+        }
+      },
+      {
+        "image": [
+          false,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            true,
+            true,
+            true
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "source": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      },
+      {
+        "image": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            false,
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          false,
+          true,
+          false,
+          false,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            true,
+            false,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            true,
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          true,
+          false,
+          false,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            true,
+            false,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          false,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            false,
+            true,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            false,
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            false,
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          false,
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            true,
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            true,
+            true,
+            false
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            true,
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            false,
+            false,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            false,
+            false,
+            true
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          false,
+          true,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            false,
+            false,
+            true
+          ]
+        }
+      },
+      {
+        "image": [
+          false,
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            true,
+            false,
+            true
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            true,
+            false,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            true,
+            false,
+            true
+          ]
+        }
+      },
+      {
+        "image": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            false,
+            true,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            false,
+            true,
+            true
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            false,
+            true,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            false,
+            true,
+            true
+          ]
+        }
+      },
+      {
+        "image": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            true,
+            true,
+            true
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "source": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "source_back": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      }
+    ],
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      },
+      {
+        "accepted": false,
+        "u": 8
+      },
+      {
+        "accepted": false,
+        "u": 9
+      },
+      {
+        "accepted": false,
+        "u": 10
+      },
+      {
+        "accepted": false,
+        "u": 11
+      },
+      {
+        "accepted": false,
+        "u": 12
+      },
+      {
+        "accepted": false,
+        "u": 13
+      },
+      {
+        "accepted": false,
+        "u": 14
+      },
+      {
+        "accepted": false,
+        "u": 15
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "target_back": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        "u": 16
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        "target_back": [
+          true,
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        "u": 17
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            true,
+            false,
+            false
+          ]
+        },
+        "target_back": [
+          false,
+          true,
+          false,
+          false,
+          true,
+          false
+        ],
+        "u": 18
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        "target_back": [
+          true,
+          true,
+          false,
+          false,
+          true,
+          false
+        ],
+        "u": 19
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            false,
+            true,
+            false
+          ]
+        },
+        "target_back": [
+          false,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "u": 20
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        "target_back": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "u": 21
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        "target_back": [
+          false,
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "u": 22
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            true,
+            true,
+            false
+          ]
+        },
+        "target_back": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "u": 23
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            false,
+            false,
+            true
+          ]
+        },
+        "target_back": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          false
+        ],
+        "u": 24
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        "target_back": [
+          true,
+          false,
+          false,
+          true,
+          true,
+          false
+        ],
+        "u": 25
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        "target_back": [
+          false,
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "u": 26
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            true,
+            false,
+            true
+          ]
+        },
+        "target_back": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "u": 27
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            false,
+            true,
+            true
+          ]
+        },
+        "target_back": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          false
+        ],
+        "u": 28
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            false,
+            true,
+            true
+          ]
+        },
+        "target_back": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          false
+        ],
+        "u": 29
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        "target_back": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "u": 30
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            true,
+            false
+          ],
+          "tags": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "target_back": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "u": 31
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "target_back": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "u": 32
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        "target_back": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "u": 33
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            true,
+            false,
+            false
+          ]
+        },
+        "target_back": [
+          false,
+          true,
+          false,
+          false,
+          false,
+          true
+        ],
+        "u": 34
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        "target_back": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          true
+        ],
+        "u": 35
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            false,
+            true,
+            false
+          ]
+        },
+        "target_back": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          true
+        ],
+        "u": 36
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        "target_back": [
+          true,
+          false,
+          true,
+          false,
+          false,
+          true
+        ],
+        "u": 37
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        "target_back": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        "u": 38
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            true,
+            true,
+            false
+          ]
+        },
+        "target_back": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        "u": 39
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            false,
+            false,
+            true
+          ]
+        },
+        "target_back": [
+          false,
+          false,
+          false,
+          true,
+          false,
+          true
+        ],
+        "u": 40
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        "target_back": [
+          true,
+          false,
+          false,
+          true,
+          false,
+          true
+        ],
+        "u": 41
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        "target_back": [
+          false,
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "u": 42
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            true,
+            false,
+            true
+          ]
+        },
+        "target_back": [
+          true,
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "u": 43
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            false,
+            true,
+            true
+          ]
+        },
+        "target_back": [
+          false,
+          false,
+          true,
+          true,
+          false,
+          true
+        ],
+        "u": 44
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            false,
+            true,
+            true
+          ]
+        },
+        "target_back": [
+          true,
+          false,
+          true,
+          true,
+          false,
+          true
+        ],
+        "u": 45
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        "target_back": [
+          false,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "u": 46
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "ports": [
+            false,
+            true
+          ],
+          "tags": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "target_back": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "u": 47
+      },
+      {
+        "accepted": false,
+        "u": 48
+      },
+      {
+        "accepted": false,
+        "u": 49
+      },
+      {
+        "accepted": false,
+        "u": 50
+      },
+      {
+        "accepted": false,
+        "u": 51
+      },
+      {
+        "accepted": false,
+        "u": 52
+      },
+      {
+        "accepted": false,
+        "u": 53
+      },
+      {
+        "accepted": false,
+        "u": 54
+      },
+      {
+        "accepted": false,
+        "u": 55
+      },
+      {
+        "accepted": false,
+        "u": 56
+      },
+      {
+        "accepted": false,
+        "u": 57
+      },
+      {
+        "accepted": false,
+        "u": 58
+      },
+      {
+        "accepted": false,
+        "u": 59
+      },
+      {
+        "accepted": false,
+        "u": 60
+      },
+      {
+        "accepted": false,
+        "u": 61
+      },
+      {
+        "accepted": false,
+        "u": 62
+      },
+      {
+        "accepted": false,
+        "u": 63
+      }
+    ]
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "certificate": {
+    "schema_version": 1,
+    "kind": "boolean_representation_infeasible_v1",
+    "specification": {
+      "boundary": 3,
+      "auxiliary": 1,
+      "width": 3,
+      "relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "contract": "decision",
+      "factor": 1,
+      "family": "exact-one",
+      "reference_mode": "none"
+    },
+    "specification_sha256": "e35bd8f61bff4e03b57999f2bf383ad2c13eb6a1141572ccf9785fe7e6c20d1e",
+    "independently_proven": true,
+    "global_reduction_optimality": false,
+    "lower_bound": {
+      "status": "infeasible_entire_template",
+      "nodes": 31,
+      "elapsed_seconds": 0.0017869999865069985,
+      "semantic_constraints": 65,
+      "constraint_count_bound": null
+    },
+    "scope": "Every constraint subset at these fixed slots, family, decoder and witness domain; no bound on number of constraints."
+  }
+}

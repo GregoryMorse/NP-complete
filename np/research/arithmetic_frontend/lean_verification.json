@@ -1,0 +1,295 @@
+{
+  "successful": true,
+  "scope": "Historical 88-declaration standalone audit. Proof sources were moved into NPFormal, extended and audited there; the duplicate standalone sources/verifier were removed after integration. This receipt is not current production proof evidence.",
+  "lean_version": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "audited_declarations": {
+    "NPFormal.Research.RowNormalization.negative": [],
+    "NPFormal.Research.RowNormalization.positive": [],
+    "NPFormal.Research.RowNormalization.weight": [],
+    "NPFormal.Research.RowNormalization.leLiteral": [],
+    "NPFormal.Research.RowNormalization.geLiteral": [],
+    "NPFormal.Research.RowNormalization.positive_eq": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowNormalization.weight_nonnegative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowNormalization.le_term": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowNormalization.ge_term": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowNormalization.switched_negative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowNormalization.switched_positive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowNormalization.switched_weight": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowNormalization.negativeBias": [],
+    "NPFormal.Research.RowNormalization.positiveBias": [],
+    "NPFormal.Research.RowNormalization.leValue": [],
+    "NPFormal.Research.RowNormalization.geValue": [],
+    "NPFormal.Research.RowNormalization.le_value": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowNormalization.ge_value": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowNormalization.le_semantics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowNormalization.ge_semantics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowNormalization.negative_bias_switch": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowNormalization.positive_bias_switch": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowNormalization.le_value_switch": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowNormalization.ge_value_switch": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowNormalization.ge_literal_involution": [
+      "propext"
+    ],
+    "NPFormal.Research.RowNormalization.row_le_semantics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowNormalization.row_ge_semantics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowNormalization.normalized_bound_switch": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowNormalization.normalized_degree_switch": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowNormalization.row_weight_switch": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.WeightedClause.mass": [],
+    "NPFormal.Research.WeightedClause.indicator": [],
+    "NPFormal.Research.WeightedClause.value": [],
+    "NPFormal.Research.WeightedClause.lightMass": [],
+    "NPFormal.Research.WeightedClause.holds": [],
+    "NPFormal.Research.WeightedClause.heavy": [],
+    "NPFormal.Research.WeightedClause.mass_congr": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.WeightedClause.mass_mono": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.WeightedClause.member_le_mass": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.WeightedClause.true_heavy_reaches": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.WeightedClause.no_heavy_below_light": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.WeightedClause.heavy_equivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.WeightedClause.singleton": [],
+    "NPFormal.Research.WeightedClause.mass_zero": [
+      "propext"
+    ],
+    "NPFormal.Research.WeightedClause.singleton_value": [
+      "propext"
+    ],
+    "NPFormal.Research.WeightedClause.singleton_holds": [
+      "propext"
+    ],
+    "NPFormal.Research.WeightedClause.support_forced": [
+      "propext"
+    ],
+    "NPFormal.Research.WeightedClause.light_assignment": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.WeightedClause.necessary_light_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.WeightedClause.complete_criterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.WeightedClause.support_occurrences": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.WeightedClause.vacuous": [],
+    "NPFormal.Research.WeightedClause.impossible": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.WeightedClause.signedLiteral": [],
+    "NPFormal.Research.WeightedClause.signedHolds": [],
+    "NPFormal.Research.WeightedClause.signedSupport": [],
+    "NPFormal.Research.WeightedClause.zero_value": [
+      "propext"
+    ],
+    "NPFormal.Research.WeightedClause.signed_positive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.WeightedClause.signed_support_semantics": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.WeightedClause.arbitrary_signed_necessary": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.WeightedClause.arbitrary_signed_occurrence_minimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowClauseBridge.weights": [],
+    "NPFormal.Research.RowClauseBridge.degree": [],
+    "NPFormal.Research.RowClauseBridge.normalized": [],
+    "NPFormal.Research.RowClauseBridge.normalized_involution": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowClauseBridge.indicator_cast": [],
+    "NPFormal.Research.RowClauseBridge.mass_cast": [],
+    "NPFormal.Research.RowClauseBridge.value_cast": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowClauseBridge.threshold_semantics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowClauseBridge.emitted_clause_semantics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowClauseBridge.clauseWitnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowClauseBridge.complete_signed_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowClauseBridge.emittedLiteral": [],
+    "NPFormal.Research.RowClauseBridge.emittedClause": [],
+    "NPFormal.Research.RowClauseBridge.output": [],
+    "NPFormal.Research.RowClauseBridge.literal_evaluation": [
+      "propext"
+    ],
+    "NPFormal.Research.RowClauseBridge.clause_evaluation": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowClauseBridge.output_semantics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowClauseBridge.ordinaryWitnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowClauseBridge.output_parameters": [
+      "propext"
+    ],
+    "NPFormal.Research.RowClauseBridge.vacuous_row": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowClauseBridge.activeRows": [],
+    "NPFormal.Research.RowClauseBridge.formula": [],
+    "NPFormal.Research.RowClauseBridge.Recognized": [],
+    "NPFormal.Research.RowClauseBridge.active_member": [
+      "propext"
+    ],
+    "NPFormal.Research.RowClauseBridge.formula_semantics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowClauseBridge.formulaWitnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.Research.RowClauseBridge.formula_parameters": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "axiom_log": "'NPFormal.Research.RowNormalization.negative' does not depend on any axioms\n'NPFormal.Research.RowNormalization.positive' does not depend on any axioms\n'NPFormal.Research.RowNormalization.weight' does not depend on any axioms\n'NPFormal.Research.RowNormalization.leLiteral' does not depend on any axioms\n'NPFormal.Research.RowNormalization.geLiteral' does not depend on any axioms\n'NPFormal.Research.RowNormalization.positive_eq' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.RowNormalization.weight_nonnegative' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.RowNormalization.le_term' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.RowNormalization.ge_term' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.RowNormalization.switched_negative' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.RowNormalization.switched_positive' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.RowNormalization.switched_weight' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.RowNormalization.negativeBias' does not depend on any axioms\n'NPFormal.Research.RowNormalization.positiveBias' does not depend on any axioms\n'NPFormal.Research.RowNormalization.leValue' does not depend on any axioms\n'NPFormal.Research.RowNormalization.geValue' does not depend on any axioms\n'NPFormal.Research.RowNormalization.le_value' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.RowNormalization.ge_value' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.RowNormalization.le_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.RowNormalization.ge_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.RowNormalization.negative_bias_switch' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.RowNormalization.positive_bias_switch' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.RowNormalization.le_value_switch' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.RowNormalization.ge_value_switch' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.RowNormalization.ge_literal_involution' depends on axioms: [propext]\n'NPFormal.Research.RowNormalization.row_le_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.RowNormalization.row_ge_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.RowNormalization.normalized_bound_switch' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.RowNormalization.normalized_degree_switch' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.RowNormalization.row_weight_switch' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.WeightedClause.mass' does not depend on any axioms\n'NPFormal.Research.WeightedClause.indicator' does not depend on any axioms\n'NPFormal.Research.WeightedClause.value' does not depend on any axioms\n'NPFormal.Research.WeightedClause.lightMass' does not depend on any axioms\n'NPFormal.Research.WeightedClause.holds' does not depend on any axioms\n'NPFormal.Research.WeightedClause.heavy' does not depend on any axioms\n'NPFormal.Research.WeightedClause.mass_congr' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.WeightedClause.mass_mono' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.WeightedClause.member_le_mass' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.WeightedClause.true_heavy_reaches' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.WeightedClause.no_heavy_below_light' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.WeightedClause.heavy_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.WeightedClause.singleton' does not depend on any axioms\n'NPFormal.Research.WeightedClause.mass_zero' depends on axioms: [propext]\n'NPFormal.Research.WeightedClause.singleton_value' depends on axioms: [propext]\n'NPFormal.Research.WeightedClause.singleton_holds' depends on axioms: [propext]\n'NPFormal.Research.WeightedClause.support_forced' depends on axioms: [propext]\n'NPFormal.Research.WeightedClause.light_assignment' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.WeightedClause.necessary_light_bound' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.WeightedClause.complete_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.WeightedClause.support_occurrences' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.WeightedClause.vacuous' does not depend on any axioms\n'NPFormal.Research.WeightedClause.impossible' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.WeightedClause.signedLiteral' does not depend on any axioms\n'NPFormal.Research.WeightedClause.signedHolds' does not depend on any axioms\n'NPFormal.Research.WeightedClause.signedSupport' does not depend on any axioms\n'NPFormal.Research.WeightedClause.zero_value' depends on axioms: [propext]\n'NPFormal.Research.WeightedClause.signed_positive' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.WeightedClause.signed_support_semantics' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.WeightedClause.arbitrary_signed_necessary' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.WeightedClause.arbitrary_signed_occurrence_minimum' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'NPFormal.Research.RowClauseBridge.weights' does not depend on any axioms\n'NPFormal.Research.RowClauseBridge.degree' does not depend on any axioms\n'NPFormal.Research.RowClauseBridge.normalized' does not depend on any axioms\n'NPFormal.Research.RowClauseBridge.normalized_involution' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.RowClauseBridge.indicator_cast' does not depend on any axioms\n'NPFormal.Research.RowClauseBridge.mass_cast' does not depend on any axioms\n'NPFormal.Research.RowClauseBridge.value_cast' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.RowClauseBridge.threshold_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.RowClauseBridge.emitted_clause_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.RowClauseBridge.clauseWitnesses' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.RowClauseBridge.complete_signed_support' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.RowClauseBridge.emittedLiteral' does not depend on any axioms\n'NPFormal.Research.RowClauseBridge.emittedClause' does not depend on any axioms\n'NPFormal.Research.RowClauseBridge.output' does not depend on any axioms\n'NPFormal.Research.RowClauseBridge.literal_evaluation' depends on axioms: [propext]\n'NPFormal.Research.RowClauseBridge.clause_evaluation' depends on axioms: [propext, Quot.sound]\n'NPFormal.Research.RowClauseBridge.output_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.RowClauseBridge.ordinaryWitnesses' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.RowClauseBridge.output_parameters' depends on axioms: [propext]\n'NPFormal.Research.RowClauseBridge.vacuous_row' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.RowClauseBridge.activeRows' does not depend on any axioms\n'NPFormal.Research.RowClauseBridge.formula' does not depend on any axioms\n'NPFormal.Research.RowClauseBridge.Recognized' does not depend on any axioms\n'NPFormal.Research.RowClauseBridge.active_member' depends on axioms: [propext]\n'NPFormal.Research.RowClauseBridge.formula_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.RowClauseBridge.formulaWitnesses' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.Research.RowClauseBridge.formula_parameters' depends on axioms: [propext, Quot.sound]\n",
+  "build_log": {
+    "RowNormalization": "",
+    "WeightedClause": "",
+    "RowClauseBridge": ""
+  },
+  "production_verification_separate": "../../formal/verification.json",
+  "production_verification_sha256": "b8aba6b637628cce6119c9861941b15439211c0c1ef814541a396a996ca42fc1",
+  "hard_memory_bytes": 1100000000,
+  "peak_job_commit_bytes": 917385216,
+  "elapsed_seconds": 3.235389999987092,
+  "archived": true,
+  "current_production_dependency": false,
+  "superseded_by": "../../formal/verification.json",
+  "historical_source_hashes": {
+    "RowNormalization.lean": "268e54ada8264ea01fa001ec4f29a8a6d20ffcf9d33f9632a7319387418e2d5d",
+    "WeightedClause.lean": "8233710f8e83b6e283b60262f11a2457f92d3c9f77b11b52273d3ea0df66ffd3",
+    "RowClauseBridge.lean": "9f9b03a1fff9592cb5e33c24085064f49196581e88156a33229b5367191fddc3",
+    "VerifyStandalone.ps1": "083bd91f30f562b2bce68042c7b543d6fa0f9e4b6a5d4ab20e0787b46845fea9",
+    "row_clauses.py": "9505219072cf8a0db6ffb8b4233cce78328b4739ae833ed5cae84f570e58dc42",
+    "verification.json": "b1483d8a5192dc629a6f9f7f746a3c38082db1c42976eb4364f3711048b61b05"
+  }
+}

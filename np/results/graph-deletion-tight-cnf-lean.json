@@ -1,0 +1,438 @@
+{
+  "successful": true,
+  "audited_declarations": {
+    "NPFormal.TightCoverCNF.block": [],
+    "NPFormal.TightCoverCNF.blockClause": [],
+    "NPFormal.TightCoverCNF.edgeClause": [],
+    "NPFormal.TightCoverCNF.output": [],
+    "NPFormal.TightCoverCNF.Filled": [],
+    "NPFormal.TightCoverCNF.block_essential": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverCNF.output_holds": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverCNF.filled_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverCNF.exact_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverCNF.witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverCNF.narrowWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverCNF.block_lengths": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverCNF.splits": [],
+    "NPFormal.TightCoverCNF.row_lengths": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverCNF.raw_sizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverCNF.prefix_inputs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverCNF.narrow_sizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverCNF.width": [],
+    "NPFormal.TightCoverCNF.raw_width": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverCNF.narrow_width": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTightCNF.partitionOfCheck": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTightCNF.fan": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTightCNF.ports": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTightCNF.parsedFan": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTightCNF.parsedPorts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTightCNF.bidirected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionTightCNF.narrowed": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "replay": {
+    "profiles": 11,
+    "round_trips": 94,
+    "checks": [
+      {
+        "fixture": "empty",
+        "kind": "directed-feedback-vertex-set",
+        "raw_slots": 0,
+        "budget": 0,
+        "block_widths": [],
+        "splits": 0,
+        "count": 1,
+        "sizes": {
+          "sat": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "3sat": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "fixture": "triangle_fvs",
+        "kind": "feedback-vertex-set",
+        "raw_slots": 9,
+        "budget": 2,
+        "block_widths": [
+          3
+        ],
+        "splits": 0,
+        "count": 3,
+        "sizes": {
+          "sat": [
+            3,
+            4,
+            9,
+            3
+          ],
+          "3sat": [
+            3,
+            4,
+            9,
+            3
+          ]
+        }
+      },
+      {
+        "fixture": "expensive_at_tight_budget",
+        "kind": "feedback-vertex-set",
+        "raw_slots": 12,
+        "budget": 2,
+        "block_widths": [
+          3
+        ],
+        "splits": 0,
+        "count": 3,
+        "sizes": {
+          "sat": [
+            3,
+            4,
+            9,
+            3
+          ],
+          "3sat": [
+            3,
+            4,
+            9,
+            3
+          ]
+        }
+      },
+      {
+        "fixture": "protected_thin_fan",
+        "kind": "feedback-vertex-set",
+        "raw_slots": 8,
+        "budget": 2,
+        "block_widths": [
+          2,
+          2
+        ],
+        "splits": 0,
+        "count": 2,
+        "sizes": {
+          "sat": [
+            4,
+            6,
+            12,
+            2
+          ],
+          "3sat": [
+            4,
+            6,
+            12,
+            2
+          ]
+        }
+      },
+      {
+        "fixture": "wide_oct",
+        "kind": "odd-cycle-transversal",
+        "raw_slots": 16,
+        "budget": 3,
+        "block_widths": [
+          4
+        ],
+        "splits": 1,
+        "count": 4,
+        "sizes": {
+          "sat": [
+            4,
+            7,
+            16,
+            4
+          ],
+          "3sat": [
+            5,
+            10,
+            22,
+            3
+          ]
+        }
+      },
+      {
+        "fixture": "triangle_fas",
+        "kind": "directed-feedback-arc-set",
+        "raw_slots": 21,
+        "budget": 2,
+        "block_widths": [
+          3
+        ],
+        "splits": 0,
+        "count": 3,
+        "sizes": {
+          "sat": [
+            3,
+            4,
+            9,
+            3
+          ],
+          "3sat": [
+            3,
+            4,
+            9,
+            3
+          ]
+        }
+      },
+      {
+        "fixture": "asymmetric_ports",
+        "kind": "directed-feedback-arc-set",
+        "raw_slots": 24,
+        "budget": 2,
+        "block_widths": [
+          3
+        ],
+        "splits": 0,
+        "count": 3,
+        "sizes": {
+          "sat": [
+            3,
+            4,
+            9,
+            3
+          ],
+          "3sat": [
+            3,
+            4,
+            9,
+            3
+          ]
+        }
+      },
+      {
+        "fixture": "wide_bidirected",
+        "kind": "directed-feedback-vertex-set",
+        "raw_slots": 5,
+        "budget": 4,
+        "block_widths": [
+          5
+        ],
+        "splits": 2,
+        "count": 5,
+        "sizes": {
+          "sat": [
+            5,
+            11,
+            25,
+            5
+          ],
+          "3sat": [
+            7,
+            17,
+            37,
+            3
+          ]
+        }
+      },
+      {
+        "fixture": "two_wide_blocks",
+        "kind": "directed-feedback-vertex-set",
+        "raw_slots": 9,
+        "budget": 7,
+        "block_widths": [
+          4,
+          5
+        ],
+        "splits": 3,
+        "count": 20,
+        "sizes": {
+          "sat": [
+            9,
+            18,
+            41,
+            5
+          ],
+          "3sat": [
+            12,
+            27,
+            59,
+            3
+          ]
+        }
+      },
+      {
+        "fixture": "singleton_block",
+        "kind": "directed-feedback-vertex-set",
+        "raw_slots": 4,
+        "budget": 2,
+        "block_widths": [
+          3,
+          1
+        ],
+        "splits": 0,
+        "count": 3,
+        "sizes": {
+          "sat": [
+            4,
+            5,
+            10,
+            3
+          ],
+          "3sat": [
+            4,
+            5,
+            10,
+            3
+          ]
+        }
+      },
+      {
+        "fixture": "unsatisfiable_tight",
+        "kind": "directed-feedback-vertex-set",
+        "raw_slots": 5,
+        "budget": 2,
+        "block_widths": [
+          2,
+          2,
+          1
+        ],
+        "splits": 0,
+        "count": 0,
+        "sizes": {
+          "sat": [
+            5,
+            8,
+            15,
+            2
+          ],
+          "3sat": [
+            5,
+            8,
+            15,
+            2
+          ]
+        }
+      }
+    ]
+  },
+  "sha256": {
+    "research/graph_deletion/TightCoverBudget.lean": "97cb8fa54071219a510af7a9a056a18400cae43dcb5cbec907f883f4526805ba",
+    "research/graph_deletion/DeletionFan.lean": "a8fe8554cc10b6f89c6c91d249dd49f5b5d0978d3ee7436f08f8cc5263056d99",
+    "research/graph_deletion/DeletionPorts.lean": "3d529d270f6fab3d2cad2f312fcbdb79589f1c2b05e71f6e1ed6121e018a72b2",
+    "research/graph_deletion/DeletionCliqueBudget.lean": "e10c7d62ae7cce7d1505d103c69ff16972fdea2ca5b49674ea43cc7788acc1fd",
+    "research/graph_deletion/DeletionCliqueAdapters.lean": "a45afe42ba8db754ba17e0b266b6ef03079657cd1405b73386445e4647dfd357",
+    "research/graph_deletion/DeletionArcTag.lean": "cb30ce4579db767a43f8c16e863352f8b775dd22057216c4996c96fb69a83194",
+    "research/graph_deletion/DeletionPortInventory.lean": "dab8209bfbc92b456398f0179eeee01782a9c4ed6b364e140b34460880770489",
+    "research/graph_deletion/DeletionPortSwitches.lean": "c35b2c26e0acc841bd362ee08d4fdb1067634827455cb2624a1c144db7793f08",
+    "research/graph_deletion/DeletionPortProduct.lean": "99fc992929b6a38c4ec8f5a80e454a6fa089639e4c15687449e60965a6f1f80b",
+    "research/graph_deletion/DeletionFanInventory.lean": "7d41c89ea3861ed1f8e3bb1dad294fadef9d9f4678315f34ec310a9d503a7b43",
+    "research/graph_deletion/DeletionFanCells.lean": "fd5ff700ee0b55da74096fb9afbb1987c71dc166e327cca4366a23b3d8529b2e",
+    "research/graph_deletion/DeletionFanCutTransport.lean": "6dc934875c618408b0765a7e8e547137697396e018ddf3ca89ad091b524f9cd6",
+    "research/graph_deletion/DeletionCoverGuard.lean": "9a3e6b9b903ab86afa0afc38a23699c2c9b5430a6c2ba635eb28d898035c5ec4",
+    "research/graph_deletion/DeletionGraphRelabel.lean": "e7c8db6544f01fec58c419625bbfe555ea847ab197e2f92117967de4b2f047f6",
+    "research/graph_deletion/DeletionFiniteLabels.lean": "3eaeab8d3b2bdae23e26ed0671bfa008444de2449fe4ed67b164b1903a1eea6b",
+    "research/graph_deletion/DeletionFanRaw.lean": "dbb2ea9559304f555a9ddd4bb2f7e6955759392a9f26b32b9cf073ae1578d0d0",
+    "research/graph_deletion/DeletionFanParser.lean": "51ccedef70decbe5e54bfc70624f0acfabb164b4f169c9226c4b7fe7aedfd8b2",
+    "research/graph_deletion/DeletionBidirectedView.lean": "b9fad14589ca002d306e09f17cb899badaadd48e5ce79989c01eadf9cdc00460",
+    "research/graph_deletion/DeletionAsymmetricPorts.lean": "cdbf5edada82ff0e128bb48e384a4f895c9b51eb5f2871f6232358bc79bb46a3",
+    "research/graph_deletion/DeletionPortRaw.lean": "3333820c8eebdad16e46025ecf80ff390626daff742e55f5a8ebde59ca907554",
+    "research/graph_deletion/DeletionPortParser.lean": "0db9948b624943b0556bf0d25823c9fb76a1af4dbca499e851acc711da9854e2",
+    "research/graph_deletion/TightCoverCNF.lean": "0231c32555fa491f674bed2697e0029628e3918bd33b1a1fd8ef30d2efe0fe7a",
+    "research/graph_deletion/DeletionTightCNF.lean": "c87dd27cfc692d114a186ac6c7178301ce973ba59585dd49c882b56eb6bb31df",
+    "formal/verification.json": "66404e7224bce3359faeea9e53dce61c0ad83ee52e883d9a215dbb19e337a308",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "research/graph_deletion/lean_replay.py": "673253cc92800ae3e324dd74bded7192800049f437a29b2474a137aa11977317",
+    "optimality/memory.py": "7b6e2379566e9dce19063bbb9a7e48e5203dd50707c1c573b333cf5033fb09de",
+    "research/graph_deletion/verify_tight_cnf.py": "92651a76c6eb37dee10761fe7709a265a95311ab3b696ddf0b66a30ff563a880",
+    "research/graph_deletion/check_tight_cover.py": "bb5e12831a6828209aa4c4c1de8e294fa68e76adb73597b40cd4cc39953489c4",
+    "research/graph_deletion/verify_graph_views.py": "22d6b3c97837dc19205b026cfe5195733e7e89aaee255030a125e327b33e73d0",
+    "circuits.py": "bed3d1003320e59c5be20038c641386bdae5080e7e80873a9a52c72d480b443b",
+    "model.py": "22a1bf4f8749270ecd1e7ffa60c4f3c3143f3b035d186043485dbe1c5af506c1",
+    "graphs.py": "a7f7c58d90fc79f593c0b955821f1b6ecdccfcf3901dc57b4d1b9755ff6bccf6",
+    "encodings/deletion_layout.py": "b848c9c426d470ac6bf1db5b29cbbd0a19bd79c8628456fa6f18abafc33b83a6",
+    "encodings/deletion_cnf.py": "5d8207a743531208e428cfef50514b3f6484877f285d82aca851857d194ae518",
+    "families/deletion_views.py": "b1e5b55a9a741201a641bf585e538a89ef073028d0618efcb9ced65312e43823",
+    "families/deletions.py": "32a92c29b7134579c2c01453d804b72fdc166e8cc2594ffc753b999e56d0bf2a",
+    "families/independent_sets.py": "a1552ae1d587f9e086bfdf299c9039bafe17c8c4bc5d5f58c48afd66aa3438f9",
+    "families/cover_tables.py": "d071e2bb38d03884fc6d9c0452cbd8f4c7ad9b9129071fbf3677d18d4f22d79b",
+    "transforms/deletions.py": "d1af19dc9c456f6b8799c5d74e119d0bded95253ed35f07bf326e77e089bffc8",
+    "reductions.py": "ebaf184eaaa8930e160989c1369acab943d795a73f9e853a6d3c358c539f96e4"
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1140000000
+  },
+  "peak_job_commit_bytes": 951488512
+}

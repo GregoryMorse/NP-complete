@@ -1,0 +1,63 @@
+{
+  "snapshot": "2026-11-05",
+  "status": "read-only dependency/proof reuse review; no new backend theorem or source adoption claimed",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "sources": [
+    {
+      "path": "C:\\Users\\Gregory\\.elan\\toolchains\\leanprover--lean4---v4.35.0\\src\\lean\\Init\\Data\\BitVec\\Bitblast.lean",
+      "relative_path": "Init/Data/BitVec/Bitblast.lean",
+      "sha256": "2eeec02c07db37be1ed8f4b829d67e0a425fe7c5875135e8ad7a7841b5d147d0",
+      "candidate_declarations": [
+        "BitVec.adcb",
+        "BitVec.adc",
+        "BitVec.adc_spec",
+        "BitVec.add_eq_adc",
+        "BitVec.carry_succ",
+        "BitVec.getLsbD_add"
+      ]
+    },
+    {
+      "path": "C:\\Users\\Gregory\\.elan\\toolchains\\leanprover--lean4---v4.35.0\\src\\lean\\Init\\Data\\BitVec\\Lemmas.lean",
+      "relative_path": "Init/Data/BitVec/Lemmas.lean",
+      "sha256": "6c9ccb1b115982ac30bcd314b897cc64515e068f57b2b492d3a02b2369067e1f",
+      "candidate_declarations": [
+        "BitVec.toNat_add",
+        "BitVec.toNat_add_of_lt"
+      ]
+    },
+    {
+      "path": "C:\\Users\\Gregory\\.elan\\toolchains\\leanprover--lean4---v4.35.0\\src\\lean\\Std\\Sat\\AIG\\CNF.lean",
+      "relative_path": "Std/Sat/AIG/CNF.lean",
+      "sha256": "fcd22acb4f5fad4ced08fd0a18e49e669dc7e8bbaaf4ec5cae2b218d279bf558",
+      "candidate_declarations": [
+        "Std.Sat.AIG.toCNF",
+        "Std.Sat.AIG.toCNF_equisat"
+      ]
+    }
+  ],
+  "preferred_reuse": "Import pinned core BitVec semantics rather than reprove fixed-width arithmetic. The concrete fresh-gate/count/size refinement is still required.",
+  "next_obligations": [
+    "Prove the Python five-gate bit adder computes BitVec.adcb: parity (a XOR b) XOR carry; next carry (a AND b) OR ((a XOR b) AND carry). Bool truth cases suffice for this scalar identity.",
+    "Connect the sequential word program to BitVec.adc_spec with initial carry false, retaining every emitted helper and proving unique extension.",
+    "For nonnegative normalized weights, every partial sum is at most totalWeight<2^W. Use BitVec.toNat_add_of_lt to recover exact integer sums from the fixed-width result; the discarded final carry is then harmless.",
+    "Prove comparison equality-prefix invariant over descending bits, and equivalence of the emitted zero-bound-bit clauses to value<=bound.",
+    "Prove raw signed-literal gates with aliases/constants and fresh increasing output IDs, and count every helper exactly once. Equisatisfiability alone does not imply ordinary-count preservation.",
+    "Bind the circuit gate log and asserted rows to actual CNF, both ordinary witness inverses, all mixed-row branches and exact additive costs; then share with graph cardinality, numeric and TSP adapters."
+  ],
+  "aig_limit": "The inspected AIG module states a verified Tseitin/equisatisfiability result. Do not assume a model-count bijection or matching size/layout for the Python circuit without a separate adapter.",
+  "external_leads": [
+    {
+      "repository": "https://github.com/FormalSAT/trestle",
+      "review": "README and main-branch toolchain/lakefile inspected; branch not pinned and full license/proof review pending. No code adopted.",
+      "toolchain_file": "https://raw.githubusercontent.com/FormalSAT/trestle/main/lean-toolchain",
+      "observed_toolchain": "leanprover/lean4:v4.21.0",
+      "dependencies": "lakefile declares mathlib v4.21.0 and Cli v4.21.0; README still describes v4.17.0, so use the actual pinned toolchain rather than its prose.",
+      "license_status": "README declares Apache-2.0; direct LICENSE fetch was unavailable in this pass. Review a pinned source and complete license before copying."
+    },
+    {
+      "repository": "https://github.com/ccodel/verified-encodings",
+      "review": "Primary README/layout inspected; Lean 3/mathlib layout. No pinned source, complete license or proof/count contract audit; no code adopted."
+    }
+  ],
+  "novelty_claim": false
+}

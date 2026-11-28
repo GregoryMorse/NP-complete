@@ -1,0 +1,9639 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "ilp/0000",
+      "n": 0,
+      "matrix": [
+        []
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0001",
+      "n": 0,
+      "matrix": [
+        []
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0002",
+      "n": 0,
+      "matrix": [
+        []
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0003",
+      "n": 1,
+      "matrix": [
+        [
+          -2
+        ]
+      ],
+      "rhs": [
+        -3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0004",
+      "n": 1,
+      "matrix": [
+        [
+          -2
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0005",
+      "n": 1,
+      "matrix": [
+        [
+          -2
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0006",
+      "n": 1,
+      "matrix": [
+        [
+          -2
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0007",
+      "n": 1,
+      "matrix": [
+        [
+          -2
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0008",
+      "n": 1,
+      "matrix": [
+        [
+          -1
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0009",
+      "n": 1,
+      "matrix": [
+        [
+          -1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0010",
+      "n": 1,
+      "matrix": [
+        [
+          -1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0011",
+      "n": 1,
+      "matrix": [
+        [
+          -1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0012",
+      "n": 1,
+      "matrix": [
+        [
+          0
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0013",
+      "n": 1,
+      "matrix": [
+        [
+          0
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0014",
+      "n": 1,
+      "matrix": [
+        [
+          0
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0015",
+      "n": 1,
+      "matrix": [
+        [
+          1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0016",
+      "n": 1,
+      "matrix": [
+        [
+          1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0017",
+      "n": 1,
+      "matrix": [
+        [
+          1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0018",
+      "n": 1,
+      "matrix": [
+        [
+          1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0019",
+      "n": 1,
+      "matrix": [
+        [
+          2
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0020",
+      "n": 1,
+      "matrix": [
+        [
+          2
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0021",
+      "n": 1,
+      "matrix": [
+        [
+          2
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0022",
+      "n": 1,
+      "matrix": [
+        [
+          2
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0023",
+      "n": 1,
+      "matrix": [
+        [
+          2
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0024",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          -2
+        ]
+      ],
+      "rhs": [
+        -5
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0025",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          -2
+        ]
+      ],
+      "rhs": [
+        -4
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0026",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          -2
+        ]
+      ],
+      "rhs": [
+        -3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0027",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          -2
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0028",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          -2
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0029",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          -2
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0030",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          -2
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0031",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          -1
+        ]
+      ],
+      "rhs": [
+        -4
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0032",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          -1
+        ]
+      ],
+      "rhs": [
+        -3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0033",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          -1
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0034",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0035",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          -1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0036",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          -1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0037",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          0
+        ]
+      ],
+      "rhs": [
+        -3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0038",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          0
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0039",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          0
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0040",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          0
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0041",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          0
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0042",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          1
+        ]
+      ],
+      "rhs": [
+        -3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0043",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          1
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0044",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0045",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0046",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0047",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0048",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          2
+        ]
+      ],
+      "rhs": [
+        -3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0049",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          2
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0050",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          2
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0051",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          2
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0052",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          2
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0053",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          2
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0054",
+      "n": 2,
+      "matrix": [
+        [
+          -2,
+          2
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0055",
+      "n": 2,
+      "matrix": [
+        [
+          -1,
+          -2
+        ]
+      ],
+      "rhs": [
+        -4
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0056",
+      "n": 2,
+      "matrix": [
+        [
+          -1,
+          -2
+        ]
+      ],
+      "rhs": [
+        -3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0057",
+      "n": 2,
+      "matrix": [
+        [
+          -1,
+          -2
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0058",
+      "n": 2,
+      "matrix": [
+        [
+          -1,
+          -2
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0059",
+      "n": 2,
+      "matrix": [
+        [
+          -1,
+          -2
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0060",
+      "n": 2,
+      "matrix": [
+        [
+          -1,
+          -2
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0061",
+      "n": 2,
+      "matrix": [
+        [
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        -3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0062",
+      "n": 2,
+      "matrix": [
+        [
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0063",
+      "n": 2,
+      "matrix": [
+        [
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0064",
+      "n": 2,
+      "matrix": [
+        [
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0065",
+      "n": 2,
+      "matrix": [
+        [
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0066",
+      "n": 2,
+      "matrix": [
+        [
+          -1,
+          0
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0067",
+      "n": 2,
+      "matrix": [
+        [
+          -1,
+          0
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0068",
+      "n": 2,
+      "matrix": [
+        [
+          -1,
+          0
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0069",
+      "n": 2,
+      "matrix": [
+        [
+          -1,
+          0
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0070",
+      "n": 2,
+      "matrix": [
+        [
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0071",
+      "n": 2,
+      "matrix": [
+        [
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0072",
+      "n": 2,
+      "matrix": [
+        [
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0073",
+      "n": 2,
+      "matrix": [
+        [
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0074",
+      "n": 2,
+      "matrix": [
+        [
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0075",
+      "n": 2,
+      "matrix": [
+        [
+          -1,
+          2
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0076",
+      "n": 2,
+      "matrix": [
+        [
+          -1,
+          2
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0077",
+      "n": 2,
+      "matrix": [
+        [
+          -1,
+          2
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0078",
+      "n": 2,
+      "matrix": [
+        [
+          -1,
+          2
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0079",
+      "n": 2,
+      "matrix": [
+        [
+          -1,
+          2
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0080",
+      "n": 2,
+      "matrix": [
+        [
+          -1,
+          2
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0081",
+      "n": 2,
+      "matrix": [
+        [
+          0,
+          -2
+        ]
+      ],
+      "rhs": [
+        -3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0082",
+      "n": 2,
+      "matrix": [
+        [
+          0,
+          -2
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0083",
+      "n": 2,
+      "matrix": [
+        [
+          0,
+          -2
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0084",
+      "n": 2,
+      "matrix": [
+        [
+          0,
+          -2
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0085",
+      "n": 2,
+      "matrix": [
+        [
+          0,
+          -2
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0086",
+      "n": 2,
+      "matrix": [
+        [
+          0,
+          -1
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0087",
+      "n": 2,
+      "matrix": [
+        [
+          0,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0088",
+      "n": 2,
+      "matrix": [
+        [
+          0,
+          -1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0089",
+      "n": 2,
+      "matrix": [
+        [
+          0,
+          -1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0090",
+      "n": 2,
+      "matrix": [
+        [
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0091",
+      "n": 2,
+      "matrix": [
+        [
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0092",
+      "n": 2,
+      "matrix": [
+        [
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0093",
+      "n": 2,
+      "matrix": [
+        [
+          0,
+          1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0094",
+      "n": 2,
+      "matrix": [
+        [
+          0,
+          1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0095",
+      "n": 2,
+      "matrix": [
+        [
+          0,
+          1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0096",
+      "n": 2,
+      "matrix": [
+        [
+          0,
+          1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0097",
+      "n": 2,
+      "matrix": [
+        [
+          0,
+          2
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0098",
+      "n": 2,
+      "matrix": [
+        [
+          0,
+          2
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0099",
+      "n": 2,
+      "matrix": [
+        [
+          0,
+          2
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0100",
+      "n": 2,
+      "matrix": [
+        [
+          0,
+          2
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0101",
+      "n": 2,
+      "matrix": [
+        [
+          0,
+          2
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0102",
+      "n": 2,
+      "matrix": [
+        [
+          1,
+          -2
+        ]
+      ],
+      "rhs": [
+        -3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0103",
+      "n": 2,
+      "matrix": [
+        [
+          1,
+          -2
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0104",
+      "n": 2,
+      "matrix": [
+        [
+          1,
+          -2
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0105",
+      "n": 2,
+      "matrix": [
+        [
+          1,
+          -2
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0106",
+      "n": 2,
+      "matrix": [
+        [
+          1,
+          -2
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0107",
+      "n": 2,
+      "matrix": [
+        [
+          1,
+          -2
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0108",
+      "n": 2,
+      "matrix": [
+        [
+          1,
+          -1
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0109",
+      "n": 2,
+      "matrix": [
+        [
+          1,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0110",
+      "n": 2,
+      "matrix": [
+        [
+          1,
+          -1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0111",
+      "n": 2,
+      "matrix": [
+        [
+          1,
+          -1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0112",
+      "n": 2,
+      "matrix": [
+        [
+          1,
+          -1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0113",
+      "n": 2,
+      "matrix": [
+        [
+          1,
+          0
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0114",
+      "n": 2,
+      "matrix": [
+        [
+          1,
+          0
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0115",
+      "n": 2,
+      "matrix": [
+        [
+          1,
+          0
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0116",
+      "n": 2,
+      "matrix": [
+        [
+          1,
+          0
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0117",
+      "n": 2,
+      "matrix": [
+        [
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0118",
+      "n": 2,
+      "matrix": [
+        [
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0119",
+      "n": 2,
+      "matrix": [
+        [
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0120",
+      "n": 2,
+      "matrix": [
+        [
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0121",
+      "n": 2,
+      "matrix": [
+        [
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0122",
+      "n": 2,
+      "matrix": [
+        [
+          1,
+          2
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0123",
+      "n": 2,
+      "matrix": [
+        [
+          1,
+          2
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0124",
+      "n": 2,
+      "matrix": [
+        [
+          1,
+          2
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0125",
+      "n": 2,
+      "matrix": [
+        [
+          1,
+          2
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0126",
+      "n": 2,
+      "matrix": [
+        [
+          1,
+          2
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0127",
+      "n": 2,
+      "matrix": [
+        [
+          1,
+          2
+        ]
+      ],
+      "rhs": [
+        4
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0128",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          -2
+        ]
+      ],
+      "rhs": [
+        -3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0129",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          -2
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0130",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          -2
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0131",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          -2
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0132",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          -2
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0133",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          -2
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0134",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          -2
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0135",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          -1
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0136",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0137",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          -1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0138",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          -1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0139",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          -1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0140",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          -1
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0141",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          0
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0142",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          0
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0143",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          0
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0144",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          0
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0145",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          0
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0146",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0147",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0148",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0149",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0150",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          1
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0151",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          1
+        ]
+      ],
+      "rhs": [
+        4
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0152",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          2
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0153",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          2
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0154",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          2
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0155",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          2
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0156",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          2
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0157",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          2
+        ]
+      ],
+      "rhs": [
+        4
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0158",
+      "n": 2,
+      "matrix": [
+        [
+          2,
+          2
+        ]
+      ],
+      "rhs": [
+        5
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0159",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        -4
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0160",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        -3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0161",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0162",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0163",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0164",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0165",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          -1,
+          0
+        ]
+      ],
+      "rhs": [
+        -3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0166",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          -1,
+          0
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0167",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          -1,
+          0
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0168",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          -1,
+          0
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0169",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          -1,
+          0
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0170",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        -3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0171",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0172",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0173",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0174",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0175",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0176",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          0,
+          -1
+        ]
+      ],
+      "rhs": [
+        -3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0177",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          0,
+          -1
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0178",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          0,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0179",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          0,
+          -1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0180",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          0,
+          -1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0181",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0182",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0183",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0184",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0185",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          0,
+          1
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0186",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          0,
+          1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0187",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          0,
+          1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0188",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          0,
+          1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0189",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          0,
+          1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0190",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          1,
+          -1
+        ]
+      ],
+      "rhs": [
+        -3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0191",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          1,
+          -1
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0192",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          1,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0193",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          1,
+          -1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0194",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          1,
+          -1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0195",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          1,
+          -1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0196",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          1,
+          0
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0197",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          1,
+          0
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0198",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          1,
+          0
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0199",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          1,
+          0
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0200",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          1,
+          0
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0201",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0202",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0203",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0204",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0205",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0206",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0207",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        -3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0208",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0209",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0210",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0211",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0212",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          -1,
+          0
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0213",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          -1,
+          0
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0214",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          -1,
+          0
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0215",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          -1,
+          0
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0216",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0217",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0218",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0219",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0220",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0221",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0222",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0223",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0224",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0225",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0226",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0227",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0228",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0229",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0230",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0231",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0232",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          1,
+          -1
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0233",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          1,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0234",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          1,
+          -1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0235",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          1,
+          -1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0236",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          1,
+          -1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0237",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0238",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0239",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0240",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0241",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0242",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0243",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0244",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0245",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0246",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        -3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0247",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0248",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0249",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0250",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0251",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0252",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          -1,
+          0
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0253",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          -1,
+          0
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0254",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          -1,
+          0
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0255",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          -1,
+          0
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0256",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          -1,
+          0
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0257",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0258",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0259",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0260",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0261",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0262",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0263",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          0,
+          -1
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0264",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          0,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0265",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          0,
+          -1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0266",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          0,
+          -1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0267",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          0,
+          -1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0268",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0269",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0270",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0271",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0272",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0273",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0274",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0275",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0276",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0277",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          -1
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0278",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0279",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          -1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0280",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          -1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0281",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          -1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0282",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          -1
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0283",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0284",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0285",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0286",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0287",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0288",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0289",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0290",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0291",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0292",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0293",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        4
+      ],
+      "label": "complete-small-single-row",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0294",
+      "n": 0,
+      "matrix": [],
+      "rhs": [],
+      "label": "free-source-coordinates",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0295",
+      "n": 1,
+      "matrix": [],
+      "rhs": [],
+      "label": "free-source-coordinates",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0296",
+      "n": 2,
+      "matrix": [],
+      "rhs": [],
+      "label": "free-source-coordinates",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0297",
+      "n": 3,
+      "matrix": [],
+      "rhs": [],
+      "label": "free-source-coordinates",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0298",
+      "n": 4,
+      "matrix": [],
+      "rhs": [],
+      "label": "free-source-coordinates",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0299",
+      "n": 4,
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "zero-vacuous",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0300",
+      "n": 4,
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "zero-impossible",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0301",
+      "n": 4,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "unit-threshold-boundaries",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0302",
+      "n": 4,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "unit-threshold-boundaries",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0303",
+      "n": 4,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "unit-threshold-boundaries",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0304",
+      "n": 4,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "unit-threshold-boundaries",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0305",
+      "n": 4,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "unit-threshold-boundaries",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0306",
+      "n": 4,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        4
+      ],
+      "label": "unit-threshold-boundaries",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0307",
+      "n": 4,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        5
+      ],
+      "label": "unit-threshold-boundaries",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0308",
+      "n": 5,
+      "matrix": [],
+      "rhs": [],
+      "label": "free-source-coordinates",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0309",
+      "n": 5,
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "zero-vacuous",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0310",
+      "n": 5,
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "zero-impossible",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0311",
+      "n": 5,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "unit-threshold-boundaries",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0312",
+      "n": 5,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "unit-threshold-boundaries",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0313",
+      "n": 5,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "unit-threshold-boundaries",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0314",
+      "n": 5,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "unit-threshold-boundaries",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0315",
+      "n": 5,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "unit-threshold-boundaries",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0316",
+      "n": 5,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        4
+      ],
+      "label": "unit-threshold-boundaries",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0317",
+      "n": 5,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        5
+      ],
+      "label": "unit-threshold-boundaries",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0318",
+      "n": 5,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        6
+      ],
+      "label": "unit-threshold-boundaries",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0319",
+      "n": 6,
+      "matrix": [],
+      "rhs": [],
+      "label": "free-source-coordinates",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0320",
+      "n": 6,
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "zero-vacuous",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0321",
+      "n": 6,
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "zero-impossible",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0322",
+      "n": 6,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "unit-threshold-boundaries",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0323",
+      "n": 6,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "unit-threshold-boundaries",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0324",
+      "n": 6,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "unit-threshold-boundaries",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0325",
+      "n": 6,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "unit-threshold-boundaries",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0326",
+      "n": 6,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "unit-threshold-boundaries",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0327",
+      "n": 6,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        4
+      ],
+      "label": "unit-threshold-boundaries",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0328",
+      "n": 6,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        5
+      ],
+      "label": "unit-threshold-boundaries",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0329",
+      "n": 6,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        6
+      ],
+      "label": "unit-threshold-boundaries",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0330",
+      "n": 6,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        7
+      ],
+      "label": "unit-threshold-boundaries",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0331",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0332",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0333",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0334",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0335",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0336",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "rhs": [
+        4
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0337",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "rhs": [
+        5
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0338",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "rhs": [
+        6
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0339",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "rhs": [
+        7
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0340",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          2,
+          -3
+        ]
+      ],
+      "rhs": [
+        -5
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0341",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          2,
+          -3
+        ]
+      ],
+      "rhs": [
+        -4
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0342",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          2,
+          -3
+        ]
+      ],
+      "rhs": [
+        -3
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0343",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          2,
+          -3
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0344",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          2,
+          -3
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0345",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          2,
+          -3
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0346",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          2,
+          -3
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0347",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          2,
+          -3
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0348",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          2,
+          -3
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0349",
+      "n": 3,
+      "matrix": [
+        [
+          2,
+          2,
+          1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0350",
+      "n": 3,
+      "matrix": [
+        [
+          2,
+          2,
+          1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0351",
+      "n": 3,
+      "matrix": [
+        [
+          2,
+          2,
+          1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0352",
+      "n": 3,
+      "matrix": [
+        [
+          2,
+          2,
+          1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0353",
+      "n": 3,
+      "matrix": [
+        [
+          2,
+          2,
+          1
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0354",
+      "n": 3,
+      "matrix": [
+        [
+          2,
+          2,
+          1
+        ]
+      ],
+      "rhs": [
+        4
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0355",
+      "n": 3,
+      "matrix": [
+        [
+          2,
+          2,
+          1
+        ]
+      ],
+      "rhs": [
+        5
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0356",
+      "n": 3,
+      "matrix": [
+        [
+          2,
+          2,
+          1
+        ]
+      ],
+      "rhs": [
+        6
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0357",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          5,
+          -2
+        ]
+      ],
+      "rhs": [
+        -3
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0358",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          5,
+          -2
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0359",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          5,
+          -2
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0360",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          5,
+          -2
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0361",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          5,
+          -2
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0362",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          5,
+          -2
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0363",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          5,
+          -2
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0364",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          5,
+          -2
+        ]
+      ],
+      "rhs": [
+        4
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0365",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          5,
+          -2
+        ]
+      ],
+      "rhs": [
+        5
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0366",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          5,
+          -2
+        ]
+      ],
+      "rhs": [
+        6
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0367",
+      "n": 4,
+      "matrix": [
+        [
+          1,
+          0,
+          0,
+          -3
+        ]
+      ],
+      "rhs": [
+        -4
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0368",
+      "n": 4,
+      "matrix": [
+        [
+          1,
+          0,
+          0,
+          -3
+        ]
+      ],
+      "rhs": [
+        -3
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0369",
+      "n": 4,
+      "matrix": [
+        [
+          1,
+          0,
+          0,
+          -3
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0370",
+      "n": 4,
+      "matrix": [
+        [
+          1,
+          0,
+          0,
+          -3
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0371",
+      "n": 4,
+      "matrix": [
+        [
+          1,
+          0,
+          0,
+          -3
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0372",
+      "n": 4,
+      "matrix": [
+        [
+          1,
+          0,
+          0,
+          -3
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0373",
+      "n": 4,
+      "matrix": [
+        [
+          1,
+          0,
+          0,
+          -3
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0374",
+      "n": 4,
+      "matrix": [
+        [
+          2,
+          3,
+          -1,
+          0
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0375",
+      "n": 4,
+      "matrix": [
+        [
+          2,
+          3,
+          -1,
+          0
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0376",
+      "n": 4,
+      "matrix": [
+        [
+          2,
+          3,
+          -1,
+          0
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0377",
+      "n": 4,
+      "matrix": [
+        [
+          2,
+          3,
+          -1,
+          0
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0378",
+      "n": 4,
+      "matrix": [
+        [
+          2,
+          3,
+          -1,
+          0
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0379",
+      "n": 4,
+      "matrix": [
+        [
+          2,
+          3,
+          -1,
+          0
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0380",
+      "n": 4,
+      "matrix": [
+        [
+          2,
+          3,
+          -1,
+          0
+        ]
+      ],
+      "rhs": [
+        4
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0381",
+      "n": 4,
+      "matrix": [
+        [
+          2,
+          3,
+          -1,
+          0
+        ]
+      ],
+      "rhs": [
+        5
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0382",
+      "n": 4,
+      "matrix": [
+        [
+          2,
+          3,
+          -1,
+          0
+        ]
+      ],
+      "rhs": [
+        6
+      ],
+      "label": "weighted-thresholds",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0383",
+      "n": 2,
+      "matrix": [
+        [
+          3,
+          1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0384",
+      "n": 2,
+      "matrix": [
+        [
+          3,
+          1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0385",
+      "n": 2,
+      "matrix": [
+        [
+          3,
+          1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0386",
+      "n": 2,
+      "matrix": [
+        [
+          3,
+          1
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0387",
+      "n": 2,
+      "matrix": [
+        [
+          3,
+          1
+        ]
+      ],
+      "rhs": [
+        4
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0388",
+      "n": 2,
+      "matrix": [
+        [
+          3,
+          1
+        ]
+      ],
+      "rhs": [
+        5
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0389",
+      "n": 2,
+      "matrix": [
+        [
+          -3,
+          1
+        ]
+      ],
+      "rhs": [
+        -4
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0390",
+      "n": 2,
+      "matrix": [
+        [
+          -3,
+          1
+        ]
+      ],
+      "rhs": [
+        -3
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0391",
+      "n": 2,
+      "matrix": [
+        [
+          -3,
+          1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0392",
+      "n": 2,
+      "matrix": [
+        [
+          -3,
+          1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0393",
+      "n": 2,
+      "matrix": [
+        [
+          -3,
+          1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0394",
+      "n": 2,
+      "matrix": [
+        [
+          -3,
+          1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0395",
+      "n": 2,
+      "matrix": [
+        [
+          3,
+          -1
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0396",
+      "n": 2,
+      "matrix": [
+        [
+          3,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0397",
+      "n": 2,
+      "matrix": [
+        [
+          3,
+          -1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0398",
+      "n": 2,
+      "matrix": [
+        [
+          3,
+          -1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0399",
+      "n": 2,
+      "matrix": [
+        [
+          3,
+          -1
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0400",
+      "n": 2,
+      "matrix": [
+        [
+          3,
+          -1
+        ]
+      ],
+      "rhs": [
+        4
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0401",
+      "n": 2,
+      "matrix": [
+        [
+          -3,
+          -1
+        ]
+      ],
+      "rhs": [
+        -5
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0402",
+      "n": 2,
+      "matrix": [
+        [
+          -3,
+          -1
+        ]
+      ],
+      "rhs": [
+        -4
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0403",
+      "n": 2,
+      "matrix": [
+        [
+          -3,
+          -1
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0404",
+      "n": 2,
+      "matrix": [
+        [
+          -3,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0405",
+      "n": 2,
+      "matrix": [
+        [
+          -3,
+          -1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0406",
+      "n": 2,
+      "matrix": [
+        [
+          -3,
+          -1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0407",
+      "n": 2,
+      "matrix": [
+        [
+          7,
+          1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0408",
+      "n": 2,
+      "matrix": [
+        [
+          7,
+          1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0409",
+      "n": 2,
+      "matrix": [
+        [
+          7,
+          1
+        ]
+      ],
+      "rhs": [
+        4
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0410",
+      "n": 2,
+      "matrix": [
+        [
+          7,
+          1
+        ]
+      ],
+      "rhs": [
+        7
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0411",
+      "n": 2,
+      "matrix": [
+        [
+          7,
+          1
+        ]
+      ],
+      "rhs": [
+        8
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0412",
+      "n": 2,
+      "matrix": [
+        [
+          7,
+          1
+        ]
+      ],
+      "rhs": [
+        9
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0413",
+      "n": 2,
+      "matrix": [
+        [
+          -7,
+          1
+        ]
+      ],
+      "rhs": [
+        -8
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0414",
+      "n": 2,
+      "matrix": [
+        [
+          -7,
+          1
+        ]
+      ],
+      "rhs": [
+        -7
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0415",
+      "n": 2,
+      "matrix": [
+        [
+          -7,
+          1
+        ]
+      ],
+      "rhs": [
+        -3
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0416",
+      "n": 2,
+      "matrix": [
+        [
+          -7,
+          1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0417",
+      "n": 2,
+      "matrix": [
+        [
+          -7,
+          1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0418",
+      "n": 2,
+      "matrix": [
+        [
+          -7,
+          1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0419",
+      "n": 2,
+      "matrix": [
+        [
+          7,
+          -1
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0420",
+      "n": 2,
+      "matrix": [
+        [
+          7,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0421",
+      "n": 2,
+      "matrix": [
+        [
+          7,
+          -1
+        ]
+      ],
+      "rhs": [
+        3
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0422",
+      "n": 2,
+      "matrix": [
+        [
+          7,
+          -1
+        ]
+      ],
+      "rhs": [
+        6
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0423",
+      "n": 2,
+      "matrix": [
+        [
+          7,
+          -1
+        ]
+      ],
+      "rhs": [
+        7
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0424",
+      "n": 2,
+      "matrix": [
+        [
+          7,
+          -1
+        ]
+      ],
+      "rhs": [
+        8
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0425",
+      "n": 2,
+      "matrix": [
+        [
+          -7,
+          -1
+        ]
+      ],
+      "rhs": [
+        -9
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0426",
+      "n": 2,
+      "matrix": [
+        [
+          -7,
+          -1
+        ]
+      ],
+      "rhs": [
+        -8
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0427",
+      "n": 2,
+      "matrix": [
+        [
+          -7,
+          -1
+        ]
+      ],
+      "rhs": [
+        -4
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0428",
+      "n": 2,
+      "matrix": [
+        [
+          -7,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0429",
+      "n": 2,
+      "matrix": [
+        [
+          -7,
+          -1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0430",
+      "n": 2,
+      "matrix": [
+        [
+          -7,
+          -1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0431",
+      "n": 2,
+      "matrix": [
+        [
+          8,
+          0
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0432",
+      "n": 2,
+      "matrix": [
+        [
+          8,
+          0
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0433",
+      "n": 2,
+      "matrix": [
+        [
+          8,
+          0
+        ]
+      ],
+      "rhs": [
+        4
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0434",
+      "n": 2,
+      "matrix": [
+        [
+          8,
+          0
+        ]
+      ],
+      "rhs": [
+        7
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0435",
+      "n": 2,
+      "matrix": [
+        [
+          8,
+          0
+        ]
+      ],
+      "rhs": [
+        8
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0436",
+      "n": 2,
+      "matrix": [
+        [
+          8,
+          0
+        ]
+      ],
+      "rhs": [
+        9
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0437",
+      "n": 2,
+      "matrix": [
+        [
+          -8,
+          0
+        ]
+      ],
+      "rhs": [
+        -9
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0438",
+      "n": 2,
+      "matrix": [
+        [
+          -8,
+          0
+        ]
+      ],
+      "rhs": [
+        -8
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0439",
+      "n": 2,
+      "matrix": [
+        [
+          -8,
+          0
+        ]
+      ],
+      "rhs": [
+        -4
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0440",
+      "n": 2,
+      "matrix": [
+        [
+          -8,
+          0
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0441",
+      "n": 2,
+      "matrix": [
+        [
+          -8,
+          0
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0442",
+      "n": 2,
+      "matrix": [
+        [
+          -8,
+          0
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0443",
+      "n": 2,
+      "matrix": [
+        [
+          15,
+          1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0444",
+      "n": 2,
+      "matrix": [
+        [
+          15,
+          1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0445",
+      "n": 2,
+      "matrix": [
+        [
+          15,
+          1
+        ]
+      ],
+      "rhs": [
+        8
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0446",
+      "n": 2,
+      "matrix": [
+        [
+          15,
+          1
+        ]
+      ],
+      "rhs": [
+        15
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0447",
+      "n": 2,
+      "matrix": [
+        [
+          15,
+          1
+        ]
+      ],
+      "rhs": [
+        16
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0448",
+      "n": 2,
+      "matrix": [
+        [
+          15,
+          1
+        ]
+      ],
+      "rhs": [
+        17
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0449",
+      "n": 2,
+      "matrix": [
+        [
+          -15,
+          1
+        ]
+      ],
+      "rhs": [
+        -16
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0450",
+      "n": 2,
+      "matrix": [
+        [
+          -15,
+          1
+        ]
+      ],
+      "rhs": [
+        -15
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0451",
+      "n": 2,
+      "matrix": [
+        [
+          -15,
+          1
+        ]
+      ],
+      "rhs": [
+        -7
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0452",
+      "n": 2,
+      "matrix": [
+        [
+          -15,
+          1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0453",
+      "n": 2,
+      "matrix": [
+        [
+          -15,
+          1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0454",
+      "n": 2,
+      "matrix": [
+        [
+          -15,
+          1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0455",
+      "n": 2,
+      "matrix": [
+        [
+          15,
+          -1
+        ]
+      ],
+      "rhs": [
+        -2
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0456",
+      "n": 2,
+      "matrix": [
+        [
+          15,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0457",
+      "n": 2,
+      "matrix": [
+        [
+          15,
+          -1
+        ]
+      ],
+      "rhs": [
+        7
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0458",
+      "n": 2,
+      "matrix": [
+        [
+          15,
+          -1
+        ]
+      ],
+      "rhs": [
+        14
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0459",
+      "n": 2,
+      "matrix": [
+        [
+          15,
+          -1
+        ]
+      ],
+      "rhs": [
+        15
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0460",
+      "n": 2,
+      "matrix": [
+        [
+          15,
+          -1
+        ]
+      ],
+      "rhs": [
+        16
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0461",
+      "n": 2,
+      "matrix": [
+        [
+          -15,
+          -1
+        ]
+      ],
+      "rhs": [
+        -17
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0462",
+      "n": 2,
+      "matrix": [
+        [
+          -15,
+          -1
+        ]
+      ],
+      "rhs": [
+        -16
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0463",
+      "n": 2,
+      "matrix": [
+        [
+          -15,
+          -1
+        ]
+      ],
+      "rhs": [
+        -8
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0464",
+      "n": 2,
+      "matrix": [
+        [
+          -15,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0465",
+      "n": 2,
+      "matrix": [
+        [
+          -15,
+          -1
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0466",
+      "n": 2,
+      "matrix": [
+        [
+          -15,
+          -1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0467",
+      "n": 2,
+      "matrix": [
+        [
+          16,
+          0
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0468",
+      "n": 2,
+      "matrix": [
+        [
+          16,
+          0
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0469",
+      "n": 2,
+      "matrix": [
+        [
+          16,
+          0
+        ]
+      ],
+      "rhs": [
+        8
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0470",
+      "n": 2,
+      "matrix": [
+        [
+          16,
+          0
+        ]
+      ],
+      "rhs": [
+        15
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0471",
+      "n": 2,
+      "matrix": [
+        [
+          16,
+          0
+        ]
+      ],
+      "rhs": [
+        16
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0472",
+      "n": 2,
+      "matrix": [
+        [
+          16,
+          0
+        ]
+      ],
+      "rhs": [
+        17
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0473",
+      "n": 2,
+      "matrix": [
+        [
+          -16,
+          0
+        ]
+      ],
+      "rhs": [
+        -17
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0474",
+      "n": 2,
+      "matrix": [
+        [
+          -16,
+          0
+        ]
+      ],
+      "rhs": [
+        -16
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0475",
+      "n": 2,
+      "matrix": [
+        [
+          -16,
+          0
+        ]
+      ],
+      "rhs": [
+        -8
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0476",
+      "n": 2,
+      "matrix": [
+        [
+          -16,
+          0
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0477",
+      "n": 2,
+      "matrix": [
+        [
+          -16,
+          0
+        ]
+      ],
+      "rhs": [
+        0
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0478",
+      "n": 2,
+      "matrix": [
+        [
+          -16,
+          0
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "power-of-two-mass-and-bound",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0479",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        1,
+        -1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0480",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        -1,
+        1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0481",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        1,
+        -1,
+        1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0482",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        1,
+        1,
+        -1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0483",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        1,
+        1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0484",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        1,
+        1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0485",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        1,
+        1,
+        1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0486",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        1,
+        1,
+        1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0487",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        1,
+        0
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0488",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        0,
+        1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0489",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        1,
+        0,
+        1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0490",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        1,
+        1,
+        0
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0491",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        1,
+        -1
+      ],
+      "label": "impossible-after-arithmetic",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0492",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        -1,
+        1
+      ],
+      "label": "impossible-before-arithmetic",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0493",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          2,
+          -1
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        -1,
+        -1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0494",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          -1,
+          2,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1,
+        -1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0495",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          2,
+          -1
+        ],
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          -1,
+          2,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1,
+        -1,
+        -1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0496",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          2,
+          -1
+        ],
+        [
+          -1,
+          2,
+          -1
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        -1,
+        -1,
+        -1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0497",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          2,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        -1,
+        1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0498",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          2,
+          -1
+        ]
+      ],
+      "rhs": [
+        1,
+        -1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0499",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          2,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          2,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1,
+        1,
+        -1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0500",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          2,
+          -1
+        ],
+        [
+          -1,
+          2,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        -1,
+        -1,
+        1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0501",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          2,
+          -1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        -1,
+        0
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0502",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          -1,
+          2,
+          -1
+        ]
+      ],
+      "rhs": [
+        0,
+        -1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0503",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          2,
+          -1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          -1,
+          2,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1,
+        0,
+        -1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0504",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          2,
+          -1
+        ],
+        [
+          -1,
+          2,
+          -1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        -1,
+        -1,
+        0
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0505",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          2,
+          -1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        -1,
+        -1
+      ],
+      "label": "impossible-after-arithmetic",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0506",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          -1,
+          2,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1,
+        -1
+      ],
+      "label": "impossible-before-arithmetic",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0507",
+      "n": 3,
+      "matrix": [
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        1,
+        -1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0508",
+      "n": 3,
+      "matrix": [
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        -1,
+        1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0509",
+      "n": 3,
+      "matrix": [
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        1,
+        -1,
+        1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0510",
+      "n": 3,
+      "matrix": [
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        1,
+        1,
+        -1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0511",
+      "n": 3,
+      "matrix": [
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        1,
+        1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0512",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        1,
+        1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0513",
+      "n": 3,
+      "matrix": [
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        1,
+        1,
+        1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0514",
+      "n": 3,
+      "matrix": [
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        1,
+        1,
+        1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0515",
+      "n": 3,
+      "matrix": [
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        1,
+        0
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0516",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        0,
+        1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0517",
+      "n": 3,
+      "matrix": [
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        1,
+        0,
+        1
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0518",
+      "n": 3,
+      "matrix": [
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        1,
+        1,
+        0
+      ],
+      "label": "interleaved-mixed-rows",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0519",
+      "n": 3,
+      "matrix": [
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        1,
+        -1
+      ],
+      "label": "impossible-after-arithmetic",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0520",
+      "n": 3,
+      "matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        -1,
+        1
+      ],
+      "label": "impossible-before-arithmetic",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0521",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        0,
+        -1,
+        1
+      ],
+      "label": "contradictory-beside-arithmetic",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0522",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        2,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        -1
+      ],
+      "label": "all-eight-ternary-clauses",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0523",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        -1
+      ],
+      "label": "seven-ternary-clauses",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0524",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        2,
+        1,
+        0,
+        1,
+        0,
+        0,
+        -1
+      ],
+      "label": "seven-ternary-clauses",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0525",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        2,
+        1,
+        0,
+        1,
+        0,
+        0,
+        -1
+      ],
+      "label": "seven-ternary-clauses",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0526",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        -1
+      ],
+      "label": "seven-ternary-clauses",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0527",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        -1
+      ],
+      "label": "seven-ternary-clauses",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0528",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          -1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        2,
+        1,
+        1,
+        0,
+        1,
+        0,
+        -1
+      ],
+      "label": "seven-ternary-clauses",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0529",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        2,
+        1,
+        1,
+        0,
+        1,
+        0,
+        -1
+      ],
+      "label": "seven-ternary-clauses",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0530",
+      "n": 3,
+      "matrix": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        2,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "label": "seven-ternary-clauses",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0531",
+      "n": 4,
+      "matrix": [
+        [
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "long-prefix-clause",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0532",
+      "n": 4,
+      "matrix": [
+        [
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "rhs": [
+        -1,
+        1
+      ],
+      "label": "long-clause-before-arithmetic",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0533",
+      "n": 4,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        1,
+        -1
+      ],
+      "label": "long-clause-after-arithmetic",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0534",
+      "n": 4,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "rhs": [
+        3,
+        1
+      ],
+      "label": "long-clause-before-arithmetic",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0535",
+      "n": 4,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        1,
+        3
+      ],
+      "label": "long-clause-after-arithmetic",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0536",
+      "n": 4,
+      "matrix": [
+        [
+          1,
+          -1,
+          1,
+          -1
+        ]
+      ],
+      "rhs": [
+        1
+      ],
+      "label": "long-prefix-clause",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0537",
+      "n": 4,
+      "matrix": [
+        [
+          1,
+          -1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "rhs": [
+        1,
+        1
+      ],
+      "label": "long-clause-before-arithmetic",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0538",
+      "n": 4,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          -1,
+          1,
+          -1
+        ]
+      ],
+      "rhs": [
+        1,
+        1
+      ],
+      "label": "long-clause-after-arithmetic",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0539",
+      "n": 5,
+      "matrix": [
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "long-prefix-clause",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0540",
+      "n": 5,
+      "matrix": [
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        -1,
+        1
+      ],
+      "label": "long-clause-before-arithmetic",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0541",
+      "n": 5,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        1,
+        -1
+      ],
+      "label": "long-clause-after-arithmetic",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0542",
+      "n": 5,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        4,
+        1
+      ],
+      "label": "long-clause-before-arithmetic",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0543",
+      "n": 5,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        1,
+        4
+      ],
+      "label": "long-clause-after-arithmetic",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0544",
+      "n": 5,
+      "matrix": [
+        [
+          1,
+          -1,
+          1,
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "long-prefix-clause",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0545",
+      "n": 5,
+      "matrix": [
+        [
+          1,
+          -1,
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        2,
+        1
+      ],
+      "label": "long-clause-before-arithmetic",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0546",
+      "n": 5,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          1,
+          -1,
+          1
+        ]
+      ],
+      "rhs": [
+        1,
+        2
+      ],
+      "label": "long-clause-after-arithmetic",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0547",
+      "n": 6,
+      "matrix": [
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "long-prefix-clause",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0548",
+      "n": 6,
+      "matrix": [
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        -1,
+        1
+      ],
+      "label": "long-clause-before-arithmetic",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0549",
+      "n": 6,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "rhs": [
+        1,
+        -1
+      ],
+      "label": "long-clause-after-arithmetic",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0550",
+      "n": 6,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        5,
+        1
+      ],
+      "label": "long-clause-before-arithmetic",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0551",
+      "n": 6,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rhs": [
+        1,
+        5
+      ],
+      "label": "long-clause-after-arithmetic",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0552",
+      "n": 6,
+      "matrix": [
+        [
+          1,
+          -1,
+          1,
+          -1,
+          1,
+          -1
+        ]
+      ],
+      "rhs": [
+        2
+      ],
+      "label": "long-prefix-clause",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0553",
+      "n": 6,
+      "matrix": [
+        [
+          1,
+          -1,
+          1,
+          -1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "rhs": [
+        2,
+        1
+      ],
+      "label": "long-clause-before-arithmetic",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0554",
+      "n": 6,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          1,
+          -1,
+          1,
+          -1
+        ]
+      ],
+      "rhs": [
+        1,
+        2
+      ],
+      "label": "long-clause-after-arithmetic",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0555",
+      "n": 1,
+      "matrix": [
+        [
+          18446744073709551616
+        ]
+      ],
+      "rhs": [
+        18446744073709551615
+      ],
+      "label": "wide-positive-coefficient",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0556",
+      "n": 1,
+      "matrix": [
+        [
+          -18446744073709551616
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "wide-negative-coefficient",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0557",
+      "n": 1,
+      "matrix": [
+        [
+          170141183460469231731687303715884105728
+        ]
+      ],
+      "rhs": [
+        170141183460469231731687303715884105727
+      ],
+      "label": "wide-positive-coefficient",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0558",
+      "n": 1,
+      "matrix": [
+        [
+          -170141183460469231731687303715884105728
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "wide-negative-coefficient",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0559",
+      "n": 1,
+      "matrix": [
+        [
+          340282366920938463463374607431768211456
+        ]
+      ],
+      "rhs": [
+        340282366920938463463374607431768211455
+      ],
+      "label": "wide-positive-coefficient",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0560",
+      "n": 1,
+      "matrix": [
+        [
+          -340282366920938463463374607431768211456
+        ]
+      ],
+      "rhs": [
+        -1
+      ],
+      "label": "wide-negative-coefficient",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0561",
+      "n": 2,
+      "matrix": [
+        [
+          170141183460469231731687303715884105728,
+          -85070591730234615865843651857942052864
+        ]
+      ],
+      "rhs": [
+        42535295865117307932921825928971026432
+      ],
+      "label": "wide-signed-sum",
+      "scope": "auto"
+    },
+    {
+      "id": "ilp/0562",
+      "n": 170141183460469231731687303715884105727,
+      "matrix": [],
+      "rhs": [],
+      "label": "huge-header-no-enumeration",
+      "scope": "cost"
+    },
+    {
+      "id": "ilp/0563",
+      "n": 340282366920938463463374607431768211454,
+      "matrix": [],
+      "rhs": [],
+      "label": "huge-header-no-enumeration",
+      "scope": "cost"
+    },
+    {
+      "id": "ilp/0564",
+      "n": 340282366920938463463374607431768211455,
+      "matrix": [],
+      "rhs": [],
+      "label": "huge-header-no-enumeration",
+      "scope": "cost"
+    }
+  ]
+}

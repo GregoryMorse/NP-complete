@@ -1,0 +1,201 @@
+{
+  "successful": true,
+  "lean_admission": false,
+  "canonical_admission": false,
+  "scope": "Written arbitrary-weight coordinate frontier with independent finite premises and codec replay. Unit counts are exact; large normalized rank/unrank is sampled in Python.",
+  "circle": {
+    "start_subsets": 128,
+    "permutations": 5040,
+    "triples": 35,
+    "incidence_per_triple": 1008
+  },
+  "bounded_weights": {
+    "6": {
+      "profiles": 1716,
+      "target_worlds": 109824,
+      "largest_raw_count": 20
+    },
+    "7": {
+      "profiles": 3432,
+      "target_worlds": 439296,
+      "largest_raw_count": 30
+    }
+  },
+  "unit_counts": [
+    {
+      "n": 0,
+      "raw": 1,
+      "normalized": 1
+    },
+    {
+      "n": 1,
+      "raw": 0,
+      "normalized": 0
+    },
+    {
+      "n": 2,
+      "raw": 2,
+      "normalized": 1
+    },
+    {
+      "n": 3,
+      "raw": 0,
+      "normalized": 0
+    },
+    {
+      "n": 4,
+      "raw": 6,
+      "normalized": 3
+    },
+    {
+      "n": 5,
+      "raw": 0,
+      "normalized": 0
+    },
+    {
+      "n": 6,
+      "raw": 20,
+      "normalized": 10
+    },
+    {
+      "n": 7,
+      "raw": 0,
+      "normalized": 0
+    },
+    {
+      "n": 8,
+      "raw": 70,
+      "normalized": 35
+    },
+    {
+      "n": 9,
+      "raw": 0,
+      "normalized": 0
+    },
+    {
+      "n": 10,
+      "raw": 252,
+      "normalized": 126
+    },
+    {
+      "n": 11,
+      "raw": 0,
+      "normalized": 0
+    },
+    {
+      "n": 12,
+      "raw": 924,
+      "normalized": 462
+    },
+    {
+      "n": 13,
+      "raw": 0,
+      "normalized": 0
+    },
+    {
+      "n": 14,
+      "raw": 3432,
+      "normalized": 1716
+    },
+    {
+      "n": 15,
+      "raw": 0,
+      "normalized": 0
+    },
+    {
+      "n": 16,
+      "raw": 12870,
+      "normalized": 6435
+    },
+    {
+      "n": 17,
+      "raw": 0,
+      "normalized": 0
+    },
+    {
+      "n": 18,
+      "raw": 48620,
+      "normalized": 24310
+    },
+    {
+      "n": 19,
+      "raw": 0,
+      "normalized": 0
+    },
+    {
+      "n": 20,
+      "raw": 184756,
+      "normalized": 92378
+    },
+    {
+      "n": 21,
+      "raw": 0,
+      "normalized": 0
+    },
+    {
+      "n": 22,
+      "raw": 705432,
+      "normalized": 352716
+    },
+    {
+      "n": 23,
+      "raw": 0,
+      "normalized": 0
+    },
+    {
+      "n": 24,
+      "raw": 2704156,
+      "normalized": 1352078
+    },
+    {
+      "n": 25,
+      "raw": 0,
+      "normalized": 0
+    },
+    {
+      "n": 26,
+      "raw": 10400600,
+      "normalized": 5200300
+    },
+    {
+      "n": 27,
+      "raw": 0,
+      "normalized": 0
+    },
+    {
+      "n": 28,
+      "raw": 40116600,
+      "normalized": 20058300
+    },
+    {
+      "n": 29,
+      "raw": 0,
+      "normalized": 0
+    },
+    {
+      "n": 30,
+      "raw": 155117520,
+      "normalized": 77558760
+    }
+  ],
+  "codecs": {
+    "small_words": 8191,
+    "raw_witnesses": 3432,
+    "raw_worlds": 16384,
+    "raw_factor": 429,
+    "normalized_witnesses": 77558760,
+    "normalized_factor": 9694845,
+    "normalized_sampled_inverse_pairs": 2080
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 150000000
+  },
+  "peak_job_commit_bytes": 37793792,
+  "elapsed_seconds": 0.6196237999829464,
+  "sha256": {
+    "np/research/partition_tags/frontier_check.py": "731b07c70cb5121aad12a22e5de897dc7f3bab5538faeaf086eb37acde8e540d",
+    "np/research/partition_tags/FIELD_FRONTIER.md": "bbb6d831f04e33a5ab110e092f1cda86b66a6a4dd2cf1e6548b03e763ec1faf5",
+    "np/research/partition_tags/payload_certificate.py": "77ae5104fa2c9f21b91e779e4319a559e19a66caaeb41ac6c8f4555eccae9760"
+  }
+}

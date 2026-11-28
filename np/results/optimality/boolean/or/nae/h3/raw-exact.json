@@ -1,0 +1,31 @@
+{
+  "certificate": {
+    "schema_version": 1,
+    "kind": "nae_symmetry_obstruction_v1",
+    "rule": "even_normalized_fibers",
+    "specification": {
+      "boundary": 3,
+      "auxiliary": 3,
+      "width": 3,
+      "relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "contract": "exact",
+      "factor": 1,
+      "family": "nae",
+      "reference_mode": "free"
+    },
+    "specification_sha256": "d730032cf7727eca8fa9e5adef50a3243cc0d7159c05ce897c5e0b405ca3d14f",
+    "witness_boundary": 0,
+    "independently_proven": true,
+    "global_reduction_optimality": false,
+    "scope": "All unanchored signed NAE formulas under this decoder; same obstruction for every number of additional private variables."
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "successful": true,
+  "canonical_admission": false,
+  "source_sha256": "494e3c6bde7740ca75c0732fdb7245bae819d8a86fc343929bd337e2cd4bd967",
+  "canonical_parent_sha256": "8769b881ce8a57eb7b53262e2e637a70d53c4603ae7ad10f062969795bde20c8",
+  "dependencies_sha256": {
+    "np/research/partition_tags/UnsignedFields.lean": "34a5b297e943170491cfa3674579163e48d341c052b7129d9b9f40259224a330",
+    "np/research/partition_tags/SumNormalize.lean": "494e3c6bde7740ca75c0732fdb7245bae819d8a86fc343929bd337e2cd4bd967",
+    "np/research/partition_tags/SumResolve.lean": "12c18c872eb6acccfffa2e814d633def477b350669f5aebd08db8fdab31ec844",
+    "np/research/partition_tags/PartitionPacked.lean": "e8a967afe9aab32bf156abb224804861a477fa002e7b5e818a1555075d18be86",
+    "np/formal/verification.json": "8769b881ce8a57eb7b53262e2e637a70d53c4603ae7ad10f062969795bde20c8",
+    "np/formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "audited_declarations": {
+    "NPFormal.SumNormalize.itemData": [],
+    "NPFormal.SumNormalize.newTarget": [],
+    "NPFormal.SumNormalize.output": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SumNormalize.semantics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SumNormalize.witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SumNormalize.reduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SumNormalize.count_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SumNormalize.target_le": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.SumNormalize.fields_minimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SumNormalize.field_dominance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SumNormalize.payload": [],
+    "NPFormal.SumNormalize.payload_dominance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SumNormalize.parameters": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SumNormalize.empty_fields": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SumNormalize.minimum_payload": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.SumNormalize.empty_payload_optimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SumNormalize.item_field_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SumNormalize.idempotent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axiom_log": "'NPFormal.SumNormalize.itemData' does not depend on any axioms\n'NPFormal.SumNormalize.newTarget' does not depend on any axioms\n'NPFormal.SumNormalize.output' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.SumNormalize.semantics' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.SumNormalize.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.SumNormalize.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.SumNormalize.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.SumNormalize.target_le' depends on axioms: [propext, Quot.sound]\n'NPFormal.SumNormalize.fields_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.SumNormalize.field_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.SumNormalize.payload' does not depend on any axioms\n'NPFormal.SumNormalize.payload_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.SumNormalize.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.SumNormalize.empty_fields' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.SumNormalize.minimum_payload' depends on axioms: [propext, Quot.sound]\n'NPFormal.SumNormalize.empty_payload_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.SumNormalize.item_field_formula' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.SumNormalize.idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1100000000
+  },
+  "peak_job_commit_bytes": 886992896,
+  "elapsed_seconds": 2.911927299981471,
+  "scope": "Generic unsigned common-field minima and witness/count-preserving Subset Sum header/empty-target normalization, complete parameters and payload dominance. No unrestricted whole-reduction optimum follows.",
+  "historical": true,
+  "historical_reason": "Superseded by the canonical NPFormal module; this staged receipt adds no current coverage."
+}

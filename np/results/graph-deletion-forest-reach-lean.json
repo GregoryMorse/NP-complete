@@ -1,0 +1,2311 @@
+{
+  "successful": true,
+  "audited_declarations": {
+    "NPFormal.DeletionForestMerge.Connected": [],
+    "NPFormal.DeletionForestMerge.connection": [],
+    "NPFormal.DeletionForestMerge.Merge": [],
+    "NPFormal.DeletionForestMerge.merge_equivalence": [],
+    "NPFormal.DeletionForestMerge.Insert": [],
+    "NPFormal.DeletionForestMerge.insert_undirected": [],
+    "NPFormal.DeletionForestMerge.insert_connection": [],
+    "NPFormal.DeletionForestMerge.insertIf": [],
+    "NPFormal.DeletionForestMerge.update": [],
+    "NPFormal.DeletionForestMerge.update_truth": [
+      "propext"
+    ],
+    "NPFormal.DeletionForestMerge.insert_if_undirected": [],
+    "NPFormal.DeletionForestMerge.merge_detects": [],
+    "NPFormal.DeletionForestValidity.Endpoints": [],
+    "NPFormal.DeletionForestValidity.eraseEdge": [],
+    "NPFormal.DeletionForestValidity.flip": [],
+    "NPFormal.DeletionForestValidity.erase_flip": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestValidity.erase_symm": [],
+    "NPFormal.DeletionForestValidity.Forest": [],
+    "NPFormal.DeletionForestValidity.connected_mono": [],
+    "NPFormal.DeletionForestValidity.erase_new": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestValidity.endpoints_separate": [],
+    "NPFormal.DeletionForestValidity.commute_erase": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestValidity.insert_forest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestValidity.Active": [],
+    "NPFormal.DeletionForestValidity.active_truth": [
+      "propext"
+    ],
+    "NPFormal.DeletionForestValidity.residual": [],
+    "NPFormal.DeletionForestValidity.residual_cons": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestValidity.Ordered": [],
+    "NPFormal.DeletionForestValidity.later_distinct": [],
+    "NPFormal.DeletionForestValidity.scan": [],
+    "NPFormal.DeletionForestValidity.scan_forest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestValidity.initial": [],
+    "NPFormal.DeletionForestValidity.Live": [],
+    "NPFormal.DeletionForestValidity.residual_live": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestValidity.valid_initial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestCircuit.crossing": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestCircuit.updateCell": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestCircuit.fillUpdate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestCircuit.update_symmetric": [
+      "propext"
+    ],
+    "NPFormal.DeletionForestCircuit.phase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestCircuit.guardRows": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestCircuit.block": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestCircuit.block_keeps": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestCircuit.block_valid": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestCircuit.Step": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestCircuit.use": [],
+    "NPFormal.DeletionForestCircuit.insert": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestCircuit.after_symmetric": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestCircuit.finish": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestCircuit.finish_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestCircuit.empty": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestCircuit.empty_values": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestCircuit.empty_symmetric": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestCircuit.reach": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestCircuit.reach_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestReach.state": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestReach.Source": [],
+    "NPFormal.DeletionForestReach.valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestReach.output": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestReach.witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestShape.crossing_growth": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestShape.cell_growth": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestShape.fill_growth": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestShape.block_tape": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestShape.guard_sizes": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestShape.edgeTape": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestShape.edge_tape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestShape.guards": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestShape.guards_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestShape.tape_permuted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestShape.width_perm": [
+      "propext"
+    ],
+    "NPFormal.DeletionForestShape.parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestShape.gate_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionForestShape.width_preserved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "replay": {
+    "profiles": 100,
+    "registered_profiles": 41,
+    "round_trips": 888,
+    "complete_raw_censuses": 100,
+    "complete_target_censuses": 33,
+    "checks": [
+      {
+        "fixture": "small_0_0",
+        "n": 0,
+        "edges": 0,
+        "bound": 0,
+        "mode": "direct",
+        "narrow": false,
+        "parameters": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "gates": 0,
+        "guards": [],
+        "count": 1,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_1_0",
+        "n": 1,
+        "edges": 0,
+        "bound": 0,
+        "mode": "direct",
+        "narrow": false,
+        "parameters": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "gates": 0,
+        "guards": [],
+        "count": 1,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_2_0",
+        "n": 2,
+        "edges": 0,
+        "bound": 0,
+        "mode": "direct",
+        "narrow": false,
+        "parameters": [
+          3,
+          3,
+          3,
+          1
+        ],
+        "gates": 0,
+        "guards": [],
+        "count": 1,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_2_1",
+        "n": 2,
+        "edges": 1,
+        "bound": 1,
+        "mode": "unary",
+        "narrow": true,
+        "parameters": [
+          4,
+          5,
+          10,
+          3
+        ],
+        "gates": 1,
+        "guards": [],
+        "count": 3,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_3_0",
+        "n": 3,
+        "edges": 0,
+        "bound": 0,
+        "mode": "direct",
+        "narrow": false,
+        "parameters": [
+          4,
+          4,
+          4,
+          1
+        ],
+        "gates": 0,
+        "guards": [],
+        "count": 1,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_3_1",
+        "n": 3,
+        "edges": 1,
+        "bound": 1,
+        "mode": "unary",
+        "narrow": true,
+        "parameters": [
+          6,
+          9,
+          19,
+          3
+        ],
+        "gates": 1,
+        "guards": [],
+        "count": 4,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_3_2",
+        "n": 3,
+        "edges": 1,
+        "bound": 2,
+        "mode": "binary",
+        "narrow": false,
+        "parameters": [
+          10,
+          23,
+          60,
+          3
+        ],
+        "gates": 1,
+        "guards": [],
+        "count": 7,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_3_3",
+        "n": 3,
+        "edges": 2,
+        "bound": 3,
+        "mode": "direct",
+        "narrow": true,
+        "parameters": [
+          7,
+          10,
+          22,
+          3
+        ],
+        "gates": 3,
+        "guards": [],
+        "count": 8,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_3_4",
+        "n": 3,
+        "edges": 1,
+        "bound": 0,
+        "mode": "unary",
+        "narrow": false,
+        "parameters": [
+          5,
+          7,
+          11,
+          3
+        ],
+        "gates": 1,
+        "guards": [],
+        "count": 1,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_3_5",
+        "n": 3,
+        "edges": 2,
+        "bound": 1,
+        "mode": "binary",
+        "narrow": true,
+        "parameters": [
+          12,
+          29,
+          73,
+          3
+        ],
+        "gates": 3,
+        "guards": [],
+        "count": 4,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_3_6",
+        "n": 3,
+        "edges": 2,
+        "bound": 2,
+        "mode": "direct",
+        "narrow": false,
+        "parameters": [
+          7,
+          11,
+          25,
+          3
+        ],
+        "gates": 3,
+        "guards": [],
+        "count": 7,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_3_7",
+        "n": 3,
+        "edges": 3,
+        "bound": 3,
+        "mode": "unary",
+        "narrow": true,
+        "parameters": [
+          17,
+          41,
+          94,
+          3
+        ],
+        "gates": 13,
+        "guards": [
+          2
+        ],
+        "count": 7,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "small_4_0",
+        "n": 4,
+        "edges": 0,
+        "bound": 0,
+        "mode": "direct",
+        "narrow": false,
+        "parameters": [
+          5,
+          5,
+          5,
+          1
+        ],
+        "gates": 0,
+        "guards": [],
+        "count": 1,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_1",
+        "n": 4,
+        "edges": 1,
+        "bound": 1,
+        "mode": "unary",
+        "narrow": true,
+        "parameters": [
+          8,
+          13,
+          28,
+          3
+        ],
+        "gates": 1,
+        "guards": [],
+        "count": 5,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_2",
+        "n": 4,
+        "edges": 1,
+        "bound": 2,
+        "mode": "binary",
+        "narrow": false,
+        "parameters": [
+          17,
+          44,
+          113,
+          3
+        ],
+        "gates": 1,
+        "guards": [],
+        "count": 11,
+        "complete_target": false,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_3",
+        "n": 4,
+        "edges": 2,
+        "bound": 3,
+        "mode": "direct",
+        "narrow": true,
+        "parameters": [
+          9,
+          14,
+          32,
+          3
+        ],
+        "gates": 3,
+        "guards": [],
+        "count": 15,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_4",
+        "n": 4,
+        "edges": 1,
+        "bound": 4,
+        "mode": "unary",
+        "narrow": false,
+        "parameters": [
+          6,
+          4,
+          8,
+          3
+        ],
+        "gates": 1,
+        "guards": [],
+        "count": 16,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_5",
+        "n": 4,
+        "edges": 2,
+        "bound": 0,
+        "mode": "binary",
+        "narrow": true,
+        "parameters": [
+          19,
+          51,
+          127,
+          3
+        ],
+        "gates": 3,
+        "guards": [],
+        "count": 1,
+        "complete_target": false,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_6",
+        "n": 4,
+        "edges": 2,
+        "bound": 1,
+        "mode": "direct",
+        "narrow": false,
+        "parameters": [
+          8,
+          16,
+          34,
+          3
+        ],
+        "gates": 3,
+        "guards": [],
+        "count": 5,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_7",
+        "n": 4,
+        "edges": 3,
+        "bound": 2,
+        "mode": "unary",
+        "narrow": true,
+        "parameters": [
+          16,
+          36,
+          82,
+          3
+        ],
+        "gates": 6,
+        "guards": [],
+        "count": 11,
+        "complete_target": false,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_8",
+        "n": 4,
+        "edges": 1,
+        "bound": 3,
+        "mode": "binary",
+        "narrow": false,
+        "parameters": [
+          17,
+          43,
+          111,
+          3
+        ],
+        "gates": 1,
+        "guards": [],
+        "count": 15,
+        "complete_target": false,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_9",
+        "n": 4,
+        "edges": 2,
+        "bound": 4,
+        "mode": "direct",
+        "narrow": true,
+        "parameters": [
+          8,
+          10,
+          22,
+          3
+        ],
+        "gates": 3,
+        "guards": [],
+        "count": 16,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_10",
+        "n": 4,
+        "edges": 2,
+        "bound": 0,
+        "mode": "unary",
+        "narrow": false,
+        "parameters": [
+          8,
+          14,
+          26,
+          3
+        ],
+        "gates": 3,
+        "guards": [],
+        "count": 1,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_11",
+        "n": 4,
+        "edges": 3,
+        "bound": 1,
+        "mode": "binary",
+        "narrow": true,
+        "parameters": [
+          29,
+          81,
+          198,
+          3
+        ],
+        "gates": 13,
+        "guards": [
+          2
+        ],
+        "count": 3,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "small_4_12",
+        "n": 4,
+        "edges": 2,
+        "bound": 2,
+        "mode": "direct",
+        "narrow": false,
+        "parameters": [
+          7,
+          11,
+          27,
+          3
+        ],
+        "gates": 2,
+        "guards": [],
+        "count": 11,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_13",
+        "n": 4,
+        "edges": 3,
+        "bound": 3,
+        "mode": "unary",
+        "narrow": true,
+        "parameters": [
+          17,
+          38,
+          87,
+          3
+        ],
+        "gates": 6,
+        "guards": [],
+        "count": 15,
+        "complete_target": false,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_14",
+        "n": 4,
+        "edges": 3,
+        "bound": 4,
+        "mode": "binary",
+        "narrow": false,
+        "parameters": [
+          11,
+          19,
+          43,
+          3
+        ],
+        "gates": 6,
+        "guards": [],
+        "count": 16,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_15",
+        "n": 4,
+        "edges": 4,
+        "bound": 0,
+        "mode": "direct",
+        "narrow": true,
+        "parameters": [
+          34,
+          93,
+          210,
+          3
+        ],
+        "gates": 29,
+        "guards": [
+          2
+        ],
+        "count": 0,
+        "complete_target": false,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_16",
+        "n": 4,
+        "edges": 1,
+        "bound": 1,
+        "mode": "unary",
+        "narrow": false,
+        "parameters": [
+          8,
+          13,
+          28,
+          3
+        ],
+        "gates": 1,
+        "guards": [],
+        "count": 5,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_17",
+        "n": 4,
+        "edges": 2,
+        "bound": 2,
+        "mode": "binary",
+        "narrow": true,
+        "parameters": [
+          19,
+          50,
+          127,
+          3
+        ],
+        "gates": 3,
+        "guards": [],
+        "count": 11,
+        "complete_target": false,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_18",
+        "n": 4,
+        "edges": 2,
+        "bound": 3,
+        "mode": "direct",
+        "narrow": false,
+        "parameters": [
+          7,
+          8,
+          19,
+          4
+        ],
+        "gates": 2,
+        "guards": [],
+        "count": 15,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_19",
+        "n": 4,
+        "edges": 3,
+        "bound": 4,
+        "mode": "unary",
+        "narrow": true,
+        "parameters": [
+          11,
+          19,
+          43,
+          3
+        ],
+        "gates": 6,
+        "guards": [],
+        "count": 16,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_20",
+        "n": 4,
+        "edges": 2,
+        "bound": 0,
+        "mode": "binary",
+        "narrow": false,
+        "parameters": [
+          19,
+          51,
+          127,
+          3
+        ],
+        "gates": 3,
+        "guards": [],
+        "count": 1,
+        "complete_target": false,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_21",
+        "n": 4,
+        "edges": 3,
+        "bound": 1,
+        "mode": "direct",
+        "narrow": true,
+        "parameters": [
+          18,
+          47,
+          106,
+          3
+        ],
+        "gates": 13,
+        "guards": [
+          2
+        ],
+        "count": 3,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "small_4_22",
+        "n": 4,
+        "edges": 3,
+        "bound": 2,
+        "mode": "unary",
+        "narrow": false,
+        "parameters": [
+          16,
+          36,
+          82,
+          3
+        ],
+        "gates": 6,
+        "guards": [],
+        "count": 11,
+        "complete_target": false,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_23",
+        "n": 4,
+        "edges": 4,
+        "bound": 3,
+        "mode": "binary",
+        "narrow": true,
+        "parameters": [
+          45,
+          128,
+          309,
+          3
+        ],
+        "gates": 29,
+        "guards": [
+          2
+        ],
+        "count": 13,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "small_4_24",
+        "n": 4,
+        "edges": 2,
+        "bound": 4,
+        "mode": "direct",
+        "narrow": false,
+        "parameters": [
+          8,
+          10,
+          22,
+          3
+        ],
+        "gates": 3,
+        "guards": [],
+        "count": 16,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_25",
+        "n": 4,
+        "edges": 3,
+        "bound": 0,
+        "mode": "unary",
+        "narrow": true,
+        "parameters": [
+          11,
+          23,
+          47,
+          3
+        ],
+        "gates": 6,
+        "guards": [],
+        "count": 1,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_26",
+        "n": 4,
+        "edges": 3,
+        "bound": 1,
+        "mode": "binary",
+        "narrow": false,
+        "parameters": [
+          22,
+          59,
+          147,
+          3
+        ],
+        "gates": 6,
+        "guards": [],
+        "count": 5,
+        "complete_target": false,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_27",
+        "n": 4,
+        "edges": 4,
+        "bound": 2,
+        "mode": "direct",
+        "narrow": true,
+        "parameters": [
+          21,
+          54,
+          127,
+          3
+        ],
+        "gates": 16,
+        "guards": [
+          2
+        ],
+        "count": 9,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "small_4_28",
+        "n": 4,
+        "edges": 3,
+        "bound": 3,
+        "mode": "unary",
+        "narrow": false,
+        "parameters": [
+          18,
+          41,
+          94,
+          3
+        ],
+        "gates": 7,
+        "guards": [],
+        "count": 15,
+        "complete_target": false,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_29",
+        "n": 4,
+        "edges": 4,
+        "bound": 4,
+        "mode": "binary",
+        "narrow": true,
+        "parameters": [
+          32,
+          83,
+          192,
+          3
+        ],
+        "gates": 27,
+        "guards": [
+          2
+        ],
+        "count": 14,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "small_4_30",
+        "n": 4,
+        "edges": 4,
+        "bound": 0,
+        "mode": "direct",
+        "narrow": false,
+        "parameters": [
+          34,
+          93,
+          210,
+          3
+        ],
+        "gates": 29,
+        "guards": [
+          2
+        ],
+        "count": 0,
+        "complete_target": false,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_31",
+        "n": 4,
+        "edges": 5,
+        "bound": 1,
+        "mode": "unary",
+        "narrow": true,
+        "parameters": [
+          59,
+          168,
+          389,
+          3
+        ],
+        "gates": 52,
+        "guards": [
+          2,
+          2
+        ],
+        "count": 2,
+        "complete_target": false,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_32",
+        "n": 4,
+        "edges": 1,
+        "bound": 2,
+        "mode": "binary",
+        "narrow": false,
+        "parameters": [
+          17,
+          44,
+          113,
+          3
+        ],
+        "gates": 1,
+        "guards": [],
+        "count": 11,
+        "complete_target": false,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_33",
+        "n": 4,
+        "edges": 2,
+        "bound": 3,
+        "mode": "direct",
+        "narrow": true,
+        "parameters": [
+          8,
+          11,
+          25,
+          3
+        ],
+        "gates": 2,
+        "guards": [],
+        "count": 15,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_34",
+        "n": 4,
+        "edges": 2,
+        "bound": 4,
+        "mode": "unary",
+        "narrow": false,
+        "parameters": [
+          8,
+          10,
+          22,
+          3
+        ],
+        "gates": 3,
+        "guards": [],
+        "count": 16,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_35",
+        "n": 4,
+        "edges": 3,
+        "bound": 0,
+        "mode": "binary",
+        "narrow": true,
+        "parameters": [
+          22,
+          60,
+          148,
+          3
+        ],
+        "gates": 6,
+        "guards": [],
+        "count": 1,
+        "complete_target": false,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_36",
+        "n": 4,
+        "edges": 2,
+        "bound": 1,
+        "mode": "direct",
+        "narrow": false,
+        "parameters": [
+          8,
+          16,
+          34,
+          3
+        ],
+        "gates": 3,
+        "guards": [],
+        "count": 5,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_37",
+        "n": 4,
+        "edges": 3,
+        "bound": 2,
+        "mode": "unary",
+        "narrow": true,
+        "parameters": [
+          16,
+          36,
+          82,
+          3
+        ],
+        "gates": 6,
+        "guards": [],
+        "count": 11,
+        "complete_target": false,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_38",
+        "n": 4,
+        "edges": 3,
+        "bound": 3,
+        "mode": "binary",
+        "narrow": false,
+        "parameters": [
+          29,
+          80,
+          197,
+          3
+        ],
+        "gates": 13,
+        "guards": [
+          2
+        ],
+        "count": 13,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "small_4_39",
+        "n": 4,
+        "edges": 4,
+        "bound": 4,
+        "mode": "direct",
+        "narrow": true,
+        "parameters": [
+          34,
+          89,
+          206,
+          3
+        ],
+        "gates": 29,
+        "guards": [
+          2
+        ],
+        "count": 14,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "small_4_40",
+        "n": 4,
+        "edges": 2,
+        "bound": 0,
+        "mode": "unary",
+        "narrow": false,
+        "parameters": [
+          8,
+          14,
+          26,
+          3
+        ],
+        "gates": 3,
+        "guards": [],
+        "count": 1,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_41",
+        "n": 4,
+        "edges": 3,
+        "bound": 1,
+        "mode": "binary",
+        "narrow": true,
+        "parameters": [
+          22,
+          59,
+          147,
+          3
+        ],
+        "gates": 6,
+        "guards": [],
+        "count": 5,
+        "complete_target": false,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_42",
+        "n": 4,
+        "edges": 3,
+        "bound": 2,
+        "mode": "direct",
+        "narrow": false,
+        "parameters": [
+          11,
+          23,
+          55,
+          3
+        ],
+        "gates": 6,
+        "guards": [],
+        "count": 11,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_43",
+        "n": 4,
+        "edges": 4,
+        "bound": 3,
+        "mode": "unary",
+        "narrow": true,
+        "parameters": [
+          27,
+          69,
+          159,
+          3
+        ],
+        "gates": 16,
+        "guards": [
+          2
+        ],
+        "count": 13,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "small_4_44",
+        "n": 4,
+        "edges": 3,
+        "bound": 4,
+        "mode": "binary",
+        "narrow": false,
+        "parameters": [
+          12,
+          22,
+          50,
+          3
+        ],
+        "gates": 7,
+        "guards": [],
+        "count": 16,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_45",
+        "n": 4,
+        "edges": 4,
+        "bound": 0,
+        "mode": "direct",
+        "narrow": true,
+        "parameters": [
+          34,
+          93,
+          210,
+          3
+        ],
+        "gates": 29,
+        "guards": [
+          2
+        ],
+        "count": 0,
+        "complete_target": false,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_46",
+        "n": 4,
+        "edges": 4,
+        "bound": 1,
+        "mode": "unary",
+        "narrow": false,
+        "parameters": [
+          34,
+          92,
+          212,
+          3
+        ],
+        "gates": 27,
+        "guards": [
+          2
+        ],
+        "count": 3,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "small_4_47",
+        "n": 4,
+        "edges": 5,
+        "bound": 2,
+        "mode": "binary",
+        "narrow": true,
+        "parameters": [
+          68,
+          199,
+          474,
+          3
+        ],
+        "gates": 52,
+        "guards": [
+          2,
+          2
+        ],
+        "count": 8,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "small_4_48",
+        "n": 4,
+        "edges": 2,
+        "bound": 3,
+        "mode": "direct",
+        "narrow": false,
+        "parameters": [
+          8,
+          11,
+          26,
+          4
+        ],
+        "gates": 3,
+        "guards": [],
+        "count": 15,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_49",
+        "n": 4,
+        "edges": 3,
+        "bound": 4,
+        "mode": "unary",
+        "narrow": true,
+        "parameters": [
+          11,
+          19,
+          43,
+          3
+        ],
+        "gates": 6,
+        "guards": [],
+        "count": 16,
+        "complete_target": true,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_50",
+        "n": 4,
+        "edges": 3,
+        "bound": 0,
+        "mode": "binary",
+        "narrow": false,
+        "parameters": [
+          23,
+          63,
+          155,
+          3
+        ],
+        "gates": 7,
+        "guards": [],
+        "count": 1,
+        "complete_target": false,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_51",
+        "n": 4,
+        "edges": 4,
+        "bound": 1,
+        "mode": "direct",
+        "narrow": true,
+        "parameters": [
+          34,
+          95,
+          218,
+          3
+        ],
+        "gates": 29,
+        "guards": [
+          2
+        ],
+        "count": 4,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "small_4_52",
+        "n": 4,
+        "edges": 3,
+        "bound": 2,
+        "mode": "unary",
+        "narrow": false,
+        "parameters": [
+          16,
+          36,
+          82,
+          3
+        ],
+        "gates": 6,
+        "guards": [],
+        "count": 11,
+        "complete_target": false,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_53",
+        "n": 4,
+        "edges": 4,
+        "bound": 3,
+        "mode": "binary",
+        "narrow": true,
+        "parameters": [
+          32,
+          89,
+          218,
+          3
+        ],
+        "gates": 16,
+        "guards": [
+          2
+        ],
+        "count": 13,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "small_4_54",
+        "n": 4,
+        "edges": 4,
+        "bound": 4,
+        "mode": "direct",
+        "narrow": false,
+        "parameters": [
+          32,
+          83,
+          192,
+          3
+        ],
+        "gates": 27,
+        "guards": [
+          2
+        ],
+        "count": 14,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "small_4_55",
+        "n": 4,
+        "edges": 5,
+        "bound": 0,
+        "mode": "unary",
+        "narrow": true,
+        "parameters": [
+          57,
+          163,
+          373,
+          3
+        ],
+        "gates": 52,
+        "guards": [
+          2,
+          2
+        ],
+        "count": 0,
+        "complete_target": false,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_56",
+        "n": 4,
+        "edges": 3,
+        "bound": 1,
+        "mode": "binary",
+        "narrow": false,
+        "parameters": [
+          29,
+          81,
+          198,
+          3
+        ],
+        "gates": 13,
+        "guards": [
+          2
+        ],
+        "count": 3,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "small_4_57",
+        "n": 4,
+        "edges": 4,
+        "bound": 2,
+        "mode": "direct",
+        "narrow": true,
+        "parameters": [
+          34,
+          93,
+          218,
+          3
+        ],
+        "gates": 29,
+        "guards": [
+          2
+        ],
+        "count": 9,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "small_4_58",
+        "n": 4,
+        "edges": 4,
+        "bound": 3,
+        "mode": "unary",
+        "narrow": false,
+        "parameters": [
+          40,
+          108,
+          250,
+          3
+        ],
+        "gates": 29,
+        "guards": [
+          2
+        ],
+        "count": 13,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "small_4_59",
+        "n": 4,
+        "edges": 5,
+        "bound": 4,
+        "mode": "binary",
+        "narrow": true,
+        "parameters": [
+          44,
+          120,
+          278,
+          3
+        ],
+        "gates": 39,
+        "guards": [
+          2,
+          2
+        ],
+        "count": 13,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "small_4_60",
+        "n": 4,
+        "edges": 4,
+        "bound": 0,
+        "mode": "direct",
+        "narrow": false,
+        "parameters": [
+          34,
+          93,
+          210,
+          3
+        ],
+        "gates": 29,
+        "guards": [
+          2
+        ],
+        "count": 0,
+        "complete_target": false,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_61",
+        "n": 4,
+        "edges": 5,
+        "bound": 1,
+        "mode": "unary",
+        "narrow": true,
+        "parameters": [
+          57,
+          162,
+          375,
+          3
+        ],
+        "gates": 50,
+        "guards": [
+          2,
+          2
+        ],
+        "count": 2,
+        "complete_target": false,
+        "registered": false
+      },
+      {
+        "fixture": "small_4_62",
+        "n": 4,
+        "edges": 5,
+        "bound": 2,
+        "mode": "binary",
+        "narrow": false,
+        "parameters": [
+          68,
+          199,
+          474,
+          3
+        ],
+        "gates": 52,
+        "guards": [
+          2,
+          2
+        ],
+        "count": 8,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "small_4_63",
+        "n": 4,
+        "edges": 6,
+        "bound": 3,
+        "mode": "direct",
+        "narrow": true,
+        "parameters": [
+          81,
+          233,
+          542,
+          3
+        ],
+        "gates": 75,
+        "guards": [
+          2,
+          2,
+          2
+        ],
+        "count": 10,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "ring_3",
+        "n": 3,
+        "edges": 3,
+        "bound": 1,
+        "mode": "direct",
+        "narrow": false,
+        "parameters": [
+          17,
+          44,
+          100,
+          3
+        ],
+        "gates": 13,
+        "guards": [
+          2
+        ],
+        "count": 3,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "ring_3",
+        "n": 3,
+        "edges": 3,
+        "bound": 1,
+        "mode": "direct",
+        "narrow": true,
+        "parameters": [
+          17,
+          44,
+          100,
+          3
+        ],
+        "gates": 13,
+        "guards": [
+          2
+        ],
+        "count": 3,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "ring_3",
+        "n": 3,
+        "edges": 3,
+        "bound": 1,
+        "mode": "unary",
+        "narrow": false,
+        "parameters": [
+          18,
+          46,
+          105,
+          3
+        ],
+        "gates": 13,
+        "guards": [
+          2
+        ],
+        "count": 3,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "ring_3",
+        "n": 3,
+        "edges": 3,
+        "bound": 1,
+        "mode": "unary",
+        "narrow": true,
+        "parameters": [
+          18,
+          46,
+          105,
+          3
+        ],
+        "gates": 13,
+        "guards": [
+          2
+        ],
+        "count": 3,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "ring_3",
+        "n": 3,
+        "edges": 3,
+        "bound": 1,
+        "mode": "binary",
+        "narrow": false,
+        "parameters": [
+          22,
+          60,
+          145,
+          3
+        ],
+        "gates": 13,
+        "guards": [
+          2
+        ],
+        "count": 3,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "ring_3",
+        "n": 3,
+        "edges": 3,
+        "bound": 1,
+        "mode": "binary",
+        "narrow": true,
+        "parameters": [
+          22,
+          60,
+          145,
+          3
+        ],
+        "gates": 13,
+        "guards": [
+          2
+        ],
+        "count": 3,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "ring_4",
+        "n": 4,
+        "edges": 4,
+        "bound": 2,
+        "mode": "direct",
+        "narrow": false,
+        "parameters": [
+          34,
+          93,
+          218,
+          3
+        ],
+        "gates": 29,
+        "guards": [
+          2
+        ],
+        "count": 10,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "ring_4",
+        "n": 4,
+        "edges": 4,
+        "bound": 2,
+        "mode": "direct",
+        "narrow": true,
+        "parameters": [
+          34,
+          93,
+          218,
+          3
+        ],
+        "gates": 29,
+        "guards": [
+          2
+        ],
+        "count": 10,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "ring_4",
+        "n": 4,
+        "edges": 4,
+        "bound": 2,
+        "mode": "unary",
+        "narrow": false,
+        "parameters": [
+          39,
+          106,
+          245,
+          3
+        ],
+        "gates": 29,
+        "guards": [
+          2
+        ],
+        "count": 10,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "ring_4",
+        "n": 4,
+        "edges": 4,
+        "bound": 2,
+        "mode": "unary",
+        "narrow": true,
+        "parameters": [
+          39,
+          106,
+          245,
+          3
+        ],
+        "gates": 29,
+        "guards": [
+          2
+        ],
+        "count": 10,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "ring_4",
+        "n": 4,
+        "edges": 4,
+        "bound": 2,
+        "mode": "binary",
+        "narrow": false,
+        "parameters": [
+          45,
+          129,
+          311,
+          3
+        ],
+        "gates": 29,
+        "guards": [
+          2
+        ],
+        "count": 10,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "ring_4",
+        "n": 4,
+        "edges": 4,
+        "bound": 2,
+        "mode": "binary",
+        "narrow": true,
+        "parameters": [
+          45,
+          129,
+          311,
+          3
+        ],
+        "gates": 29,
+        "guards": [
+          2
+        ],
+        "count": 10,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "ring_5",
+        "n": 5,
+        "edges": 5,
+        "bound": 3,
+        "mode": "direct",
+        "narrow": false,
+        "parameters": [
+          57,
+          160,
+          380,
+          4
+        ],
+        "gates": 51,
+        "guards": [
+          2
+        ],
+        "count": 25,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "ring_5",
+        "n": 5,
+        "edges": 5,
+        "bound": 3,
+        "mode": "direct",
+        "narrow": true,
+        "parameters": [
+          62,
+          175,
+          410,
+          3
+        ],
+        "gates": 51,
+        "guards": [
+          2
+        ],
+        "count": 25,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "ring_5",
+        "n": 5,
+        "edges": 5,
+        "bound": 3,
+        "mode": "unary",
+        "narrow": false,
+        "parameters": [
+          68,
+          190,
+          441,
+          3
+        ],
+        "gates": 51,
+        "guards": [
+          2
+        ],
+        "count": 25,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "ring_5",
+        "n": 5,
+        "edges": 5,
+        "bound": 3,
+        "mode": "unary",
+        "narrow": true,
+        "parameters": [
+          68,
+          190,
+          441,
+          3
+        ],
+        "gates": 51,
+        "guards": [
+          2
+        ],
+        "count": 25,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "ring_5",
+        "n": 5,
+        "edges": 5,
+        "bound": 3,
+        "mode": "binary",
+        "narrow": false,
+        "parameters": [
+          73,
+          212,
+          513,
+          3
+        ],
+        "gates": 51,
+        "guards": [
+          2
+        ],
+        "count": 25,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "ring_5",
+        "n": 5,
+        "edges": 5,
+        "bound": 3,
+        "mode": "binary",
+        "narrow": true,
+        "parameters": [
+          73,
+          212,
+          513,
+          3
+        ],
+        "gates": 51,
+        "guards": [
+          2
+        ],
+        "count": 25,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "joined_triangles",
+        "n": 5,
+        "edges": 6,
+        "bound": 0,
+        "mode": "unary",
+        "narrow": true,
+        "parameters": [
+          67,
+          191,
+          437,
+          3
+        ],
+        "gates": 61,
+        "guards": [
+          2,
+          2
+        ],
+        "count": 0,
+        "complete_target": false,
+        "registered": false
+      },
+      {
+        "fixture": "joined_triangles",
+        "n": 5,
+        "edges": 6,
+        "bound": 1,
+        "mode": "unary",
+        "narrow": true,
+        "parameters": [
+          70,
+          199,
+          461,
+          3
+        ],
+        "gates": 61,
+        "guards": [
+          2,
+          2
+        ],
+        "count": 1,
+        "complete_target": false,
+        "registered": false
+      },
+      {
+        "fixture": "joined_triangles",
+        "n": 5,
+        "edges": 6,
+        "bound": 2,
+        "mode": "unary",
+        "narrow": true,
+        "parameters": [
+          75,
+          213,
+          494,
+          3
+        ],
+        "gates": 61,
+        "guards": [
+          2,
+          2
+        ],
+        "count": 9,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "joined_triangles",
+        "n": 5,
+        "edges": 6,
+        "bound": 5,
+        "mode": "unary",
+        "narrow": true,
+        "parameters": [
+          67,
+          186,
+          432,
+          3
+        ],
+        "gates": 61,
+        "guards": [
+          2,
+          2
+        ],
+        "count": 25,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "joined_triangles",
+        "n": 5,
+        "edges": 6,
+        "bound": 6,
+        "mode": "unary",
+        "narrow": true,
+        "parameters": [
+          67,
+          186,
+          432,
+          3
+        ],
+        "gates": 61,
+        "guards": [
+          2,
+          2
+        ],
+        "count": 25,
+        "complete_target": false,
+        "registered": true
+      },
+      {
+        "fixture": "path_no_cycles",
+        "n": 5,
+        "edges": 4,
+        "bound": 0,
+        "mode": "binary",
+        "narrow": false,
+        "parameters": [
+          32,
+          90,
+          226,
+          3
+        ],
+        "gates": 10,
+        "guards": [],
+        "count": 1,
+        "complete_target": false,
+        "registered": false
+      }
+    ]
+  },
+  "sha256": {
+    "research/graph_deletion/TightCoverBudget.lean": "97cb8fa54071219a510af7a9a056a18400cae43dcb5cbec907f883f4526805ba",
+    "research/graph_deletion/DeletionCliqueBudget.lean": "e10c7d62ae7cce7d1505d103c69ff16972fdea2ca5b49674ea43cc7788acc1fd",
+    "research/graph_deletion/TightCoverCNF.lean": "0231c32555fa491f674bed2697e0029628e3918bd33b1a1fd8ef30d2efe0fe7a",
+    "research/graph_deletion/DeletionDirectBudget.lean": "d7313b66b783bb5c85c9437262d37cf30db48ff3bc72261f7fdb9f0060408e93",
+    "research/graph_deletion/DeletionLogic.lean": "2fead5ae7d8c820e4bb0a514461762bfb95f41b5aa052892af747def83445b82",
+    "research/graph_deletion/DeletionUnaryBudget.lean": "77f52e2b362acf5a4c0ac542fc06b7fad1ce283e58affdb74345ddda245678a9",
+    "research/graph_deletion/DeletionBudgetAttach.lean": "4211a3f9455133df830924b5951e17c2079adc09303716b573d55d9ab5819651",
+    "research/graph_deletion/DeletionBinaryAdder.lean": "47d9db030ef6dfd87bee5c6863b78512785a341e4812b43cec04057a6be06362",
+    "research/graph_deletion/DeletionBinaryTree.lean": "f3d195865bd89856403c041f3a430e6f5d0a686e0dc0dbb90a4729e9fd942535",
+    "research/graph_deletion/DeletionClauseLogic.lean": "ce4b99b7679e126a3da647f66cab983680d671d654ac609bd098a8400d65e349",
+    "research/graph_deletion/DeletionBinaryBudget.lean": "3c2363b82277b115b4b6e5f3bc19c318f6894813b3bec1a9a2c7c0e1ad6be300",
+    "research/graph_deletion/DeletionBidirectedView.lean": "b9fad14589ca002d306e09f17cb899badaadd48e5ce79989c01eadf9cdc00460",
+    "research/graph_deletion/DeletionWarshall.lean": "0411e88d7466cde85fd13d76839e2d4d4ac200d0e2ba2baafef97b8096148f0e",
+    "research/graph_deletion/DeletionWarshallCircuit.lean": "5655a76d41f218bbe0ffc674d4919ba1d3407e88dedd63ed6834956610ec47ea",
+    "research/graph_deletion/DeletionDirectedInit.lean": "7fdc8de98aa579e64fa993fa65514831b573a630160a4be1e735d0589ff4d396",
+    "research/graph_deletion/DeletionInlinePrefix.lean": "49d301b3b3d7e93a761d504a3ad11b484a37fddf5d50b095a77b7e5117df731b",
+    "research/graph_deletion/DeletionReachBudget.lean": "70b3607492d43e970ad394065a298cbd442f8d3b07668ecc768e26782b9e58a5",
+    "research/graph_deletion/DeletionDirectedReach.lean": "806820b158bf42aaf82003ca134860d8e2c157048f4597bbdd5471473c37591d",
+    "research/graph_deletion/DeletionGateGrowth.lean": "51279e3ee8fad2629ab3159027b4b08a3a39a331ffac70867b86eebecf9284d5",
+    "research/graph_deletion/DeletionDirectedShape.lean": "9db36a37cef06fd8108a5164022144505475aae3a8e452fc57e722e537e15c0e",
+    "research/graph_deletion/DeletionSymmetricClosure.lean": "164d81a035d21b48e1883e81ca93707b2843afe83bfbb4b613f4306131c81ab5",
+    "research/graph_deletion/DeletionForestMerge.lean": "01b5a8b99ff8c792b526d6cfb87f17a7c3e17257daab643baab74a085a3618e4",
+    "research/graph_deletion/DeletionForestValidity.lean": "98bfc69d599eba19c123769da4e8e1a8b8be9f2ef19ab74a8444ef33257ae62d",
+    "research/graph_deletion/DeletionForestCircuit.lean": "75bf83032526121ff9747fa0567d5de8b1bc56e66b3da3057f0960c6d0d7fa81",
+    "research/graph_deletion/DeletionForestReach.lean": "01154b038279abe8c085a4b37ff090da24584c3ae5d47286fe39c4bc04856eef",
+    "research/graph_deletion/DeletionForestShape.lean": "0d54adc248b317978330f2d20784797d0ba9c5b408927622f419b46d8f6e0ac9",
+    "formal/verification.json": "66404e7224bce3359faeea9e53dce61c0ad83ee52e883d9a215dbb19e337a308",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "research/graph_deletion/lean_replay.py": "673253cc92800ae3e324dd74bded7192800049f437a29b2474a137aa11977317",
+    "optimality/memory.py": "7b6e2379566e9dce19063bbb9a7e48e5203dd50707c1c573b333cf5033fb09de",
+    "research/graph_deletion/verify_forest_reach_cnf.py": "19925af7a6ee83374a56220ed7adb6fa9cdcca8cee2e5af59b2250799a2f5a8f",
+    "research/graph_deletion/verify_tight_cnf.py": "92651a76c6eb37dee10761fe7709a265a95311ab3b696ddf0b66a30ff563a880",
+    "research/graph_deletion/check_tight_cover.py": "bb5e12831a6828209aa4c4c1de8e294fa68e76adb73597b40cd4cc39953489c4",
+    "research/graph_deletion/verify_directed_reach_cnf.py": "9fc985ad93b783436b044e53545c34e06be5ac3918f57ee314177dc0c6913bd1",
+    "model.py": "22a1bf4f8749270ecd1e7ffa60c4f3c3143f3b035d186043485dbe1c5af506c1",
+    "circuits.py": "bed3d1003320e59c5be20038c641386bdae5080e7e80873a9a52c72d480b443b",
+    "encodings/cardinality.py": "c6cd076869620297dd50921ad1e5809c4a04972c49a3a93186fa65e3779927d9",
+    "encodings/logic.py": "ca5528b2614c7cdc8dfb25f8188d44f56505e0353cc138158241e33dbe0a2d03",
+    "encodings/binary_domains.py": "06998583c8cecba1512bea76a4d81417c1cf5e62974ff4f0632a6489893c9cbb",
+    "encodings/deletion_cnf.py": "5d8207a743531208e428cfef50514b3f6484877f285d82aca851857d194ae518",
+    "transforms/deletions.py": "d1af19dc9c456f6b8799c5d74e119d0bded95253ed35f07bf326e77e089bffc8",
+    "graphs.py": "a7f7c58d90fc79f593c0b955821f1b6ecdccfcf3901dc57b4d1b9755ff6bccf6",
+    "families/deletion_views.py": "b1e5b55a9a741201a641bf585e538a89ef073028d0618efcb9ced65312e43823",
+    "families/deletions.py": "32a92c29b7134579c2c01453d804b72fdc166e8cc2594ffc753b999e56d0bf2a",
+    "families/independent_sets.py": "a1552ae1d587f9e086bfdf299c9039bafe17c8c4bc5d5f58c48afd66aa3438f9"
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1140000000
+  },
+  "peak_job_commit_bytes": 971329536
+}

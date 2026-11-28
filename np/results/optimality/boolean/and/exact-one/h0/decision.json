@@ -1,0 +1,72 @@
+{
+  "certificate": {
+    "schema_version": 1,
+    "kind": "boundary_relabel_v1",
+    "rule": "signed_boundary_substitution",
+    "basis": {
+      "schema_version": 1,
+      "kind": "boolean_representation_infeasible_v1",
+      "specification": {
+        "boundary": 3,
+        "auxiliary": 0,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "contract": "decision",
+        "factor": 1,
+        "family": "exact-one",
+        "reference_mode": "none"
+      },
+      "specification_sha256": "2e07a73cc7fb5266484d98821c8e8c53af7283cb5774ca5f9b55bafe94897577",
+      "independently_proven": true,
+      "global_reduction_optimality": false,
+      "lower_bound": {
+        "status": "infeasible_entire_template",
+        "nodes": 5,
+        "elapsed_seconds": 0.00044899992644786835,
+        "semantic_constraints": 27,
+        "constraint_count_bound": null
+      },
+      "scope": "Every constraint subset at these fixed slots, family, decoder and witness domain; no bound on number of constraints."
+    },
+    "basis_sha256": "5e5ac4544dafab66e971dfdb88c60b6399e9896145d989ce9d8bf2397705f97c",
+    "permutation": [
+      0,
+      1,
+      2
+    ],
+    "flips": 7,
+    "specification": {
+      "boundary": 3,
+      "auxiliary": 0,
+      "width": 3,
+      "relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "contract": "decision",
+      "factor": 1,
+      "family": "exact-one",
+      "reference_mode": "none"
+    },
+    "specification_sha256": "f1c6644960fe747f0bf3dfe9f46aca804c8d316e7fe37081829fb4237f67f7c1",
+    "independently_proven": true,
+    "global_reduction_optimality": false,
+    "unbounded_auxiliary_minimum_constraints": false,
+    "unbounded_lower_contract": null
+  }
+}

@@ -1,0 +1,1637 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "sat/invalid/zero-literal",
+      "problem": "sat",
+      "instance": {
+        "model": "CNF",
+        "fields": {
+          "nvars": 1,
+          "clauses": [
+            [
+              0
+            ]
+          ],
+          "width_bound": null
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "zero-literal"
+      ]
+    },
+    {
+      "id": "sat/invalid/literal-out-of-range",
+      "problem": "sat",
+      "instance": {
+        "model": "CNF",
+        "fields": {
+          "nvars": 1,
+          "clauses": [
+            [
+              2
+            ]
+          ],
+          "width_bound": null
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "literal-out-of-range"
+      ]
+    },
+    {
+      "id": "sat/invalid/boolean-variable-count",
+      "problem": "sat",
+      "instance": {
+        "model": "CNF",
+        "fields": {
+          "nvars": true,
+          "clauses": [],
+          "width_bound": null
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "boolean-variable-count"
+      ]
+    },
+    {
+      "id": "directed-hamiltonian-cycle/invalid/self-loop",
+      "problem": "directed-hamiltonian-cycle",
+      "instance": {
+        "model": "Graph",
+        "fields": {
+          "nvertices": 1,
+          "edges": [
+            [
+              0,
+              0
+            ]
+          ],
+          "directed": true
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "self-loop"
+      ]
+    },
+    {
+      "id": "undirected-hamiltonian-cycle/invalid/invalid-endpoint",
+      "problem": "undirected-hamiltonian-cycle",
+      "instance": {
+        "model": "Graph",
+        "fields": {
+          "nvertices": 1,
+          "edges": [
+            [
+              0,
+              1
+            ]
+          ],
+          "directed": false
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "invalid-endpoint"
+      ]
+    },
+    {
+      "id": "subset-sum/invalid/item-overflow",
+      "problem": "subset-sum",
+      "instance": {
+        "model": "SubsetSum",
+        "fields": {
+          "items": [
+            2
+          ],
+          "target": 1,
+          "item_bits": 1,
+          "target_bits": 1
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "item-overflow"
+      ]
+    },
+    {
+      "id": "subset-sum/invalid/boolean-item",
+      "problem": "subset-sum",
+      "instance": {
+        "model": "SubsetSum",
+        "fields": {
+          "items": [
+            true
+          ],
+          "target": 1,
+          "item_bits": 1,
+          "target_bits": 1
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "boolean-item"
+      ]
+    },
+    {
+      "id": "knapsack/invalid/negative-weight",
+      "problem": "knapsack",
+      "instance": {
+        "model": "Knapsack",
+        "fields": {
+          "weights": [
+            -1
+          ],
+          "profits": [
+            1
+          ],
+          "capacity": 1,
+          "goal": 1,
+          "weight_bits": 1,
+          "profit_bits": 1,
+          "capacity_bits": 1,
+          "goal_bits": 1
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "negative-weight"
+      ]
+    },
+    {
+      "id": "partition/invalid/zero-item",
+      "problem": "partition",
+      "instance": {
+        "model": "Partition",
+        "fields": {
+          "items": [
+            0
+          ],
+          "item_bits": 1
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "zero-item"
+      ]
+    },
+    {
+      "id": "binary-ilp/invalid/signed-coefficient-overflow",
+      "problem": "binary-ilp",
+      "instance": {
+        "model": "BinaryILP",
+        "fields": {
+          "nvars": 1,
+          "matrix": [
+            [
+              2
+            ]
+          ],
+          "rhs": [
+            1
+          ],
+          "coefficient_bits": 2,
+          "rhs_bits": 2
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "signed-coefficient-overflow"
+      ]
+    },
+    {
+      "id": "circuit-sat/invalid/forward-reference",
+      "problem": "circuit-sat",
+      "instance": {
+        "model": "CircuitSAT",
+        "fields": {
+          "ninputs": 1,
+          "gates": [
+            [
+              "not",
+              [
+                1
+              ]
+            ]
+          ],
+          "output": 1
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "forward-reference"
+      ]
+    },
+    {
+      "id": "positive-nae-3sat/invalid/repeated-vertex",
+      "problem": "positive-nae-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 3,
+          "clauses": [
+            [
+              1,
+              1,
+              2
+            ]
+          ],
+          "kind": "positive-nae-3sat"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "repeated-vertex"
+      ]
+    },
+    {
+      "id": "weighted-partial-maxsat/invalid/weight-overflow",
+      "problem": "weighted-partial-maxsat",
+      "instance": {
+        "model": "WeightedMaxSAT",
+        "fields": {
+          "cnf": {
+            "model": "CNF",
+            "fields": {
+              "nvars": 1,
+              "clauses": [
+                [
+                  1
+                ]
+              ],
+              "width_bound": null
+            }
+          },
+          "weights": [
+            2
+          ],
+          "hard": [
+            false
+          ],
+          "budget": 0,
+          "weight_bits": 1,
+          "budget_bits": 1
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "weight-overflow"
+      ]
+    },
+    {
+      "id": "pseudo-boolean-sat/invalid/unknown-row-relation",
+      "problem": "pseudo-boolean-sat",
+      "instance": {
+        "model": "PseudoBoolean",
+        "fields": {
+          "nvars": 1,
+          "matrix": [
+            [
+              1
+            ]
+          ],
+          "relations": [
+            "<"
+          ],
+          "rhs": [
+            0
+          ],
+          "coefficient_bits": 2,
+          "rhs_bits": 1
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "unknown-row-relation"
+      ]
+    },
+    {
+      "id": "pseudo-boolean-sat/invalid/signed-coefficient-overflow",
+      "problem": "pseudo-boolean-sat",
+      "instance": {
+        "model": "PseudoBoolean",
+        "fields": {
+          "nvars": 1,
+          "matrix": [
+            [
+              2
+            ]
+          ],
+          "relations": [
+            "<="
+          ],
+          "rhs": [
+            0
+          ],
+          "coefficient_bits": 2,
+          "rhs_bits": 1
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "signed-coefficient-overflow"
+      ]
+    },
+    {
+      "id": "qubo-threshold/invalid/quadratic-variable-outside-universe",
+      "problem": "qubo-threshold",
+      "instance": {
+        "model": "QUBO",
+        "fields": {
+          "nvars": 1,
+          "linear": [
+            0
+          ],
+          "quadratic": [
+            [
+              0,
+              1,
+              1
+            ]
+          ],
+          "constant": 0,
+          "budget": 0,
+          "coefficient_bits": 2,
+          "constant_bits": 1,
+          "budget_bits": 1
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "quadratic-variable-outside-universe"
+      ]
+    },
+    {
+      "id": "qubo-threshold/invalid/diagonal-aggregation-overflow",
+      "problem": "qubo-threshold",
+      "instance": {
+        "model": "QUBO",
+        "fields": {
+          "nvars": 1,
+          "linear": [
+            1
+          ],
+          "quadratic": [
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "constant": 0,
+          "budget": 0,
+          "coefficient_bits": 2,
+          "constant_bits": 1,
+          "budget_bits": 1
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "diagonal-aggregation-overflow"
+      ]
+    },
+    {
+      "id": "finite-csp/invalid/table-value-outside-domain",
+      "problem": "finite-csp",
+      "instance": {
+        "model": "FiniteCSP",
+        "fields": {
+          "domains": [
+            [
+              0
+            ]
+          ],
+          "tables": [
+            [
+              [
+                0
+              ],
+              [
+                [
+                  1
+                ]
+              ]
+            ]
+          ],
+          "kind": "finite-csp"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "table-value-outside-domain"
+      ]
+    },
+    {
+      "id": "binary-csp/invalid/table-value-outside-domain",
+      "problem": "binary-csp",
+      "instance": {
+        "model": "FiniteCSP",
+        "fields": {
+          "domains": [
+            [
+              0
+            ]
+          ],
+          "tables": [
+            [
+              [
+                0
+              ],
+              [
+                [
+                  1
+                ]
+              ]
+            ]
+          ],
+          "kind": "binary-csp"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "table-value-outside-domain"
+      ]
+    },
+    {
+      "id": "binary-csp/invalid/ternary-constraint",
+      "problem": "binary-csp",
+      "instance": {
+        "model": "FiniteCSP",
+        "fields": {
+          "domains": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "tables": [
+            [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "kind": "binary-csp"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "ternary-constraint"
+      ]
+    },
+    {
+      "id": "list-3-coloring/invalid/color-outside-palette",
+      "problem": "list-3-coloring",
+      "instance": {
+        "model": "ListColoring3",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "lists": [
+            [
+              3
+            ]
+          ]
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "color-outside-palette"
+      ]
+    },
+    {
+      "id": "list-3-coloring/invalid/wrong-list-count",
+      "problem": "list-3-coloring",
+      "instance": {
+        "model": "ListColoring3",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "lists": []
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "wrong-list-count"
+      ]
+    },
+    {
+      "id": "precoloring-extension-3/invalid/duplicate-fixed-vertex",
+      "problem": "precoloring-extension-3",
+      "instance": {
+        "model": "Precoloring3",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "fixed": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "duplicate-fixed-vertex"
+      ]
+    },
+    {
+      "id": "precoloring-extension-3/invalid/invalid-fixed-color",
+      "problem": "precoloring-extension-3",
+      "instance": {
+        "model": "Precoloring3",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "fixed": [
+            [
+              0,
+              3
+            ]
+          ]
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "invalid-fixed-color"
+      ]
+    },
+    {
+      "id": "graph-homomorphism/invalid/direction-mismatch",
+      "problem": "graph-homomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "kind": "graph-homomorphism"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "direction-mismatch"
+      ]
+    },
+    {
+      "id": "subgraph-isomorphism/invalid/direction-mismatch",
+      "problem": "subgraph-isomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "kind": "subgraph-isomorphism"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "direction-mismatch"
+      ]
+    },
+    {
+      "id": "induced-subgraph-isomorphism/invalid/direction-mismatch",
+      "problem": "induced-subgraph-isomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "kind": "induced-subgraph-isomorphism"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "direction-mismatch"
+      ]
+    },
+    {
+      "id": "set-packing/invalid/outside-universe",
+      "problem": "set-packing",
+      "instance": {
+        "model": "SetPacking",
+        "fields": {
+          "universe": 1,
+          "sets": [
+            [
+              1
+            ]
+          ],
+          "threshold": 0
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "outside-universe"
+      ]
+    },
+    {
+      "id": "set-packing/invalid/boolean-bound",
+      "problem": "set-packing",
+      "instance": {
+        "model": "SetPacking",
+        "fields": {
+          "universe": 0,
+          "sets": [],
+          "threshold": true
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "boolean-bound"
+      ]
+    },
+    {
+      "id": "x3c/invalid/nonmultiple-universe",
+      "problem": "x3c",
+      "instance": {
+        "model": "ExactThreeCover",
+        "fields": {
+          "universe": 4,
+          "sets": [
+            [
+              0,
+              1,
+              2
+            ]
+          ]
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "nonmultiple-universe"
+      ]
+    },
+    {
+      "id": "x3c/invalid/short-row",
+      "problem": "x3c",
+      "instance": {
+        "model": "ExactThreeCover",
+        "fields": {
+          "universe": 3,
+          "sets": [
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "short-row"
+      ]
+    },
+    {
+      "id": "x3c/invalid/duplicate-rows",
+      "problem": "x3c",
+      "instance": {
+        "model": "ExactThreeCover",
+        "fields": {
+          "universe": 3,
+          "sets": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "duplicate-rows"
+      ]
+    },
+    {
+      "id": "3-dimensional-matching/invalid/boolean-coordinate",
+      "problem": "3-dimensional-matching",
+      "instance": {
+        "model": "ThreeMatching",
+        "fields": {
+          "part_sizes": [
+            1,
+            1,
+            1
+          ],
+          "triples": [
+            [
+              true,
+              0,
+              0
+            ]
+          ],
+          "threshold": 0
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "boolean-coordinate"
+      ]
+    },
+    {
+      "id": "3-dimensional-matching/invalid/duplicate-triples",
+      "problem": "3-dimensional-matching",
+      "instance": {
+        "model": "ThreeMatching",
+        "fields": {
+          "part_sizes": [
+            1,
+            1,
+            1
+          ],
+          "triples": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "threshold": 0
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "duplicate-triples"
+      ]
+    },
+    {
+      "id": "perfect-3-dimensional-matching/invalid/negative-part",
+      "problem": "perfect-3-dimensional-matching",
+      "instance": {
+        "model": "PerfectThreeMatching",
+        "fields": {
+          "part_size": -1,
+          "triples": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "negative-part"
+      ]
+    },
+    {
+      "id": "perfect-3-dimensional-matching/invalid/outside-part",
+      "problem": "perfect-3-dimensional-matching",
+      "instance": {
+        "model": "PerfectThreeMatching",
+        "fields": {
+          "part_size": 1,
+          "triples": [
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "outside-part"
+      ]
+    },
+    {
+      "id": "perfect-3-dimensional-matching/invalid/duplicate-triples",
+      "problem": "perfect-3-dimensional-matching",
+      "instance": {
+        "model": "PerfectThreeMatching",
+        "fields": {
+          "part_size": 1,
+          "triples": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "duplicate-triples"
+      ]
+    },
+    {
+      "id": "feedback-vertex-set/invalid/wrong-direction",
+      "problem": "feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "threshold": 0,
+          "kind": "feedback-vertex-set"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "wrong-direction"
+      ]
+    },
+    {
+      "id": "feedback-vertex-set/invalid/boolean-bound",
+      "problem": "feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": true,
+          "kind": "feedback-vertex-set"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "boolean-bound"
+      ]
+    },
+    {
+      "id": "feedback-vertex-set/invalid/self-loop",
+      "problem": "feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 0,
+          "kind": "feedback-vertex-set"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "self-loop"
+      ]
+    },
+    {
+      "id": "directed-feedback-vertex-set/invalid/wrong-direction",
+      "problem": "directed-feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 0,
+          "kind": "directed-feedback-vertex-set"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "wrong-direction"
+      ]
+    },
+    {
+      "id": "directed-feedback-vertex-set/invalid/boolean-bound",
+      "problem": "directed-feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "threshold": true,
+          "kind": "directed-feedback-vertex-set"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "boolean-bound"
+      ]
+    },
+    {
+      "id": "directed-feedback-vertex-set/invalid/self-loop",
+      "problem": "directed-feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "threshold": 0,
+          "kind": "directed-feedback-vertex-set"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "self-loop"
+      ]
+    },
+    {
+      "id": "directed-feedback-arc-set/invalid/wrong-direction",
+      "problem": "directed-feedback-arc-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 0,
+          "kind": "directed-feedback-arc-set"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "wrong-direction"
+      ]
+    },
+    {
+      "id": "directed-feedback-arc-set/invalid/boolean-bound",
+      "problem": "directed-feedback-arc-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "threshold": true,
+          "kind": "directed-feedback-arc-set"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "boolean-bound"
+      ]
+    },
+    {
+      "id": "directed-feedback-arc-set/invalid/self-loop",
+      "problem": "directed-feedback-arc-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "threshold": 0,
+          "kind": "directed-feedback-arc-set"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "self-loop"
+      ]
+    },
+    {
+      "id": "odd-cycle-transversal/invalid/wrong-direction",
+      "problem": "odd-cycle-transversal",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "threshold": 0,
+          "kind": "odd-cycle-transversal"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "wrong-direction"
+      ]
+    },
+    {
+      "id": "odd-cycle-transversal/invalid/boolean-bound",
+      "problem": "odd-cycle-transversal",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": true,
+          "kind": "odd-cycle-transversal"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "boolean-bound"
+      ]
+    },
+    {
+      "id": "odd-cycle-transversal/invalid/self-loop",
+      "problem": "odd-cycle-transversal",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 0,
+          "kind": "odd-cycle-transversal"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "self-loop"
+      ]
+    },
+    {
+      "id": "feedback-vertex-set/invalid/unknown-kind",
+      "problem": "feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 0,
+          "kind": "unsupported"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "unknown-kind"
+      ]
+    },
+    {
+      "id": "feedback-vertex-set/invalid/missing-graph",
+      "problem": "feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": null,
+          "threshold": 0,
+          "kind": "feedback-vertex-set"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "missing-graph"
+      ]
+    },
+    {
+      "id": "vertex-clique-partition/invalid/wrong-direction",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "threshold": 0
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "wrong-direction"
+      ]
+    },
+    {
+      "id": "vertex-clique-partition/invalid/boolean-bound",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": true
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "boolean-bound"
+      ]
+    },
+    {
+      "id": "vertex-clique-partition/invalid/missing-graph",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": null,
+          "threshold": 0
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "missing-graph"
+      ]
+    },
+    {
+      "id": "vertex-clique-partition/invalid/self-loop",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 0
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "self-loop"
+      ]
+    },
+    {
+      "id": "longest-path/invalid/wrong-direction",
+      "problem": "longest-path",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "threshold": 0,
+          "kind": "longest-path"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "wrong-direction"
+      ]
+    },
+    {
+      "id": "longest-path/invalid/boolean-bound",
+      "problem": "longest-path",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": true,
+          "kind": "longest-path"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "boolean-bound"
+      ]
+    },
+    {
+      "id": "longest-path/invalid/missing-graph",
+      "problem": "longest-path",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": null,
+          "threshold": 0,
+          "kind": "longest-path"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "missing-graph"
+      ]
+    },
+    {
+      "id": "longest-path/invalid/self-loop",
+      "problem": "longest-path",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 0,
+          "kind": "longest-path"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "self-loop"
+      ]
+    },
+    {
+      "id": "longest-path/invalid/unknown-kind",
+      "problem": "longest-path",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 0,
+          "kind": "wrong"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "unknown-kind"
+      ]
+    },
+    {
+      "id": "longest-cycle/invalid/wrong-direction",
+      "problem": "longest-cycle",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "threshold": 0,
+          "kind": "longest-cycle"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "wrong-direction"
+      ]
+    },
+    {
+      "id": "longest-cycle/invalid/boolean-bound",
+      "problem": "longest-cycle",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": true,
+          "kind": "longest-cycle"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "boolean-bound"
+      ]
+    },
+    {
+      "id": "longest-cycle/invalid/missing-graph",
+      "problem": "longest-cycle",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": null,
+          "threshold": 0,
+          "kind": "longest-cycle"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "missing-graph"
+      ]
+    },
+    {
+      "id": "longest-cycle/invalid/self-loop",
+      "problem": "longest-cycle",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 0,
+          "kind": "longest-cycle"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "self-loop"
+      ]
+    },
+    {
+      "id": "longest-cycle/invalid/unknown-kind",
+      "problem": "longest-cycle",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 0,
+          "kind": "wrong"
+        }
+      },
+      "expected_error": "ValueError",
+      "categories": [
+        "invalid-input",
+        "unknown-kind"
+      ]
+    }
+  ]
+}

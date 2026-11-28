@@ -1,0 +1,86 @@
+{
+  "specification": {
+    "boundary": 4,
+    "auxiliary": 1,
+    "width": 3,
+    "relation": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "contract": "uniform",
+    "factor": 2
+  },
+  "resources": {
+    "assignment_rows": 32,
+    "candidate_clauses": 131,
+    "falsification_incidences": 832
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 2000000000
+  },
+  "synthesis": {
+    "status": "infeasible_entire_template",
+    "complete_through": 0,
+    "nodes": 1,
+    "elapsed_seconds": 0.0018008999759331346,
+    "admissible_clauses": 0,
+    "total_clauses": 131
+  },
+  "certificate": {
+    "schema_version": 1,
+    "kind": "cnf_projection_infeasible_v1",
+    "specification": {
+      "boundary": 4,
+      "auxiliary": 1,
+      "width": 3,
+      "relation": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "contract": "uniform",
+      "factor": 2
+    },
+    "specification_sha256": "1d13c5c3aa7b895d1cb54bff5e1c2dbda25096c47a6ced0db8a71381d3deff3c",
+    "independently_proven": true,
+    "global_reduction_optimality": false,
+    "argument": "Empty CNF fails; every individual clause destroys a required positive fiber. Adding more clauses cannot repair it.",
+    "lower_bound": {
+      "status": "infeasible_entire_template",
+      "complete_through": 0,
+      "nodes": 1,
+      "elapsed_seconds": 0.0017438000068068504,
+      "admissible_clauses": 0,
+      "total_clauses": 131
+    }
+  },
+  "peak_job_commit_bytes": 35999744
+}

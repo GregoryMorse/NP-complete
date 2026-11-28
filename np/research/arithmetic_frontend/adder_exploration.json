@@ -1,0 +1,1727 @@
+{
+  "relation": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+  ],
+  "scope": "Exploratory retained five-port full-adder CNF, width at most three; exact bounded witness-cover search, incomplete cutoffs never prove optimality.",
+  "gurobi_unavailable": "Installed license belongs to gregory; sandbox username codexsandboxoffline does not match. No identity or license changes attempted.",
+  "profiles": [
+    {
+      "status": "feasible_within_bound",
+      "nodes": 92,
+      "witness_nodes": 35,
+      "cover_nodes": 57,
+      "elapsed_seconds": 0.010470599983818829,
+      "method": "witness_cover",
+      "clauses": [
+        [
+          1,
+          -4,
+          6
+        ],
+        [
+          -1,
+          4,
+          6
+        ],
+        [
+          2,
+          3,
+          -6
+        ],
+        [
+          -2,
+          -3,
+          -6
+        ],
+        [
+          -2,
+          3,
+          6
+        ],
+        [
+          2,
+          -3,
+          6
+        ],
+        [
+          1,
+          4,
+          -6
+        ],
+        [
+          -1,
+          -4,
+          -6
+        ],
+        [
+          -2,
+          -3,
+          5
+        ],
+        [
+          1,
+          2,
+          -5
+        ],
+        [
+          3,
+          -4,
+          -5
+        ],
+        [
+          -1,
+          4,
+          5
+        ]
+      ],
+      "minimum_clauses": null,
+      "warning": "Feasible inside this bound; minimality requires smaller-bound exclusion.",
+      "specification": {
+        "boundary": 5,
+        "auxiliary": 1,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "contract": "exact",
+        "factor": 1
+      }
+    },
+    {
+      "status": "feasible_within_bound",
+      "nodes": 90,
+      "witness_nodes": 35,
+      "cover_nodes": 55,
+      "elapsed_seconds": 0.010165099985897541,
+      "method": "witness_cover",
+      "clauses": [
+        [
+          1,
+          -4,
+          6
+        ],
+        [
+          -1,
+          4,
+          6
+        ],
+        [
+          2,
+          3,
+          -6
+        ],
+        [
+          -2,
+          -3,
+          -6
+        ],
+        [
+          -2,
+          3,
+          6
+        ],
+        [
+          2,
+          -3,
+          6
+        ],
+        [
+          1,
+          4,
+          -6
+        ],
+        [
+          -1,
+          -4,
+          -6
+        ],
+        [
+          -2,
+          -3,
+          5
+        ],
+        [
+          1,
+          2,
+          -5
+        ],
+        [
+          3,
+          -4,
+          -5
+        ],
+        [
+          -1,
+          4,
+          5
+        ]
+      ],
+      "minimum_clauses": null,
+      "warning": "Feasible inside this bound; minimality requires smaller-bound exclusion.",
+      "specification": {
+        "boundary": 5,
+        "auxiliary": 1,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "contract": "decision",
+        "factor": 1
+      }
+    },
+    {
+      "status": "feasible_within_bound",
+      "nodes": 886,
+      "witness_nodes": 779,
+      "cover_nodes": 107,
+      "elapsed_seconds": 0.03806400002213195,
+      "method": "witness_cover",
+      "clauses": [
+        [
+          1,
+          -4,
+          7
+        ],
+        [
+          -1,
+          4,
+          7
+        ],
+        [
+          2,
+          3,
+          -7
+        ],
+        [
+          -2,
+          -3,
+          -7
+        ],
+        [
+          -2,
+          3,
+          7
+        ],
+        [
+          2,
+          -3,
+          7
+        ],
+        [
+          1,
+          4,
+          -7
+        ],
+        [
+          -1,
+          -4,
+          -7
+        ],
+        [
+          -2,
+          -3,
+          5
+        ],
+        [
+          1,
+          2,
+          -5
+        ],
+        [
+          3,
+          -4,
+          -5
+        ],
+        [
+          -1,
+          4,
+          5
+        ]
+      ],
+      "minimum_clauses": null,
+      "warning": "Feasible inside this bound; minimality requires smaller-bound exclusion.",
+      "specification": {
+        "boundary": 5,
+        "auxiliary": 2,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "contract": "uniform",
+        "factor": 2
+      }
+    }
+  ],
+  "elapsed_seconds": 0.05980230000568554,
+  "peak_job_commit_bytes": 35368960,
+  "lower_searches": [
+    {
+      "status": "no_gadget_within_bound",
+      "nodes": 5,
+      "witness_nodes": 5,
+      "cover_nodes": 0,
+      "elapsed_seconds": 0.0024952999665401876,
+      "method": "witness_cover",
+      "specification": {
+        "boundary": 5,
+        "auxiliary": 0,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "contract": "exact",
+        "factor": 1
+      },
+      "clause_budget": 64
+    },
+    {
+      "status": "feasible_within_bound",
+      "nodes": 88,
+      "witness_nodes": 35,
+      "cover_nodes": 53,
+      "elapsed_seconds": 0.010362899978645146,
+      "method": "witness_cover",
+      "clauses": [
+        [
+          1,
+          -4,
+          6
+        ],
+        [
+          -1,
+          4,
+          6
+        ],
+        [
+          2,
+          3,
+          -6
+        ],
+        [
+          -2,
+          -3,
+          -6
+        ],
+        [
+          -2,
+          3,
+          6
+        ],
+        [
+          2,
+          -3,
+          6
+        ],
+        [
+          1,
+          4,
+          -6
+        ],
+        [
+          -1,
+          5,
+          -6
+        ],
+        [
+          -4,
+          -5,
+          -6
+        ],
+        [
+          -2,
+          -3,
+          5
+        ],
+        [
+          2,
+          3,
+          -5
+        ]
+      ],
+      "minimum_clauses": null,
+      "warning": "Feasible inside this bound; minimality requires smaller-bound exclusion.",
+      "specification": {
+        "boundary": 5,
+        "auxiliary": 1,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "contract": "exact",
+        "factor": 1
+      },
+      "clause_budget": 11
+    },
+    {
+      "status": "feasible_within_bound",
+      "nodes": 81,
+      "witness_nodes": 35,
+      "cover_nodes": 46,
+      "elapsed_seconds": 0.010306399955879897,
+      "method": "witness_cover",
+      "clauses": [
+        [
+          1,
+          -4,
+          6
+        ],
+        [
+          -1,
+          4,
+          6
+        ],
+        [
+          2,
+          3,
+          -6
+        ],
+        [
+          -2,
+          -3,
+          -6
+        ],
+        [
+          -2,
+          3,
+          6
+        ],
+        [
+          2,
+          -3,
+          6
+        ],
+        [
+          1,
+          4,
+          -6
+        ],
+        [
+          -1,
+          5,
+          -6
+        ],
+        [
+          -4,
+          -5,
+          -6
+        ],
+        [
+          -2,
+          -3,
+          5
+        ],
+        [
+          2,
+          3,
+          -5
+        ]
+      ],
+      "minimum_clauses": null,
+      "warning": "Feasible inside this bound; minimality requires smaller-bound exclusion.",
+      "specification": {
+        "boundary": 5,
+        "auxiliary": 1,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "contract": "decision",
+        "factor": 1
+      },
+      "clause_budget": 11
+    },
+    {
+      "status": "feasible_within_bound",
+      "nodes": 875,
+      "witness_nodes": 779,
+      "cover_nodes": 96,
+      "elapsed_seconds": 0.03791409998666495,
+      "method": "witness_cover",
+      "clauses": [
+        [
+          1,
+          -4,
+          7
+        ],
+        [
+          -1,
+          4,
+          7
+        ],
+        [
+          2,
+          3,
+          -7
+        ],
+        [
+          -2,
+          -3,
+          -7
+        ],
+        [
+          -2,
+          3,
+          7
+        ],
+        [
+          2,
+          -3,
+          7
+        ],
+        [
+          1,
+          4,
+          -7
+        ],
+        [
+          -1,
+          5,
+          -7
+        ],
+        [
+          -4,
+          -5,
+          -7
+        ],
+        [
+          -2,
+          -3,
+          5
+        ],
+        [
+          2,
+          3,
+          -5
+        ]
+      ],
+      "minimum_clauses": null,
+      "warning": "Feasible inside this bound; minimality requires smaller-bound exclusion.",
+      "specification": {
+        "boundary": 5,
+        "auxiliary": 2,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "contract": "uniform",
+        "factor": 2
+      },
+      "clause_budget": 11
+    },
+    {
+      "status": "feasible_within_bound",
+      "nodes": 100,
+      "witness_nodes": 35,
+      "cover_nodes": 65,
+      "elapsed_seconds": 0.010438900033477694,
+      "method": "witness_cover",
+      "clauses": [
+        [
+          1,
+          -4,
+          6
+        ],
+        [
+          -1,
+          4,
+          6
+        ],
+        [
+          2,
+          3,
+          -6
+        ],
+        [
+          -2,
+          -3,
+          -6
+        ],
+        [
+          -2,
+          3,
+          6
+        ],
+        [
+          -3,
+          5,
+          6
+        ],
+        [
+          2,
+          -5,
+          6
+        ],
+        [
+          1,
+          4,
+          -6
+        ],
+        [
+          -1,
+          5,
+          -6
+        ],
+        [
+          -4,
+          -5,
+          -6
+        ]
+      ],
+      "minimum_clauses": null,
+      "warning": "Feasible inside this bound; minimality requires smaller-bound exclusion.",
+      "specification": {
+        "boundary": 5,
+        "auxiliary": 1,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "contract": "exact",
+        "factor": 1
+      },
+      "clause_budget": 10
+    },
+    {
+      "status": "feasible_within_bound",
+      "nodes": 96,
+      "witness_nodes": 35,
+      "cover_nodes": 61,
+      "elapsed_seconds": 0.009940999967511743,
+      "method": "witness_cover",
+      "clauses": [
+        [
+          1,
+          -4,
+          6
+        ],
+        [
+          -1,
+          4,
+          6
+        ],
+        [
+          2,
+          3,
+          -6
+        ],
+        [
+          -2,
+          -3,
+          -6
+        ],
+        [
+          -2,
+          3,
+          6
+        ],
+        [
+          -3,
+          5,
+          6
+        ],
+        [
+          2,
+          -5,
+          6
+        ],
+        [
+          1,
+          4,
+          -6
+        ],
+        [
+          -1,
+          5,
+          -6
+        ],
+        [
+          -4,
+          -5,
+          -6
+        ]
+      ],
+      "minimum_clauses": null,
+      "warning": "Feasible inside this bound; minimality requires smaller-bound exclusion.",
+      "specification": {
+        "boundary": 5,
+        "auxiliary": 1,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "contract": "decision",
+        "factor": 1
+      },
+      "clause_budget": 10
+    },
+    {
+      "status": "feasible_within_bound",
+      "nodes": 883,
+      "witness_nodes": 779,
+      "cover_nodes": 104,
+      "elapsed_seconds": 0.0373500999994576,
+      "method": "witness_cover",
+      "clauses": [
+        [
+          1,
+          -4,
+          7
+        ],
+        [
+          -1,
+          4,
+          7
+        ],
+        [
+          2,
+          3,
+          -7
+        ],
+        [
+          -2,
+          -3,
+          -7
+        ],
+        [
+          -2,
+          3,
+          7
+        ],
+        [
+          -3,
+          5,
+          7
+        ],
+        [
+          2,
+          -5,
+          7
+        ],
+        [
+          1,
+          4,
+          -7
+        ],
+        [
+          -1,
+          5,
+          -7
+        ],
+        [
+          -4,
+          -5,
+          -7
+        ]
+      ],
+      "minimum_clauses": null,
+      "warning": "Feasible inside this bound; minimality requires smaller-bound exclusion.",
+      "specification": {
+        "boundary": 5,
+        "auxiliary": 2,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "contract": "uniform",
+        "factor": 2
+      },
+      "clause_budget": 10
+    },
+    {
+      "status": "no_gadget_within_bound",
+      "nodes": 424,
+      "witness_nodes": 211,
+      "cover_nodes": 213,
+      "elapsed_seconds": 0.020356499997433275,
+      "method": "witness_cover",
+      "specification": {
+        "boundary": 5,
+        "auxiliary": 1,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "contract": "exact",
+        "factor": 1
+      },
+      "clause_budget": 9
+    },
+    {
+      "status": "no_gadget_within_bound",
+      "nodes": 391,
+      "witness_nodes": 211,
+      "cover_nodes": 180,
+      "elapsed_seconds": 0.01744429999962449,
+      "method": "witness_cover",
+      "specification": {
+        "boundary": 5,
+        "auxiliary": 1,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "contract": "decision",
+        "factor": 1
+      },
+      "clause_budget": 9
+    },
+    {
+      "status": "no_gadget_within_bound",
+      "nodes": 11491,
+      "witness_nodes": 10699,
+      "cover_nodes": 792,
+      "elapsed_seconds": 0.1996299999882467,
+      "method": "witness_cover",
+      "specification": {
+        "boundary": 5,
+        "auxiliary": 2,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "contract": "uniform",
+        "factor": 2
+      },
+      "clause_budget": 9
+    },
+    {
+      "status": "no_gadget_within_bound",
+      "nodes": 376,
+      "witness_nodes": 211,
+      "cover_nodes": 165,
+      "elapsed_seconds": 0.01831690000835806,
+      "method": "witness_cover",
+      "specification": {
+        "boundary": 5,
+        "auxiliary": 1,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "contract": "exact",
+        "factor": 1
+      },
+      "clause_budget": 8
+    },
+    {
+      "status": "no_gadget_within_bound",
+      "nodes": 376,
+      "witness_nodes": 211,
+      "cover_nodes": 165,
+      "elapsed_seconds": 0.017420399992261082,
+      "method": "witness_cover",
+      "specification": {
+        "boundary": 5,
+        "auxiliary": 1,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "contract": "decision",
+        "factor": 1
+      },
+      "clause_budget": 8
+    },
+    {
+      "status": "no_gadget_within_bound",
+      "nodes": 11353,
+      "witness_nodes": 10699,
+      "cover_nodes": 654,
+      "elapsed_seconds": 0.1845068999682553,
+      "method": "witness_cover",
+      "specification": {
+        "boundary": 5,
+        "auxiliary": 2,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "contract": "uniform",
+        "factor": 2
+      },
+      "clause_budget": 8
+    },
+    {
+      "status": "no_gadget_within_bound",
+      "nodes": 729,
+      "witness_nodes": 211,
+      "cover_nodes": 518,
+      "elapsed_seconds": 0.02331149997189641,
+      "method": "witness_cover",
+      "specification": {
+        "boundary": 5,
+        "auxiliary": 1,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "contract": "exact",
+        "factor": 1
+      },
+      "clause_budget": 10,
+      "literal_budget": 29
+    },
+    {
+      "status": "no_gadget_within_bound",
+      "nodes": 717,
+      "witness_nodes": 211,
+      "cover_nodes": 506,
+      "elapsed_seconds": 0.021530100028030574,
+      "method": "witness_cover",
+      "specification": {
+        "boundary": 5,
+        "auxiliary": 1,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "contract": "decision",
+        "factor": 1
+      },
+      "clause_budget": 10,
+      "literal_budget": 29
+    },
+    {
+      "status": "no_gadget_within_bound",
+      "nodes": 12203,
+      "witness_nodes": 10699,
+      "cover_nodes": 1504,
+      "elapsed_seconds": 0.21426660002907738,
+      "method": "witness_cover",
+      "specification": {
+        "boundary": 5,
+        "auxiliary": 2,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "contract": "uniform",
+        "factor": 2
+      },
+      "clause_budget": 10,
+      "literal_budget": 29
+    },
+    {
+      "status": "no_gadget_within_bound",
+      "nodes": 5,
+      "witness_nodes": 5,
+      "cover_nodes": 0,
+      "elapsed_seconds": 0.002388100023381412,
+      "method": "witness_cover",
+      "specification": {
+        "boundary": 5,
+        "auxiliary": 0,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "contract": "decision",
+        "factor": 1
+      },
+      "clause_budget": 64,
+      "literal_budget": null
+    },
+    {
+      "status": "no_gadget_within_bound",
+      "nodes": 5,
+      "witness_nodes": 5,
+      "cover_nodes": 0,
+      "elapsed_seconds": 0.007842999999411404,
+      "method": "witness_cover",
+      "specification": {
+        "boundary": 5,
+        "auxiliary": 1,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "contract": "uniform",
+        "factor": 2
+      },
+      "clause_budget": 64,
+      "literal_budget": null
+    },
+    {
+      "status": "incomplete",
+      "nodes": 149943,
+      "witness_nodes": 11877,
+      "cover_nodes": 138065,
+      "elapsed_seconds": 30.000161700008903,
+      "specification": {
+        "boundary": 5,
+        "auxiliary": 2,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "contract": "exact",
+        "factor": 1
+      },
+      "clause_budget": 9,
+      "literal_budget": null
+    },
+    {
+      "status": "incomplete",
+      "nodes": 187039,
+      "witness_nodes": 16393,
+      "cover_nodes": 170645,
+      "elapsed_seconds": 30.000110499968287,
+      "specification": {
+        "boundary": 5,
+        "auxiliary": 2,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "contract": "decision",
+        "factor": 1
+      },
+      "clause_budget": 9,
+      "literal_budget": null
+    }
+  ]
+}

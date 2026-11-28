@@ -1,0 +1,264 @@
+{
+  "successful": true,
+  "canonical_admission": true,
+  "adds_lean_coverage": false,
+  "audited_declarations": {
+    "NPFormal.FirstTrueStar.Star": [],
+    "NPFormal.FirstTrueStar.accepts": [],
+    "NPFormal.FirstTrueStar.Fiber": [],
+    "NPFormal.FirstTrueStar.singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.finite_injection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.finite_surjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.shared_label": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.decision_minimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.uniform_minimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.minimum_labels_anchored": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.decisionSingletons": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.anchor_forces_true": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.pairWord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.pair_slot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.allows": [],
+    "NPFormal.FirstTrueStar.exact": [],
+    "NPFormal.FirstTrueStar.first_iff": [
+      "propext"
+    ],
+    "NPFormal.FirstTrueStar.exact_unique": [
+      "propext"
+    ],
+    "NPFormal.FirstTrueStar.exactWitnesses": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.rejected": [
+      "propext"
+    ],
+    "NPFormal.FirstTrueStar.clone": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.clonedFiber": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.cloneWitnesses": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.changePort": [],
+    "NPFormal.FirstTrueStar.Separated": [],
+    "NPFormal.FirstTrueStar.separated_labels": [
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.separated_minimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.StrictPair": [],
+    "NPFormal.FirstTrueStar.strictPairs": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.strictPairs_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.anchor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.otherPort": [],
+    "NPFormal.FirstTrueStar.Entry": [],
+    "NPFormal.FirstTrueStar.entryUniverse": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.entries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.mem_entries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.tuple_minimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.uniform_tuple_minimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.decision_tuple_minimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.cloned_tuple_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.cloneIndex": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.cloned_tuple_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.unanchored_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.chargedPort": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.arbitrary_tuple_minimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.decision_arbitrary_tuples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.uniform_arbitrary_tuples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "native_star": {
+    "formulas": 630,
+    "target_worlds": 530680,
+    "inverses": 3451,
+    "cloned_fibers": 1512,
+    "minimum_label_enumerations": [
+      {
+        "ports": 2,
+        "factor": 1,
+        "representations": 4,
+        "free_entry_minimum": 1,
+        "uniform_achievers": 2
+      },
+      {
+        "ports": 3,
+        "factor": 1,
+        "representations": 64,
+        "free_entry_minimum": 3,
+        "uniform_achievers": 6
+      },
+      {
+        "ports": 4,
+        "factor": 1,
+        "representations": 4096,
+        "free_entry_minimum": 6,
+        "uniform_achievers": 24
+      },
+      {
+        "ports": 3,
+        "factor": 2,
+        "representations": 4096,
+        "free_entry_minimum": 6,
+        "uniform_achievers": 102
+      }
+    ]
+  },
+  "csp_table_cross_language": {
+    "prefix": {
+      "profiles": 1901,
+      "source_worlds": 9676,
+      "target_worlds": 102276,
+      "inverse_pairs": 8044
+    },
+    "hidden": {
+      "profiles": 264,
+      "source_worlds": 2093,
+      "target_worlds": 8405,
+      "inverse_pairs": 1032
+    },
+    "reverse": {
+      "profiles": 608,
+      "source_worlds": 4474,
+      "inverse_pairs": 2218,
+      "cnf_models": 2218,
+      "complete_target_profiles": 280,
+      "exhaustive_target_worlds": 525128,
+      "cross_language_full_target_profiles": 280,
+      "cross_language_target_worlds": 525128
+    },
+    "one_hidden_or": {
+      "profiles": 27,
+      "source_worlds": 1533,
+      "target_worlds": 21516,
+      "inverse_pairs": 3012
+    }
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 200000000
+  },
+  "peak_job_commit_bytes": 58204160,
+  "sha256": {
+    "np/formal/verification.json": "b6008462ad8095bf3733f763d43d57bd2138173239ade945eb81d8df800c8a96",
+    "np/research/finite_tables/verify.py": "91ec5559c5b4246828fd17dfb779eb498a3b1a9cc2c57572d0c00847674d3259",
+    "np/research/finite_tables/check_star_tables.py": "796b99447a15d2423516c7fbfa8607b7dba8780455fef55c687905795311dcf9",
+    "np/research/finite_tables/star_tables.py": "ad4aef5a1c25adfecebb2d136d145ace45a32e7bb182b50fe1b1acb97795749a"
+  }
+}

@@ -1,0 +1,544 @@
+{
+  "schema_version": 1,
+  "family": "linear",
+  "cases": [
+    {
+      "id": "binary-ilp/weighted-empty-true",
+      "problem": "binary-ilp",
+      "instance": {
+        "model": "BinaryILP",
+        "fields": {
+          "nvars": 0,
+          "matrix": [],
+          "rhs": [],
+          "coefficient_bits": 1,
+          "rhs_bits": 1
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "weighted-empty-true"
+      ],
+      "categories": [
+        "positive",
+        "regression",
+        "weighted-row"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Complete Boolean-word count for a signed weighted-row boundary; no external exercise text copied."
+      }
+    },
+    {
+      "id": "binary-ilp/weighted-empty-false",
+      "problem": "binary-ilp",
+      "instance": {
+        "model": "BinaryILP",
+        "fields": {
+          "nvars": 0,
+          "matrix": [
+            []
+          ],
+          "rhs": [
+            -1
+          ],
+          "coefficient_bits": 1,
+          "rhs_bits": 1
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "weighted-empty-false"
+      ],
+      "categories": [
+        "negative",
+        "regression",
+        "weighted-row"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Complete Boolean-word count for a signed weighted-row boundary; no external exercise text copied."
+      }
+    },
+    {
+      "id": "binary-ilp/weighted-free",
+      "problem": "binary-ilp",
+      "instance": {
+        "model": "BinaryILP",
+        "fields": {
+          "nvars": 5,
+          "matrix": [],
+          "rhs": [],
+          "coefficient_bits": 1,
+          "rhs_bits": 1
+        }
+      },
+      "expected_count": 32,
+      "roles": [
+        "weighted-free"
+      ],
+      "categories": [
+        "positive",
+        "regression",
+        "weighted-row"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Complete Boolean-word count for a signed weighted-row boundary; no external exercise text copied."
+      }
+    },
+    {
+      "id": "binary-ilp/weighted-zero-vacuous",
+      "problem": "binary-ilp",
+      "instance": {
+        "model": "BinaryILP",
+        "fields": {
+          "nvars": 3,
+          "matrix": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "rhs": [
+            0
+          ],
+          "coefficient_bits": 1,
+          "rhs_bits": 1
+        }
+      },
+      "expected_count": 8,
+      "roles": [
+        "weighted-zero-vacuous"
+      ],
+      "categories": [
+        "positive",
+        "regression",
+        "weighted-row"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Complete Boolean-word count for a signed weighted-row boundary; no external exercise text copied."
+      }
+    },
+    {
+      "id": "binary-ilp/weighted-zero-impossible",
+      "problem": "binary-ilp",
+      "instance": {
+        "model": "BinaryILP",
+        "fields": {
+          "nvars": 3,
+          "matrix": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "rhs": [
+            -1
+          ],
+          "coefficient_bits": 1,
+          "rhs_bits": 1
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "weighted-zero-impossible"
+      ],
+      "categories": [
+        "negative",
+        "regression",
+        "weighted-row"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Complete Boolean-word count for a signed weighted-row boundary; no external exercise text copied."
+      }
+    },
+    {
+      "id": "binary-ilp/weighted-unit-positive",
+      "problem": "binary-ilp",
+      "instance": {
+        "model": "BinaryILP",
+        "fields": {
+          "nvars": 3,
+          "matrix": [
+            [
+              -4,
+              0,
+              0
+            ]
+          ],
+          "rhs": [
+            -1
+          ],
+          "coefficient_bits": 3,
+          "rhs_bits": 1
+        }
+      },
+      "expected_count": 4,
+      "roles": [
+        "weighted-unit-positive"
+      ],
+      "categories": [
+        "positive",
+        "regression",
+        "weighted-row"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Complete Boolean-word count for a signed weighted-row boundary; no external exercise text copied."
+      }
+    },
+    {
+      "id": "binary-ilp/weighted-unit-negative",
+      "problem": "binary-ilp",
+      "instance": {
+        "model": "BinaryILP",
+        "fields": {
+          "nvars": 3,
+          "matrix": [
+            [
+              4,
+              0,
+              0
+            ]
+          ],
+          "rhs": [
+            3
+          ],
+          "coefficient_bits": 4,
+          "rhs_bits": 3
+        }
+      },
+      "expected_count": 4,
+      "roles": [
+        "weighted-unit-negative"
+      ],
+      "categories": [
+        "positive",
+        "regression",
+        "weighted-row"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Complete Boolean-word count for a signed weighted-row boundary; no external exercise text copied."
+      }
+    },
+    {
+      "id": "binary-ilp/weighted-light-support",
+      "problem": "binary-ilp",
+      "instance": {
+        "model": "BinaryILP",
+        "fields": {
+          "nvars": 3,
+          "matrix": [
+            [
+              100,
+              1,
+              0
+            ]
+          ],
+          "rhs": [
+            1
+          ],
+          "coefficient_bits": 8,
+          "rhs_bits": 2
+        }
+      },
+      "expected_count": 4,
+      "roles": [
+        "weighted-light-support"
+      ],
+      "categories": [
+        "positive",
+        "regression",
+        "weighted-row"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Complete Boolean-word count for a signed weighted-row boundary; no external exercise text copied."
+      }
+    },
+    {
+      "id": "binary-ilp/weighted-or-three",
+      "problem": "binary-ilp",
+      "instance": {
+        "model": "BinaryILP",
+        "fields": {
+          "nvars": 3,
+          "matrix": [
+            [
+              -1,
+              -1,
+              -1
+            ]
+          ],
+          "rhs": [
+            -1
+          ],
+          "coefficient_bits": 1,
+          "rhs_bits": 1
+        }
+      },
+      "expected_count": 7,
+      "roles": [
+        "weighted-or-three"
+      ],
+      "categories": [
+        "positive",
+        "regression",
+        "weighted-row"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Complete Boolean-word count for a signed weighted-row boundary; no external exercise text copied."
+      }
+    },
+    {
+      "id": "binary-ilp/wide-clause",
+      "problem": "binary-ilp",
+      "instance": {
+        "model": "BinaryILP",
+        "fields": {
+          "nvars": 5,
+          "matrix": [
+            [
+              -1,
+              -1,
+              -1,
+              -1,
+              0
+            ]
+          ],
+          "rhs": [
+            -1
+          ],
+          "coefficient_bits": 1,
+          "rhs_bits": 1
+        }
+      },
+      "expected_count": 30,
+      "roles": [
+        "wide-clause"
+      ],
+      "categories": [
+        "positive",
+        "regression",
+        "weighted-row"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Complete Boolean-word count for a signed weighted-row boundary; no external exercise text copied."
+      }
+    },
+    {
+      "id": "binary-ilp/weighted-general",
+      "problem": "binary-ilp",
+      "instance": {
+        "model": "BinaryILP",
+        "fields": {
+          "nvars": 3,
+          "matrix": [
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "rhs": [
+            1
+          ],
+          "coefficient_bits": 2,
+          "rhs_bits": 2
+        }
+      },
+      "expected_count": 4,
+      "roles": [
+        "weighted-general"
+      ],
+      "categories": [
+        "positive",
+        "regression",
+        "weighted-row"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Complete Boolean-word count for a signed weighted-row boundary; no external exercise text copied."
+      }
+    },
+    {
+      "id": "binary-ilp/weighted-contradiction",
+      "problem": "binary-ilp",
+      "instance": {
+        "model": "BinaryILP",
+        "fields": {
+          "nvars": 2,
+          "matrix": [
+            [
+              1,
+              0
+            ],
+            [
+              -1,
+              0
+            ]
+          ],
+          "rhs": [
+            0,
+            -1
+          ],
+          "coefficient_bits": 2,
+          "rhs_bits": 1
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "weighted-contradiction"
+      ],
+      "categories": [
+        "negative",
+        "regression",
+        "weighted-row"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Complete Boolean-word count for a signed weighted-row boundary; no external exercise text copied."
+      }
+    },
+    {
+      "id": "binary-ilp/weighted-duplicate",
+      "problem": "binary-ilp",
+      "instance": {
+        "model": "BinaryILP",
+        "fields": {
+          "nvars": 3,
+          "matrix": [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "rhs": [
+            1,
+            1,
+            0
+          ],
+          "coefficient_bits": 2,
+          "rhs_bits": 2
+        }
+      },
+      "expected_count": 6,
+      "roles": [
+        "weighted-duplicate"
+      ],
+      "categories": [
+        "positive",
+        "regression",
+        "weighted-row"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Complete Boolean-word count for a signed weighted-row boundary; no external exercise text copied."
+      }
+    },
+    {
+      "id": "binary-ilp/weighted-wide-unit",
+      "problem": "binary-ilp",
+      "instance": {
+        "model": "BinaryILP",
+        "fields": {
+          "nvars": 3,
+          "matrix": [
+            [
+              170141183460469231731687303715884105728,
+              1,
+              0
+            ]
+          ],
+          "rhs": [
+            1
+          ],
+          "coefficient_bits": 129,
+          "rhs_bits": 2
+        }
+      },
+      "expected_count": 4,
+      "roles": [
+        "weighted-wide-unit"
+      ],
+      "categories": [
+        "positive",
+        "regression",
+        "weighted-row"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Complete Boolean-word count for a signed weighted-row boundary; no external exercise text copied."
+      }
+    },
+    {
+      "id": "binary-ilp/weighted-mixed",
+      "problem": "binary-ilp",
+      "instance": {
+        "model": "BinaryILP",
+        "fields": {
+          "nvars": 4,
+          "matrix": [
+            [
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            [
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "rhs": [
+            -1,
+            1,
+            0
+          ],
+          "coefficient_bits": 2,
+          "rhs_bits": 2
+        }
+      },
+      "expected_count": 7,
+      "roles": [
+        "weighted-mixed"
+      ],
+      "categories": [
+        "positive",
+        "regression",
+        "weighted-row"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Complete Boolean-word count for a signed weighted-row boundary; no external exercise text copied."
+      }
+    }
+  ]
+}

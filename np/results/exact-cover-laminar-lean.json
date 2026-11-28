@@ -1,0 +1,235 @@
+{
+  "successful": true,
+  "audited_declarations": {
+    "NPFormal.Count21Payload.cutoff_range": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21Payload.exactOneRow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21Payload.exactProduct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21Payload.exact_attained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21Payload.exact_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21Payload.exact_one_row_attained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21Payload.exact_one_row_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21Payload.exact_variables": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21Payload.no_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21Payload.one_row_floor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21Payload.rows_required": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21Payload.small_unit_count": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21Payload.strict_attained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21Payload.strict_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21Payload.strict_variables": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21Payload.two_bit_census": [],
+    "NPFormal.Count21Payload.two_excluded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21Payload.unit_excluded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21Payload.unit_five_census": [],
+    "NPFormal.Count21Witnesses.castIndex": [],
+    "NPFormal.Count21Witnesses.oneRowCode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21Witnesses.productCode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21Witnesses.reversal": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21Witnesses.reverseIndex": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21Witnesses.reverse_involutive": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21Witnesses.strictCode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21Witnesses.targetRank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSupports.Support": [],
+    "NPFormal.LaminarSupports.below": [],
+    "NPFormal.LaminarSupports.disjoint": [],
+    "NPFormal.LaminarSupports.forcedZero": [],
+    "NPFormal.LaminarSupports.holds": [],
+    "NPFormal.LaminarSupports.indexedColumns": [],
+    "NPFormal.LaminarSupports.indexedWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSupports.indexed_holds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSupports.laminar_projects": [
+      "Quot.sound"
+    ],
+    "NPFormal.LaminarSupports.outside": [],
+    "NPFormal.LaminarSupports.projected_holds": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSupports.projects": [],
+    "NPFormal.LaminarSupports.same_supports": [],
+    "NPFormal.LaminarSupports.selected": [],
+    "NPFormal.LaminarSupports.selected_iff": [
+      "propext"
+    ],
+    "NPFormal.LaminarSupports.split_impossible": [
+      "propext"
+    ],
+    "NPFormal.LaminarSupports.witnesses": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RowCountSpectrum.above_sum": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RowCountSpectrum.below_zero": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RowCountSpectrum.binary_blocks": [
+      "propext"
+    ],
+    "NPFormal.RowCountSpectrum.coefficients": [],
+    "NPFormal.RowCountSpectrum.cube_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RowCountSpectrum.cumulative": [],
+    "NPFormal.RowCountSpectrum.dot_head": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RowCountSpectrum.limit_mono": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RowCountSpectrum.magnitudes": [],
+    "NPFormal.RowCountSpectrum.negativeShift": [],
+    "NPFormal.RowCountSpectrum.normalized": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RowCountSpectrum.perm_count": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RowCountSpectrum.single_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RowCountSpectrum.units_mono": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RowCountSpectrum.units_one": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RowCountSpectrum.units_zero": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RowCountSpectrum.zero_even": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "word_replay": {
+    "exact_product": 21,
+    "exact_one_row": 21,
+    "strict_division": 63,
+    "divisor": 3
+  },
+  "sha256": {
+    "research/exact_cover_columns/formal/LaminarSupports.lean": "b0b37de53fe6bf9bca63e2b7e507295489467790242bd69855176fad568893c0",
+    "research/exact_cover_columns/formal/RowCountSpectrum.lean": "1426981ef318ea963cabe12ef20d10f6fb930287bd28259fa945e198a1c22663",
+    "research/exact_cover_columns/formal/Count21Payload.lean": "17dc2cb37b5192d4b635ae6e3a3087d608c5b9af0b4a0c2512a16890b140636c",
+    "research/exact_cover_columns/formal/Count21Witnesses.lean": "479e33bfa8f58fdc59615f00b835eeeb51eb3b82eadb5bed210e3466f888b27f",
+    "research/exact_cover_columns/formal/Count21WordFixtures.lean": "ff3d5b10a1742a39b40224afde812ee5ba9d118be765500dd7fd1fdb003d73fd",
+    "research/exact_cover_columns/verify_laminar_lean.py": "1e0140d85106fc720d67ec9ed1eb0d2ebbdb04c82da912ff9614d8aa57ed980d",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "encodings/rank_encodings.py": "ec258ddafae118ea0c2a176dc35bcd8470870a781ad996c848f5112d91ca3109",
+    "research/exact_cover_columns/laminar_rank.py": "76f6a53efa8ffed4d3a363fba6103352cc79c18cd8ae35507f79568717a37f83"
+  },
+  "peak_job_commit_bytes": 946429952
+}

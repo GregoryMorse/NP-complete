@@ -1,0 +1,130 @@
+{
+  "successful": true,
+  "canonical_admission": false,
+  "source_sha256": "f174f154a5205bbe844c78e71fd8fb4ec36938aa5ba60ad150e96d98cfab2b0f",
+  "canonical_parent_sha256": "8769b881ce8a57eb7b53262e2e637a70d53c4603ae7ad10f062969795bde20c8",
+  "dependencies_sha256": {
+    "np/research/partition_tags/PartitionCore.lean": "f174f154a5205bbe844c78e71fd8fb4ec36938aa5ba60ad150e96d98cfab2b0f",
+    "np/research/partition_tags/PartitionSum.lean": "1d726466c258745e79f8b64f99edd29ba309046262e8f1d0a45d063555ff4103",
+    "np/research/partition_tags/PartitionFixtures.lean": "15922df03564bf8c21ad7cdb92b980d139f9ebf89792cc1eb66ec0049218c015",
+    "np/research/partition_tags/partition_sum_cases.json": "b6e5f0d049be9fa013866d8bb615fbd95ddb81e01f2f6ce2550c0bd93c4794da",
+    "np/tmp/partition_sum_native.py": "4f6b39ad633a7c9bd436fe048b77bb96351997b275bc7de10c7313a2835e4db4",
+    "np/families/numeric.py": "08d4c8be1355907b00880d1323e4ea3d9f9e519c7d3194955e00490b3ef4429f",
+    "np/transforms/numeric.py": "1c462db70413ca093ba47f1cbf69ec90f00d5062c9286276de7350ada00700d8",
+    "np/formal/verification.json": "8769b881ce8a57eb7b53262e2e637a70d53c4603ae7ad10f062969795bde20c8",
+    "np/families/common.py": "69989200325dc03e0915583b636da0a9d6dc0f124a2cc68ffce843ba77a7f1bc",
+    "np/families/models.py": "e165170c77ebeff6a075c0e36d93bc215d4c3f70905a85fdc88083357dfdeb9f",
+    "np/classic.py": "ab6feb889b52e0815b81bad928c1f5dd9510fdc0393993c532f9b15e822f411d",
+    "np/lab.py": "4c217a0b69e822a63800db0be8362599ae4649053bd6442cf956380651a28a96",
+    "np/formal/check_numeric_ilp.py": "2ed734eac53d28398c201c0d3a9fd8b1855d9c155b0cb5bc4992476768c59f68",
+    "np/optimality/memory.py": "7b6e2379566e9dce19063bbb9a7e48e5203dd50707c1c573b333cf5033fb09de",
+    "np/formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "audited_declarations": {
+    "NPFormal.PartitionCore.weight": [],
+    "NPFormal.PartitionCore.mass": [],
+    "NPFormal.PartitionCore.firstFalse": [
+      "propext"
+    ],
+    "NPFormal.PartitionCore.raw": [],
+    "NPFormal.PartitionCore.truth": [
+      "propext"
+    ],
+    "NPFormal.PartitionCore.RawModel": [],
+    "NPFormal.PartitionCore.Model": [
+      "propext"
+    ],
+    "NPFormal.PartitionCore.complement": [],
+    "NPFormal.PartitionCore.complement_involutive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.PartitionCore.complement_weight": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.PartitionCore.raw_complement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.PartitionCore.truth_iff": [
+      "propext"
+    ],
+    "NPFormal.PartitionCore.rawFlip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.PartitionCore.rawFlip_involutive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.PartitionCore.canonical_toggle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.PartitionCore.canonicalWitnesses": [
+      "propext"
+    ],
+    "NPFormal.PartitionCore.phaseWitnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.PartitionCore.count_of_equiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.PartitionCore.raw_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.PartitionCore.raw_count_division": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.PartitionCore.empty_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.PartitionCore.odd_rejects": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.PartitionCore.weight_cons": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.PartitionCore.drop_weight": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.PartitionCore.tailTruth": [],
+    "NPFormal.PartitionCore.tailWitnesses": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.PartitionCore.tail_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axiom_log": "'NPFormal.PartitionCore.weight' does not depend on any axioms\n'NPFormal.PartitionCore.mass' does not depend on any axioms\n'NPFormal.PartitionCore.firstFalse' depends on axioms: [propext]\n'NPFormal.PartitionCore.raw' does not depend on any axioms\n'NPFormal.PartitionCore.truth' depends on axioms: [propext]\n'NPFormal.PartitionCore.RawModel' does not depend on any axioms\n'NPFormal.PartitionCore.Model' depends on axioms: [propext]\n'NPFormal.PartitionCore.complement' does not depend on any axioms\n'NPFormal.PartitionCore.complement_involutive' depends on axioms: [propext, Quot.sound]\n'NPFormal.PartitionCore.complement_weight' depends on axioms: [propext, Quot.sound]\n'NPFormal.PartitionCore.raw_complement' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.PartitionCore.truth_iff' depends on axioms: [propext]\n'NPFormal.PartitionCore.rawFlip' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.PartitionCore.rawFlip_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.PartitionCore.canonical_toggle' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.PartitionCore.canonicalWitnesses' depends on axioms: [propext]\n'NPFormal.PartitionCore.phaseWitnesses' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.PartitionCore.count_of_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.PartitionCore.raw_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.PartitionCore.raw_count_division' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.PartitionCore.empty_counts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NPFormal.PartitionCore.odd_rejects' depends on axioms: [propext, Quot.sound]\n'NPFormal.PartitionCore.weight_cons' depends on axioms: [propext, Quot.sound]\n'NPFormal.PartitionCore.drop_weight' depends on axioms: [propext, Quot.sound]\n'NPFormal.PartitionCore.tailTruth' does not depend on any axioms\n'NPFormal.PartitionCore.tailWitnesses' depends on axioms: [propext, Quot.sound]\n'NPFormal.PartitionCore.tail_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1300000000
+  },
+  "peak_job_commit_bytes": 893837312,
+  "elapsed_seconds": 94.73620650000521,
+  "scope": "Partition normalization, ordinary phase/tail bijections and counts; actual declared positive partition-to-subset-sum empty/odd/even constructor, full destination vectors, minimum target field and polynomial bit bounds. The mathematical core admits nonnegative weights; the actual source enforces positivity. No full-grid or unrestricted optimum follows.",
+  "historical": true,
+  "historical_reason": "Superseded by the canonical NPFormal module; this staged receipt adds no current coverage."
+}

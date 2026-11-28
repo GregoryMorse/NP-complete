@@ -1,0 +1,635 @@
+{
+  "successful": true,
+  "canonical_admission": false,
+  "audited_declarations": {
+    "NPFormal.SequentialSlots.size": [
+      "propext"
+    ],
+    "NPFormal.SequentialSlots.split": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.SequentialSlots.assignments": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.SequentialSlots.index": [
+      "propext"
+    ],
+    "NPFormal.SequentialSlots.read_encode": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.SequentialSlots.read_decode": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.SequentialSlots.size_eq_sum": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.SequentialSlots.index_eq_offset": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OneHotTables.label": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OneHotTables.label_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OneHotTables.selected": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OneHotTables.selected_true": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OneHotTables.bit_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OneHotTables.oneHot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OneHotTables.lengths": [],
+    "NPFormal.OneHotTables.dimension": [
+      "propext"
+    ],
+    "NPFormal.OneHotTables.position": [
+      "propext"
+    ],
+    "NPFormal.OneHotTables.view": [
+      "propext"
+    ],
+    "NPFormal.OneHotTables.indexWords": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OneHotTables.words": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OneHotTables.indexLabel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OneHotTables.read_label": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OneHotTables.domainRows": [
+      "propext"
+    ],
+    "NPFormal.OneHotTables.baseRows": [
+      "propext"
+    ],
+    "NPFormal.OneHotTables.base_valid": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OneHotTables.domain_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TableLabels.Legal": [],
+    "NPFormal.TableLabels.WellTyped": [],
+    "NPFormal.TableLabels.Columns": [],
+    "NPFormal.TableLabels.values": [],
+    "NPFormal.TableLabels.values_legal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TableLabels.rowIndices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TableLabels.recover_row": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TableLabels.rowCodes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TableLabels.combinations": [],
+    "NPFormal.TableLabels.rowUniverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TableLabels.row_universe_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TableLabels.legal_in_universe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TableLabels.projected_legal": [
+      "propext"
+    ],
+    "NPFormal.TableLabels.full_table": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TableLabels.literal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TableLabels.rowLiterals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TableLabels.row_literals_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TableLabels.row_matches": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TableSupports.Term": [],
+    "NPFormal.TableSupports.truth": [],
+    "NPFormal.TableSupports.Conjunction": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TableSupports.chain": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TableSupports.chain_semantics": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TableSupports.chain_costs": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TableSupports.lifted": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TableSupports.lifted_truth": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TableSupports.Disjunction": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TableSupports.supports": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TableSupports.support_bits": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TableSupports.gates": [],
+    "NPFormal.TableSupports.lifted_gates": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TableSupports.support_shape": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TableSupports.table": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TableSupports.table_valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TableSupports.table_shape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TableSupports.table_width": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TableScript.Job": [],
+    "NPFormal.TableScript.truth": [],
+    "NPFormal.TableScript.lift": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TableScript.lift_truth": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TableScript.emit": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TableScript.emit_valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TableScript.compile": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TableScript.compile_valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TableScript.Cost": [],
+    "NPFormal.TableScript.Cost.add": [],
+    "NPFormal.TableScript.cost": [],
+    "NPFormal.TableScript.total": [],
+    "NPFormal.TableScript.lift_cost": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TableScript.total_lift": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TableScript.emit_shape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TableScript.compile_shape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TableScript.emit_width": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TableScript.compile_width": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CSPCNF.bad": [],
+    "NPFormal.CSPCNF.bad_impossible": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CSPCNF.table_not_empty": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CSPCNF.nonemptyTerm": [],
+    "NPFormal.CSPCNF.term_matches": [],
+    "NPFormal.CSPCNF.term_length": [
+      "propext"
+    ],
+    "NPFormal.CSPCNF.terms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CSPCNF.terms_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CSPCNF.terms_match": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CSPCNF.tableJobs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CSPCNF.zero_scope": [],
+    "NPFormal.CSPCNF.table_jobs_correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CSPCNF.domainJobs": [
+      "propext"
+    ],
+    "NPFormal.CSPCNF.constraintJobs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CSPCNF.jobs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CSPCNF.domain_check": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CSPCNF.constraint_check": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CSPCNF.sourceBase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CSPCNF.script": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CSPCNF.liveOutput": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CSPCNF.cachedProgram": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CSPCNF.liveWitnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CSPCNF.falseCNF": [],
+    "NPFormal.CSPCNF.false_impossible": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CSPCNF.output": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CSPCNF.output_parameters": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CSPCNF.witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CSPCNF.narrow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CSPCNF.problemOf": [],
+    "NPFormal.CSPCNF.finiteProblem": [],
+    "NPFormal.CSPCNF.binaryProblem": [],
+    "NPFormal.CSPCNF.finiteSAT": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CSPCNF.finite3SAT": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CSPCNF.binarySAT": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CSPCNF.binary3SAT": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedHidden.interleave": [
+      "propext"
+    ],
+    "NPFormal.OrderedHidden.interleave_perm": [
+      "propext"
+    ],
+    "NPFormal.OrderedHidden.schedule": [],
+    "NPFormal.OrderedHidden.ordered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedHidden.ordered_perm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedHidden.sortTable": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedHidden.sort_mem": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedHidden.target": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedHidden.table_condition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedHidden.canonical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedHidden.normalized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedHidden.binary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedHidden.reduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedHidden.table_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TableTyping.boolean": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.TableTyping.prefix_typed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TableTyping.hidden": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TableTyping.ordered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TableTyping.satToCSP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TableTyping.threeToCSP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TableTyping.toBinary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.TableTyping.toFinite": [],
+    "NPFormal.HiddenAccounting.tableShape": [],
+    "NPFormal.HiddenAccounting.wideShape": [],
+    "NPFormal.HiddenAccounting.literal_ids": [
+      "propext"
+    ],
+    "NPFormal.HiddenAccounting.column_shape": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.HiddenAccounting.wide_literal_ids": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.HiddenAccounting.table_shapes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.HiddenAccounting.domain_lists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.HiddenAccounting.valueBits": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.HiddenAccounting.payload": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.HiddenAccounting.output_payload": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.unanchored_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.chargedPort": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.arbitrary_tuple_minimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.decision_arbitrary_tuples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.FirstTrueStar.uniform_arbitrary_tuples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "csp_to_cnf_cross_language": {
+    "profiles": 608,
+    "source_worlds": 4474,
+    "inverse_pairs": 2218,
+    "cnf_models": 2218,
+    "complete_target_profiles": 280,
+    "exhaustive_target_worlds": 525128,
+    "cross_language_full_target_profiles": 280,
+    "cross_language_target_worlds": 525128
+  },
+  "ordered_hidden_cross_language": {
+    "profiles": 264,
+    "source_worlds": 2093,
+    "target_worlds": 8405,
+    "inverse_pairs": 1032
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1100000000
+  },
+  "peak_job_commit_bytes": 953180160,
+  "elapsed_seconds": 32.27411979995668,
+  "sha256": {
+    "np/formal/verification.json": "fd25713a114b65b940d8c82cca12147d00e416b950dd98adc7ae216d33478893",
+    "np/research/finite_tables/cnf_formal/SequentialSlots.lean": "a962ae6f1ec6401bdcbbf6dab7bfb16f988458bfe3618411c60d62d8d85fdb98",
+    "np/research/finite_tables/cnf_formal/OneHotTables.lean": "7f96a0f7426335c5f37a6ecdd4dc154c52739fd7caa57b99df5264e53fcc1e94",
+    "np/research/finite_tables/cnf_formal/TableLabels.lean": "38f942885b1cfb71d66a6daf61ad3ab18b29c84a59cd1ea8dd2c17f8634c3082",
+    "np/research/finite_tables/cnf_formal/TableSupports.lean": "148f3cbf434acdc904dec851275cff2d6cac27b2d9a29cd7caa761294c567e19",
+    "np/research/finite_tables/cnf_formal/TableScript.lean": "10bcdc8a58c83b0317fc8e12a88ea683bbeced8dc28824dae6a50153c6f06e7e",
+    "np/research/finite_tables/cnf_formal/CSPCNF.lean": "c6e62a673647963206c75a608d74748c31253f1e29766f0a287b6945d2424ca2",
+    "np/research/finite_tables/cnf_formal/OrderedHidden.lean": "cf13550b8372c655cd13bd442673239d7e0fdc2218c8da2594ae11a5f3091ce0",
+    "np/research/finite_tables/cnf_formal/TableTyping.lean": "bf120c95e8ae68905b4a702d95c524dd0ef6beedb2cad98b24233f74ad891f03",
+    "np/research/finite_tables/cnf_formal/HiddenAccounting.lean": "c408a66208640c224aa7f71cb01af0dadd04a5b77996f4454e2b8a9b45398d54",
+    "np/research/finite_tables/cnf_formal/StarTupleGeneral.lean": "467af6fae385d5bf7d5b049ad01b4219ec45f3deca3e7e7a8d8e4c0bd22892ba",
+    "np/research/finite_tables/cnf_formal/CSPCNFReplay.lean": "a2df29d229c04d7f8f0890a01dd9be57ad228686fbe27efdb117c33d8b5ca6a5",
+    "np/research/finite_tables/cnf_formal/OrderedHiddenReplay.lean": "9616fe71a52eda829c5a670fb34c98a2b580d7910c75f566a16676507203427d",
+    "np/research/finite_tables/verify_cnf.py": "baf518b72d47763a132d1c2eee2b9c765393014f16dd52f8407669f7ee907052",
+    "np/research/finite_tables/check_csp_cnf.py": "5b3c34970d7d25a47402077dc3a9b7a8dba4eb0f66e333e5ae4249e38f5920ce",
+    "np/research/finite_tables/check_hidden_tables.py": "cee26f259a95d6fa8ae23377611b0939643c90b43af0ab6ff4c5eec7543dc4e1",
+    "np/transforms/constraints.py": "fed164a3f8f6fdf8da0b9168d4ddb6542bbcea07d141fb9466b61414560de073",
+    "np/circuits.py": "bed3d1003320e59c5be20038c641386bdae5080e7e80873a9a52c72d480b443b",
+    "np/families/csp.py": "51ae559eeaad6c416bdcd13e13d3b93d66203d6c68f5b3c1161fdc229ef6b58c"
+  }
+}

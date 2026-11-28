@@ -1,0 +1,67 @@
+{
+  "certificate": {
+    "schema_version": 1,
+    "kind": "boundary_relabel_v1",
+    "rule": "signed_boundary_substitution",
+    "basis": {
+      "schema_version": 1,
+      "kind": "nae_symmetry_obstruction_v1",
+      "rule": "even_normalized_fibers",
+      "specification": {
+        "boundary": 3,
+        "auxiliary": 1,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "contract": "uniform",
+        "factor": 1,
+        "family": "nae",
+        "reference_mode": "free"
+      },
+      "specification_sha256": "a734c57f5f66fbe01d5bbc8d5ab1a46aced1b9490a6e4111077eea811a82b2b1",
+      "witness_boundary": 0,
+      "independently_proven": true,
+      "global_reduction_optimality": false,
+      "scope": "All unanchored signed NAE formulas under this decoder; same obstruction for every number of additional private variables."
+    },
+    "basis_sha256": "7af52103887ae8251a5d85d737094c286545f5e01d3b2fc12e20049532659b8d",
+    "permutation": [
+      0,
+      1,
+      2
+    ],
+    "flips": 7,
+    "specification": {
+      "boundary": 3,
+      "auxiliary": 1,
+      "width": 3,
+      "relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "contract": "uniform",
+      "factor": 1,
+      "family": "nae",
+      "reference_mode": "free"
+    },
+    "specification_sha256": "68855df8e3bc9014a98f842df5f2eafa04743d0dbeabfbf51087747664e80914",
+    "independently_proven": true,
+    "global_reduction_optimality": false,
+    "unbounded_auxiliary_minimum_constraints": false,
+    "unbounded_lower_contract": null
+  }
+}

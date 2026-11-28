@@ -1,0 +1,3640 @@
+[
+  {
+    "case": {
+      "bits": 1,
+      "id": "normalize/0000",
+      "items": [],
+      "kind": "partition",
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    "forward": [
+      {
+        "accepted": true,
+        "raw": true,
+        "u": 0
+      }
+    ],
+    "parameters": {
+      "item_bits": 1,
+      "items": [],
+      "n": 0,
+      "payload": 1,
+      "target": 0,
+      "target_bits": 1
+    },
+    "phase": null,
+    "route": "reference",
+    "source_normalized_count": 1,
+    "source_raw_count": 1,
+    "sources": [
+      {
+        "image": [],
+        "source": [],
+        "source_back": []
+      }
+    ],
+    "target_count": 1,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": [],
+        "target_back": [],
+        "u": 0
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 1,
+      "id": "normalize/0000",
+      "items": [],
+      "kind": "partition",
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    "forward": [
+      {
+        "accepted": true,
+        "raw": true,
+        "u": 0
+      }
+    ],
+    "parameters": {
+      "item_bits": 1,
+      "items": [],
+      "n": 0,
+      "payload": 1,
+      "target": 0,
+      "target_bits": 1
+    },
+    "phase": null,
+    "route": "packed",
+    "source_normalized_count": 1,
+    "source_raw_count": 1,
+    "sources": [
+      {
+        "image": [],
+        "source": [],
+        "source_back": []
+      }
+    ],
+    "target_count": 1,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": [],
+        "target_back": [],
+        "u": 0
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 1,
+      "id": "normalize/0001",
+      "items": [
+        1
+      ],
+      "kind": "partition",
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 1
+      }
+    ],
+    "parameters": {
+      "item_bits": 1,
+      "items": [],
+      "n": 0,
+      "payload": 1,
+      "target": 1,
+      "target_bits": 1
+    },
+    "phase": {
+      "backward": [],
+      "forward": []
+    },
+    "route": "reference",
+    "source_normalized_count": 0,
+    "source_raw_count": 0,
+    "sources": [],
+    "target_count": 0,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 1,
+      "id": "normalize/0001",
+      "items": [
+        1
+      ],
+      "kind": "partition",
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 1
+      }
+    ],
+    "parameters": {
+      "item_bits": 1,
+      "items": [],
+      "n": 0,
+      "payload": 1,
+      "target": 1,
+      "target_bits": 1
+    },
+    "phase": {
+      "backward": [],
+      "forward": []
+    },
+    "route": "packed",
+    "source_normalized_count": 0,
+    "source_raw_count": 0,
+    "sources": [],
+    "target_count": 0,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 1,
+      "id": "normalize/0040",
+      "items": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "kind": "partition",
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "raw": true,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "raw": true,
+        "u": 5
+      },
+      {
+        "accepted": true,
+        "raw": true,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 7
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 8
+      },
+      {
+        "accepted": false,
+        "raw": true,
+        "u": 9
+      },
+      {
+        "accepted": true,
+        "raw": true,
+        "u": 10
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 11
+      },
+      {
+        "accepted": true,
+        "raw": true,
+        "u": 12
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 13
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 14
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 15
+      }
+    ],
+    "parameters": {
+      "item_bits": 1,
+      "items": [
+        1,
+        1,
+        1
+      ],
+      "n": 3,
+      "payload": 5,
+      "target": 2,
+      "target_bits": 2
+    },
+    "phase": {
+      "backward": [
+        {
+          "back": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "decoded": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "tag": true,
+          "target": [
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "back": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "decoded": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "tag": true,
+          "target": [
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "back": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "decoded": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "tag": false,
+          "target": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "back": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "decoded": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "tag": true,
+          "target": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "back": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "decoded": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "tag": false,
+          "target": [
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "back": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "decoded": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "tag": false,
+          "target": [
+            false,
+            false,
+            true,
+            true
+          ]
+        }
+      ],
+      "forward": [
+        {
+          "back": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "back_tag": false,
+          "image": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "source": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "tag": false
+        },
+        {
+          "back": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "back_tag": true,
+          "image": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "source": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "tag": true
+        },
+        {
+          "back": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "back_tag": false,
+          "image": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "source": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "tag": false
+        },
+        {
+          "back": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "back_tag": true,
+          "image": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "source": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "tag": true
+        },
+        {
+          "back": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "back_tag": false,
+          "image": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "source": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "tag": false
+        },
+        {
+          "back": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "back_tag": true,
+          "image": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "source": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "tag": true
+        }
+      ]
+    },
+    "route": "reference",
+    "source_normalized_count": 3,
+    "source_raw_count": 6,
+    "sources": [
+      {
+        "image": [
+          true,
+          true,
+          false
+        ],
+        "source": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "source_back": [
+          false,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "image": [
+          true,
+          false,
+          true
+        ],
+        "source": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "source_back": [
+          false,
+          true,
+          false,
+          true
+        ]
+      },
+      {
+        "image": [
+          false,
+          true,
+          true
+        ],
+        "source": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "source_back": [
+          false,
+          false,
+          true,
+          true
+        ]
+      }
+    ],
+    "target_count": 3,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "target_back": [
+          true,
+          true,
+          false
+        ],
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "target_back": [
+          true,
+          false,
+          true
+        ],
+        "u": 5
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "target_back": [
+          false,
+          true,
+          true
+        ],
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 1,
+      "id": "normalize/0040",
+      "items": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "kind": "partition",
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "raw": true,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "raw": true,
+        "u": 5
+      },
+      {
+        "accepted": true,
+        "raw": true,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 7
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 8
+      },
+      {
+        "accepted": false,
+        "raw": true,
+        "u": 9
+      },
+      {
+        "accepted": true,
+        "raw": true,
+        "u": 10
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 11
+      },
+      {
+        "accepted": true,
+        "raw": true,
+        "u": 12
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 13
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 14
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 15
+      }
+    ],
+    "parameters": {
+      "item_bits": 1,
+      "items": [
+        1,
+        1,
+        1
+      ],
+      "n": 3,
+      "payload": 5,
+      "target": 2,
+      "target_bits": 2
+    },
+    "phase": {
+      "backward": [
+        {
+          "back": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "decoded": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "tag": true,
+          "target": [
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "back": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "decoded": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "tag": true,
+          "target": [
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "back": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "decoded": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "tag": false,
+          "target": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "back": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "decoded": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "tag": true,
+          "target": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "back": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "decoded": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "tag": false,
+          "target": [
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "back": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "decoded": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "tag": false,
+          "target": [
+            false,
+            false,
+            true,
+            true
+          ]
+        }
+      ],
+      "forward": [
+        {
+          "back": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "back_tag": false,
+          "image": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "source": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "tag": false
+        },
+        {
+          "back": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "back_tag": true,
+          "image": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "source": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "tag": true
+        },
+        {
+          "back": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "back_tag": false,
+          "image": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "source": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "tag": false
+        },
+        {
+          "back": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "back_tag": true,
+          "image": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "source": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "tag": true
+        },
+        {
+          "back": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "back_tag": false,
+          "image": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "source": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "tag": false
+        },
+        {
+          "back": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "back_tag": true,
+          "image": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "source": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "tag": true
+        }
+      ]
+    },
+    "route": "packed",
+    "source_normalized_count": 3,
+    "source_raw_count": 6,
+    "sources": [
+      {
+        "image": [
+          true,
+          true,
+          false
+        ],
+        "source": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "source_back": [
+          false,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "image": [
+          true,
+          false,
+          true
+        ],
+        "source": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "source_back": [
+          false,
+          true,
+          false,
+          true
+        ]
+      },
+      {
+        "image": [
+          false,
+          true,
+          true
+        ],
+        "source": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "source_back": [
+          false,
+          false,
+          true,
+          true
+        ]
+      }
+    ],
+    "target_count": 3,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "target_back": [
+          true,
+          true,
+          false
+        ],
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "target_back": [
+          true,
+          false,
+          true
+        ],
+        "u": 5
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "target_back": [
+          false,
+          true,
+          true
+        ],
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 18,
+      "id": "normalize/0364",
+      "items": [],
+      "kind": "partition",
+      "label": "padded-header",
+      "target": 0,
+      "target_bits": 1
+    },
+    "forward": [
+      {
+        "accepted": true,
+        "raw": true,
+        "u": 0
+      }
+    ],
+    "parameters": {
+      "item_bits": 18,
+      "items": [],
+      "n": 0,
+      "payload": 1,
+      "target": 0,
+      "target_bits": 1
+    },
+    "phase": null,
+    "route": "reference",
+    "source_normalized_count": 1,
+    "source_raw_count": 1,
+    "sources": [
+      {
+        "image": [],
+        "source": [],
+        "source_back": []
+      }
+    ],
+    "target_count": 1,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": [],
+        "target_back": [],
+        "u": 0
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 18,
+      "id": "normalize/0364",
+      "items": [],
+      "kind": "partition",
+      "label": "padded-header",
+      "target": 0,
+      "target_bits": 1
+    },
+    "forward": [
+      {
+        "accepted": true,
+        "raw": true,
+        "u": 0
+      }
+    ],
+    "parameters": {
+      "item_bits": 1,
+      "items": [],
+      "n": 0,
+      "payload": 1,
+      "target": 0,
+      "target_bits": 1
+    },
+    "phase": null,
+    "route": "packed",
+    "source_normalized_count": 1,
+    "source_raw_count": 1,
+    "sources": [
+      {
+        "image": [],
+        "source": [],
+        "source_back": []
+      }
+    ],
+    "target_count": 1,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": [],
+        "target_back": [],
+        "u": 0
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 18,
+      "id": "normalize/0367",
+      "items": [
+        1
+      ],
+      "kind": "partition",
+      "label": "padded-header",
+      "target": 0,
+      "target_bits": 1
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 1
+      }
+    ],
+    "parameters": {
+      "item_bits": 18,
+      "items": [],
+      "n": 0,
+      "payload": 1,
+      "target": 1,
+      "target_bits": 1
+    },
+    "phase": {
+      "backward": [],
+      "forward": []
+    },
+    "route": "reference",
+    "source_normalized_count": 0,
+    "source_raw_count": 0,
+    "sources": [],
+    "target_count": 0,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 18,
+      "id": "normalize/0367",
+      "items": [
+        1
+      ],
+      "kind": "partition",
+      "label": "padded-header",
+      "target": 0,
+      "target_bits": 1
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 1
+      }
+    ],
+    "parameters": {
+      "item_bits": 1,
+      "items": [],
+      "n": 0,
+      "payload": 1,
+      "target": 1,
+      "target_bits": 1
+    },
+    "phase": {
+      "backward": [],
+      "forward": []
+    },
+    "route": "packed",
+    "source_normalized_count": 0,
+    "source_raw_count": 0,
+    "sources": [],
+    "target_count": 0,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 18,
+      "id": "normalize/0376",
+      "items": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "kind": "partition",
+      "label": "padded-header",
+      "target": 0,
+      "target_bits": 1
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "raw": true,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "raw": true,
+        "u": 5
+      },
+      {
+        "accepted": true,
+        "raw": true,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 7
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 8
+      },
+      {
+        "accepted": false,
+        "raw": true,
+        "u": 9
+      },
+      {
+        "accepted": true,
+        "raw": true,
+        "u": 10
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 11
+      },
+      {
+        "accepted": true,
+        "raw": true,
+        "u": 12
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 13
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 14
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 15
+      }
+    ],
+    "parameters": {
+      "item_bits": 18,
+      "items": [
+        1,
+        1,
+        1
+      ],
+      "n": 3,
+      "payload": 56,
+      "target": 2,
+      "target_bits": 2
+    },
+    "phase": {
+      "backward": [
+        {
+          "back": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "decoded": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "tag": true,
+          "target": [
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "back": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "decoded": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "tag": true,
+          "target": [
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "back": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "decoded": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "tag": false,
+          "target": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "back": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "decoded": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "tag": true,
+          "target": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "back": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "decoded": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "tag": false,
+          "target": [
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "back": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "decoded": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "tag": false,
+          "target": [
+            false,
+            false,
+            true,
+            true
+          ]
+        }
+      ],
+      "forward": [
+        {
+          "back": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "back_tag": false,
+          "image": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "source": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "tag": false
+        },
+        {
+          "back": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "back_tag": true,
+          "image": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "source": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "tag": true
+        },
+        {
+          "back": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "back_tag": false,
+          "image": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "source": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "tag": false
+        },
+        {
+          "back": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "back_tag": true,
+          "image": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "source": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "tag": true
+        },
+        {
+          "back": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "back_tag": false,
+          "image": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "source": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "tag": false
+        },
+        {
+          "back": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "back_tag": true,
+          "image": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "source": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "tag": true
+        }
+      ]
+    },
+    "route": "reference",
+    "source_normalized_count": 3,
+    "source_raw_count": 6,
+    "sources": [
+      {
+        "image": [
+          true,
+          true,
+          false
+        ],
+        "source": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "source_back": [
+          false,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "image": [
+          true,
+          false,
+          true
+        ],
+        "source": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "source_back": [
+          false,
+          true,
+          false,
+          true
+        ]
+      },
+      {
+        "image": [
+          false,
+          true,
+          true
+        ],
+        "source": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "source_back": [
+          false,
+          false,
+          true,
+          true
+        ]
+      }
+    ],
+    "target_count": 3,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "target_back": [
+          true,
+          true,
+          false
+        ],
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "target_back": [
+          true,
+          false,
+          true
+        ],
+        "u": 5
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "target_back": [
+          false,
+          true,
+          true
+        ],
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 18,
+      "id": "normalize/0376",
+      "items": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "kind": "partition",
+      "label": "padded-header",
+      "target": 0,
+      "target_bits": 1
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "raw": true,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "raw": true,
+        "u": 5
+      },
+      {
+        "accepted": true,
+        "raw": true,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 7
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 8
+      },
+      {
+        "accepted": false,
+        "raw": true,
+        "u": 9
+      },
+      {
+        "accepted": true,
+        "raw": true,
+        "u": 10
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 11
+      },
+      {
+        "accepted": true,
+        "raw": true,
+        "u": 12
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 13
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 14
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 15
+      }
+    ],
+    "parameters": {
+      "item_bits": 1,
+      "items": [
+        1,
+        1,
+        1
+      ],
+      "n": 3,
+      "payload": 5,
+      "target": 2,
+      "target_bits": 2
+    },
+    "phase": {
+      "backward": [
+        {
+          "back": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "decoded": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "tag": true,
+          "target": [
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "back": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "decoded": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "tag": true,
+          "target": [
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "back": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "decoded": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "tag": false,
+          "target": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "back": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "decoded": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "tag": true,
+          "target": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "back": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "decoded": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "tag": false,
+          "target": [
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "back": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "decoded": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "tag": false,
+          "target": [
+            false,
+            false,
+            true,
+            true
+          ]
+        }
+      ],
+      "forward": [
+        {
+          "back": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "back_tag": false,
+          "image": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "source": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "tag": false
+        },
+        {
+          "back": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "back_tag": true,
+          "image": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "source": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "tag": true
+        },
+        {
+          "back": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "back_tag": false,
+          "image": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "source": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "tag": false
+        },
+        {
+          "back": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "back_tag": true,
+          "image": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "source": [
+            false,
+            true,
+            false,
+            true
+          ],
+          "tag": true
+        },
+        {
+          "back": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "back_tag": false,
+          "image": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "source": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "tag": false
+        },
+        {
+          "back": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "back_tag": true,
+          "image": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "source": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "tag": true
+        }
+      ]
+    },
+    "route": "packed",
+    "source_normalized_count": 3,
+    "source_raw_count": 6,
+    "sources": [
+      {
+        "image": [
+          true,
+          true,
+          false
+        ],
+        "source": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "source_back": [
+          false,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "image": [
+          true,
+          false,
+          true
+        ],
+        "source": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "source_back": [
+          false,
+          true,
+          false,
+          true
+        ]
+      },
+      {
+        "image": [
+          false,
+          true,
+          true
+        ],
+        "source": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "source_back": [
+          false,
+          false,
+          true,
+          true
+        ]
+      }
+    ],
+    "target_count": 3,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "target_back": [
+          true,
+          true,
+          false
+        ],
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "target_back": [
+          true,
+          false,
+          true
+        ],
+        "u": 5
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "target_back": [
+          false,
+          true,
+          true
+        ],
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 10,
+      "id": "normalize/0382",
+      "items": [
+        128
+      ],
+      "kind": "partition",
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 1
+      }
+    ],
+    "parameters": {
+      "item_bits": 10,
+      "items": [],
+      "n": 0,
+      "payload": 7,
+      "target": 64,
+      "target_bits": 7
+    },
+    "phase": {
+      "backward": [],
+      "forward": []
+    },
+    "route": "reference",
+    "source_normalized_count": 0,
+    "source_raw_count": 0,
+    "sources": [],
+    "target_count": 0,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 10,
+      "id": "normalize/0382",
+      "items": [
+        128
+      ],
+      "kind": "partition",
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 1
+      }
+    ],
+    "parameters": {
+      "item_bits": 1,
+      "items": [],
+      "n": 0,
+      "payload": 1,
+      "target": 1,
+      "target_bits": 1
+    },
+    "phase": {
+      "backward": [],
+      "forward": []
+    },
+    "route": "packed",
+    "source_normalized_count": 0,
+    "source_raw_count": 0,
+    "sources": [],
+    "target_count": 0,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 10,
+      "id": "normalize/0384",
+      "items": [
+        128,
+        128
+      ],
+      "kind": "partition",
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "raw": true,
+        "u": 1
+      },
+      {
+        "accepted": true,
+        "raw": true,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 3
+      }
+    ],
+    "parameters": {
+      "item_bits": 10,
+      "items": [
+        128
+      ],
+      "n": 1,
+      "payload": 18,
+      "target": 128,
+      "target_bits": 8
+    },
+    "phase": {
+      "backward": [
+        {
+          "back": [
+            true,
+            false
+          ],
+          "decoded": [
+            false,
+            true
+          ],
+          "tag": true,
+          "target": [
+            true,
+            false
+          ]
+        },
+        {
+          "back": [
+            false,
+            true
+          ],
+          "decoded": [
+            false,
+            true
+          ],
+          "tag": false,
+          "target": [
+            false,
+            true
+          ]
+        }
+      ],
+      "forward": [
+        {
+          "back": [
+            false,
+            true
+          ],
+          "back_tag": false,
+          "image": [
+            false,
+            true
+          ],
+          "source": [
+            false,
+            true
+          ],
+          "tag": false
+        },
+        {
+          "back": [
+            false,
+            true
+          ],
+          "back_tag": true,
+          "image": [
+            true,
+            false
+          ],
+          "source": [
+            false,
+            true
+          ],
+          "tag": true
+        }
+      ]
+    },
+    "route": "reference",
+    "source_normalized_count": 1,
+    "source_raw_count": 2,
+    "sources": [
+      {
+        "image": [
+          true
+        ],
+        "source": [
+          false,
+          true
+        ],
+        "source_back": [
+          false,
+          true
+        ]
+      }
+    ],
+    "target_count": 1,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          false,
+          true
+        ],
+        "target_back": [
+          true
+        ],
+        "u": 1
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 10,
+      "id": "normalize/0384",
+      "items": [
+        128,
+        128
+      ],
+      "kind": "partition",
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "raw": true,
+        "u": 1
+      },
+      {
+        "accepted": true,
+        "raw": true,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "raw": false,
+        "u": 3
+      }
+    ],
+    "parameters": {
+      "item_bits": 8,
+      "items": [
+        128
+      ],
+      "n": 1,
+      "payload": 16,
+      "target": 128,
+      "target_bits": 8
+    },
+    "phase": {
+      "backward": [
+        {
+          "back": [
+            true,
+            false
+          ],
+          "decoded": [
+            false,
+            true
+          ],
+          "tag": true,
+          "target": [
+            true,
+            false
+          ]
+        },
+        {
+          "back": [
+            false,
+            true
+          ],
+          "decoded": [
+            false,
+            true
+          ],
+          "tag": false,
+          "target": [
+            false,
+            true
+          ]
+        }
+      ],
+      "forward": [
+        {
+          "back": [
+            false,
+            true
+          ],
+          "back_tag": false,
+          "image": [
+            false,
+            true
+          ],
+          "source": [
+            false,
+            true
+          ],
+          "tag": false
+        },
+        {
+          "back": [
+            false,
+            true
+          ],
+          "back_tag": true,
+          "image": [
+            true,
+            false
+          ],
+          "source": [
+            false,
+            true
+          ],
+          "tag": true
+        }
+      ]
+    },
+    "route": "packed",
+    "source_normalized_count": 1,
+    "source_raw_count": 2,
+    "sources": [
+      {
+        "image": [
+          true
+        ],
+        "source": [
+          false,
+          true
+        ],
+        "source_back": [
+          false,
+          true
+        ]
+      }
+    ],
+    "target_count": 1,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          false,
+          true
+        ],
+        "target_back": [
+          true
+        ],
+        "u": 1
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 1,
+      "id": "normalize/0424",
+      "items": [
+        0
+      ],
+      "kind": "partition",
+      "label": "invalid-format",
+      "target": 0,
+      "target_bits": 1
+    },
+    "error": "partition items must be positive",
+    "valid_input": false
+  },
+  {
+    "case": {
+      "bits": 1,
+      "id": "normalize/0435",
+      "items": [],
+      "kind": "sum",
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    "forward": [
+      {
+        "accepted": true,
+        "u": 0
+      }
+    ],
+    "parameters": {
+      "item_bits": 1,
+      "items": [],
+      "n": 0,
+      "payload": 1,
+      "target": 0,
+      "target_bits": 1
+    },
+    "phase": null,
+    "route": "packed",
+    "source_normalized_count": 1,
+    "source_raw_count": 1,
+    "sources": [
+      {
+        "image": [],
+        "source": [],
+        "source_back": []
+      }
+    ],
+    "target_count": 1,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": [],
+        "target_back": [],
+        "u": 0
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 1,
+      "id": "normalize/0436",
+      "items": [],
+      "kind": "sum",
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "u": 0
+      }
+    ],
+    "parameters": {
+      "item_bits": 1,
+      "items": [],
+      "n": 0,
+      "payload": 1,
+      "target": 1,
+      "target_bits": 1
+    },
+    "phase": null,
+    "route": "packed",
+    "source_normalized_count": 0,
+    "source_raw_count": 0,
+    "sources": [],
+    "target_count": 0,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 1,
+      "id": "normalize/0437",
+      "items": [
+        0
+      ],
+      "kind": "sum",
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    "forward": [
+      {
+        "accepted": true,
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "u": 1
+      }
+    ],
+    "parameters": {
+      "item_bits": 1,
+      "items": [
+        0
+      ],
+      "n": 1,
+      "payload": 2,
+      "target": 0,
+      "target_bits": 1
+    },
+    "phase": null,
+    "route": "packed",
+    "source_normalized_count": 2,
+    "source_raw_count": 2,
+    "sources": [
+      {
+        "image": [
+          false
+        ],
+        "source": [
+          false
+        ],
+        "source_back": [
+          false
+        ]
+      },
+      {
+        "image": [
+          true
+        ],
+        "source": [
+          true
+        ],
+        "source_back": [
+          true
+        ]
+      }
+    ],
+    "target_count": 2,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": [
+          false
+        ],
+        "target_back": [
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          true
+        ],
+        "target_back": [
+          true
+        ],
+        "u": 1
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 18,
+      "id": "normalize/0617",
+      "items": [],
+      "kind": "sum",
+      "label": "padded-input-fields",
+      "target": 0,
+      "target_bits": 18
+    },
+    "forward": [
+      {
+        "accepted": true,
+        "u": 0
+      }
+    ],
+    "parameters": {
+      "item_bits": 1,
+      "items": [],
+      "n": 0,
+      "payload": 1,
+      "target": 0,
+      "target_bits": 1
+    },
+    "phase": null,
+    "route": "packed",
+    "source_normalized_count": 1,
+    "source_raw_count": 1,
+    "sources": [
+      {
+        "image": [],
+        "source": [],
+        "source_back": []
+      }
+    ],
+    "target_count": 1,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": [],
+        "target_back": [],
+        "u": 0
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 18,
+      "id": "normalize/0619",
+      "items": [],
+      "kind": "sum",
+      "label": "padded-input-fields",
+      "target": 1,
+      "target_bits": 18
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "u": 0
+      }
+    ],
+    "parameters": {
+      "item_bits": 1,
+      "items": [],
+      "n": 0,
+      "payload": 1,
+      "target": 1,
+      "target_bits": 1
+    },
+    "phase": null,
+    "route": "packed",
+    "source_normalized_count": 0,
+    "source_raw_count": 0,
+    "sources": [],
+    "target_count": 0,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 18,
+      "id": "normalize/0620",
+      "items": [
+        0
+      ],
+      "kind": "sum",
+      "label": "padded-input-fields",
+      "target": 0,
+      "target_bits": 18
+    },
+    "forward": [
+      {
+        "accepted": true,
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "u": 1
+      }
+    ],
+    "parameters": {
+      "item_bits": 1,
+      "items": [
+        0
+      ],
+      "n": 1,
+      "payload": 2,
+      "target": 0,
+      "target_bits": 1
+    },
+    "phase": null,
+    "route": "packed",
+    "source_normalized_count": 2,
+    "source_raw_count": 2,
+    "sources": [
+      {
+        "image": [
+          false
+        ],
+        "source": [
+          false
+        ],
+        "source_back": [
+          false
+        ]
+      },
+      {
+        "image": [
+          true
+        ],
+        "source": [
+          true
+        ],
+        "source_back": [
+          true
+        ]
+      }
+    ],
+    "target_count": 2,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": [
+          false
+        ],
+        "target_back": [
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          true
+        ],
+        "target_back": [
+          true
+        ],
+        "u": 1
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 8,
+      "id": "normalize/0635",
+      "items": [
+        0,
+        127,
+        128
+      ],
+      "kind": "sum",
+      "label": "wide-power-boundary",
+      "target": 127,
+      "target_bits": 7
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": true,
+        "u": 2
+      },
+      {
+        "accepted": true,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ],
+    "parameters": {
+      "item_bits": 8,
+      "items": [
+        0,
+        127,
+        128
+      ],
+      "n": 3,
+      "payload": 31,
+      "target": 127,
+      "target_bits": 7
+    },
+    "phase": null,
+    "route": "packed",
+    "source_normalized_count": 2,
+    "source_raw_count": 2,
+    "sources": [
+      {
+        "image": [
+          false,
+          true,
+          false
+        ],
+        "source": [
+          false,
+          true,
+          false
+        ],
+        "source_back": [
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "image": [
+          true,
+          true,
+          false
+        ],
+        "source": [
+          true,
+          true,
+          false
+        ],
+        "source_back": [
+          true,
+          true,
+          false
+        ]
+      }
+    ],
+    "target_count": 2,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          false,
+          true,
+          false
+        ],
+        "target_back": [
+          false,
+          true,
+          false
+        ],
+        "u": 2
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          true,
+          true,
+          false
+        ],
+        "target_back": [
+          true,
+          true,
+          false
+        ],
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 8,
+      "id": "normalize/0637",
+      "items": [
+        0,
+        127,
+        128
+      ],
+      "kind": "sum",
+      "label": "wide-power-boundary",
+      "target": 129,
+      "target_bits": 8
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ],
+    "parameters": {
+      "item_bits": 8,
+      "items": [
+        0,
+        127,
+        128
+      ],
+      "n": 3,
+      "payload": 32,
+      "target": 129,
+      "target_bits": 8
+    },
+    "phase": null,
+    "route": "packed",
+    "source_normalized_count": 0,
+    "source_raw_count": 0,
+    "sources": [],
+    "target_count": 0,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 128,
+      "id": "normalize/0653",
+      "items": [],
+      "kind": "sum",
+      "label": "zero-free-choices",
+      "target": 0,
+      "target_bits": 128
+    },
+    "forward": [
+      {
+        "accepted": true,
+        "u": 0
+      }
+    ],
+    "parameters": {
+      "item_bits": 1,
+      "items": [],
+      "n": 0,
+      "payload": 1,
+      "target": 0,
+      "target_bits": 1
+    },
+    "phase": null,
+    "route": "packed",
+    "source_normalized_count": 1,
+    "source_raw_count": 1,
+    "sources": [
+      {
+        "image": [],
+        "source": [],
+        "source_back": []
+      }
+    ],
+    "target_count": 1,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": [],
+        "target_back": [],
+        "u": 0
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 128,
+      "id": "normalize/0654",
+      "items": [],
+      "kind": "sum",
+      "label": "zero-infeasible",
+      "target": 1,
+      "target_bits": 128
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "u": 0
+      }
+    ],
+    "parameters": {
+      "item_bits": 1,
+      "items": [],
+      "n": 0,
+      "payload": 1,
+      "target": 1,
+      "target_bits": 1
+    },
+    "phase": null,
+    "route": "packed",
+    "source_normalized_count": 0,
+    "source_raw_count": 0,
+    "sources": [],
+    "target_count": 0,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 128,
+      "id": "normalize/0655",
+      "items": [
+        0
+      ],
+      "kind": "sum",
+      "label": "zero-free-choices",
+      "target": 0,
+      "target_bits": 128
+    },
+    "forward": [
+      {
+        "accepted": true,
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "u": 1
+      }
+    ],
+    "parameters": {
+      "item_bits": 1,
+      "items": [
+        0
+      ],
+      "n": 1,
+      "payload": 2,
+      "target": 0,
+      "target_bits": 1
+    },
+    "phase": null,
+    "route": "packed",
+    "source_normalized_count": 2,
+    "source_raw_count": 2,
+    "sources": [
+      {
+        "image": [
+          false
+        ],
+        "source": [
+          false
+        ],
+        "source_back": [
+          false
+        ]
+      },
+      {
+        "image": [
+          true
+        ],
+        "source": [
+          true
+        ],
+        "source_back": [
+          true
+        ]
+      }
+    ],
+    "target_count": 2,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": [
+          false
+        ],
+        "target_back": [
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          true
+        ],
+        "target_back": [
+          true
+        ],
+        "u": 1
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 11,
+      "id": "normalize/0667",
+      "items": [],
+      "kind": "sum",
+      "label": "wide-impossible-target",
+      "target": 129,
+      "target_bits": 11
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "u": 0
+      }
+    ],
+    "parameters": {
+      "item_bits": 1,
+      "items": [],
+      "n": 0,
+      "payload": 1,
+      "target": 1,
+      "target_bits": 1
+    },
+    "phase": null,
+    "route": "packed",
+    "source_normalized_count": 0,
+    "source_raw_count": 0,
+    "sources": [],
+    "target_count": 0,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      }
+    ],
+    "valid_input": true
+  },
+  {
+    "case": {
+      "bits": 2,
+      "id": "normalize/0691",
+      "items": [
+        -1
+      ],
+      "kind": "sum",
+      "label": "invalid-format",
+      "target": 0,
+      "target_bits": 1
+    },
+    "error": "subset sum items must be nonnegative",
+    "valid_input": false
+  }
+]

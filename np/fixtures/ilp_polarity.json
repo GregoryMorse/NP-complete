@@ -1,0 +1,996 @@
+{
+  "schema_version": 1,
+  "family": "linear",
+  "cases": [
+    {
+      "id": "vertex-cover/polarity-field-tradeoff",
+      "problem": "vertex-cover",
+      "instance": {
+        "model": "VertexSubset",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 5,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 1,
+          "kind": "vertex-cover"
+        }
+      },
+      "expected_count": 6,
+      "roles": [
+        "polarity-field-tradeoff"
+      ],
+      "categories": [
+        "positive",
+        "regression",
+        "polarity"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "The exact payload and unit-RHS forms have incomparable signed fields (1,3) and (2,1). No external exercise text copied."
+      }
+    },
+    {
+      "id": "independent-set/polarity-field-tradeoff",
+      "problem": "independent-set",
+      "instance": {
+        "model": "VertexSubset",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 5,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 4,
+          "kind": "independent-set"
+        }
+      },
+      "expected_count": 6,
+      "roles": [
+        "polarity-field-tradeoff"
+      ],
+      "categories": [
+        "positive",
+        "regression",
+        "polarity"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "The exact payload and unit-RHS forms have incomparable signed fields (1,3) and (2,1). No external exercise text copied."
+      }
+    },
+    {
+      "id": "clique/polarity-field-tradeoff",
+      "problem": "clique",
+      "instance": {
+        "model": "VertexSubset",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 5,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  4
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 4,
+          "kind": "clique"
+        }
+      },
+      "expected_count": 6,
+      "roles": [
+        "polarity-field-tradeoff"
+      ],
+      "categories": [
+        "positive",
+        "regression",
+        "polarity"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "The exact payload and unit-RHS forms have incomparable signed fields (1,3) and (2,1). No external exercise text copied."
+      }
+    },
+    {
+      "id": "vertex-cover/prefix-suboptimal",
+      "problem": "vertex-cover",
+      "instance": {
+        "model": "VertexSubset",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 2,
+          "kind": "vertex-cover"
+        }
+      },
+      "expected_count": 5,
+      "roles": [
+        "prefix-suboptimal"
+      ],
+      "categories": [
+        "positive",
+        "regression",
+        "polarity"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "The prefix mask needs a two-bit RHS although another mask attains one bit on this same positive instance. No external exercise text copied."
+      }
+    },
+    {
+      "id": "independent-set/prefix-suboptimal",
+      "problem": "independent-set",
+      "instance": {
+        "model": "VertexSubset",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 1,
+          "kind": "independent-set"
+        }
+      },
+      "expected_count": 4,
+      "roles": [
+        "prefix-suboptimal"
+      ],
+      "categories": [
+        "positive",
+        "regression",
+        "polarity"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "The prefix mask needs a two-bit RHS although another mask attains one bit on this same positive instance. No external exercise text copied."
+      }
+    },
+    {
+      "id": "clique/prefix-suboptimal",
+      "problem": "clique",
+      "instance": {
+        "model": "VertexSubset",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 1,
+          "kind": "clique"
+        }
+      },
+      "expected_count": 4,
+      "roles": [
+        "prefix-suboptimal"
+      ],
+      "categories": [
+        "positive",
+        "regression",
+        "polarity"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "The prefix mask needs a two-bit RHS although another mask attains one bit on this same positive instance. No external exercise text copied."
+      }
+    },
+    {
+      "id": "vertex-cover/polarity-two-bit-lower-bound",
+      "problem": "vertex-cover",
+      "instance": {
+        "model": "VertexSubset",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 2,
+          "kind": "vertex-cover"
+        }
+      },
+      "expected_count": 3,
+      "roles": [
+        "polarity-two-bit-lower-bound"
+      ],
+      "categories": [
+        "positive",
+        "regression",
+        "polarity"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "No mask has a one-bit RHS; the two-bit construction attains the proved fixed-row class minimum. No external exercise text copied."
+      }
+    },
+    {
+      "id": "independent-set/polarity-two-bit-lower-bound",
+      "problem": "independent-set",
+      "instance": {
+        "model": "VertexSubset",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 1,
+          "kind": "independent-set"
+        }
+      },
+      "expected_count": 3,
+      "roles": [
+        "polarity-two-bit-lower-bound"
+      ],
+      "categories": [
+        "positive",
+        "regression",
+        "polarity"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "No mask has a one-bit RHS; the two-bit construction attains the proved fixed-row class minimum. No external exercise text copied."
+      }
+    },
+    {
+      "id": "clique/polarity-two-bit-lower-bound",
+      "problem": "clique",
+      "instance": {
+        "model": "VertexSubset",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 1,
+          "kind": "clique"
+        }
+      },
+      "expected_count": 3,
+      "roles": [
+        "polarity-two-bit-lower-bound"
+      ],
+      "categories": [
+        "positive",
+        "regression",
+        "polarity"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "No mask has a one-bit RHS; the two-bit construction attains the proved fixed-row class minimum. No external exercise text copied."
+      }
+    },
+    {
+      "id": "vertex-cover/polarity-collapsed-frontier",
+      "problem": "vertex-cover",
+      "instance": {
+        "model": "VertexSubset",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 3,
+          "kind": "vertex-cover"
+        }
+      },
+      "expected_count": 15,
+      "roles": [
+        "polarity-collapsed-frontier"
+      ],
+      "categories": [
+        "positive",
+        "regression",
+        "polarity"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "At one-unit gap the all-negative row has both fields one bit, so both named encodings coincide. No external exercise text copied."
+      }
+    },
+    {
+      "id": "independent-set/polarity-collapsed-frontier",
+      "problem": "independent-set",
+      "instance": {
+        "model": "VertexSubset",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 1,
+          "kind": "independent-set"
+        }
+      },
+      "expected_count": 15,
+      "roles": [
+        "polarity-collapsed-frontier"
+      ],
+      "categories": [
+        "positive",
+        "regression",
+        "polarity"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "At one-unit gap the all-negative row has both fields one bit, so both named encodings coincide. No external exercise text copied."
+      }
+    },
+    {
+      "id": "clique/polarity-collapsed-frontier",
+      "problem": "clique",
+      "instance": {
+        "model": "VertexSubset",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 1,
+          "kind": "clique"
+        }
+      },
+      "expected_count": 15,
+      "roles": [
+        "polarity-collapsed-frontier"
+      ],
+      "categories": [
+        "positive",
+        "regression",
+        "polarity"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "At one-unit gap the all-negative row has both fields one bit, so both named encodings coincide. No external exercise text copied."
+      }
+    },
+    {
+      "id": "vertex-cover/checked-greedy-suboptimal",
+      "problem": "vertex-cover",
+      "instance": {
+        "model": "VertexSubset",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 13,
+              "edges": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  1,
+                  6
+                ],
+                [
+                  1,
+                  7
+                ],
+                [
+                  1,
+                  10
+                ],
+                [
+                  2,
+                  8
+                ],
+                [
+                  3,
+                  8
+                ],
+                [
+                  4,
+                  8
+                ],
+                [
+                  4,
+                  9
+                ],
+                [
+                  5,
+                  8
+                ],
+                [
+                  5,
+                  9
+                ],
+                [
+                  6,
+                  8
+                ],
+                [
+                  7,
+                  8
+                ],
+                [
+                  8,
+                  11
+                ],
+                [
+                  10,
+                  11
+                ],
+                [
+                  10,
+                  12
+                ],
+                [
+                  11,
+                  12
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 7,
+          "kind": "vertex-cover"
+        }
+      },
+      "expected_count": 28,
+      "roles": [
+        "checked-greedy-suboptimal"
+      ],
+      "categories": [
+        "positive",
+        "regression",
+        "polarity"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Both minimum-degree label tie orders miss the one-bit mask. A seven-vertex independent witness and seven clique classes certify the exact conflict-graph independence number; all domains retain 28 ordinary solutions. No external exercise text copied."
+      }
+    },
+    {
+      "id": "independent-set/checked-greedy-suboptimal",
+      "problem": "independent-set",
+      "instance": {
+        "model": "VertexSubset",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 13,
+              "edges": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  1,
+                  6
+                ],
+                [
+                  1,
+                  7
+                ],
+                [
+                  1,
+                  10
+                ],
+                [
+                  2,
+                  8
+                ],
+                [
+                  3,
+                  8
+                ],
+                [
+                  4,
+                  8
+                ],
+                [
+                  4,
+                  9
+                ],
+                [
+                  5,
+                  8
+                ],
+                [
+                  5,
+                  9
+                ],
+                [
+                  6,
+                  8
+                ],
+                [
+                  7,
+                  8
+                ],
+                [
+                  8,
+                  11
+                ],
+                [
+                  10,
+                  11
+                ],
+                [
+                  10,
+                  12
+                ],
+                [
+                  11,
+                  12
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 6,
+          "kind": "independent-set"
+        }
+      },
+      "expected_count": 28,
+      "roles": [
+        "checked-greedy-suboptimal"
+      ],
+      "categories": [
+        "positive",
+        "regression",
+        "polarity"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Both minimum-degree label tie orders miss the one-bit mask. A seven-vertex independent witness and seven clique classes certify the exact conflict-graph independence number; all domains retain 28 ordinary solutions. No external exercise text copied."
+      }
+    },
+    {
+      "id": "clique/checked-greedy-suboptimal",
+      "problem": "clique",
+      "instance": {
+        "model": "VertexSubset",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 13,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  0,
+                  6
+                ],
+                [
+                  0,
+                  7
+                ],
+                [
+                  0,
+                  8
+                ],
+                [
+                  0,
+                  9
+                ],
+                [
+                  0,
+                  10
+                ],
+                [
+                  0,
+                  11
+                ],
+                [
+                  0,
+                  12
+                ],
+                [
+                  1,
+                  8
+                ],
+                [
+                  1,
+                  9
+                ],
+                [
+                  1,
+                  11
+                ],
+                [
+                  1,
+                  12
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  2,
+                  6
+                ],
+                [
+                  2,
+                  7
+                ],
+                [
+                  2,
+                  9
+                ],
+                [
+                  2,
+                  10
+                ],
+                [
+                  2,
+                  11
+                ],
+                [
+                  2,
+                  12
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  3,
+                  6
+                ],
+                [
+                  3,
+                  7
+                ],
+                [
+                  3,
+                  9
+                ],
+                [
+                  3,
+                  10
+                ],
+                [
+                  3,
+                  11
+                ],
+                [
+                  3,
+                  12
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  4,
+                  6
+                ],
+                [
+                  4,
+                  7
+                ],
+                [
+                  4,
+                  10
+                ],
+                [
+                  4,
+                  11
+                ],
+                [
+                  4,
+                  12
+                ],
+                [
+                  5,
+                  6
+                ],
+                [
+                  5,
+                  7
+                ],
+                [
+                  5,
+                  10
+                ],
+                [
+                  5,
+                  11
+                ],
+                [
+                  5,
+                  12
+                ],
+                [
+                  6,
+                  7
+                ],
+                [
+                  6,
+                  9
+                ],
+                [
+                  6,
+                  10
+                ],
+                [
+                  6,
+                  11
+                ],
+                [
+                  6,
+                  12
+                ],
+                [
+                  7,
+                  9
+                ],
+                [
+                  7,
+                  10
+                ],
+                [
+                  7,
+                  11
+                ],
+                [
+                  7,
+                  12
+                ],
+                [
+                  8,
+                  9
+                ],
+                [
+                  8,
+                  10
+                ],
+                [
+                  8,
+                  12
+                ],
+                [
+                  9,
+                  10
+                ],
+                [
+                  9,
+                  11
+                ],
+                [
+                  9,
+                  12
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 6,
+          "kind": "clique"
+        }
+      },
+      "expected_count": 28,
+      "roles": [
+        "checked-greedy-suboptimal"
+      ],
+      "categories": [
+        "positive",
+        "regression",
+        "polarity"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Both minimum-degree label tie orders miss the one-bit mask. A seven-vertex independent witness and seven clique classes certify the exact conflict-graph independence number; all domains retain 28 ordinary solutions. No external exercise text copied."
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "certificate": {
+    "schema_version": 1,
+    "kind": "boolean_constraint_exclusion_v1",
+    "specification": {
+      "boundary": 4,
+      "auxiliary": 0,
+      "width": 3,
+      "relation": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "contract": "exact",
+      "factor": 1
+    },
+    "specification_sha256": "b5f209f18ef425488b73dfb4d176f0db5fd25363f9875d7f161c0ba0483fdfca",
+    "max_clauses": 3,
+    "max_literals": null,
+    "lower_bound": {
+      "status": "infeasible_entire_template",
+      "complete_through": 0,
+      "nodes": 1,
+      "elapsed_seconds": 0.0011451999889686704,
+      "admissible_clauses": 0,
+      "total_clauses": 65
+    },
+    "independently_proven": true,
+    "global_reduction_optimality": false,
+    "scope": "No formula inside the stated clause/literal budget at fixed slots."
+  }
+}

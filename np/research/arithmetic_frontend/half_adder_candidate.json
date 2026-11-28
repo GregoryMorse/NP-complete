@@ -1,0 +1,75 @@
+{
+  "status": "finite_exhaustive_evidence_not_lean_verified",
+  "scope": "Four distinct retained half-adder ports A,B,S,T; no private helper, raw width at most three after ordinary clause normalization. Not an unrestricted transformation or whole-word optimum.",
+  "relation": "A+B=S+2T",
+  "maximum_width": 3,
+  "normalized_clauses": 65,
+  "admissible_clauses": 19,
+  "negative_worlds": 12,
+  "dp_masks": 4096,
+  "minimum_clauses": 6,
+  "minimum_occurrences": 16,
+  "attaining_rows": [
+    [
+      2,
+      -4
+    ],
+    [
+      -3,
+      -4
+    ],
+    [
+      -1,
+      2,
+      3
+    ],
+    [
+      1,
+      -2,
+      3
+    ],
+    [
+      1,
+      2,
+      -3
+    ],
+    [
+      -1,
+      -2,
+      4
+    ]
+  ],
+  "exact_vector": [
+    4,
+    6,
+    16
+  ],
+  "strict_reference_vector": [
+    5,
+    6,
+    16
+  ],
+  "ordinary_counts": {
+    "source": 4,
+    "exact": 4,
+    "division": 8
+  },
+  "division_factor": 2,
+  "production_admission": false,
+  "novelty": "six-clause/sixteen-occurrence construction is established prior art; formal minimum proof pending",
+  "prior_art": {
+    "author": "Victor Khomenko",
+    "year": 2004,
+    "report": "CS-TR-841",
+    "title": "Computing Shortest Violation Traces in Model Checking Based on Petri Net Unfoldings and SAT",
+    "url": "https://www.cs.ncl.ac.uk/publications/trs/papers/841.pdf",
+    "review": "Official report catalogue and indexed primary-paper arithmetic-cell passage checked; full PDF fetch unavailable."
+  },
+  "remaining": "Kernel-checked raw-clause bridge/lower bounds, generic signed/aliased cell proof, framing and word specialization; prior-art comparison. The division reference is dominated by exact.",
+  "source_sha256": "573e4730222b9f5aa8e05e27901b752790ff5e1c331d8d01dd2e5eeeb0d211ac",
+  "dependencies_sha256": {
+    "model.py": "22a1bf4f8749270ecd1e7ffa60c4f3c3143f3b035d186043485dbe1c5af506c1"
+  },
+  "memory_limit_bytes": 100000000,
+  "peak_job_commit_bytes": 36364288
+}

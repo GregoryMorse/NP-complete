@@ -1,0 +1,3057 @@
+{
+  "schema_version": 1,
+  "scope": "isolated OR clauses; no shared-variable substitution",
+  "cases": [
+    {
+      "arity": 0,
+      "models": 0,
+      "variable_lower_bound": 0,
+      "strict_variable_lower_bound": null,
+      "prefix_parameters": {
+        "n": 0,
+        "m": 1,
+        "k": 0,
+        "k_bound": null,
+        "L": 0,
+        "variable_id_bits": 1,
+        "witness_bits": 0
+      },
+      "codecs": [
+        {
+          "name": "prefix-0",
+          "method": "retained-port prefix",
+          "parameters": {
+            "n": 0,
+            "m": 1,
+            "k": 0,
+            "k_bound": null,
+            "L": 0,
+            "variable_id_bits": 1,
+            "witness_bits": 0
+          },
+          "isolation_pins": null
+        }
+      ],
+      "variable_bound_attained": true,
+      "recurrence_parameters": null,
+      "construction_states": []
+    },
+    {
+      "arity": 1,
+      "models": 1,
+      "variable_lower_bound": 0,
+      "strict_variable_lower_bound": null,
+      "prefix_parameters": {
+        "n": 1,
+        "m": 1,
+        "k": 1,
+        "k_bound": null,
+        "L": 1,
+        "variable_id_bits": 1,
+        "witness_bits": 1
+      },
+      "codecs": [
+        {
+          "name": "disjoint-()",
+          "method": "mixed-radix disjoint clauses",
+          "parameters": {
+            "n": 0,
+            "m": 0,
+            "k": 0,
+            "k_bound": null,
+            "L": 0,
+            "variable_id_bits": 1,
+            "witness_bits": 0
+          },
+          "isolation_pins": []
+        }
+      ],
+      "variable_bound_attained": true,
+      "recurrence_parameters": {
+        "n": 0,
+        "m": 0,
+        "L": 0,
+        "k": 0,
+        "pins": 0,
+        "depth": 0
+      },
+      "construction_states": [
+        {
+          "cost": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "pins": 0
+        }
+      ]
+    },
+    {
+      "arity": 2,
+      "models": 3,
+      "variable_lower_bound": 2,
+      "strict_variable_lower_bound": null,
+      "prefix_parameters": {
+        "n": 2,
+        "m": 1,
+        "k": 2,
+        "k_bound": null,
+        "L": 2,
+        "variable_id_bits": 2,
+        "witness_bits": 2
+      },
+      "codecs": [
+        {
+          "name": "prefix-2",
+          "method": "retained-port prefix",
+          "parameters": {
+            "n": 2,
+            "m": 1,
+            "k": 2,
+            "k_bound": null,
+            "L": 2,
+            "variable_id_bits": 2,
+            "witness_bits": 2
+          },
+          "isolation_pins": [
+            -2
+          ]
+        }
+      ],
+      "variable_bound_attained": true,
+      "recurrence_parameters": {
+        "n": 2,
+        "m": 1,
+        "L": 2,
+        "k": 2,
+        "pins": 1,
+        "depth": 1
+      },
+      "construction_states": [
+        {
+          "cost": [
+            2,
+            1,
+            2,
+            2
+          ],
+          "pins": 1
+        }
+      ]
+    },
+    {
+      "arity": 3,
+      "models": 7,
+      "variable_lower_bound": 3,
+      "strict_variable_lower_bound": null,
+      "prefix_parameters": {
+        "n": 3,
+        "m": 1,
+        "k": 3,
+        "k_bound": null,
+        "L": 3,
+        "variable_id_bits": 2,
+        "witness_bits": 3
+      },
+      "codecs": [
+        {
+          "name": "prefix-3",
+          "method": "retained-port prefix",
+          "parameters": {
+            "n": 3,
+            "m": 1,
+            "k": 3,
+            "k_bound": null,
+            "L": 3,
+            "variable_id_bits": 2,
+            "witness_bits": 3
+          },
+          "isolation_pins": [
+            -2,
+            -3
+          ]
+        },
+        {
+          "name": "successor(double(disjoint-(),star))",
+          "method": "certified 2m+1 lift",
+          "parameters": {
+            "n": 4,
+            "m": 3,
+            "k": 2,
+            "k_bound": null,
+            "L": 6,
+            "variable_id_bits": 3,
+            "witness_bits": 4
+          },
+          "isolation_pins": [
+            4
+          ]
+        }
+      ],
+      "variable_bound_attained": true,
+      "recurrence_parameters": {
+        "n": 4,
+        "m": 3,
+        "L": 6,
+        "k": 2,
+        "pins": 1,
+        "depth": 1
+      },
+      "construction_states": [
+        {
+          "cost": [
+            3,
+            1,
+            3,
+            3
+          ],
+          "pins": 2
+        },
+        {
+          "cost": [
+            4,
+            3,
+            6,
+            2
+          ],
+          "pins": 1
+        }
+      ]
+    },
+    {
+      "arity": 4,
+      "models": 15,
+      "variable_lower_bound": 5,
+      "strict_variable_lower_bound": 6,
+      "prefix_parameters": {
+        "n": 5,
+        "m": 4,
+        "k": 3,
+        "k_bound": null,
+        "L": 10,
+        "variable_id_bits": 3,
+        "witness_bits": 5
+      },
+      "codecs": [
+        {
+          "name": "double(double(disjoint-(),star),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 5,
+            "m": 3,
+            "k": 2,
+            "k_bound": null,
+            "L": 6,
+            "variable_id_bits": 3,
+            "witness_bits": 5
+          },
+          "isolation_pins": [
+            -1,
+            -3
+          ]
+        }
+      ],
+      "variable_bound_attained": true,
+      "recurrence_parameters": {
+        "n": 5,
+        "m": 3,
+        "L": 6,
+        "k": 2,
+        "pins": 2,
+        "depth": 2
+      },
+      "construction_states": [
+        {
+          "cost": [
+            5,
+            3,
+            6,
+            2
+          ],
+          "pins": 2
+        }
+      ]
+    },
+    {
+      "arity": 5,
+      "models": 31,
+      "variable_lower_bound": 6,
+      "strict_variable_lower_bound": 7,
+      "prefix_parameters": {
+        "n": 7,
+        "m": 7,
+        "k": 3,
+        "k_bound": null,
+        "L": 17,
+        "variable_id_bits": 3,
+        "witness_bits": 7
+      },
+      "codecs": [
+        {
+          "name": "successor(double(double(disjoint-(),star),star))",
+          "method": "certified 2m+1 lift",
+          "parameters": {
+            "n": 7,
+            "m": 6,
+            "k": 2,
+            "k_bound": null,
+            "L": 12,
+            "variable_id_bits": 3,
+            "witness_bits": 7
+          },
+          "isolation_pins": [
+            7
+          ]
+        },
+        {
+          "name": "fixed-5",
+          "method": "finite isolated recoding",
+          "parameters": {
+            "n": 6,
+            "m": 4,
+            "k": 3,
+            "k_bound": null,
+            "L": 9,
+            "variable_id_bits": 3,
+            "witness_bits": 6
+          },
+          "isolation_pins": [
+            1,
+            5
+          ]
+        }
+      ],
+      "variable_bound_attained": true,
+      "recurrence_parameters": {
+        "n": 7,
+        "m": 6,
+        "L": 12,
+        "k": 2,
+        "pins": 1,
+        "depth": 2
+      },
+      "construction_states": [
+        {
+          "cost": [
+            7,
+            6,
+            12,
+            2
+          ],
+          "pins": 1
+        },
+        {
+          "cost": [
+            6,
+            4,
+            9,
+            3
+          ],
+          "pins": 2
+        }
+      ]
+    },
+    {
+      "arity": 6,
+      "models": 63,
+      "variable_lower_bound": 7,
+      "strict_variable_lower_bound": 8,
+      "prefix_parameters": {
+        "n": 9,
+        "m": 10,
+        "k": 3,
+        "k_bound": null,
+        "L": 24,
+        "variable_id_bits": 4,
+        "witness_bits": 9
+      },
+      "codecs": [
+        {
+          "name": "disjoint-(3, 2, 2)",
+          "method": "mixed-radix disjoint clauses",
+          "parameters": {
+            "n": 7,
+            "m": 3,
+            "k": 3,
+            "k_bound": null,
+            "L": 7,
+            "variable_id_bits": 3,
+            "witness_bits": 7
+          },
+          "isolation_pins": [
+            -1,
+            -2,
+            -4,
+            -6
+          ]
+        },
+        {
+          "name": "double(successor(double(disjoint-(),star)),two-edge)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 8,
+            "m": 5,
+            "k": 2,
+            "k_bound": null,
+            "L": 10,
+            "variable_id_bits": 4,
+            "witness_bits": 8
+          },
+          "isolation_pins": [
+            4,
+            -5,
+            -7
+          ]
+        }
+      ],
+      "variable_bound_attained": true,
+      "recurrence_parameters": {
+        "n": 8,
+        "m": 6,
+        "L": 12,
+        "k": 2,
+        "pins": 2,
+        "depth": 2
+      },
+      "construction_states": [
+        {
+          "cost": [
+            8,
+            6,
+            12,
+            2
+          ],
+          "pins": 2
+        },
+        {
+          "cost": [
+            7,
+            3,
+            7,
+            3
+          ],
+          "pins": 4
+        },
+        {
+          "cost": [
+            7,
+            4,
+            9,
+            3
+          ],
+          "pins": 3
+        },
+        {
+          "cost": [
+            8,
+            5,
+            10,
+            2
+          ],
+          "pins": 3
+        }
+      ]
+    },
+    {
+      "arity": 7,
+      "models": 127,
+      "variable_lower_bound": 8,
+      "strict_variable_lower_bound": 9,
+      "prefix_parameters": {
+        "n": 11,
+        "m": 13,
+        "k": 3,
+        "k_bound": null,
+        "L": 31,
+        "variable_id_bits": 4,
+        "witness_bits": 11
+      },
+      "codecs": [
+        {
+          "name": "successor(double(successor(double(disjoint-(),star)),star))",
+          "method": "certified 2m+1 lift",
+          "parameters": {
+            "n": 10,
+            "m": 9,
+            "k": 2,
+            "k_bound": null,
+            "L": 18,
+            "variable_id_bits": 4,
+            "witness_bits": 10
+          },
+          "isolation_pins": [
+            10
+          ]
+        },
+        {
+          "name": "successor(disjoint-(3, 2, 2))",
+          "method": "certified 2m+1 lift",
+          "parameters": {
+            "n": 9,
+            "m": 8,
+            "k": 3,
+            "k_bound": null,
+            "L": 17,
+            "variable_id_bits": 4,
+            "witness_bits": 9
+          },
+          "isolation_pins": [
+            9
+          ]
+        }
+      ],
+      "variable_bound_attained": false,
+      "recurrence_parameters": {
+        "n": 10,
+        "m": 9,
+        "L": 18,
+        "k": 2,
+        "pins": 1,
+        "depth": 2
+      },
+      "construction_states": [
+        {
+          "cost": [
+            10,
+            9,
+            18,
+            2
+          ],
+          "pins": 1
+        },
+        {
+          "cost": [
+            9,
+            8,
+            17,
+            3
+          ],
+          "pins": 1
+        }
+      ]
+    },
+    {
+      "arity": 8,
+      "models": 255,
+      "variable_lower_bound": 9,
+      "strict_variable_lower_bound": 10,
+      "prefix_parameters": {
+        "n": 13,
+        "m": 16,
+        "k": 3,
+        "k_bound": null,
+        "L": 38,
+        "variable_id_bits": 4,
+        "witness_bits": 13
+      },
+      "codecs": [
+        {
+          "name": "double(double(double(disjoint-(),star),star),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 10,
+            "m": 7,
+            "k": 2,
+            "k_bound": null,
+            "L": 14,
+            "variable_id_bits": 4,
+            "witness_bits": 10
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6
+          ]
+        },
+        {
+          "name": "double(double(double(disjoint-(),star),star),two-edge)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 10,
+            "m": 6,
+            "k": 3,
+            "k_bound": null,
+            "L": 13,
+            "variable_id_bits": 4,
+            "witness_bits": 10
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -8
+          ]
+        }
+      ],
+      "variable_bound_attained": false,
+      "recurrence_parameters": {
+        "n": 10,
+        "m": 7,
+        "L": 14,
+        "k": 2,
+        "pins": 3,
+        "depth": 3
+      },
+      "construction_states": [
+        {
+          "cost": [
+            10,
+            7,
+            14,
+            2
+          ],
+          "pins": 3
+        },
+        {
+          "cost": [
+            10,
+            6,
+            13,
+            3
+          ],
+          "pins": 4
+        }
+      ]
+    },
+    {
+      "arity": 9,
+      "models": 511,
+      "variable_lower_bound": 10,
+      "strict_variable_lower_bound": 11,
+      "prefix_parameters": {
+        "n": 15,
+        "m": 19,
+        "k": 3,
+        "k_bound": null,
+        "L": 45,
+        "variable_id_bits": 4,
+        "witness_bits": 15
+      },
+      "codecs": [
+        {
+          "name": "successor(double(double(double(disjoint-(),star),star),star))",
+          "method": "certified 2m+1 lift",
+          "parameters": {
+            "n": 12,
+            "m": 11,
+            "k": 2,
+            "k_bound": null,
+            "L": 22,
+            "variable_id_bits": 4,
+            "witness_bits": 12
+          },
+          "isolation_pins": [
+            12
+          ]
+        }
+      ],
+      "variable_bound_attained": false,
+      "recurrence_parameters": {
+        "n": 12,
+        "m": 11,
+        "L": 22,
+        "k": 2,
+        "pins": 1,
+        "depth": 3
+      },
+      "construction_states": [
+        {
+          "cost": [
+            12,
+            11,
+            22,
+            2
+          ],
+          "pins": 1
+        }
+      ]
+    },
+    {
+      "arity": 10,
+      "models": 1023,
+      "variable_lower_bound": 11,
+      "strict_variable_lower_bound": 12,
+      "prefix_parameters": {
+        "n": 17,
+        "m": 22,
+        "k": 3,
+        "k_bound": null,
+        "L": 52,
+        "variable_id_bits": 5,
+        "witness_bits": 17
+      },
+      "codecs": [
+        {
+          "name": "double(successor(double(double(disjoint-(),star),star)),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 13,
+            "m": 11,
+            "k": 2,
+            "k_bound": null,
+            "L": 22,
+            "variable_id_bits": 4,
+            "witness_bits": 13
+          },
+          "isolation_pins": [
+            7,
+            -8
+          ]
+        },
+        {
+          "name": "double(fixed-5,two-edge)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 12,
+            "m": 8,
+            "k": 3,
+            "k_bound": null,
+            "L": 19,
+            "variable_id_bits": 4,
+            "witness_bits": 12
+          },
+          "isolation_pins": [
+            1,
+            5,
+            -7,
+            -9
+          ]
+        }
+      ],
+      "variable_bound_attained": false,
+      "recurrence_parameters": {
+        "n": 13,
+        "m": 11,
+        "L": 22,
+        "k": 2,
+        "pins": 2,
+        "depth": 3
+      },
+      "construction_states": [
+        {
+          "cost": [
+            13,
+            11,
+            22,
+            2
+          ],
+          "pins": 2
+        },
+        {
+          "cost": [
+            12,
+            9,
+            19,
+            3
+          ],
+          "pins": 3
+        },
+        {
+          "cost": [
+            12,
+            8,
+            19,
+            3
+          ],
+          "pins": 4
+        }
+      ]
+    },
+    {
+      "arity": 11,
+      "models": 2047,
+      "variable_lower_bound": 12,
+      "strict_variable_lower_bound": 13,
+      "prefix_parameters": {
+        "n": 19,
+        "m": 25,
+        "k": 3,
+        "k_bound": null,
+        "L": 59,
+        "variable_id_bits": 5,
+        "witness_bits": 19
+      },
+      "codecs": [
+        {
+          "name": "successor(double(successor(double(double(disjoint-(),star),star)),star))",
+          "method": "certified 2m+1 lift",
+          "parameters": {
+            "n": 15,
+            "m": 14,
+            "k": 2,
+            "k_bound": null,
+            "L": 28,
+            "variable_id_bits": 4,
+            "witness_bits": 15
+          },
+          "isolation_pins": [
+            15
+          ]
+        },
+        {
+          "name": "successor(double(fixed-5,star))",
+          "method": "certified 2m+1 lift",
+          "parameters": {
+            "n": 14,
+            "m": 13,
+            "k": 3,
+            "k_bound": null,
+            "L": 27,
+            "variable_id_bits": 4,
+            "witness_bits": 14
+          },
+          "isolation_pins": [
+            14
+          ]
+        }
+      ],
+      "variable_bound_attained": false,
+      "recurrence_parameters": {
+        "n": 15,
+        "m": 14,
+        "L": 28,
+        "k": 2,
+        "pins": 1,
+        "depth": 3
+      },
+      "construction_states": [
+        {
+          "cost": [
+            15,
+            14,
+            28,
+            2
+          ],
+          "pins": 1
+        },
+        {
+          "cost": [
+            14,
+            13,
+            27,
+            3
+          ],
+          "pins": 1
+        }
+      ]
+    },
+    {
+      "arity": 12,
+      "models": 4095,
+      "variable_lower_bound": 13,
+      "strict_variable_lower_bound": 14,
+      "prefix_parameters": {
+        "n": 21,
+        "m": 28,
+        "k": 3,
+        "k_bound": null,
+        "L": 66,
+        "variable_id_bits": 5,
+        "witness_bits": 21
+      },
+      "codecs": [
+        {
+          "name": "double(disjoint-(3, 2, 2),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 14,
+            "m": 9,
+            "k": 3,
+            "k_bound": null,
+            "L": 19,
+            "variable_id_bits": 4,
+            "witness_bits": 14
+          },
+          "isolation_pins": [
+            -1,
+            -2,
+            -4,
+            -6,
+            -8
+          ]
+        },
+        {
+          "name": "double(disjoint-(3, 2, 2),two-edge)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 14,
+            "m": 8,
+            "k": 3,
+            "k_bound": null,
+            "L": 20,
+            "variable_id_bits": 4,
+            "witness_bits": 14
+          },
+          "isolation_pins": [
+            -1,
+            -2,
+            -4,
+            -6,
+            -8,
+            -10
+          ]
+        },
+        {
+          "name": "double(double(successor(double(disjoint-(),star)),two-edge),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 15,
+            "m": 11,
+            "k": 2,
+            "k_bound": null,
+            "L": 22,
+            "variable_id_bits": 4,
+            "witness_bits": 15
+          },
+          "isolation_pins": [
+            4,
+            -5,
+            -7,
+            -9
+          ]
+        }
+      ],
+      "variable_bound_attained": false,
+      "recurrence_parameters": {
+        "n": 15,
+        "m": 12,
+        "L": 24,
+        "k": 2,
+        "pins": 3,
+        "depth": 3
+      },
+      "construction_states": [
+        {
+          "cost": [
+            15,
+            12,
+            24,
+            2
+          ],
+          "pins": 3
+        },
+        {
+          "cost": [
+            14,
+            9,
+            19,
+            3
+          ],
+          "pins": 5
+        },
+        {
+          "cost": [
+            14,
+            8,
+            20,
+            3
+          ],
+          "pins": 6
+        },
+        {
+          "cost": [
+            14,
+            10,
+            21,
+            3
+          ],
+          "pins": 4
+        },
+        {
+          "cost": [
+            15,
+            11,
+            22,
+            2
+          ],
+          "pins": 4
+        }
+      ]
+    },
+    {
+      "arity": 13,
+      "models": 8191,
+      "variable_lower_bound": 14,
+      "strict_variable_lower_bound": 15,
+      "prefix_parameters": {
+        "n": 23,
+        "m": 31,
+        "k": 3,
+        "k_bound": null,
+        "L": 73,
+        "variable_id_bits": 5,
+        "witness_bits": 23
+      },
+      "codecs": [
+        {
+          "name": "successor(double(double(successor(double(disjoint-(),star)),star),star))",
+          "method": "certified 2m+1 lift",
+          "parameters": {
+            "n": 17,
+            "m": 16,
+            "k": 2,
+            "k_bound": null,
+            "L": 32,
+            "variable_id_bits": 5,
+            "witness_bits": 17
+          },
+          "isolation_pins": [
+            17
+          ]
+        },
+        {
+          "name": "successor(double(disjoint-(3, 2, 2),star))",
+          "method": "certified 2m+1 lift",
+          "parameters": {
+            "n": 16,
+            "m": 15,
+            "k": 3,
+            "k_bound": null,
+            "L": 31,
+            "variable_id_bits": 5,
+            "witness_bits": 16
+          },
+          "isolation_pins": [
+            16
+          ]
+        }
+      ],
+      "variable_bound_attained": false,
+      "recurrence_parameters": {
+        "n": 17,
+        "m": 16,
+        "L": 32,
+        "k": 2,
+        "pins": 1,
+        "depth": 3
+      },
+      "construction_states": [
+        {
+          "cost": [
+            17,
+            16,
+            32,
+            2
+          ],
+          "pins": 1
+        },
+        {
+          "cost": [
+            16,
+            15,
+            31,
+            3
+          ],
+          "pins": 1
+        }
+      ]
+    },
+    {
+      "arity": 14,
+      "models": 16383,
+      "variable_lower_bound": 15,
+      "strict_variable_lower_bound": 16,
+      "prefix_parameters": {
+        "n": 25,
+        "m": 34,
+        "k": 3,
+        "k_bound": null,
+        "L": 80,
+        "variable_id_bits": 5,
+        "witness_bits": 25
+      },
+      "codecs": [
+        {
+          "name": "double(successor(double(successor(double(disjoint-(),star)),star)),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 18,
+            "m": 16,
+            "k": 2,
+            "k_bound": null,
+            "L": 32,
+            "variable_id_bits": 5,
+            "witness_bits": 18
+          },
+          "isolation_pins": [
+            10,
+            -11
+          ]
+        },
+        {
+          "name": "double(successor(disjoint-(3, 2, 2)),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 17,
+            "m": 15,
+            "k": 3,
+            "k_bound": null,
+            "L": 31,
+            "variable_id_bits": 5,
+            "witness_bits": 17
+          },
+          "isolation_pins": [
+            9,
+            -10
+          ]
+        },
+        {
+          "name": "double(successor(disjoint-(3, 2, 2)),two-edge)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 17,
+            "m": 14,
+            "k": 3,
+            "k_bound": null,
+            "L": 33,
+            "variable_id_bits": 5,
+            "witness_bits": 17
+          },
+          "isolation_pins": [
+            9,
+            -10,
+            -12
+          ]
+        }
+      ],
+      "variable_bound_attained": false,
+      "recurrence_parameters": {
+        "n": 18,
+        "m": 16,
+        "L": 32,
+        "k": 2,
+        "pins": 2,
+        "depth": 3
+      },
+      "construction_states": [
+        {
+          "cost": [
+            18,
+            16,
+            32,
+            2
+          ],
+          "pins": 2
+        },
+        {
+          "cost": [
+            17,
+            15,
+            31,
+            3
+          ],
+          "pins": 2
+        },
+        {
+          "cost": [
+            17,
+            14,
+            33,
+            3
+          ],
+          "pins": 3
+        }
+      ]
+    },
+    {
+      "arity": 15,
+      "models": 32767,
+      "variable_lower_bound": 16,
+      "strict_variable_lower_bound": 17,
+      "prefix_parameters": {
+        "n": 27,
+        "m": 37,
+        "k": 3,
+        "k_bound": null,
+        "L": 87,
+        "variable_id_bits": 5,
+        "witness_bits": 27
+      },
+      "codecs": [
+        {
+          "name": "successor(double(successor(double(successor(double(disjoint-(),star)),star)),star))",
+          "method": "certified 2m+1 lift",
+          "parameters": {
+            "n": 20,
+            "m": 19,
+            "k": 2,
+            "k_bound": null,
+            "L": 38,
+            "variable_id_bits": 5,
+            "witness_bits": 20
+          },
+          "isolation_pins": [
+            20
+          ]
+        },
+        {
+          "name": "successor(double(successor(disjoint-(3, 2, 2)),star))",
+          "method": "certified 2m+1 lift",
+          "parameters": {
+            "n": 19,
+            "m": 18,
+            "k": 3,
+            "k_bound": null,
+            "L": 37,
+            "variable_id_bits": 5,
+            "witness_bits": 19
+          },
+          "isolation_pins": [
+            19
+          ]
+        }
+      ],
+      "variable_bound_attained": false,
+      "recurrence_parameters": {
+        "n": 20,
+        "m": 19,
+        "L": 38,
+        "k": 2,
+        "pins": 1,
+        "depth": 3
+      },
+      "construction_states": [
+        {
+          "cost": [
+            20,
+            19,
+            38,
+            2
+          ],
+          "pins": 1
+        },
+        {
+          "cost": [
+            19,
+            18,
+            37,
+            3
+          ],
+          "pins": 1
+        }
+      ]
+    },
+    {
+      "arity": 16,
+      "models": 65535,
+      "variable_lower_bound": 17,
+      "strict_variable_lower_bound": 18,
+      "prefix_parameters": {
+        "n": 29,
+        "m": 40,
+        "k": 3,
+        "k_bound": null,
+        "L": 94,
+        "variable_id_bits": 5,
+        "witness_bits": 29
+      },
+      "codecs": [
+        {
+          "name": "double(double(double(double(disjoint-(),star),star),star),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 19,
+            "m": 15,
+            "k": 2,
+            "k_bound": null,
+            "L": 30,
+            "variable_id_bits": 5,
+            "witness_bits": 19
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -11
+          ]
+        },
+        {
+          "name": "double(double(double(double(disjoint-(),star),star),two-edge),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 19,
+            "m": 14,
+            "k": 3,
+            "k_bound": null,
+            "L": 29,
+            "variable_id_bits": 5,
+            "witness_bits": 19
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -8,
+            -11
+          ]
+        },
+        {
+          "name": "double(double(double(double(disjoint-(),star),star),two-edge),two-edge)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 19,
+            "m": 13,
+            "k": 3,
+            "k_bound": null,
+            "L": 32,
+            "variable_id_bits": 5,
+            "witness_bits": 19
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -8,
+            -11,
+            -13
+          ]
+        }
+      ],
+      "variable_bound_attained": false,
+      "recurrence_parameters": {
+        "n": 19,
+        "m": 15,
+        "L": 30,
+        "k": 2,
+        "pins": 4,
+        "depth": 4
+      },
+      "construction_states": [
+        {
+          "cost": [
+            19,
+            15,
+            30,
+            2
+          ],
+          "pins": 4
+        },
+        {
+          "cost": [
+            19,
+            14,
+            29,
+            3
+          ],
+          "pins": 5
+        },
+        {
+          "cost": [
+            19,
+            13,
+            32,
+            3
+          ],
+          "pins": 6
+        }
+      ]
+    },
+    {
+      "arity": 24,
+      "models": 16777215,
+      "variable_lower_bound": 25,
+      "strict_variable_lower_bound": 26,
+      "prefix_parameters": {
+        "n": 45,
+        "m": 64,
+        "k": 3,
+        "k_bound": null,
+        "L": 150,
+        "variable_id_bits": 6,
+        "witness_bits": 45
+      },
+      "codecs": [
+        {
+          "name": "double(double(disjoint-(3, 2, 2),star),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 27,
+            "m": 21,
+            "k": 3,
+            "k_bound": null,
+            "L": 43,
+            "variable_id_bits": 5,
+            "witness_bits": 27
+          },
+          "isolation_pins": [
+            -1,
+            -2,
+            -4,
+            -6,
+            -8,
+            -15
+          ]
+        },
+        {
+          "name": "double(double(disjoint-(3, 2, 2),two-edge),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 27,
+            "m": 20,
+            "k": 3,
+            "k_bound": null,
+            "L": 44,
+            "variable_id_bits": 5,
+            "witness_bits": 27
+          },
+          "isolation_pins": [
+            -1,
+            -2,
+            -4,
+            -6,
+            -8,
+            -10,
+            -15
+          ]
+        },
+        {
+          "name": "double(double(disjoint-(3, 2, 2),two-edge),two-edge)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 27,
+            "m": 19,
+            "k": 3,
+            "k_bound": null,
+            "L": 51,
+            "variable_id_bits": 5,
+            "witness_bits": 27
+          },
+          "isolation_pins": [
+            -1,
+            -2,
+            -4,
+            -6,
+            -8,
+            -10,
+            -15,
+            -17
+          ]
+        },
+        {
+          "name": "double(double(double(successor(double(disjoint-(),star)),two-edge),star),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 28,
+            "m": 23,
+            "k": 2,
+            "k_bound": null,
+            "L": 46,
+            "variable_id_bits": 5,
+            "witness_bits": 28
+          },
+          "isolation_pins": [
+            4,
+            -5,
+            -7,
+            -9,
+            -16
+          ]
+        }
+      ],
+      "variable_bound_attained": false,
+      "recurrence_parameters": {
+        "n": 28,
+        "m": 24,
+        "L": 48,
+        "k": 2,
+        "pins": 4,
+        "depth": 4
+      },
+      "construction_states": [
+        {
+          "cost": [
+            28,
+            24,
+            48,
+            2
+          ],
+          "pins": 4
+        },
+        {
+          "cost": [
+            27,
+            21,
+            43,
+            3
+          ],
+          "pins": 6
+        },
+        {
+          "cost": [
+            27,
+            20,
+            44,
+            3
+          ],
+          "pins": 7
+        },
+        {
+          "cost": [
+            27,
+            19,
+            51,
+            3
+          ],
+          "pins": 8
+        },
+        {
+          "cost": [
+            27,
+            22,
+            45,
+            3
+          ],
+          "pins": 5
+        },
+        {
+          "cost": [
+            28,
+            23,
+            46,
+            2
+          ],
+          "pins": 5
+        }
+      ]
+    },
+    {
+      "arity": 31,
+      "models": 2147483647,
+      "variable_lower_bound": 32,
+      "strict_variable_lower_bound": 33,
+      "prefix_parameters": {
+        "n": 59,
+        "m": 85,
+        "k": 3,
+        "k_bound": null,
+        "L": 199,
+        "variable_id_bits": 6,
+        "witness_bits": 59
+      },
+      "codecs": [
+        {
+          "name": "successor(double(successor(double(successor(double(successor(double(disjoint-(),star)),star)),star)),star))",
+          "method": "certified 2m+1 lift",
+          "parameters": {
+            "n": 38,
+            "m": 37,
+            "k": 2,
+            "k_bound": null,
+            "L": 74,
+            "variable_id_bits": 6,
+            "witness_bits": 38
+          },
+          "isolation_pins": [
+            38
+          ]
+        },
+        {
+          "name": "successor(double(successor(double(successor(disjoint-(3, 2, 2)),star)),star))",
+          "method": "certified 2m+1 lift",
+          "parameters": {
+            "n": 37,
+            "m": 36,
+            "k": 3,
+            "k_bound": null,
+            "L": 73,
+            "variable_id_bits": 6,
+            "witness_bits": 37
+          },
+          "isolation_pins": [
+            37
+          ]
+        }
+      ],
+      "variable_bound_attained": false,
+      "recurrence_parameters": {
+        "n": 38,
+        "m": 37,
+        "L": 74,
+        "k": 2,
+        "pins": 1,
+        "depth": 4
+      },
+      "construction_states": [
+        {
+          "cost": [
+            38,
+            37,
+            74,
+            2
+          ],
+          "pins": 1
+        },
+        {
+          "cost": [
+            37,
+            36,
+            73,
+            3
+          ],
+          "pins": 1
+        }
+      ]
+    },
+    {
+      "arity": 32,
+      "models": 4294967295,
+      "variable_lower_bound": 33,
+      "strict_variable_lower_bound": 34,
+      "prefix_parameters": {
+        "n": 61,
+        "m": 88,
+        "k": 3,
+        "k_bound": null,
+        "L": 206,
+        "variable_id_bits": 6,
+        "witness_bits": 61
+      },
+      "codecs": [
+        {
+          "name": "double(double(double(double(double(disjoint-(),star),star),star),star),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 36,
+            "m": 31,
+            "k": 2,
+            "k_bound": null,
+            "L": 62,
+            "variable_id_bits": 6,
+            "witness_bits": 36
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -11,
+            -20
+          ]
+        },
+        {
+          "name": "double(double(double(double(double(disjoint-(),star),star),two-edge),star),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 36,
+            "m": 30,
+            "k": 3,
+            "k_bound": null,
+            "L": 61,
+            "variable_id_bits": 6,
+            "witness_bits": 36
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -8,
+            -11,
+            -20
+          ]
+        },
+        {
+          "name": "double(double(double(double(double(disjoint-(),star),star),two-edge),two-edge),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 36,
+            "m": 29,
+            "k": 3,
+            "k_bound": null,
+            "L": 64,
+            "variable_id_bits": 6,
+            "witness_bits": 36
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -8,
+            -11,
+            -13,
+            -20
+          ]
+        },
+        {
+          "name": "double(double(double(double(double(disjoint-(),star),star),two-edge),two-edge),two-edge)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 36,
+            "m": 28,
+            "k": 3,
+            "k_bound": null,
+            "L": 75,
+            "variable_id_bits": 6,
+            "witness_bits": 36
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -8,
+            -11,
+            -13,
+            -20,
+            -22
+          ]
+        }
+      ],
+      "variable_bound_attained": false,
+      "recurrence_parameters": {
+        "n": 36,
+        "m": 31,
+        "L": 62,
+        "k": 2,
+        "pins": 5,
+        "depth": 5
+      },
+      "construction_states": [
+        {
+          "cost": [
+            36,
+            31,
+            62,
+            2
+          ],
+          "pins": 5
+        },
+        {
+          "cost": [
+            36,
+            30,
+            61,
+            3
+          ],
+          "pins": 6
+        },
+        {
+          "cost": [
+            36,
+            29,
+            64,
+            3
+          ],
+          "pins": 7
+        },
+        {
+          "cost": [
+            36,
+            28,
+            75,
+            3
+          ],
+          "pins": 8
+        }
+      ]
+    },
+    {
+      "arity": 63,
+      "models": 9223372036854775807,
+      "variable_lower_bound": 64,
+      "strict_variable_lower_bound": 65,
+      "prefix_parameters": {
+        "n": 123,
+        "m": 181,
+        "k": 3,
+        "k_bound": null,
+        "L": 423,
+        "variable_id_bits": 7,
+        "witness_bits": 123
+      },
+      "codecs": [
+        {
+          "name": "successor(double(successor(double(successor(double(successor(double(successor(double(disjoint-(),star)),star)),star)),star)),star))",
+          "method": "certified 2m+1 lift",
+          "parameters": {
+            "n": 72,
+            "m": 71,
+            "k": 2,
+            "k_bound": null,
+            "L": 142,
+            "variable_id_bits": 7,
+            "witness_bits": 72
+          },
+          "isolation_pins": [
+            72
+          ]
+        },
+        {
+          "name": "successor(double(successor(double(successor(double(successor(disjoint-(3, 2, 2)),star)),star)),star))",
+          "method": "certified 2m+1 lift",
+          "parameters": {
+            "n": 71,
+            "m": 70,
+            "k": 3,
+            "k_bound": null,
+            "L": 141,
+            "variable_id_bits": 7,
+            "witness_bits": 71
+          },
+          "isolation_pins": [
+            71
+          ]
+        }
+      ],
+      "variable_bound_attained": false,
+      "recurrence_parameters": {
+        "n": 72,
+        "m": 71,
+        "L": 142,
+        "k": 2,
+        "pins": 1,
+        "depth": 5
+      },
+      "construction_states": [
+        {
+          "cost": [
+            72,
+            71,
+            142,
+            2
+          ],
+          "pins": 1
+        },
+        {
+          "cost": [
+            71,
+            70,
+            141,
+            3
+          ],
+          "pins": 1
+        }
+      ]
+    },
+    {
+      "arity": 64,
+      "models": 18446744073709551615,
+      "variable_lower_bound": 65,
+      "strict_variable_lower_bound": 66,
+      "prefix_parameters": {
+        "n": 125,
+        "m": 184,
+        "k": 3,
+        "k_bound": null,
+        "L": 430,
+        "variable_id_bits": 7,
+        "witness_bits": 125
+      },
+      "codecs": [
+        {
+          "name": "double(double(double(double(double(double(disjoint-(),star),star),star),star),star),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 69,
+            "m": 63,
+            "k": 2,
+            "k_bound": null,
+            "L": 126,
+            "variable_id_bits": 7,
+            "witness_bits": 69
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -11,
+            -20,
+            -37
+          ]
+        },
+        {
+          "name": "double(double(double(double(double(double(disjoint-(),star),star),two-edge),star),star),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 69,
+            "m": 62,
+            "k": 3,
+            "k_bound": null,
+            "L": 125,
+            "variable_id_bits": 7,
+            "witness_bits": 69
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -8,
+            -11,
+            -20,
+            -37
+          ]
+        },
+        {
+          "name": "double(double(double(double(double(double(disjoint-(),star),star),two-edge),two-edge),star),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 69,
+            "m": 61,
+            "k": 3,
+            "k_bound": null,
+            "L": 128,
+            "variable_id_bits": 7,
+            "witness_bits": 69
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -8,
+            -11,
+            -13,
+            -20,
+            -37
+          ]
+        },
+        {
+          "name": "double(double(double(double(double(double(disjoint-(),star),star),two-edge),two-edge),two-edge),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 69,
+            "m": 60,
+            "k": 3,
+            "k_bound": null,
+            "L": 139,
+            "variable_id_bits": 7,
+            "witness_bits": 69
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -8,
+            -11,
+            -13,
+            -20,
+            -22,
+            -37
+          ]
+        },
+        {
+          "name": "double(double(double(double(double(double(disjoint-(),star),star),two-edge),two-edge),two-edge),two-edge)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 69,
+            "m": 59,
+            "k": 3,
+            "k_bound": null,
+            "L": 166,
+            "variable_id_bits": 7,
+            "witness_bits": 69
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -8,
+            -11,
+            -13,
+            -20,
+            -22,
+            -37,
+            -39
+          ]
+        }
+      ],
+      "variable_bound_attained": false,
+      "recurrence_parameters": {
+        "n": 69,
+        "m": 63,
+        "L": 126,
+        "k": 2,
+        "pins": 6,
+        "depth": 6
+      },
+      "construction_states": [
+        {
+          "cost": [
+            69,
+            63,
+            126,
+            2
+          ],
+          "pins": 6
+        },
+        {
+          "cost": [
+            69,
+            62,
+            125,
+            3
+          ],
+          "pins": 7
+        },
+        {
+          "cost": [
+            69,
+            61,
+            128,
+            3
+          ],
+          "pins": 8
+        },
+        {
+          "cost": [
+            69,
+            60,
+            139,
+            3
+          ],
+          "pins": 9
+        },
+        {
+          "cost": [
+            69,
+            59,
+            166,
+            3
+          ],
+          "pins": 10
+        }
+      ]
+    },
+    {
+      "arity": 127,
+      "models": 170141183460469231731687303715884105727,
+      "variable_lower_bound": 128,
+      "strict_variable_lower_bound": 129,
+      "prefix_parameters": {
+        "n": 251,
+        "m": 373,
+        "k": 3,
+        "k_bound": null,
+        "L": 871,
+        "variable_id_bits": 8,
+        "witness_bits": 251
+      },
+      "codecs": [
+        {
+          "name": "successor(double(successor(double(successor(double(successor(double(successor(double(successor(double(disjoint-(),star)),star)),star)),star)),star)),star))",
+          "method": "certified 2m+1 lift",
+          "parameters": {
+            "n": 138,
+            "m": 137,
+            "k": 2,
+            "k_bound": null,
+            "L": 274,
+            "variable_id_bits": 8,
+            "witness_bits": 138
+          },
+          "isolation_pins": [
+            138
+          ]
+        },
+        {
+          "name": "successor(double(successor(double(successor(double(successor(double(successor(disjoint-(3, 2, 2)),star)),star)),star)),star))",
+          "method": "certified 2m+1 lift",
+          "parameters": {
+            "n": 137,
+            "m": 136,
+            "k": 3,
+            "k_bound": null,
+            "L": 273,
+            "variable_id_bits": 8,
+            "witness_bits": 137
+          },
+          "isolation_pins": [
+            137
+          ]
+        }
+      ],
+      "variable_bound_attained": false,
+      "recurrence_parameters": {
+        "n": 138,
+        "m": 137,
+        "L": 274,
+        "k": 2,
+        "pins": 1,
+        "depth": 6
+      },
+      "construction_states": [
+        {
+          "cost": [
+            138,
+            137,
+            274,
+            2
+          ],
+          "pins": 1
+        },
+        {
+          "cost": [
+            137,
+            136,
+            273,
+            3
+          ],
+          "pins": 1
+        }
+      ]
+    },
+    {
+      "arity": 128,
+      "models": 340282366920938463463374607431768211455,
+      "variable_lower_bound": 129,
+      "strict_variable_lower_bound": 130,
+      "prefix_parameters": {
+        "n": 253,
+        "m": 376,
+        "k": 3,
+        "k_bound": null,
+        "L": 878,
+        "variable_id_bits": 8,
+        "witness_bits": 253
+      },
+      "codecs": [
+        {
+          "name": "double(double(double(double(double(double(double(disjoint-(),star),star),star),star),star),star),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 134,
+            "m": 127,
+            "k": 2,
+            "k_bound": null,
+            "L": 254,
+            "variable_id_bits": 8,
+            "witness_bits": 134
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -11,
+            -20,
+            -37,
+            -70
+          ]
+        },
+        {
+          "name": "double(double(double(double(double(double(double(disjoint-(),star),star),two-edge),star),star),star),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 134,
+            "m": 126,
+            "k": 3,
+            "k_bound": null,
+            "L": 253,
+            "variable_id_bits": 8,
+            "witness_bits": 134
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -8,
+            -11,
+            -20,
+            -37,
+            -70
+          ]
+        },
+        {
+          "name": "double(double(double(double(double(double(double(disjoint-(),star),star),two-edge),two-edge),star),star),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 134,
+            "m": 125,
+            "k": 3,
+            "k_bound": null,
+            "L": 256,
+            "variable_id_bits": 8,
+            "witness_bits": 134
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -8,
+            -11,
+            -13,
+            -20,
+            -37,
+            -70
+          ]
+        },
+        {
+          "name": "double(double(double(double(double(double(double(disjoint-(),star),star),two-edge),two-edge),two-edge),star),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 134,
+            "m": 124,
+            "k": 3,
+            "k_bound": null,
+            "L": 267,
+            "variable_id_bits": 8,
+            "witness_bits": 134
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -8,
+            -11,
+            -13,
+            -20,
+            -22,
+            -37,
+            -70
+          ]
+        },
+        {
+          "name": "double(double(double(double(double(double(double(disjoint-(),star),star),two-edge),two-edge),two-edge),two-edge),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 134,
+            "m": 123,
+            "k": 3,
+            "k_bound": null,
+            "L": 294,
+            "variable_id_bits": 8,
+            "witness_bits": 134
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -8,
+            -11,
+            -13,
+            -20,
+            -22,
+            -37,
+            -39,
+            -70
+          ]
+        },
+        {
+          "name": "double(double(double(double(double(double(double(disjoint-(),star),star),two-edge),two-edge),two-edge),two-edge),two-edge)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 134,
+            "m": 122,
+            "k": 3,
+            "k_bound": null,
+            "L": 353,
+            "variable_id_bits": 8,
+            "witness_bits": 134
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -8,
+            -11,
+            -13,
+            -20,
+            -22,
+            -37,
+            -39,
+            -70,
+            -72
+          ]
+        }
+      ],
+      "variable_bound_attained": false,
+      "recurrence_parameters": {
+        "n": 134,
+        "m": 127,
+        "L": 254,
+        "k": 2,
+        "pins": 7,
+        "depth": 7
+      },
+      "construction_states": [
+        {
+          "cost": [
+            134,
+            127,
+            254,
+            2
+          ],
+          "pins": 7
+        },
+        {
+          "cost": [
+            134,
+            126,
+            253,
+            3
+          ],
+          "pins": 8
+        },
+        {
+          "cost": [
+            134,
+            125,
+            256,
+            3
+          ],
+          "pins": 9
+        },
+        {
+          "cost": [
+            134,
+            124,
+            267,
+            3
+          ],
+          "pins": 10
+        },
+        {
+          "cost": [
+            134,
+            123,
+            294,
+            3
+          ],
+          "pins": 11
+        },
+        {
+          "cost": [
+            134,
+            122,
+            353,
+            3
+          ],
+          "pins": 12
+        }
+      ]
+    },
+    {
+      "arity": 255,
+      "models": 57896044618658097711785492504343953926634992332820282019728792003956564819967,
+      "variable_lower_bound": 256,
+      "strict_variable_lower_bound": 257,
+      "prefix_parameters": {
+        "n": 507,
+        "m": 757,
+        "k": 3,
+        "k_bound": null,
+        "L": 1767,
+        "variable_id_bits": 9,
+        "witness_bits": 507
+      },
+      "codecs": [
+        {
+          "name": "successor(double(successor(double(successor(double(successor(double(successor(double(successor(double(successor(double(disjoint-(),star)),star)),star)),star)),star)),star)),star))",
+          "method": "certified 2m+1 lift",
+          "parameters": {
+            "n": 268,
+            "m": 267,
+            "k": 2,
+            "k_bound": null,
+            "L": 534,
+            "variable_id_bits": 9,
+            "witness_bits": 268
+          },
+          "isolation_pins": [
+            268
+          ]
+        },
+        {
+          "name": "successor(double(successor(double(successor(double(successor(double(successor(double(successor(disjoint-(3, 2, 2)),star)),star)),star)),star)),star))",
+          "method": "certified 2m+1 lift",
+          "parameters": {
+            "n": 267,
+            "m": 266,
+            "k": 3,
+            "k_bound": null,
+            "L": 533,
+            "variable_id_bits": 9,
+            "witness_bits": 267
+          },
+          "isolation_pins": [
+            267
+          ]
+        }
+      ],
+      "variable_bound_attained": false,
+      "recurrence_parameters": {
+        "n": 268,
+        "m": 267,
+        "L": 534,
+        "k": 2,
+        "pins": 1,
+        "depth": 7
+      },
+      "construction_states": [
+        {
+          "cost": [
+            268,
+            267,
+            534,
+            2
+          ],
+          "pins": 1
+        },
+        {
+          "cost": [
+            267,
+            266,
+            533,
+            3
+          ],
+          "pins": 1
+        }
+      ]
+    },
+    {
+      "arity": 511,
+      "models": 6703903964971298549787012499102923063739682910296196688861780721860882015036773488400937149083451713845015929093243025426876941405973284973216824503042047,
+      "variable_lower_bound": 512,
+      "strict_variable_lower_bound": 513,
+      "prefix_parameters": {
+        "n": 1019,
+        "m": 1525,
+        "k": 3,
+        "k_bound": null,
+        "L": 3559,
+        "variable_id_bits": 10,
+        "witness_bits": 1019
+      },
+      "codecs": [
+        {
+          "name": "successor(double(successor(double(successor(double(successor(double(successor(double(successor(double(successor(double(successor(double(disjoint-(),star)),star)),star)),star)),star)),star)),star)),star))",
+          "method": "certified 2m+1 lift",
+          "parameters": {
+            "n": 526,
+            "m": 525,
+            "k": 2,
+            "k_bound": null,
+            "L": 1050,
+            "variable_id_bits": 10,
+            "witness_bits": 526
+          },
+          "isolation_pins": [
+            526
+          ]
+        },
+        {
+          "name": "successor(double(successor(double(successor(double(successor(double(successor(double(successor(double(successor(disjoint-(3, 2, 2)),star)),star)),star)),star)),star)),star))",
+          "method": "certified 2m+1 lift",
+          "parameters": {
+            "n": 525,
+            "m": 524,
+            "k": 3,
+            "k_bound": null,
+            "L": 1049,
+            "variable_id_bits": 10,
+            "witness_bits": 525
+          },
+          "isolation_pins": [
+            525
+          ]
+        }
+      ],
+      "variable_bound_attained": false,
+      "recurrence_parameters": {
+        "n": 526,
+        "m": 525,
+        "L": 1050,
+        "k": 2,
+        "pins": 1,
+        "depth": 8
+      },
+      "construction_states": [
+        {
+          "cost": [
+            526,
+            525,
+            1050,
+            2
+          ],
+          "pins": 1
+        },
+        {
+          "cost": [
+            525,
+            524,
+            1049,
+            3
+          ],
+          "pins": 1
+        }
+      ]
+    },
+    {
+      "arity": 1023,
+      "models": 89884656743115795386465259539451236680898848947115328636715040578866337902750481566354238661203768010560056939935696678829394884407208311246423715319737062188883946712432742638151109800623047059726541476042502884419075341171231440736956555270413618581675255342293149119973622969239858152417678164812112068607,
+      "variable_lower_bound": 1024,
+      "strict_variable_lower_bound": 1025,
+      "prefix_parameters": {
+        "n": 2043,
+        "m": 3061,
+        "k": 3,
+        "k_bound": null,
+        "L": 7143,
+        "variable_id_bits": 11,
+        "witness_bits": 2043
+      },
+      "codecs": [
+        {
+          "name": "successor(double(successor(double(successor(double(successor(double(successor(double(successor(double(successor(double(successor(double(successor(double(disjoint-(),star)),star)),star)),star)),star)),star)),star)),star)),star))",
+          "method": "certified 2m+1 lift",
+          "parameters": {
+            "n": 1040,
+            "m": 1039,
+            "k": 2,
+            "k_bound": null,
+            "L": 2078,
+            "variable_id_bits": 11,
+            "witness_bits": 1040
+          },
+          "isolation_pins": [
+            1040
+          ]
+        },
+        {
+          "name": "successor(double(successor(double(successor(double(successor(double(successor(double(successor(double(successor(double(successor(disjoint-(3, 2, 2)),star)),star)),star)),star)),star)),star)),star))",
+          "method": "certified 2m+1 lift",
+          "parameters": {
+            "n": 1039,
+            "m": 1038,
+            "k": 3,
+            "k_bound": null,
+            "L": 2077,
+            "variable_id_bits": 11,
+            "witness_bits": 1039
+          },
+          "isolation_pins": [
+            1039
+          ]
+        }
+      ],
+      "variable_bound_attained": false,
+      "recurrence_parameters": {
+        "n": 1040,
+        "m": 1039,
+        "L": 2078,
+        "k": 2,
+        "pins": 1,
+        "depth": 9
+      },
+      "construction_states": [
+        {
+          "cost": [
+            1040,
+            1039,
+            2078,
+            2
+          ],
+          "pins": 1
+        },
+        {
+          "cost": [
+            1039,
+            1038,
+            2077,
+            3
+          ],
+          "pins": 1
+        }
+      ]
+    },
+    {
+      "arity": 1024,
+      "models": 179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137215,
+      "variable_lower_bound": 1025,
+      "strict_variable_lower_bound": 1026,
+      "prefix_parameters": {
+        "n": 2045,
+        "m": 3064,
+        "k": 3,
+        "k_bound": null,
+        "L": 7150,
+        "variable_id_bits": 11,
+        "witness_bits": 2045
+      },
+      "codecs": [
+        {
+          "name": "double(double(double(double(double(double(double(double(double(double(disjoint-(),star),star),star),star),star),star),star),star),star),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 1033,
+            "m": 1023,
+            "k": 2,
+            "k_bound": null,
+            "L": 2046,
+            "variable_id_bits": 11,
+            "witness_bits": 1033
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -11,
+            -20,
+            -37,
+            -70,
+            -135,
+            -264,
+            -521
+          ]
+        },
+        {
+          "name": "double(double(double(double(double(double(double(double(double(double(disjoint-(),star),star),two-edge),star),star),star),star),star),star),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 1033,
+            "m": 1022,
+            "k": 3,
+            "k_bound": null,
+            "L": 2045,
+            "variable_id_bits": 11,
+            "witness_bits": 1033
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -8,
+            -11,
+            -20,
+            -37,
+            -70,
+            -135,
+            -264,
+            -521
+          ]
+        },
+        {
+          "name": "double(double(double(double(double(double(double(double(double(double(disjoint-(),star),star),two-edge),two-edge),star),star),star),star),star),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 1033,
+            "m": 1021,
+            "k": 3,
+            "k_bound": null,
+            "L": 2048,
+            "variable_id_bits": 11,
+            "witness_bits": 1033
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -8,
+            -11,
+            -13,
+            -20,
+            -37,
+            -70,
+            -135,
+            -264,
+            -521
+          ]
+        },
+        {
+          "name": "double(double(double(double(double(double(double(double(double(double(disjoint-(),star),star),two-edge),two-edge),two-edge),star),star),star),star),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 1033,
+            "m": 1020,
+            "k": 3,
+            "k_bound": null,
+            "L": 2059,
+            "variable_id_bits": 11,
+            "witness_bits": 1033
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -8,
+            -11,
+            -13,
+            -20,
+            -22,
+            -37,
+            -70,
+            -135,
+            -264,
+            -521
+          ]
+        },
+        {
+          "name": "double(double(double(double(double(double(double(double(double(double(disjoint-(),star),star),two-edge),two-edge),two-edge),two-edge),star),star),star),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 1033,
+            "m": 1019,
+            "k": 3,
+            "k_bound": null,
+            "L": 2086,
+            "variable_id_bits": 11,
+            "witness_bits": 1033
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -8,
+            -11,
+            -13,
+            -20,
+            -22,
+            -37,
+            -39,
+            -70,
+            -135,
+            -264,
+            -521
+          ]
+        },
+        {
+          "name": "double(double(double(double(double(double(double(double(double(double(disjoint-(),star),star),two-edge),two-edge),two-edge),two-edge),two-edge),star),star),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 1033,
+            "m": 1018,
+            "k": 3,
+            "k_bound": null,
+            "L": 2145,
+            "variable_id_bits": 11,
+            "witness_bits": 1033
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -8,
+            -11,
+            -13,
+            -20,
+            -22,
+            -37,
+            -39,
+            -70,
+            -72,
+            -135,
+            -264,
+            -521
+          ]
+        },
+        {
+          "name": "double(double(double(double(double(double(double(double(double(double(disjoint-(),star),star),two-edge),two-edge),two-edge),two-edge),two-edge),two-edge),star),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 1033,
+            "m": 1017,
+            "k": 3,
+            "k_bound": null,
+            "L": 2268,
+            "variable_id_bits": 11,
+            "witness_bits": 1033
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -8,
+            -11,
+            -13,
+            -20,
+            -22,
+            -37,
+            -39,
+            -70,
+            -72,
+            -135,
+            -137,
+            -264,
+            -521
+          ]
+        },
+        {
+          "name": "double(double(double(double(double(double(double(double(double(double(disjoint-(),star),star),two-edge),two-edge),two-edge),two-edge),two-edge),two-edge),two-edge),star)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 1033,
+            "m": 1016,
+            "k": 3,
+            "k_bound": null,
+            "L": 2519,
+            "variable_id_bits": 11,
+            "witness_bits": 1033
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -8,
+            -11,
+            -13,
+            -20,
+            -22,
+            -37,
+            -39,
+            -70,
+            -72,
+            -135,
+            -137,
+            -264,
+            -266,
+            -521
+          ]
+        },
+        {
+          "name": "double(double(double(double(double(double(double(double(double(double(disjoint-(),star),star),two-edge),two-edge),two-edge),two-edge),two-edge),two-edge),two-edge),two-edge)",
+          "method": "difference of squares",
+          "parameters": {
+            "n": 1033,
+            "m": 1015,
+            "k": 3,
+            "k_bound": null,
+            "L": 3026,
+            "variable_id_bits": 11,
+            "witness_bits": 1033
+          },
+          "isolation_pins": [
+            -1,
+            -3,
+            -6,
+            -8,
+            -11,
+            -13,
+            -20,
+            -22,
+            -37,
+            -39,
+            -70,
+            -72,
+            -135,
+            -137,
+            -264,
+            -266,
+            -521,
+            -523
+          ]
+        }
+      ],
+      "variable_bound_attained": false,
+      "recurrence_parameters": {
+        "n": 1033,
+        "m": 1023,
+        "L": 2046,
+        "k": 2,
+        "pins": 10,
+        "depth": 10
+      },
+      "construction_states": [
+        {
+          "cost": [
+            1033,
+            1023,
+            2046,
+            2
+          ],
+          "pins": 10
+        },
+        {
+          "cost": [
+            1033,
+            1022,
+            2045,
+            3
+          ],
+          "pins": 11
+        },
+        {
+          "cost": [
+            1033,
+            1021,
+            2048,
+            3
+          ],
+          "pins": 12
+        },
+        {
+          "cost": [
+            1033,
+            1020,
+            2059,
+            3
+          ],
+          "pins": 13
+        },
+        {
+          "cost": [
+            1033,
+            1019,
+            2086,
+            3
+          ],
+          "pins": 14
+        },
+        {
+          "cost": [
+            1033,
+            1018,
+            2145,
+            3
+          ],
+          "pins": 15
+        },
+        {
+          "cost": [
+            1033,
+            1017,
+            2268,
+            3
+          ],
+          "pins": 16
+        },
+        {
+          "cost": [
+            1033,
+            1016,
+            2519,
+            3
+          ],
+          "pins": 17
+        },
+        {
+          "cost": [
+            1033,
+            1015,
+            3026,
+            3
+          ],
+          "pins": 18
+        }
+      ]
+    },
+    {
+      "arity": 1025,
+      "models": 359538626972463181545861038157804946723595395788461314546860162315465351611001926265416954644815072042240227759742786715317579537628833244985694861278948248755535786849730970552604439202492188238906165904170011537676301364684925762947826221081654474326701021369172596479894491876959432609670712659248448274431,
+      "variable_lower_bound": 1026,
+      "strict_variable_lower_bound": 1027,
+      "prefix_parameters": {
+        "n": 2047,
+        "m": 3067,
+        "k": 3,
+        "k_bound": null,
+        "L": 7157,
+        "variable_id_bits": 11,
+        "witness_bits": 2047
+      },
+      "codecs": [
+        {
+          "name": "successor(double(double(double(double(double(double(double(double(double(double(disjoint-(),star),star),star),star),star),star),star),star),star),star))",
+          "method": "certified 2m+1 lift",
+          "parameters": {
+            "n": 1035,
+            "m": 1034,
+            "k": 2,
+            "k_bound": null,
+            "L": 2068,
+            "variable_id_bits": 11,
+            "witness_bits": 1035
+          },
+          "isolation_pins": [
+            1035
+          ]
+        }
+      ],
+      "variable_bound_attained": false,
+      "recurrence_parameters": {
+        "n": 1035,
+        "m": 1034,
+        "L": 2068,
+        "k": 2,
+        "pins": 1,
+        "depth": 10
+      },
+      "construction_states": [
+        {
+          "cost": [
+            1035,
+            1034,
+            2068,
+            2
+          ],
+          "pins": 1
+        }
+      ]
+    }
+  ],
+  "or6_two_clause_core": {
+    "modulus": 63,
+    "declared_variables": 6,
+    "normalized_clauses": 233,
+    "formulas": 27495,
+    "count_spectrum": [
+      0,
+      16,
+      24,
+      28,
+      32,
+      36,
+      40,
+      42,
+      44,
+      48,
+      49,
+      50,
+      52,
+      56,
+      64
+    ]
+  },
+  "formal_scope": "All-arity binary recurrence costs/depth and generic 2m+1 witnesses plus actual selector rows are kernel checked; full recursive CNF/certificate frontend refinement remains open.",
+  "all_arities_globally_optimal": false,
+  "proved_general_bounds": {
+    "minimum_source_arity": 4,
+    "positive_integer_multiplier": true,
+    "variables": "k+1",
+    "strict_variables": "k+2",
+    "used_variables": "k+1",
+    "occurrences": "k+1",
+    "clause_slots": "3M>=k+1",
+    "lean": "SupportCompression.mersenne_sizes"
+  },
+  "proved_simultaneous_optima": {
+    "6": {
+      "exact": [
+        7,
+        3,
+        7
+      ],
+      "strict_division": [
+        8,
+        3,
+        7
+      ],
+      "strict_attained_factor": 2,
+      "arbitrary_target_width": 3
+    }
+  },
+  "recurrence": {
+    "base": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "state": [
+      "arity",
+      "N",
+      "M",
+      "R"
+    ],
+    "even": [
+      "2a",
+      "N+a+1",
+      "M+a",
+      "R+1"
+    ],
+    "odd": [
+      "2a+1",
+      "N+a+3",
+      "M+a+R+2",
+      "1"
+    ],
+    "closed_N": "k+floor(log2(k))+popcount(k)-2",
+    "forest_identity": "M=N-R, L=2M",
+    "all_arity_optimality": false
+  }
+}

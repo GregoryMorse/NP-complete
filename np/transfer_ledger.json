@@ -1,0 +1,1269 @@
+{
+  "schema_version": 1,
+  "sat_inventory_sha256": "fe32f07536cdc3f784884cd49145d965354775f40d1614117ea68a6eaaaac422",
+  "principle": "A full-witness bijection transports predicates; compact native propagation and competitive performance are separate obligations.",
+  "mechanisms": [
+    {
+      "id": "GT01",
+      "mechanism": "Unit/cardinality and degree forcing",
+      "status": "specific_gadget_partial_states_tested",
+      "sat_to_hamiltonian": "SAT row-entry predicates transported to native required edges/arcs; not an equivalence of all unit-propagation closures",
+      "hamiltonian_to_sat": "Degree reasons yield Boolean cardinality consequences; native reason compiler pending",
+      "evidence": "tests/test_graph_transfer.py; tests/test_k4_transfer.py"
+    },
+    {
+      "id": "GT02",
+      "mechanism": "Proper subtours and learned nogoods",
+      "status": "periodic_native_checks_inside_sat_implemented_and_count_tested",
+      "sat_to_hamiltonian": "General CDCL reason analysis/backjumping still pending",
+      "hamiltonian_to_sat": "Certified edge module emits proper-subtour clauses during DPLL; signed renaming and host conjunction supported; arbitrary module discovery pending",
+      "evidence": "structural.py; tests/test_structural.py; results/structural_benchmark.json; STRUCTURAL_SAT.md"
+    },
+    {
+      "id": "GT03",
+      "mechanism": "Rubin F7/F8 reachability and F9 articulation",
+      "status": "reference_dfs_implemented_and_count_tested",
+      "sat_to_hamiltonian": "Failed assumptions can invoke native connectivity feasibility; scheduling and cached reasons pending",
+      "hamiltonian_to_sat": "Conditional reachability failures require assumption-dependent cut/nogood reasons, not unconditional deletion",
+      "evidence": "tests/test_rubin.py; RUBIN_AUDIT.md"
+    },
+    {
+      "id": "GT04",
+      "mechanism": "Separator messages and component counting",
+      "status": "single_spanning_path_interface_counts_tested",
+      "sat_to_hamiltonian": "Boundary-dependent counts generalize SAT component caches; arbitrary separator states pending",
+      "hamiltonian_to_sat": "Compile feasible connectivity states and multiplicities; never replace two completions by one unweighted skeleton model",
+      "evidence": "rubin.py spanning_path_messages; tests/test_rubin.py"
+    },
+    {
+      "id": "GT05",
+      "mechanism": "Autarkies and pure assignments",
+      "status": "count_safety_counterexamples_recorded_transfer_pending",
+      "sat_to_hamiltonian": "Need boundary completion relation/count function; one reconstructed witness is insufficient",
+      "hamiltonian_to_sat": "A dispensable native component can still have multiple completions",
+      "evidence": "tests/test_boundaries.py; COUNTING.md"
+    },
+    {
+      "id": "GT06",
+      "mechanism": "Elimination and interface compilation",
+      "status": "research_pending",
+      "sat_to_hamiltonian": "Eliminate gadget interiors into exact boundary relations; table/diagram blowup must be measured",
+      "hamiltonian_to_sat": "Native elimination may produce a global constraint rather than short CNF",
+      "evidence": "TECHNIQUE_TRANSFER.md"
+    },
+    {
+      "id": "GT07",
+      "mechanism": "Watched supports and reversible state",
+      "status": "engineering_transfer_pending",
+      "sat_to_hamiltonian": "Watch supports in degree/port constraints; preservation and amortized costs need implementation",
+      "hamiltonian_to_sat": "Trail/data-structure ideas transfer more readily than identical heuristic decisions",
+      "evidence": "SOLVERS.md; SAT_TECHNIQUES.md"
+    },
+    {
+      "id": "GT08",
+      "mechanism": "Branching, restarts and heuristics",
+      "status": "semantic_branches_tested_broad_performance_transfer_pending",
+      "sat_to_hamiltonian": "A literal/auxiliary branch can map to a disjunction of native conditions",
+      "hamiltonian_to_sat": "An undirected edge maps to a union of directed orientations, not one arbitrary arc",
+      "evidence": "tests/test_transfer.py; tests/test_k4_transfer.py"
+    },
+    {
+      "id": "GT09",
+      "mechanism": "Integer-row minimum bounds into SAT explanations",
+      "status": "native_row_reasons_inside_sat_implemented_and_count_tested",
+      "sat_to_hamiltonian": "Not a Hamiltonian transfer; new binary-ILP/SAT direction has its own explicit binding and reason certificate",
+      "hamiltonian_to_sat": "ILP row assumptions compile to checked Boolean nogoods/propagations; full iff module binding, signed renaming and host conjunction supported; general cuts and discovery pending",
+      "evidence": "linear_transfer.py; tests/test_linear_transfer.py; CLASSIC.md; TRANSFER_PRIORITIES.md"
+    },
+    {
+      "id": "GT10",
+      "mechanism": "Exact degree-two path boundary messages in MaxCut",
+      "status": "native_elimination_expansion_and_signed_wire_counts_tested",
+      "sat_to_hamiltonian": "SAT OR penalties become signed cut constraints with unique hard-wire interiors; no blanket Hamiltonian transfer claimed",
+      "hamiltonian_to_sat": "Boundary state and multiplicity must survive elimination; general SAT propagator pending",
+      "evidence": "cut_transfer.py; reductions25.py; tests/test_k25.py; K25.md"
+    },
+    {
+      "id": "GT11",
+      "mechanism": "Forced path endpoints and tight TSP cost support",
+      "status": "cycle_engine_reused_with_exact_native_witness_reconstruction",
+      "sat_to_hamiltonian": "Forced endpoints expose a mandatory return edge; cycle propagation applies",
+      "hamiltonian_to_sat": "Budget equal to v times the minimum edge weight restricts TSP exactly to minimum-weight support; general weighted explanations pending",
+      "evidence": "rubin.py; tsp.py; tests/test_k25.py; tests/test_rubin.py; tests/test_tsp_cnf.py; K25.md"
+    },
+    {
+      "id": "GT12",
+      "mechanism": "Shared unique exact-one OR kernel across Hamiltonian and Boolean constraints",
+      "status": "shared_implementation_local_fibers_and_both_domain_counts_tested",
+      "sat_to_hamiltonian": "The same exact-one relations drive the port gadget and native constraint model; not a claim of identical propagation closures",
+      "hamiltonian_to_sat": "Graph-gadget gate semantics exposed as exact-one clauses with unique slack reconstruction",
+      "evidence": "families/boolean_gadgets.py; hamiltonian.py; transforms/boolean.py; tests/test_boolean_family.py"
+    },
+    {
+      "id": "GT13",
+      "mechanism": "Finite-table support propagation and exact free-domain products",
+      "status": "native_exact_one_and_NAE_engines_tested; broader CSP schema pending",
+      "sat_to_hamiltonian": "No blanket graph transfer; native support engine preserves every table completion and unused-variable factor",
+      "hamiltonian_to_sat": "Typed Boolean zero certificates avoid constructing large false gadget instances; pure SAT module discovery remains pending",
+      "evidence": "families/table_engine.py; families/boolean.py; BOOLEAN_FAMILY.md"
+    },
+    {
+      "id": "GT14",
+      "mechanism": "Recognized weighted Steiner incidence networks reuse native exact-cover search",
+      "status": "graph_and_cost_predicate_checked; relabelled_and_perturbed_instances_count_tested",
+      "sat_to_hamiltonian": "No blanket SAT or Hamiltonian closure claim; graph/count structure is checked directly before specialized native search",
+      "hamiltonian_to_sat": "Root/element budget theorem gives unique edge witnesses; near-miss budgets and weights fall back to general Steiner search",
+      "evidence": "families/steiner.py; tests/test_steiner_transfer.py; BOOLEAN_FAMILY.md"
+    },
+    {
+      "id": "GT15",
+      "mechanism": "Maximum-score/count bucket elimination on compressed cut boundaries",
+      "status": "native_threshold_guard_ties_fixed_variables_and_all_graphs_through_five_vertices_tested",
+      "sat_to_hamiltonian": "Shared finite-interface principle; no full SAT/Hamiltonian propagation equivalence claimed",
+      "hamiltonian_to_sat": "Scores add and multiplicities multiply; tied maxima add counts. Threshold below the maximum requires the full native fallback, because suboptimal assignments may qualify.",
+      "evidence": "families/factor_engine.py; families/cut_elimination.py; tests/test_cut_elimination.py; NATIVE_SEARCH.md; PAPERS.md P81"
+    },
+    {
+      "id": "GT16",
+      "mechanism": "Generalized table filtering through the hidden-variable binary encoding",
+      "status": "all_256_ternary_boolean_tables_all_27_nonempty_domain_restrictions_and_seeded_tables_tested",
+      "sat_to_hamiltonian": "Concrete CSP/binary-CSP transfer; no blanket Hamiltonian closure claim",
+      "hamiltonian_to_sat": "Binary arc-support filtering preserves original-variable domains of generalized table filtering. Tuple variables have unique values per original solution; unused original variables remain.",
+      "evidence": "families/csp.py; families/table_engine.py; transforms/constraints.py; tests/test_constraint_family.py; PAPERS.md P82"
+    },
+    {
+      "id": "GT17",
+      "mechanism": "Eliminate a final determined OR gate into a native clause boundary",
+      "status": "signed_repeated_and_empty_clauses_counted_across_SAT_QUBO_and_CSP",
+      "sat_to_hamiltonian": "No Hamiltonian-port shortcut claimed; this transfer uses terminal clause boundaries in QUBO and table constraints",
+      "hamiltonian_to_sat": "The final binary OR is represented by nonnegative (1-a)(1-b) or an allowed-pair table, saving one auxiliary per clause of width at least two while preserving the unique prefix extension.",
+      "evidence": "transforms/constraints.py; encodings/constraint_sizes.py; tests/test_constraint_family.py; CONSTRAINT_FAMILY.md"
+    },
+    {
+      "id": "GT18",
+      "mechanism": "Matching support filtering for injective graph maps",
+      "status": "native_kernel_and_count_contract_tested",
+      "sat_to_hamiltonian": "Specific graph-map/constraint transfer; no blanket SAT/Hamiltonian closure claim. Compact assumption-dependent SAT reasons remain pending.",
+      "hamiltonian_to_sat": "Forced-edge matching checks remove exactly unsupported all-different values; all 689 small domain vectors independently enumerated. Reference support implementation, not the optimized Regin SCC algorithm.",
+      "evidence": "families/all_different.py; tests/test_graph_map_family.py; GRAPH_MAPS.md"
+    },
+    {
+      "id": "GT19",
+      "mechanism": "Longest-path bounds on directed acyclic hosts",
+      "status": "native_kernel_and_count_contract_tested",
+      "sat_to_hamiltonian": "Specific graph-map/constraint transfer; no blanket SAT/Hamiltonian closure claim. Compact assumption-dependent SAT reasons remain pending.",
+      "hamiltonian_to_sat": "Prefix/suffix path bounds prune impossible images; the unique full-length spine fixes typed CSP candidate blocks. Native map sets agree with independent enumeration.",
+      "evidence": "families/graph_maps.py; transforms/graph_maps.py; tests/test_graph_map_family.py; GRAPH_MAPS.md"
+    },
+    {
+      "id": "GT20",
+      "mechanism": "Clique counting behind full labeled graph maps",
+      "status": "native_kernel_and_count_contract_tested",
+      "sat_to_hamiltonian": "Specific graph-map/constraint transfer; no blanket SAT/Hamiltonian closure claim. Compact assumption-dependent SAT reasons remain pending.",
+      "hamiltonian_to_sat": "A complete pattern reduces to exact-size clique counting times pattern-order factorial. Compact CSP candidate graphs preserve assignment counts through a proved uniform factorial fiber.",
+      "evidence": "families/clique_counts.py; transforms/graph_maps.py; tests/test_graph_map_transfers.py; GRAPH_MAPS.md"
+    },
+    {
+      "id": "GT21",
+      "mechanism": "Cycle maps through closed-walk and Hamiltonian kernels",
+      "status": "native_kernel_and_count_contract_tested",
+      "sat_to_hamiltonian": "Specific graph-map/constraint transfer; no blanket SAT/Hamiltonian closure claim. Compact assumption-dependent SAT reasons remain pending.",
+      "hamiltonian_to_sat": "Raw homomorphisms use trace(A^n); spanning injective maps restore labeled rotations/orientations to canonical Hamiltonian cycles. Six-cycle self-counts are 132/12/12, so arbitrary homomorphism counts cannot be divided by cycle automorphisms.",
+      "evidence": "families/cycle_maps.py; tests/test_graph_map_transfers.py; GRAPH_MAPS.md"
+    },
+    {
+      "id": "GT22",
+      "mechanism": "Functional exactly-one prefixes terminate in a three-way relation",
+      "status": "native_kernel_and_count_contract_tested",
+      "sat_to_hamiltonian": "Specific graph-map/constraint transfer; no blanket SAT/Hamiltonian closure claim. Compact assumption-dependent SAT reasons remain pending.",
+      "hamiltonian_to_sat": "A three-input terminal eliminates one redundant OR output, saving one variable, two clauses and four literal occurrences versus the previous compact graph-domain counter. Unique fibers and size algebra exhausted through seven inputs; indexed exact-cover and X3C encoders now share the kernel, with updated size formulas and frequency-crossing tests.",
+      "evidence": "encodings/exact_one.py; tests/test_graph_map_encodings.py; GRAPH_MAPS.md"
+    },
+    {
+      "id": "GT23",
+      "mechanism": "Shared conflict supports and cardinality-polynomial component counting",
+      "status": "native_graph_packing_and_matching_kernels_exhaustively_count_tested",
+      "sat_to_hamiltonian": "Specific incidence/matching transfer; arbitrary SAT discovery and compact reason extraction remain pending.",
+      "hamiltonian_to_sat": "Identical row-conflict predicates support graph independent sets, indexed packing and threshold 3DM. Disconnected native components convolve cardinality polynomials, retaining every feasible size and all empty-row choices.",
+      "evidence": "families/independent_sets.py; families/set_matching.py; tests/test_set_matching.py; SET_MATCHING.md"
+    },
+    {
+      "id": "GT24",
+      "mechanism": "Exact-one cycles and forced-column Algorithm X in perfect matching",
+      "status": "4488_signed_formulas_inverse_checked_with_268_full_target_subset_oracles",
+      "sat_to_hamiltonian": "Signed exact-one literals become native triple-cycle choices and forced clause fillers; this is a matching transfer, not a blanket Hamiltonian closure theorem.",
+      "hamiltonian_to_sat": "Indexed exact cover, X3C and perfect 3DM share iterative minimum-support and singleton forcing. Residual caches retain branch multiplicities; native tests recover 2^100 free choices without enumerating them. Balanced threshold matching and uniform packing at full capacity reuse the exact-cover kernel; their complete small oracles and dense counts are tested. Global SAT reason export remains pending.",
+      "evidence": "families/exact_cover.py; transforms/set_matching.py; tests/test_set_matching.py; SET_MATCHING.md"
+    },
+    {
+      "id": "GT25",
+      "mechanism": "Disjoint obstruction branches and SCC cardinality polynomials",
+      "status": "83763_graph_bound_cases_and_532181_arc_subset_oracle_configurations_checked",
+      "sat_to_hamiltonian": "Deletion solvers partition cycle branches by the first deleted undecided slot, retaining earlier slots. This adapts disjoint Boolean branching; it is not a claim about every Hamiltonian heuristic.",
+      "hamiltonian_to_sat": "Cycle, forest and odd-cycle obstructions become deletion clauses; bounded enumeration falls back to functional reachability. SCC and component polynomials preserve all bounded deletion supersets. General assumption-dependent reason export remains pending.",
+      "evidence": "families/obstructions.py; families/deletion_search.py; encodings/deletion_cnf.py; tests/test_deletion_native.py; GRAPH_DELETION.md"
+    },
+    {
+      "id": "GT26",
+      "mechanism": "Checked cover patterns and multiplicity-aware native counting",
+      "status": "graph_only_fan_port_and_bidirected_views_checked_with_slack_fibers_and_relabeling",
+      "sat_to_hamiltonian": "Local truth-row cliques provide a structural cover lower bound. Tight budgets give direct exact deletion gadgets; native conflict kernels reuse bounded independent-set counts.",
+      "hamiltonian_to_sat": "Optional deletion slots are weighted by remaining-budget binomial sums. Unequal fibers 1,4,4 and 1,13,13 are preserved rather than divided by an unjustified constant. Tightness alone permits projection.",
+      "evidence": "families/deletion_views.py; families/independent_sets.py; transforms/deletions.py; tests/test_deletion_encodings.py; GRAPH_DELETION.md"
+    },
+    {
+      "id": "GT27",
+      "mechanism": "Functional truth-row elimination from recognized graphs into SAT",
+      "status": "all_small_cnf_images_inverse_checked_with_ambiguous_rows_rejected",
+      "sat_to_hamiltonian": "A graph clique partition plus checked pair/table adjacency certifies each row as a unique function of at most three Boolean choices. This is functional variable elimination, with no novelty claim.",
+      "hamiltonian_to_sat": "Delete determined row variables and emit forbidden-pattern clauses. All four deletion domains recover a three-variable single clause and 100 free variables with exact counts. Failed structural checks retain the full encoding; global technique closure remains pending.",
+      "evidence": "families/cover_tables.py; encodings/deletion_cnf.py; tests/test_deletion_encodings.py; GRAPH_DELETION.md"
+    },
+    {
+      "id": "GT28",
+      "mechanism": "Clique-block cardinality polynomials and free matching choices",
+      "status": "8705_graph_bound_cases_and_all_1100_full_polynomials_checked",
+      "sat_to_hamiltonian": "Canonical least-vertex clique blocks give disjoint count branches; original graph components multiply block polynomials. Independent Boolean choices become split/merged disjoint edges with exact count 2^n.",
+      "hamiltonian_to_sat": "Complementation preserves the full restricted-growth vector in normalized coloring. Raw labeled-color and overlapping edge-cover counts remain separate.",
+      "evidence": "families/partitions.py; transforms/partitions.py; tests/test_partitions.py; CLIQUE_PARTITIONS.md"
+    },
+    {
+      "id": "GT29",
+      "mechanism": "Functional binary value-precedence prefix maxima",
+      "status": "four_bit_arithmetic_truth_tables_and_3078_small_outgoing_recipe_audits",
+      "sat_to_hamiltonian": "Canonical first-occurrence labels use a shared binary prefix maximum. Each new label is at most maximum+1, with full comparison and mux definitions and triangular bit domains.",
+      "hamiltonian_to_sat": "This compiles a coloring/partition symmetry discipline into compact exact SAT. Dense 64-vertex tests compare literal costs and evaluate inverse maps; propagation strength and novel performance claims remain unproved.",
+      "evidence": "encodings/value_precedence.py; encodings/partition_cnf.py; tests/test_partitions.py; CLIQUE_PARTITIONS.md"
+    },
+    {
+      "id": "GT30",
+      "mechanism": "Simplicial elimination with falling-factorial count coefficients",
+      "status": "small_graph_oracles_and_large_2^100_count_without_enumeration_checked",
+      "sat_to_hamiltonian": "A simplicial conflict vertex contributes chromatic factor q-d; coefficient j becomes old[j-1]+(j-d)*old[j]. Truncation retains every count through the requested block bound.",
+      "hamiltonian_to_sat": "The native partition kernel is used by normalized graph coloring, preserving all color-orbit witnesses without dividing by a guessed factorial. Nonchordal inputs keep the complete fallback.",
+      "evidence": "families/partitions.py; families/coloring.py; tests/test_partitions.py; tests/test_coloring_count.py; CLIQUE_PARTITIONS.md"
+    },
+    {
+      "id": "GT31",
+      "mechanism": "Unique variable-length walk padding and Hamiltonian endpoint kernels",
+      "status": "17410_graph_bound_kind_cases_2200_spanning_bridges_and_4104_outgoing_audits",
+      "sat_to_hamiltonian": "Simple paths/cycles use canonical orientation and one sentinel suffix in SAT. Prefix lengths and helpers are functions of the source witness, with no padding multiplicity.",
+      "hamiltonian_to_sat": "Spanning bounds reuse mature native Hamiltonian kernels. General endpoint/visited-set DP adds path-order multiplicities, while tree, complete and degree-two component formulas count structured cases directly. Edgeless paths use a minimum-width binary vertex index.",
+      "evidence": "families/walks.py; transforms/walks.py; encodings/walk_cnf.py; tests/test_walks.py; LONG_WALKS.md"
+    }
+  ],
+  "sat_inventory_directional_audits": [
+    {
+      "id": "sat-tech:001",
+      "name": "Duplicate-literal removal",
+      "family": "Normalization",
+      "source_locator": "H21 9.2; K6 preliminary clause conventions",
+      "counting_effect": "E",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:002",
+      "name": "Duplicate-clause removal",
+      "family": "Normalization",
+      "source_locator": "H21 9.2",
+      "counting_effect": "E",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:003",
+      "name": "Tautology deletion",
+      "family": "Normalization",
+      "source_locator": "H21 9.2; K6 preliminary conventions",
+      "counting_effect": "E",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:004",
+      "name": "Forward subsumption",
+      "family": "Normalization",
+      "source_locator": "H21 9.2.4.1 p397",
+      "counting_effect": "E",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:005",
+      "name": "Backward subsumption",
+      "family": "Normalization",
+      "source_locator": "H21 9.2.4.2 p398",
+      "counting_effect": "E",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:006",
+      "name": "Self-subsuming resolution",
+      "family": "Normalization",
+      "source_locator": "H21 9.2.4.3 p399",
+      "counting_effect": "E",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:007",
+      "name": "Unit propagation",
+      "family": "Propagation",
+      "source_locator": "H21 9.2.1 p394; K6 pp31-39",
+      "counting_effect": "B",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:008",
+      "name": "Failed-literal probing",
+      "family": "Propagation",
+      "source_locator": "H21 9.2.2 p395",
+      "counting_effect": "E",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:009",
+      "name": "Necessary assignments from both branches",
+      "family": "Propagation",
+      "source_locator": "H21 5.4.1.1 p203",
+      "counting_effect": "E",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:010",
+      "name": "Double look-ahead",
+      "family": "Propagation",
+      "source_locator": "H21 5.4.3 pp205-207",
+      "counting_effect": "E",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:011",
+      "name": "Local learning during look-ahead",
+      "family": "Propagation",
+      "source_locator": "H21 5.4.1 p202",
+      "counting_effect": "E",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:012",
+      "name": "Constraint resolvents",
+      "family": "Propagation",
+      "source_locator": "H21 5.4.1.2 p203",
+      "counting_effect": "E",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:013",
+      "name": "Binary resolution closure",
+      "family": "Propagation",
+      "source_locator": "H21 9.3.3 p405",
+      "counting_effect": "E",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:014",
+      "name": "Hyper-binary resolution",
+      "family": "Propagation",
+      "source_locator": "H21 9.3.3 pp405-406",
+      "counting_effect": "E",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:015",
+      "name": "Asymmetric literal elimination",
+      "family": "Propagation",
+      "source_locator": "H21 9.3.4 pp407-408",
+      "counting_effect": "E",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:016",
+      "name": "Clause vivification",
+      "family": "Propagation",
+      "source_locator": "H21 9.3.4 pp407-408",
+      "counting_effect": "E",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:017",
+      "name": "Strongly-connected-component equivalences",
+      "family": "Implication graphs",
+      "source_locator": "H21 9.3.2 pp403-405",
+      "counting_effect": "B",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:018",
+      "name": "SCC contradiction detection",
+      "family": "Implication graphs",
+      "source_locator": "H21 9.3.2 pp403-405",
+      "counting_effect": "E",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:019",
+      "name": "Binary failed-literal reachability",
+      "family": "Implication graphs",
+      "source_locator": "H21 9.3.2 p405",
+      "counting_effect": "E",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:020",
+      "name": "Transitive reduction of binary implications",
+      "family": "Implication graphs",
+      "source_locator": "H21 9.3.4 pp407-408",
+      "counting_effect": "E",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:021",
+      "name": "Stamping-based implication reasoning",
+      "family": "Implication graphs",
+      "source_locator": "H21 9.3.4 pp407-408",
+      "counting_effect": "S",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:022",
+      "name": "Separate binary implication arrays",
+      "family": "Implication graphs",
+      "source_locator": "H21 5.5.1 p208; K6 Algorithm L",
+      "counting_effect": "S",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:023",
+      "name": "Bounded variable elimination",
+      "family": "Elimination",
+      "source_locator": "H21 9.3.1 pp401-403",
+      "counting_effect": "D",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:024",
+      "name": "Gate-aware variable elimination",
+      "family": "Elimination",
+      "source_locator": "H21 9.3.1 p403 and 9.6.2",
+      "counting_effect": "B",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:025",
+      "name": "Semantic elimination with BDDs or truth tables",
+      "family": "Elimination",
+      "source_locator": "H21 9.3.1 p403",
+      "counting_effect": "D",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:026",
+      "name": "Bounded variable addition",
+      "family": "Elimination",
+      "source_locator": "H21 9.3.1 p403",
+      "counting_effect": "D",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:027",
+      "name": "Full-definition variable addition",
+      "family": "Elimination",
+      "source_locator": "K6 encodings pp97-105; local R04",
+      "counting_effect": "B",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:028",
+      "name": "Blocked clause elimination",
+      "family": "Elimination",
+      "source_locator": "H21 9.4 pp409-411",
+      "counting_effect": "D",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:029",
+      "name": "Asymmetric blocked clause elimination",
+      "family": "Elimination",
+      "source_locator": "H21 9.4 pp409-411",
+      "counting_effect": "D",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:030",
+      "name": "Covered clause elimination",
+      "family": "Elimination",
+      "source_locator": "H21 9.4 pp409-411",
+      "counting_effect": "D",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:031",
+      "name": "Reverse-unit-propagation clause addition",
+      "family": "Elimination",
+      "source_locator": "H21 Ch15 pp635-668",
+      "counting_effect": "E",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:032",
+      "name": "RAT/blocked clause addition",
+      "family": "Elimination",
+      "source_locator": "H21 7.8 pp312-316; Ch15",
+      "counting_effect": "D",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:033",
+      "name": "Pure-literal autarkies",
+      "family": "Autarkies",
+      "source_locator": "H21 14.11.1 p607; 9.2.3 p396",
+      "counting_effect": "D",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:034",
+      "name": "Autarky detection by look-ahead",
+      "family": "Autarkies",
+      "source_locator": "H21 5.4.2.2 p204",
+      "counting_effect": "D",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:035",
+      "name": "Look-ahead autarky resolvents",
+      "family": "Autarkies",
+      "source_locator": "H21 5.4.2.3 p205; 14.13.2 pp625-626",
+      "counting_effect": "D",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:036",
+      "name": "General autarky reduction",
+      "family": "Autarkies",
+      "source_locator": "H21 14.8.2-14.8.3 pp587-590",
+      "counting_effect": "D",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:037",
+      "name": "Lean-kernel computation",
+      "family": "Autarkies",
+      "source_locator": "H21 14.8.3 p589; 14.10.3 p600",
+      "counting_effect": "D",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:038",
+      "name": "SAT-based autarky search",
+      "family": "Autarkies",
+      "source_locator": "H21 14.10.4 p601",
+      "counting_effect": "S",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:039",
+      "name": "Matching autarkies",
+      "family": "Autarkies",
+      "source_locator": "H21 14.11.2 p608",
+      "counting_effect": "D",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:040",
+      "name": "Linear autarkies",
+      "family": "Autarkies",
+      "source_locator": "H21 14.11.3 pp609-612",
+      "counting_effect": "D",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:041",
+      "name": "Balanced autarkies",
+      "family": "Autarkies",
+      "source_locator": "H21 14.11.4 p612",
+      "counting_effect": "D",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:042",
+      "name": "Generalized unit propagation with autarkies",
+      "family": "Autarkies",
+      "source_locator": "H21 14.10.7 p603",
+      "counting_effect": "D",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:043",
+      "name": "Connected-component decomposition",
+      "family": "Structure",
+      "source_locator": "H21 9.2.5 p400; Ch25",
+      "counting_effect": "C",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:044",
+      "name": "XOR extraction",
+      "family": "Structure",
+      "source_locator": "H21 9.6.1 pp414-416",
+      "counting_effect": "E",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:045",
+      "name": "Gaussian elimination on parity constraints",
+      "family": "Structure",
+      "source_locator": "H21 9.6.1 pp414-416",
+      "counting_effect": "B",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:046",
+      "name": "Circuit gate recognition",
+      "family": "Structure",
+      "source_locator": "H21 9.6.2 pp416-418",
+      "counting_effect": "E",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:047",
+      "name": "Structural hashing",
+      "family": "Structure",
+      "source_locator": "H21 9.6.2 pp416-418",
+      "counting_effect": "B",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:048",
+      "name": "BDD sweeping",
+      "family": "Structure",
+      "source_locator": "H21 9.6.2 pp416-418",
+      "counting_effect": "B",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:049",
+      "name": "SAT sweeping",
+      "family": "Structure",
+      "source_locator": "H21 9.6.2 pp416-418",
+      "counting_effect": "B",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:050",
+      "name": "Stalmarck-style reasoning",
+      "family": "Structure",
+      "source_locator": "H21 9.6.2 pp416-418",
+      "counting_effect": "E",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:051",
+      "name": "Recursive learning",
+      "family": "Structure",
+      "source_locator": "H21 9.6.2 pp416-418",
+      "counting_effect": "E",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:052",
+      "name": "Cone-of-influence reduction",
+      "family": "Structure",
+      "source_locator": "H21 Ch27 pp1047-1080",
+      "counting_effect": "D",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:053",
+      "name": "Renamable-Horn detection and subsolving",
+      "family": "Structure",
+      "source_locator": "H21 Ch3; Ch14 special classes",
+      "counting_effect": "S",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:054",
+      "name": "Implication graph and reason trail",
+      "family": "CDCL",
+      "source_locator": "H21 4.3.1 pp140-145",
+      "counting_effect": "S",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:055",
+      "name": "First-UIP conflict analysis",
+      "family": "CDCL",
+      "source_locator": "H21 4.3.1.1.2 p143",
+      "counting_effect": "E",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:056",
+      "name": "Nonchronological backjumping",
+      "family": "CDCL",
+      "source_locator": "H21 4.3.1.1.3 p143",
+      "counting_effect": "S",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:057",
+      "name": "Recursive learned-clause minimization",
+      "family": "CDCL",
+      "source_locator": "H21 4.3.1.1.4 p144",
+      "counting_effect": "E",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:058",
+      "name": "Conflict-driven activity branching",
+      "family": "CDCL",
+      "source_locator": "H21 4.3.1.4 p149",
+      "counting_effect": "S",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:059",
+      "name": "Phase saving",
+      "family": "CDCL",
+      "source_locator": "H21 4.3.1.2.3 p148",
+      "counting_effect": "S",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:060",
+      "name": "Deterministic restart schedules",
+      "family": "CDCL",
+      "source_locator": "H21 4.3.1.2 pp146-148",
+      "counting_effect": "S",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:061",
+      "name": "Learned-clause database reduction",
+      "family": "CDCL",
+      "source_locator": "H21 4.3.1.3 p148",
+      "counting_effect": "S",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:062",
+      "name": "Two-watched literals",
+      "family": "CDCL",
+      "source_locator": "H21 4.3.1.5 pp149-151; K6 Algorithm B",
+      "counting_effect": "S",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:063",
+      "name": "Blocking-literal watch optimization",
+      "family": "CDCL",
+      "source_locator": "H21 4.3.1.5 pp149-151",
+      "counting_effect": "S",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:064",
+      "name": "Inprocessing at deterministic checkpoints",
+      "family": "CDCL",
+      "source_locator": "H21 Ch9 introduction and reconstruction",
+      "counting_effect": "S",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:065",
+      "name": "Incremental solving under assumptions",
+      "family": "CDCL",
+      "source_locator": "H21 4.4.1.2 p153",
+      "counting_effect": "S",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:066",
+      "name": "Unsatisfiable core extraction",
+      "family": "CDCL",
+      "source_locator": "H21 4.4.1.3 p154",
+      "counting_effect": "P",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:067",
+      "name": "Clause-reduction branching score",
+      "family": "Look-ahead",
+      "source_locator": "H21 5.3.1.1 p193",
+      "counting_effect": "S",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:068",
+      "name": "Weighted-binary branching score",
+      "family": "Look-ahead",
+      "source_locator": "H21 5.3.1.2 p193",
+      "counting_effect": "S",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:069",
+      "name": "Backbone-search branching score",
+      "family": "Look-ahead",
+      "source_locator": "H21 5.3.1.3 p193",
+      "counting_effect": "S",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:070",
+      "name": "Product and complementary branch measures",
+      "family": "Look-ahead",
+      "source_locator": "H21 5.3.2 pp195-198; Ch8",
+      "counting_effect": "S",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:071",
+      "name": "Deterministic candidate preselection",
+      "family": "Look-ahead",
+      "source_locator": "H21 5.3.3 pp199-201",
+      "counting_effect": "S",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:072",
+      "name": "Tree-based look-ahead",
+      "family": "Look-ahead",
+      "source_locator": "H21 5.5.3 p209; K6 Algorithm L",
+      "counting_effect": "S",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:073",
+      "name": "Eager ternary implication tables",
+      "family": "Look-ahead",
+      "source_locator": "K6 Algorithm L pp36-45",
+      "counting_effect": "S",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:074",
+      "name": "Chronological DPLL with disjoint branching",
+      "family": "Look-ahead",
+      "source_locator": "H21 3.5 p112; K6 Algorithms A/B/D",
+      "counting_effect": "C",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:075",
+      "name": "Free-variable accounting",
+      "family": "Counting",
+      "source_locator": "H21 25.2.1 pp997-1001",
+      "counting_effect": "C",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:076",
+      "name": "Component caching",
+      "family": "Counting",
+      "source_locator": "H21 25.2.1 pp997-1001",
+      "counting_effect": "C",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:077",
+      "name": "Deterministic decomposition and counting DPLL",
+      "family": "Counting",
+      "source_locator": "H21 25.2.1 pp997-1001",
+      "counting_effect": "C",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:078",
+      "name": "Knowledge compilation to d-DNNF",
+      "family": "Counting",
+      "source_locator": "H21 25.2.2 pp1001-1003",
+      "counting_effect": "C",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:079",
+      "name": "BDD exact counting",
+      "family": "Counting",
+      "source_locator": "H21 Ch3 and 25.2.2",
+      "counting_effect": "C",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:080",
+      "name": "Exact model enumeration with blocking clauses",
+      "family": "Counting",
+      "source_locator": "H21 4.4.3.4 p159",
+      "counting_effect": "C",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:081",
+      "name": "Counting-safe preprocessing reconstruction",
+      "family": "Counting",
+      "source_locator": "H21 Ch9 and Ch25; local counting audit",
+      "counting_effect": "B",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:082",
+      "name": "Full Tseitin equivalences",
+      "family": "Encoding",
+      "source_locator": "H21 Ch2; K6 pp97-105",
+      "counting_effect": "B",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:083",
+      "name": "Polarity-aware Plaisted-Greenbaum encoding",
+      "family": "Encoding",
+      "source_locator": "H21 Ch2 and 9.6.2",
+      "counting_effect": "D",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:084",
+      "name": "Pairwise cardinality encoding",
+      "family": "Encoding",
+      "source_locator": "H21 Ch28; local R23",
+      "counting_effect": "B",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:085",
+      "name": "Sequential counters and totalizers",
+      "family": "Encoding",
+      "source_locator": "H21 Ch28 pp1087-1125",
+      "counting_effect": "D",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:086",
+      "name": "Sorting/cardinality networks",
+      "family": "Encoding",
+      "source_locator": "H21 Ch28 pp1087-1125",
+      "counting_effect": "D",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:087",
+      "name": "Binary adder PB encodings",
+      "family": "Encoding",
+      "source_locator": "H21 Ch28 pp1087-1125",
+      "counting_effect": "B",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:088",
+      "name": "Symmetry breaking",
+      "family": "Encoding",
+      "source_locator": "H21 Ch13 pp509-570; K6 pp105-113",
+      "counting_effect": "D",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:089",
+      "name": "Resolution proof checking",
+      "family": "Proofs",
+      "source_locator": "H21 Ch7 and Ch15",
+      "counting_effect": "P",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:090",
+      "name": "RUP/DRAT/LRAT-style proof logging",
+      "family": "Proofs",
+      "source_locator": "H21 Ch15 pp635-668",
+      "counting_effect": "P",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    },
+    {
+      "id": "sat-tech:091",
+      "name": "Native propagator explanations / lazy clauses",
+      "family": "Proofs",
+      "source_locator": "P15 lazy clause generation; H21 Ch4",
+      "counting_effect": "P",
+      "sat_to_hamiltonian": "technique_specific_audit_pending",
+      "hamiltonian_to_sat": "technique_specific_audit_pending"
+    }
+  ],
+  "status_note": "Mechanism examples do not certify all 91 named handbook techniques or both complete solver closures.",
+  "domain_expansions": [
+    {
+      "ranks": [
+        11,
+        12
+      ],
+      "domains": [
+        "set-cover",
+        "hitting-set"
+      ],
+      "mechanism": "incidence-transpose transport of minimum-support search and residual counts",
+      "status": "native_constraint_bitsets_and_complete_search_traces_equal_on_all_4335_fixtures",
+      "formal_scope": "formal/NPFormal/SetDuality.lean proves both witness bijections; executable trace bridge tested separately",
+      "sat_bridge": "Both domains emit ILP rows directly; existing row-reason SAT module can consume the functional ILP encoding. General discovery/global support learning remains pending.",
+      "evidence": "set_cover.py; tests/test_set_cover.py; SET_COVER.md"
+    },
+    {
+      "ranks": [
+        13,
+        14
+      ],
+      "domains": [
+        "graph-coloring",
+        "3-coloring"
+      ],
+      "mechanism": "palette-normalized unique OR boundary graph and binary functional verifier",
+      "status": "gadget_boundary_fibers_exhaustively_tested; DSATUR-to-SAT reason extraction pending",
+      "evidence": "K25.md; tests/test_k25.py"
+    },
+    {
+      "ranks": [
+        15,
+        16,
+        17,
+        19,
+        20
+      ],
+      "domains": [
+        "subset-sum",
+        "knapsack",
+        "partition",
+        "maxsat",
+        "weighted-partial-maxsat"
+      ],
+      "mechanism": "binary arithmetic bounds, signed ILP rows and functional clause truth values",
+      "status": "native_bounds_and_count_bijections_tested; existing ILP explanation bridge reusable; general donor-technique audit pending",
+      "evidence": "K25.md; tests/test_k25.py; linear_transfer.py"
+    },
+    {
+      "ranks": [
+        18,
+        21,
+        22,
+        23
+      ],
+      "domains": [
+        "max-cut",
+        "directed-hamiltonian-path",
+        "undirected-hamiltonian-path",
+        "st-directed-hamiltonian-path"
+      ],
+      "mechanism": "degree-two messages and forced-endpoint cycle kernels",
+      "status": "native_transfers_implemented_and_count_tested",
+      "evidence": "cut_transfer.py; rubin.py; K25.md; tests/test_k25.py"
+    },
+    {
+      "ranks": [
+        24,
+        25
+      ],
+      "domains": [
+        "steiner-tree",
+        "dominating-set"
+      ],
+      "mechanism": "acyclic/reachability bounds and closed-neighborhood support obligations",
+      "status": "native_bounds_and_verifier_relations_tested; compact SAT reasons and general heuristic transfer pending",
+      "evidence": "domains25.py; verifier25.py; tests/test_k25.py; K25.md"
+    },
+    {
+      "ranks": [
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "domains": [
+        "positive-1-in-3sat",
+        "1-in-3sat",
+        "nae-3sat",
+        "positive-nae-3sat",
+        "circuit-sat"
+      ],
+      "mechanism": "shared unique OR interfaces, native table support propagation and reachable circuit compilation",
+      "status": "native_solvers_gadget_truth_tables_and_counted_compositions_tested",
+      "evidence": "BOOLEAN_FAMILY.md; tests/test_boolean_family.py; results/family_boolean.json"
+    },
+    {
+      "ranks": [
+        35,
+        36,
+        37,
+        38
+      ],
+      "domains": [
+        "pseudo-boolean-sat",
+        "qubo-threshold",
+        "finite-csp",
+        "binary-csp"
+      ],
+      "mechanism": "shared signed-row propagation, product linearization, terminal OR elimination and hidden-variable support filtering",
+      "status": "native_models_count_bijections_exact_maps_and_filtering_transfer_tested",
+      "evidence": "CONSTRAINT_FAMILY.md; tests/test_constraint_family.py; results/family_constraints.json"
+    },
+    {
+      "ranks": [
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "domains": [
+        "list-3-coloring",
+        "precoloring-extension-3",
+        "graph-homomorphism",
+        "subgraph-isomorphism",
+        "induced-subgraph-isomorphism"
+      ],
+      "mechanism": "palette restrictions, matching supports, DAG bounds, clique/count fibers, cycle trace and Hamiltonian reuse, and direct functional one-hot/binary encodings",
+      "status": "raw_direction_tagged_relations_and_native_counts_tested; undirected_only_exact_incoming_is_separate_pending_restriction",
+      "evidence": "GRAPH_MAPS.md; tests/test_graph_map_family.py; tests/test_graph_map_encodings.py; tests/test_graph_map_transfers.py; results/family_graph_maps.json"
+    },
+    {
+      "ranks": [
+        26,
+        27,
+        28,
+        29
+      ],
+      "domains": [
+        "set-packing",
+        "x3c",
+        "3-dimensional-matching",
+        "perfect-3-dimensional-matching"
+      ],
+      "mechanism": "incidence/intersection bijections, signed exact-one cycles with unique fillers, shared conflict polynomials and native Algorithm X",
+      "status": "native_counts_complete_size_vectors_inverse_maps_and_boundary_cases_tested",
+      "evidence": "SET_MATCHING.md; tests/test_set_matching.py; results/family_sets_matching.json"
+    },
+    {
+      "ranks": [
+        44,
+        45,
+        46,
+        47
+      ],
+      "domains": [
+        "feedback-vertex-set",
+        "directed-feedback-vertex-set",
+        "directed-feedback-arc-set",
+        "odd-cycle-transversal"
+      ],
+      "mechanism": "disjoint cycle branching, SCC/component count polynomials, checked cover patterns, weighted optional slots and functional table elimination",
+      "status": "raw_bounded_subsets_exact_incoming_outgoing_maps_and_native_counts_tested; general_dynamic_SAT_reason_export_pending",
+      "evidence": "GRAPH_DELETION.md; tests/test_deletion_native.py; tests/test_deletion_encodings.py; results/family_deletions.json"
+    },
+    {
+      "ranks": [
+        49
+      ],
+      "domains": [
+        "vertex-clique-partition"
+      ],
+      "mechanism": "complement bijections, direct palette/matching bridges, binary value precedence, block polynomials and chordal coefficient transport",
+      "status": "canonical_unordered_blocks_exact_maps_native_counts_and_size_frontiers_tested",
+      "evidence": "CLIQUE_PARTITIONS.md; tests/test_partitions.py; results/family_partitions.json"
+    },
+    {
+      "ranks": [
+        51,
+        52
+      ],
+      "domains": [
+        "longest-path",
+        "longest-cycle"
+      ],
+      "mechanism": "spanning inclusions, unique sentinel suffixes, native Hamiltonian reuse and endpoint-set counting",
+      "status": "all_qualifying_nonempty_canonical_walks_counted_with_explicit_empty_HP_bridge",
+      "evidence": "LONG_WALKS.md; tests/test_walks.py; results/family_walks.json"
+    }
+  ]
+}

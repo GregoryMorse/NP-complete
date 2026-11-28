@@ -1,0 +1,15 @@
+name = "npformal"
+version = "0.1.0"
+defaultTargets = ["NPFormal"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "NPFormal"
+
+[[lean_lib]]
+name = "Complexity"
+srcDir = "vendor/palomar"
+roots = ["Complexity.SAT"]

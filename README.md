@@ -1,3 +1,15 @@
+# NP-complete
+
+## NP reduction and solver laboratory
+
+The main project catalogs NP and counting problems and develops efficient reductions, native solvers, and techniques that transfer between problem domains. The reduction library tracks exact witness counts, recoverable multiplicities, and output-size formulas. Python tests and Lean proofs document the scope of the claims.
+
+- [Study overview](np/README.md)
+- [Current verification and research status](np/STATUS.md)
+- [Research results](np/RESEARCH_RESULTS.md)
+
+The beeping Busy Beaver project and its existing documentation follow below.
+
 # A beeping busy beaver that quasihalts iff P = NP
 
 An explicit 1-tape, 2-symbol Turing machine **Z_P** with a designated beep state such that

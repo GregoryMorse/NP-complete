@@ -1,0 +1,42 @@
+{
+  "schema_version": 4,
+  "successful": true,
+  "scope": "OR family, local count spectra and bounded counted gadget reversal",
+  "included_in_main_unittest_methods": true,
+  "unittest_modules": [
+    "np.tests.test_or5_optimality",
+    "np.tests.test_or_family",
+    "np.tests.test_gadget_unfold",
+    "np.tests.test_or_recurrence"
+  ],
+  "test_methods": 22,
+  "or_family_max_tested_arity": 8192,
+  "or_portfolio_max_recorded_arity": 1025,
+  "gadget_three_bit_truth_tables": 256,
+  "or6_exact_models": 63,
+  "three_clause_signatures": 1672,
+  "four_binary_formulas": 6913340,
+  "exact_models": 31,
+  "strict_models": 62,
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 200000000
+  },
+  "peak_job_commit_bytes": 153657344,
+  "proof_scope": "General OR-k N/L/M lower bounds, used/free support factorization, model ranks, the even-index step, full isolated OR4/OR6 simultaneous size minima, weighted tag reconstruction and matching small constructions are Lean checked. The actual signed-clause support/consistency bridge closes the unrestricted OR5 four-clause minimum and eight-occurrence lower bound, nine with a unit. Ordinary typed exact/strict OR5 witness maps and reusable free-bit/unit-elimination contracts are checked. All-arity recurrence costs/depth and the typed 2m+1 selector-CNF bijection/parameters are checked. The symbolic prime-divisor component/four-support proof closes the OR5 four-binary exclusion and full simultaneous exact/strict size minima. The retained-port OR4 decision minimum (5,2,6), generic minimal-core/autarky algebra, finite core checker/minimizer and signed-slot/two-active-helper core bounds are Lean checked. The full all-helper positive-uniform four-clause minimum is checked through monotone equal fibers and two-core full capacity. Private-unit per-fiber reconstruction, exact unit parameter partitions, two-world core capacity and weighted omitted costs now close retained exact/strict simultaneous size minima and both ordinary witness maps. Concrete structural private CNF allocation and independent raw-template OR4 compiler optimality are now Lean checked, with exact parameter sums, both ordinary-model inverse laws and one global strict division bit. Full recursive/isolated CNF allocation, the Python isolation checker, the semantic-recognizer frontend and remaining concrete adapters are not formally refined.",
+  "sha256": {
+    "research/or5_optimality.json": "3d1e3ecd789044fd241cfcb53a2cd44959f9c7dd572e80d8a2f3be5845eea984",
+    "research/or5_reencoding.py": "de8d10345446b81a81f04c05e8facd01218a50a4f7182475650f8a34db98e622",
+    "research/component_recoding.py": "853996de818abc68f4e653f89873c1c0f415bd1d59b38dac91ae56021784baf0",
+    "optimality/cnf_spectra.py": "cac220e23f031314ed990860c371f830e092c337cbbbad9222e987145a2121a1",
+    "tests/test_or5_optimality.py": "8e7e8121cfd2f23f5e3e2d79e58617b8f50e6cb394e90e8998aa51e5022e6461",
+    "research/or_family.py": "cfc95c3262fe2a09ba68df312060b2dc658b5672db42631e32b549f9e6496958",
+    "research/or_family_cases.json": "6fa85868b16b3f53051d1aeb7cb43df1420ec56dde617318eeb5a61c9e84d0eb",
+    "preprocessing/or_unfold.py": "c227ef3d4ac2fcd9ffef5467236acc7bd7a7ce1ac1cfdab2f866009478152378",
+    "tests/test_or_family.py": "0bdcbc562da6d71003544d553ab5512db99078b17b2c292ccce440427b007135",
+    "tests/test_gadget_unfold.py": "96728575d9bc66389f2d245d02fa2974cdeeabde25e7c180d694efb92b1f283b",
+    "research/isolation.py": "20f0c8d1bf87610d8ef9b224d95388d86947aa799ff6f267d2b719a3e5ad81ed",
+    "testing/forest_cnf.py": "43ff09ddb9fb14a95ca910f92d174001985282ab001420de484602ad88e6d46a",
+    "tests/test_or_recurrence.py": "5dc7d7623a9a7bad0191a612f90296af26e506149063bd4209b9f2f0cfc726c8"
+  }
+}

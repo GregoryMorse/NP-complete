@@ -1,0 +1,9489 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "normalize/0000",
+      "kind": "partition",
+      "items": [],
+      "bits": 1,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0001",
+      "kind": "partition",
+      "items": [
+        1
+      ],
+      "bits": 1,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0002",
+      "kind": "partition",
+      "items": [
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0003",
+      "kind": "partition",
+      "items": [
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0004",
+      "kind": "partition",
+      "items": [
+        1,
+        1
+      ],
+      "bits": 1,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0005",
+      "kind": "partition",
+      "items": [
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0006",
+      "kind": "partition",
+      "items": [
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0007",
+      "kind": "partition",
+      "items": [
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0008",
+      "kind": "partition",
+      "items": [
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0009",
+      "kind": "partition",
+      "items": [
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0010",
+      "kind": "partition",
+      "items": [
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0011",
+      "kind": "partition",
+      "items": [
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0012",
+      "kind": "partition",
+      "items": [
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0013",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        1
+      ],
+      "bits": 1,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0014",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0015",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0016",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0017",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0018",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0019",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0020",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0021",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0022",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0023",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0024",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0025",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0026",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0027",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0028",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0029",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0030",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0031",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0032",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0033",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0034",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0035",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0036",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0037",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0038",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0039",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0040",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bits": 1,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0041",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0042",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0043",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0044",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0045",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0046",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0047",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0048",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0049",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0050",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0051",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0052",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0053",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0054",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0055",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0056",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0057",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0058",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0059",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0060",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0061",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0062",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0063",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0064",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0065",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0066",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0067",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0068",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0069",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0070",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0071",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0072",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0073",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0074",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0075",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0076",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0077",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0078",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0079",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0080",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0081",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0082",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0083",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0084",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0085",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0086",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0087",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0088",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0089",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0090",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0091",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0092",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0093",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0094",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0095",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0096",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0097",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0098",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0099",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0100",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0101",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0102",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0103",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0104",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0105",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0106",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0107",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0108",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0109",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0110",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0111",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0112",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0113",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0114",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0115",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0116",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0117",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0118",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0119",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0120",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0121",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "bits": 1,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0122",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0123",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        1,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0124",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0125",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0126",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        1,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0127",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        1,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0128",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        1,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0129",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        1,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0130",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0131",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        2,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0132",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        2,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0133",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        2,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0134",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0135",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        2,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0136",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        2,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0137",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        2,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0138",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        2,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0139",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        3,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0140",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        3,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0141",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        3,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0142",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        3,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0143",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        3,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0144",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        3,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0145",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        3,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0146",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        3,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0147",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        3,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0148",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0149",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        1,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0150",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        1,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0151",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        1,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0152",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0153",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        1,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0154",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        1,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0155",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        1,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0156",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        1,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0157",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0158",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        2,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0159",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        2,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0160",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        2,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0161",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0162",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        2,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0163",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        2,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0164",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        2,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0165",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0166",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        3,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0167",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        3,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0168",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        3,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0169",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        3,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0170",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        3,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0171",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        3,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0172",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        3,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0173",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        3,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0174",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        3,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0175",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        1,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0176",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        1,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0177",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        1,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0178",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        1,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0179",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        1,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0180",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        1,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0181",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        1,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0182",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        1,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0183",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        1,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0184",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        2,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0185",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        2,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0186",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        2,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0187",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        2,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0188",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        2,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0189",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        2,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0190",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        2,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0191",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        2,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0192",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        2,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0193",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        3,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0194",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        3,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0195",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        3,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0196",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        3,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0197",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        3,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0198",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        3,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0199",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        3,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0200",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        3,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0201",
+      "kind": "partition",
+      "items": [
+        1,
+        3,
+        3,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0202",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0203",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        1,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0204",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        1,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0205",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        1,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0206",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        1,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0207",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        1,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0208",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        1,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0209",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        1,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0210",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        1,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0211",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        2,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0212",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0213",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        2,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0214",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        2,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0215",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        2,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0216",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        2,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0217",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        2,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0218",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        2,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0219",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        2,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0220",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        3,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0221",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        3,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0222",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        3,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0223",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        3,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0224",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        3,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0225",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        3,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0226",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        3,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0227",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        3,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0228",
+      "kind": "partition",
+      "items": [
+        2,
+        1,
+        3,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0229",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0230",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        1,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0231",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        1,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0232",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        1,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0233",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0234",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        1,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0235",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        1,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0236",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        1,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0237",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        1,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0238",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0239",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0240",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        2,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0241",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0242",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0243",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0244",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        2,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0245",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        2,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0246",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        2,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0247",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        3,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0248",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        3,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0249",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        3,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0250",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        3,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0251",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        3,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0252",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        3,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0253",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        3,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0254",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        3,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0255",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        3,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0256",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        1,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0257",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        1,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0258",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        1,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0259",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        1,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0260",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        1,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0261",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        1,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0262",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        1,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0263",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        1,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0264",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        1,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0265",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        2,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0266",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        2,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0267",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        2,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0268",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        2,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0269",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0270",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        2,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0271",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        2,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0272",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        2,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0273",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        2,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0274",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        3,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0275",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        3,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0276",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        3,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0277",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        3,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0278",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        3,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0279",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        3,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0280",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        3,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0281",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        3,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0282",
+      "kind": "partition",
+      "items": [
+        2,
+        3,
+        3,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0283",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0284",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        1,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0285",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        1,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0286",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        1,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0287",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        1,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0288",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        1,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0289",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        1,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0290",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        1,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0291",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        1,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0292",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        2,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0293",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        2,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0294",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        2,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0295",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        2,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0296",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        2,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0297",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        2,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0298",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        2,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0299",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        2,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0300",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        2,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0301",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        3,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0302",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        3,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0303",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        3,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0304",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        3,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0305",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        3,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0306",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        3,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0307",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        3,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0308",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        3,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0309",
+      "kind": "partition",
+      "items": [
+        3,
+        1,
+        3,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0310",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0311",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        1,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0312",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        1,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0313",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        1,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0314",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        1,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0315",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        1,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0316",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        1,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0317",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        1,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0318",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        1,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0319",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        2,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0320",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        2,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0321",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        2,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0322",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        2,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0323",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0324",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        2,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0325",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        2,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0326",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        2,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0327",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        2,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0328",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        3,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0329",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        3,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0330",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        3,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0331",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        3,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0332",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        3,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0333",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0334",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        3,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0335",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        3,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0336",
+      "kind": "partition",
+      "items": [
+        3,
+        2,
+        3,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0337",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        1,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0338",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        1,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0339",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        1,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0340",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        1,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0341",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        1,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0342",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        1,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0343",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        1,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0344",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        1,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0345",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        1,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0346",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        2,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0347",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        2,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0348",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        2,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0349",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        2,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0350",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        2,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0351",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        2,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0352",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        2,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0353",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        2,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0354",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        2,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0355",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        3,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0356",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        3,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0357",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        3,
+        1,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0358",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        3,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0359",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0360",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        3,
+        2,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0361",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        3,
+        3,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0362",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        3,
+        3,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0363",
+      "kind": "partition",
+      "items": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "bits": 2,
+      "label": "complete-positive",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0364",
+      "kind": "partition",
+      "items": [],
+      "bits": 18,
+      "label": "padded-header",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0365",
+      "kind": "partition",
+      "items": [],
+      "bits": 18,
+      "label": "padded-header",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0366",
+      "kind": "partition",
+      "items": [],
+      "bits": 18,
+      "label": "padded-header",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0367",
+      "kind": "partition",
+      "items": [
+        1
+      ],
+      "bits": 18,
+      "label": "padded-header",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0368",
+      "kind": "partition",
+      "items": [
+        2
+      ],
+      "bits": 19,
+      "label": "padded-header",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0369",
+      "kind": "partition",
+      "items": [
+        1
+      ],
+      "bits": 18,
+      "label": "padded-header",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0370",
+      "kind": "partition",
+      "items": [
+        1,
+        1
+      ],
+      "bits": 18,
+      "label": "padded-header",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0371",
+      "kind": "partition",
+      "items": [
+        2,
+        2
+      ],
+      "bits": 19,
+      "label": "padded-header",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0372",
+      "kind": "partition",
+      "items": [
+        1,
+        2
+      ],
+      "bits": 19,
+      "label": "padded-header",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0373",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        1
+      ],
+      "bits": 18,
+      "label": "padded-header",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0374",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        2
+      ],
+      "bits": 19,
+      "label": "padded-header",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0375",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        3
+      ],
+      "bits": 19,
+      "label": "padded-header",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0376",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "bits": 18,
+      "label": "padded-header",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0377",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "bits": 19,
+      "label": "padded-header",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0378",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "bits": 20,
+      "label": "padded-header",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0379",
+      "kind": "partition",
+      "items": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "bits": 18,
+      "label": "padded-header",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0380",
+      "kind": "partition",
+      "items": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "bits": 19,
+      "label": "padded-header",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0381",
+      "kind": "partition",
+      "items": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "bits": 20,
+      "label": "padded-header",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0382",
+      "kind": "partition",
+      "items": [
+        128
+      ],
+      "bits": 10,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0383",
+      "kind": "partition",
+      "items": [
+        127
+      ],
+      "bits": 9,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0384",
+      "kind": "partition",
+      "items": [
+        128,
+        128
+      ],
+      "bits": 10,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0385",
+      "kind": "partition",
+      "items": [
+        128,
+        127,
+        1
+      ],
+      "bits": 10,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0386",
+      "kind": "partition",
+      "items": [
+        129,
+        127
+      ],
+      "bits": 10,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0387",
+      "kind": "partition",
+      "items": [
+        128,
+        128,
+        1
+      ],
+      "bits": 10,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0388",
+      "kind": "partition",
+      "items": [
+        1,
+        127,
+        128
+      ],
+      "bits": 10,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0389",
+      "kind": "partition",
+      "items": [
+        256
+      ],
+      "bits": 11,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0390",
+      "kind": "partition",
+      "items": [
+        255
+      ],
+      "bits": 10,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0391",
+      "kind": "partition",
+      "items": [
+        256,
+        256
+      ],
+      "bits": 11,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0392",
+      "kind": "partition",
+      "items": [
+        256,
+        255,
+        1
+      ],
+      "bits": 11,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0393",
+      "kind": "partition",
+      "items": [
+        257,
+        255
+      ],
+      "bits": 11,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0394",
+      "kind": "partition",
+      "items": [
+        256,
+        256,
+        1
+      ],
+      "bits": 11,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0395",
+      "kind": "partition",
+      "items": [
+        1,
+        255,
+        256
+      ],
+      "bits": 11,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0396",
+      "kind": "partition",
+      "items": [
+        2147483648
+      ],
+      "bits": 34,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0397",
+      "kind": "partition",
+      "items": [
+        2147483647
+      ],
+      "bits": 33,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0398",
+      "kind": "partition",
+      "items": [
+        2147483648,
+        2147483648
+      ],
+      "bits": 34,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0399",
+      "kind": "partition",
+      "items": [
+        2147483648,
+        2147483647,
+        1
+      ],
+      "bits": 34,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0400",
+      "kind": "partition",
+      "items": [
+        2147483649,
+        2147483647
+      ],
+      "bits": 34,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0401",
+      "kind": "partition",
+      "items": [
+        2147483648,
+        2147483648,
+        1
+      ],
+      "bits": 34,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0402",
+      "kind": "partition",
+      "items": [
+        1,
+        2147483647,
+        2147483648
+      ],
+      "bits": 34,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0403",
+      "kind": "partition",
+      "items": [
+        9223372036854775808
+      ],
+      "bits": 66,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0404",
+      "kind": "partition",
+      "items": [
+        9223372036854775807
+      ],
+      "bits": 65,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0405",
+      "kind": "partition",
+      "items": [
+        9223372036854775808,
+        9223372036854775808
+      ],
+      "bits": 66,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0406",
+      "kind": "partition",
+      "items": [
+        9223372036854775808,
+        9223372036854775807,
+        1
+      ],
+      "bits": 66,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0407",
+      "kind": "partition",
+      "items": [
+        9223372036854775809,
+        9223372036854775807
+      ],
+      "bits": 66,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0408",
+      "kind": "partition",
+      "items": [
+        9223372036854775808,
+        9223372036854775808,
+        1
+      ],
+      "bits": 66,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0409",
+      "kind": "partition",
+      "items": [
+        1,
+        9223372036854775807,
+        9223372036854775808
+      ],
+      "bits": 66,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0410",
+      "kind": "partition",
+      "items": [
+        170141183460469231731687303715884105728
+      ],
+      "bits": 130,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0411",
+      "kind": "partition",
+      "items": [
+        170141183460469231731687303715884105727
+      ],
+      "bits": 129,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0412",
+      "kind": "partition",
+      "items": [
+        170141183460469231731687303715884105728,
+        170141183460469231731687303715884105728
+      ],
+      "bits": 130,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0413",
+      "kind": "partition",
+      "items": [
+        170141183460469231731687303715884105728,
+        170141183460469231731687303715884105727,
+        1
+      ],
+      "bits": 130,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0414",
+      "kind": "partition",
+      "items": [
+        170141183460469231731687303715884105729,
+        170141183460469231731687303715884105727
+      ],
+      "bits": 130,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0415",
+      "kind": "partition",
+      "items": [
+        170141183460469231731687303715884105728,
+        170141183460469231731687303715884105728,
+        1
+      ],
+      "bits": 130,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0416",
+      "kind": "partition",
+      "items": [
+        1,
+        170141183460469231731687303715884105727,
+        170141183460469231731687303715884105728
+      ],
+      "bits": 130,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0417",
+      "kind": "partition",
+      "items": [
+        340282366920938463463374607431768211456
+      ],
+      "bits": 131,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0418",
+      "kind": "partition",
+      "items": [
+        340282366920938463463374607431768211455
+      ],
+      "bits": 130,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0419",
+      "kind": "partition",
+      "items": [
+        340282366920938463463374607431768211456,
+        340282366920938463463374607431768211456
+      ],
+      "bits": 131,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0420",
+      "kind": "partition",
+      "items": [
+        340282366920938463463374607431768211456,
+        340282366920938463463374607431768211455,
+        1
+      ],
+      "bits": 131,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0421",
+      "kind": "partition",
+      "items": [
+        340282366920938463463374607431768211457,
+        340282366920938463463374607431768211455
+      ],
+      "bits": 131,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0422",
+      "kind": "partition",
+      "items": [
+        340282366920938463463374607431768211456,
+        340282366920938463463374607431768211456,
+        1
+      ],
+      "bits": 131,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0423",
+      "kind": "partition",
+      "items": [
+        1,
+        340282366920938463463374607431768211455,
+        340282366920938463463374607431768211456
+      ],
+      "bits": 131,
+      "label": "wide-boundary",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0424",
+      "kind": "partition",
+      "items": [
+        0
+      ],
+      "bits": 1,
+      "label": "invalid-format",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0425",
+      "kind": "partition",
+      "items": [
+        -1
+      ],
+      "bits": 2,
+      "label": "invalid-format",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0426",
+      "kind": "partition",
+      "items": [
+        1,
+        0
+      ],
+      "bits": 2,
+      "label": "invalid-format",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0427",
+      "kind": "partition",
+      "items": [
+        1
+      ],
+      "bits": 0,
+      "label": "invalid-format",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0428",
+      "kind": "partition",
+      "items": [
+        2
+      ],
+      "bits": 1,
+      "label": "invalid-format",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0429",
+      "kind": "partition",
+      "items": [
+        true
+      ],
+      "bits": 2,
+      "label": "invalid-format",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0430",
+      "kind": "partition",
+      "items": [
+        1
+      ],
+      "bits": true,
+      "label": "invalid-format",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0431",
+      "kind": "partition",
+      "items": [],
+      "bits": 0,
+      "label": "invalid-format",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0432",
+      "kind": "partition",
+      "items": [],
+      "bits": true,
+      "label": "invalid-format",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0433",
+      "kind": "partition",
+      "items": [
+        1
+      ],
+      "bits": -1,
+      "label": "invalid-format",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0434",
+      "kind": "partition",
+      "items": [
+        1.5
+      ],
+      "bits": 2,
+      "label": "invalid-format",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0435",
+      "kind": "sum",
+      "items": [],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0436",
+      "kind": "sum",
+      "items": [],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0437",
+      "kind": "sum",
+      "items": [
+        0
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0438",
+      "kind": "sum",
+      "items": [
+        0
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0439",
+      "kind": "sum",
+      "items": [
+        1
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0440",
+      "kind": "sum",
+      "items": [
+        1
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0441",
+      "kind": "sum",
+      "items": [
+        1
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0442",
+      "kind": "sum",
+      "items": [
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0443",
+      "kind": "sum",
+      "items": [
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0444",
+      "kind": "sum",
+      "items": [
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0445",
+      "kind": "sum",
+      "items": [
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0446",
+      "kind": "sum",
+      "items": [
+        0,
+        0
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0447",
+      "kind": "sum",
+      "items": [
+        0,
+        0
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0448",
+      "kind": "sum",
+      "items": [
+        0,
+        1
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0449",
+      "kind": "sum",
+      "items": [
+        0,
+        1
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0450",
+      "kind": "sum",
+      "items": [
+        0,
+        1
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0451",
+      "kind": "sum",
+      "items": [
+        0,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0452",
+      "kind": "sum",
+      "items": [
+        0,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0453",
+      "kind": "sum",
+      "items": [
+        0,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0454",
+      "kind": "sum",
+      "items": [
+        0,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0455",
+      "kind": "sum",
+      "items": [
+        1,
+        0
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0456",
+      "kind": "sum",
+      "items": [
+        1,
+        0
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0457",
+      "kind": "sum",
+      "items": [
+        1,
+        0
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0458",
+      "kind": "sum",
+      "items": [
+        1,
+        1
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0459",
+      "kind": "sum",
+      "items": [
+        1,
+        1
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0460",
+      "kind": "sum",
+      "items": [
+        1,
+        1
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0461",
+      "kind": "sum",
+      "items": [
+        1,
+        1
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0462",
+      "kind": "sum",
+      "items": [
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0463",
+      "kind": "sum",
+      "items": [
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0464",
+      "kind": "sum",
+      "items": [
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0465",
+      "kind": "sum",
+      "items": [
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0466",
+      "kind": "sum",
+      "items": [
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 4,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0467",
+      "kind": "sum",
+      "items": [
+        2,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0468",
+      "kind": "sum",
+      "items": [
+        2,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0469",
+      "kind": "sum",
+      "items": [
+        2,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0470",
+      "kind": "sum",
+      "items": [
+        2,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0471",
+      "kind": "sum",
+      "items": [
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0472",
+      "kind": "sum",
+      "items": [
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0473",
+      "kind": "sum",
+      "items": [
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0474",
+      "kind": "sum",
+      "items": [
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0475",
+      "kind": "sum",
+      "items": [
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 4,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0476",
+      "kind": "sum",
+      "items": [
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0477",
+      "kind": "sum",
+      "items": [
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0478",
+      "kind": "sum",
+      "items": [
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0479",
+      "kind": "sum",
+      "items": [
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0480",
+      "kind": "sum",
+      "items": [
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 4,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0481",
+      "kind": "sum",
+      "items": [
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 5,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0482",
+      "kind": "sum",
+      "items": [
+        0,
+        0,
+        0
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0483",
+      "kind": "sum",
+      "items": [
+        0,
+        0,
+        0
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0484",
+      "kind": "sum",
+      "items": [
+        0,
+        0,
+        1
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0485",
+      "kind": "sum",
+      "items": [
+        0,
+        0,
+        1
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0486",
+      "kind": "sum",
+      "items": [
+        0,
+        0,
+        1
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0487",
+      "kind": "sum",
+      "items": [
+        0,
+        0,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0488",
+      "kind": "sum",
+      "items": [
+        0,
+        0,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0489",
+      "kind": "sum",
+      "items": [
+        0,
+        0,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0490",
+      "kind": "sum",
+      "items": [
+        0,
+        0,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0491",
+      "kind": "sum",
+      "items": [
+        0,
+        1,
+        0
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0492",
+      "kind": "sum",
+      "items": [
+        0,
+        1,
+        0
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0493",
+      "kind": "sum",
+      "items": [
+        0,
+        1,
+        0
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0494",
+      "kind": "sum",
+      "items": [
+        0,
+        1,
+        1
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0495",
+      "kind": "sum",
+      "items": [
+        0,
+        1,
+        1
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0496",
+      "kind": "sum",
+      "items": [
+        0,
+        1,
+        1
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0497",
+      "kind": "sum",
+      "items": [
+        0,
+        1,
+        1
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0498",
+      "kind": "sum",
+      "items": [
+        0,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0499",
+      "kind": "sum",
+      "items": [
+        0,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0500",
+      "kind": "sum",
+      "items": [
+        0,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0501",
+      "kind": "sum",
+      "items": [
+        0,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0502",
+      "kind": "sum",
+      "items": [
+        0,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 4,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0503",
+      "kind": "sum",
+      "items": [
+        0,
+        2,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0504",
+      "kind": "sum",
+      "items": [
+        0,
+        2,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0505",
+      "kind": "sum",
+      "items": [
+        0,
+        2,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0506",
+      "kind": "sum",
+      "items": [
+        0,
+        2,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0507",
+      "kind": "sum",
+      "items": [
+        0,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0508",
+      "kind": "sum",
+      "items": [
+        0,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0509",
+      "kind": "sum",
+      "items": [
+        0,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0510",
+      "kind": "sum",
+      "items": [
+        0,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0511",
+      "kind": "sum",
+      "items": [
+        0,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 4,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0512",
+      "kind": "sum",
+      "items": [
+        0,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0513",
+      "kind": "sum",
+      "items": [
+        0,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0514",
+      "kind": "sum",
+      "items": [
+        0,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0515",
+      "kind": "sum",
+      "items": [
+        0,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0516",
+      "kind": "sum",
+      "items": [
+        0,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 4,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0517",
+      "kind": "sum",
+      "items": [
+        0,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 5,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0518",
+      "kind": "sum",
+      "items": [
+        1,
+        0,
+        0
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0519",
+      "kind": "sum",
+      "items": [
+        1,
+        0,
+        0
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0520",
+      "kind": "sum",
+      "items": [
+        1,
+        0,
+        0
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0521",
+      "kind": "sum",
+      "items": [
+        1,
+        0,
+        1
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0522",
+      "kind": "sum",
+      "items": [
+        1,
+        0,
+        1
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0523",
+      "kind": "sum",
+      "items": [
+        1,
+        0,
+        1
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0524",
+      "kind": "sum",
+      "items": [
+        1,
+        0,
+        1
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0525",
+      "kind": "sum",
+      "items": [
+        1,
+        0,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0526",
+      "kind": "sum",
+      "items": [
+        1,
+        0,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0527",
+      "kind": "sum",
+      "items": [
+        1,
+        0,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0528",
+      "kind": "sum",
+      "items": [
+        1,
+        0,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0529",
+      "kind": "sum",
+      "items": [
+        1,
+        0,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 4,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0530",
+      "kind": "sum",
+      "items": [
+        1,
+        1,
+        0
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0531",
+      "kind": "sum",
+      "items": [
+        1,
+        1,
+        0
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0532",
+      "kind": "sum",
+      "items": [
+        1,
+        1,
+        0
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0533",
+      "kind": "sum",
+      "items": [
+        1,
+        1,
+        0
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0534",
+      "kind": "sum",
+      "items": [
+        1,
+        1,
+        1
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0535",
+      "kind": "sum",
+      "items": [
+        1,
+        1,
+        1
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0536",
+      "kind": "sum",
+      "items": [
+        1,
+        1,
+        1
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0537",
+      "kind": "sum",
+      "items": [
+        1,
+        1,
+        1
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0538",
+      "kind": "sum",
+      "items": [
+        1,
+        1,
+        1
+      ],
+      "bits": 1,
+      "label": "complete-small-sum",
+      "target": 4,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0539",
+      "kind": "sum",
+      "items": [
+        1,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0540",
+      "kind": "sum",
+      "items": [
+        1,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0541",
+      "kind": "sum",
+      "items": [
+        1,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0542",
+      "kind": "sum",
+      "items": [
+        1,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0543",
+      "kind": "sum",
+      "items": [
+        1,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 4,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0544",
+      "kind": "sum",
+      "items": [
+        1,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 5,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0545",
+      "kind": "sum",
+      "items": [
+        1,
+        2,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0546",
+      "kind": "sum",
+      "items": [
+        1,
+        2,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0547",
+      "kind": "sum",
+      "items": [
+        1,
+        2,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0548",
+      "kind": "sum",
+      "items": [
+        1,
+        2,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0549",
+      "kind": "sum",
+      "items": [
+        1,
+        2,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 4,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0550",
+      "kind": "sum",
+      "items": [
+        1,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0551",
+      "kind": "sum",
+      "items": [
+        1,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0552",
+      "kind": "sum",
+      "items": [
+        1,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0553",
+      "kind": "sum",
+      "items": [
+        1,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0554",
+      "kind": "sum",
+      "items": [
+        1,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 4,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0555",
+      "kind": "sum",
+      "items": [
+        1,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 5,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0556",
+      "kind": "sum",
+      "items": [
+        1,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0557",
+      "kind": "sum",
+      "items": [
+        1,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0558",
+      "kind": "sum",
+      "items": [
+        1,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0559",
+      "kind": "sum",
+      "items": [
+        1,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0560",
+      "kind": "sum",
+      "items": [
+        1,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 4,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0561",
+      "kind": "sum",
+      "items": [
+        1,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 5,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0562",
+      "kind": "sum",
+      "items": [
+        1,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 6,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0563",
+      "kind": "sum",
+      "items": [
+        2,
+        0,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0564",
+      "kind": "sum",
+      "items": [
+        2,
+        0,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0565",
+      "kind": "sum",
+      "items": [
+        2,
+        0,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0566",
+      "kind": "sum",
+      "items": [
+        2,
+        0,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0567",
+      "kind": "sum",
+      "items": [
+        2,
+        0,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0568",
+      "kind": "sum",
+      "items": [
+        2,
+        0,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0569",
+      "kind": "sum",
+      "items": [
+        2,
+        0,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0570",
+      "kind": "sum",
+      "items": [
+        2,
+        0,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0571",
+      "kind": "sum",
+      "items": [
+        2,
+        0,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 4,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0572",
+      "kind": "sum",
+      "items": [
+        2,
+        0,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0573",
+      "kind": "sum",
+      "items": [
+        2,
+        0,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0574",
+      "kind": "sum",
+      "items": [
+        2,
+        0,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0575",
+      "kind": "sum",
+      "items": [
+        2,
+        0,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0576",
+      "kind": "sum",
+      "items": [
+        2,
+        0,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 4,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0577",
+      "kind": "sum",
+      "items": [
+        2,
+        0,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 5,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0578",
+      "kind": "sum",
+      "items": [
+        2,
+        1,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0579",
+      "kind": "sum",
+      "items": [
+        2,
+        1,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0580",
+      "kind": "sum",
+      "items": [
+        2,
+        1,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0581",
+      "kind": "sum",
+      "items": [
+        2,
+        1,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0582",
+      "kind": "sum",
+      "items": [
+        2,
+        1,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 4,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0583",
+      "kind": "sum",
+      "items": [
+        2,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0584",
+      "kind": "sum",
+      "items": [
+        2,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0585",
+      "kind": "sum",
+      "items": [
+        2,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0586",
+      "kind": "sum",
+      "items": [
+        2,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0587",
+      "kind": "sum",
+      "items": [
+        2,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 4,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0588",
+      "kind": "sum",
+      "items": [
+        2,
+        1,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 5,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0589",
+      "kind": "sum",
+      "items": [
+        2,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0590",
+      "kind": "sum",
+      "items": [
+        2,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0591",
+      "kind": "sum",
+      "items": [
+        2,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0592",
+      "kind": "sum",
+      "items": [
+        2,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0593",
+      "kind": "sum",
+      "items": [
+        2,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 4,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0594",
+      "kind": "sum",
+      "items": [
+        2,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 5,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0595",
+      "kind": "sum",
+      "items": [
+        2,
+        1,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 6,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0596",
+      "kind": "sum",
+      "items": [
+        2,
+        2,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0597",
+      "kind": "sum",
+      "items": [
+        2,
+        2,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0598",
+      "kind": "sum",
+      "items": [
+        2,
+        2,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0599",
+      "kind": "sum",
+      "items": [
+        2,
+        2,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0600",
+      "kind": "sum",
+      "items": [
+        2,
+        2,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 4,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0601",
+      "kind": "sum",
+      "items": [
+        2,
+        2,
+        0
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 5,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0602",
+      "kind": "sum",
+      "items": [
+        2,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0603",
+      "kind": "sum",
+      "items": [
+        2,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0604",
+      "kind": "sum",
+      "items": [
+        2,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0605",
+      "kind": "sum",
+      "items": [
+        2,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0606",
+      "kind": "sum",
+      "items": [
+        2,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 4,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0607",
+      "kind": "sum",
+      "items": [
+        2,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 5,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0608",
+      "kind": "sum",
+      "items": [
+        2,
+        2,
+        1
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 6,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0609",
+      "kind": "sum",
+      "items": [
+        2,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0610",
+      "kind": "sum",
+      "items": [
+        2,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0611",
+      "kind": "sum",
+      "items": [
+        2,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 2,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0612",
+      "kind": "sum",
+      "items": [
+        2,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 3,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0613",
+      "kind": "sum",
+      "items": [
+        2,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 4,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0614",
+      "kind": "sum",
+      "items": [
+        2,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 5,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0615",
+      "kind": "sum",
+      "items": [
+        2,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 6,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0616",
+      "kind": "sum",
+      "items": [
+        2,
+        2,
+        2
+      ],
+      "bits": 2,
+      "label": "complete-small-sum",
+      "target": 7,
+      "target_bits": 3
+    },
+    {
+      "id": "normalize/0617",
+      "kind": "sum",
+      "items": [],
+      "bits": 18,
+      "label": "padded-input-fields",
+      "target": 0,
+      "target_bits": 18
+    },
+    {
+      "id": "normalize/0618",
+      "kind": "sum",
+      "items": [],
+      "bits": 18,
+      "label": "padded-input-fields",
+      "target": 0,
+      "target_bits": 18
+    },
+    {
+      "id": "normalize/0619",
+      "kind": "sum",
+      "items": [],
+      "bits": 18,
+      "label": "padded-input-fields",
+      "target": 1,
+      "target_bits": 18
+    },
+    {
+      "id": "normalize/0620",
+      "kind": "sum",
+      "items": [
+        0
+      ],
+      "bits": 18,
+      "label": "padded-input-fields",
+      "target": 0,
+      "target_bits": 18
+    },
+    {
+      "id": "normalize/0621",
+      "kind": "sum",
+      "items": [
+        0
+      ],
+      "bits": 18,
+      "label": "padded-input-fields",
+      "target": 0,
+      "target_bits": 18
+    },
+    {
+      "id": "normalize/0622",
+      "kind": "sum",
+      "items": [
+        0
+      ],
+      "bits": 18,
+      "label": "padded-input-fields",
+      "target": 1,
+      "target_bits": 18
+    },
+    {
+      "id": "normalize/0623",
+      "kind": "sum",
+      "items": [
+        0,
+        0,
+        0
+      ],
+      "bits": 18,
+      "label": "padded-input-fields",
+      "target": 0,
+      "target_bits": 18
+    },
+    {
+      "id": "normalize/0624",
+      "kind": "sum",
+      "items": [
+        0,
+        0,
+        0
+      ],
+      "bits": 18,
+      "label": "padded-input-fields",
+      "target": 0,
+      "target_bits": 18
+    },
+    {
+      "id": "normalize/0625",
+      "kind": "sum",
+      "items": [
+        0,
+        0,
+        0
+      ],
+      "bits": 18,
+      "label": "padded-input-fields",
+      "target": 1,
+      "target_bits": 18
+    },
+    {
+      "id": "normalize/0626",
+      "kind": "sum",
+      "items": [
+        1,
+        1
+      ],
+      "bits": 18,
+      "label": "padded-input-fields",
+      "target": 0,
+      "target_bits": 18
+    },
+    {
+      "id": "normalize/0627",
+      "kind": "sum",
+      "items": [
+        1,
+        1
+      ],
+      "bits": 18,
+      "label": "padded-input-fields",
+      "target": 2,
+      "target_bits": 19
+    },
+    {
+      "id": "normalize/0628",
+      "kind": "sum",
+      "items": [
+        1,
+        1
+      ],
+      "bits": 18,
+      "label": "padded-input-fields",
+      "target": 3,
+      "target_bits": 19
+    },
+    {
+      "id": "normalize/0629",
+      "kind": "sum",
+      "items": [
+        0,
+        2,
+        2
+      ],
+      "bits": 19,
+      "label": "padded-input-fields",
+      "target": 0,
+      "target_bits": 18
+    },
+    {
+      "id": "normalize/0630",
+      "kind": "sum",
+      "items": [
+        0,
+        2,
+        2
+      ],
+      "bits": 19,
+      "label": "padded-input-fields",
+      "target": 4,
+      "target_bits": 20
+    },
+    {
+      "id": "normalize/0631",
+      "kind": "sum",
+      "items": [
+        0,
+        2,
+        2
+      ],
+      "bits": 19,
+      "label": "padded-input-fields",
+      "target": 5,
+      "target_bits": 20
+    },
+    {
+      "id": "normalize/0632",
+      "kind": "sum",
+      "items": [
+        1,
+        2,
+        4
+      ],
+      "bits": 20,
+      "label": "padded-input-fields",
+      "target": 0,
+      "target_bits": 18
+    },
+    {
+      "id": "normalize/0633",
+      "kind": "sum",
+      "items": [
+        1,
+        2,
+        4
+      ],
+      "bits": 20,
+      "label": "padded-input-fields",
+      "target": 7,
+      "target_bits": 20
+    },
+    {
+      "id": "normalize/0634",
+      "kind": "sum",
+      "items": [
+        1,
+        2,
+        4
+      ],
+      "bits": 20,
+      "label": "padded-input-fields",
+      "target": 8,
+      "target_bits": 21
+    },
+    {
+      "id": "normalize/0635",
+      "kind": "sum",
+      "items": [
+        0,
+        127,
+        128
+      ],
+      "bits": 8,
+      "label": "wide-power-boundary",
+      "target": 127,
+      "target_bits": 7
+    },
+    {
+      "id": "normalize/0636",
+      "kind": "sum",
+      "items": [
+        0,
+        127,
+        128
+      ],
+      "bits": 8,
+      "label": "wide-power-boundary",
+      "target": 128,
+      "target_bits": 8
+    },
+    {
+      "id": "normalize/0637",
+      "kind": "sum",
+      "items": [
+        0,
+        127,
+        128
+      ],
+      "bits": 8,
+      "label": "wide-power-boundary",
+      "target": 129,
+      "target_bits": 8
+    },
+    {
+      "id": "normalize/0638",
+      "kind": "sum",
+      "items": [
+        0,
+        255,
+        256
+      ],
+      "bits": 9,
+      "label": "wide-power-boundary",
+      "target": 255,
+      "target_bits": 8
+    },
+    {
+      "id": "normalize/0639",
+      "kind": "sum",
+      "items": [
+        0,
+        255,
+        256
+      ],
+      "bits": 9,
+      "label": "wide-power-boundary",
+      "target": 256,
+      "target_bits": 9
+    },
+    {
+      "id": "normalize/0640",
+      "kind": "sum",
+      "items": [
+        0,
+        255,
+        256
+      ],
+      "bits": 9,
+      "label": "wide-power-boundary",
+      "target": 257,
+      "target_bits": 9
+    },
+    {
+      "id": "normalize/0641",
+      "kind": "sum",
+      "items": [
+        0,
+        2147483647,
+        2147483648
+      ],
+      "bits": 32,
+      "label": "wide-power-boundary",
+      "target": 2147483647,
+      "target_bits": 31
+    },
+    {
+      "id": "normalize/0642",
+      "kind": "sum",
+      "items": [
+        0,
+        2147483647,
+        2147483648
+      ],
+      "bits": 32,
+      "label": "wide-power-boundary",
+      "target": 2147483648,
+      "target_bits": 32
+    },
+    {
+      "id": "normalize/0643",
+      "kind": "sum",
+      "items": [
+        0,
+        2147483647,
+        2147483648
+      ],
+      "bits": 32,
+      "label": "wide-power-boundary",
+      "target": 2147483649,
+      "target_bits": 32
+    },
+    {
+      "id": "normalize/0644",
+      "kind": "sum",
+      "items": [
+        0,
+        9223372036854775807,
+        9223372036854775808
+      ],
+      "bits": 64,
+      "label": "wide-power-boundary",
+      "target": 9223372036854775807,
+      "target_bits": 63
+    },
+    {
+      "id": "normalize/0645",
+      "kind": "sum",
+      "items": [
+        0,
+        9223372036854775807,
+        9223372036854775808
+      ],
+      "bits": 64,
+      "label": "wide-power-boundary",
+      "target": 9223372036854775808,
+      "target_bits": 64
+    },
+    {
+      "id": "normalize/0646",
+      "kind": "sum",
+      "items": [
+        0,
+        9223372036854775807,
+        9223372036854775808
+      ],
+      "bits": 64,
+      "label": "wide-power-boundary",
+      "target": 9223372036854775809,
+      "target_bits": 64
+    },
+    {
+      "id": "normalize/0647",
+      "kind": "sum",
+      "items": [
+        0,
+        170141183460469231731687303715884105727,
+        170141183460469231731687303715884105728
+      ],
+      "bits": 128,
+      "label": "wide-power-boundary",
+      "target": 170141183460469231731687303715884105727,
+      "target_bits": 127
+    },
+    {
+      "id": "normalize/0648",
+      "kind": "sum",
+      "items": [
+        0,
+        170141183460469231731687303715884105727,
+        170141183460469231731687303715884105728
+      ],
+      "bits": 128,
+      "label": "wide-power-boundary",
+      "target": 170141183460469231731687303715884105728,
+      "target_bits": 128
+    },
+    {
+      "id": "normalize/0649",
+      "kind": "sum",
+      "items": [
+        0,
+        170141183460469231731687303715884105727,
+        170141183460469231731687303715884105728
+      ],
+      "bits": 128,
+      "label": "wide-power-boundary",
+      "target": 170141183460469231731687303715884105729,
+      "target_bits": 128
+    },
+    {
+      "id": "normalize/0650",
+      "kind": "sum",
+      "items": [
+        0,
+        340282366920938463463374607431768211455,
+        340282366920938463463374607431768211456
+      ],
+      "bits": 129,
+      "label": "wide-power-boundary",
+      "target": 340282366920938463463374607431768211455,
+      "target_bits": 128
+    },
+    {
+      "id": "normalize/0651",
+      "kind": "sum",
+      "items": [
+        0,
+        340282366920938463463374607431768211455,
+        340282366920938463463374607431768211456
+      ],
+      "bits": 129,
+      "label": "wide-power-boundary",
+      "target": 340282366920938463463374607431768211456,
+      "target_bits": 129
+    },
+    {
+      "id": "normalize/0652",
+      "kind": "sum",
+      "items": [
+        0,
+        340282366920938463463374607431768211455,
+        340282366920938463463374607431768211456
+      ],
+      "bits": 129,
+      "label": "wide-power-boundary",
+      "target": 340282366920938463463374607431768211457,
+      "target_bits": 129
+    },
+    {
+      "id": "normalize/0653",
+      "kind": "sum",
+      "items": [],
+      "bits": 128,
+      "label": "zero-free-choices",
+      "target": 0,
+      "target_bits": 128
+    },
+    {
+      "id": "normalize/0654",
+      "kind": "sum",
+      "items": [],
+      "bits": 128,
+      "label": "zero-infeasible",
+      "target": 1,
+      "target_bits": 128
+    },
+    {
+      "id": "normalize/0655",
+      "kind": "sum",
+      "items": [
+        0
+      ],
+      "bits": 128,
+      "label": "zero-free-choices",
+      "target": 0,
+      "target_bits": 128
+    },
+    {
+      "id": "normalize/0656",
+      "kind": "sum",
+      "items": [
+        0
+      ],
+      "bits": 128,
+      "label": "zero-infeasible",
+      "target": 1,
+      "target_bits": 128
+    },
+    {
+      "id": "normalize/0657",
+      "kind": "sum",
+      "items": [
+        0,
+        0
+      ],
+      "bits": 128,
+      "label": "zero-free-choices",
+      "target": 0,
+      "target_bits": 128
+    },
+    {
+      "id": "normalize/0658",
+      "kind": "sum",
+      "items": [
+        0,
+        0
+      ],
+      "bits": 128,
+      "label": "zero-infeasible",
+      "target": 1,
+      "target_bits": 128
+    },
+    {
+      "id": "normalize/0659",
+      "kind": "sum",
+      "items": [
+        0,
+        0,
+        0
+      ],
+      "bits": 128,
+      "label": "zero-free-choices",
+      "target": 0,
+      "target_bits": 128
+    },
+    {
+      "id": "normalize/0660",
+      "kind": "sum",
+      "items": [
+        0,
+        0,
+        0
+      ],
+      "bits": 128,
+      "label": "zero-infeasible",
+      "target": 1,
+      "target_bits": 128
+    },
+    {
+      "id": "normalize/0661",
+      "kind": "sum",
+      "items": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bits": 128,
+      "label": "zero-free-choices",
+      "target": 0,
+      "target_bits": 128
+    },
+    {
+      "id": "normalize/0662",
+      "kind": "sum",
+      "items": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bits": 128,
+      "label": "zero-infeasible",
+      "target": 1,
+      "target_bits": 128
+    },
+    {
+      "id": "normalize/0663",
+      "kind": "sum",
+      "items": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bits": 128,
+      "label": "zero-free-choices",
+      "target": 0,
+      "target_bits": 128
+    },
+    {
+      "id": "normalize/0664",
+      "kind": "sum",
+      "items": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bits": 128,
+      "label": "zero-infeasible",
+      "target": 1,
+      "target_bits": 128
+    },
+    {
+      "id": "normalize/0665",
+      "kind": "sum",
+      "items": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bits": 128,
+      "label": "zero-free-choices",
+      "target": 0,
+      "target_bits": 128
+    },
+    {
+      "id": "normalize/0666",
+      "kind": "sum",
+      "items": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bits": 128,
+      "label": "zero-infeasible",
+      "target": 1,
+      "target_bits": 128
+    },
+    {
+      "id": "normalize/0667",
+      "kind": "sum",
+      "items": [],
+      "bits": 11,
+      "label": "wide-impossible-target",
+      "target": 129,
+      "target_bits": 11
+    },
+    {
+      "id": "normalize/0668",
+      "kind": "sum",
+      "items": [
+        0
+      ],
+      "bits": 11,
+      "label": "wide-impossible-target",
+      "target": 129,
+      "target_bits": 11
+    },
+    {
+      "id": "normalize/0669",
+      "kind": "sum",
+      "items": [
+        1,
+        2,
+        3
+      ],
+      "bits": 11,
+      "label": "wide-impossible-target",
+      "target": 129,
+      "target_bits": 11
+    },
+    {
+      "id": "normalize/0670",
+      "kind": "sum",
+      "items": [
+        127
+      ],
+      "bits": 11,
+      "label": "wide-impossible-target",
+      "target": 129,
+      "target_bits": 11
+    },
+    {
+      "id": "normalize/0671",
+      "kind": "sum",
+      "items": [],
+      "bits": 12,
+      "label": "wide-impossible-target",
+      "target": 257,
+      "target_bits": 12
+    },
+    {
+      "id": "normalize/0672",
+      "kind": "sum",
+      "items": [
+        0
+      ],
+      "bits": 12,
+      "label": "wide-impossible-target",
+      "target": 257,
+      "target_bits": 12
+    },
+    {
+      "id": "normalize/0673",
+      "kind": "sum",
+      "items": [
+        1,
+        2,
+        3
+      ],
+      "bits": 12,
+      "label": "wide-impossible-target",
+      "target": 257,
+      "target_bits": 12
+    },
+    {
+      "id": "normalize/0674",
+      "kind": "sum",
+      "items": [
+        255
+      ],
+      "bits": 12,
+      "label": "wide-impossible-target",
+      "target": 257,
+      "target_bits": 12
+    },
+    {
+      "id": "normalize/0675",
+      "kind": "sum",
+      "items": [],
+      "bits": 35,
+      "label": "wide-impossible-target",
+      "target": 2147483649,
+      "target_bits": 35
+    },
+    {
+      "id": "normalize/0676",
+      "kind": "sum",
+      "items": [
+        0
+      ],
+      "bits": 35,
+      "label": "wide-impossible-target",
+      "target": 2147483649,
+      "target_bits": 35
+    },
+    {
+      "id": "normalize/0677",
+      "kind": "sum",
+      "items": [
+        1,
+        2,
+        3
+      ],
+      "bits": 35,
+      "label": "wide-impossible-target",
+      "target": 2147483649,
+      "target_bits": 35
+    },
+    {
+      "id": "normalize/0678",
+      "kind": "sum",
+      "items": [
+        2147483647
+      ],
+      "bits": 35,
+      "label": "wide-impossible-target",
+      "target": 2147483649,
+      "target_bits": 35
+    },
+    {
+      "id": "normalize/0679",
+      "kind": "sum",
+      "items": [],
+      "bits": 67,
+      "label": "wide-impossible-target",
+      "target": 9223372036854775809,
+      "target_bits": 67
+    },
+    {
+      "id": "normalize/0680",
+      "kind": "sum",
+      "items": [
+        0
+      ],
+      "bits": 67,
+      "label": "wide-impossible-target",
+      "target": 9223372036854775809,
+      "target_bits": 67
+    },
+    {
+      "id": "normalize/0681",
+      "kind": "sum",
+      "items": [
+        1,
+        2,
+        3
+      ],
+      "bits": 67,
+      "label": "wide-impossible-target",
+      "target": 9223372036854775809,
+      "target_bits": 67
+    },
+    {
+      "id": "normalize/0682",
+      "kind": "sum",
+      "items": [
+        9223372036854775807
+      ],
+      "bits": 67,
+      "label": "wide-impossible-target",
+      "target": 9223372036854775809,
+      "target_bits": 67
+    },
+    {
+      "id": "normalize/0683",
+      "kind": "sum",
+      "items": [],
+      "bits": 131,
+      "label": "wide-impossible-target",
+      "target": 170141183460469231731687303715884105729,
+      "target_bits": 131
+    },
+    {
+      "id": "normalize/0684",
+      "kind": "sum",
+      "items": [
+        0
+      ],
+      "bits": 131,
+      "label": "wide-impossible-target",
+      "target": 170141183460469231731687303715884105729,
+      "target_bits": 131
+    },
+    {
+      "id": "normalize/0685",
+      "kind": "sum",
+      "items": [
+        1,
+        2,
+        3
+      ],
+      "bits": 131,
+      "label": "wide-impossible-target",
+      "target": 170141183460469231731687303715884105729,
+      "target_bits": 131
+    },
+    {
+      "id": "normalize/0686",
+      "kind": "sum",
+      "items": [
+        170141183460469231731687303715884105727
+      ],
+      "bits": 131,
+      "label": "wide-impossible-target",
+      "target": 170141183460469231731687303715884105729,
+      "target_bits": 131
+    },
+    {
+      "id": "normalize/0687",
+      "kind": "sum",
+      "items": [],
+      "bits": 132,
+      "label": "wide-impossible-target",
+      "target": 340282366920938463463374607431768211457,
+      "target_bits": 132
+    },
+    {
+      "id": "normalize/0688",
+      "kind": "sum",
+      "items": [
+        0
+      ],
+      "bits": 132,
+      "label": "wide-impossible-target",
+      "target": 340282366920938463463374607431768211457,
+      "target_bits": 132
+    },
+    {
+      "id": "normalize/0689",
+      "kind": "sum",
+      "items": [
+        1,
+        2,
+        3
+      ],
+      "bits": 132,
+      "label": "wide-impossible-target",
+      "target": 340282366920938463463374607431768211457,
+      "target_bits": 132
+    },
+    {
+      "id": "normalize/0690",
+      "kind": "sum",
+      "items": [
+        340282366920938463463374607431768211455
+      ],
+      "bits": 132,
+      "label": "wide-impossible-target",
+      "target": 340282366920938463463374607431768211457,
+      "target_bits": 132
+    },
+    {
+      "id": "normalize/0691",
+      "kind": "sum",
+      "items": [
+        -1
+      ],
+      "bits": 2,
+      "label": "invalid-format",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0692",
+      "kind": "sum",
+      "items": [
+        true
+      ],
+      "bits": 2,
+      "label": "invalid-format",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0693",
+      "kind": "sum",
+      "items": [
+        1.5
+      ],
+      "bits": 2,
+      "label": "invalid-format",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0694",
+      "kind": "sum",
+      "items": [
+        2
+      ],
+      "bits": 1,
+      "label": "invalid-format",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0695",
+      "kind": "sum",
+      "items": [
+        1
+      ],
+      "bits": 0,
+      "label": "invalid-format",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0696",
+      "kind": "sum",
+      "items": [
+        1
+      ],
+      "bits": true,
+      "label": "invalid-format",
+      "target": 1,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0697",
+      "kind": "sum",
+      "items": [],
+      "bits": 0,
+      "label": "invalid-format",
+      "target": 0,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0698",
+      "kind": "sum",
+      "items": [
+        1
+      ],
+      "bits": 2,
+      "label": "invalid-format",
+      "target": -1,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0699",
+      "kind": "sum",
+      "items": [
+        1
+      ],
+      "bits": 2,
+      "label": "invalid-format",
+      "target": true,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0700",
+      "kind": "sum",
+      "items": [
+        1
+      ],
+      "bits": 2,
+      "label": "invalid-format",
+      "target": 1.5,
+      "target_bits": 2
+    },
+    {
+      "id": "normalize/0701",
+      "kind": "sum",
+      "items": [
+        1
+      ],
+      "bits": 2,
+      "label": "invalid-format",
+      "target": 2,
+      "target_bits": 1
+    },
+    {
+      "id": "normalize/0702",
+      "kind": "sum",
+      "items": [
+        1
+      ],
+      "bits": 2,
+      "label": "invalid-format",
+      "target": 1,
+      "target_bits": 0
+    },
+    {
+      "id": "normalize/0703",
+      "kind": "sum",
+      "items": [
+        1
+      ],
+      "bits": 2,
+      "label": "invalid-format",
+      "target": 1,
+      "target_bits": true
+    },
+    {
+      "id": "normalize/0704",
+      "kind": "sum",
+      "items": [],
+      "bits": 2,
+      "label": "invalid-format",
+      "target": 0,
+      "target_bits": -1
+    },
+    {
+      "id": "normalize/0705",
+      "kind": "sum",
+      "items": [],
+      "bits": 2,
+      "label": "invalid-format",
+      "target": 0,
+      "target_bits": true
+    }
+  ]
+}

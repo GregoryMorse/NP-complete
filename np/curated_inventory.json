@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "updated": "2026-10-31",
+  "base_census_records": 899,
+  "policy": "Supplement the fixed source census with reviewed standard problems; related encodings do not automatically count as separate discoveries.",
+  "records": [
+    {
+      "id": "standard:unary-bounded-ntm-acceptance",
+      "name": "Unary-time-bounded nondeterministic Turing-machine acceptance",
+      "collection": "Curated standard problems",
+      "locator": "Vadhan CS221 Lecture 8, section 3, p. 1 (equivalent bounded-witness formulation); BOUNDED_ACCEPTANCE.md",
+      "source_url": "https://people.seas.harvard.edu/~salil/cs221/spring10/lec8.pdf",
+      "family": "bounded-processes",
+      "evidence_status": "primary_reference_and_written_classification_reviewed",
+      "notes": "Established NP-complete decision problem: input <M,x,1^T>, some accepting branch within T steps. T is unary; malformed encodings reject. Parameters and a written NP-completeness argument are in BOUNDED_ACCEPTANCE.md. The related self-padded verifier language is an encoding variant with decoder/padding proof pending, not a separately counted new problem. No solver, counted reduction or Lean admission is claimed.",
+      "documentation": "BOUNDED_ACCEPTANCE.md",
+      "classification": {
+        "decision": "NP-complete",
+        "reduction": "polynomial-time many-one",
+        "proof": "written argument; no machine-checked theorem or executable implementation"
+      },
+      "parameters": [
+        "description_bits",
+        "states",
+        "tape_alphabet_symbols",
+        "transition_entries",
+        "maximum_branching",
+        "input_bits",
+        "time_budget_unary"
+      ],
+      "related_variants": [
+        {
+          "id": "self-padded-bounded-verifier-acceptance",
+          "status": "encoding_and_np_hardness_proof_pending",
+          "count_as_separate_inventory_record": false,
+          "origin": "User project brief, 2026-10-31",
+          "source_basename": "pnp_bbb_project.md",
+          "source_sha256": "497088870043c6c0b8f3ee7ed70ff52a324f68097c262c0c58470613555dfb9e",
+          "definition": "s is accepted iff some certificate c of length at most |s| makes the totally decoded deterministic verifier prog(s) accept within |s| guest steps.",
+          "open_obligations": [
+            "Self-delimiting input and program encodings",
+            "Total decoding and polynomial-time interpretation",
+            "Padding invariance with polynomial output length",
+            "Original certificate-length guard in the hardwired verifier",
+            "No counting or parsimonious equivalence inferred from decision equivalence"
+          ]
+        }
+      ]
+    }
+  ]
+}

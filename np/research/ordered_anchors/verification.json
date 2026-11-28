@@ -1,0 +1,582 @@
+{
+  "successful": true,
+  "canonical_parent_sha256": "af778d555d2e6aad4f0f870ddc141d8d60a3748ec69b53c483701851faa08345",
+  "proof_scope": "Shared-anchor exact graph-map candidate; ordinary witnesses, closed vertex/arc vectors, and minimum within the separated-start two-attachment class.",
+  "audited_declarations": {
+    "NPResearch.AnchorHeight.Walk": [],
+    "NPResearch.AnchorHeight.walk_gap": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPResearch.AnchorHeight.walk_heights": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPResearch.AnchorHeight.stays_anchored": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPResearch.AnchorHeight.anchors_fixed": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPResearch.AnchorCapacity.triangular": [],
+    "NPResearch.AnchorCapacity.triangular_mono": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPResearch.AnchorCapacity.doubled_triangle": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPResearch.AnchorCapacity.self_lower": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPResearch.AnchorCapacity.firstAtLeast": [],
+    "NPResearch.AnchorCapacity.firstAtLeast_spec": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPResearch.AnchorCapacity.inverseTriangle": [],
+    "NPResearch.AnchorCapacity.inverseTriangle_spec": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPResearch.AnchorCapacity.inverseTriangle_le": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPResearch.AnchorCapacity.triangular_strict": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPResearch.AnchorCapacity.odd_square": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPResearch.AnchorCapacity.squareRootInverse": [],
+    "NPResearch.AnchorCapacity.squareRootInverse_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPResearch.AnchorCapacity.pairs": [],
+    "NPResearch.AnchorCapacity.pairs_length": [
+      "propext"
+    ],
+    "NPResearch.AnchorCapacity.later_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPResearch.AnchorCapacity.Feasible": [],
+    "NPResearch.AnchorCapacity.feasible_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPResearch.AnchorCapacity.minStarts": [],
+    "NPResearch.AnchorCapacity.minimum": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPResearch.AnchorCapacity.attained": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedSpine.Layout": [],
+    "NPFormal.OrderedSpine.Vertex": [],
+    "NPFormal.OrderedSpine.Pattern": [],
+    "NPFormal.OrderedSpine.Edge": [],
+    "NPFormal.OrderedSpine.height": [],
+    "NPFormal.OrderedSpine.OnSpine": [],
+    "NPFormal.OrderedSpine.increases": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedSpine.anchors_fixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedSpine.readBlock": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedSpine.Preserves": [],
+    "NPFormal.OrderedSpine.Agrees": [],
+    "NPFormal.OrderedSpine.withValues": [],
+    "NPFormal.OrderedSpine.preserves": [],
+    "NPFormal.OrderedSpine.pinned": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedSpine.valuesAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedSpine.homWitnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedSpine.injective_values": [],
+    "NPFormal.OrderedSpine.reflects_values": [],
+    "NPFormal.OrderedAttachments.allowed_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedAttachments.unique_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedAttachments.leftPool": [],
+    "NPFormal.OrderedAttachments.rightPool": [],
+    "NPFormal.OrderedAttachments.left_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedAttachments.startCount": [],
+    "NPFormal.OrderedAttachments.chosenCut": [],
+    "NPFormal.OrderedAttachments.count_minimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedAttachments.cut_fits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedAttachments.variablePair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedAttachments.tablePair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedAttachments.pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedAttachments.pair_variable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedAttachments.pair_table": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedAttachments.variable_member": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedAttachments.table_member": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedAttachments.earlier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedAttachments.pair_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedAttachments.pair_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedAttachments.layout": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedAttachments.separated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedAttachments.separated_minimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedAttachments.reference_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedAttachments.separated_starts_minimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedAttachments.emittedPairs": [],
+    "NPFormal.OrderedAttachments.left_take": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedAttachments.right_take": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedAttachments.emitted_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedAttachments.emitted_get": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphMap.chosen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphMap.last": [],
+    "NPFormal.OrderedGraphMap.order": [],
+    "NPFormal.OrderedGraphMap.labels": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphMap.needed_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphMap.agree_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphMap.patternCandidates": [],
+    "NPFormal.OrderedGraphMap.patternIds": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphMap.hostCount": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphMap.hostCandidates": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphMap.hostIds": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphMap.graph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphMap.Raw": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphMap.codec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphMap.homs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphMap.validity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphMap.witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphMap.edgeBit": [],
+    "NPFormal.OrderedGraphMap.edge_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphMap.simple": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphMap.view": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphMap.active": [],
+    "NPFormal.OrderedGraphMap.result": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphMap.finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphMap.binary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphMap.count_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphMap.sizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedArcCounts.Candidates": [],
+    "NPFormal.OrderedArcCounts.Link": [],
+    "NPFormal.OrderedArcCounts.Arc": [],
+    "NPFormal.OrderedArcCounts.ArcCode": [],
+    "NPFormal.OrderedArcCounts.fromCode": [],
+    "NPFormal.OrderedArcCounts.toCode": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedArcCounts.arcCodec": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedArcCounts.indexedArcs": [
+      "propext"
+    ],
+    "NPFormal.OrderedArcCounts.arc_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedIncidenceCounts.sigmaEnumeration": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedIncidenceCounts.sigma_length": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedIncidenceCounts.image": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedIncidenceCounts.Column": [],
+    "NPFormal.OrderedIncidenceCounts.colVar": [],
+    "NPFormal.OrderedIncidenceCounts.column_injective": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedIncidenceCounts.NeededLinks": [],
+    "NPFormal.OrderedIncidenceCounts.patternLink": [],
+    "NPFormal.OrderedIncidenceCounts.pattern_injective": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedIncidenceCounts.pattern_onto": [],
+    "NPFormal.OrderedIncidenceCounts.patternLinks": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedIncidenceCounts.pattern_count": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedIncidenceCounts.Cell": [],
+    "NPFormal.OrderedIncidenceCounts.putVariable": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedIncidenceCounts.putTable": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedIncidenceCounts.cast_inverse": [],
+    "NPFormal.OrderedIncidenceCounts.read_put_var": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedIncidenceCounts.read_put_tab": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedIncidenceCounts.var_injective": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedIncidenceCounts.tab_injective": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedIncidenceCounts.rowCode": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedIncidenceCounts.code_match": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedIncidenceCounts.hostLink": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedIncidenceCounts.host_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedIncidenceCounts.host_onto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedIncidenceCounts.hostLinks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedIncidenceCounts.host_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphSizes.patternIncidences": [],
+    "NPFormal.OrderedGraphSizes.hostIncidences": [],
+    "NPFormal.OrderedGraphSizes.counts": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphSizes.emitted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphSizes.empty_arcs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphSizes.edgeless_view": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphSizes.inactive_reference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphSizes.emitted_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphSizes.emitted_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphSizes.pattern_arcs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphSizes.host_arcs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphSizes.emitted_active": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphSizes.host_candidates": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphSizes.closed_active_vector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphSizes.NoLarger": [],
+    "NPFormal.OrderedGraphSizes.count_monotone": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphSizes.layout_minimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrderedGraphSizes.reference_dominance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "replay": {
+    "profiles": 587,
+    "adapters": 1977,
+    "source_worlds": 18630,
+    "exact_pairs": 6306,
+    "small_lean_worlds": 24,
+    "strict_size_profiles": 1926,
+    "zero_model_adapters": 357
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1200000000
+  },
+  "peak_job_commit_bytes": 972300288,
+  "elapsed_seconds": 36.26185499998974,
+  "sha256": {
+    "research/AnchorHeight.lean": "1cbbd8155ca0c29f664381dcb1ed2f8781756f29b6ed842d916e4e2817b68b8e",
+    "research/AnchorCapacity.lean": "016f83b4431515cc3b8fa2a1834f96b34341f839c34b589842d8b32164b9fcc9",
+    "research/ordered_anchors/OrderedSpine.lean": "2843cf1236c616e2a5aca09020833ef2e7b81c4db822b6d61c071b806700dd90",
+    "research/ordered_anchors/OrderedAttachments.lean": "50f87acffcfa8d19f5302784cf26b8d6112ac608d68febc8c03652addeb1f482",
+    "research/ordered_anchors/OrderedGraphMap.lean": "63989249766cb06ee96118faa79981eec1ba248b856d45aa4c1b85c8add71f30",
+    "research/ordered_anchors/OrderedArcCounts.lean": "c4b247ff4d7ae6833a40e3cd35464bd87b2d50b69b6aae7197ce7a2925c979a2",
+    "research/ordered_anchors/OrderedIncidenceCounts.lean": "0b2a0147252957fbafe56c1c337cbfc14d2b6acca30be1eee7ba743fd50e9263",
+    "research/ordered_anchors/OrderedGraphSizes.lean": "4fd1a6d14dd7414f13e74a5132dd882504bc20412c334d3bf538f750f5d319c2",
+    "formal/verification.json": "af778d555d2e6aad4f0f870ddc141d8d60a3748ec69b53c483701851faa08345",
+    "research/ordered_anchors/OrderedGraphMapFixtures.lean": "719a7c48052b76e2d70d2b093ad6518136c5c6399a50e18ad877b5395773fb7e",
+    "research/ordered_anchors/replay.py": "9cd47783726060f7b3f79d473239ee3223e1460f751fcdd2f2214c8dbd997260",
+    "research/ordered_anchors/verify.py": "00d41cfb94868f1018624391f3fedb94eab60e9977594802cfc809621eefcddb",
+    "research/graph_mapping_attachments.py": "69d6cfb92a3bc26e1e6942c0e2cf437360af2fa3bb83b207b1a6f89926daae2e",
+    "transforms/graph_maps.py": "4b70e6b873dcba477fbaa90f8f99723b2f7d873bc9ffd518ec2b13109f2321b4",
+    "formal/check_csp_graph_maps.py": "24d53b54f0bff33b0b0c1e86306a3784278fefd58beacacf4ce67557fff6f261",
+    "formal/check_csp_routes.py": "e08752012f5e8736af085293008b033c8b9c4974ae237bd9f7e01481bc23819d"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "exit_code": 0,
+  "lengths": [
+    18,
+    196624,
+    3393
+  ],
+  "elapsed_seconds": 0.798488999978872,
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1100000000
+  },
+  "peak_job_commit_bytes": 859291648
+}

@@ -1,0 +1,311 @@
+{
+  "successful": true,
+  "production_admission": false,
+  "stats": {
+    "cases": 2401,
+    "source_worlds": 72380,
+    "target_worlds": 716702,
+    "source_inverses": 17619,
+    "target_inverses": 17619,
+    "complete_profiles": 2394,
+    "model_set_profiles": 7,
+    "strict_bit_improvements": 290,
+    "raw_control_profiles": 2394,
+    "strict_positive_controls": 1896,
+    "zero_controls": 498
+  },
+  "examples": [
+    {
+      "items": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "target": 0,
+      "new_values": [
+        16,
+        16,
+        1,
+        1,
+        2,
+        2,
+        4,
+        4,
+        8,
+        8
+      ],
+      "old_values": [
+        41,
+        41,
+        1,
+        1,
+        3,
+        3,
+        9,
+        9,
+        27,
+        27
+      ],
+      "new_bits": 5,
+      "old_bits": 6,
+      "source_count": 16,
+      "target_count": 16
+    },
+    {
+      "items": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "target": 0,
+      "new_values": [
+        24,
+        22,
+        3,
+        3,
+        6,
+        6,
+        12,
+        12,
+        2
+      ],
+      "old_values": [
+        42,
+        40,
+        3,
+        3,
+        9,
+        9,
+        27,
+        27,
+        2
+      ],
+      "new_bits": 5,
+      "old_bits": 6,
+      "source_count": 8,
+      "target_count": 8
+    },
+    {
+      "items": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "target": 1,
+      "new_values": [
+        23,
+        23,
+        3,
+        3,
+        6,
+        6,
+        12,
+        12,
+        2
+      ],
+      "old_values": [
+        41,
+        41,
+        3,
+        3,
+        9,
+        9,
+        27,
+        27,
+        2
+      ],
+      "new_bits": 5,
+      "old_bits": 6,
+      "source_count": 0,
+      "target_count": 0
+    },
+    {
+      "items": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "target": 2,
+      "new_values": [
+        22,
+        24,
+        3,
+        3,
+        6,
+        6,
+        12,
+        12,
+        2
+      ],
+      "old_values": [
+        40,
+        42,
+        3,
+        3,
+        9,
+        9,
+        27,
+        27,
+        2
+      ],
+      "new_bits": 5,
+      "old_bits": 6,
+      "source_count": 8,
+      "target_count": 8
+    },
+    {
+      "items": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "target": 1,
+      "new_values": [
+        15,
+        14,
+        4,
+        4,
+        8,
+        8,
+        1,
+        2
+      ],
+      "old_values": [
+        19,
+        18,
+        4,
+        4,
+        12,
+        12,
+        1,
+        2
+      ],
+      "new_bits": 4,
+      "old_bits": 5,
+      "source_count": 4,
+      "target_count": 4
+    },
+    {
+      "items": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "target": 2,
+      "new_values": [
+        14,
+        15,
+        4,
+        4,
+        8,
+        8,
+        1,
+        2
+      ],
+      "old_values": [
+        18,
+        19,
+        4,
+        4,
+        12,
+        12,
+        1,
+        2
+      ],
+      "new_bits": 4,
+      "old_bits": 5,
+      "source_count": 4,
+      "target_count": 4
+    },
+    {
+      "items": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "target": 0,
+      "new_values": [
+        24,
+        22,
+        3,
+        3,
+        6,
+        6,
+        2,
+        12,
+        12
+      ],
+      "old_values": [
+        42,
+        40,
+        3,
+        3,
+        9,
+        9,
+        2,
+        27,
+        27
+      ],
+      "new_bits": 5,
+      "old_bits": 6,
+      "source_count": 8,
+      "target_count": 8
+    },
+    {
+      "items": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "target": 1,
+      "new_values": [
+        23,
+        23,
+        3,
+        3,
+        6,
+        6,
+        2,
+        12,
+        12
+      ],
+      "old_values": [
+        41,
+        41,
+        3,
+        3,
+        9,
+        9,
+        2,
+        27,
+        27
+      ],
+      "new_bits": 5,
+      "old_bits": 6,
+      "source_count": 0,
+      "target_count": 0
+    }
+  ],
+  "scope": "Historical binary-pair versus frozen ternary two-anchor reference comparison. Complete exact and raw factor-two control worlds for at most 12 target bits; other cases compare complete normalized native model sets. This receipt does not describe the newer registered production policy; its universal proofs and production checks are recorded separately in PARTITION_FORWARD.md.",
+  "sha256": {
+    "np/research/partition_tags/experiment.py": "882c8f9e360f0dc80855a196bea48959e7eaa8c371bb680b844ccb884e064747",
+    "np/transforms/numeric.py": "c480da2db3fc626442b1f15d8e8b51b3ebc1b89e96d7bca9ea2ecafae143bc9d",
+    "np/encodings/partition_forward.py": "6b32db5849378db34d63c288bece13a0ba6540b56acf9efc12911cbaea201021",
+    "np/families/numeric.py": "08d4c8be1355907b00880d1323e4ea3d9f9e519c7d3194955e00490b3ef4429f",
+    "np/lab.py": "4c217a0b69e822a63800db0be8362599ae4649053bd6442cf956380651a28a96"
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 200000000
+  },
+  "peak_job_commit_bytes": 43962368,
+  "elapsed_seconds": 1.4197829999902751
+}

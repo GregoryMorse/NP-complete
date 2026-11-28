@@ -1,0 +1,114 @@
+{
+  "successful": true,
+  "canonical_admission": false,
+  "production_admission": false,
+  "optimality_proved": false,
+  "cases": [
+    {
+      "label": "five-items",
+      "items": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "target": 3,
+      "parameters": {
+        "n": 5,
+        "T": 3,
+        "b_a": 2,
+        "b_T": 2,
+        "integer_payload_bits": 12,
+        "witness_bits": 5,
+        "indexed_items": true
+      },
+      "source_worlds": 8,
+      "target_worlds": 32,
+      "source_inverses": 8,
+      "target_inverses": 8
+    },
+    {
+      "label": "one-hot",
+      "items": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "target": 1,
+      "parameters": {
+        "n": 8,
+        "T": 1,
+        "b_a": 1,
+        "b_T": 1,
+        "integer_payload_bits": 9,
+        "witness_bits": 8,
+        "indexed_items": true
+      },
+      "source_worlds": 8,
+      "target_worlds": 256,
+      "source_inverses": 8,
+      "target_inverses": 8
+    }
+  ],
+  "paired_reference": {
+    "n": 6,
+    "T": 7,
+    "b_a": 3,
+    "b_T": 3,
+    "integer_payload_bits": 21,
+    "witness_bits": 6,
+    "indexed_items": true
+  },
+  "partition": {
+    "items": [
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      4
+    ],
+    "parameters": {
+      "n": 7,
+      "b_a": 3,
+      "integer_payload_bits": 21,
+      "witness_bits": 7,
+      "indexed_items": true,
+      "complementation": "quotiented_first_false",
+      "empty_partition": "one_witness"
+    },
+    "target_worlds": 128,
+    "normalized_count": 8,
+    "raw_count": 16
+  },
+  "nonparsimonious_control_count": 10,
+  "rejected_malformed": [
+    "five-items/short",
+    "five-items/integer-bit",
+    "one-hot/short",
+    "one-hot/integer-bit"
+  ],
+  "sha256": {
+    "np/research/partition_tags/verify_zero_blocks.py": "2475cf8f822ab13ef18a266b32c9525bda19003ea83b82777122abbef69b9d6c",
+    "np/research/partition_tags/zero_blocks.py": "f00166413d5a3d6ecf8bcd699d17f235df94ee2e65bf65e8c7675b5b12afcbc7",
+    "np/families/numeric.py": "08d4c8be1355907b00880d1323e4ea3d9f9e519c7d3194955e00490b3ef4429f",
+    "np/families/common.py": "69989200325dc03e0915583b636da0a9d6dc0f124a2cc68ffce843ba77a7f1bc",
+    "np/families/dispatch.py": "7c8debba52754ee7d4594ea4634cd2bb4179762c610136a8bbd7922151ae7b99",
+    "np/lab.py": "4c217a0b69e822a63800db0be8362599ae4649053bd6442cf956380651a28a96",
+    "np/optimality/memory.py": "7b6e2379566e9dce19063bbb9a7e48e5203dd50707c1c573b333cf5033fb09de"
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 120000000
+  },
+  "peak_job_commit_bytes": 36990976,
+  "elapsed_seconds": 0.05527310000616126,
+  "scope": "Fixed free-three-bit positive Subset Sum and partition block codecs, complete worlds and native model sets. No general zero-block compiler, Lean proof, optimum, contextual dominance or novelty admission."
+}

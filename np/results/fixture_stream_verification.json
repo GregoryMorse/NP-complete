@@ -1,0 +1,23 @@
+{
+  "successful": true,
+  "checks": [
+    "ordered-complete-batches",
+    "malformed-json",
+    "reported-lean-error",
+    "nonzero-after-valid",
+    "timeout-without-row",
+    "timeout-mid-row",
+    "consumer-close-terminates-child"
+  ],
+  "sha256": {
+    "np/tmp/check_fixture_stream.py": "78bc92b08d70f9628906a2c6212deff6db50296f9e229d539025cc0e3388c195",
+    "np/tmp/fixture_stream.py": "7ddb33c7bd556ac3015e1a41f8cba6fe5068c9d43cf106b08140e75886905970",
+    "np/optimality/memory.py": "7b6e2379566e9dce19063bbb9a7e48e5203dd50707c1c573b333cf5033fb09de"
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 120000000
+  },
+  "peak_job_commit_bytes": 69873664,
+  "elapsed_seconds": 3.0428030000184663
+}

@@ -1,0 +1,14 @@
+[
+  {"id":"empty-true","nvars":0,"clauses":[],"count":1},
+  {"id":"empty-false","nvars":0,"clauses":[[]],"count":0},
+  {"id":"free-three","nvars":3,"clauses":[],"count":8},
+  {"id":"declared-holes","nvars":3,"clauses":[[3]],"count":4},
+  {"id":"opposed-units","nvars":1,"clauses":[[1],[-1]],"count":0},
+  {"id":"tautology","nvars":2,"clauses":[[1,-1]],"count":4},
+  {"id":"positive-pair","nvars":2,"clauses":[[1,2]],"count":3},
+  {"id":"exactly-one-two","nvars":2,"clauses":[[1,2],[-1,-2]],"count":2},
+  {"id":"unique-three","nvars":3,"clauses":[[1],[-2],[3]],"count":1},
+  {"id":"split-four","nvars":4,"clauses":[[1,2,3,4]],"count":15},
+  {"id":"split-six","nvars":6,"clauses":[[1,2,3,4,5,6]],"count":63},
+  {"id":"repeated-literal","nvars":2,"clauses":[[1,1,1,1]],"count":2}
+]

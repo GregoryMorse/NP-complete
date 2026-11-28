@@ -1,0 +1,2019 @@
+[
+  {
+    "case": {
+      "bits": [
+        1,
+        1
+      ],
+      "ceiling": 0,
+      "floor": 0,
+      "id": "numeric/0000",
+      "kind": "sum",
+      "label": "complete-small-sum",
+      "lower": [],
+      "upper": []
+    },
+    "forward": [
+      {
+        "accepted": true,
+        "u": 0
+      }
+    ],
+    "parameters": {
+      "coefficient_bits": 1,
+      "matrix": [
+        [],
+        []
+      ],
+      "n": 0,
+      "nonzeros": 0,
+      "payload_bits": 2,
+      "rhs": [
+        0,
+        0
+      ],
+      "rhs_bits": 1
+    },
+    "route": "ilp",
+    "sources": [
+      {
+        "image": [],
+        "source": [],
+        "source_back": []
+      }
+    ],
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": [],
+        "target_back": [],
+        "u": 0
+      }
+    ]
+  },
+  {
+    "case": {
+      "bits": [
+        1,
+        1
+      ],
+      "ceiling": 0,
+      "floor": 0,
+      "id": "numeric/0000",
+      "kind": "sum",
+      "label": "complete-small-sum",
+      "lower": [],
+      "upper": []
+    },
+    "forward": [
+      {
+        "accepted": true,
+        "u": 0
+      }
+    ],
+    "parameters": {
+      "bits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "capacity": 0,
+      "goal": 0,
+      "n": 0,
+      "profits": [],
+      "weights": []
+    },
+    "route": "knapsack",
+    "sources": [
+      {
+        "image": [],
+        "source": [],
+        "source_back": []
+      }
+    ],
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": [],
+        "target_back": [],
+        "u": 0
+      }
+    ]
+  },
+  {
+    "case": {
+      "bits": [
+        1,
+        1
+      ],
+      "ceiling": 1,
+      "floor": 1,
+      "id": "numeric/0001",
+      "kind": "sum",
+      "label": "complete-small-sum",
+      "lower": [],
+      "upper": []
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "u": 0
+      }
+    ],
+    "parameters": {
+      "coefficient_bits": 1,
+      "matrix": [
+        [],
+        []
+      ],
+      "n": 0,
+      "nonzeros": 0,
+      "payload_bits": 4,
+      "rhs": [
+        1,
+        -1
+      ],
+      "rhs_bits": 2
+    },
+    "route": "ilp",
+    "sources": [],
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      }
+    ]
+  },
+  {
+    "case": {
+      "bits": [
+        1,
+        1
+      ],
+      "ceiling": 1,
+      "floor": 1,
+      "id": "numeric/0001",
+      "kind": "sum",
+      "label": "complete-small-sum",
+      "lower": [],
+      "upper": []
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "u": 0
+      }
+    ],
+    "parameters": {
+      "bits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "capacity": 1,
+      "goal": 1,
+      "n": 0,
+      "profits": [],
+      "weights": []
+    },
+    "route": "knapsack",
+    "sources": [],
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      }
+    ]
+  },
+  {
+    "case": {
+      "bits": [
+        1,
+        1
+      ],
+      "ceiling": 0,
+      "floor": 0,
+      "id": "numeric/0002",
+      "kind": "sum",
+      "label": "complete-small-sum",
+      "lower": [
+        0
+      ],
+      "upper": [
+        0
+      ]
+    },
+    "forward": [
+      {
+        "accepted": true,
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "u": 1
+      }
+    ],
+    "parameters": {
+      "coefficient_bits": 1,
+      "matrix": [
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "n": 1,
+      "nonzeros": 0,
+      "payload_bits": 4,
+      "rhs": [
+        0,
+        0
+      ],
+      "rhs_bits": 1
+    },
+    "route": "ilp",
+    "sources": [
+      {
+        "image": [
+          false
+        ],
+        "source": [
+          false
+        ],
+        "source_back": [
+          false
+        ]
+      },
+      {
+        "image": [
+          true
+        ],
+        "source": [
+          true
+        ],
+        "source_back": [
+          true
+        ]
+      }
+    ],
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": [
+          false
+        ],
+        "target_back": [
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          true
+        ],
+        "target_back": [
+          true
+        ],
+        "u": 1
+      }
+    ]
+  },
+  {
+    "case": {
+      "bits": [
+        1,
+        1
+      ],
+      "ceiling": 0,
+      "floor": 0,
+      "id": "numeric/0002",
+      "kind": "sum",
+      "label": "complete-small-sum",
+      "lower": [
+        0
+      ],
+      "upper": [
+        0
+      ]
+    },
+    "forward": [
+      {
+        "accepted": true,
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "u": 1
+      }
+    ],
+    "parameters": {
+      "bits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "capacity": 0,
+      "goal": 0,
+      "n": 1,
+      "profits": [
+        0
+      ],
+      "weights": [
+        0
+      ]
+    },
+    "route": "knapsack",
+    "sources": [
+      {
+        "image": [
+          false
+        ],
+        "source": [
+          false
+        ],
+        "source_back": [
+          false
+        ]
+      },
+      {
+        "image": [
+          true
+        ],
+        "source": [
+          true
+        ],
+        "source_back": [
+          true
+        ]
+      }
+    ],
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": [
+          false
+        ],
+        "target_back": [
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          true
+        ],
+        "target_back": [
+          true
+        ],
+        "u": 1
+      }
+    ]
+  },
+  {
+    "case": {
+      "bits": [
+        1,
+        1
+      ],
+      "ceiling": 1,
+      "floor": 1,
+      "id": "numeric/0003",
+      "kind": "sum",
+      "label": "complete-small-sum",
+      "lower": [
+        0
+      ],
+      "upper": [
+        0
+      ]
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      }
+    ],
+    "parameters": {
+      "coefficient_bits": 1,
+      "matrix": [
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "n": 1,
+      "nonzeros": 0,
+      "payload_bits": 6,
+      "rhs": [
+        1,
+        -1
+      ],
+      "rhs_bits": 2
+    },
+    "route": "ilp",
+    "sources": [],
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      }
+    ]
+  },
+  {
+    "case": {
+      "bits": [
+        1,
+        1
+      ],
+      "ceiling": 1,
+      "floor": 1,
+      "id": "numeric/0003",
+      "kind": "sum",
+      "label": "complete-small-sum",
+      "lower": [
+        0
+      ],
+      "upper": [
+        0
+      ]
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      }
+    ],
+    "parameters": {
+      "bits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "capacity": 1,
+      "goal": 1,
+      "n": 1,
+      "profits": [
+        0
+      ],
+      "weights": [
+        0
+      ]
+    },
+    "route": "knapsack",
+    "sources": [],
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      }
+    ]
+  },
+  {
+    "case": {
+      "bits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "ceiling": 0,
+      "floor": 0,
+      "id": "numeric/0182",
+      "kind": "knapsack",
+      "label": "complete-small-knapsack",
+      "lower": [],
+      "upper": []
+    },
+    "forward": [
+      {
+        "accepted": true,
+        "u": 0
+      }
+    ],
+    "parameters": {
+      "coefficient_bits": 1,
+      "matrix": [
+        [],
+        []
+      ],
+      "n": 0,
+      "nonzeros": 0,
+      "payload_bits": 2,
+      "rhs": [
+        0,
+        0
+      ],
+      "rhs_bits": 1
+    },
+    "route": "ilp",
+    "sources": [
+      {
+        "image": [],
+        "source": [],
+        "source_back": []
+      }
+    ],
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": [],
+        "target_back": [],
+        "u": 0
+      }
+    ]
+  },
+  {
+    "case": {
+      "bits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "ceiling": 0,
+      "floor": 1,
+      "id": "numeric/0183",
+      "kind": "knapsack",
+      "label": "complete-small-knapsack",
+      "lower": [],
+      "upper": []
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "u": 0
+      }
+    ],
+    "parameters": {
+      "coefficient_bits": 1,
+      "matrix": [
+        [],
+        []
+      ],
+      "n": 0,
+      "nonzeros": 0,
+      "payload_bits": 2,
+      "rhs": [
+        0,
+        -1
+      ],
+      "rhs_bits": 1
+    },
+    "route": "ilp",
+    "sources": [],
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      }
+    ]
+  },
+  {
+    "case": {
+      "bits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "ceiling": 0,
+      "floor": 0,
+      "id": "numeric/0186",
+      "kind": "knapsack",
+      "label": "complete-small-knapsack",
+      "lower": [
+        0
+      ],
+      "upper": [
+        0
+      ]
+    },
+    "forward": [
+      {
+        "accepted": true,
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "u": 1
+      }
+    ],
+    "parameters": {
+      "coefficient_bits": 1,
+      "matrix": [
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "n": 1,
+      "nonzeros": 0,
+      "payload_bits": 4,
+      "rhs": [
+        0,
+        0
+      ],
+      "rhs_bits": 1
+    },
+    "route": "ilp",
+    "sources": [
+      {
+        "image": [
+          false
+        ],
+        "source": [
+          false
+        ],
+        "source_back": [
+          false
+        ]
+      },
+      {
+        "image": [
+          true
+        ],
+        "source": [
+          true
+        ],
+        "source_back": [
+          true
+        ]
+      }
+    ],
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": [
+          false
+        ],
+        "target_back": [
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          true
+        ],
+        "target_back": [
+          true
+        ],
+        "u": 1
+      }
+    ]
+  },
+  {
+    "case": {
+      "bits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "ceiling": 0,
+      "floor": 1,
+      "id": "numeric/0187",
+      "kind": "knapsack",
+      "label": "complete-small-knapsack",
+      "lower": [
+        0
+      ],
+      "upper": [
+        0
+      ]
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      }
+    ],
+    "parameters": {
+      "coefficient_bits": 1,
+      "matrix": [
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "n": 1,
+      "nonzeros": 0,
+      "payload_bits": 4,
+      "rhs": [
+        0,
+        -1
+      ],
+      "rhs_bits": 1
+    },
+    "route": "ilp",
+    "sources": [],
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      }
+    ]
+  },
+  {
+    "case": {
+      "bits": [
+        18,
+        18
+      ],
+      "ceiling": 0,
+      "floor": 0,
+      "id": "numeric/1563",
+      "kind": "sum",
+      "label": "padded-input-fields",
+      "lower": [],
+      "upper": []
+    },
+    "forward": [
+      {
+        "accepted": true,
+        "u": 0
+      }
+    ],
+    "parameters": {
+      "coefficient_bits": 1,
+      "matrix": [
+        [],
+        []
+      ],
+      "n": 0,
+      "nonzeros": 0,
+      "payload_bits": 2,
+      "rhs": [
+        0,
+        0
+      ],
+      "rhs_bits": 1
+    },
+    "route": "ilp",
+    "sources": [
+      {
+        "image": [],
+        "source": [],
+        "source_back": []
+      }
+    ],
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": [],
+        "target_back": [],
+        "u": 0
+      }
+    ]
+  },
+  {
+    "case": {
+      "bits": [
+        18,
+        18
+      ],
+      "ceiling": 0,
+      "floor": 0,
+      "id": "numeric/1563",
+      "kind": "sum",
+      "label": "padded-input-fields",
+      "lower": [],
+      "upper": []
+    },
+    "forward": [
+      {
+        "accepted": true,
+        "u": 0
+      }
+    ],
+    "parameters": {
+      "bits": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "capacity": 0,
+      "goal": 0,
+      "n": 0,
+      "profits": [],
+      "weights": []
+    },
+    "route": "knapsack",
+    "sources": [
+      {
+        "image": [],
+        "source": [],
+        "source_back": []
+      }
+    ],
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": [],
+        "target_back": [],
+        "u": 0
+      }
+    ]
+  },
+  {
+    "case": {
+      "bits": [
+        18,
+        18
+      ],
+      "ceiling": 1,
+      "floor": 1,
+      "id": "numeric/1565",
+      "kind": "sum",
+      "label": "padded-input-fields",
+      "lower": [],
+      "upper": []
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "u": 0
+      }
+    ],
+    "parameters": {
+      "coefficient_bits": 1,
+      "matrix": [
+        [],
+        []
+      ],
+      "n": 0,
+      "nonzeros": 0,
+      "payload_bits": 4,
+      "rhs": [
+        1,
+        -1
+      ],
+      "rhs_bits": 2
+    },
+    "route": "ilp",
+    "sources": [],
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      }
+    ]
+  },
+  {
+    "case": {
+      "bits": [
+        18,
+        18
+      ],
+      "ceiling": 1,
+      "floor": 1,
+      "id": "numeric/1565",
+      "kind": "sum",
+      "label": "padded-input-fields",
+      "lower": [],
+      "upper": []
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "u": 0
+      }
+    ],
+    "parameters": {
+      "bits": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "capacity": 1,
+      "goal": 1,
+      "n": 0,
+      "profits": [],
+      "weights": []
+    },
+    "route": "knapsack",
+    "sources": [],
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      }
+    ]
+  },
+  {
+    "case": {
+      "bits": [
+        18,
+        18
+      ],
+      "ceiling": 0,
+      "floor": 0,
+      "id": "numeric/1566",
+      "kind": "sum",
+      "label": "padded-input-fields",
+      "lower": [
+        0
+      ],
+      "upper": [
+        0
+      ]
+    },
+    "forward": [
+      {
+        "accepted": true,
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "u": 1
+      }
+    ],
+    "parameters": {
+      "coefficient_bits": 1,
+      "matrix": [
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "n": 1,
+      "nonzeros": 0,
+      "payload_bits": 4,
+      "rhs": [
+        0,
+        0
+      ],
+      "rhs_bits": 1
+    },
+    "route": "ilp",
+    "sources": [
+      {
+        "image": [
+          false
+        ],
+        "source": [
+          false
+        ],
+        "source_back": [
+          false
+        ]
+      },
+      {
+        "image": [
+          true
+        ],
+        "source": [
+          true
+        ],
+        "source_back": [
+          true
+        ]
+      }
+    ],
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": [
+          false
+        ],
+        "target_back": [
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          true
+        ],
+        "target_back": [
+          true
+        ],
+        "u": 1
+      }
+    ]
+  },
+  {
+    "case": {
+      "bits": [
+        18,
+        18
+      ],
+      "ceiling": 0,
+      "floor": 0,
+      "id": "numeric/1566",
+      "kind": "sum",
+      "label": "padded-input-fields",
+      "lower": [
+        0
+      ],
+      "upper": [
+        0
+      ]
+    },
+    "forward": [
+      {
+        "accepted": true,
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "u": 1
+      }
+    ],
+    "parameters": {
+      "bits": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "capacity": 0,
+      "goal": 0,
+      "n": 1,
+      "profits": [
+        0
+      ],
+      "weights": [
+        0
+      ]
+    },
+    "route": "knapsack",
+    "sources": [
+      {
+        "image": [
+          false
+        ],
+        "source": [
+          false
+        ],
+        "source_back": [
+          false
+        ]
+      },
+      {
+        "image": [
+          true
+        ],
+        "source": [
+          true
+        ],
+        "source_back": [
+          true
+        ]
+      }
+    ],
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": [
+          false
+        ],
+        "target_back": [
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          true
+        ],
+        "target_back": [
+          true
+        ],
+        "u": 1
+      }
+    ]
+  },
+  {
+    "case": {
+      "bits": [
+        18,
+        18
+      ],
+      "ceiling": 1,
+      "floor": 1,
+      "id": "numeric/1568",
+      "kind": "sum",
+      "label": "padded-input-fields",
+      "lower": [
+        0
+      ],
+      "upper": [
+        0
+      ]
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      }
+    ],
+    "parameters": {
+      "coefficient_bits": 1,
+      "matrix": [
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "n": 1,
+      "nonzeros": 0,
+      "payload_bits": 6,
+      "rhs": [
+        1,
+        -1
+      ],
+      "rhs_bits": 2
+    },
+    "route": "ilp",
+    "sources": [],
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      }
+    ]
+  },
+  {
+    "case": {
+      "bits": [
+        18,
+        18
+      ],
+      "ceiling": 1,
+      "floor": 1,
+      "id": "numeric/1568",
+      "kind": "sum",
+      "label": "padded-input-fields",
+      "lower": [
+        0
+      ],
+      "upper": [
+        0
+      ]
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      }
+    ],
+    "parameters": {
+      "bits": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "capacity": 1,
+      "goal": 1,
+      "n": 1,
+      "profits": [
+        0
+      ],
+      "weights": [
+        0
+      ]
+    },
+    "route": "knapsack",
+    "sources": [],
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      }
+    ]
+  },
+  {
+    "case": {
+      "bits": [
+        8,
+        7
+      ],
+      "ceiling": 127,
+      "floor": 127,
+      "id": "numeric/1581",
+      "kind": "sum",
+      "label": "wide-power-boundary",
+      "lower": [
+        0,
+        127,
+        128
+      ],
+      "upper": [
+        0,
+        127,
+        128
+      ]
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": true,
+        "u": 2
+      },
+      {
+        "accepted": true,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ],
+    "parameters": {
+      "coefficient_bits": 9,
+      "matrix": [
+        [
+          0,
+          127,
+          128
+        ],
+        [
+          0,
+          -127,
+          -128
+        ]
+      ],
+      "n": 3,
+      "nonzeros": 4,
+      "payload_bits": 70,
+      "rhs": [
+        127,
+        -127
+      ],
+      "rhs_bits": 8
+    },
+    "route": "ilp",
+    "sources": [
+      {
+        "image": [
+          false,
+          true,
+          false
+        ],
+        "source": [
+          false,
+          true,
+          false
+        ],
+        "source_back": [
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "image": [
+          true,
+          true,
+          false
+        ],
+        "source": [
+          true,
+          true,
+          false
+        ],
+        "source_back": [
+          true,
+          true,
+          false
+        ]
+      }
+    ],
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          false,
+          true,
+          false
+        ],
+        "target_back": [
+          false,
+          true,
+          false
+        ],
+        "u": 2
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          true,
+          true,
+          false
+        ],
+        "target_back": [
+          true,
+          true,
+          false
+        ],
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ]
+  },
+  {
+    "case": {
+      "bits": [
+        8,
+        7
+      ],
+      "ceiling": 127,
+      "floor": 127,
+      "id": "numeric/1581",
+      "kind": "sum",
+      "label": "wide-power-boundary",
+      "lower": [
+        0,
+        127,
+        128
+      ],
+      "upper": [
+        0,
+        127,
+        128
+      ]
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": true,
+        "u": 2
+      },
+      {
+        "accepted": true,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ],
+    "parameters": {
+      "bits": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "capacity": 127,
+      "goal": 127,
+      "n": 3,
+      "profits": [
+        0,
+        127,
+        128
+      ],
+      "weights": [
+        0,
+        127,
+        128
+      ]
+    },
+    "route": "knapsack",
+    "sources": [
+      {
+        "image": [
+          false,
+          true,
+          false
+        ],
+        "source": [
+          false,
+          true,
+          false
+        ],
+        "source_back": [
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "image": [
+          true,
+          true,
+          false
+        ],
+        "source": [
+          true,
+          true,
+          false
+        ],
+        "source_back": [
+          true,
+          true,
+          false
+        ]
+      }
+    ],
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          false,
+          true,
+          false
+        ],
+        "target_back": [
+          false,
+          true,
+          false
+        ],
+        "u": 2
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          true,
+          true,
+          false
+        ],
+        "target_back": [
+          true,
+          true,
+          false
+        ],
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ]
+  },
+  {
+    "case": {
+      "bits": [
+        10,
+        10,
+        9,
+        9
+      ],
+      "ceiling": 127,
+      "floor": 127,
+      "id": "numeric/1582",
+      "kind": "knapsack",
+      "label": "wide-power-boundary",
+      "lower": [
+        128,
+        0,
+        127
+      ],
+      "upper": [
+        0,
+        128,
+        127
+      ]
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": true,
+        "u": 4
+      },
+      {
+        "accepted": true,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ],
+    "parameters": {
+      "coefficient_bits": 9,
+      "matrix": [
+        [
+          0,
+          128,
+          127
+        ],
+        [
+          -128,
+          0,
+          -127
+        ]
+      ],
+      "n": 3,
+      "nonzeros": 4,
+      "payload_bits": 70,
+      "rhs": [
+        127,
+        -127
+      ],
+      "rhs_bits": 8
+    },
+    "route": "ilp",
+    "sources": [
+      {
+        "image": [
+          true,
+          false,
+          false
+        ],
+        "source": [
+          true,
+          false,
+          false
+        ],
+        "source_back": [
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "image": [
+          false,
+          false,
+          true
+        ],
+        "source": [
+          false,
+          false,
+          true
+        ],
+        "source_back": [
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "image": [
+          true,
+          false,
+          true
+        ],
+        "source": [
+          true,
+          false,
+          true
+        ],
+        "source_back": [
+          true,
+          false,
+          true
+        ]
+      }
+    ],
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          true,
+          false,
+          false
+        ],
+        "target_back": [
+          true,
+          false,
+          false
+        ],
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          false,
+          false,
+          true
+        ],
+        "target_back": [
+          false,
+          false,
+          true
+        ],
+        "u": 4
+      },
+      {
+        "accepted": true,
+        "decoded": [
+          true,
+          false,
+          true
+        ],
+        "target_back": [
+          true,
+          false,
+          true
+        ],
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ]
+  },
+  {
+    "case": {
+      "bits": [
+        8,
+        8
+      ],
+      "ceiling": 129,
+      "floor": 129,
+      "id": "numeric/1585",
+      "kind": "sum",
+      "label": "wide-power-boundary",
+      "lower": [
+        0,
+        127,
+        128
+      ],
+      "upper": [
+        0,
+        127,
+        128
+      ]
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ],
+    "parameters": {
+      "coefficient_bits": 9,
+      "matrix": [
+        [
+          0,
+          127,
+          128
+        ],
+        [
+          0,
+          -127,
+          -128
+        ]
+      ],
+      "n": 3,
+      "nonzeros": 4,
+      "payload_bits": 72,
+      "rhs": [
+        129,
+        -129
+      ],
+      "rhs_bits": 9
+    },
+    "route": "ilp",
+    "sources": [],
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ]
+  },
+  {
+    "case": {
+      "bits": [
+        8,
+        8
+      ],
+      "ceiling": 129,
+      "floor": 129,
+      "id": "numeric/1585",
+      "kind": "sum",
+      "label": "wide-power-boundary",
+      "lower": [
+        0,
+        127,
+        128
+      ],
+      "upper": [
+        0,
+        127,
+        128
+      ]
+    },
+    "forward": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ],
+    "parameters": {
+      "bits": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "capacity": 129,
+      "goal": 129,
+      "n": 3,
+      "profits": [
+        0,
+        127,
+        128
+      ],
+      "weights": [
+        0,
+        127,
+        128
+      ]
+    },
+    "route": "knapsack",
+    "sources": [],
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "successful": false,
+  "canonical_admission": false,
+  "production_admission": false,
+  "reason": "Single-process 600-second timeout interrupted a JSON record; JSONDecodeError was reported and no successful receipt was written.",
+  "completed_coverage": "not recorded by the initial runner",
+  "peak_memory": "not recorded by the initial runner",
+  "resolution": "The same exhaustive inputs are replayed serially in world-budgeted batches with explicit progress and failure records."
+}

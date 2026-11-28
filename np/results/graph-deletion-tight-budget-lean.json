@@ -1,0 +1,109 @@
+{
+  "successful": true,
+  "audited_declarations": {
+    "NPFormal.TightCoverBudget.Edges": [],
+    "NPFormal.TightCoverBudget.selectedCount": [],
+    "NPFormal.TightCoverBudget.covers": [],
+    "NPFormal.TightCoverBudget.uncovered": [],
+    "NPFormal.TightCoverBudget.augment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverBudget.repair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverBudget.augment_selected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverBudget.repair_keeps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverBudget.augment_covers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverBudget.repair_covers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverBudget.augment_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverBudget.repair_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverBudget.covers_of_no_defects": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverBudget.minimum_payment_sum": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverBudget.single_payments_at_equality": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverBudget.private_charge_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverBudget.private_charge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverBudget.decision_repair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverBudget.exact_core": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverBudget.cliquePairs": [],
+    "NPFormal.TightCoverBudget.clique_pairs_floor": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverBudget.clique_pairs_equality": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverBudget.clique_sum_floor": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverBudget.clique_budget_ties": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TightCoverBudget.arcCut": [],
+    "NPFormal.TightCoverBudget.arcCutBits": [],
+    "NPFormal.TightCoverBudget.arc_cut_decode": [],
+    "NPFormal.TightCoverBudget.arc_cut_encode": []
+  },
+  "peak_job_commit_bytes": 507101184,
+  "sha256": {
+    "research/graph_deletion/TightCoverBudget.lean": "97cb8fa54071219a510af7a9a056a18400cae43dcb5cbec907f883f4526805ba",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

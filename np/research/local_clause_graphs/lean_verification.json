@@ -1,0 +1,119 @@
+{
+  "successful": true,
+  "canonical_admission": true,
+  "axioms": {
+    "NPFormal.BlockTransversals.codec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.BlockTransversals.exact_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CliqueTransversals.independentWitnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.LocalTupleClauses.satisfied": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.LocalTupleClauses.shape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.LocalTupleGraph.liveWitnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.LocalTupleGraph.block_edges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SatIndependentSet.reduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SatIndependentSet.count_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SatIndependentSet.emitted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.SatIndependentSet.expected_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrCubeBounds.decision_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrCubeBounds.uniform_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrCubeBounds.decision_support": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrCubeBounds.prefix_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrCubeBounds.decision_size_optimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrCubeBounds.uniform_size_optimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "replay": {
+    "profiles": 760,
+    "target_worlds": 151317,
+    "forward": 3484,
+    "reverse": 2020
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1150000000
+  },
+  "peak_job_commit_bytes": 948457472,
+  "sha256": {
+    "formal/NPFormal/GraphSubset/BlockTransversals.lean": "36e1154f36d4a6219f0aafacdcbf34229008d20be12363d5e548b1a1080196e8",
+    "formal/NPFormal/GraphSubset/CliqueTransversals.lean": "8bf88aa99e191670b4559f19a2f1afc79c46521ba800ddffbd759802f822d86d",
+    "formal/NPFormal/GraphSubset/LocalTupleClauses.lean": "2d0d9ecc985f6e5a07544bdf99ed763dd8935e04ee4ea5c92efd5d6c2921ad73",
+    "formal/NPFormal/GraphSubset/LocalTupleRowCounts.lean": "83547d1d6d409070775bfc7eea4a6a3680cd5a436f6a74b52ce5c136a1b3c974",
+    "formal/NPFormal/GraphSubset/LocalTupleGraph.lean": "5c67866957b6202c229933035a2f6f5a3bb3b16813a0adfd4fdae39032cac9a9",
+    "formal/NPFormal/GraphSubset/SatIndependentSet.lean": "99042c4bc0b0fc46e350d57fea7344936133c7dea31163fe62b5a0dafcc20920",
+    "formal/NPFormal/GraphSubset/OrCubeBounds.lean": "c1e467c93dff7448c91df26dbab50efd3b729adbef633d34762f95cf6c703b42",
+    "formal/NPFormal/GraphSubset/OrCubeAttainment.lean": "fe34a03b0614c23ab84e947cdec77c94ef9b9841db2197694e0138940e5963c3",
+    "formal/LocalTupleGraphFixtures.lean": "8ea67234179a1036318a760bbf318c898600be056674b64888b6749fb2e7d4d9",
+    "formal/verification.json": "b6008462ad8095bf3733f763d43d57bd2138173239ade945eb81d8df800c8a96",
+    "research/local_clause_graphs/check_prefix_rows.py": "827a855174210fbe9e5be6883b6679b51bb96b62ded7641cbc558f7fd87f1edf",
+    "research/local_clause_graphs/verify_lean.py": "7f045e1e587d04c9ef39523cb6aefc6e101c64a2920e6f66ba6db40f0e69c6f1",
+    "encodings/local_tuples.py": "85fa8bb017a0046ba87aedf63faff7a6b9dad933c1eccb1aefc81d1dff30a9c7",
+    "classic.py": "17ee6726d6cbc22a3c3728fbc7368ab1152f45abbd3354cdc01bfc0704318f8e",
+    "graphs.py": "a7f7c58d90fc79f593c0b955821f1b6ecdccfcf3901dc57b4d1b9755ff6bccf6",
+    "model.py": "22a1bf4f8749270ecd1e7ffa60c4f3c3143f3b035d186043485dbe1c5af506c1"
+  }
+}

@@ -1,0 +1,550 @@
+{
+    "successful":  true,
+    "production_admission":  false,
+    "lean":  "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "scope":  "Retained four-port width-three half-adder templates: minimum-variable Pareto points (4,6,16) decision/exact and (5,6,16) strict uniform factor, attained at two. Ordinary witness maps/counts 4/8, arbitrary signed/aliased construction and fresh-block program reuse. Larger-helper M/L, different widths/codecs, concrete word refinement and whole-grid optimality remain open.",
+    "audited_declarations":  {
+                                 "NPFormal.Research.HalfAdder.Catalogue4.mask":  [
+
+                                                                                 ],
+                                 "NPFormal.Research.HalfAdder.Catalogue4.weight":  [
+
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdder.Catalogue4.holds":  [
+                                                                                      "propext"
+                                                                                  ],
+                                 "NPFormal.Research.HalfAdder.Catalogue4.worlds":  [
+
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdder.Catalogue4.boundaries":  [
+
+                                                                                       ],
+                                 "NPFormal.Research.HalfAdder.Catalogue4.project":  [
+
+                                                                                    ],
+                                 "NPFormal.Research.HalfAdder.Catalogue4.wanted":  [
+                                                                                       "propext"
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdder.Catalogue4.positive":  [
+
+                                                                                     ],
+                                 "NPFormal.Research.HalfAdder.Catalogue4.alias":  [
+
+                                                                                  ],
+                                 "NPFormal.Research.HalfAdder.Catalogue4.literalCode":  [
+
+                                                                                        ],
+                                 "NPFormal.Research.HalfAdder.Catalogue4.rowCode":  [
+
+                                                                                    ],
+                                 "NPFormal.Research.HalfAdder.Catalogue4.represent":  [
+
+                                                                                      ],
+                                 "NPFormal.Research.HalfAdder.Catalogue4.slice":  [
+                                                                                      "propext"
+                                                                                  ],
+                                 "NPFormal.Research.HalfAdder.Catalogue4.emptyChecked":  [
+                                                                                             "propext"
+                                                                                         ],
+                                 "NPFormal.Research.HalfAdder.Catalogue4.slice0":  [
+                                                                                       "propext"
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdder.Catalogue4.slice1":  [
+                                                                                       "propext"
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdder.Catalogue4.slice2":  [
+                                                                                       "propext"
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdder.Catalogue4.slice3":  [
+                                                                                       "propext"
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdder.Catalogue4.slice4":  [
+                                                                                       "propext"
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdder.Catalogue4.slice5":  [
+                                                                                       "propext"
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdder.Catalogue4.slice6":  [
+                                                                                       "propext"
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdder.Catalogue4.slice7":  [
+                                                                                       "propext"
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdder.Catalogue4.reflected":  [
+                                                                                          "propext",
+                                                                                          "Quot.sound"
+                                                                                      ],
+                                 "NPFormal.Research.HalfAdder.Bounds4.m5Trace":  [
+
+                                                                                 ],
+                                 "NPFormal.Research.HalfAdder.Bounds4.m5Checked":  [
+                                                                                       "propext"
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdder.Bounds4.l15Trace":  [
+
+                                                                                  ],
+                                 "NPFormal.Research.HalfAdder.Bounds4.l15Checked":  [
+                                                                                        "propext"
+                                                                                    ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.mask":  [
+
+                                                                                 ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.weight":  [
+
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.holds":  [
+                                                                                      "propext"
+                                                                                  ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.worlds":  [
+
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.boundaries":  [
+
+                                                                                       ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.project":  [
+
+                                                                                    ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.wanted":  [
+                                                                                       "propext"
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.positive":  [
+
+                                                                                     ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.alias":  [
+
+                                                                                  ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.literalCode":  [
+
+                                                                                        ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.rowCode":  [
+
+                                                                                    ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.represent":  [
+
+                                                                                      ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice":  [
+                                                                                      "propext"
+                                                                                  ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.emptyChecked":  [
+                                                                                             "propext"
+                                                                                         ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice0Part0":  [
+                                                                                            "propext"
+                                                                                        ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice0Part1":  [
+                                                                                            "propext"
+                                                                                        ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice0Suffix1":  [
+                                                                                              "propext"
+                                                                                          ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice0Suffix0":  [
+                                                                                              "propext"
+                                                                                          ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice0":  [
+                                                                                       "propext",
+                                                                                       "Quot.sound"
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice1Part0":  [
+                                                                                            "propext"
+                                                                                        ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice1Part1":  [
+                                                                                            "propext"
+                                                                                        ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice1Suffix1":  [
+                                                                                              "propext"
+                                                                                          ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice1Suffix0":  [
+                                                                                              "propext"
+                                                                                          ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice1":  [
+                                                                                       "propext",
+                                                                                       "Quot.sound"
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice2Part0":  [
+                                                                                            "propext"
+                                                                                        ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice2Part1":  [
+                                                                                            "propext"
+                                                                                        ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice2Suffix1":  [
+                                                                                              "propext"
+                                                                                          ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice2Suffix0":  [
+                                                                                              "propext"
+                                                                                          ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice2":  [
+                                                                                       "propext",
+                                                                                       "Quot.sound"
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice3Part0":  [
+                                                                                            "propext"
+                                                                                        ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice3Part1":  [
+                                                                                            "propext"
+                                                                                        ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice3Suffix1":  [
+                                                                                              "propext"
+                                                                                          ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice3Suffix0":  [
+                                                                                              "propext"
+                                                                                          ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice3":  [
+                                                                                       "propext",
+                                                                                       "Quot.sound"
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice4Part0":  [
+                                                                                            "propext"
+                                                                                        ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice4Part1":  [
+                                                                                            "propext"
+                                                                                        ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice4Suffix1":  [
+                                                                                              "propext"
+                                                                                          ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice4Suffix0":  [
+                                                                                              "propext"
+                                                                                          ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice4":  [
+                                                                                       "propext",
+                                                                                       "Quot.sound"
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice5Part0":  [
+                                                                                            "propext"
+                                                                                        ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice5Part1":  [
+                                                                                            "propext"
+                                                                                        ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice5Suffix1":  [
+                                                                                              "propext"
+                                                                                          ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice5Suffix0":  [
+                                                                                              "propext"
+                                                                                          ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice5":  [
+                                                                                       "propext",
+                                                                                       "Quot.sound"
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice6Part0":  [
+                                                                                            "propext"
+                                                                                        ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice6Part1":  [
+                                                                                            "propext"
+                                                                                        ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice6Suffix1":  [
+                                                                                              "propext"
+                                                                                          ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice6Suffix0":  [
+                                                                                              "propext"
+                                                                                          ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice6":  [
+                                                                                       "propext",
+                                                                                       "Quot.sound"
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice7Part0":  [
+                                                                                            "propext"
+                                                                                        ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice7Part1":  [
+                                                                                            "propext"
+                                                                                        ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice7Suffix1":  [
+                                                                                              "propext"
+                                                                                          ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice7Suffix0":  [
+                                                                                              "propext"
+                                                                                          ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice7":  [
+                                                                                       "propext",
+                                                                                       "Quot.sound"
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice8Part0":  [
+                                                                                            "propext"
+                                                                                        ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice8Part1":  [
+                                                                                            "propext"
+                                                                                        ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice8Suffix1":  [
+                                                                                              "propext"
+                                                                                          ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice8Suffix0":  [
+                                                                                              "propext"
+                                                                                          ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice8":  [
+                                                                                       "propext",
+                                                                                       "Quot.sound"
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice9Part0":  [
+                                                                                            "propext"
+                                                                                        ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice9Part1":  [
+                                                                                            "propext"
+                                                                                        ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice9Suffix1":  [
+                                                                                              "propext"
+                                                                                          ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice9Suffix0":  [
+                                                                                              "propext"
+                                                                                          ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.slice9":  [
+                                                                                       "propext",
+                                                                                       "Quot.sound"
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdder.Catalogue5.reflected":  [
+                                                                                          "propext",
+                                                                                          "Quot.sound"
+                                                                                      ],
+                                 "NPFormal.Research.HalfAdder.Bounds5.m5Trace":  [
+
+                                                                                 ],
+                                 "NPFormal.Research.HalfAdder.Bounds5.m5Checked":  [
+                                                                                       "propext"
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdder.Bounds5.l15Trace":  [
+
+                                                                                  ],
+                                 "NPFormal.Research.HalfAdder.Bounds5.l15Checked":  [
+                                                                                        "propext"
+                                                                                    ],
+                                 "NPFormal.Research.HalfAdderBounds.Valid":  [
+                                                                                 "propext"
+                                                                             ],
+                                 "NPFormal.Research.HalfAdderBounds.decision_size":  [
+                                                                                         "propext",
+                                                                                         "Classical.choice",
+                                                                                         "Quot.sound"
+                                                                                     ],
+                                 "NPFormal.Research.HalfAdderBounds.strict_size":  [
+                                                                                       "propext",
+                                                                                       "Classical.choice",
+                                                                                       "Quot.sound"
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdderBounds.no_helper_strict_checked":  [
+                                                                                                    "propext"
+                                                                                                ],
+                                 "NPFormal.Research.HalfAdderBounds.no_helper_strict":  [
+                                                                                            "propext",
+                                                                                            "Quot.sound"
+                                                                                        ],
+                                 "NPFormal.Research.HalfAdderBounds.strict_helper_lower":  [
+                                                                                               "propext",
+                                                                                               "Quot.sound"
+                                                                                           ],
+                                 "NPFormal.Research.HalfAdderBounds.decision_pareto":  [
+                                                                                           "propext",
+                                                                                           "Classical.choice",
+                                                                                           "Quot.sound"
+                                                                                       ],
+                                 "NPFormal.Research.HalfAdderBounds.strict_pareto":  [
+                                                                                         "propext",
+                                                                                         "Classical.choice",
+                                                                                         "Quot.sound"
+                                                                                     ],
+                                 "NPFormal.Research.HalfAdderBounds.sourceA":  [
+                                                                                   "propext"
+                                                                               ],
+                                 "NPFormal.Research.HalfAdderBounds.sourceB":  [
+                                                                                   "propext"
+                                                                               ],
+                                 "NPFormal.Research.HalfAdderBounds.construction":  [
+                                                                                        "propext"
+                                                                                    ],
+                                 "NPFormal.Research.HalfAdderBounds.strictConstruction":  [
+                                                                                              "propext"
+                                                                                          ],
+                                 "NPFormal.Research.HalfAdderBounds.program":  [
+                                                                                   "propext",
+                                                                                   "Quot.sound"
+                                                                               ],
+                                 "NPFormal.Research.HalfAdderBounds.rawWitnesses":  [
+                                                                                        "propext",
+                                                                                        "Quot.sound"
+                                                                                    ],
+                                 "NPFormal.Research.HalfAdderBounds.ordinaryWitnesses":  [
+                                                                                             "propext",
+                                                                                             "Quot.sound"
+                                                                                         ],
+                                 "NPFormal.Research.HalfAdderBounds.strictWitnesses":  [
+                                                                                           "propext",
+                                                                                           "Classical.choice",
+                                                                                           "Quot.sound"
+                                                                                       ],
+                                 "NPFormal.Research.HalfAdderBounds.construction_parameters":  [
+                                                                                                   "propext",
+                                                                                                   "Quot.sound"
+                                                                                               ],
+                                 "NPFormal.Research.HalfAdderBounds.construction_width":  [
+                                                                                              "propext",
+                                                                                              "Quot.sound"
+                                                                                          ],
+                                 "NPFormal.Research.HalfAdderBounds.strict_parameters":  [
+                                                                                             "propext",
+                                                                                             "Quot.sound"
+                                                                                         ],
+                                 "NPFormal.Research.HalfAdderBounds.strict_width":  [
+                                                                                        "propext",
+                                                                                        "Quot.sound"
+                                                                                    ],
+                                 "NPFormal.Research.HalfAdderBounds.exact_count":  [
+                                                                                       "propext",
+                                                                                       "Classical.choice",
+                                                                                       "Quot.sound"
+                                                                                   ],
+                                 "NPFormal.Research.HalfAdderBounds.strict_count":  [
+                                                                                        "propext",
+                                                                                        "Classical.choice",
+                                                                                        "Quot.sound"
+                                                                                    ],
+                                 "NPFormal.Research.HalfAdderBounds.construction_counted":  [
+                                                                                                "propext"
+                                                                                            ],
+                                 "NPFormal.Research.HalfAdderBounds.strict_counted":  [
+                                                                                          "propext"
+                                                                                      ],
+                                 "NPFormal.Research.HalfAdderBounds.construction_valid":  [
+                                                                                              "propext",
+                                                                                              "Quot.sound"
+                                                                                          ],
+                                 "NPFormal.Research.HalfAdderBounds.strict_valid":  [
+                                                                                        "propext",
+                                                                                        "Quot.sound"
+                                                                                    ]
+                             },
+    "axiom_log":  "\u0027NPFormal.Research.HalfAdder.Catalogue4.mask\u0027 does not depend on any axioms\n\u0027NPFormal.Research.HalfAdder.Catalogue4.weight\u0027 does not depend on any axioms\n\u0027NPFormal.Research.HalfAdder.Catalogue4.holds\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue4.worlds\u0027 does not depend on any axioms\n\u0027NPFormal.Research.HalfAdder.Catalogue4.boundaries\u0027 does not depend on any axioms\n\u0027NPFormal.Research.HalfAdder.Catalogue4.project\u0027 does not depend on any axioms\n\u0027NPFormal.Research.HalfAdder.Catalogue4.wanted\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue4.positive\u0027 does not depend on any axioms\n\u0027NPFormal.Research.HalfAdder.Catalogue4.alias\u0027 does not depend on any axioms\n\u0027NPFormal.Research.HalfAdder.Catalogue4.literalCode\u0027 does not depend on any axioms\n\u0027NPFormal.Research.HalfAdder.Catalogue4.rowCode\u0027 does not depend on any axioms\n\u0027NPFormal.Research.HalfAdder.Catalogue4.represent\u0027 does not depend on any axioms\n\u0027NPFormal.Research.HalfAdder.Catalogue4.slice\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue4.emptyChecked\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue4.slice0\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue4.slice1\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue4.slice2\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue4.slice3\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue4.slice4\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue4.slice5\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue4.slice6\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue4.slice7\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue4.reflected\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.HalfAdder.Bounds4.m5Trace\u0027 does not depend on any axioms\n\u0027NPFormal.Research.HalfAdder.Bounds4.m5Checked\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Bounds4.l15Trace\u0027 does not depend on any axioms\n\u0027NPFormal.Research.HalfAdder.Bounds4.l15Checked\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.mask\u0027 does not depend on any axioms\n\u0027NPFormal.Research.HalfAdder.Catalogue5.weight\u0027 does not depend on any axioms\n\u0027NPFormal.Research.HalfAdder.Catalogue5.holds\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.worlds\u0027 does not depend on any axioms\n\u0027NPFormal.Research.HalfAdder.Catalogue5.boundaries\u0027 does not depend on any axioms\n\u0027NPFormal.Research.HalfAdder.Catalogue5.project\u0027 does not depend on any axioms\n\u0027NPFormal.Research.HalfAdder.Catalogue5.wanted\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.positive\u0027 does not depend on any axioms\n\u0027NPFormal.Research.HalfAdder.Catalogue5.alias\u0027 does not depend on any axioms\n\u0027NPFormal.Research.HalfAdder.Catalogue5.literalCode\u0027 does not depend on any axioms\n\u0027NPFormal.Research.HalfAdder.Catalogue5.rowCode\u0027 does not depend on any axioms\n\u0027NPFormal.Research.HalfAdder.Catalogue5.represent\u0027 does not depend on any axioms\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.emptyChecked\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice0Part0\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice0Part1\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice0Suffix1\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice0Suffix0\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice0\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice1Part0\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice1Part1\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice1Suffix1\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice1Suffix0\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice1\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice2Part0\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice2Part1\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice2Suffix1\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice2Suffix0\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice2\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice3Part0\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice3Part1\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice3Suffix1\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice3Suffix0\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice3\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice4Part0\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice4Part1\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice4Suffix1\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice4Suffix0\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice4\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice5Part0\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice5Part1\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice5Suffix1\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice5Suffix0\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice5\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice6Part0\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice6Part1\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice6Suffix1\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice6Suffix0\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice6\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice7Part0\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice7Part1\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice7Suffix1\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice7Suffix0\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice7\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice8Part0\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice8Part1\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice8Suffix1\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice8Suffix0\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice8\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice9Part0\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice9Part1\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice9Suffix1\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice9Suffix0\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.slice9\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.HalfAdder.Catalogue5.reflected\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.HalfAdder.Bounds5.m5Trace\u0027 does not depend on any axioms\n\u0027NPFormal.Research.HalfAdder.Bounds5.m5Checked\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdder.Bounds5.l15Trace\u0027 does not depend on any axioms\n\u0027NPFormal.Research.HalfAdder.Bounds5.l15Checked\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdderBounds.Valid\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdderBounds.decision_size\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027NPFormal.Research.HalfAdderBounds.strict_size\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027NPFormal.Research.HalfAdderBounds.no_helper_strict_checked\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdderBounds.no_helper_strict\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.HalfAdderBounds.strict_helper_lower\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.HalfAdderBounds.decision_pareto\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027NPFormal.Research.HalfAdderBounds.strict_pareto\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027NPFormal.Research.HalfAdderBounds.sourceA\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdderBounds.sourceB\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdderBounds.construction\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdderBounds.strictConstruction\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdderBounds.program\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.HalfAdderBounds.rawWitnesses\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.HalfAdderBounds.ordinaryWitnesses\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.HalfAdderBounds.strictWitnesses\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027NPFormal.Research.HalfAdderBounds.construction_parameters\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.HalfAdderBounds.construction_width\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.HalfAdderBounds.strict_parameters\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.HalfAdderBounds.strict_width\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.HalfAdderBounds.exact_count\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027NPFormal.Research.HalfAdderBounds.strict_count\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027NPFormal.Research.HalfAdderBounds.construction_counted\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdderBounds.strict_counted\u0027 depends on axioms: [propext]\n\u0027NPFormal.Research.HalfAdderBounds.construction_valid\u0027 depends on axioms: [propext, Quot.sound]\n\u0027NPFormal.Research.HalfAdderBounds.strict_valid\u0027 depends on axioms: [propext, Quot.sound]\n",
+    "build_log":  "",
+    "modules_compiled":  46,
+    "certificates_replayed":  4,
+    "exact_vector":  [
+                         4,
+                         6,
+                         16
+                     ],
+    "strict_vector":  [
+                          5,
+                          6,
+                          16
+                      ],
+    "strict_reference_dominated":  true,
+    "memory":  {
+                   "kind":  "Windows Job Object commit limit",
+                   "hard_bytes":  1000000000
+               },
+    "peak_job_commit_bytes":  972267520,
+    "elapsed_seconds":  77.99585860001389,
+    "temporary_module_tree_removed":  true,
+    "archived":  true,
+    "current_production_dependency":  false,
+    "archival_note":  "Historical successful standalone audit. Sources and certificates were promoted, extended and independently checked in the canonical NPFormal library. Duplicate staging files were removed after their hashes were verified; original evidence and conclusions are retained here. This receipt adds no separate production coverage.",
+    "superseded_by":  "np/formal/verification.json",
+    "historical_source_hashes":  {
+                                     "np/research/arithmetic_frontend/FreshBlocks.lean":  "9c8f332123a767a09390f2e61d55cfe21b388ff76a3633d5616c5964a85925a2",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue4/Data.lean":  "f027e65548aac2333db76838aaa0dae1dc1350e24b6afb3e5beaa152dc6c2795",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue4/Slice0.lean":  "b7fc7ce0f12cc636d58522d040b47ff3136e509128c770ad025d026ea993127c",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue4/Slice1.lean":  "3d0e9f26c61c05a407faf7dc1b50fb20637675bb179f015cda7b372df5bf78d1",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue4/Slice2.lean":  "a43b860415e202a16f27902fc9e4ba601e1b711e2ebc0e8c468dd69dcc6d0b33",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue4/Slice3.lean":  "6561372c298a6062535e0a1b79addd7ddd41848c017633b0e7afd9fc04fab495",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue4/Slice4.lean":  "1a04b0b6f7cd804bb219aa711adac5438359d4e1fe32b8f4c0ab29c38929740b",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue4/Slice5.lean":  "b98d262df6f85882133989ff8a76dded7eece749222672e82c8d4ce8501f1b37",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue4/Slice6.lean":  "e04cdf5b2b4289aa76e1af83a68fb5d430598456fa8b196703814e9e8ea88533",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue4/Slice7.lean":  "a5a735c8d2b4095dc6bba9f21f650ef5a9e011e447e1004beebd125194f63a01",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue4.lean":  "284aa5159f7caeadfb0ac3813364d1bbbc5191a54fed14e54ebc9318dc9ec9fc",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Bounds4.lean":  "7cddb675d00d3af33ffa01daba70fbc5912e0dc6fc3ac4d8cc795e598f53143e",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Data.lean":  "74e2bfff8a169eec605c8a642f4222328c985577870197907dc3c923a6618355",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice0Part0.lean":  "795dc4f81b6bf3533e29e6b6fb88bb0dcfb76a99427f0fd4dcd346384f8064db",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice0Part1.lean":  "a33cd6bb85461b940ca6519e3cd83f5b54e93f65c0d05c99a39e98eb005bc362",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice0.lean":  "c0a79aa8a3710c11bcd6d15cc60d2bfc1bc5ccbe7d16abc12e70178e8ce146d4",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice1Part0.lean":  "e6511912aa971c301ecc0c227dc67be94869e0d7b692862cb28edc421f3ff5c7",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice1Part1.lean":  "935faff8b8984671b9b158dda2aff53ccf1458d6889b656b8357bac367a057eb",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice1.lean":  "25ae689192d0639819f564ec9bffd1dd28c93a2fc9d1e77deea3026db6b5906d",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice2Part0.lean":  "b6777e45d34d37d6c0a87b5304d91eb59687aefa893d4af05bbf6ebdbc2b650b",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice2Part1.lean":  "7b916bc32609a5025e75233a26ace1c630ea611d13d4bd7a913a62f623954e97",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice2.lean":  "884b52ea4d67ee56237aa45e66b9b317482529d500126694dae79e0590badb57",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice3Part0.lean":  "05f60081f3a14a6970b63c7859136fb9e4ca785ead72d4b6e10176baa2b5fcb3",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice3Part1.lean":  "ca19f38a3576ec67270cbaa5e007590feb9f8bbadd82c7b89301efb70c16e88b",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice3.lean":  "419b22f004ffba0b923fc9c3d06b339db8a1b87f0ce5e7c195b02cccdd9bbebd",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice4Part0.lean":  "4684e68373cdfdebadfd49bfdf803f3b83326e92b9d0995e689dc6120532050c",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice4Part1.lean":  "ac532727f39d7e0229ea4abde6ec37bad724ce6645be5ac565300346ac610fca",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice4.lean":  "80523ff75d2d77589d76985d20df7800d565f412491dd5b84766833666ae0b80",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice5Part0.lean":  "47db6ba92f1b5c56203ad9fb643b272649b5e905457c4467c764f3abe753c9c4",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice5Part1.lean":  "839a72ffbbef966d4f849528de798bd7bbdd2819d1949f6720f984f796891ca2",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice5.lean":  "8f892e4c9515be9c2b1ebef899d037ba6fa3b44fb8d6506917608a81a5533390",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice6Part0.lean":  "c6cc964de8206410a908bb198db57c4caf7ed045d4f123b27b8ff950a8017b8d",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice6Part1.lean":  "5caaa1c773f642d89eb33b80d865e989bc79b7838ba460befcfc7267e62f34e1",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice6.lean":  "b62ae8420024c73235c49b9c5a034b5d9bd150b906d296a85d0d4ab2152a813e",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice7Part0.lean":  "8db247707a5693b56bcc21911be771d421d35da19e911978305cfdfb519c0d49",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice7Part1.lean":  "a8e267574a9cda7f9644119c565f6af29e05a56c77c415ea054bdcb8ffb69d5f",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice7.lean":  "81f8affbdb343ee806ccfbbc55f75e027317ed5267a0ff4a3e9ae9789bad299e",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice8Part0.lean":  "2e6c50d776ee90fb2fe5654c700e4019457fc32a65f140708c8d78aaf2c331f0",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice8Part1.lean":  "fa0588ab05c1fe212349fa84ec72016da634d72491ea789fd6688457b10a04ff",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice8.lean":  "caecb62023ab888ea2cc599730643d3f4bdec024b287ba38dc8bf39730cbe220",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice9Part0.lean":  "a85574a06f1b76955ea815849c2d1dbd01015e6917e792a8d1ffd96dfca2f661",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice9Part1.lean":  "56c1214a1aa2e03124498d133a0416f3c9d948d37bbc8acc8f0b8b9e53f333c2",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice9.lean":  "7a2912c137dda6e97c2cff3c7a8e4237c88d90ce0a81e0f56ffeef43c9b0abfd",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5.lean":  "4807afee98d017cd8d8474cf29c9bb249722812059098258e7998aa15f5b6238",
+                                     "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Bounds5.lean":  "a93f70b89ff4b4a72b04ab3ffee2b9b7d6ff6a049640428cf5202d048de064b2",
+                                     "np/research/arithmetic_frontend/half_adder/HalfAdderBounds.lean":  "0ef7bd92fb80f4beb2c224e95f00801869563dce60ee7110c2d153be246e7204",
+                                     "np/research/arithmetic_frontend/verify_half_bounds.py":  "88d15d6259dd767ae7fbd56427b192b858898374011b7d2bb69107a53f794cab",
+                                     "np/research/arithmetic_frontend/export_half_bounds.py":  "401aded3fac0543d715bad86b3af8a2a5ee4baad100299a69391ccd6f63a9ba4",
+                                     "np/research/arithmetic_frontend/catalogue_export.py":  "03e721049bf2958fd05e2b64898ffaeebfcc36240f6b37784cae26323af656c3",
+                                     "np/research/arithmetic_frontend/half_adder/manifest.json":  "49cd16948723fdc7d968610296faf93e6c09a43ab45c9990bc38cff01d1f7d47",
+                                     "np/formal/verification.json":  "4d4e008c9aa5deada09f37c78e21719c7793dc03208689ea79a0b22ff17e19e2",
+                                     "np/research/arithmetic_frontend/half_adder/certificates/m5-n4.json":  "c5310fe1187d6eaeb7c968e2c0543dd62722ca2d4b97f39a593c6adf53f12c36",
+                                     "np/research/arithmetic_frontend/half_adder/certificates/l15-n4.json":  "c0fda7047d0842f9a75b778a050a87d8095af70768be91efbabf7e9a2b0064c9",
+                                     "np/research/arithmetic_frontend/half_adder/certificates/m5-n5.json":  "741e6c4c2f886a026146f707d2a3345175a95f91ccb40459f8c42652a3acc611",
+                                     "np/research/arithmetic_frontend/half_adder/certificates/l15-n5.json":  "d01640a4e9f47b2c23023c2739bb21653f646446b9294018704bf7d3bf075ff4"
+                                 },
+    "source_files_removed":  [
+                                 "np/research/arithmetic_frontend/FreshBlocks.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue4/Data.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue4/Slice0.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue4/Slice1.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue4/Slice2.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue4/Slice3.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue4/Slice4.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue4/Slice5.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue4/Slice6.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue4/Slice7.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue4.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Bounds4.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Data.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice0Part0.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice0Part1.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice0.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice1Part0.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice1Part1.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice1.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice2Part0.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice2Part1.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice2.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice3Part0.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice3Part1.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice3.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice4Part0.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice4Part1.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice4.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice5Part0.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice5Part1.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice5.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice6Part0.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice6Part1.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice6.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice7Part0.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice7Part1.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice7.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice8Part0.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice8Part1.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice8.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice9Part0.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice9Part1.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5/Slice9.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Catalogue5.lean",
+                                 "np/research/arithmetic_frontend/half_adder/generated/NPFormal/Research/HalfAdder/Bounds5.lean",
+                                 "np/research/arithmetic_frontend/half_adder/HalfAdderBounds.lean",
+                                 "np/research/arithmetic_frontend/verify_half_bounds.py",
+                                 "np/research/arithmetic_frontend/export_half_bounds.py",
+                                 "np/research/arithmetic_frontend/catalogue_export.py",
+                                 "np/research/arithmetic_frontend/half_adder/manifest.json",
+                                 "np/research/arithmetic_frontend/half_adder/certificates/m5-n4.json",
+                                 "np/research/arithmetic_frontend/half_adder/certificates/l15-n4.json",
+                                 "np/research/arithmetic_frontend/half_adder/certificates/m5-n5.json",
+                                 "np/research/arithmetic_frontend/half_adder/certificates/l15-n5.json"
+                             ]
+}

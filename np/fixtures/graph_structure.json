@@ -1,0 +1,2464 @@
+{
+  "schema_version": 1,
+  "family": "clique-partitions-and-long-walks",
+  "cases": [
+    {
+      "id": "vertex-clique-partition/nontrivial",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 2
+        }
+      },
+      "expected_count": 4,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "multiple-block-counts"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "vertex-clique-partition/positive-minimal",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 0
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "empty-partition"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "vertex-clique-partition/negative-minimal",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": -1
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "negative-bound"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "vertex-clique-partition/triangle-bound-0",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 0
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "complete-graph",
+        "bound"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "vertex-clique-partition/triangle-bound-1",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 1
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "complete-graph",
+        "bound"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "vertex-clique-partition/triangle-bound-3",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 3
+        }
+      },
+      "expected_count": 5,
+      "roles": [],
+      "categories": [
+        "complete-graph",
+        "bound"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "vertex-clique-partition/triangle-bound-4",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 4
+        }
+      },
+      "expected_count": 5,
+      "roles": [],
+      "categories": [
+        "complete-graph",
+        "bound"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "vertex-clique-partition/four-clique-two-blocks",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 2
+        }
+      },
+      "expected_count": 8,
+      "roles": [],
+      "categories": [
+        "stirling"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "vertex-clique-partition/four-clique-three-blocks",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 3
+        }
+      },
+      "expected_count": 14,
+      "roles": [],
+      "categories": [
+        "stirling"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "vertex-clique-partition/four-clique-all-blocks",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 4
+        }
+      },
+      "expected_count": 15,
+      "roles": [],
+      "categories": [
+        "bell"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "vertex-clique-partition/too-few-singletons",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 2
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "edgeless",
+        "impossible-bound"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "vertex-clique-partition/forced-singletons",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 3
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "edgeless",
+        "unique"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "vertex-clique-partition/huge-bound-same-partition",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 170141183460469231731687303715884105728
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "integer-width",
+        "no-padding-multiplicity"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "vertex-clique-partition/huge-negative-bound",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": -170141183460469231731687303715884105728
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "integer-width"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "vertex-clique-partition/three-path-two-blocks",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 2
+        }
+      },
+      "expected_count": 2,
+      "roles": [],
+      "categories": [
+        "path"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "vertex-clique-partition/three-path-all-blocks",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 3
+        }
+      },
+      "expected_count": 3,
+      "roles": [],
+      "categories": [
+        "path"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "vertex-clique-partition/four-cycle-2",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 2
+        }
+      },
+      "expected_count": 2,
+      "roles": [],
+      "categories": [
+        "cycle",
+        "matching-blocks"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "vertex-clique-partition/four-cycle-3",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 3
+        }
+      },
+      "expected_count": 6,
+      "roles": [],
+      "categories": [
+        "cycle",
+        "matching-blocks"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "vertex-clique-partition/four-cycle-4",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 4
+        }
+      },
+      "expected_count": 7,
+      "roles": [],
+      "categories": [
+        "cycle",
+        "matching-blocks"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "vertex-clique-partition/five-cycle-2",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 5,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 2
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "cycle",
+        "matching-blocks"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "vertex-clique-partition/five-cycle-3",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 5,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 3
+        }
+      },
+      "expected_count": 5,
+      "roles": [],
+      "categories": [
+        "cycle",
+        "matching-blocks"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "vertex-clique-partition/five-cycle-4",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 5,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 4
+        }
+      },
+      "expected_count": 10,
+      "roles": [],
+      "categories": [
+        "cycle",
+        "matching-blocks"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "vertex-clique-partition/five-cycle-5",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 5,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 5
+        }
+      },
+      "expected_count": 11,
+      "roles": [],
+      "categories": [
+        "cycle",
+        "matching-blocks"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "vertex-clique-partition/two-components-2",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 2
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "component-product"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "vertex-clique-partition/two-components-3",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 3
+        }
+      },
+      "expected_count": 3,
+      "roles": [],
+      "categories": [
+        "component-product"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "vertex-clique-partition/two-components-4",
+      "problem": "vertex-clique-partition",
+      "instance": {
+        "model": "CliquePartition",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 4
+        }
+      },
+      "expected_count": 4,
+      "roles": [],
+      "categories": [
+        "component-product"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-path/nontrivial",
+      "problem": "longest-path",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 2,
+          "kind": "longest-path"
+        }
+      },
+      "expected_count": 3,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "multiple-lengths"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-path/positive-minimal",
+      "problem": "longest-path",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 1,
+          "kind": "longest-path"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "minimum-valid-order"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-path/negative-minimal",
+      "problem": "longest-path",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 0,
+          "kind": "longest-path"
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "empty-no-witness"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-path/huge-negative-threshold",
+      "problem": "longest-path",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": -170141183460469231731687303715884105728,
+          "kind": "longest-path"
+        }
+      },
+      "expected_count": 6,
+      "roles": [],
+      "categories": [
+        "signed-bound",
+        "minimum-structural-length"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-path/huge-impossible-threshold",
+      "problem": "longest-path",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 170141183460469231731687303715884105728,
+          "kind": "longest-path"
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "integer-width",
+        "impossible-bound"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-cycle/nontrivial",
+      "problem": "longest-cycle",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 3,
+          "kind": "longest-cycle"
+        }
+      },
+      "expected_count": 7,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "multiple-lengths"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-cycle/positive-minimal",
+      "problem": "longest-cycle",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 3,
+          "kind": "longest-cycle"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "minimum-valid-order"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-cycle/negative-minimal",
+      "problem": "longest-cycle",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 0,
+          "kind": "longest-cycle"
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "empty-no-witness"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-cycle/huge-negative-threshold",
+      "problem": "longest-cycle",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": -170141183460469231731687303715884105728,
+          "kind": "longest-cycle"
+        }
+      },
+      "expected_count": 7,
+      "roles": [],
+      "categories": [
+        "signed-bound",
+        "minimum-structural-length"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-cycle/huge-impossible-threshold",
+      "problem": "longest-cycle",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 170141183460469231731687303715884105728,
+          "kind": "longest-cycle"
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "integer-width",
+        "impossible-bound"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-path/line-three-0",
+      "problem": "longest-path",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 0,
+          "kind": "longest-path"
+        }
+      },
+      "expected_count": 6,
+      "roles": [],
+      "categories": [
+        "canonical",
+        "boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-path/line-three-1",
+      "problem": "longest-path",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 1,
+          "kind": "longest-path"
+        }
+      },
+      "expected_count": 6,
+      "roles": [],
+      "categories": [
+        "canonical",
+        "boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-path/line-three-3",
+      "problem": "longest-path",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 3,
+          "kind": "longest-path"
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "canonical",
+        "boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-path/line-three-4",
+      "problem": "longest-path",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 4,
+          "kind": "longest-path"
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "canonical",
+        "boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-path/four-clique-1",
+      "problem": "longest-path",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 1,
+          "kind": "longest-path"
+        }
+      },
+      "expected_count": 34,
+      "roles": [],
+      "categories": [
+        "canonical",
+        "boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-path/four-clique-2",
+      "problem": "longest-path",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 2,
+          "kind": "longest-path"
+        }
+      },
+      "expected_count": 30,
+      "roles": [],
+      "categories": [
+        "canonical",
+        "boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-path/four-clique-3",
+      "problem": "longest-path",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 3,
+          "kind": "longest-path"
+        }
+      },
+      "expected_count": 24,
+      "roles": [],
+      "categories": [
+        "canonical",
+        "boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-path/four-clique-4",
+      "problem": "longest-path",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 4,
+          "kind": "longest-path"
+        }
+      },
+      "expected_count": 12,
+      "roles": [],
+      "categories": [
+        "canonical",
+        "boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-path/four-cycle-1",
+      "problem": "longest-path",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 1,
+          "kind": "longest-path"
+        }
+      },
+      "expected_count": 16,
+      "roles": [],
+      "categories": [
+        "canonical",
+        "boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-path/four-cycle-3",
+      "problem": "longest-path",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 3,
+          "kind": "longest-path"
+        }
+      },
+      "expected_count": 8,
+      "roles": [],
+      "categories": [
+        "canonical",
+        "boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-path/four-cycle-4",
+      "problem": "longest-path",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 4,
+          "kind": "longest-path"
+        }
+      },
+      "expected_count": 4,
+      "roles": [],
+      "categories": [
+        "canonical",
+        "boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-cycle/four-cycle-0",
+      "problem": "longest-cycle",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 0,
+          "kind": "longest-cycle"
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "canonical",
+        "boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-cycle/four-cycle-3",
+      "problem": "longest-cycle",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 3,
+          "kind": "longest-cycle"
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "canonical",
+        "boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-cycle/four-cycle-4",
+      "problem": "longest-cycle",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 4,
+          "kind": "longest-cycle"
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "canonical",
+        "boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-cycle/four-cycle-5",
+      "problem": "longest-cycle",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 5,
+          "kind": "longest-cycle"
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "canonical",
+        "boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-cycle/five-cycle-3",
+      "problem": "longest-cycle",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 5,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 3,
+          "kind": "longest-cycle"
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "canonical",
+        "boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-cycle/five-cycle-5",
+      "problem": "longest-cycle",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 5,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 5,
+          "kind": "longest-cycle"
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "canonical",
+        "boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-cycle/five-cycle-6",
+      "problem": "longest-cycle",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 5,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 6,
+          "kind": "longest-cycle"
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "canonical",
+        "boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-cycle/four-clique-4",
+      "problem": "longest-cycle",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 4,
+          "kind": "longest-cycle"
+        }
+      },
+      "expected_count": 3,
+      "roles": [],
+      "categories": [
+        "canonical",
+        "boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "longest-cycle/four-clique-5",
+      "problem": "longest-cycle",
+      "instance": {
+        "model": "LongestWalk",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 5,
+          "kind": "longest-cycle"
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "canonical",
+        "boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived canonical partition/path/cycle counts checked against independent restricted-label or permutation oracles. No external exercise prose copied."
+      }
+    },
+    {
+      "id": "sat/free-three-for-partitions",
+      "problem": "sat",
+      "instance": {
+        "model": "CNF",
+        "fields": {
+          "nvars": 3,
+          "clauses": [],
+          "width_bound": null
+        }
+      },
+      "expected_count": 8,
+      "roles": [],
+      "categories": [
+        "free-variables",
+        "matching-partitions"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Three independent Boolean choices; all eight full assignments."
+      }
+    },
+    {
+      "id": "3sat/free-three-for-partitions",
+      "problem": "3sat",
+      "instance": {
+        "model": "CNF",
+        "fields": {
+          "nvars": 3,
+          "clauses": [],
+          "width_bound": null
+        }
+      },
+      "expected_count": 8,
+      "roles": [],
+      "categories": [
+        "free-variables",
+        "matching-partitions"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Three independent Boolean choices; all eight full assignments."
+      }
+    }
+  ]
+}

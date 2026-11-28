@@ -1,0 +1,5938 @@
+{
+  "schema_version": 1,
+  "scope": "Boolean gate projection/reference interfaces, not whole NP reductions.",
+  "profiles": [
+    {
+      "id": "or/exact-one/h0/decision",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 0,
+      "contract": "decision",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boolean_representation_infeasible_v1",
+      "path": "results/optimality/boolean/or/exact-one/h0/decision.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/exact-one/h0/exact",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 0,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boolean_infeasibility_lift_v1",
+      "path": "results/optimality/boolean/or/exact-one/h0/exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/exact-one/h1/decision",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 1,
+      "contract": "decision",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boolean_representation_infeasible_v1",
+      "path": "results/optimality/boolean/or/exact-one/h1/decision.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/exact-one/h1/exact",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 1,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boolean_infeasibility_lift_v1",
+      "path": "results/optimality/boolean/or/exact-one/h1/exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/exact-one/h1/uniform-2",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 1,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "infeasible",
+      "proof_kind": "boolean_infeasibility_lift_v1",
+      "path": "results/optimality/boolean/or/exact-one/h1/uniform-2.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/exact-one/h2/decision",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 2,
+      "contract": "decision",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boolean_representation_infeasible_v1",
+      "path": "results/optimality/boolean/or/exact-one/h2/decision.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/exact-one/h2/exact",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 2,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boolean_infeasibility_lift_v1",
+      "path": "results/optimality/boolean/or/exact-one/h2/exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/exact-one/h2/uniform-2",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 2,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "infeasible",
+      "proof_kind": "boolean_infeasibility_lift_v1",
+      "path": "results/optimality/boolean/or/exact-one/h2/uniform-2.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/exact-one/h2/uniform-3",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 2,
+      "contract": "uniform",
+      "factor": 3,
+      "status": "infeasible",
+      "proof_kind": "boolean_infeasibility_lift_v1",
+      "path": "results/optimality/boolean/or/exact-one/h2/uniform-3.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/exact-one/h2/uniform-4",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 2,
+      "contract": "uniform",
+      "factor": 4,
+      "status": "infeasible",
+      "proof_kind": "boolean_infeasibility_lift_v1",
+      "path": "results/optimality/boolean/or/exact-one/h2/uniform-4.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/exact-one/h3/decision",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "decision",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "witness_columns_minimum_v1",
+      "path": "results/optimality/boolean/or/exact-one/h3/decision.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 4,
+      "observed_counting": "exact",
+      "observed_factor": 1,
+      "strict_count_increase": false,
+      "physical_gadget_sha256": "91c634ca95037b65efcf8b728d37db6534c7880ad4222aca32cbc0de44054fd8",
+      "sign_structure": {
+        "negative_variables": 1,
+        "negative_occurrences": 2
+      },
+      "positive_image": {
+        "variables": 9,
+        "clauses": 5,
+        "literals": 15
+      },
+      "positive_image_scope": "Exact size of existing complement-wire conversion; no positive-only optimum claim."
+    },
+    {
+      "id": "or/exact-one/h3/exact",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "exact",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "boolean_contract_lift_v1",
+      "path": "results/optimality/boolean/or/exact-one/h3/exact.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 4,
+      "observed_counting": "exact",
+      "observed_factor": 1,
+      "strict_count_increase": false,
+      "physical_gadget_sha256": "91c634ca95037b65efcf8b728d37db6534c7880ad4222aca32cbc0de44054fd8",
+      "sign_structure": {
+        "negative_variables": 1,
+        "negative_occurrences": 2
+      },
+      "positive_image": {
+        "variables": 9,
+        "clauses": 5,
+        "literals": 15
+      },
+      "positive_image_scope": "Exact size of existing complement-wire conversion; no positive-only optimum claim."
+    },
+    {
+      "id": "or/exact-one/h3/uniform-2",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "infeasible",
+      "proof_kind": "boolean_representation_infeasible_v1",
+      "path": "results/optimality/boolean/or/exact-one/h3/uniform-2.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/exact-one/h3/uniform-3",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 3,
+      "status": "infeasible",
+      "proof_kind": "boolean_representation_infeasible_v1",
+      "path": "results/optimality/boolean/or/exact-one/h3/uniform-3.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/exact-one/h3/uniform-4",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 4,
+      "status": "infeasible",
+      "proof_kind": "boolean_representation_infeasible_v1",
+      "path": "results/optimality/boolean/or/exact-one/h3/uniform-4.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/exact-one/h3/uniform-5",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 5,
+      "status": "infeasible",
+      "proof_kind": "boolean_representation_infeasible_v1",
+      "path": "results/optimality/boolean/or/exact-one/h3/uniform-5.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/exact-one/h3/uniform-6",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 6,
+      "status": "infeasible",
+      "proof_kind": "boolean_representation_infeasible_v1",
+      "path": "results/optimality/boolean/or/exact-one/h3/uniform-6.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/exact-one/h3/uniform-7",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 7,
+      "status": "infeasible",
+      "proof_kind": "boolean_representation_infeasible_v1",
+      "path": "results/optimality/boolean/or/exact-one/h3/uniform-7.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/exact-one/h3/uniform-8",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 8,
+      "status": "infeasible",
+      "proof_kind": "boolean_representation_infeasible_v1",
+      "path": "results/optimality/boolean/or/exact-one/h3/uniform-8.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/exact-one/h4/uniform-2",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 4,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "minimum",
+      "proof_kind": "unbounded_specialization_v1",
+      "path": "results/optimality/boolean/or/exact-one/h4/uniform-2.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 7,
+        "auxiliary": 4,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 8,
+      "observed_counting": "uniform",
+      "observed_factor": 2,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "63fbb5f53f3e6addba9eda7819b567859081e1d4b983514aa2a346bd0114b35d",
+      "sign_structure": {
+        "negative_variables": 1,
+        "negative_occurrences": 2
+      },
+      "positive_image": {
+        "variables": 10,
+        "clauses": 5,
+        "literals": 15
+      },
+      "positive_image_scope": "Exact size of existing complement-wire conversion; no positive-only optimum claim.",
+      "same_source_exact_comparator": "or/exact-one/h3/exact"
+    },
+    {
+      "id": "xor/exact-one/h0/decision",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 0,
+      "contract": "decision",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boolean_representation_infeasible_v1",
+      "path": "results/optimality/boolean/xor/exact-one/h0/decision.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/exact-one/h0/exact",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 0,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boolean_infeasibility_lift_v1",
+      "path": "results/optimality/boolean/xor/exact-one/h0/exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/exact-one/h1/decision",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 1,
+      "contract": "decision",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boolean_representation_infeasible_v1",
+      "path": "results/optimality/boolean/xor/exact-one/h1/decision.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/exact-one/h1/exact",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 1,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boolean_infeasibility_lift_v1",
+      "path": "results/optimality/boolean/xor/exact-one/h1/exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/exact-one/h1/uniform-2",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 1,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "infeasible",
+      "proof_kind": "boolean_infeasibility_lift_v1",
+      "path": "results/optimality/boolean/xor/exact-one/h1/uniform-2.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/exact-one/h2/decision",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 2,
+      "contract": "decision",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boolean_representation_infeasible_v1",
+      "path": "results/optimality/boolean/xor/exact-one/h2/decision.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/exact-one/h2/exact",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 2,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boolean_infeasibility_lift_v1",
+      "path": "results/optimality/boolean/xor/exact-one/h2/exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/exact-one/h2/uniform-2",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 2,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "infeasible",
+      "proof_kind": "boolean_infeasibility_lift_v1",
+      "path": "results/optimality/boolean/xor/exact-one/h2/uniform-2.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/exact-one/h2/uniform-3",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 2,
+      "contract": "uniform",
+      "factor": 3,
+      "status": "infeasible",
+      "proof_kind": "boolean_infeasibility_lift_v1",
+      "path": "results/optimality/boolean/xor/exact-one/h2/uniform-3.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/exact-one/h2/uniform-4",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 2,
+      "contract": "uniform",
+      "factor": 4,
+      "status": "infeasible",
+      "proof_kind": "boolean_infeasibility_lift_v1",
+      "path": "results/optimality/boolean/xor/exact-one/h2/uniform-4.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/exact-one/h3/decision",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "decision",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "witness_columns_minimum_v1",
+      "path": "results/optimality/boolean/xor/exact-one/h3/decision.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 4,
+      "observed_counting": "exact",
+      "observed_factor": 1,
+      "strict_count_increase": false,
+      "physical_gadget_sha256": "c815b672d449ab9d3d3996cb11c7bbb338c3027936ad08ff7a20d48023779819",
+      "sign_structure": {
+        "negative_variables": 1,
+        "negative_occurrences": 1
+      },
+      "positive_image": {
+        "variables": 9,
+        "clauses": 5,
+        "literals": 15
+      },
+      "positive_image_scope": "Exact size of existing complement-wire conversion; no positive-only optimum claim."
+    },
+    {
+      "id": "xor/exact-one/h3/exact",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "exact",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "boolean_contract_lift_v1",
+      "path": "results/optimality/boolean/xor/exact-one/h3/exact.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 4,
+      "observed_counting": "exact",
+      "observed_factor": 1,
+      "strict_count_increase": false,
+      "physical_gadget_sha256": "c815b672d449ab9d3d3996cb11c7bbb338c3027936ad08ff7a20d48023779819",
+      "sign_structure": {
+        "negative_variables": 1,
+        "negative_occurrences": 1
+      },
+      "positive_image": {
+        "variables": 9,
+        "clauses": 5,
+        "literals": 15
+      },
+      "positive_image_scope": "Exact size of existing complement-wire conversion; no positive-only optimum claim."
+    },
+    {
+      "id": "xor/exact-one/h3/uniform-2",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "infeasible",
+      "proof_kind": "boolean_representation_infeasible_v1",
+      "path": "results/optimality/boolean/xor/exact-one/h3/uniform-2.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/exact-one/h3/uniform-3",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 3,
+      "status": "infeasible",
+      "proof_kind": "boolean_representation_infeasible_v1",
+      "path": "results/optimality/boolean/xor/exact-one/h3/uniform-3.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/exact-one/h3/uniform-4",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 4,
+      "status": "infeasible",
+      "proof_kind": "boolean_representation_infeasible_v1",
+      "path": "results/optimality/boolean/xor/exact-one/h3/uniform-4.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/exact-one/h3/uniform-5",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 5,
+      "status": "infeasible",
+      "proof_kind": "boolean_representation_infeasible_v1",
+      "path": "results/optimality/boolean/xor/exact-one/h3/uniform-5.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/exact-one/h3/uniform-6",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 6,
+      "status": "infeasible",
+      "proof_kind": "boolean_representation_infeasible_v1",
+      "path": "results/optimality/boolean/xor/exact-one/h3/uniform-6.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/exact-one/h3/uniform-7",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 7,
+      "status": "infeasible",
+      "proof_kind": "boolean_representation_infeasible_v1",
+      "path": "results/optimality/boolean/xor/exact-one/h3/uniform-7.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/exact-one/h3/uniform-8",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 8,
+      "status": "infeasible",
+      "proof_kind": "boolean_representation_infeasible_v1",
+      "path": "results/optimality/boolean/xor/exact-one/h3/uniform-8.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/exact-one/h4/uniform-2",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 4,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "minimum",
+      "proof_kind": "unbounded_specialization_v1",
+      "path": "results/optimality/boolean/xor/exact-one/h4/uniform-2.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 7,
+        "auxiliary": 4,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 8,
+      "observed_counting": "uniform",
+      "observed_factor": 2,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "39dc9d317a88608abc3381ea599ef55b847184a706926d88f807640f4b658f53",
+      "sign_structure": {
+        "negative_variables": 1,
+        "negative_occurrences": 1
+      },
+      "positive_image": {
+        "variables": 10,
+        "clauses": 5,
+        "literals": 15
+      },
+      "positive_image_scope": "Exact size of existing complement-wire conversion; no positive-only optimum claim.",
+      "same_source_exact_comparator": "xor/exact-one/h3/exact"
+    },
+    {
+      "id": "or/nae/h1/anchored-decision",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 1,
+      "contract": "decision",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "unbounded_specialization_v1",
+      "path": "results/optimality/boolean/or/nae/h1/anchored-decision.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 4,
+        "auxiliary": 1,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 4,
+      "observed_counting": "exact",
+      "observed_factor": 1,
+      "strict_count_increase": false,
+      "physical_gadget_sha256": "b6243ddb2fb8c14a20e6abb6ce9fbf1c3e9d9492e0058fe268ea55a0f8af15aa",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 3
+      }
+    },
+    {
+      "id": "or/nae/h1/anchored-exact",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 1,
+      "contract": "exact",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "boolean_contract_lift_v1",
+      "path": "results/optimality/boolean/or/nae/h1/anchored-exact.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 4,
+        "auxiliary": 1,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 4,
+      "observed_counting": "exact",
+      "observed_factor": 1,
+      "strict_count_increase": false,
+      "physical_gadget_sha256": "b6243ddb2fb8c14a20e6abb6ce9fbf1c3e9d9492e0058fe268ea55a0f8af15aa",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 3
+      }
+    },
+    {
+      "id": "or/nae/h1/raw-decision",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 1,
+      "contract": "decision",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "nae_reference_lift_v1",
+      "path": "results/optimality/boolean/or/nae/h1/raw-decision.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 4,
+        "auxiliary": 1,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 8,
+      "observed_counting": "uniform",
+      "observed_factor": 2,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "b6243ddb2fb8c14a20e6abb6ce9fbf1c3e9d9492e0058fe268ea55a0f8af15aa",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 3
+      },
+      "same_source_exact_comparator": "or/exact-one/h3/exact"
+    },
+    {
+      "id": "or/nae/h1/raw-uniform-1",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 1,
+      "contract": "uniform",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/or/nae/h1/raw-uniform-1.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/nae/h1/raw-uniform-2",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 1,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "minimum",
+      "proof_kind": "nae_reference_lift_v1",
+      "path": "results/optimality/boolean/or/nae/h1/raw-uniform-2.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 4,
+        "auxiliary": 1,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 8,
+      "observed_counting": "uniform",
+      "observed_factor": 2,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "b6243ddb2fb8c14a20e6abb6ce9fbf1c3e9d9492e0058fe268ea55a0f8af15aa",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 3
+      },
+      "same_source_exact_comparator": "or/exact-one/h3/exact"
+    },
+    {
+      "id": "or/nae/h1/raw-exact",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 1,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/or/nae/h1/raw-exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/nae/h2/anchored-decision",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 2,
+      "contract": "decision",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "unbounded_specialization_v1",
+      "path": "results/optimality/boolean/or/nae/h2/anchored-decision.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 5,
+        "auxiliary": 2,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 8,
+      "observed_counting": "uniform",
+      "observed_factor": 2,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "34b96342d55ccaff3231c03672fe1262076dc97e1ad85a848dcd20a4cf6ff637",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 3
+      },
+      "same_source_exact_comparator": "or/exact-one/h3/exact"
+    },
+    {
+      "id": "or/nae/h2/anchored-exact",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 2,
+      "contract": "exact",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "boolean_constraint_cover_minimum_v1",
+      "path": "results/optimality/boolean/or/nae/h2/anchored-exact.json",
+      "unbounded_helper_constraint_minimum": false,
+      "size": {
+        "variables": 5,
+        "auxiliary": 2,
+        "clauses": 4,
+        "literals": 12,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 4,
+      "observed_counting": "exact",
+      "observed_factor": 1,
+      "strict_count_increase": false,
+      "physical_gadget_sha256": "6352914c22832b52b4aa90c9a4dff35710cef8bd937279700f06b9b9cb539ca3",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 6
+      }
+    },
+    {
+      "id": "or/nae/h2/anchored-uniform-2",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 2,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "minimum",
+      "proof_kind": "boolean_contract_lift_v1",
+      "path": "results/optimality/boolean/or/nae/h2/anchored-uniform-2.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 5,
+        "auxiliary": 2,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 8,
+      "observed_counting": "uniform",
+      "observed_factor": 2,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "34b96342d55ccaff3231c03672fe1262076dc97e1ad85a848dcd20a4cf6ff637",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 3
+      },
+      "same_source_exact_comparator": "or/exact-one/h3/exact"
+    },
+    {
+      "id": "or/nae/h2/raw-decision",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 2,
+      "contract": "decision",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "nae_reference_lift_v1",
+      "path": "results/optimality/boolean/or/nae/h2/raw-decision.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 5,
+        "auxiliary": 2,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 16,
+      "observed_counting": "uniform",
+      "observed_factor": 4,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "34b96342d55ccaff3231c03672fe1262076dc97e1ad85a848dcd20a4cf6ff637",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 3
+      },
+      "same_source_exact_comparator": "or/exact-one/h3/exact"
+    },
+    {
+      "id": "or/nae/h2/raw-uniform-1",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 2,
+      "contract": "uniform",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/or/nae/h2/raw-uniform-1.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/nae/h2/raw-uniform-2",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 2,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "minimum",
+      "proof_kind": "nae_reference_lift_v1",
+      "path": "results/optimality/boolean/or/nae/h2/raw-uniform-2.json",
+      "unbounded_helper_constraint_minimum": false,
+      "size": {
+        "variables": 5,
+        "auxiliary": 2,
+        "clauses": 4,
+        "literals": 12,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 8,
+      "observed_counting": "uniform",
+      "observed_factor": 2,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "6352914c22832b52b4aa90c9a4dff35710cef8bd937279700f06b9b9cb539ca3",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 6
+      },
+      "same_source_exact_comparator": "or/exact-one/h3/exact"
+    },
+    {
+      "id": "or/nae/h2/raw-uniform-3",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 2,
+      "contract": "uniform",
+      "factor": 3,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/or/nae/h2/raw-uniform-3.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/nae/h2/raw-uniform-4",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 2,
+      "contract": "uniform",
+      "factor": 4,
+      "status": "minimum",
+      "proof_kind": "nae_reference_lift_v1",
+      "path": "results/optimality/boolean/or/nae/h2/raw-uniform-4.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 5,
+        "auxiliary": 2,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 16,
+      "observed_counting": "uniform",
+      "observed_factor": 4,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "34b96342d55ccaff3231c03672fe1262076dc97e1ad85a848dcd20a4cf6ff637",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 3
+      },
+      "same_source_exact_comparator": "or/exact-one/h3/exact"
+    },
+    {
+      "id": "or/nae/h2/raw-exact",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 2,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/or/nae/h2/raw-exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/nae/h3/anchored-decision",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 3,
+      "contract": "decision",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "unbounded_specialization_v1",
+      "path": "results/optimality/boolean/or/nae/h3/anchored-decision.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 16,
+      "observed_counting": "uniform",
+      "observed_factor": 4,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "ca13970d598effb13ab157a3919764b5489e056b434d3797bcd6c30eb76d37ae",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 3
+      },
+      "same_source_exact_comparator": "or/exact-one/h3/exact"
+    },
+    {
+      "id": "or/nae/h3/anchored-exact",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 3,
+      "contract": "exact",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "boolean_constraint_cover_minimum_v1",
+      "path": "results/optimality/boolean/or/nae/h3/anchored-exact.json",
+      "unbounded_helper_constraint_minimum": false,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 5,
+        "literals": 15,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 4,
+      "observed_counting": "exact",
+      "observed_factor": 1,
+      "strict_count_increase": false,
+      "physical_gadget_sha256": "d2a24434387eca9df3cdc6002203066574d9507bbd92629998c69e3fe2cdfabd",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 8
+      }
+    },
+    {
+      "id": "or/nae/h3/anchored-uniform-2",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "minimum",
+      "proof_kind": "boolean_constraint_cover_minimum_v1",
+      "path": "results/optimality/boolean/or/nae/h3/anchored-uniform-2.json",
+      "unbounded_helper_constraint_minimum": false,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 4,
+        "literals": 12,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 8,
+      "observed_counting": "uniform",
+      "observed_factor": 2,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "e5cfc95853ba1c596fe958e3e84e189082fa50b39de1441b3c1ba801e915f4a0",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 6
+      },
+      "same_source_exact_comparator": "or/exact-one/h3/exact"
+    },
+    {
+      "id": "or/nae/h3/anchored-uniform-3",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 3,
+      "status": "minimum",
+      "proof_kind": "boolean_constraint_cover_minimum_v1",
+      "path": "results/optimality/boolean/or/nae/h3/anchored-uniform-3.json",
+      "unbounded_helper_constraint_minimum": false,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 4,
+        "literals": 12,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 12,
+      "observed_counting": "uniform",
+      "observed_factor": 3,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "a1f2bff8b59ebe7138ad8201578826dadc563344683c728a4ce8c6eef0b90b6f",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 5
+      },
+      "same_source_exact_comparator": "or/exact-one/h3/exact"
+    },
+    {
+      "id": "or/nae/h3/anchored-uniform-4",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 4,
+      "status": "minimum",
+      "proof_kind": "boolean_contract_lift_v1",
+      "path": "results/optimality/boolean/or/nae/h3/anchored-uniform-4.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 16,
+      "observed_counting": "uniform",
+      "observed_factor": 4,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "ca13970d598effb13ab157a3919764b5489e056b434d3797bcd6c30eb76d37ae",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 3
+      },
+      "same_source_exact_comparator": "or/exact-one/h3/exact"
+    },
+    {
+      "id": "or/nae/h3/raw-decision",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "decision",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "nae_reference_lift_v1",
+      "path": "results/optimality/boolean/or/nae/h3/raw-decision.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 32,
+      "observed_counting": "uniform",
+      "observed_factor": 8,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "ca13970d598effb13ab157a3919764b5489e056b434d3797bcd6c30eb76d37ae",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 3
+      },
+      "same_source_exact_comparator": "or/exact-one/h3/exact"
+    },
+    {
+      "id": "or/nae/h3/raw-uniform-1",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/or/nae/h3/raw-uniform-1.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/nae/h3/raw-uniform-2",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "minimum",
+      "proof_kind": "nae_reference_lift_v1",
+      "path": "results/optimality/boolean/or/nae/h3/raw-uniform-2.json",
+      "unbounded_helper_constraint_minimum": false,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 5,
+        "literals": 15,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 8,
+      "observed_counting": "uniform",
+      "observed_factor": 2,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "d2a24434387eca9df3cdc6002203066574d9507bbd92629998c69e3fe2cdfabd",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 8
+      },
+      "same_source_exact_comparator": "or/exact-one/h3/exact"
+    },
+    {
+      "id": "or/nae/h3/raw-uniform-3",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 3,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/or/nae/h3/raw-uniform-3.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/nae/h3/raw-uniform-4",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 4,
+      "status": "minimum",
+      "proof_kind": "nae_reference_lift_v1",
+      "path": "results/optimality/boolean/or/nae/h3/raw-uniform-4.json",
+      "unbounded_helper_constraint_minimum": false,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 4,
+        "literals": 12,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 16,
+      "observed_counting": "uniform",
+      "observed_factor": 4,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "e5cfc95853ba1c596fe958e3e84e189082fa50b39de1441b3c1ba801e915f4a0",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 6
+      },
+      "same_source_exact_comparator": "or/exact-one/h3/exact"
+    },
+    {
+      "id": "or/nae/h3/raw-uniform-5",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 5,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/or/nae/h3/raw-uniform-5.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/nae/h3/raw-uniform-6",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 6,
+      "status": "minimum",
+      "proof_kind": "nae_reference_lift_v1",
+      "path": "results/optimality/boolean/or/nae/h3/raw-uniform-6.json",
+      "unbounded_helper_constraint_minimum": false,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 4,
+        "literals": 12,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 24,
+      "observed_counting": "uniform",
+      "observed_factor": 6,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "a1f2bff8b59ebe7138ad8201578826dadc563344683c728a4ce8c6eef0b90b6f",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 5
+      },
+      "same_source_exact_comparator": "or/exact-one/h3/exact"
+    },
+    {
+      "id": "or/nae/h3/raw-uniform-7",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 7,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/or/nae/h3/raw-uniform-7.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/nae/h3/raw-uniform-8",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 8,
+      "status": "minimum",
+      "proof_kind": "nae_reference_lift_v1",
+      "path": "results/optimality/boolean/or/nae/h3/raw-uniform-8.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 32,
+      "observed_counting": "uniform",
+      "observed_factor": 8,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "ca13970d598effb13ab157a3919764b5489e056b434d3797bcd6c30eb76d37ae",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 3
+      },
+      "same_source_exact_comparator": "or/exact-one/h3/exact"
+    },
+    {
+      "id": "or/nae/h3/raw-exact",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/or/nae/h3/raw-exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/nae-projection/h0/decision",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "none",
+      "auxiliary": 0,
+      "contract": "decision",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/or/nae-projection/h0/decision.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/nae-projection/h0/exact",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "none",
+      "auxiliary": 0,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boolean_infeasibility_lift_v1",
+      "path": "results/optimality/boolean/or/nae-projection/h0/exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/nae-projection/h1/decision",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "none",
+      "auxiliary": 1,
+      "contract": "decision",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/or/nae-projection/h1/decision.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/nae-projection/h1/exact",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "none",
+      "auxiliary": 1,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boolean_infeasibility_lift_v1",
+      "path": "results/optimality/boolean/or/nae-projection/h1/exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/nae-projection/h2/decision",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "none",
+      "auxiliary": 2,
+      "contract": "decision",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/or/nae-projection/h2/decision.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/nae-projection/h2/exact",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "none",
+      "auxiliary": 2,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boolean_infeasibility_lift_v1",
+      "path": "results/optimality/boolean/or/nae-projection/h2/exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/nae-projection/h3/decision",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "decision",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/or/nae-projection/h3/decision.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or/nae-projection/h3/exact",
+      "source": "or-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boolean_infeasibility_lift_v1",
+      "path": "results/optimality/boolean/or/nae-projection/h3/exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae/h1/anchored-decision",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 1,
+      "contract": "decision",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boolean_representation_infeasible_v1",
+      "path": "results/optimality/boolean/xor/nae/h1/anchored-decision.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae/h1/anchored-exact",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 1,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boolean_infeasibility_lift_v1",
+      "path": "results/optimality/boolean/xor/nae/h1/anchored-exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae/h1/raw-decision",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 1,
+      "contract": "decision",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "nae_reference_infeasibility_v1",
+      "path": "results/optimality/boolean/xor/nae/h1/raw-decision.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae/h1/raw-uniform-1",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 1,
+      "contract": "uniform",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/xor/nae/h1/raw-uniform-1.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae/h1/raw-uniform-2",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 1,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "infeasible",
+      "proof_kind": "nae_reference_infeasibility_v1",
+      "path": "results/optimality/boolean/xor/nae/h1/raw-uniform-2.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae/h1/raw-exact",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 1,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/xor/nae/h1/raw-exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae/h2/anchored-decision",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 2,
+      "contract": "decision",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boolean_representation_infeasible_v1",
+      "path": "results/optimality/boolean/xor/nae/h2/anchored-decision.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae/h2/anchored-exact",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 2,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boolean_infeasibility_lift_v1",
+      "path": "results/optimality/boolean/xor/nae/h2/anchored-exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae/h2/anchored-uniform-2",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 2,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "infeasible",
+      "proof_kind": "boolean_infeasibility_lift_v1",
+      "path": "results/optimality/boolean/xor/nae/h2/anchored-uniform-2.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae/h2/raw-decision",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 2,
+      "contract": "decision",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "nae_reference_infeasibility_v1",
+      "path": "results/optimality/boolean/xor/nae/h2/raw-decision.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae/h2/raw-uniform-1",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 2,
+      "contract": "uniform",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/xor/nae/h2/raw-uniform-1.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae/h2/raw-uniform-2",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 2,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "infeasible",
+      "proof_kind": "nae_reference_infeasibility_v1",
+      "path": "results/optimality/boolean/xor/nae/h2/raw-uniform-2.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae/h2/raw-uniform-3",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 2,
+      "contract": "uniform",
+      "factor": 3,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/xor/nae/h2/raw-uniform-3.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae/h2/raw-uniform-4",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 2,
+      "contract": "uniform",
+      "factor": 4,
+      "status": "infeasible",
+      "proof_kind": "nae_reference_infeasibility_v1",
+      "path": "results/optimality/boolean/xor/nae/h2/raw-uniform-4.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae/h2/raw-exact",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 2,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/xor/nae/h2/raw-exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae/h3/anchored-decision",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 3,
+      "contract": "decision",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "witness_columns_minimum_v1",
+      "path": "results/optimality/boolean/xor/nae/h3/anchored-decision.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 8,
+        "literals": 24,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 4,
+      "observed_counting": "exact",
+      "observed_factor": 1,
+      "strict_count_increase": false,
+      "physical_gadget_sha256": "f61c82066b30020da5143db37392720972730b8eee47f8bcca0f6132b718a86f",
+      "sign_structure": {
+        "negative_variables": 6,
+        "negative_occurrences": 17
+      }
+    },
+    {
+      "id": "xor/nae/h3/anchored-exact",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 3,
+      "contract": "exact",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "boolean_contract_lift_v1",
+      "path": "results/optimality/boolean/xor/nae/h3/anchored-exact.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 8,
+        "literals": 24,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 4,
+      "observed_counting": "exact",
+      "observed_factor": 1,
+      "strict_count_increase": false,
+      "physical_gadget_sha256": "f61c82066b30020da5143db37392720972730b8eee47f8bcca0f6132b718a86f",
+      "sign_structure": {
+        "negative_variables": 6,
+        "negative_occurrences": 17
+      }
+    },
+    {
+      "id": "xor/nae/h3/anchored-uniform-2",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "infeasible",
+      "proof_kind": "boolean_representation_infeasible_v1",
+      "path": "results/optimality/boolean/xor/nae/h3/anchored-uniform-2.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae/h3/anchored-uniform-3",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 3,
+      "status": "infeasible",
+      "proof_kind": "boolean_representation_infeasible_v1",
+      "path": "results/optimality/boolean/xor/nae/h3/anchored-uniform-3.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae/h3/anchored-uniform-4",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 4,
+      "status": "infeasible",
+      "proof_kind": "boolean_representation_infeasible_v1",
+      "path": "results/optimality/boolean/xor/nae/h3/anchored-uniform-4.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae/h3/raw-decision",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "decision",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "nae_reference_lift_v1",
+      "path": "results/optimality/boolean/xor/nae/h3/raw-decision.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 8,
+        "literals": 24,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 8,
+      "observed_counting": "uniform",
+      "observed_factor": 2,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "f61c82066b30020da5143db37392720972730b8eee47f8bcca0f6132b718a86f",
+      "sign_structure": {
+        "negative_variables": 6,
+        "negative_occurrences": 17
+      },
+      "same_source_exact_comparator": "xor/exact-one/h3/exact"
+    },
+    {
+      "id": "xor/nae/h3/raw-uniform-1",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/xor/nae/h3/raw-uniform-1.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae/h3/raw-uniform-2",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "minimum",
+      "proof_kind": "nae_reference_lift_v1",
+      "path": "results/optimality/boolean/xor/nae/h3/raw-uniform-2.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 8,
+        "literals": 24,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 8,
+      "observed_counting": "uniform",
+      "observed_factor": 2,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "f61c82066b30020da5143db37392720972730b8eee47f8bcca0f6132b718a86f",
+      "sign_structure": {
+        "negative_variables": 6,
+        "negative_occurrences": 17
+      },
+      "same_source_exact_comparator": "xor/exact-one/h3/exact"
+    },
+    {
+      "id": "xor/nae/h3/raw-uniform-3",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 3,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/xor/nae/h3/raw-uniform-3.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae/h3/raw-uniform-4",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 4,
+      "status": "infeasible",
+      "proof_kind": "nae_reference_infeasibility_v1",
+      "path": "results/optimality/boolean/xor/nae/h3/raw-uniform-4.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae/h3/raw-uniform-5",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 5,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/xor/nae/h3/raw-uniform-5.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae/h3/raw-uniform-6",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 6,
+      "status": "infeasible",
+      "proof_kind": "nae_reference_infeasibility_v1",
+      "path": "results/optimality/boolean/xor/nae/h3/raw-uniform-6.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae/h3/raw-uniform-7",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 7,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/xor/nae/h3/raw-uniform-7.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae/h3/raw-uniform-8",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 8,
+      "status": "infeasible",
+      "proof_kind": "nae_reference_infeasibility_v1",
+      "path": "results/optimality/boolean/xor/nae/h3/raw-uniform-8.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae/h3/raw-exact",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/xor/nae/h3/raw-exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae/h4/anchored-uniform-2",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 4,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "minimum",
+      "proof_kind": "unbounded_specialization_v1",
+      "path": "results/optimality/boolean/xor/nae/h4/anchored-uniform-2.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 7,
+        "auxiliary": 4,
+        "clauses": 8,
+        "literals": 24,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 8,
+      "observed_counting": "uniform",
+      "observed_factor": 2,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "866d4865c11b13b56332b012bd1ece16e8bc28e9748b4a8b52291927cf314794",
+      "sign_structure": {
+        "negative_variables": 6,
+        "negative_occurrences": 17
+      },
+      "same_source_exact_comparator": "xor/exact-one/h3/exact"
+    },
+    {
+      "id": "xor/nae-projection/h0/decision",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "none",
+      "auxiliary": 0,
+      "contract": "decision",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/xor/nae-projection/h0/decision.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae-projection/h0/exact",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "none",
+      "auxiliary": 0,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boolean_infeasibility_lift_v1",
+      "path": "results/optimality/boolean/xor/nae-projection/h0/exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae-projection/h1/decision",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "none",
+      "auxiliary": 1,
+      "contract": "decision",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/xor/nae-projection/h1/decision.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae-projection/h1/exact",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "none",
+      "auxiliary": 1,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boolean_infeasibility_lift_v1",
+      "path": "results/optimality/boolean/xor/nae-projection/h1/exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae-projection/h2/decision",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "none",
+      "auxiliary": 2,
+      "contract": "decision",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/xor/nae-projection/h2/decision.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae-projection/h2/exact",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "none",
+      "auxiliary": 2,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boolean_infeasibility_lift_v1",
+      "path": "results/optimality/boolean/xor/nae-projection/h2/exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae-projection/h3/decision",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "decision",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "nae_symmetry_obstruction_v1",
+      "path": "results/optimality/boolean/xor/nae-projection/h3/decision.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "xor/nae-projection/h3/exact",
+      "source": "xor-gate",
+      "source_relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "family": "nae",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boolean_infeasibility_lift_v1",
+      "path": "results/optimality/boolean/xor/nae-projection/h3/exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/exact-one/h0/decision",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 0,
+      "contract": "decision",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/exact-one/h0/decision.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/exact-one/h0/exact",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 0,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/exact-one/h0/exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/exact-one/h1/decision",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 1,
+      "contract": "decision",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/exact-one/h1/decision.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/exact-one/h1/exact",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 1,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/exact-one/h1/exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/exact-one/h1/uniform-2",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 1,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/exact-one/h1/uniform-2.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/exact-one/h2/decision",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 2,
+      "contract": "decision",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/exact-one/h2/decision.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/exact-one/h2/exact",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 2,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/exact-one/h2/exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/exact-one/h2/uniform-2",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 2,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/exact-one/h2/uniform-2.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/exact-one/h2/uniform-3",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 2,
+      "contract": "uniform",
+      "factor": 3,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/exact-one/h2/uniform-3.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/exact-one/h2/uniform-4",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 2,
+      "contract": "uniform",
+      "factor": 4,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/exact-one/h2/uniform-4.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/exact-one/h3/decision",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "decision",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/exact-one/h3/decision.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 4,
+      "observed_counting": "exact",
+      "observed_factor": 1,
+      "strict_count_increase": false,
+      "physical_gadget_sha256": "3fe601450c6547a213ea89a9a6157d840e71c5127986219f0e03b7ff67d21821",
+      "sign_structure": {
+        "negative_variables": 2,
+        "negative_occurrences": 2
+      },
+      "positive_image": {
+        "variables": 10,
+        "clauses": 6,
+        "literals": 18
+      },
+      "positive_image_scope": "Exact size of existing complement-wire conversion; no positive-only optimum claim."
+    },
+    {
+      "id": "and/exact-one/h3/exact",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "exact",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/exact-one/h3/exact.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 4,
+      "observed_counting": "exact",
+      "observed_factor": 1,
+      "strict_count_increase": false,
+      "physical_gadget_sha256": "3fe601450c6547a213ea89a9a6157d840e71c5127986219f0e03b7ff67d21821",
+      "sign_structure": {
+        "negative_variables": 2,
+        "negative_occurrences": 2
+      },
+      "positive_image": {
+        "variables": 10,
+        "clauses": 6,
+        "literals": 18
+      },
+      "positive_image_scope": "Exact size of existing complement-wire conversion; no positive-only optimum claim."
+    },
+    {
+      "id": "and/exact-one/h3/uniform-2",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/exact-one/h3/uniform-2.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/exact-one/h3/uniform-3",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 3,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/exact-one/h3/uniform-3.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/exact-one/h3/uniform-4",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 4,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/exact-one/h3/uniform-4.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/exact-one/h3/uniform-5",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 5,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/exact-one/h3/uniform-5.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/exact-one/h3/uniform-6",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 6,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/exact-one/h3/uniform-6.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/exact-one/h3/uniform-7",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 7,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/exact-one/h3/uniform-7.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/exact-one/h3/uniform-8",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 8,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/exact-one/h3/uniform-8.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/exact-one/h4/uniform-2",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "exact-one",
+      "reference_mode": "none",
+      "auxiliary": 4,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "minimum",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/exact-one/h4/uniform-2.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 7,
+        "auxiliary": 4,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 8,
+      "observed_counting": "uniform",
+      "observed_factor": 2,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "b54327de2352a35570c9c33f13555841016de72216c828291076eb5c76f2a0c8",
+      "sign_structure": {
+        "negative_variables": 2,
+        "negative_occurrences": 2
+      },
+      "positive_image": {
+        "variables": 11,
+        "clauses": 6,
+        "literals": 18
+      },
+      "positive_image_scope": "Exact size of existing complement-wire conversion; no positive-only optimum claim.",
+      "same_source_exact_comparator": "and/exact-one/h3/exact"
+    },
+    {
+      "id": "and/nae/h1/anchored-decision",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 1,
+      "contract": "decision",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h1/anchored-decision.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 4,
+        "auxiliary": 1,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 4,
+      "observed_counting": "exact",
+      "observed_factor": 1,
+      "strict_count_increase": false,
+      "physical_gadget_sha256": "a787e1ca15471a05e2687a236a7222fbb6977a25c193d750efc5bafb591c1897",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 4
+      }
+    },
+    {
+      "id": "and/nae/h1/anchored-exact",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 1,
+      "contract": "exact",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h1/anchored-exact.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 4,
+        "auxiliary": 1,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 4,
+      "observed_counting": "exact",
+      "observed_factor": 1,
+      "strict_count_increase": false,
+      "physical_gadget_sha256": "a787e1ca15471a05e2687a236a7222fbb6977a25c193d750efc5bafb591c1897",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 4
+      }
+    },
+    {
+      "id": "and/nae/h1/raw-decision",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 1,
+      "contract": "decision",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h1/raw-decision.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 4,
+        "auxiliary": 1,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 8,
+      "observed_counting": "uniform",
+      "observed_factor": 2,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "a787e1ca15471a05e2687a236a7222fbb6977a25c193d750efc5bafb591c1897",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 4
+      },
+      "same_source_exact_comparator": "and/exact-one/h3/exact"
+    },
+    {
+      "id": "and/nae/h1/raw-uniform-1",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 1,
+      "contract": "uniform",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h1/raw-uniform-1.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/nae/h1/raw-uniform-2",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 1,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "minimum",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h1/raw-uniform-2.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 4,
+        "auxiliary": 1,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 8,
+      "observed_counting": "uniform",
+      "observed_factor": 2,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "a787e1ca15471a05e2687a236a7222fbb6977a25c193d750efc5bafb591c1897",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 4
+      },
+      "same_source_exact_comparator": "and/exact-one/h3/exact"
+    },
+    {
+      "id": "and/nae/h1/raw-exact",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 1,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h1/raw-exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/nae/h2/anchored-decision",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 2,
+      "contract": "decision",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h2/anchored-decision.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 5,
+        "auxiliary": 2,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 8,
+      "observed_counting": "uniform",
+      "observed_factor": 2,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "4bcbc41160d6e7687db8c9a4b73c7afe524937c20b6dace84974bfb286c336f4",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 4
+      },
+      "same_source_exact_comparator": "and/exact-one/h3/exact"
+    },
+    {
+      "id": "and/nae/h2/anchored-exact",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 2,
+      "contract": "exact",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h2/anchored-exact.json",
+      "unbounded_helper_constraint_minimum": false,
+      "size": {
+        "variables": 5,
+        "auxiliary": 2,
+        "clauses": 4,
+        "literals": 12,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 4,
+      "observed_counting": "exact",
+      "observed_factor": 1,
+      "strict_count_increase": false,
+      "physical_gadget_sha256": "a10e954f579d8e2b76b6aad2918a0b8d5e87b5395ab1910dac75bc3a886e5ad5",
+      "sign_structure": {
+        "negative_variables": 2,
+        "negative_occurrences": 5
+      }
+    },
+    {
+      "id": "and/nae/h2/anchored-uniform-2",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 2,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "minimum",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h2/anchored-uniform-2.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 5,
+        "auxiliary": 2,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 8,
+      "observed_counting": "uniform",
+      "observed_factor": 2,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "4bcbc41160d6e7687db8c9a4b73c7afe524937c20b6dace84974bfb286c336f4",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 4
+      },
+      "same_source_exact_comparator": "and/exact-one/h3/exact"
+    },
+    {
+      "id": "and/nae/h2/raw-decision",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 2,
+      "contract": "decision",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h2/raw-decision.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 5,
+        "auxiliary": 2,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 16,
+      "observed_counting": "uniform",
+      "observed_factor": 4,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "4bcbc41160d6e7687db8c9a4b73c7afe524937c20b6dace84974bfb286c336f4",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 4
+      },
+      "same_source_exact_comparator": "and/exact-one/h3/exact"
+    },
+    {
+      "id": "and/nae/h2/raw-uniform-1",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 2,
+      "contract": "uniform",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h2/raw-uniform-1.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/nae/h2/raw-uniform-2",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 2,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "minimum",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h2/raw-uniform-2.json",
+      "unbounded_helper_constraint_minimum": false,
+      "size": {
+        "variables": 5,
+        "auxiliary": 2,
+        "clauses": 4,
+        "literals": 12,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 8,
+      "observed_counting": "uniform",
+      "observed_factor": 2,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "a10e954f579d8e2b76b6aad2918a0b8d5e87b5395ab1910dac75bc3a886e5ad5",
+      "sign_structure": {
+        "negative_variables": 2,
+        "negative_occurrences": 5
+      },
+      "same_source_exact_comparator": "and/exact-one/h3/exact"
+    },
+    {
+      "id": "and/nae/h2/raw-uniform-3",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 2,
+      "contract": "uniform",
+      "factor": 3,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h2/raw-uniform-3.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/nae/h2/raw-uniform-4",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 2,
+      "contract": "uniform",
+      "factor": 4,
+      "status": "minimum",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h2/raw-uniform-4.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 5,
+        "auxiliary": 2,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 16,
+      "observed_counting": "uniform",
+      "observed_factor": 4,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "4bcbc41160d6e7687db8c9a4b73c7afe524937c20b6dace84974bfb286c336f4",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 4
+      },
+      "same_source_exact_comparator": "and/exact-one/h3/exact"
+    },
+    {
+      "id": "and/nae/h2/raw-exact",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 2,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h2/raw-exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/nae/h3/anchored-decision",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 3,
+      "contract": "decision",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h3/anchored-decision.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 16,
+      "observed_counting": "uniform",
+      "observed_factor": 4,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "80c1974feba3cb7f670260434481863633205ad27baaf921f9657269f78c7b6b",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 4
+      },
+      "same_source_exact_comparator": "and/exact-one/h3/exact"
+    },
+    {
+      "id": "and/nae/h3/anchored-exact",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 3,
+      "contract": "exact",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h3/anchored-exact.json",
+      "unbounded_helper_constraint_minimum": false,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 5,
+        "literals": 15,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 4,
+      "observed_counting": "exact",
+      "observed_factor": 1,
+      "strict_count_increase": false,
+      "physical_gadget_sha256": "03d5caea91ac9477d322d71fa68d042e9a8f18584ecd0c96a75fb62e82dbd2f0",
+      "sign_structure": {
+        "negative_variables": 2,
+        "negative_occurrences": 7
+      }
+    },
+    {
+      "id": "and/nae/h3/anchored-uniform-2",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "minimum",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h3/anchored-uniform-2.json",
+      "unbounded_helper_constraint_minimum": false,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 4,
+        "literals": 12,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 8,
+      "observed_counting": "uniform",
+      "observed_factor": 2,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "6fe61fcae0171e9350527a4a1a12c19f47a5964b364b6ac352fe7d71da1455d0",
+      "sign_structure": {
+        "negative_variables": 2,
+        "negative_occurrences": 5
+      },
+      "same_source_exact_comparator": "and/exact-one/h3/exact"
+    },
+    {
+      "id": "and/nae/h3/anchored-uniform-3",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 3,
+      "status": "minimum",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h3/anchored-uniform-3.json",
+      "unbounded_helper_constraint_minimum": false,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 4,
+        "literals": 12,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 12,
+      "observed_counting": "uniform",
+      "observed_factor": 3,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "9b1de032b25125d81a3c52bd753341a13db93e5139712068d3a6d4bef2168de2",
+      "sign_structure": {
+        "negative_variables": 2,
+        "negative_occurrences": 4
+      },
+      "same_source_exact_comparator": "and/exact-one/h3/exact"
+    },
+    {
+      "id": "and/nae/h3/anchored-uniform-4",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "anchored",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 4,
+      "status": "minimum",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h3/anchored-uniform-4.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 16,
+      "observed_counting": "uniform",
+      "observed_factor": 4,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "80c1974feba3cb7f670260434481863633205ad27baaf921f9657269f78c7b6b",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 4
+      },
+      "same_source_exact_comparator": "and/exact-one/h3/exact"
+    },
+    {
+      "id": "and/nae/h3/raw-decision",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "decision",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h3/raw-decision.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 32,
+      "observed_counting": "uniform",
+      "observed_factor": 8,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "80c1974feba3cb7f670260434481863633205ad27baaf921f9657269f78c7b6b",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 4
+      },
+      "same_source_exact_comparator": "and/exact-one/h3/exact"
+    },
+    {
+      "id": "and/nae/h3/raw-uniform-1",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h3/raw-uniform-1.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/nae/h3/raw-uniform-2",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "minimum",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h3/raw-uniform-2.json",
+      "unbounded_helper_constraint_minimum": false,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 5,
+        "literals": 15,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 8,
+      "observed_counting": "uniform",
+      "observed_factor": 2,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "03d5caea91ac9477d322d71fa68d042e9a8f18584ecd0c96a75fb62e82dbd2f0",
+      "sign_structure": {
+        "negative_variables": 2,
+        "negative_occurrences": 7
+      },
+      "same_source_exact_comparator": "and/exact-one/h3/exact"
+    },
+    {
+      "id": "and/nae/h3/raw-uniform-3",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 3,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h3/raw-uniform-3.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/nae/h3/raw-uniform-4",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 4,
+      "status": "minimum",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h3/raw-uniform-4.json",
+      "unbounded_helper_constraint_minimum": false,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 4,
+        "literals": 12,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 16,
+      "observed_counting": "uniform",
+      "observed_factor": 4,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "6fe61fcae0171e9350527a4a1a12c19f47a5964b364b6ac352fe7d71da1455d0",
+      "sign_structure": {
+        "negative_variables": 2,
+        "negative_occurrences": 5
+      },
+      "same_source_exact_comparator": "and/exact-one/h3/exact"
+    },
+    {
+      "id": "and/nae/h3/raw-uniform-5",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 5,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h3/raw-uniform-5.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/nae/h3/raw-uniform-6",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 6,
+      "status": "minimum",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h3/raw-uniform-6.json",
+      "unbounded_helper_constraint_minimum": false,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 4,
+        "literals": 12,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 24,
+      "observed_counting": "uniform",
+      "observed_factor": 6,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "9b1de032b25125d81a3c52bd753341a13db93e5139712068d3a6d4bef2168de2",
+      "sign_structure": {
+        "negative_variables": 2,
+        "negative_occurrences": 4
+      },
+      "same_source_exact_comparator": "and/exact-one/h3/exact"
+    },
+    {
+      "id": "and/nae/h3/raw-uniform-7",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 7,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h3/raw-uniform-7.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/nae/h3/raw-uniform-8",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "uniform",
+      "factor": 8,
+      "status": "minimum",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h3/raw-uniform-8.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 6,
+        "auxiliary": 3,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "source_count": 4,
+      "target_count": 32,
+      "observed_counting": "uniform",
+      "observed_factor": 8,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "80c1974feba3cb7f670260434481863633205ad27baaf921f9657269f78c7b6b",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 4
+      },
+      "same_source_exact_comparator": "and/exact-one/h3/exact"
+    },
+    {
+      "id": "and/nae/h3/raw-exact",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "free",
+      "auxiliary": 3,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae/h3/raw-exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/nae-projection/h0/decision",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "none",
+      "auxiliary": 0,
+      "contract": "decision",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae-projection/h0/decision.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/nae-projection/h0/exact",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "none",
+      "auxiliary": 0,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae-projection/h0/exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/nae-projection/h1/decision",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "none",
+      "auxiliary": 1,
+      "contract": "decision",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae-projection/h1/decision.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/nae-projection/h1/exact",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "none",
+      "auxiliary": 1,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae-projection/h1/exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/nae-projection/h2/decision",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "none",
+      "auxiliary": 2,
+      "contract": "decision",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae-projection/h2/decision.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/nae-projection/h2/exact",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "none",
+      "auxiliary": 2,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae-projection/h2/exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/nae-projection/h3/decision",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "decision",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae-projection/h3/decision.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "and/nae-projection/h3/exact",
+      "source": "and-gate",
+      "source_relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "family": "nae",
+      "reference_mode": "none",
+      "auxiliary": 3,
+      "contract": "exact",
+      "factor": 1,
+      "status": "infeasible",
+      "proof_kind": "boundary_relabel_v1",
+      "path": "results/optimality/boolean/and/nae-projection/h3/exact.json",
+      "unbounded_helper_constraint_minimum": false
+    },
+    {
+      "id": "or4/cnf/exact",
+      "source": "or4",
+      "source_relation": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "family": "cnf",
+      "reference_mode": "none",
+      "auxiliary": 1,
+      "contract": "exact",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "count_cube_minimum_v1",
+      "path": "results/optimality/boolean/or4/cnf/exact.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 5,
+        "auxiliary": 1,
+        "clauses": 4,
+        "literals": 10,
+        "maximum_width": 3
+      },
+      "source_count": 15,
+      "target_count": 15,
+      "observed_counting": "exact",
+      "observed_factor": 1,
+      "strict_count_increase": false,
+      "physical_gadget_sha256": "3b1cff0f4f48171eda1b427d0c529b84d5177613d97e603985b066209aa5ec57",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 5
+      }
+    },
+    {
+      "id": "or4/cnf/decision",
+      "source": "or4",
+      "source_relation": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "family": "cnf",
+      "reference_mode": "none",
+      "auxiliary": 1,
+      "contract": "decision",
+      "factor": 1,
+      "status": "minimum",
+      "proof_kind": "finite_support_minimum_v1",
+      "path": "results/optimality/boolean/or4/cnf/decision.json",
+      "unbounded_helper_constraint_minimum": true,
+      "size": {
+        "variables": 5,
+        "auxiliary": 1,
+        "clauses": 2,
+        "literals": 6,
+        "maximum_width": 3
+      },
+      "source_count": 15,
+      "target_count": 24,
+      "observed_counting": "nonuniform",
+      "observed_factor": null,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "705b2eb4684df8fb62b4576e81c327319e56aac503e48bfb858484db8d45e5df",
+      "sign_structure": {
+        "negative_variables": 1,
+        "negative_occurrences": 1
+      },
+      "same_source_exact_comparator": "or4/cnf/exact"
+    },
+    {
+      "id": "or4/cnf/uniform-2",
+      "source": "or4",
+      "source_relation": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "family": "cnf",
+      "reference_mode": "none",
+      "auxiliary": 2,
+      "contract": "uniform",
+      "factor": 2,
+      "status": "minimum",
+      "proof_kind": "cnf_projection_minimum_clause_v1",
+      "path": "results/optimality/boolean/or4/cnf/uniform-2.json",
+      "unbounded_helper_constraint_minimum": false,
+      "size": {
+        "variables": 6,
+        "auxiliary": 2,
+        "clauses": 4,
+        "literals": 10,
+        "maximum_width": 3
+      },
+      "source_count": 15,
+      "target_count": 30,
+      "observed_counting": "uniform",
+      "observed_factor": 2,
+      "strict_count_increase": true,
+      "physical_gadget_sha256": "5d8970f57be1bac82049ced5db1535a370b4dee6d66cc35f70be527d74033e90",
+      "sign_structure": {
+        "negative_variables": 3,
+        "negative_occurrences": 5
+      },
+      "same_source_exact_comparator": "or4/cnf/exact"
+    }
+  ],
+  "proof_assets": [
+    {
+      "id": "bounds/or-exact-one-all-helpers",
+      "path": "results/optimality/boolean/bounds/or-exact-one-all-helpers.json",
+      "kind": "witness_columns_minimum_v1"
+    },
+    {
+      "id": "bounds/xor-exact-one-all-helpers",
+      "path": "results/optimality/boolean/bounds/xor-exact-one-all-helpers.json",
+      "kind": "witness_columns_minimum_v1"
+    },
+    {
+      "id": "bounds/or-nae-all-helpers",
+      "path": "results/optimality/boolean/bounds/or-nae-all-helpers.json",
+      "kind": "witness_columns_minimum_v1"
+    },
+    {
+      "id": "bounds/xor-nae-all-helpers",
+      "path": "results/optimality/boolean/bounds/xor-nae-all-helpers.json",
+      "kind": "witness_columns_minimum_v1"
+    },
+    {
+      "id": "bounds/or4-h0-below-four",
+      "path": "results/optimality/boolean/bounds/or4-h0-below-four.json",
+      "kind": "boolean_constraint_exclusion_v1"
+    },
+    {
+      "id": "bounds/or4-h1-below-four",
+      "path": "results/optimality/boolean/bounds/or4-h1-below-four.json",
+      "kind": "boolean_constraint_exclusion_v1"
+    },
+    {
+      "id": "bounds/or4-h2-below-four",
+      "path": "results/optimality/boolean/bounds/or4-h2-below-four.json",
+      "kind": "boolean_constraint_exclusion_v1"
+    },
+    {
+      "id": "bounds/or4-all-helpers",
+      "path": "results/optimality/boolean/bounds/or4-all-helpers.json",
+      "kind": "count_cube_minimum_v1"
+    }
+  ],
+  "known_frontiers": [
+    {
+      "source": "and-gate",
+      "family": "exact-one",
+      "anchored_target": false,
+      "track": "decision",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "and/exact-one/h3/exact"
+      ],
+      "recommended_profiles": [
+        "and/exact-one/h3/exact"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "and-gate",
+      "family": "exact-one",
+      "anchored_target": false,
+      "track": "exact",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "and/exact-one/h3/exact"
+      ],
+      "recommended_profiles": [
+        "and/exact-one/h3/exact"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "and-gate",
+      "family": "exact-one",
+      "anchored_target": false,
+      "track": "division",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "and/exact-one/h4/uniform-2"
+      ],
+      "recommended_profiles": [],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "and-gate",
+      "family": "exact-one",
+      "anchored_target": false,
+      "track": "recoverable",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "and/exact-one/h3/exact"
+      ],
+      "recommended_profiles": [
+        "and/exact-one/h3/exact"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "and-gate",
+      "family": "nae",
+      "anchored_target": false,
+      "track": "decision",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "and/nae/h1/raw-uniform-2"
+      ],
+      "recommended_profiles": [
+        "and/nae/h1/raw-uniform-2"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "and-gate",
+      "family": "nae",
+      "anchored_target": false,
+      "track": "exact",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [],
+      "recommended_profiles": [],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "and-gate",
+      "family": "nae",
+      "anchored_target": false,
+      "track": "division",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "and/nae/h1/raw-uniform-2"
+      ],
+      "recommended_profiles": [
+        "and/nae/h1/raw-uniform-2"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "and-gate",
+      "family": "nae",
+      "anchored_target": false,
+      "track": "recoverable",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "and/nae/h1/raw-uniform-2"
+      ],
+      "recommended_profiles": [
+        "and/nae/h1/raw-uniform-2"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "and-gate",
+      "family": "nae",
+      "anchored_target": true,
+      "track": "decision",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "and/nae/h1/anchored-exact"
+      ],
+      "recommended_profiles": [
+        "and/nae/h1/anchored-exact"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "and-gate",
+      "family": "nae",
+      "anchored_target": true,
+      "track": "exact",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "and/nae/h1/anchored-exact"
+      ],
+      "recommended_profiles": [
+        "and/nae/h1/anchored-exact"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "and-gate",
+      "family": "nae",
+      "anchored_target": true,
+      "track": "division",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "and/nae/h2/anchored-uniform-2"
+      ],
+      "recommended_profiles": [],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "and-gate",
+      "family": "nae",
+      "anchored_target": true,
+      "track": "recoverable",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "and/nae/h1/anchored-exact"
+      ],
+      "recommended_profiles": [
+        "and/nae/h1/anchored-exact"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "or-gate",
+      "family": "exact-one",
+      "anchored_target": false,
+      "track": "decision",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "or/exact-one/h3/exact"
+      ],
+      "recommended_profiles": [
+        "or/exact-one/h3/exact"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "or-gate",
+      "family": "exact-one",
+      "anchored_target": false,
+      "track": "exact",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "or/exact-one/h3/exact"
+      ],
+      "recommended_profiles": [
+        "or/exact-one/h3/exact"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "or-gate",
+      "family": "exact-one",
+      "anchored_target": false,
+      "track": "division",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "or/exact-one/h4/uniform-2"
+      ],
+      "recommended_profiles": [],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "or-gate",
+      "family": "exact-one",
+      "anchored_target": false,
+      "track": "recoverable",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "or/exact-one/h3/exact"
+      ],
+      "recommended_profiles": [
+        "or/exact-one/h3/exact"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "or-gate",
+      "family": "nae",
+      "anchored_target": false,
+      "track": "decision",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "or/nae/h1/raw-uniform-2"
+      ],
+      "recommended_profiles": [
+        "or/nae/h1/raw-uniform-2"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "or-gate",
+      "family": "nae",
+      "anchored_target": false,
+      "track": "exact",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [],
+      "recommended_profiles": [],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "or-gate",
+      "family": "nae",
+      "anchored_target": false,
+      "track": "division",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "or/nae/h1/raw-uniform-2"
+      ],
+      "recommended_profiles": [
+        "or/nae/h1/raw-uniform-2"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "or-gate",
+      "family": "nae",
+      "anchored_target": false,
+      "track": "recoverable",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "or/nae/h1/raw-uniform-2"
+      ],
+      "recommended_profiles": [
+        "or/nae/h1/raw-uniform-2"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "or-gate",
+      "family": "nae",
+      "anchored_target": true,
+      "track": "decision",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "or/nae/h1/anchored-exact"
+      ],
+      "recommended_profiles": [
+        "or/nae/h1/anchored-exact"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "or-gate",
+      "family": "nae",
+      "anchored_target": true,
+      "track": "exact",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "or/nae/h1/anchored-exact"
+      ],
+      "recommended_profiles": [
+        "or/nae/h1/anchored-exact"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "or-gate",
+      "family": "nae",
+      "anchored_target": true,
+      "track": "division",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "or/nae/h2/anchored-uniform-2"
+      ],
+      "recommended_profiles": [],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "or-gate",
+      "family": "nae",
+      "anchored_target": true,
+      "track": "recoverable",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "or/nae/h1/anchored-exact"
+      ],
+      "recommended_profiles": [
+        "or/nae/h1/anchored-exact"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "or4",
+      "family": "cnf",
+      "anchored_target": false,
+      "track": "decision",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "or4/cnf/decision"
+      ],
+      "recommended_profiles": [
+        "or4/cnf/decision"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "or4",
+      "family": "cnf",
+      "anchored_target": false,
+      "track": "exact",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "or4/cnf/exact"
+      ],
+      "recommended_profiles": [
+        "or4/cnf/exact"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "or4",
+      "family": "cnf",
+      "anchored_target": false,
+      "track": "division",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "or4/cnf/uniform-2"
+      ],
+      "recommended_profiles": [],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "or4",
+      "family": "cnf",
+      "anchored_target": false,
+      "track": "recoverable",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "or4/cnf/exact"
+      ],
+      "recommended_profiles": [
+        "or4/cnf/exact"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "xor-gate",
+      "family": "exact-one",
+      "anchored_target": false,
+      "track": "decision",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "xor/exact-one/h3/exact"
+      ],
+      "recommended_profiles": [
+        "xor/exact-one/h3/exact"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "xor-gate",
+      "family": "exact-one",
+      "anchored_target": false,
+      "track": "exact",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "xor/exact-one/h3/exact"
+      ],
+      "recommended_profiles": [
+        "xor/exact-one/h3/exact"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "xor-gate",
+      "family": "exact-one",
+      "anchored_target": false,
+      "track": "division",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "xor/exact-one/h4/uniform-2"
+      ],
+      "recommended_profiles": [],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "xor-gate",
+      "family": "exact-one",
+      "anchored_target": false,
+      "track": "recoverable",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "xor/exact-one/h3/exact"
+      ],
+      "recommended_profiles": [
+        "xor/exact-one/h3/exact"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "xor-gate",
+      "family": "nae",
+      "anchored_target": false,
+      "track": "decision",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "xor/nae/h3/raw-uniform-2"
+      ],
+      "recommended_profiles": [
+        "xor/nae/h3/raw-uniform-2"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "xor-gate",
+      "family": "nae",
+      "anchored_target": false,
+      "track": "exact",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [],
+      "recommended_profiles": [],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "xor-gate",
+      "family": "nae",
+      "anchored_target": false,
+      "track": "division",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "xor/nae/h3/raw-uniform-2"
+      ],
+      "recommended_profiles": [
+        "xor/nae/h3/raw-uniform-2"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "xor-gate",
+      "family": "nae",
+      "anchored_target": false,
+      "track": "recoverable",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "xor/nae/h3/raw-uniform-2"
+      ],
+      "recommended_profiles": [
+        "xor/nae/h3/raw-uniform-2"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "xor-gate",
+      "family": "nae",
+      "anchored_target": true,
+      "track": "decision",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "xor/nae/h3/anchored-exact"
+      ],
+      "recommended_profiles": [
+        "xor/nae/h3/anchored-exact"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "xor-gate",
+      "family": "nae",
+      "anchored_target": true,
+      "track": "exact",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "xor/nae/h3/anchored-exact"
+      ],
+      "recommended_profiles": [
+        "xor/nae/h3/anchored-exact"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "xor-gate",
+      "family": "nae",
+      "anchored_target": true,
+      "track": "division",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "xor/nae/h4/anchored-uniform-2"
+      ],
+      "recommended_profiles": [],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    },
+    {
+      "source": "xor-gate",
+      "family": "nae",
+      "anchored_target": true,
+      "track": "recoverable",
+      "objective_coordinates": [
+        "variables",
+        "clauses",
+        "literals"
+      ],
+      "profiles": [
+        "xor/nae/h3/anchored-exact"
+      ],
+      "recommended_profiles": [
+        "xor/nae/h3/anchored-exact"
+      ],
+      "scope": "Nondominated certified known constructions in this surveyed target interface; see individual all-helper bounds."
+    }
+  ],
+  "status_counts": {
+    "infeasible": 121,
+    "minimum": 57
+  },
+  "reused_proofs": 145,
+  "source_problems": 50,
+  "whole_square_globally_optimal": false,
+  "factor_one_alias": "exact",
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 2000000000
+  },
+  "peak_job_commit_bytes": 39706624
+}

@@ -1,0 +1,60 @@
+{
+  "successful": true,
+  "scope": "Current k=50 numeric-family proof batch and regression closure; not full-grid formal or unrestricted optimality closure.",
+  "canonical": {
+    "audited_declarations": 3508,
+    "cross_language_valuations": 9376803,
+    "new_declarations": 115
+  },
+  "python_test_methods": 411,
+  "focused_test_methods": 171,
+  "replayed_certificates": 211,
+  "integrity_checks": 21,
+  "scoped_components": 71,
+  "staged_anchor_declarations": 79,
+  "staged_anchor_production_admission": false,
+  "initial_attempt_exit_codes": {
+    "followups": 0,
+    "anchors": 1,
+    "focused": 0,
+    "full": 0
+  },
+  "resolved_exit_codes": {
+    "followups": 0,
+    "anchors": 0,
+    "focused": 0,
+    "full": 0,
+    "integrity": 0
+  },
+  "staged_replay": "normalization-anchor-retry.log",
+  "all_listed_source_hashes_current": true,
+  "memory_scope": "Initial supervisor enforced an aggregate 2 GB job limit. Corrected staged replay used a 1.3 GB job after the 200 MB focused worker exited, alongside only the 700 MB full worker. The separately retried job is not included in the original supervisor peak.",
+  "whole_grid_global_optimality": false,
+  "remaining": [
+    "Remaining k=50 Lean adapters and scoped optimality obligations",
+    "Forward zero-item expansion/layout proof and total optimized constructor",
+    "Balanced markers, GCD normalization and certified-gap refinements",
+    "Unrestricted and complete literature Pareto review; machine runtime; solver refinement"
+  ],
+  "sha256": {
+    "formal/verification.json": "a316deb33336c670ea6f12c63d2bef8cbddf688dc4e5ff5dd3533fb6a49cefb5",
+    "results/verification.json": "a92b141e3aa3eac532bb73f30feb36ae60aa0330e1b72158cd3e8a70d0cba3f8",
+    "results/optimality/verification.json": "0297ad6bfc5e9746439bacc0508d2d0c464821c200e51ae8ab923d5b7ac84b95",
+    "results/inventory_verification.json": "b21c74beebdb01bb0c1640410b462dd3ff51d58c0ff3dc69dfcf73c9533b07d7",
+    "results/family_boolean.json": "4fb28353abe4a1b415e25acce9399f5c30ccfacb43b1babacafc71e89505df0a",
+    "results/family_constraints.json": "b3e25bc77da8869478e92ab27e8412e94938e14542c1a48876edae49fadc6db6",
+    "results/family_deletions.json": "e06c6befaa14e77f18cc50ba1ee91eef85df480d1c590bafed772f05d38e62f5",
+    "results/family_graph_maps.json": "0ce08cf12e9c66f4eb423006a38498e775d58b60264f7f678691099787e0af12",
+    "results/family_partitions.json": "5b74e09f3296959d04dbf10592bde3776e90f7d1a7b2bceebf0e5eda0f0e9ea2",
+    "results/family_sets_matching.json": "cba0dc259b649e7bf6d69fa9a0bb9398d5871af26083c06dfdb23258395f0e98",
+    "results/family_walks.json": "f578a427bf8bfeb7a9b6806fa7f5c7f178af7d35c36dd88586790f0c59b8fb78",
+    "research/partition_tags/AnchorCore.json": "c612472ad7fe3057c9e128dfddf737408bb21b35a68052611bbb9621dfbb0c00",
+    "research/partition_tags/AnchorPartition.json": "0f718c2c83c4bef3952af3fa090db95f87bf882ccda6d7cef7b6499d20020c6e",
+    "research/partition_tags/SingleAnchor.json": "db7b1cf0a2d7989ea19d1148d0fdffa5784319f2cba47a5be22d250144dea998",
+    "research/partition_tags/anchor_native_verification.json": "d51b14086ecfc317a1e5067bb3b749f1f9af96d8d9eb344b0bfa999959c08dda",
+    "STATUS.md": "7f818ba9fa0e8c10e5573bc37ae8694159988607bb9b36167c61d1ab55cb88d0",
+    "results/normalization_batch.json": "9fee503273f3ea466cff3a20793661798fc0def92be5f19442e83a18fe4be1e1",
+    "research/partition_tags/ANCHOR_PLAN.md": "4bb5a85eb9e8f235c7d0f2153162f8bf7b4d2e6f172b83be9a261a00a150324b",
+    "research/partition_tags/BALANCED_MARKERS.md": "7a55fe6a0aa56fe2deba4c74d36afa03e7401fb85d7c8e0f303d69394a0a4e02"
+  }
+}

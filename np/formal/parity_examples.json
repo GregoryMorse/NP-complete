@@ -1,0 +1,3941 @@
+[
+  {
+    "chosen": [],
+    "closed": true,
+    "code": 0,
+    "kind": "census",
+    "mask": 0,
+    "true_counts": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "chosen": [
+      5,
+      6,
+      9,
+      10
+    ],
+    "closed": true,
+    "code": 1632,
+    "kind": "census",
+    "mask": 60,
+    "true_counts": [
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  {
+    "chosen": [
+      0,
+      3,
+      5,
+      6,
+      9,
+      10,
+      12,
+      15
+    ],
+    "closed": false,
+    "code": 38505,
+    "kind": "census",
+    "mask": 255,
+    "true_counts": [
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  {
+    "K": 3,
+    "L": 24,
+    "M": 8,
+    "clauses": [
+      [
+        1,
+        2,
+        -5
+      ],
+      [
+        -1,
+        -2,
+        -5
+      ],
+      [
+        1,
+        -2,
+        5
+      ],
+      [
+        -1,
+        2,
+        5
+      ],
+      [
+        5,
+        3,
+        -4
+      ],
+      [
+        -5,
+        -3,
+        -4
+      ],
+      [
+        5,
+        -3,
+        4
+      ],
+      [
+        -5,
+        3,
+        4
+      ]
+    ],
+    "division": false,
+    "factor": 1,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "image": [
+          true,
+          false,
+          false,
+          true,
+          true
+        ],
+        "u": 1
+      },
+      {
+        "accepted": true,
+        "image": [
+          false,
+          true,
+          false,
+          true,
+          true
+        ],
+        "u": 2
+      },
+      {
+        "accepted": true,
+        "image": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "u": 3
+      },
+      {
+        "accepted": true,
+        "image": [
+          false,
+          false,
+          true,
+          true,
+          false
+        ],
+        "u": 4
+      },
+      {
+        "accepted": true,
+        "image": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "u": 5
+      },
+      {
+        "accepted": true,
+        "image": [
+          false,
+          true,
+          true,
+          false,
+          true
+        ],
+        "u": 6
+      },
+      {
+        "accepted": true,
+        "image": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "u": 7
+      }
+    ],
+    "kind": "canonical",
+    "sources": [
+      {
+        "image": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "source": {
+          "bits": [
+            false,
+            false,
+            false
+          ],
+          "tag": null
+        },
+        "source_back": {
+          "bits": [
+            false,
+            false,
+            false
+          ],
+          "tag": null
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          false,
+          true,
+          true
+        ],
+        "source": {
+          "bits": [
+            true,
+            false,
+            false
+          ],
+          "tag": null
+        },
+        "source_back": {
+          "bits": [
+            true,
+            false,
+            false
+          ],
+          "tag": null
+        }
+      },
+      {
+        "image": [
+          false,
+          true,
+          false,
+          true,
+          true
+        ],
+        "source": {
+          "bits": [
+            false,
+            true,
+            false
+          ],
+          "tag": null
+        },
+        "source_back": {
+          "bits": [
+            false,
+            true,
+            false
+          ],
+          "tag": null
+        }
+      },
+      {
+        "image": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "source": {
+          "bits": [
+            true,
+            true,
+            false
+          ],
+          "tag": null
+        },
+        "source_back": {
+          "bits": [
+            true,
+            true,
+            false
+          ],
+          "tag": null
+        }
+      },
+      {
+        "image": [
+          false,
+          false,
+          true,
+          true,
+          false
+        ],
+        "source": {
+          "bits": [
+            false,
+            false,
+            true
+          ],
+          "tag": null
+        },
+        "source_back": {
+          "bits": [
+            false,
+            false,
+            true
+          ],
+          "tag": null
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "source": {
+          "bits": [
+            true,
+            false,
+            true
+          ],
+          "tag": null
+        },
+        "source_back": {
+          "bits": [
+            true,
+            false,
+            true
+          ],
+          "tag": null
+        }
+      },
+      {
+        "image": [
+          false,
+          true,
+          true,
+          false,
+          true
+        ],
+        "source": {
+          "bits": [
+            false,
+            true,
+            true
+          ],
+          "tag": null
+        },
+        "source_back": {
+          "bits": [
+            false,
+            true,
+            true
+          ],
+          "tag": null
+        }
+      },
+      {
+        "image": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "source": {
+          "bits": [
+            true,
+            true,
+            true
+          ],
+          "tag": null
+        },
+        "source_back": {
+          "bits": [
+            true,
+            true,
+            true
+          ],
+          "tag": null
+        }
+      }
+    ],
+    "target_n": 5,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            false,
+            false,
+            false
+          ],
+          "tag": null
+        },
+        "target_back": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            true,
+            true,
+            false
+          ],
+          "tag": null
+        },
+        "target_back": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      },
+      {
+        "accepted": false,
+        "u": 8
+      },
+      {
+        "accepted": false,
+        "u": 9
+      },
+      {
+        "accepted": false,
+        "u": 10
+      },
+      {
+        "accepted": false,
+        "u": 11
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            false,
+            false,
+            true
+          ],
+          "tag": null
+        },
+        "target_back": [
+          false,
+          false,
+          true,
+          true,
+          false
+        ],
+        "u": 12
+      },
+      {
+        "accepted": false,
+        "u": 13
+      },
+      {
+        "accepted": false,
+        "u": 14
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            true,
+            true,
+            true
+          ],
+          "tag": null
+        },
+        "target_back": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "u": 15
+      },
+      {
+        "accepted": false,
+        "u": 16
+      },
+      {
+        "accepted": false,
+        "u": 17
+      },
+      {
+        "accepted": false,
+        "u": 18
+      },
+      {
+        "accepted": false,
+        "u": 19
+      },
+      {
+        "accepted": false,
+        "u": 20
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            true,
+            false,
+            true
+          ],
+          "tag": null
+        },
+        "target_back": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "u": 21
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            false,
+            true,
+            true
+          ],
+          "tag": null
+        },
+        "target_back": [
+          false,
+          true,
+          true,
+          false,
+          true
+        ],
+        "u": 22
+      },
+      {
+        "accepted": false,
+        "u": 23
+      },
+      {
+        "accepted": false,
+        "u": 24
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            true,
+            false,
+            false
+          ],
+          "tag": null
+        },
+        "target_back": [
+          true,
+          false,
+          false,
+          true,
+          true
+        ],
+        "u": 25
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            false,
+            true,
+            false
+          ],
+          "tag": null
+        },
+        "target_back": [
+          false,
+          true,
+          false,
+          true,
+          true
+        ],
+        "u": 26
+      },
+      {
+        "accepted": false,
+        "u": 27
+      },
+      {
+        "accepted": false,
+        "u": 28
+      },
+      {
+        "accepted": false,
+        "u": 29
+      },
+      {
+        "accepted": false,
+        "u": 30
+      },
+      {
+        "accepted": false,
+        "u": 31
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 24,
+    "M": 8,
+    "clauses": [
+      [
+        1,
+        2,
+        -5
+      ],
+      [
+        -1,
+        -2,
+        -5
+      ],
+      [
+        1,
+        -2,
+        5
+      ],
+      [
+        -1,
+        2,
+        5
+      ],
+      [
+        5,
+        3,
+        -4
+      ],
+      [
+        -5,
+        -3,
+        -4
+      ],
+      [
+        5,
+        -3,
+        4
+      ],
+      [
+        -5,
+        3,
+        4
+      ]
+    ],
+    "division": true,
+    "factor": 2,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "image": [
+          true,
+          false,
+          false,
+          true,
+          true
+        ],
+        "u": 1
+      },
+      {
+        "accepted": true,
+        "image": [
+          false,
+          true,
+          false,
+          true,
+          true
+        ],
+        "u": 2
+      },
+      {
+        "accepted": true,
+        "image": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "u": 3
+      },
+      {
+        "accepted": true,
+        "image": [
+          false,
+          false,
+          true,
+          true,
+          false
+        ],
+        "u": 4
+      },
+      {
+        "accepted": true,
+        "image": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "u": 5
+      },
+      {
+        "accepted": true,
+        "image": [
+          false,
+          true,
+          true,
+          false,
+          true
+        ],
+        "u": 6
+      },
+      {
+        "accepted": true,
+        "image": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "u": 7
+      }
+    ],
+    "kind": "canonical",
+    "sources": [
+      {
+        "image": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "source": {
+          "bits": [
+            false,
+            false,
+            false
+          ],
+          "tag": false
+        },
+        "source_back": {
+          "bits": [
+            false,
+            false,
+            false
+          ],
+          "tag": false
+        }
+      },
+      {
+        "image": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "source": {
+          "bits": [
+            false,
+            false,
+            false
+          ],
+          "tag": true
+        },
+        "source_back": {
+          "bits": [
+            false,
+            false,
+            false
+          ],
+          "tag": true
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          false,
+          true,
+          true,
+          false
+        ],
+        "source": {
+          "bits": [
+            true,
+            false,
+            false
+          ],
+          "tag": false
+        },
+        "source_back": {
+          "bits": [
+            true,
+            false,
+            false
+          ],
+          "tag": false
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "source": {
+          "bits": [
+            true,
+            false,
+            false
+          ],
+          "tag": true
+        },
+        "source_back": {
+          "bits": [
+            true,
+            false,
+            false
+          ],
+          "tag": true
+        }
+      },
+      {
+        "image": [
+          false,
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "source": {
+          "bits": [
+            false,
+            true,
+            false
+          ],
+          "tag": false
+        },
+        "source_back": {
+          "bits": [
+            false,
+            true,
+            false
+          ],
+          "tag": false
+        }
+      },
+      {
+        "image": [
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "source": {
+          "bits": [
+            false,
+            true,
+            false
+          ],
+          "tag": true
+        },
+        "source_back": {
+          "bits": [
+            false,
+            true,
+            false
+          ],
+          "tag": true
+        }
+      },
+      {
+        "image": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "source": {
+          "bits": [
+            true,
+            true,
+            false
+          ],
+          "tag": false
+        },
+        "source_back": {
+          "bits": [
+            true,
+            true,
+            false
+          ],
+          "tag": false
+        }
+      },
+      {
+        "image": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          true
+        ],
+        "source": {
+          "bits": [
+            true,
+            true,
+            false
+          ],
+          "tag": true
+        },
+        "source_back": {
+          "bits": [
+            true,
+            true,
+            false
+          ],
+          "tag": true
+        }
+      },
+      {
+        "image": [
+          false,
+          false,
+          true,
+          true,
+          false,
+          false
+        ],
+        "source": {
+          "bits": [
+            false,
+            false,
+            true
+          ],
+          "tag": false
+        },
+        "source_back": {
+          "bits": [
+            false,
+            false,
+            true
+          ],
+          "tag": false
+        }
+      },
+      {
+        "image": [
+          false,
+          false,
+          true,
+          true,
+          false,
+          true
+        ],
+        "source": {
+          "bits": [
+            false,
+            false,
+            true
+          ],
+          "tag": true
+        },
+        "source_back": {
+          "bits": [
+            false,
+            false,
+            true
+          ],
+          "tag": true
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "source": {
+          "bits": [
+            true,
+            false,
+            true
+          ],
+          "tag": false
+        },
+        "source_back": {
+          "bits": [
+            true,
+            false,
+            true
+          ],
+          "tag": false
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          true
+        ],
+        "source": {
+          "bits": [
+            true,
+            false,
+            true
+          ],
+          "tag": true
+        },
+        "source_back": {
+          "bits": [
+            true,
+            false,
+            true
+          ],
+          "tag": true
+        }
+      },
+      {
+        "image": [
+          false,
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "source": {
+          "bits": [
+            false,
+            true,
+            true
+          ],
+          "tag": false
+        },
+        "source_back": {
+          "bits": [
+            false,
+            true,
+            true
+          ],
+          "tag": false
+        }
+      },
+      {
+        "image": [
+          false,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "source": {
+          "bits": [
+            false,
+            true,
+            true
+          ],
+          "tag": true
+        },
+        "source_back": {
+          "bits": [
+            false,
+            true,
+            true
+          ],
+          "tag": true
+        }
+      },
+      {
+        "image": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "source": {
+          "bits": [
+            true,
+            true,
+            true
+          ],
+          "tag": false
+        },
+        "source_back": {
+          "bits": [
+            true,
+            true,
+            true
+          ],
+          "tag": false
+        }
+      },
+      {
+        "image": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "source": {
+          "bits": [
+            true,
+            true,
+            true
+          ],
+          "tag": true
+        },
+        "source_back": {
+          "bits": [
+            true,
+            true,
+            true
+          ],
+          "tag": true
+        }
+      }
+    ],
+    "target_n": 6,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            false,
+            false,
+            false
+          ],
+          "tag": false
+        },
+        "target_back": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            true,
+            true,
+            false
+          ],
+          "tag": false
+        },
+        "target_back": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      },
+      {
+        "accepted": false,
+        "u": 8
+      },
+      {
+        "accepted": false,
+        "u": 9
+      },
+      {
+        "accepted": false,
+        "u": 10
+      },
+      {
+        "accepted": false,
+        "u": 11
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            false,
+            false,
+            true
+          ],
+          "tag": false
+        },
+        "target_back": [
+          false,
+          false,
+          true,
+          true,
+          false,
+          false
+        ],
+        "u": 12
+      },
+      {
+        "accepted": false,
+        "u": 13
+      },
+      {
+        "accepted": false,
+        "u": 14
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            true,
+            true,
+            true
+          ],
+          "tag": false
+        },
+        "target_back": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "u": 15
+      },
+      {
+        "accepted": false,
+        "u": 16
+      },
+      {
+        "accepted": false,
+        "u": 17
+      },
+      {
+        "accepted": false,
+        "u": 18
+      },
+      {
+        "accepted": false,
+        "u": 19
+      },
+      {
+        "accepted": false,
+        "u": 20
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            true,
+            false,
+            true
+          ],
+          "tag": false
+        },
+        "target_back": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "u": 21
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            false,
+            true,
+            true
+          ],
+          "tag": false
+        },
+        "target_back": [
+          false,
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "u": 22
+      },
+      {
+        "accepted": false,
+        "u": 23
+      },
+      {
+        "accepted": false,
+        "u": 24
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            true,
+            false,
+            false
+          ],
+          "tag": false
+        },
+        "target_back": [
+          true,
+          false,
+          false,
+          true,
+          true,
+          false
+        ],
+        "u": 25
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            false,
+            true,
+            false
+          ],
+          "tag": false
+        },
+        "target_back": [
+          false,
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "u": 26
+      },
+      {
+        "accepted": false,
+        "u": 27
+      },
+      {
+        "accepted": false,
+        "u": 28
+      },
+      {
+        "accepted": false,
+        "u": 29
+      },
+      {
+        "accepted": false,
+        "u": 30
+      },
+      {
+        "accepted": false,
+        "u": 31
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            false,
+            false,
+            false
+          ],
+          "tag": true
+        },
+        "target_back": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "u": 32
+      },
+      {
+        "accepted": false,
+        "u": 33
+      },
+      {
+        "accepted": false,
+        "u": 34
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            true,
+            true,
+            false
+          ],
+          "tag": true
+        },
+        "target_back": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          true
+        ],
+        "u": 35
+      },
+      {
+        "accepted": false,
+        "u": 36
+      },
+      {
+        "accepted": false,
+        "u": 37
+      },
+      {
+        "accepted": false,
+        "u": 38
+      },
+      {
+        "accepted": false,
+        "u": 39
+      },
+      {
+        "accepted": false,
+        "u": 40
+      },
+      {
+        "accepted": false,
+        "u": 41
+      },
+      {
+        "accepted": false,
+        "u": 42
+      },
+      {
+        "accepted": false,
+        "u": 43
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            false,
+            false,
+            true
+          ],
+          "tag": true
+        },
+        "target_back": [
+          false,
+          false,
+          true,
+          true,
+          false,
+          true
+        ],
+        "u": 44
+      },
+      {
+        "accepted": false,
+        "u": 45
+      },
+      {
+        "accepted": false,
+        "u": 46
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            true,
+            true,
+            true
+          ],
+          "tag": true
+        },
+        "target_back": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "u": 47
+      },
+      {
+        "accepted": false,
+        "u": 48
+      },
+      {
+        "accepted": false,
+        "u": 49
+      },
+      {
+        "accepted": false,
+        "u": 50
+      },
+      {
+        "accepted": false,
+        "u": 51
+      },
+      {
+        "accepted": false,
+        "u": 52
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            true,
+            false,
+            true
+          ],
+          "tag": true
+        },
+        "target_back": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          true
+        ],
+        "u": 53
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            false,
+            true,
+            true
+          ],
+          "tag": true
+        },
+        "target_back": [
+          false,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "u": 54
+      },
+      {
+        "accepted": false,
+        "u": 55
+      },
+      {
+        "accepted": false,
+        "u": 56
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            true,
+            false,
+            false
+          ],
+          "tag": true
+        },
+        "target_back": [
+          true,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "u": 57
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            false,
+            true,
+            false
+          ],
+          "tag": true
+        },
+        "target_back": [
+          false,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "u": 58
+      },
+      {
+        "accepted": false,
+        "u": 59
+      },
+      {
+        "accepted": false,
+        "u": 60
+      },
+      {
+        "accepted": false,
+        "u": 61
+      },
+      {
+        "accepted": false,
+        "u": 62
+      },
+      {
+        "accepted": false,
+        "u": 63
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 24,
+    "M": 8,
+    "case": {
+      "constant": false,
+      "extra": [],
+      "id": "sum/0000",
+      "inputs": [
+        1,
+        1,
+        1
+      ],
+      "label": "complete-signed-aliased",
+      "n": 1
+    },
+    "clauses": [
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        -1,
+        -1,
+        -2
+      ],
+      [
+        1,
+        -1,
+        2
+      ],
+      [
+        -1,
+        1,
+        2
+      ],
+      [
+        2,
+        1,
+        -3
+      ],
+      [
+        -2,
+        -1,
+        -3
+      ],
+      [
+        2,
+        -1,
+        3
+      ],
+      [
+        -2,
+        1,
+        3
+      ]
+    ],
+    "division": false,
+    "factor": 1,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [
+          false,
+          false,
+          false
+        ],
+        "sum": false,
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "image": [
+          true,
+          false,
+          true
+        ],
+        "sum": true,
+        "u": 1
+      }
+    ],
+    "kind": "sum",
+    "out": 3,
+    "sources": [
+      {
+        "image": [
+          false,
+          false,
+          false
+        ],
+        "source": {
+          "bits": [
+            false
+          ],
+          "tag": null
+        },
+        "source_back": {
+          "bits": [
+            false
+          ],
+          "tag": null
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          true
+        ],
+        "source": {
+          "bits": [
+            true
+          ],
+          "tag": null
+        },
+        "source_back": {
+          "bits": [
+            true
+          ],
+          "tag": null
+        }
+      }
+    ],
+    "target_n": 3,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            false
+          ],
+          "tag": null
+        },
+        "target_back": [
+          false,
+          false,
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            true
+          ],
+          "tag": null
+        },
+        "target_back": [
+          true,
+          false,
+          true
+        ],
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 24,
+    "M": 8,
+    "case": {
+      "constant": false,
+      "extra": [],
+      "id": "sum/0000",
+      "inputs": [
+        1,
+        1,
+        1
+      ],
+      "label": "complete-signed-aliased",
+      "n": 1
+    },
+    "clauses": [
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        -1,
+        -1,
+        -2
+      ],
+      [
+        1,
+        -1,
+        2
+      ],
+      [
+        -1,
+        1,
+        2
+      ],
+      [
+        2,
+        1,
+        -3
+      ],
+      [
+        -2,
+        -1,
+        -3
+      ],
+      [
+        2,
+        -1,
+        3
+      ],
+      [
+        -2,
+        1,
+        3
+      ]
+    ],
+    "division": true,
+    "factor": 2,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [
+          false,
+          false,
+          false
+        ],
+        "sum": false,
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "image": [
+          true,
+          false,
+          true
+        ],
+        "sum": true,
+        "u": 1
+      }
+    ],
+    "kind": "sum",
+    "out": 3,
+    "sources": [
+      {
+        "image": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "source": {
+          "bits": [
+            false
+          ],
+          "tag": false
+        },
+        "source_back": {
+          "bits": [
+            false
+          ],
+          "tag": false
+        }
+      },
+      {
+        "image": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "source": {
+          "bits": [
+            false
+          ],
+          "tag": true
+        },
+        "source_back": {
+          "bits": [
+            false
+          ],
+          "tag": true
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "source": {
+          "bits": [
+            true
+          ],
+          "tag": false
+        },
+        "source_back": {
+          "bits": [
+            true
+          ],
+          "tag": false
+        }
+      },
+      {
+        "image": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "source": {
+          "bits": [
+            true
+          ],
+          "tag": true
+        },
+        "source_back": {
+          "bits": [
+            true
+          ],
+          "tag": true
+        }
+      }
+    ],
+    "target_n": 4,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            false
+          ],
+          "tag": false
+        },
+        "target_back": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            true
+          ],
+          "tag": false
+        },
+        "target_back": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            false
+          ],
+          "tag": true
+        },
+        "target_back": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "u": 8
+      },
+      {
+        "accepted": false,
+        "u": 9
+      },
+      {
+        "accepted": false,
+        "u": 10
+      },
+      {
+        "accepted": false,
+        "u": 11
+      },
+      {
+        "accepted": false,
+        "u": 12
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [
+            true
+          ],
+          "tag": true
+        },
+        "target_back": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "u": 13
+      },
+      {
+        "accepted": false,
+        "u": 14
+      },
+      {
+        "accepted": false,
+        "u": 15
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 24,
+    "M": 9,
+    "case": {
+      "constant": false,
+      "extra": [
+        []
+      ],
+      "id": "sum/0001",
+      "inputs": [
+        1,
+        1,
+        1
+      ],
+      "label": "complete-signed-aliased",
+      "n": 1
+    },
+    "clauses": [
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        -1,
+        -1,
+        -2
+      ],
+      [
+        1,
+        -1,
+        2
+      ],
+      [
+        -1,
+        1,
+        2
+      ],
+      [
+        2,
+        1,
+        -3
+      ],
+      [
+        -2,
+        -1,
+        -3
+      ],
+      [
+        2,
+        -1,
+        3
+      ],
+      [
+        -2,
+        1,
+        3
+      ],
+      []
+    ],
+    "division": false,
+    "factor": 1,
+    "forward": [
+      {
+        "accepted": false,
+        "image": [
+          false,
+          false,
+          false
+        ],
+        "sum": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "image": [
+          true,
+          false,
+          true
+        ],
+        "sum": true,
+        "u": 1
+      }
+    ],
+    "kind": "sum",
+    "out": 3,
+    "sources": [],
+    "target_n": 3,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 24,
+    "M": 9,
+    "case": {
+      "constant": false,
+      "extra": [
+        []
+      ],
+      "id": "sum/0001",
+      "inputs": [
+        1,
+        1,
+        1
+      ],
+      "label": "complete-signed-aliased",
+      "n": 1
+    },
+    "clauses": [
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        -1,
+        -1,
+        -2
+      ],
+      [
+        1,
+        -1,
+        2
+      ],
+      [
+        -1,
+        1,
+        2
+      ],
+      [
+        2,
+        1,
+        -3
+      ],
+      [
+        -2,
+        -1,
+        -3
+      ],
+      [
+        2,
+        -1,
+        3
+      ],
+      [
+        -2,
+        1,
+        3
+      ],
+      []
+    ],
+    "division": true,
+    "factor": 2,
+    "forward": [
+      {
+        "accepted": false,
+        "image": [
+          false,
+          false,
+          false
+        ],
+        "sum": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "image": [
+          true,
+          false,
+          true
+        ],
+        "sum": true,
+        "u": 1
+      }
+    ],
+    "kind": "sum",
+    "out": 3,
+    "sources": [],
+    "target_n": 4,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      },
+      {
+        "accepted": false,
+        "u": 8
+      },
+      {
+        "accepted": false,
+        "u": 9
+      },
+      {
+        "accepted": false,
+        "u": 10
+      },
+      {
+        "accepted": false,
+        "u": 11
+      },
+      {
+        "accepted": false,
+        "u": 12
+      },
+      {
+        "accepted": false,
+        "u": 13
+      },
+      {
+        "accepted": false,
+        "u": 14
+      },
+      {
+        "accepted": false,
+        "u": 15
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 25,
+    "M": 9,
+    "case": {
+      "constant": true,
+      "extra": [],
+      "id": "sum/0588",
+      "inputs": [
+        1,
+        1,
+        1
+      ],
+      "label": "complete-signed-aliased",
+      "n": 0
+    },
+    "clauses": [
+      [
+        -1
+      ],
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        -1,
+        -1,
+        -2
+      ],
+      [
+        1,
+        -1,
+        2
+      ],
+      [
+        -1,
+        1,
+        2
+      ],
+      [
+        2,
+        1,
+        -3
+      ],
+      [
+        -2,
+        -1,
+        -3
+      ],
+      [
+        2,
+        -1,
+        3
+      ],
+      [
+        -2,
+        1,
+        3
+      ]
+    ],
+    "division": false,
+    "factor": 1,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [
+          false,
+          false,
+          false
+        ],
+        "sum": false,
+        "u": 0
+      }
+    ],
+    "kind": "sum",
+    "out": 3,
+    "sources": [
+      {
+        "image": [
+          false,
+          false,
+          false
+        ],
+        "source": {
+          "bits": [],
+          "tag": null
+        },
+        "source_back": {
+          "bits": [],
+          "tag": null
+        }
+      }
+    ],
+    "target_n": 3,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": null
+        },
+        "target_back": [
+          false,
+          false,
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 25,
+    "M": 9,
+    "case": {
+      "constant": true,
+      "extra": [],
+      "id": "sum/0588",
+      "inputs": [
+        1,
+        1,
+        1
+      ],
+      "label": "complete-signed-aliased",
+      "n": 0
+    },
+    "clauses": [
+      [
+        -1
+      ],
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        -1,
+        -1,
+        -2
+      ],
+      [
+        1,
+        -1,
+        2
+      ],
+      [
+        -1,
+        1,
+        2
+      ],
+      [
+        2,
+        1,
+        -3
+      ],
+      [
+        -2,
+        -1,
+        -3
+      ],
+      [
+        2,
+        -1,
+        3
+      ],
+      [
+        -2,
+        1,
+        3
+      ]
+    ],
+    "division": true,
+    "factor": 2,
+    "forward": [
+      {
+        "accepted": true,
+        "image": [
+          false,
+          false,
+          false
+        ],
+        "sum": false,
+        "u": 0
+      }
+    ],
+    "kind": "sum",
+    "out": 3,
+    "sources": [
+      {
+        "image": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "source": {
+          "bits": [],
+          "tag": false
+        },
+        "source_back": {
+          "bits": [],
+          "tag": false
+        }
+      },
+      {
+        "image": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "source": {
+          "bits": [],
+          "tag": true
+        },
+        "source_back": {
+          "bits": [],
+          "tag": true
+        }
+      }
+    ],
+    "target_n": 4,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": false
+        },
+        "target_back": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "bits": [],
+          "tag": true
+        },
+        "target_back": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "u": 8
+      },
+      {
+        "accepted": false,
+        "u": 9
+      },
+      {
+        "accepted": false,
+        "u": 10
+      },
+      {
+        "accepted": false,
+        "u": 11
+      },
+      {
+        "accepted": false,
+        "u": 12
+      },
+      {
+        "accepted": false,
+        "u": 13
+      },
+      {
+        "accepted": false,
+        "u": 14
+      },
+      {
+        "accepted": false,
+        "u": 15
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 25,
+    "M": 10,
+    "case": {
+      "constant": true,
+      "extra": [
+        []
+      ],
+      "id": "sum/0589",
+      "inputs": [
+        1,
+        1,
+        1
+      ],
+      "label": "complete-signed-aliased",
+      "n": 0
+    },
+    "clauses": [
+      [
+        -1
+      ],
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        -1,
+        -1,
+        -2
+      ],
+      [
+        1,
+        -1,
+        2
+      ],
+      [
+        -1,
+        1,
+        2
+      ],
+      [
+        2,
+        1,
+        -3
+      ],
+      [
+        -2,
+        -1,
+        -3
+      ],
+      [
+        2,
+        -1,
+        3
+      ],
+      [
+        -2,
+        1,
+        3
+      ],
+      []
+    ],
+    "division": false,
+    "factor": 1,
+    "forward": [
+      {
+        "accepted": false,
+        "image": [
+          false,
+          false,
+          false
+        ],
+        "sum": false,
+        "u": 0
+      }
+    ],
+    "kind": "sum",
+    "out": 3,
+    "sources": [],
+    "target_n": 3,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      }
+    ]
+  },
+  {
+    "K": 3,
+    "L": 25,
+    "M": 10,
+    "case": {
+      "constant": true,
+      "extra": [
+        []
+      ],
+      "id": "sum/0589",
+      "inputs": [
+        1,
+        1,
+        1
+      ],
+      "label": "complete-signed-aliased",
+      "n": 0
+    },
+    "clauses": [
+      [
+        -1
+      ],
+      [
+        1,
+        1,
+        -2
+      ],
+      [
+        -1,
+        -1,
+        -2
+      ],
+      [
+        1,
+        -1,
+        2
+      ],
+      [
+        -1,
+        1,
+        2
+      ],
+      [
+        2,
+        1,
+        -3
+      ],
+      [
+        -2,
+        -1,
+        -3
+      ],
+      [
+        2,
+        -1,
+        3
+      ],
+      [
+        -2,
+        1,
+        3
+      ],
+      []
+    ],
+    "division": true,
+    "factor": 2,
+    "forward": [
+      {
+        "accepted": false,
+        "image": [
+          false,
+          false,
+          false
+        ],
+        "sum": false,
+        "u": 0
+      }
+    ],
+    "kind": "sum",
+    "out": 3,
+    "sources": [],
+    "target_n": 4,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      },
+      {
+        "accepted": false,
+        "u": 4
+      },
+      {
+        "accepted": false,
+        "u": 5
+      },
+      {
+        "accepted": false,
+        "u": 6
+      },
+      {
+        "accepted": false,
+        "u": 7
+      },
+      {
+        "accepted": false,
+        "u": 8
+      },
+      {
+        "accepted": false,
+        "u": 9
+      },
+      {
+        "accepted": false,
+        "u": 10
+      },
+      {
+        "accepted": false,
+        "u": 11
+      },
+      {
+        "accepted": false,
+        "u": 12
+      },
+      {
+        "accepted": false,
+        "u": 13
+      },
+      {
+        "accepted": false,
+        "u": 14
+      },
+      {
+        "accepted": false,
+        "u": 15
+      }
+    ]
+  },
+  {
+    "case": {
+      "b": 0,
+      "clauses": [],
+      "id": "slice/0000",
+      "label": "complete-normalized",
+      "n": 0
+    },
+    "clauses": [],
+    "fibers": [
+      {
+        "count": 1,
+        "sources": [
+          {
+            "back": [],
+            "helper": [],
+            "image": []
+          }
+        ],
+        "targets": [
+          {
+            "back": [],
+            "helper": [],
+            "u": 0
+          }
+        ],
+        "u": 0
+      }
+    ],
+    "forward": [],
+    "kind": "slice",
+    "restrictions": [
+      {
+        "pruned": [],
+        "rows": [],
+        "tag": 0,
+        "truth": [
+          true
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "image": [],
+        "source": {
+          "boundary": [],
+          "helper": []
+        },
+        "source_back": {
+          "boundary": [],
+          "helper": []
+        }
+      }
+    ],
+    "target_n": 0,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "boundary": [],
+          "helper": []
+        },
+        "target_back": [],
+        "u": 0
+      }
+    ]
+  },
+  {
+    "case": {
+      "b": 0,
+      "clauses": [
+        []
+      ],
+      "id": "slice/0001",
+      "label": "complete-normalized",
+      "n": 0
+    },
+    "clauses": [
+      []
+    ],
+    "fibers": [
+      {
+        "count": 0,
+        "sources": [],
+        "targets": [],
+        "u": 0
+      }
+    ],
+    "forward": [],
+    "kind": "slice",
+    "restrictions": [
+      {
+        "pruned": [],
+        "rows": [
+          []
+        ],
+        "tag": 0,
+        "truth": [
+          false
+        ]
+      }
+    ],
+    "sources": [],
+    "target_n": 0,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      }
+    ]
+  },
+  {
+    "case": {
+      "b": 0,
+      "clauses": [],
+      "id": "slice/0002",
+      "label": "complete-normalized",
+      "n": 1
+    },
+    "clauses": [],
+    "fibers": [
+      {
+        "count": 2,
+        "sources": [
+          {
+            "back": [
+              false
+            ],
+            "helper": [
+              false
+            ],
+            "image": [
+              false
+            ]
+          },
+          {
+            "back": [
+              true
+            ],
+            "helper": [
+              true
+            ],
+            "image": [
+              true
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "back": [
+              false
+            ],
+            "helper": [
+              false
+            ],
+            "u": 0
+          },
+          {
+            "back": [
+              true
+            ],
+            "helper": [
+              true
+            ],
+            "u": 1
+          }
+        ],
+        "u": 0
+      }
+    ],
+    "forward": [],
+    "kind": "slice",
+    "restrictions": [
+      {
+        "pruned": [],
+        "rows": [],
+        "tag": 0,
+        "truth": [
+          true
+        ]
+      },
+      {
+        "pruned": [],
+        "rows": [],
+        "tag": 1,
+        "truth": [
+          true
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "image": [
+          false
+        ],
+        "source": {
+          "boundary": [],
+          "helper": [
+            false
+          ]
+        },
+        "source_back": {
+          "boundary": [],
+          "helper": [
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          true
+        ],
+        "source": {
+          "boundary": [],
+          "helper": [
+            true
+          ]
+        },
+        "source_back": {
+          "boundary": [],
+          "helper": [
+            true
+          ]
+        }
+      }
+    ],
+    "target_n": 1,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "boundary": [],
+          "helper": [
+            false
+          ]
+        },
+        "target_back": [
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "boundary": [],
+          "helper": [
+            true
+          ]
+        },
+        "target_back": [
+          true
+        ],
+        "u": 1
+      }
+    ]
+  },
+  {
+    "case": {
+      "b": 1,
+      "clauses": [],
+      "id": "slice/0003",
+      "label": "complete-normalized",
+      "n": 1
+    },
+    "clauses": [],
+    "fibers": [
+      {
+        "count": 1,
+        "sources": [
+          {
+            "back": [],
+            "helper": [],
+            "image": [
+              false
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "back": [
+              false
+            ],
+            "helper": [],
+            "u": 0
+          }
+        ],
+        "u": 0
+      },
+      {
+        "count": 1,
+        "sources": [
+          {
+            "back": [],
+            "helper": [],
+            "image": [
+              true
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "back": [
+              true
+            ],
+            "helper": [],
+            "u": 1
+          }
+        ],
+        "u": 1
+      }
+    ],
+    "forward": [],
+    "kind": "slice",
+    "restrictions": [
+      {
+        "pruned": [],
+        "rows": [],
+        "tag": 0,
+        "truth": [
+          true,
+          true
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "image": [
+          false
+        ],
+        "source": {
+          "boundary": [
+            false
+          ],
+          "helper": []
+        },
+        "source_back": {
+          "boundary": [
+            false
+          ],
+          "helper": []
+        }
+      },
+      {
+        "image": [
+          true
+        ],
+        "source": {
+          "boundary": [
+            true
+          ],
+          "helper": []
+        },
+        "source_back": {
+          "boundary": [
+            true
+          ],
+          "helper": []
+        }
+      }
+    ],
+    "target_n": 1,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "boundary": [
+            false
+          ],
+          "helper": []
+        },
+        "target_back": [
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "boundary": [
+            true
+          ],
+          "helper": []
+        },
+        "target_back": [
+          true
+        ],
+        "u": 1
+      }
+    ]
+  },
+  {
+    "case": {
+      "b": 0,
+      "clauses": [
+        []
+      ],
+      "id": "slice/0004",
+      "label": "complete-normalized",
+      "n": 1
+    },
+    "clauses": [
+      []
+    ],
+    "fibers": [
+      {
+        "count": 0,
+        "sources": [],
+        "targets": [],
+        "u": 0
+      }
+    ],
+    "forward": [],
+    "kind": "slice",
+    "restrictions": [
+      {
+        "pruned": [],
+        "rows": [
+          []
+        ],
+        "tag": 0,
+        "truth": [
+          false
+        ]
+      },
+      {
+        "pruned": [],
+        "rows": [
+          []
+        ],
+        "tag": 1,
+        "truth": [
+          false
+        ]
+      }
+    ],
+    "sources": [],
+    "target_n": 1,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      }
+    ]
+  },
+  {
+    "case": {
+      "b": 1,
+      "clauses": [
+        []
+      ],
+      "id": "slice/0005",
+      "label": "complete-normalized",
+      "n": 1
+    },
+    "clauses": [
+      []
+    ],
+    "fibers": [
+      {
+        "count": 0,
+        "sources": [],
+        "targets": [],
+        "u": 0
+      },
+      {
+        "count": 0,
+        "sources": [],
+        "targets": [],
+        "u": 1
+      }
+    ],
+    "forward": [],
+    "kind": "slice",
+    "restrictions": [
+      {
+        "pruned": [],
+        "rows": [
+          []
+        ],
+        "tag": 0,
+        "truth": [
+          false,
+          false
+        ]
+      }
+    ],
+    "sources": [],
+    "target_n": 1,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      }
+    ]
+  },
+  {
+    "case": {
+      "b": 1,
+      "clauses": [],
+      "id": "slice/0019",
+      "label": "complete-normalized",
+      "n": 2
+    },
+    "clauses": [],
+    "fibers": [
+      {
+        "count": 2,
+        "sources": [
+          {
+            "back": [
+              false
+            ],
+            "helper": [
+              false
+            ],
+            "image": [
+              false,
+              false
+            ]
+          },
+          {
+            "back": [
+              true
+            ],
+            "helper": [
+              true
+            ],
+            "image": [
+              false,
+              true
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "back": [
+              false,
+              false
+            ],
+            "helper": [
+              false
+            ],
+            "u": 0
+          },
+          {
+            "back": [
+              false,
+              true
+            ],
+            "helper": [
+              true
+            ],
+            "u": 2
+          }
+        ],
+        "u": 0
+      },
+      {
+        "count": 2,
+        "sources": [
+          {
+            "back": [
+              false
+            ],
+            "helper": [
+              false
+            ],
+            "image": [
+              true,
+              false
+            ]
+          },
+          {
+            "back": [
+              true
+            ],
+            "helper": [
+              true
+            ],
+            "image": [
+              true,
+              true
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "back": [
+              true,
+              false
+            ],
+            "helper": [
+              false
+            ],
+            "u": 1
+          },
+          {
+            "back": [
+              true,
+              true
+            ],
+            "helper": [
+              true
+            ],
+            "u": 3
+          }
+        ],
+        "u": 1
+      }
+    ],
+    "forward": [],
+    "kind": "slice",
+    "restrictions": [
+      {
+        "pruned": [],
+        "rows": [],
+        "tag": 0,
+        "truth": [
+          true,
+          true
+        ]
+      },
+      {
+        "pruned": [],
+        "rows": [],
+        "tag": 1,
+        "truth": [
+          true,
+          true
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "image": [
+          false,
+          false
+        ],
+        "source": {
+          "boundary": [
+            false
+          ],
+          "helper": [
+            false
+          ]
+        },
+        "source_back": {
+          "boundary": [
+            false
+          ],
+          "helper": [
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          false,
+          true
+        ],
+        "source": {
+          "boundary": [
+            false
+          ],
+          "helper": [
+            true
+          ]
+        },
+        "source_back": {
+          "boundary": [
+            false
+          ],
+          "helper": [
+            true
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          false
+        ],
+        "source": {
+          "boundary": [
+            true
+          ],
+          "helper": [
+            false
+          ]
+        },
+        "source_back": {
+          "boundary": [
+            true
+          ],
+          "helper": [
+            false
+          ]
+        }
+      },
+      {
+        "image": [
+          true,
+          true
+        ],
+        "source": {
+          "boundary": [
+            true
+          ],
+          "helper": [
+            true
+          ]
+        },
+        "source_back": {
+          "boundary": [
+            true
+          ],
+          "helper": [
+            true
+          ]
+        }
+      }
+    ],
+    "target_n": 2,
+    "targets": [
+      {
+        "accepted": true,
+        "decoded": {
+          "boundary": [
+            false
+          ],
+          "helper": [
+            false
+          ]
+        },
+        "target_back": [
+          false,
+          false
+        ],
+        "u": 0
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "boundary": [
+            true
+          ],
+          "helper": [
+            false
+          ]
+        },
+        "target_back": [
+          true,
+          false
+        ],
+        "u": 1
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "boundary": [
+            false
+          ],
+          "helper": [
+            true
+          ]
+        },
+        "target_back": [
+          false,
+          true
+        ],
+        "u": 2
+      },
+      {
+        "accepted": true,
+        "decoded": {
+          "boundary": [
+            true
+          ],
+          "helper": [
+            true
+          ]
+        },
+        "target_back": [
+          true,
+          true
+        ],
+        "u": 3
+      }
+    ]
+  },
+  {
+    "case": {
+      "b": 1,
+      "clauses": [
+        []
+      ],
+      "id": "slice/0022",
+      "label": "complete-normalized",
+      "n": 2
+    },
+    "clauses": [
+      []
+    ],
+    "fibers": [
+      {
+        "count": 0,
+        "sources": [],
+        "targets": [],
+        "u": 0
+      },
+      {
+        "count": 0,
+        "sources": [],
+        "targets": [],
+        "u": 1
+      }
+    ],
+    "forward": [],
+    "kind": "slice",
+    "restrictions": [
+      {
+        "pruned": [],
+        "rows": [
+          []
+        ],
+        "tag": 0,
+        "truth": [
+          false,
+          false
+        ]
+      },
+      {
+        "pruned": [],
+        "rows": [
+          []
+        ],
+        "tag": 1,
+        "truth": [
+          false,
+          false
+        ]
+      }
+    ],
+    "sources": [],
+    "target_n": 2,
+    "targets": [
+      {
+        "accepted": false,
+        "u": 0
+      },
+      {
+        "accepted": false,
+        "u": 1
+      },
+      {
+        "accepted": false,
+        "u": 2
+      },
+      {
+        "accepted": false,
+        "u": 3
+      }
+    ]
+  }
+]

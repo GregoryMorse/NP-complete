@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "family": "linear",
+  "cases": [
+    {
+      "id": "binary-ilp/nontrivial",
+      "problem": "binary-ilp",
+      "instance": {
+        "model": "BinaryILP",
+        "fields": {
+          "nvars": 2,
+          "matrix": [
+            [
+              1,
+              -1
+            ]
+          ],
+          "rhs": [
+            0
+          ],
+          "coefficient_bits": 2,
+          "rhs_bits": 2
+        }
+      },
+      "expected_count": 3,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "binary-ilp/positive-minimal",
+      "problem": "binary-ilp",
+      "instance": {
+        "model": "BinaryILP",
+        "fields": {
+          "nvars": 0,
+          "matrix": [],
+          "rhs": [],
+          "coefficient_bits": 2,
+          "rhs_bits": 2
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "binary-ilp/negative-minimal",
+      "problem": "binary-ilp",
+      "instance": {
+        "model": "BinaryILP",
+        "fields": {
+          "nvars": 0,
+          "matrix": [
+            []
+          ],
+          "rhs": [
+            -1
+          ],
+          "coefficient_bits": 2,
+          "rhs_bits": 2
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "binary-ilp/bva/zero-row",
+      "problem": "binary-ilp",
+      "instance": {
+        "model": "BinaryILP",
+        "fields": {
+          "nvars": 2,
+          "matrix": [
+            [
+              0,
+              0
+            ]
+          ],
+          "rhs": [
+            0
+          ],
+          "coefficient_bits": 1,
+          "rhs_bits": 1
+        }
+      },
+      "expected_count": 4,
+      "roles": [],
+      "categories": [
+        "zero-row",
+        "free-choices"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "binary-ilp/bva/infeasible-zero-row",
+      "problem": "binary-ilp",
+      "instance": {
+        "model": "BinaryILP",
+        "fields": {
+          "nvars": 2,
+          "matrix": [
+            [
+              0,
+              0
+            ]
+          ],
+          "rhs": [
+            -1
+          ],
+          "coefficient_bits": 1,
+          "rhs_bits": 1
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "zero-row",
+        "infeasible-rhs"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "binary-ilp/bva/signed-128-bit-row",
+      "problem": "binary-ilp",
+      "instance": {
+        "model": "BinaryILP",
+        "fields": {
+          "nvars": 2,
+          "matrix": [
+            [
+              170141183460469231731687303715884105728,
+              -170141183460469231731687303715884105728
+            ]
+          ],
+          "rhs": [
+            0
+          ],
+          "coefficient_bits": 129,
+          "rhs_bits": 1
+        }
+      },
+      "expected_count": 3,
+      "roles": [],
+      "categories": [
+        "bit-boundary",
+        "negative-coefficients"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "successful": true,
+  "canonical_admission": false,
+  "production_admission": false,
+  "scope": "Fixed per-clause binary slack and carry-free positional layout. Python prototype and conditional dominance comparisons; universal Lean obligations remain open.",
+  "stats": {
+    "profiles": 492,
+    "source_worlds": 1955,
+    "target_worlds": 31739,
+    "subset_payload_savings": 487,
+    "fewer_items": 170,
+    "partition_preconditions": 486,
+    "partition_payload_savings": 486,
+    "partition_complete_profiles": 483,
+    "partition_target_worlds": 63432,
+    "strict_positive_controls": 424,
+    "zero_count_controls": 59
+  },
+  "orderings": {
+    "profiles": 442,
+    "permutation_checks": 833,
+    "strict_controls": [
+      {
+        "widths": [
+          [
+            10,
+            6
+          ],
+          [
+            6,
+            10
+          ]
+        ],
+        "fields": [
+          [
+            588,
+            530,
+            10,
+            10
+          ],
+          [
+            596,
+            510,
+            10,
+            9
+          ]
+        ]
+      },
+      {
+        "widths": [
+          [
+            3,
+            5,
+            12
+          ],
+          [
+            3,
+            12,
+            5
+          ]
+        ],
+        "fields": [
+          [
+            4064,
+            3678,
+            12,
+            12
+          ],
+          [
+            4232,
+            3615,
+            13,
+            12
+          ]
+        ]
+      }
+    ]
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 100000000
+  },
+  "peak_job_commit_bytes": 39718912,
+  "elapsed_seconds": 0.270274700014852,
+  "sha256": {
+    "np/research/mixed_radix/mixed_radix.py": "dada7002146beec18a6b98b9e077b26bfd2af5e6d7c6901fac31b1477ed61100",
+    "np/research/mixed_radix/compare.py": "7f4bce6674fc9c577225e71fe565991d5a66395da08e7005aae5197c316b7113",
+    "np/research/mixed_radix/README.md": "12183b917deb2280fb008276058cecb60eb5dadce55ed553dd9135add61b54c0",
+    "np/formal/check_sat_subset_sum.py": "777b70ebe75df93e84116ac7590e9f3ebb27a2a309d874f8e54ef306d4f383da",
+    "np/transforms/numeric.py": "c480da2db3fc626442b1f15d8e8b51b3ebc1b89e96d7bca9ea2ecafae143bc9d",
+    "np/encodings/partition_forward.py": "6b32db5849378db34d63c288bece13a0ba6540b56acf9efc12911cbaea201021",
+    "np/families/numeric.py": "08d4c8be1355907b00880d1323e4ea3d9f9e519c7d3194955e00490b3ef4429f",
+    "np/model.py": "22a1bf4f8749270ecd1e7ffa60c4f3c3143f3b035d186043485dbe1c5af506c1"
+  }
+}

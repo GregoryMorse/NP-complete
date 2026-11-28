@@ -1,0 +1,38 @@
+{
+  "successful": true,
+  "canonical_admission": true,
+  "compatibility_only": true,
+  "adds_coverage": false,
+  "canonical_verification": "formal/verification.json",
+  "audited_declarations": {
+    "NPFormal.ParityCensus.capacity": [
+      "propext"
+    ],
+    "NPFormal.ParityCensus.maximum_patterns": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.ParityCensus.maximum_balanced": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.ParityCensus.fixed_capacity": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "axiom_log": "'NPFormal.ParityCensus.capacity' depends on axioms: [propext]\n'NPFormal.ParityCensus.maximum_patterns' depends on axioms: [propext, Quot.sound]\n'NPFormal.ParityCensus.maximum_balanced' depends on axioms: [propext, Quot.sound]\n'NPFormal.ParityCensus.fixed_capacity' depends on axioms: [propext, Quot.sound]\n",
+  "scope": "Compatibility aliases of four canonical finite parity census lemmas. Ordinary-CNF, count and minimum-helper size proofs are recorded in the canonical ParityBounds audit. This receipt adds no grid or theorem coverage.",
+  "elapsed_seconds": 0.9481061999686062,
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1000000000
+  },
+  "peak_job_commit_bytes": 868327424,
+  "sha256": {
+    "np/research/arithmetic_frontend/ParitySliceCapacity.lean": "726aa15d7d8970e82e6d4d46632c24b8cff24727ded5be2991c1585eac9e2bf2",
+    "np/research/arithmetic_frontend/verify_parity_aliases.py": "b31489df99d1f1b040b989d4fa335fc5fac21e9e48e3f40500e2f18d3d6e59bf",
+    "np/formal/verification.json": "b6008462ad8095bf3733f763d43d57bd2138173239ade945eb81d8df800c8a96",
+    "np/formal/NPFormal/ParityCensus.lean": "4db3c78eb7e7414b384d1ce625f81e6ebf818cd469e4d676371339245c38de9a"
+  }
+}

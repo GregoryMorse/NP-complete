@@ -1,0 +1,65 @@
+{
+  "certificate": {
+    "schema_version": 1,
+    "kind": "nae_reference_infeasibility_v1",
+    "rule": "global_complement_pair",
+    "basis": {
+      "schema_version": 1,
+      "kind": "boolean_representation_infeasible_v1",
+      "specification": {
+        "boundary": 3,
+        "auxiliary": 3,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "contract": "uniform",
+        "factor": 2,
+        "family": "nae",
+        "reference_mode": "anchored"
+      },
+      "specification_sha256": "717802e832dcb98fe7617aeb397672ccf9e6b933c060922ebcdc60b879b76564",
+      "independently_proven": true,
+      "global_reduction_optimality": false,
+      "lower_bound": {
+        "status": "infeasible_entire_template",
+        "nodes": 1363,
+        "elapsed_seconds": 0.017316300072707236,
+        "semantic_constraints": 111,
+        "constraint_count_bound": null
+      },
+      "scope": "Every constraint subset at these fixed slots, family, decoder and witness domain; no bound on number of constraints."
+    },
+    "basis_sha256": "0d534f99475f0d06da2ad7484753309499c0300f2131969f917641e5117b9b83",
+    "specification": {
+      "boundary": 3,
+      "auxiliary": 3,
+      "width": 3,
+      "relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "contract": "uniform",
+      "factor": 4,
+      "family": "nae",
+      "reference_mode": "free"
+    },
+    "specification_sha256": "93d46e0e779eb59a1de15c8c7eedf954eba7bad909d996169ed0cc7c11220399",
+    "independently_proven": true,
+    "global_reduction_optimality": false,
+    "scope": "Whole frozen template; paired reference phases preserve (in)feasibility."
+  }
+}

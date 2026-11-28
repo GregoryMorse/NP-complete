@@ -1,0 +1,177 @@
+{
+  "successful": true,
+  "audited_declarations": {
+    "NPFormal.DeletionFan.next": [],
+    "NPFormal.DeletionFan.prev": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFan.next_prev": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFan.prev_ne_next": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFan.Cycle": [],
+    "NPFormal.DeletionFan.Bipartite": [],
+    "NPFormal.DeletionFan.triangleVertex": [],
+    "NPFormal.DeletionFan.triangleCycle": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFan.triangle_not_bipartite": [
+      "propext"
+    ],
+    "NPFormal.DeletionFan.Fan": [],
+    "NPFormal.DeletionFan.Satellite": [],
+    "NPFormal.DeletionFan.Vertex": [],
+    "NPFormal.DeletionFan.edge": [],
+    "NPFormal.DeletionFan.edge_member": [],
+    "NPFormal.DeletionFan.adjacent": [],
+    "NPFormal.DeletionFan.symmetric": [
+      "propext"
+    ],
+    "NPFormal.DeletionFan.coreMask": [],
+    "NPFormal.DeletionFan.no_retained_core_edge": [
+      "propext"
+    ],
+    "NPFormal.DeletionFan.satellite_degree": [
+      "propext"
+    ],
+    "NPFormal.DeletionFan.cover_forest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFan.cover_bipartite": [
+      "propext"
+    ],
+    "NPFormal.DeletionFan.triangle_edges": [],
+    "NPFormal.DeletionFan.uncovered_satellite_forest": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFan.uncovered_satellite_bipartite": [
+      "propext"
+    ],
+    "NPFormal.DeletionFan.bundle": [],
+    "NPFormal.DeletionFan.bundle_nodup": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFan.disjoint_bundles": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFan.satellites": [],
+    "NPFormal.DeletionFan.satellite_member": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFan.deletedAux": [],
+    "NPFormal.DeletionFan.missedEdges": [],
+    "NPFormal.DeletionFan.missed_edges_length": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFan.Mode": [],
+    "NPFormal.DeletionFan.acceptsGraph": [],
+    "NPFormal.DeletionFan.cover_accepts_graph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFan.weighted_charges": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFan.accepted_charges": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFan.accepts": [],
+    "NPFormal.DeletionFan.extend": [],
+    "NPFormal.DeletionFan.extend_cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFan.core_restrict": [],
+    "NPFormal.DeletionFan.extend_restrict": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFan.exact_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFan.decision": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFan.emittedVertices": [],
+    "NPFormal.DeletionFan.emittedEdges": [],
+    "NPFormal.DeletionFan.emitted_adjacency": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFan.emitted_sizes": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFan.degree_one_forest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFan.oneCopyEdge": [
+      "propext"
+    ],
+    "NPFormal.DeletionFan.deleteSatellite": [
+      "propext"
+    ],
+    "NPFormal.DeletionFan.one_copy_extra_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFan.noCopyMatching": [
+      "propext"
+    ],
+    "NPFormal.DeletionFan.zero_copy_wrong_decision": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "replay": {
+    "layouts": 9,
+    "core_words": 193
+  },
+  "sha256": {
+    "research/graph_deletion/TightCoverBudget.lean": "97cb8fa54071219a510af7a9a056a18400cae43dcb5cbec907f883f4526805ba",
+    "research/graph_deletion/DeletionFan.lean": "a8fe8554cc10b6f89c6c91d249dd49f5b5d0978d3ee7436f08f8cc5263056d99",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "research/graph_deletion/verify_fan.py": "4d28f8047455ccb5b40acd1f48dfec4a7b470bc031aefede54e3288f4b7e156f",
+    "research/graph_deletion/tight_cover.py": "829a5cf0ffd8ad3b58488a2f6155682769acbc329e810fcadb3df4f19185a86d",
+    "encodings/deletion_layout.py": "b848c9c426d470ac6bf1db5b29cbbd0a19bd79c8628456fa6f18abafc33b83a6",
+    "transforms/deletions.py": "d1af19dc9c456f6b8799c5d74e119d0bded95253ed35f07bf326e77e089bffc8",
+    "encodings/local_tuples.py": "85fa8bb017a0046ba87aedf63faff7a6b9dad933c1eccb1aefc81d1dff30a9c7",
+    "families/deletions.py": "32a92c29b7134579c2c01453d804b72fdc166e8cc2594ffc753b999e56d0bf2a",
+    "graphs.py": "a7f7c58d90fc79f593c0b955821f1b6ecdccfcf3901dc57b4d1b9755ff6bccf6",
+    "classic.py": "17ee6726d6cbc22a3c3728fbc7368ab1152f45abbd3354cdc01bfc0704318f8e",
+    "model.py": "22a1bf4f8749270ecd1e7ffa60c4f3c3143f3b035d186043485dbe1c5af506c1"
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 700000000
+  },
+  "peak_job_commit_bytes": 553291776
+}

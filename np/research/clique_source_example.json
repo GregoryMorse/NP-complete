@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "admitted_fixture": false,
+  "source_record": "csplib:prob074",
+  "source_url": "https://www.csplib.org/Problems/prob074/",
+  "attribution": "CSPLib problem 074, proposed by Ciaran McCreesh",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source_vertex_numbering": "one-based; stored here zero-based",
+  "graph": {
+    "nvertices": 5,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ]
+    ]
+  },
+  "independently_enumerated_counts": {
+    "by_size": [
+      1,
+      5,
+      6,
+      1,
+      0,
+      0
+    ],
+    "threshold_at_least_2": 7,
+    "exactly_2": 6,
+    "maximum_size": 3,
+    "maximum_witnesses": 1,
+    "maximal_witnesses": 4
+  },
+  "prototype_sha256": "e083cf7c29d55a4af85ed03859dc436c355a5f53604b13e7bcc2fb94ae3616ac"
+}

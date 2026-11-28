@@ -1,0 +1,2130 @@
+{
+  "schema_version": 1,
+  "family": "graph-maps-and-lists",
+  "cases": [
+    {
+      "id": "list-3-coloring/nontrivial",
+      "problem": "list-3-coloring",
+      "instance": {
+        "model": "ListColoring3",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "lists": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        }
+      },
+      "expected_count": 5,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "list-3-coloring/positive-minimal",
+      "problem": "list-3-coloring",
+      "instance": {
+        "model": "ListColoring3",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "lists": []
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "list-3-coloring/negative-minimal",
+      "problem": "list-3-coloring",
+      "instance": {
+        "model": "ListColoring3",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "lists": [
+            []
+          ]
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "empty-list"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "list-3-coloring/all-colors",
+      "problem": "list-3-coloring",
+      "instance": {
+        "model": "ListColoring3",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "lists": [
+            [
+              0,
+              1,
+              2
+            ]
+          ]
+        }
+      },
+      "expected_count": 3,
+      "roles": [],
+      "categories": [
+        "free-vertex"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "list-3-coloring/singleton",
+      "problem": "list-3-coloring",
+      "instance": {
+        "model": "ListColoring3",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "lists": [
+            [
+              2
+            ]
+          ]
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "fixed-label"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "list-3-coloring/singleton-reference-reused",
+      "problem": "list-3-coloring",
+      "instance": {
+        "model": "ListColoring3",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "lists": [
+            [
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        }
+      },
+      "expected_count": 2,
+      "roles": [],
+      "categories": [
+        "reused-reference"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "list-3-coloring/conflicting-singletons",
+      "problem": "list-3-coloring",
+      "instance": {
+        "model": "ListColoring3",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "lists": [
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ]
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "conflicting-colors"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "precoloring-extension-3/nontrivial",
+      "problem": "precoloring-extension-3",
+      "instance": {
+        "model": "Precoloring3",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "fixed": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "expected_count": 4,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "precoloring-extension-3/positive-minimal",
+      "problem": "precoloring-extension-3",
+      "instance": {
+        "model": "Precoloring3",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "fixed": []
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "precoloring-extension-3/negative-minimal",
+      "problem": "precoloring-extension-3",
+      "instance": {
+        "model": "Precoloring3",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "fixed": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "inconsistent-partial-assignment"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "precoloring-extension-3/no-fixed-vertices",
+      "problem": "precoloring-extension-3",
+      "instance": {
+        "model": "Precoloring3",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "fixed": []
+        }
+      },
+      "expected_count": 12,
+      "roles": [],
+      "categories": [
+        "free-palette"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "precoloring-extension-3/unused-fixed-color",
+      "problem": "precoloring-extension-3",
+      "instance": {
+        "model": "Precoloring3",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "fixed": [
+            [
+              0,
+              2
+            ]
+          ]
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "fixed-label"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "precoloring-extension-3/all-fixed-proper",
+      "problem": "precoloring-extension-3",
+      "instance": {
+        "model": "Precoloring3",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "fixed": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "all-fixed"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "precoloring-extension-3/four-clique-uncolorable",
+      "problem": "precoloring-extension-3",
+      "instance": {
+        "model": "Precoloring3",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "fixed": []
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "canonical-unsat"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "list-3-coloring/six-cycle",
+      "problem": "list-3-coloring",
+      "instance": {
+        "model": "ListColoring3",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 6,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "lists": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ]
+        }
+      },
+      "expected_count": 66,
+      "roles": [],
+      "categories": [
+        "canonical-cycle",
+        "challenge"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "list-3-coloring/odd-cycle-two-colors",
+      "problem": "list-3-coloring",
+      "instance": {
+        "model": "ListColoring3",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 5,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "lists": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "odd-cycle",
+        "challenge"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "precoloring-extension-3/six-cycle",
+      "problem": "precoloring-extension-3",
+      "instance": {
+        "model": "Precoloring3",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 6,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "fixed": []
+        }
+      },
+      "expected_count": 66,
+      "roles": [],
+      "categories": [
+        "canonical-cycle",
+        "challenge"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "graph-homomorphism/six-cycle-self-map",
+      "problem": "graph-homomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 6,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 6,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "kind": "graph-homomorphism"
+        }
+      },
+      "expected_count": 132,
+      "roles": [],
+      "categories": [
+        "canonical-cycle",
+        "challenge",
+        "raw-multiplicity"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "graph-homomorphism/nontrivial",
+      "problem": "graph-homomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "kind": "graph-homomorphism"
+        }
+      },
+      "expected_count": 6,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "graph-homomorphism/positive-minimal",
+      "problem": "graph-homomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "kind": "graph-homomorphism"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "empty-map"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "graph-homomorphism/negative-minimal",
+      "problem": "graph-homomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "kind": "graph-homomorphism"
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "empty-host"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "graph-homomorphism/empty-pattern-nonempty-host",
+      "problem": "graph-homomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "kind": "graph-homomorphism"
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "empty-pattern"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "graph-homomorphism/independent-pattern-extra-edge",
+      "problem": "graph-homomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "kind": "graph-homomorphism"
+        }
+      },
+      "expected_count": 4,
+      "roles": [],
+      "categories": [
+        "induced-nonedge"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "graph-homomorphism/directed-reversed-labels",
+      "problem": "graph-homomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  1,
+                  0
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "kind": "graph-homomorphism"
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "arc-orientation"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "graph-homomorphism/directed-cycle-rotations",
+      "problem": "graph-homomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "kind": "graph-homomorphism"
+        }
+      },
+      "expected_count": 3,
+      "roles": [],
+      "categories": [
+        "labeled-embeddings"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "graph-homomorphism/hall-star-versus-path",
+      "problem": "graph-homomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "kind": "graph-homomorphism"
+        }
+      },
+      "expected_count": 18,
+      "roles": [],
+      "categories": [
+        "injectivity",
+        "hall-support"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "subgraph-isomorphism/six-cycle-self-map",
+      "problem": "subgraph-isomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 6,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 6,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "kind": "subgraph-isomorphism"
+        }
+      },
+      "expected_count": 12,
+      "roles": [],
+      "categories": [
+        "canonical-cycle",
+        "challenge",
+        "raw-multiplicity"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "subgraph-isomorphism/nontrivial",
+      "problem": "subgraph-isomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "kind": "subgraph-isomorphism"
+        }
+      },
+      "expected_count": 6,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "subgraph-isomorphism/positive-minimal",
+      "problem": "subgraph-isomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "kind": "subgraph-isomorphism"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "empty-map"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "subgraph-isomorphism/negative-minimal",
+      "problem": "subgraph-isomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "kind": "subgraph-isomorphism"
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "empty-host"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "subgraph-isomorphism/empty-pattern-nonempty-host",
+      "problem": "subgraph-isomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "kind": "subgraph-isomorphism"
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "empty-pattern"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "subgraph-isomorphism/independent-pattern-extra-edge",
+      "problem": "subgraph-isomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "kind": "subgraph-isomorphism"
+        }
+      },
+      "expected_count": 2,
+      "roles": [],
+      "categories": [
+        "induced-nonedge"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "subgraph-isomorphism/directed-reversed-labels",
+      "problem": "subgraph-isomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  1,
+                  0
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "kind": "subgraph-isomorphism"
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "arc-orientation"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "subgraph-isomorphism/directed-cycle-rotations",
+      "problem": "subgraph-isomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "kind": "subgraph-isomorphism"
+        }
+      },
+      "expected_count": 3,
+      "roles": [],
+      "categories": [
+        "labeled-embeddings"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "subgraph-isomorphism/hall-star-versus-path",
+      "problem": "subgraph-isomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "kind": "subgraph-isomorphism"
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "injectivity",
+        "hall-support"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "induced-subgraph-isomorphism/six-cycle-self-map",
+      "problem": "induced-subgraph-isomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 6,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 6,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "kind": "induced-subgraph-isomorphism"
+        }
+      },
+      "expected_count": 12,
+      "roles": [],
+      "categories": [
+        "canonical-cycle",
+        "challenge",
+        "raw-multiplicity"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "induced-subgraph-isomorphism/nontrivial",
+      "problem": "induced-subgraph-isomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "kind": "induced-subgraph-isomorphism"
+        }
+      },
+      "expected_count": 6,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "induced-subgraph-isomorphism/positive-minimal",
+      "problem": "induced-subgraph-isomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "kind": "induced-subgraph-isomorphism"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "empty-map"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "induced-subgraph-isomorphism/negative-minimal",
+      "problem": "induced-subgraph-isomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 1,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "kind": "induced-subgraph-isomorphism"
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "empty-host"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "induced-subgraph-isomorphism/empty-pattern-nonempty-host",
+      "problem": "induced-subgraph-isomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "kind": "induced-subgraph-isomorphism"
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "empty-pattern"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "induced-subgraph-isomorphism/independent-pattern-extra-edge",
+      "problem": "induced-subgraph-isomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "kind": "induced-subgraph-isomorphism"
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "induced-nonedge"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "induced-subgraph-isomorphism/directed-reversed-labels",
+      "problem": "induced-subgraph-isomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  1,
+                  0
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "kind": "induced-subgraph-isomorphism"
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "arc-orientation"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "induced-subgraph-isomorphism/directed-cycle-rotations",
+      "problem": "induced-subgraph-isomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "kind": "induced-subgraph-isomorphism"
+        }
+      },
+      "expected_count": 3,
+      "roles": [],
+      "categories": [
+        "labeled-embeddings"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    },
+    {
+      "id": "induced-subgraph-isomorphism/hall-star-versus-path",
+      "problem": "induced-subgraph-isomorphism",
+      "instance": {
+        "model": "GraphMapping",
+        "fields": {
+          "pattern": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "host": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "kind": "induced-subgraph-isomorphism"
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "injectivity",
+        "hall-support"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit hand-counted graph instance, checked by independent full color/map enumeration. No external exercise text copied."
+      }
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "snapshot": "2026-10-27",
+  "repository": "https://github.com/PierreSenellart/descriptive-complexity",
+  "commit": "fc068f65d3c07d48539238f54afccd7c5da240fc",
+  "upstream_lean": "leanprover/lean4:v4.35.0",
+  "license": {
+    "spdx": "Apache-2.0",
+    "source_path": "LICENSE",
+    "retained_copy": "licenses/Apache-2.0.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "notice_file_present": false
+  },
+  "adopted": [
+    {
+      "upstream_path": "DescriptiveComplexity/OccurrencePrefix.lean",
+      "upstream_sha256": "e068b29d30a63107017b4b996a672575bd4cde7caeb400fd77fd0f05e1684fd3",
+      "retained_reference": "references/OccurrencePrefix.lean",
+      "local_adaptation": "NPFormal/Prefix.lean",
+      "review": "Entire upstream file read. Reviewed prefix recurrence, uniqueness by predecessor induction, finite-order assumptions, last-occurrence and empty-clause treatment. Local list recurrence changes occurrence universe and allocates only width-3 excess auxiliaries. All local proofs rebuilt independently; upstream imports/theorems not trusted or imported.",
+      "modified": true,
+      "copyright_header_retained": true,
+      "compiled_upstream_reference": false
+    }
+  ],
+  "inspected_but_not_imported": [
+    {
+      "path": "DescriptiveComplexity/Problems/ThreeSat/CountingFromSat.lean",
+      "review_scope": "Definitions, semantic overview and allTrue_iff proof; not the complete 700-line development.",
+      "finding": "A distinct full-iff counting reduction exists; the decision chain is explicitly nonparsimonious. No code taken from this file."
+    },
+    {
+      "path": "DescriptiveComplexity/Problems/Sat/Counting.lean",
+      "review_scope": "Definition and first 90 lines.",
+      "finding": "Models include only occurring variables; unused domain elements are fixed false. Our declared unused variables remain free. Not a drop-in contract."
+    },
+    {
+      "path": "DescriptiveComplexity/Problems/CliqueFamily/Counting.lean",
+      "review_scope": "Definitions and first 82 lines.",
+      "finding": "Counts exactly threshold-sized cliques, whereas our node counts all cliques at least threshold size. No silent substitution."
+    }
+  ],
+  "other_candidates": [
+    {
+      "repository": "https://github.com/DominikPeters/HardnessReductionsLean",
+      "status": "Primary README reviewed for catalog/cost-model scope; license not verified, no source copied."
+    },
+    {
+      "repository": "https://github.com/alonamaloh/complexity-lean",
+      "status": "Primary README reports Apache-2.0 and explicit conditional computability obligations. No source copied; not relied upon for machine-model NP claims."
+    }
+  ],
+  "trust_boundary": "Local pinned Lean kernel build, explicit axiom audit and source review. Repository popularity, CI, AI-generated labels and completeness claims are not correctness evidence.",
+  "additional_repositories": [
+    {
+      "repository": "https://github.com/RBarish-UTokyo/NPCompleteness-Lean4",
+      "commit": "3e603e795b44fedcf7d6dd65b7d1e30547ead925",
+      "upstream_lean": "leanprover/lean4:v4.35.0-rc2",
+      "local_lean": "leanprover/lean4:v4.35.0",
+      "registry": {
+        "id": "PALOMAR-2026-10-02-000013",
+        "version": 1,
+        "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-10-02-000013&version=1",
+        "retained_record": "references/PalomarNPCompleteness.json",
+        "sha256": "9f2d7e6328cc38fbf1eb5ee330b821f0ea437efbff2afde3e7a1fab86c6cf0c6",
+        "license_challenge_solution_hashes_match": true
+      },
+      "license": {
+        "spdx": "Apache-2.0",
+        "source_path": "LICENSE",
+        "retained_copy": "licenses/NPCompleteness-Lean4-Apache-2.0.txt",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "notice_file_present": false
+      },
+      "adopted": [
+        {
+          "upstream_path": "Complexity/SAT.lean",
+          "local_copy": "vendor/palomar/Complexity/SAT.lean",
+          "sha256": "56edf8fccc9aa9186b8f9ac1f5cec071e05be0c5999d22a1352d41e0851f890c",
+          "lines": 398,
+          "modified": false,
+          "review": "Entire module read: literal/clause/formula semantics, variable bounds, unary prefix-free codec, parser soundness/completeness and malformed-word exclusion. Imports only Init. No machine, complexity class, hardness or counting theorem imported. Compiled locally with pinned stable Lean."
+        }
+      ],
+      "inspected_but_not_imported": [
+        {
+          "path": "Challenge.lean",
+          "review_scope": "Entire 464-line statement: machine, NP verifiers, Karp reductions, encodings, restricted and planar variants, nondeterminism and all eight theorem types. Intentional statement placeholders are never imported."
+        },
+        {
+          "path": "Complexity/Classes.lean",
+          "review_scope": "Entire module: machine-step bounds, certificates, NP and Karp reductions."
+        },
+        {
+          "path": "Complexity/Machine.lean",
+          "review_scope": "First 155 lines only: tape, machine, run and output convention."
+        },
+        {
+          "path": "Complexity/NPCompleteness.lean",
+          "review_scope": "Entire short module: SAT/3SAT completeness and downstream transfer. Transitive Cook-Levin and machine proofs not locally rebuilt or fully reviewed."
+        },
+        {
+          "path": "Complexity/ChainThreeSAT.lean",
+          "review_scope": "First 95 and last 65 lines only: chain definitions, sizes, equisatisfiability and output bound. Not used for our counted reductions."
+        },
+        {
+          "path": "Complexity/SATBounds.lean",
+          "review_scope": "Entire source reviewed. Elementary unary codec length arguments adapted in EncodingBounds, with an unmodified reference retained. The upstream module and its ThreeSAT import are not dependencies."
+        }
+      ],
+      "counting_counterexample": {
+        "source": {
+          "nvars": 2,
+          "clauses": [
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "target": {
+          "nvars": 5,
+          "clauses": [
+            [
+              4,
+              1,
+              -3
+            ],
+            [
+              5,
+              2,
+              -4
+            ],
+            [
+              -5
+            ],
+            [
+              3
+            ]
+          ]
+        },
+        "source_count": 3,
+        "target_count": 4,
+        "positive_fibers": {
+          "10": 1,
+          "01": 1,
+          "11": 2
+        },
+        "meaning": "Decision-correct chain; an internal variable stays free at input 11. No assignment-independent divisor."
+      },
+      "integration_scope": "PalomarBridge proves decision equivalence and width preservation. Counted witnesses retain Fin n. FlatCompiler, EncodingBounds and FiniteModels prove the local fresh-prefix compiler bijection, exact parameter vector, finite counts and declared unary encoding size/witness bounds. CoverChecker, CanonicalColumns, TemplateBridge and GlobalExamples prove four signed-triple all-helper constraint bounds. No upstream machine/completeness theorem is imported. The independent catalogue representation engine, eight fixed-slot exclusions, three helper-count lower bounds and arbitrary-width bit-code bijection are local proofs. Uniform composition, dependent/private-block gluing, additive layout bounds and symbolic width/OR4 helper bounds are original local proofs. They do not import additional upstream code.",
+      "remaining_obligations": [
+        "Machine implementation and running-time adapters before transporting upstream NP-completeness to our concrete languages.",
+        "Full OR4 clause/occurrence bounds, remaining Pareto proofs, concrete compiler/graph/arithmetic adapters and native solver refinements. Generic composition/gluing is proved; whole-route optimality is not inferred."
+      ],
+      "full_upstream_np_completeness_imported": false,
+      "adapted_size_arguments": [
+        {
+          "upstream_path": "Complexity/SATBounds.lean",
+          "retained_reference": "references/PalomarSATBounds.lean",
+          "sha256": "c728045b2b275c78b5349f799831b85c5b04e26ed74168afe2c0fcf294d6e91f",
+          "local_module": "NPFormal/EncodingBounds.lean",
+          "scope": "Elementary unary-index length recurrences; declared header, witness-length and new prefix compiler bounds are local. Full source reviewed. Apache-2.0 license retained; no machine-time theorem adopted."
+        }
+      ]
+    }
+  ]
+}

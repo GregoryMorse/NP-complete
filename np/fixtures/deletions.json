@@ -1,0 +1,1799 @@
+{
+  "schema_version": 1,
+  "family": "graph-deletion",
+  "cases": [
+    {
+      "id": "feedback-vertex-set/nontrivial",
+      "problem": "feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 1,
+          "kind": "feedback-vertex-set"
+        }
+      },
+      "expected_count": 3,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "single-cycle"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "feedback-vertex-set/positive-minimal",
+      "problem": "feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 0,
+          "kind": "feedback-vertex-set"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "empty-instance"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "feedback-vertex-set/negative-minimal",
+      "problem": "feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": -1,
+          "kind": "feedback-vertex-set"
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "negative-bound"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "directed-feedback-vertex-set/nontrivial",
+      "problem": "directed-feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "threshold": 1,
+          "kind": "directed-feedback-vertex-set"
+        }
+      },
+      "expected_count": 3,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "single-cycle"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "directed-feedback-vertex-set/positive-minimal",
+      "problem": "directed-feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "threshold": 0,
+          "kind": "directed-feedback-vertex-set"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "empty-instance"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "directed-feedback-vertex-set/negative-minimal",
+      "problem": "directed-feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "threshold": -1,
+          "kind": "directed-feedback-vertex-set"
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "negative-bound"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "directed-feedback-arc-set/nontrivial",
+      "problem": "directed-feedback-arc-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "threshold": 1,
+          "kind": "directed-feedback-arc-set"
+        }
+      },
+      "expected_count": 3,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "single-cycle"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "directed-feedback-arc-set/positive-minimal",
+      "problem": "directed-feedback-arc-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "threshold": 0,
+          "kind": "directed-feedback-arc-set"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "empty-instance"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "directed-feedback-arc-set/negative-minimal",
+      "problem": "directed-feedback-arc-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": true
+            }
+          },
+          "threshold": -1,
+          "kind": "directed-feedback-arc-set"
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "negative-bound"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "odd-cycle-transversal/nontrivial",
+      "problem": "odd-cycle-transversal",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 1,
+          "kind": "odd-cycle-transversal"
+        }
+      },
+      "expected_count": 3,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "single-cycle"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "odd-cycle-transversal/positive-minimal",
+      "problem": "odd-cycle-transversal",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 0,
+          "kind": "odd-cycle-transversal"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "empty-instance"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "odd-cycle-transversal/negative-minimal",
+      "problem": "odd-cycle-transversal",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 0,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": -1,
+          "kind": "odd-cycle-transversal"
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "negative-bound"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "feedback-vertex-set/triangle-two-deletions",
+      "problem": "feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 2,
+          "kind": "feedback-vertex-set"
+        }
+      },
+      "expected_count": 6,
+      "roles": [],
+      "categories": [
+        "nonminimal-deletions"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "feedback-vertex-set/triangle-unrestricted",
+      "problem": "feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 3,
+          "kind": "feedback-vertex-set"
+        }
+      },
+      "expected_count": 7,
+      "roles": [],
+      "categories": [
+        "full-budget"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "feedback-vertex-set/four-cycle",
+      "problem": "feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 1,
+          "kind": "feedback-vertex-set"
+        }
+      },
+      "expected_count": 4,
+      "roles": [],
+      "categories": [
+        "canonical-cycle"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "feedback-vertex-set/four-clique",
+      "problem": "feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 2,
+          "kind": "feedback-vertex-set"
+        }
+      },
+      "expected_count": 6,
+      "roles": [],
+      "categories": [
+        "challenge",
+        "tight-bound"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "feedback-vertex-set/forest-free-choices",
+      "problem": "feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 1,
+          "kind": "feedback-vertex-set"
+        }
+      },
+      "expected_count": 4,
+      "roles": [],
+      "categories": [
+        "acyclic",
+        "free-choices"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "feedback-vertex-set/two-triangles-and-isolate",
+      "problem": "feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 7,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  4,
+                  5
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 2,
+          "kind": "feedback-vertex-set"
+        }
+      },
+      "expected_count": 9,
+      "roles": [],
+      "categories": [
+        "components",
+        "isolated-vertex"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "feedback-vertex-set/fan-slack-fibers",
+      "problem": "feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 5,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  4
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 2,
+          "kind": "feedback-vertex-set"
+        }
+      },
+      "expected_count": 9,
+      "roles": [],
+      "categories": [
+        "challenge",
+        "nonuniform-reference-fibers"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "feedback-vertex-set/wide-free-bound",
+      "problem": "feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [],
+              "directed": false
+            }
+          },
+          "threshold": 170141183460469231731687303715884105728,
+          "kind": "feedback-vertex-set"
+        }
+      },
+      "expected_count": 16,
+      "roles": [],
+      "categories": [
+        "128-bit-bound",
+        "isolated-vertices"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "directed-feedback-vertex-set/two-cycle-and-isolate",
+      "problem": "directed-feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "threshold": 1,
+          "kind": "directed-feedback-vertex-set"
+        }
+      },
+      "expected_count": 2,
+      "roles": [],
+      "categories": [
+        "two-cycle",
+        "isolated-vertex"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "directed-feedback-vertex-set/four-cycle-two-deletions",
+      "problem": "directed-feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  0
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "threshold": 2,
+          "kind": "directed-feedback-vertex-set"
+        }
+      },
+      "expected_count": 10,
+      "roles": [],
+      "categories": [
+        "canonical-cycle",
+        "nonminimal-deletions"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "directed-feedback-vertex-set/dag-free-vertices",
+      "problem": "directed-feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "threshold": 1,
+          "kind": "directed-feedback-vertex-set"
+        }
+      },
+      "expected_count": 5,
+      "roles": [],
+      "categories": [
+        "acyclic",
+        "vertex-slots"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "directed-feedback-vertex-set/bidirected-clique",
+      "problem": "directed-feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "threshold": 2,
+          "kind": "directed-feedback-vertex-set"
+        }
+      },
+      "expected_count": 3,
+      "roles": [],
+      "categories": [
+        "bidirected",
+        "challenge"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "directed-feedback-vertex-set/bidirected-full-budget",
+      "problem": "directed-feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "threshold": 3,
+          "kind": "directed-feedback-vertex-set"
+        }
+      },
+      "expected_count": 4,
+      "roles": [],
+      "categories": [
+        "bidirected",
+        "full-budget"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "directed-feedback-vertex-set/two-cyclic-sccs-and-isolate",
+      "problem": "directed-feedback-vertex-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 5,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "threshold": 3,
+          "kind": "directed-feedback-vertex-set"
+        }
+      },
+      "expected_count": 12,
+      "roles": [],
+      "categories": [
+        "sccs",
+        "free-choices"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "directed-feedback-arc-set/two-cycle",
+      "problem": "directed-feedback-arc-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 2,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "threshold": 1,
+          "kind": "directed-feedback-arc-set"
+        }
+      },
+      "expected_count": 2,
+      "roles": [],
+      "categories": [
+        "two-cycle"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "directed-feedback-arc-set/triangle-two-deletions",
+      "problem": "directed-feedback-arc-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "threshold": 2,
+          "kind": "directed-feedback-arc-set"
+        }
+      },
+      "expected_count": 6,
+      "roles": [],
+      "categories": [
+        "nonminimal-deletions"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "directed-feedback-arc-set/dag-free-arcs",
+      "problem": "directed-feedback-arc-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "threshold": 1,
+          "kind": "directed-feedback-arc-set"
+        }
+      },
+      "expected_count": 3,
+      "roles": [],
+      "categories": [
+        "acyclic",
+        "arc-slots"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "directed-feedback-arc-set/two-sccs-and-free-arc",
+      "problem": "directed-feedback-arc-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "threshold": 3,
+          "kind": "directed-feedback-arc-set"
+        }
+      },
+      "expected_count": 12,
+      "roles": [],
+      "categories": [
+        "sccs",
+        "free-arc"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "directed-feedback-arc-set/port-slack-fibers",
+      "problem": "directed-feedback-arc-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 10,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  1,
+                  6
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  7
+                ],
+                [
+                  3,
+                  8
+                ],
+                [
+                  3,
+                  9
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  7,
+                  0
+                ],
+                [
+                  8,
+                  0
+                ],
+                [
+                  9,
+                  0
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "threshold": 2,
+          "kind": "directed-feedback-arc-set"
+        }
+      },
+      "expected_count": 27,
+      "roles": [],
+      "categories": [
+        "challenge",
+        "nonuniform-reference-fibers"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "directed-feedback-arc-set/complete-three-tight",
+      "problem": "directed-feedback-arc-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "threshold": 3,
+          "kind": "directed-feedback-arc-set"
+        }
+      },
+      "expected_count": 6,
+      "roles": [],
+      "categories": [
+        "canonical-complete",
+        "challenge"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "directed-feedback-arc-set/complete-three-full-budget",
+      "problem": "directed-feedback-arc-set",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "directed": true
+            }
+          },
+          "threshold": 6,
+          "kind": "directed-feedback-arc-set"
+        }
+      },
+      "expected_count": 25,
+      "roles": [],
+      "categories": [
+        "canonical-complete",
+        "full-budget"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "odd-cycle-transversal/even-cycle-no-deletion",
+      "problem": "odd-cycle-transversal",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 0,
+          "kind": "odd-cycle-transversal"
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "bipartite",
+        "even-cycle"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "odd-cycle-transversal/even-cycle-free-deletions",
+      "problem": "odd-cycle-transversal",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 1,
+          "kind": "odd-cycle-transversal"
+        }
+      },
+      "expected_count": 5,
+      "roles": [],
+      "categories": [
+        "bipartite",
+        "free-choices"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "odd-cycle-transversal/five-cycle",
+      "problem": "odd-cycle-transversal",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 5,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 1,
+          "kind": "odd-cycle-transversal"
+        }
+      },
+      "expected_count": 5,
+      "roles": [],
+      "categories": [
+        "odd-cycle",
+        "challenge"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "odd-cycle-transversal/four-clique-impossible",
+      "problem": "odd-cycle-transversal",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 1,
+          "kind": "odd-cycle-transversal"
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "impossible-bound"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "odd-cycle-transversal/four-clique-two-deletions",
+      "problem": "odd-cycle-transversal",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 4,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 2,
+          "kind": "odd-cycle-transversal"
+        }
+      },
+      "expected_count": 6,
+      "roles": [],
+      "categories": [
+        "challenge",
+        "tight-bound"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "odd-cycle-transversal/triangle-two-deletions",
+      "problem": "odd-cycle-transversal",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 2,
+          "kind": "odd-cycle-transversal"
+        }
+      },
+      "expected_count": 6,
+      "roles": [],
+      "categories": [
+        "nonminimal-deletions"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "odd-cycle-transversal/fan-slack-fibers",
+      "problem": "odd-cycle-transversal",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 5,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  4
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 2,
+          "kind": "odd-cycle-transversal"
+        }
+      },
+      "expected_count": 9,
+      "roles": [],
+      "categories": [
+        "nonuniform-reference-fibers"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    },
+    {
+      "id": "odd-cycle-transversal/bipartite-free-choices",
+      "problem": "odd-cycle-transversal",
+      "instance": {
+        "model": "GraphDeletion",
+        "fields": {
+          "graph": {
+            "model": "Graph",
+            "fields": {
+              "nvertices": 3,
+              "edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "directed": false
+            }
+          },
+          "threshold": 2,
+          "kind": "odd-cycle-transversal"
+        }
+      },
+      "expected_count": 7,
+      "roles": [],
+      "categories": [
+        "bipartite",
+        "free-choices"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived graph/count checked by independent eligible-subset enumeration and DSU/Kahn verification; no external exercise prose copied."
+      }
+    }
+  ]
+}

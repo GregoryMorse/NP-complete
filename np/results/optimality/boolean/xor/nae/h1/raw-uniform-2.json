@@ -1,0 +1,94 @@
+{
+  "certificate": {
+    "schema_version": 1,
+    "kind": "nae_reference_infeasibility_v1",
+    "rule": "global_complement_pair",
+    "basis": {
+      "schema_version": 1,
+      "kind": "boolean_infeasibility_lift_v1",
+      "rule": "decision_infeasibility_inclusion",
+      "basis": {
+        "schema_version": 1,
+        "kind": "boolean_representation_infeasible_v1",
+        "specification": {
+          "boundary": 3,
+          "auxiliary": 1,
+          "width": 3,
+          "relation": [
+            true,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            false
+          ],
+          "contract": "decision",
+          "factor": 1,
+          "family": "nae",
+          "reference_mode": "anchored"
+        },
+        "specification_sha256": "7b9a7017df5b4a96ef080bf763e602ae260f5f50adb9980dad3fd3df4190cdc6",
+        "independently_proven": true,
+        "global_reduction_optimality": false,
+        "lower_bound": {
+          "status": "infeasible_entire_template",
+          "nodes": 5,
+          "elapsed_seconds": 0.001155999954789877,
+          "semantic_constraints": 29,
+          "constraint_count_bound": null
+        },
+        "scope": "Every constraint subset at these fixed slots, family, decoder and witness domain; no bound on number of constraints."
+      },
+      "basis_sha256": "6a785d1b42c0c62bbf8b6015ee88fdf3c1d12dec5116f76ef3bef09074ed5cdf",
+      "specification": {
+        "boundary": 3,
+        "auxiliary": 1,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "contract": "exact",
+        "factor": 1,
+        "family": "nae",
+        "reference_mode": "anchored"
+      },
+      "specification_sha256": "ff18d3bdb756e06a1a4981459a0657aba3fd6eb7a8543ed384528cb6d36f4ecd",
+      "independently_proven": true,
+      "global_reduction_optimality": false,
+      "scope": "Whole finite-slot constraint template; inherited decision infeasibility."
+    },
+    "basis_sha256": "0dbdc5d837cb44bfdf983477a9a5144213173b01aa5302b82edae969e8aaa1ad",
+    "specification": {
+      "boundary": 3,
+      "auxiliary": 1,
+      "width": 3,
+      "relation": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "contract": "uniform",
+      "factor": 2,
+      "family": "nae",
+      "reference_mode": "free"
+    },
+    "specification_sha256": "30ac27b2416947f54bb9f1a7ff4a01e51ccab0a87b1c52a1edd3c09c071b5c58",
+    "independently_proven": true,
+    "global_reduction_optimality": false,
+    "scope": "Whole frozen template; paired reference phases preserve (in)feasibility."
+  }
+}

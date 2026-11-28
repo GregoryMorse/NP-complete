@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-28",
+  "admitted": false,
+  "scope": "Conditional tight-cut bridge only; no general MaxCut bijection claimed.",
+  "assumptions": [
+    "nonempty simple undirected graph",
+    "U is a proved global cut upper bound, not an arbitrary threshold"
+  ],
+  "port_audits": [
+    {
+      "ports": [
+        false,
+        false
+      ],
+      "optimum": 7,
+      "extensions": 1
+    },
+    {
+      "ports": [
+        false,
+        true
+      ],
+      "optimum": 7,
+      "extensions": 1
+    },
+    {
+      "ports": [
+        true,
+        false
+      ],
+      "optimum": 7,
+      "extensions": 1
+    },
+    {
+      "ports": [
+        true,
+        true
+      ],
+      "optimum": 7,
+      "extensions": 1
+    }
+  ],
+  "private_assignments_checked": 128,
+  "graph_bound_audits": 150,
+  "positive_inputs": 75,
+  "zero_count_inputs": 75,
+  "target_witnesses_checked": 170,
+  "largest_tested": {
+    "vertices": 19,
+    "edges": 24,
+    "deletion_budget": 3
+  },
+  "loose_threshold_counterexample": {
+    "canonical_cuts": 3,
+    "bipartite_edge_subsets": 6
+  },
+  "prototype_sha256": "093c2f179cc98a0b763155e661dfd758c16aa86136b45d0aaa87a394ab5c3b40",
+  "successful": true
+}

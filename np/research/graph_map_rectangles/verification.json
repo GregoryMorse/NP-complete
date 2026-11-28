@@ -1,0 +1,59 @@
+{
+  "successful": true,
+  "bounded_profiles": 1062,
+  "raw_order_two_grammar": 81,
+  "raw_signed_clause_catalogues": {
+    "0": 1,
+    "1": 9,
+    "2": 81,
+    "3": 729
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 85000000
+  },
+  "peak_commit_bytes": 36741120,
+  "directed_four_cycle": {
+    "source_models": 4,
+    "full_target_assignments": 256,
+    "direct_shape": [
+      8,
+      26,
+      56,
+      4
+    ],
+    "rectangle_shape": [
+      8,
+      18,
+      40,
+      4
+    ],
+    "local_frontier": [
+      4,
+      8,
+      2
+    ],
+    "clause_list": [
+      [
+        -1,
+        6
+      ],
+      [
+        -2,
+        7
+      ],
+      [
+        -3,
+        8
+      ],
+      [
+        -4,
+        5
+      ]
+    ]
+  },
+  "sha256": {
+    "rectangle_cover.py": "d73f4886a3b4f37c963785a40bc9e8caf1a05926bf754356eb98478230f84d98",
+    "verify.py": "c51fccef180fce934bfb2cae05fffe1ffcba14ac4c703d147dc67584eb11cfe1"
+  }
+}

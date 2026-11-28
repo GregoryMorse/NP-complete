@@ -1,0 +1,13 @@
+# Projected width obstruction: canonical proof and focused checks
+
+The proof source has been promoted to [NPFormal/MajorityClosure.lean](../../formal/NPFormal/MajorityClosure.lean). The local `MajorityClosure.lean` is a compatibility namespace that exports those canonical declarations. There is one authoritative proof implementation.
+
+The full statement, actual counted-cell/canonical-catalogue clients, exact size vectors and implementation evidence are in [PROJECTED_WIDTH.md](../../PROJECTED_WIDTH.md). `CountedFibers` supplies complete ordinary fiber enumeration, exact unique completions, padding and coordinate-reindex bijections. `CellWidths` proves matching pure/factor-two constructions and width-three minima for half/full adders and AND/OR/XOR. `CellWidthCodecs` connects the actual adder catalogue contracts for every helper count and positive requirement. Alternate codecs, boundary aliases/constants and other size coordinates retain their separate scopes.
+
+Run `python np/research/majority_closure/verify.py` for this folder's focused check. It audits the 37 declarations of the canonical generic obstruction module, checks the compatibility import, and repeats the original finite comparisons. Those declarations are already included in the canonical audit; this receipt is not additional primitive/grid coverage.
+
+The focused checker retains five complete boundary counterexamples, all 72 raw width-at-most-two signed/repeated clauses and all 278 Boolean relations on zero through three coordinates: 23,417 row triples and 132,130 relation triples. It checks ten native exact/tagged fiber profiles, 144 boundary counts and 312 target worlds, with 24/48 exact/strict models. Eight counterexample and six fiber corruptions are rejected. Its temporary Lean fixture is removed after the run, and its worker is capped at 1 GB.
+
+The universal result permits arbitrary target coordinate types and any number of helpers. Positive ordinary fiber counts imply the projected decision contract; the q=0 counterexample explains the positivity premise. The coded adapter requires the complete target-world inventory and explicit code/decoder and wanted/relation compatibility laws. Concrete adder codec instantiations and universal matching upper fibers are now proved in the canonical clients rather than left as premises without clients.
+
+This is the established bijunctive/majority closure property. P07/P79 in [PAPERS.md](../../PAPERS.md) record the Boolean constraint-classification context. No unseen source proof was imported and no mathematical novelty is claimed. Comparison with prior formal libraries remains unestablished. Nonlocal codecs, contextual restrictions, larger-helper M/L frontiers, machine runtime and whole-grid optimality remain open.

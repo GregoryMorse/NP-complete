@@ -1,0 +1,3021 @@
+{
+  "successful": true,
+  "audited_declarations": {
+    "NPFormal.DeletionBoundedSearch.Step": [],
+    "NPFormal.DeletionBoundedSearch.scan": [],
+    "NPFormal.DeletionBoundedSearch.Finished": [],
+    "NPFormal.DeletionBoundedSearch.scan_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBoundedSearch.finish_unique": [],
+    "NPFormal.DeletionBoundedSearch.hit_count_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBoundedSearch.exact_cutoff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBoundedSearch.Emits": [],
+    "NPFormal.DeletionBoundedSearch.finish_coverage": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBoundedSearch.scan_coverage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleSearch.Kind": [],
+    "NPFormal.DeletionCycleSearch.directed": [],
+    "NPFormal.DeletionCycleSearch.slots": [
+      "propext"
+    ],
+    "NPFormal.DeletionCycleSearch.Hop": [],
+    "NPFormal.DeletionCycleSearch.Neighbors": [],
+    "NPFormal.DeletionCycleSearch.Prefix": [],
+    "NPFormal.DeletionCycleSearch.start": [],
+    "NPFormal.DeletionCycleSearch.tip": [],
+    "NPFormal.DeletionCycleSearch.push": [],
+    "NPFormal.DeletionCycleSearch.chain": [],
+    "NPFormal.DeletionCycleSearch.Good": [],
+    "NPFormal.DeletionCycleSearch.Extends": [],
+    "NPFormal.DeletionCycleSearch.start_good": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleSearch.good_push": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleSearch.qualified": [],
+    "NPFormal.DeletionCycleSearch.support": [
+      "propext"
+    ],
+    "NPFormal.DeletionCycleSearch.sorted": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleSearch.Task": [],
+    "NPFormal.DeletionCycleSearch.requests": [],
+    "NPFormal.DeletionCycleSearch.request_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleSearch.expand": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleSearch.hit_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleSearch.child_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleSearch.Eligible": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleSearch.emits_eligible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleSearch.ascend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleSearch.seeds": [],
+    "NPFormal.DeletionCycleSearch.enumerate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleSearch.emits_at_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleSearch.complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleGraph.Edges": [],
+    "NPFormal.DeletionCycleGraph.neighbor": [],
+    "NPFormal.DeletionCycleGraph.adjacency": [],
+    "NPFormal.DeletionCycleGraph.directed_target": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleGraph.targets_of_chain": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleGraph.vertices_nodup": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleGraph.arcs_nodup": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleGraph.eligible_nodup": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleGraph.limit": [],
+    "NPFormal.DeletionCycleGraph.rawRows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleGraph.raw_complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleStack.run": [],
+    "NPFormal.DeletionCycleStack.flatten_scan": [
+      "Quot.sound"
+    ],
+    "NPFormal.DeletionCycleStack.frames": [],
+    "NPFormal.DeletionCycleStack.root_stack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleStack.production_stack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCyclePrune.Rows": [],
+    "NPFormal.DeletionCyclePrune.subsumes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCyclePrune.subsumes_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCyclePrune.retain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCyclePrune.pruneInto": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCyclePrune.retain_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCyclePrune.prune_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCyclePrune.reverse_subset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCyclePrune.Incomparable": [],
+    "NPFormal.DeletionCyclePrune.prune_antichain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCyclePrune.pairwise_minimal": [
+      "propext"
+    ],
+    "NPFormal.DeletionCycleCNF.order": [
+      "propext"
+    ],
+    "NPFormal.DeletionCycleCNF.ordered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleCNF.ordered_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleCNF.ordered_lengths": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleCNF.minimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleCNF.minimal_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleCNF.minimum_antichain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleCNF.cycleRows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleCNF.exhausted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleCNF.rows_certificate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleCNF.output_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleCNF.HitsCycles": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleCNF.preserves_hits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleCNF.clauses_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleCNF.size_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "replay": {
+    "profiles": 300,
+    "complete_censuses": 296,
+    "cutoff_profiles": 4,
+    "checks": [
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 0,
+        "edges": 0,
+        "examinations": 0,
+        "limit": 64,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 1,
+        "edges": 0,
+        "examinations": 0,
+        "limit": 64,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 2,
+        "edges": 0,
+        "examinations": 0,
+        "limit": 64,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 2,
+        "edges": 1,
+        "examinations": 3,
+        "limit": 64,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 3,
+        "edges": 0,
+        "examinations": 0,
+        "limit": 64,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 3,
+        "edges": 1,
+        "examinations": 3,
+        "limit": 100,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 3,
+        "edges": 1,
+        "examinations": 3,
+        "limit": 100,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 6,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 3,
+        "edges": 1,
+        "examinations": 3,
+        "limit": 100,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 8,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 9,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 16,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 0,
+        "edges": 0,
+        "examinations": 0,
+        "limit": 64,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 1,
+        "edges": 0,
+        "examinations": 0,
+        "limit": 64,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 2,
+        "edges": 0,
+        "examinations": 0,
+        "limit": 64,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 2,
+        "edges": 1,
+        "examinations": 1,
+        "limit": 64,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 2,
+        "edges": 1,
+        "examinations": 1,
+        "limit": 64,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 2,
+        "edges": 2,
+        "examinations": 3,
+        "limit": 100,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 0,
+        "examinations": 0,
+        "limit": 64,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 1,
+        "examinations": 1,
+        "limit": 100,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 1,
+        "examinations": 1,
+        "limit": 100,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 2,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 1,
+        "examinations": 1,
+        "limit": 100,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 3,
+        "limit": 144,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 2,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 4,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 1,
+        "examinations": 1,
+        "limit": 100,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 3,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 2,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 4,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 2,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 5,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 3,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 6,
+        "limit": 256,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 1,
+        "examinations": 1,
+        "limit": 100,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 2,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 3,
+        "limit": 144,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 4,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 2,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 4,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 4,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 6,
+        "limit": 256,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 3,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 6,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 5,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 8,
+        "limit": 256,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 4,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 8,
+        "limit": 256,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 6,
+        "limit": 256,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 5,
+        "examinations": 10,
+        "limit": 324,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 1,
+        "examinations": 1,
+        "limit": 100,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 2,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 3,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 4,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 2,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 4,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 5,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 7,
+        "limit": 256,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 3,
+        "limit": 144,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 6,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 6,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 9,
+        "limit": 256,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 4,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 8,
+        "limit": 256,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 8,
+        "limit": 256,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 5,
+        "examinations": 12,
+        "limit": 324,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 2,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 3,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 5,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 6,
+        "limit": 256,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 3,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 5,
+        "limit": 256,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 7,
+        "limit": 256,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 5,
+        "examinations": 9,
+        "limit": 324,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 5,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 9,
+        "limit": 256,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 9,
+        "limit": 256,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 5,
+        "examinations": 13,
+        "limit": 324,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 6,
+        "limit": 256,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 5,
+        "examinations": 11,
+        "limit": 324,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 5,
+        "examinations": 11,
+        "limit": 324,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 3,
+        "edges": 6,
+        "examinations": 16,
+        "limit": 400,
+        "completed": true,
+        "clauses": 3
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 0,
+        "edges": 0,
+        "examinations": 0,
+        "limit": 64,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 1,
+        "edges": 0,
+        "examinations": 0,
+        "limit": 64,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 2,
+        "edges": 0,
+        "examinations": 0,
+        "limit": 64,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 2,
+        "edges": 1,
+        "examinations": 1,
+        "limit": 64,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 2,
+        "edges": 1,
+        "examinations": 1,
+        "limit": 64,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 2,
+        "edges": 2,
+        "examinations": 3,
+        "limit": 100,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 0,
+        "examinations": 0,
+        "limit": 64,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 1,
+        "examinations": 1,
+        "limit": 100,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 1,
+        "examinations": 1,
+        "limit": 100,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 2,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 1,
+        "examinations": 1,
+        "limit": 100,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 3,
+        "limit": 144,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 2,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 4,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 1,
+        "examinations": 1,
+        "limit": 100,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 3,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 2,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 4,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 2,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 5,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 3,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 6,
+        "limit": 256,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 1,
+        "examinations": 1,
+        "limit": 100,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 2,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 3,
+        "limit": 144,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 4,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 2,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 4,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 4,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 6,
+        "limit": 256,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 3,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 6,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 5,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 8,
+        "limit": 256,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 4,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 8,
+        "limit": 256,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 6,
+        "limit": 256,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 5,
+        "examinations": 10,
+        "limit": 324,
+        "completed": true,
+        "clauses": 3
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 1,
+        "examinations": 1,
+        "limit": 100,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 2,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 3,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 4,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 2,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 4,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 5,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 7,
+        "limit": 256,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 3,
+        "limit": 144,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 6,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 6,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 9,
+        "limit": 256,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 4,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 8,
+        "limit": 256,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 8,
+        "limit": 256,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 5,
+        "examinations": 12,
+        "limit": 324,
+        "completed": true,
+        "clauses": 3
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 2,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 3,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 5,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 6,
+        "limit": 256,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 3,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 5,
+        "limit": 256,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 7,
+        "limit": 256,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 5,
+        "examinations": 9,
+        "limit": 324,
+        "completed": true,
+        "clauses": 3
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 5,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 9,
+        "limit": 256,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 9,
+        "limit": 256,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 5,
+        "examinations": 13,
+        "limit": 324,
+        "completed": true,
+        "clauses": 3
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 4,
+        "examinations": 6,
+        "limit": 256,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 5,
+        "examinations": 11,
+        "limit": 324,
+        "completed": true,
+        "clauses": 3
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 5,
+        "examinations": 11,
+        "limit": 324,
+        "completed": true,
+        "clauses": 3
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 3,
+        "edges": 6,
+        "examinations": 16,
+        "limit": 400,
+        "completed": true,
+        "clauses": 5
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 0,
+        "edges": 0,
+        "examinations": 0,
+        "limit": 64,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 1,
+        "edges": 0,
+        "examinations": 0,
+        "limit": 64,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 2,
+        "edges": 0,
+        "examinations": 0,
+        "limit": 64,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 2,
+        "edges": 1,
+        "examinations": 3,
+        "limit": 64,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 3,
+        "edges": 0,
+        "examinations": 0,
+        "limit": 64,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 3,
+        "edges": 1,
+        "examinations": 3,
+        "limit": 100,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 3,
+        "edges": 1,
+        "examinations": 3,
+        "limit": 100,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 6,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 3,
+        "edges": 1,
+        "examinations": 3,
+        "limit": 100,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 8,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 3,
+        "edges": 2,
+        "examinations": 9,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 3,
+        "edges": 3,
+        "examinations": 16,
+        "limit": 196,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 5,
+        "edges": 6,
+        "examinations": 52,
+        "limit": 576,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 5,
+        "edges": 7,
+        "examinations": 23,
+        "limit": 676,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 5,
+        "edges": 7,
+        "examinations": 23,
+        "limit": 676,
+        "completed": true,
+        "clauses": 4
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 5,
+        "edges": 6,
+        "examinations": 52,
+        "limit": 576,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 0,
+        "examinations": 0,
+        "limit": 100,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 0,
+        "examinations": 0,
+        "limit": 100,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 1,
+        "examinations": 3,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 1,
+        "examinations": 3,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 1,
+        "examinations": 3,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 1,
+        "examinations": 3,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 6,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 6,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 1,
+        "examinations": 3,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 1,
+        "examinations": 3,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 6,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 6,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 6,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 6,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 9,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 9,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 1,
+        "examinations": 3,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 1,
+        "examinations": 3,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 8,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 8,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 9,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 9,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 16,
+        "limit": 256,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 16,
+        "limit": 256,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 6,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 6,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 11,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 11,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 12,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 12,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 19,
+        "limit": 324,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 19,
+        "limit": 324,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 1,
+        "examinations": 3,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 1,
+        "examinations": 3,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 8,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 8,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 6,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 6,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 11,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 11,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 9,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 9,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 16,
+        "limit": 256,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 16,
+        "limit": 256,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 12,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 12,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 19,
+        "limit": 324,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 19,
+        "limit": 324,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 6,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 6,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 13,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 13,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 14,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 14,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 23,
+        "limit": 324,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 23,
+        "limit": 324,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 14,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 14,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 23,
+        "limit": 324,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 23,
+        "limit": 324,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 24,
+        "limit": 324,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 24,
+        "limit": 324,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 5,
+        "examinations": 35,
+        "limit": 400,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 5,
+        "examinations": 35,
+        "limit": 400,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 1,
+        "examinations": 3,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 1,
+        "examinations": 3,
+        "limit": 144,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 6,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 6,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 8,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 8,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 11,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 11,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 9,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 9,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 12,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 12,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 16,
+        "limit": 256,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 16,
+        "limit": 256,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 19,
+        "limit": 324,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 19,
+        "limit": 324,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 8,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 8,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 15,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 15,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 16,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 16,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 25,
+        "limit": 324,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 25,
+        "limit": 324,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 17,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 17,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 26,
+        "limit": 324,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 26,
+        "limit": 324,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 27,
+        "limit": 324,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 27,
+        "limit": 324,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 5,
+        "examinations": 38,
+        "limit": 400,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 5,
+        "examinations": 38,
+        "limit": 400,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 9,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 2,
+        "examinations": 9,
+        "limit": 196,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 16,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 16,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 17,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 17,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 26,
+        "limit": 324,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 26,
+        "limit": 324,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 18,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 18,
+        "limit": 256,
+        "completed": true,
+        "clauses": 0
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 27,
+        "limit": 324,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 27,
+        "limit": 324,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 28,
+        "limit": 324,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 28,
+        "limit": 324,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 5,
+        "examinations": 39,
+        "limit": 400,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 5,
+        "examinations": 39,
+        "limit": 400,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 16,
+        "limit": 256,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 3,
+        "examinations": 16,
+        "limit": 256,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 29,
+        "limit": 324,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 29,
+        "limit": 324,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 31,
+        "limit": 324,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 31,
+        "limit": 324,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 5,
+        "examinations": 48,
+        "limit": 400,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 5,
+        "examinations": 48,
+        "limit": 400,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 32,
+        "limit": 324,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 4,
+        "examinations": 32,
+        "limit": 324,
+        "completed": true,
+        "clauses": 1
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 5,
+        "examinations": 49,
+        "limit": 400,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 5,
+        "examinations": 49,
+        "limit": 400,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 5,
+        "examinations": 51,
+        "limit": 400,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 5,
+        "examinations": 51,
+        "limit": 400,
+        "completed": true,
+        "clauses": 2
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 4,
+        "edges": 6,
+        "examinations": 72,
+        "limit": 484,
+        "completed": true,
+        "clauses": 4
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 4,
+        "edges": 6,
+        "examinations": 72,
+        "limit": 484,
+        "completed": true,
+        "clauses": 4
+      },
+      {
+        "kind": "feedback-vertex-set",
+        "vertices": 7,
+        "edges": 21,
+        "examinations": 14232,
+        "limit": 3364,
+        "completed": false,
+        "clauses": null
+      },
+      {
+        "kind": "directed-feedback-vertex-set",
+        "vertices": 7,
+        "edges": 41,
+        "examinations": 12275,
+        "limit": 9604,
+        "completed": false,
+        "clauses": null
+      },
+      {
+        "kind": "directed-feedback-arc-set",
+        "vertices": 7,
+        "edges": 41,
+        "examinations": 12275,
+        "limit": 9604,
+        "completed": false,
+        "clauses": null
+      },
+      {
+        "kind": "odd-cycle-transversal",
+        "vertices": 7,
+        "edges": 21,
+        "examinations": 14232,
+        "limit": 3364,
+        "completed": false,
+        "clauses": null
+      }
+    ]
+  },
+  "sha256": {
+    "research/graph_deletion/DeletionLogic.lean": "2fead5ae7d8c820e4bb0a514461762bfb95f41b5aa052892af747def83445b82",
+    "research/graph_deletion/DeletionClauseLogic.lean": "ce4b99b7679e126a3da647f66cab983680d671d654ac609bd098a8400d65e349",
+    "research/graph_deletion/DeletionBlockerOptimum.lean": "5d6b5608e1f022cde6f485a09f8e9381044000212d974752e27c591bc5f26121",
+    "research/graph_deletion/DeletionObstructionOptimum.lean": "180f928c52140e7f0ba18f8468b8da92be53666a9ad61bbe60d707a5cbcd94a5",
+    "research/graph_deletion/DeletionBoundedSearch.lean": "e0cb71fc7a3078e6a44aff2a9eed8b6604bf10d43939a36cb929f977066f100e",
+    "research/graph_deletion/DeletionCycleSearch.lean": "c60a6d237c4ebb0fd5086425a16f45e23cdcb7d073bfb1714488f54fb55300f4",
+    "research/graph_deletion/DeletionCycleGraph.lean": "8ff6ddcc0697efef306ac9e2384f2df628248f8dcc7cc967978ccc56200e2969",
+    "research/graph_deletion/DeletionCycleStack.lean": "3583a21aba9dcfcc8b2791ec9a0600cd423a9ceb6c8573cb97b9112cce0275cb",
+    "research/graph_deletion/DeletionCyclePrune.lean": "2584e4cc579405a3141c4f69433db6b1d5611c3ab382c1fe643ccac1b317d21d",
+    "research/graph_deletion/DeletionCycleCNF.lean": "f843cd00f02bb7ba43ffb401ee289eb82c75de345bef54f3b56db15ab47f33c2",
+    "formal/verification.json": "66404e7224bce3359faeea9e53dce61c0ad83ee52e883d9a215dbb19e337a308",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "research/graph_deletion/lean_replay.py": "673253cc92800ae3e324dd74bded7192800049f437a29b2474a137aa11977317",
+    "optimality/memory.py": "7b6e2379566e9dce19063bbb9a7e48e5203dd50707c1c573b333cf5033fb09de",
+    "research/graph_deletion/verify_cycle_search.py": "b9227396634111e67969519ee275a61ecbbf57f8f8b38b63ba442d06047c0f39",
+    "research/graph_deletion/verify_obstruction_optimum.py": "a604ff7f44d7e1cbce1c9e06e816d9b41857b9d7cbb631d4a87586c7b584cfda",
+    "research/graph_deletion/verify_tight_cnf.py": "92651a76c6eb37dee10761fe7709a265a95311ab3b696ddf0b66a30ff563a880",
+    "research/graph_deletion/check_tight_cover.py": "bb5e12831a6828209aa4c4c1de8e294fa68e76adb73597b40cd4cc39953489c4",
+    "encodings/deletion_cnf.py": "5d8207a743531208e428cfef50514b3f6484877f285d82aca851857d194ae518",
+    "encodings/logic.py": "ca5528b2614c7cdc8dfb25f8188d44f56505e0353cc138158241e33dbe0a2d03",
+    "encodings/cardinality.py": "c6cd076869620297dd50921ad1e5809c4a04972c49a3a93186fa65e3779927d9",
+    "families/deletions.py": "32a92c29b7134579c2c01453d804b72fdc166e8cc2594ffc753b999e56d0bf2a",
+    "families/deletion_views.py": "b1e5b55a9a741201a641bf585e538a89ef073028d0618efcb9ced65312e43823",
+    "encodings/binary_domains.py": "06998583c8cecba1512bea76a4d81417c1cf5e62974ff4f0632a6489893c9cbb",
+    "graphs.py": "a7f7c58d90fc79f593c0b955821f1b6ecdccfcf3901dc57b4d1b9755ff6bccf6",
+    "circuits.py": "bed3d1003320e59c5be20038c641386bdae5080e7e80873a9a52c72d480b443b",
+    "transforms/deletions.py": "d1af19dc9c456f6b8799c5d74e119d0bded95253ed35f07bf326e77e089bffc8"
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1140000000
+  },
+  "peak_job_commit_bytes": 930271232
+}

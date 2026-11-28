@@ -1,0 +1,1924 @@
+{
+  "schema_version": 1,
+  "family": "boolean",
+  "cases": [
+    {
+      "id": "sat/nontrivial",
+      "problem": "sat",
+      "instance": {
+        "model": "CNF",
+        "fields": {
+          "nvars": 1,
+          "clauses": [
+            [
+              1
+            ]
+          ],
+          "width_bound": null
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "3sat/nontrivial",
+      "problem": "3sat",
+      "instance": {
+        "model": "CNF",
+        "fields": {
+          "nvars": 1,
+          "clauses": [
+            [
+              1
+            ]
+          ],
+          "width_bound": null
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "maxsat/nontrivial",
+      "problem": "maxsat",
+      "instance": {
+        "model": "MaxSAT",
+        "fields": {
+          "cnf": {
+            "model": "CNF",
+            "fields": {
+              "nvars": 2,
+              "clauses": [
+                [
+                  1
+                ],
+                [
+                  -1,
+                  2
+                ],
+                []
+              ],
+              "width_bound": null
+            }
+          },
+          "threshold": 1
+        }
+      },
+      "expected_count": 4,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "weighted-partial-maxsat/nontrivial",
+      "problem": "weighted-partial-maxsat",
+      "instance": {
+        "model": "WeightedMaxSAT",
+        "fields": {
+          "cnf": {
+            "model": "CNF",
+            "fields": {
+              "nvars": 2,
+              "clauses": [
+                [
+                  1
+                ],
+                [
+                  -1,
+                  2
+                ],
+                []
+              ],
+              "width_bound": null
+            }
+          },
+          "weights": [
+            2,
+            1,
+            4
+          ],
+          "hard": [
+            false,
+            true,
+            false
+          ],
+          "budget": 5,
+          "weight_bits": 3,
+          "budget_bits": 3
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "sat/positive-minimal",
+      "problem": "sat",
+      "instance": {
+        "model": "CNF",
+        "fields": {
+          "nvars": 0,
+          "clauses": [],
+          "width_bound": null
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "3sat/positive-minimal",
+      "problem": "3sat",
+      "instance": {
+        "model": "CNF",
+        "fields": {
+          "nvars": 0,
+          "clauses": [],
+          "width_bound": null
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "maxsat/positive-minimal",
+      "problem": "maxsat",
+      "instance": {
+        "model": "MaxSAT",
+        "fields": {
+          "cnf": {
+            "model": "CNF",
+            "fields": {
+              "nvars": 0,
+              "clauses": [],
+              "width_bound": null
+            }
+          },
+          "threshold": 0
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "weighted-partial-maxsat/positive-minimal",
+      "problem": "weighted-partial-maxsat",
+      "instance": {
+        "model": "WeightedMaxSAT",
+        "fields": {
+          "cnf": {
+            "model": "CNF",
+            "fields": {
+              "nvars": 0,
+              "clauses": [],
+              "width_bound": null
+            }
+          },
+          "weights": [],
+          "hard": [],
+          "budget": 0,
+          "weight_bits": 1,
+          "budget_bits": 1
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "sat/negative-minimal",
+      "problem": "sat",
+      "instance": {
+        "model": "CNF",
+        "fields": {
+          "nvars": 0,
+          "clauses": [
+            []
+          ],
+          "width_bound": null
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "3sat/negative-minimal",
+      "problem": "3sat",
+      "instance": {
+        "model": "CNF",
+        "fields": {
+          "nvars": 0,
+          "clauses": [
+            []
+          ],
+          "width_bound": null
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "maxsat/negative-minimal",
+      "problem": "maxsat",
+      "instance": {
+        "model": "MaxSAT",
+        "fields": {
+          "cnf": {
+            "model": "CNF",
+            "fields": {
+              "nvars": 0,
+              "clauses": [
+                []
+              ],
+              "width_bound": null
+            }
+          },
+          "threshold": 1
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "weighted-partial-maxsat/negative-minimal",
+      "problem": "weighted-partial-maxsat",
+      "instance": {
+        "model": "WeightedMaxSAT",
+        "fields": {
+          "cnf": {
+            "model": "CNF",
+            "fields": {
+              "nvars": 0,
+              "clauses": [
+                []
+              ],
+              "width_bound": null
+            }
+          },
+          "weights": [
+            0
+          ],
+          "hard": [
+            true
+          ],
+          "budget": 0,
+          "weight_bits": 1,
+          "budget_bits": 1
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "sat/four-literal-count-increase",
+      "problem": "sat",
+      "instance": {
+        "model": "CNF",
+        "fields": {
+          "nvars": 4,
+          "clauses": [
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "width_bound": null
+        }
+      },
+      "expected_count": 15,
+      "roles": [],
+      "categories": [
+        "strict-multiplicity",
+        "long-clause"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "sat/two-literal-count-increase",
+      "problem": "sat",
+      "instance": {
+        "model": "CNF",
+        "fields": {
+          "nvars": 2,
+          "clauses": [
+            [
+              1,
+              2
+            ]
+          ],
+          "width_bound": null
+        }
+      },
+      "expected_count": 3,
+      "roles": [],
+      "categories": [
+        "strict-multiplicity",
+        "clause-choice"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "3sat/two-literal-count-increase",
+      "problem": "3sat",
+      "instance": {
+        "model": "CNF",
+        "fields": {
+          "nvars": 2,
+          "clauses": [
+            [
+              1,
+              2
+            ]
+          ],
+          "width_bound": null
+        }
+      },
+      "expected_count": 3,
+      "roles": [],
+      "categories": [
+        "strict-multiplicity",
+        "clause-choice"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "sat/empty-conjunction",
+      "problem": "sat",
+      "instance": {
+        "model": "CNF",
+        "fields": {
+          "nvars": 3,
+          "clauses": [],
+          "width_bound": null
+        }
+      },
+      "expected_count": 8,
+      "roles": [],
+      "categories": [
+        "boundary",
+        "clause-completeness"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "sat/empty-clause",
+      "problem": "sat",
+      "instance": {
+        "model": "CNF",
+        "fields": {
+          "nvars": 3,
+          "clauses": [
+            []
+          ],
+          "width_bound": null
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "boundary",
+        "clause-completeness"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "sat/all-eight-three-literal-clauses",
+      "problem": "sat",
+      "instance": {
+        "model": "CNF",
+        "fields": {
+          "nvars": 3,
+          "clauses": [
+            [
+              -1,
+              -2,
+              -3
+            ],
+            [
+              -1,
+              -2,
+              3
+            ],
+            [
+              -1,
+              2,
+              -3
+            ],
+            [
+              -1,
+              2,
+              3
+            ],
+            [
+              1,
+              -2,
+              -3
+            ],
+            [
+              1,
+              -2,
+              3
+            ],
+            [
+              1,
+              2,
+              -3
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "width_bound": null
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "boundary",
+        "clause-completeness"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Small explicit instance; count independently exhaustively enumerated. No external exercise text copied."
+      }
+    },
+    {
+      "id": "1-in-3sat/nontrivial",
+      "problem": "1-in-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 3,
+          "clauses": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "kind": "1-in-3sat"
+        }
+      },
+      "expected_count": 3,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit Boolean relation; expected count independently enumerated by the fixture tests."
+      }
+    },
+    {
+      "id": "1-in-3sat/positive-minimal",
+      "problem": "1-in-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 0,
+          "clauses": [],
+          "kind": "1-in-3sat"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit Boolean relation; expected count independently enumerated by the fixture tests."
+      }
+    },
+    {
+      "id": "1-in-3sat/negative-minimal",
+      "problem": "1-in-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 1,
+          "clauses": [
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "kind": "1-in-3sat"
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit Boolean relation; expected count independently enumerated by the fixture tests."
+      }
+    },
+    {
+      "id": "positive-1-in-3sat/nontrivial",
+      "problem": "positive-1-in-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 3,
+          "clauses": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "kind": "positive-1-in-3sat"
+        }
+      },
+      "expected_count": 3,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit Boolean relation; expected count independently enumerated by the fixture tests."
+      }
+    },
+    {
+      "id": "positive-1-in-3sat/positive-minimal",
+      "problem": "positive-1-in-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 0,
+          "clauses": [],
+          "kind": "positive-1-in-3sat"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit Boolean relation; expected count independently enumerated by the fixture tests."
+      }
+    },
+    {
+      "id": "positive-1-in-3sat/negative-minimal",
+      "problem": "positive-1-in-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 1,
+          "clauses": [
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "kind": "positive-1-in-3sat"
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit Boolean relation; expected count independently enumerated by the fixture tests."
+      }
+    },
+    {
+      "id": "nae-3sat/nontrivial",
+      "problem": "nae-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 3,
+          "clauses": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "kind": "nae-3sat"
+        }
+      },
+      "expected_count": 6,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit Boolean relation; expected count independently enumerated by the fixture tests."
+      }
+    },
+    {
+      "id": "nae-3sat/positive-minimal",
+      "problem": "nae-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 0,
+          "clauses": [],
+          "kind": "nae-3sat"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit Boolean relation; expected count independently enumerated by the fixture tests."
+      }
+    },
+    {
+      "id": "nae-3sat/negative-minimal",
+      "problem": "nae-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 1,
+          "clauses": [
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "kind": "nae-3sat"
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit Boolean relation; expected count independently enumerated by the fixture tests."
+      }
+    },
+    {
+      "id": "positive-nae-3sat/nontrivial",
+      "problem": "positive-nae-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 3,
+          "clauses": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "kind": "positive-nae-3sat"
+        }
+      },
+      "expected_count": 6,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit Boolean relation; expected count independently enumerated by the fixture tests."
+      }
+    },
+    {
+      "id": "positive-nae-3sat/positive-minimal",
+      "problem": "positive-nae-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 0,
+          "clauses": [],
+          "kind": "positive-nae-3sat"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit Boolean relation; expected count independently enumerated by the fixture tests."
+      }
+    },
+    {
+      "id": "positive-nae-3sat/negative-minimal",
+      "problem": "positive-nae-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 5,
+          "clauses": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              4
+            ],
+            [
+              1,
+              2,
+              5
+            ],
+            [
+              1,
+              3,
+              4
+            ],
+            [
+              1,
+              3,
+              5
+            ],
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              2,
+              3,
+              4
+            ],
+            [
+              2,
+              3,
+              5
+            ],
+            [
+              2,
+              4,
+              5
+            ],
+            [
+              3,
+              4,
+              5
+            ]
+          ],
+          "kind": "positive-nae-3sat"
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit Boolean relation; expected count independently enumerated by the fixture tests."
+      }
+    },
+    {
+      "id": "normalized-nae-3sat/nontrivial",
+      "problem": "normalized-nae-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 3,
+          "clauses": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "kind": "normalized-nae-3sat"
+        }
+      },
+      "expected_count": 3,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit Boolean relation; expected count independently enumerated by the fixture tests."
+      }
+    },
+    {
+      "id": "normalized-nae-3sat/positive-minimal",
+      "problem": "normalized-nae-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 0,
+          "clauses": [],
+          "kind": "normalized-nae-3sat"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit Boolean relation; expected count independently enumerated by the fixture tests."
+      }
+    },
+    {
+      "id": "normalized-nae-3sat/negative-minimal",
+      "problem": "normalized-nae-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 1,
+          "clauses": [
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "kind": "normalized-nae-3sat"
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit Boolean relation; expected count independently enumerated by the fixture tests."
+      }
+    },
+    {
+      "id": "normalized-positive-nae-3sat/nontrivial",
+      "problem": "normalized-positive-nae-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 3,
+          "clauses": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "kind": "normalized-positive-nae-3sat"
+        }
+      },
+      "expected_count": 3,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit Boolean relation; expected count independently enumerated by the fixture tests."
+      }
+    },
+    {
+      "id": "normalized-positive-nae-3sat/positive-minimal",
+      "problem": "normalized-positive-nae-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 0,
+          "clauses": [],
+          "kind": "normalized-positive-nae-3sat"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit Boolean relation; expected count independently enumerated by the fixture tests."
+      }
+    },
+    {
+      "id": "normalized-positive-nae-3sat/negative-minimal",
+      "problem": "normalized-positive-nae-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 5,
+          "clauses": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              4
+            ],
+            [
+              1,
+              2,
+              5
+            ],
+            [
+              1,
+              3,
+              4
+            ],
+            [
+              1,
+              3,
+              5
+            ],
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              2,
+              3,
+              4
+            ],
+            [
+              2,
+              3,
+              5
+            ],
+            [
+              2,
+              4,
+              5
+            ],
+            [
+              3,
+              4,
+              5
+            ]
+          ],
+          "kind": "normalized-positive-nae-3sat"
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit Boolean relation; expected count independently enumerated by the fixture tests."
+      }
+    },
+    {
+      "id": "circuit-sat/nontrivial",
+      "problem": "circuit-sat",
+      "instance": {
+        "model": "CircuitSAT",
+        "fields": {
+          "ninputs": 2,
+          "gates": [
+            [
+              "or",
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          "output": 2
+        }
+      },
+      "expected_count": 3,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "canonical",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit Boolean relation; expected count independently enumerated by the fixture tests."
+      }
+    },
+    {
+      "id": "circuit-sat/positive-minimal",
+      "problem": "circuit-sat",
+      "instance": {
+        "model": "CircuitSAT",
+        "fields": {
+          "ninputs": 0,
+          "gates": [],
+          "output": true
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "positive"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit Boolean relation; expected count independently enumerated by the fixture tests."
+      }
+    },
+    {
+      "id": "circuit-sat/negative-minimal",
+      "problem": "circuit-sat",
+      "instance": {
+        "model": "CircuitSAT",
+        "fields": {
+          "ninputs": 0,
+          "gates": [],
+          "output": false
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "boundary",
+        "unsatisfiable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit Boolean relation; expected count independently enumerated by the fixture tests."
+      }
+    },
+    {
+      "id": "maxsat/bva/no-clauses",
+      "problem": "maxsat",
+      "instance": {
+        "model": "MaxSAT",
+        "fields": {
+          "cnf": {
+            "model": "CNF",
+            "fields": {
+              "nvars": 3,
+              "clauses": [],
+              "width_bound": null
+            }
+          },
+          "threshold": 0
+        }
+      },
+      "expected_count": 8,
+      "roles": [],
+      "categories": [
+        "empty-conjunction",
+        "unused-variables"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "maxsat/bva/no-clauses-positive-threshold",
+      "problem": "maxsat",
+      "instance": {
+        "model": "MaxSAT",
+        "fields": {
+          "cnf": {
+            "model": "CNF",
+            "fields": {
+              "nvars": 3,
+              "clauses": [],
+              "width_bound": null
+            }
+          },
+          "threshold": 1
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "threshold-boundary",
+        "empty-conjunction"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "maxsat/bva/all-eight-threshold-seven",
+      "problem": "maxsat",
+      "instance": {
+        "model": "MaxSAT",
+        "fields": {
+          "cnf": {
+            "model": "CNF",
+            "fields": {
+              "nvars": 3,
+              "clauses": [
+                [
+                  -1,
+                  -2,
+                  -3
+                ],
+                [
+                  -1,
+                  -2,
+                  3
+                ],
+                [
+                  -1,
+                  2,
+                  -3
+                ],
+                [
+                  -1,
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  -2,
+                  -3
+                ],
+                [
+                  1,
+                  -2,
+                  3
+                ],
+                [
+                  1,
+                  2,
+                  -3
+                ],
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "width_bound": null
+            }
+          },
+          "threshold": 7
+        }
+      },
+      "expected_count": 8,
+      "roles": [],
+      "categories": [
+        "complete-clause-set",
+        "threshold-boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "maxsat/bva/all-eight-threshold-eight",
+      "problem": "maxsat",
+      "instance": {
+        "model": "MaxSAT",
+        "fields": {
+          "cnf": {
+            "model": "CNF",
+            "fields": {
+              "nvars": 3,
+              "clauses": [
+                [
+                  -1,
+                  -2,
+                  -3
+                ],
+                [
+                  -1,
+                  -2,
+                  3
+                ],
+                [
+                  -1,
+                  2,
+                  -3
+                ],
+                [
+                  -1,
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  -2,
+                  -3
+                ],
+                [
+                  1,
+                  -2,
+                  3
+                ],
+                [
+                  1,
+                  2,
+                  -3
+                ],
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "width_bound": null
+            }
+          },
+          "threshold": 8
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "complete-clause-set",
+        "threshold-boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "weighted-partial-maxsat/bva/zero-soft-costs",
+      "problem": "weighted-partial-maxsat",
+      "instance": {
+        "model": "WeightedMaxSAT",
+        "fields": {
+          "cnf": {
+            "model": "CNF",
+            "fields": {
+              "nvars": 2,
+              "clauses": [
+                [
+                  1
+                ],
+                []
+              ],
+              "width_bound": null
+            }
+          },
+          "weights": [
+            0,
+            0
+          ],
+          "hard": [
+            false,
+            false
+          ],
+          "budget": 0,
+          "weight_bits": 1,
+          "budget_bits": 1
+        }
+      },
+      "expected_count": 4,
+      "roles": [],
+      "categories": [
+        "zero-cost",
+        "empty-clause",
+        "unused-variables"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "weighted-partial-maxsat/bva/128-bit-empty-soft-0",
+      "problem": "weighted-partial-maxsat",
+      "instance": {
+        "model": "WeightedMaxSAT",
+        "fields": {
+          "cnf": {
+            "model": "CNF",
+            "fields": {
+              "nvars": 1,
+              "clauses": [
+                []
+              ],
+              "width_bound": null
+            }
+          },
+          "weights": [
+            170141183460469231731687303715884105728
+          ],
+          "hard": [
+            false
+          ],
+          "budget": 170141183460469231731687303715884105727,
+          "weight_bits": 128,
+          "budget_bits": 128
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "bit-boundary",
+        "empty-clause",
+        "budget-boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "weighted-partial-maxsat/bva/128-bit-empty-soft-2",
+      "problem": "weighted-partial-maxsat",
+      "instance": {
+        "model": "WeightedMaxSAT",
+        "fields": {
+          "cnf": {
+            "model": "CNF",
+            "fields": {
+              "nvars": 1,
+              "clauses": [
+                []
+              ],
+              "width_bound": null
+            }
+          },
+          "weights": [
+            170141183460469231731687303715884105728
+          ],
+          "hard": [
+            false
+          ],
+          "budget": 170141183460469231731687303715884105728,
+          "weight_bits": 128,
+          "budget_bits": 128
+        }
+      },
+      "expected_count": 2,
+      "roles": [],
+      "categories": [
+        "bit-boundary",
+        "empty-clause",
+        "budget-boundary"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "1-in-3sat/bva/unused-variables",
+      "problem": "1-in-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 3,
+          "clauses": [],
+          "kind": "1-in-3sat"
+        }
+      },
+      "expected_count": 8,
+      "roles": [],
+      "categories": [
+        "empty-conjunction",
+        "unused-variables"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "positive-1-in-3sat/bva/unused-variables",
+      "problem": "positive-1-in-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 3,
+          "clauses": [],
+          "kind": "positive-1-in-3sat"
+        }
+      },
+      "expected_count": 8,
+      "roles": [],
+      "categories": [
+        "empty-conjunction",
+        "unused-variables"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "nae-3sat/bva/unused-variables",
+      "problem": "nae-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 3,
+          "clauses": [],
+          "kind": "nae-3sat"
+        }
+      },
+      "expected_count": 8,
+      "roles": [],
+      "categories": [
+        "empty-conjunction",
+        "unused-variables"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "positive-nae-3sat/bva/unused-variables",
+      "problem": "positive-nae-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 3,
+          "clauses": [],
+          "kind": "positive-nae-3sat"
+        }
+      },
+      "expected_count": 8,
+      "roles": [],
+      "categories": [
+        "empty-conjunction",
+        "unused-variables"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "normalized-nae-3sat/bva/unused-variables",
+      "problem": "normalized-nae-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 3,
+          "clauses": [],
+          "kind": "normalized-nae-3sat"
+        }
+      },
+      "expected_count": 4,
+      "roles": [],
+      "categories": [
+        "empty-conjunction",
+        "unused-variables"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "normalized-positive-nae-3sat/bva/unused-variables",
+      "problem": "normalized-positive-nae-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 3,
+          "clauses": [],
+          "kind": "normalized-positive-nae-3sat"
+        }
+      },
+      "expected_count": 4,
+      "roles": [],
+      "categories": [
+        "empty-conjunction",
+        "unused-variables"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "1-in-3sat/bva/repeated-occurrence",
+      "problem": "1-in-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 2,
+          "clauses": [
+            [
+              1,
+              1,
+              2
+            ]
+          ],
+          "kind": "1-in-3sat"
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "repeated-literal"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "positive-1-in-3sat/bva/repeated-occurrence",
+      "problem": "positive-1-in-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 2,
+          "clauses": [
+            [
+              1,
+              1,
+              2
+            ]
+          ],
+          "kind": "positive-1-in-3sat"
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "repeated-literal"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "1-in-3sat/bva/opposite-literals",
+      "problem": "1-in-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 2,
+          "clauses": [
+            [
+              1,
+              -1,
+              2
+            ]
+          ],
+          "kind": "1-in-3sat"
+        }
+      },
+      "expected_count": 2,
+      "roles": [],
+      "categories": [
+        "opposite-literals",
+        "unused-choice"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "nae-3sat/bva/tautological-triple",
+      "problem": "nae-3sat",
+      "instance": {
+        "model": "TripleFormula",
+        "fields": {
+          "nvars": 1,
+          "clauses": [
+            [
+              1,
+              -1,
+              1
+            ]
+          ],
+          "kind": "nae-3sat"
+        }
+      },
+      "expected_count": 2,
+      "roles": [],
+      "categories": [
+        "opposite-literals",
+        "free-choices"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "circuit-sat/bva/empty-and",
+      "problem": "circuit-sat",
+      "instance": {
+        "model": "CircuitSAT",
+        "fields": {
+          "ninputs": 0,
+          "gates": [
+            [
+              "and",
+              []
+            ]
+          ],
+          "output": 0
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "zero-fanin",
+        "constant-output"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "circuit-sat/bva/empty-or",
+      "problem": "circuit-sat",
+      "instance": {
+        "model": "CircuitSAT",
+        "fields": {
+          "ninputs": 0,
+          "gates": [
+            [
+              "or",
+              []
+            ]
+          ],
+          "output": 0
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "zero-fanin",
+        "constant-output"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "circuit-sat/bva/xor-identical-inputs",
+      "problem": "circuit-sat",
+      "instance": {
+        "model": "CircuitSAT",
+        "fields": {
+          "ninputs": 1,
+          "gates": [
+            [
+              "xor",
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          "output": 1
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "repeated-wire"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    },
+    {
+      "id": "circuit-sat/bva/unreachable-gate",
+      "problem": "circuit-sat",
+      "instance": {
+        "model": "CircuitSAT",
+        "fields": {
+          "ninputs": 3,
+          "gates": [
+            [
+              "not",
+              [
+                2
+              ]
+            ]
+          ],
+          "output": 0
+        }
+      },
+      "expected_count": 4,
+      "roles": [],
+      "categories": [
+        "unreachable-gates",
+        "unused-variables"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit mathematical expected count, independently checked by complete finite enumeration."
+      }
+    }
+  ]
+}

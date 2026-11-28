@@ -1,0 +1,312 @@
+{
+  "successful": true,
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "audited_declarations": {
+    "NPFormal.OrientedEdgeCounts.Orientation": [],
+    "NPFormal.OrientedEdgeCounts.Both": [],
+    "NPFormal.OrientedEdgeCounts.reverse": [],
+    "NPFormal.OrientedEdgeCounts.canonical": [],
+    "NPFormal.OrientedEdgeCounts.toggle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrientedEdgeCounts.orient": [],
+    "NPFormal.OrientedEdgeCounts.orientedSymmetry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrientedEdgeCounts.indexedArcs": [
+      "propext"
+    ],
+    "NPFormal.OrientedEdgeCounts.edge_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.OrientedEdgeCounts.filtering_balance": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.OrientedEdgeCounts.inventory_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeBalance.Candidate": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeBalance.before": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeBalance.needed": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeBalance.linked": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeBalance.compatible": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeBalance.scope_order": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeBalance.candidates": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeBalance.ordered": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeBalance.needBit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeBalance.linkBit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeBalance.specific": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeBalance.accepted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeBalance.checked": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeBalance.required": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeBalance.realised": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeBalance.edges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeBalance.requirements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeBalance.incidences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeBalance.edge_inventory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeBalance.host_balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeBalance.pattern_edges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeCapacities.Label": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeCapacities.labels": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeCapacities.label_count": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeCapacities.crossCapacity": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeCapacities.crossPairs": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeCapacities.ordered_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeCapacities.RequiredChoice": [],
+    "NPFormal.CompactEdgeCapacities.requiredChoice": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeCapacities.choice_injective": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeCapacities.choice_onto": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeCapacities.columns": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeCapacities.rows": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeCapacities.requiredChoices": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeCapacities.requiredInventory": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeCapacities.sum_over_list": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeCapacities.needCapacity": [],
+    "NPFormal.CompactEdgeCapacities.required_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeCapacities.allowed_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeCapacities.compact_host_edges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeArithmetic.crossList": [],
+    "NPFormal.CompactEdgeArithmetic.square_split": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeArithmetic.cross_square": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeArithmetic.pairs_succ": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeArithmetic.scale_sum": [
+      "propext"
+    ],
+    "NPFormal.CompactEdgeArithmetic.weighted_pairs": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeArithmetic.capacities": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeArithmetic.capacity_sum": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeArithmetic.cross_formula": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeArithmetic.missing": [],
+    "NPFormal.CompactEdgeArithmetic.subtract_units": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeArithmetic.table_capacity": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeArithmetic.capacity_difference": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeArithmetic.host_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeArithmetic.emitted": [],
+    "NPFormal.CompactEdgeArithmetic.ofView_cast": [],
+    "NPFormal.CompactEdgeArithmetic.live_view": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeArithmetic.live_emitted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeArithmetic.false_emitted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeArithmetic.binary_emitted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.CompactEdgeArithmetic.comparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "replay": {
+    "profiles": 587,
+    "adapters": 1977,
+    "false_profiles": 5,
+    "positive_removed_profiles": 576,
+    "generic_host_edges": 22339
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1150000000
+  },
+  "peak_job_commit_bytes": 962887680,
+  "elapsed_seconds": 67.49038129998371,
+  "sha256": {
+    "research/compact_graph_edges/OrientedEdgeCounts.lean": "5bc51530261cfeb558a0d37c65ba2c54df76be56ad6240a99040e4a37a640a5d",
+    "research/compact_graph_edges/CompactEdgeBalance.lean": "a40ef4c9a726cbf4810588325923e31618631dc9384ee8a8cbd48aac881017e6",
+    "research/compact_graph_edges/CompactEdgeCapacities.lean": "da0df3ed76ece4b9511163d37da22e8a412aa492dca1b8d982a73f03ff7f996a",
+    "research/compact_graph_edges/CompactEdgeArithmetic.lean": "b298bbe56e1e7d0c4df8b036be8160a538a3ff5f6fd3917c3c62625a26f0f419",
+    "research/compact_graph_edges/CompactEdgeFixtures.lean": "2a2979e4c8b94aeb8d49ee44ccfc07ab77567570f9fe4ad7718a0d1005f1516e",
+    "research/compact_graph_edges/check.py": "16a0f9c8993edb2e5bd56daaec047d1c4c20316c8ec22292177c564e8d2ab551",
+    "research/compact_graph_edges/verify.py": "abb6748f614dff613eb68ba0ae1f535eadae4ae494db8b8ab90646fac20cc03b",
+    "formal/verification.json": "e6e3cee4a0f6a33387f2963e3a62d1ae12ec9c652751539b4cd629f2971a46b7",
+    "formal/check_ordered_graph_maps.py": "159edec5c3f8482b10ec3e47b8c357654cb4a96e5aa17acba70092e9d8b1e349"
+  },
+  "archived": true,
+  "role": "Earlier standalone audit. The proof modules and replay now run from the canonical Lean library."
+}

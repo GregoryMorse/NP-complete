@@ -1,0 +1,1587 @@
+{
+  "schema_version": 1,
+  "family": "sets-and-matching",
+  "cases": [
+    {
+      "id": "set-packing/nontrivial",
+      "problem": "set-packing",
+      "instance": {
+        "model": "SetPacking",
+        "fields": {
+          "universe": 2,
+          "sets": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [],
+            [
+              0
+            ]
+          ],
+          "threshold": 2
+        }
+      },
+      "expected_count": 7,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "indexed-duplicates",
+        "empty-row"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "set-packing/positive-minimal",
+      "problem": "set-packing",
+      "instance": {
+        "model": "SetPacking",
+        "fields": {
+          "universe": 0,
+          "sets": [],
+          "threshold": 0
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "empty-instance"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "set-packing/negative-minimal",
+      "problem": "set-packing",
+      "instance": {
+        "model": "SetPacking",
+        "fields": {
+          "universe": 0,
+          "sets": [],
+          "threshold": 1
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "impossible-threshold"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "set-packing/equal-indexed-rows",
+      "problem": "set-packing",
+      "instance": {
+        "model": "SetPacking",
+        "fields": {
+          "universe": 1,
+          "sets": [
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "threshold": 1
+        }
+      },
+      "expected_count": 2,
+      "roles": [],
+      "categories": [
+        "indexed-duplicates"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "set-packing/empty-row-cardinality",
+      "problem": "set-packing",
+      "instance": {
+        "model": "SetPacking",
+        "fields": {
+          "universe": 0,
+          "sets": [
+            [],
+            [],
+            []
+          ],
+          "threshold": 2
+        }
+      },
+      "expected_count": 4,
+      "roles": [],
+      "categories": [
+        "empty-rows",
+        "cardinality"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "set-packing/unused-universe-elements",
+      "problem": "set-packing",
+      "instance": {
+        "model": "SetPacking",
+        "fields": {
+          "universe": 3,
+          "sets": [
+            [
+              0
+            ]
+          ],
+          "threshold": 0
+        }
+      },
+      "expected_count": 2,
+      "roles": [],
+      "categories": [
+        "isolated-element"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "set-packing/negative-bound",
+      "problem": "set-packing",
+      "instance": {
+        "model": "SetPacking",
+        "fields": {
+          "universe": 2,
+          "sets": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "threshold": -1
+        }
+      },
+      "expected_count": 5,
+      "roles": [],
+      "categories": [
+        "negative-bound"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "set-packing/wide-impossible-bound",
+      "problem": "set-packing",
+      "instance": {
+        "model": "SetPacking",
+        "fields": {
+          "universe": 1,
+          "sets": [
+            [
+              0
+            ]
+          ],
+          "threshold": 170141183460469231731687303715884105728
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "128-bit-bound"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "set-packing/six-cycle",
+      "problem": "set-packing",
+      "instance": {
+        "model": "SetPacking",
+        "fields": {
+          "universe": 6,
+          "sets": [
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "threshold": 3
+        }
+      },
+      "expected_count": 2,
+      "roles": [],
+      "categories": [
+        "challenge",
+        "canonical-cycle"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "x3c/nontrivial",
+      "problem": "x3c",
+      "instance": {
+        "model": "ExactThreeCover",
+        "fields": {
+          "universe": 6,
+          "sets": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3,
+              4,
+              5
+            ],
+            [
+              0,
+              3,
+              4
+            ],
+            [
+              1,
+              2,
+              5
+            ]
+          ]
+        }
+      },
+      "expected_count": 2,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "x3c/positive-minimal",
+      "problem": "x3c",
+      "instance": {
+        "model": "ExactThreeCover",
+        "fields": {
+          "universe": 0,
+          "sets": []
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "empty-instance"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "x3c/negative-minimal",
+      "problem": "x3c",
+      "instance": {
+        "model": "ExactThreeCover",
+        "fields": {
+          "universe": 3,
+          "sets": []
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "isolated-element"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "x3c/one-triple",
+      "problem": "x3c",
+      "instance": {
+        "model": "ExactThreeCover",
+        "fields": {
+          "universe": 3,
+          "sets": [
+            [
+              0,
+              1,
+              2
+            ]
+          ]
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "unique-cover"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "x3c/missing-half-universe",
+      "problem": "x3c",
+      "instance": {
+        "model": "ExactThreeCover",
+        "fields": {
+          "universe": 6,
+          "sets": [
+            [
+              0,
+              1,
+              2
+            ]
+          ]
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "isolated-element"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "x3c/complete-six-elements",
+      "problem": "x3c",
+      "instance": {
+        "model": "ExactThreeCover",
+        "fields": {
+          "universe": 6,
+          "sets": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              4
+            ],
+            [
+              0,
+              1,
+              5
+            ],
+            [
+              0,
+              2,
+              3
+            ],
+            [
+              0,
+              2,
+              4
+            ],
+            [
+              0,
+              2,
+              5
+            ],
+            [
+              0,
+              3,
+              4
+            ],
+            [
+              0,
+              3,
+              5
+            ],
+            [
+              0,
+              4,
+              5
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              4
+            ],
+            [
+              1,
+              2,
+              5
+            ],
+            [
+              1,
+              3,
+              4
+            ],
+            [
+              1,
+              3,
+              5
+            ],
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              2,
+              3,
+              4
+            ],
+            [
+              2,
+              3,
+              5
+            ],
+            [
+              2,
+              4,
+              5
+            ],
+            [
+              3,
+              4,
+              5
+            ]
+          ]
+        }
+      },
+      "expected_count": 10,
+      "roles": [],
+      "categories": [
+        "challenge",
+        "high-column-frequency"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "3-dimensional-matching/nontrivial",
+      "problem": "3-dimensional-matching",
+      "instance": {
+        "model": "ThreeMatching",
+        "fields": {
+          "part_sizes": [
+            2,
+            2,
+            2
+          ],
+          "triples": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "threshold": 1
+        }
+      },
+      "expected_count": 6,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [
+        "multiple-cardinalities"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "3-dimensional-matching/positive-minimal",
+      "problem": "3-dimensional-matching",
+      "instance": {
+        "model": "ThreeMatching",
+        "fields": {
+          "part_sizes": [
+            0,
+            0,
+            0
+          ],
+          "triples": [],
+          "threshold": 0
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "empty-instance"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "3-dimensional-matching/negative-minimal",
+      "problem": "3-dimensional-matching",
+      "instance": {
+        "model": "ThreeMatching",
+        "fields": {
+          "part_sizes": [
+            0,
+            0,
+            0
+          ],
+          "triples": [],
+          "threshold": 1
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "impossible-threshold"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "3-dimensional-matching/empty-part",
+      "problem": "3-dimensional-matching",
+      "instance": {
+        "model": "ThreeMatching",
+        "fields": {
+          "part_sizes": [
+            1,
+            0,
+            2
+          ],
+          "triples": [],
+          "threshold": 0
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "rectangular-parts",
+        "empty-part"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "3-dimensional-matching/all-small-matchings",
+      "problem": "3-dimensional-matching",
+      "instance": {
+        "model": "ThreeMatching",
+        "fields": {
+          "part_sizes": [
+            2,
+            2,
+            2
+          ],
+          "triples": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "threshold": -1
+        }
+      },
+      "expected_count": 13,
+      "roles": [],
+      "categories": [
+        "negative-bound",
+        "multiple-cardinalities"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "3-dimensional-matching/above-part-capacity",
+      "problem": "3-dimensional-matching",
+      "instance": {
+        "model": "ThreeMatching",
+        "fields": {
+          "part_sizes": [
+            2,
+            2,
+            2
+          ],
+          "triples": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "threshold": 3
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "impossible-threshold"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "3-dimensional-matching/greedy-trap",
+      "problem": "3-dimensional-matching",
+      "instance": {
+        "model": "ThreeMatching",
+        "fields": {
+          "part_sizes": [
+            2,
+            2,
+            2
+          ],
+          "triples": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "threshold": 2
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "challenge",
+        "greedy-trap"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "3-dimensional-matching/complete-three-parts",
+      "problem": "3-dimensional-matching",
+      "instance": {
+        "model": "ThreeMatching",
+        "fields": {
+          "part_sizes": [
+            3,
+            3,
+            3
+          ],
+          "triples": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              0,
+              2
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              2,
+              2,
+              0
+            ],
+            [
+              2,
+              2,
+              1
+            ],
+            [
+              2,
+              2,
+              2
+            ]
+          ],
+          "threshold": 3
+        }
+      },
+      "expected_count": 36,
+      "roles": [],
+      "categories": [
+        "challenge",
+        "canonical-complete"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "3-dimensional-matching/coordinate-ranges-disjoint",
+      "problem": "3-dimensional-matching",
+      "instance": {
+        "model": "ThreeMatching",
+        "fields": {
+          "part_sizes": [
+            2,
+            2,
+            2
+          ],
+          "triples": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "threshold": 1
+        }
+      },
+      "expected_count": 3,
+      "roles": [],
+      "categories": [
+        "part-labels"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "perfect-3-dimensional-matching/nontrivial",
+      "problem": "perfect-3-dimensional-matching",
+      "instance": {
+        "model": "PerfectThreeMatching",
+        "fields": {
+          "part_size": 2,
+          "triples": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "expected_count": 2,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "perfect-3-dimensional-matching/positive-minimal",
+      "problem": "perfect-3-dimensional-matching",
+      "instance": {
+        "model": "PerfectThreeMatching",
+        "fields": {
+          "part_size": 0,
+          "triples": []
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "empty-instance"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "perfect-3-dimensional-matching/negative-minimal",
+      "problem": "perfect-3-dimensional-matching",
+      "instance": {
+        "model": "PerfectThreeMatching",
+        "fields": {
+          "part_size": 1,
+          "triples": []
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "isolated-element"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "perfect-3-dimensional-matching/one-triple",
+      "problem": "perfect-3-dimensional-matching",
+      "instance": {
+        "model": "PerfectThreeMatching",
+        "fields": {
+          "part_size": 1,
+          "triples": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "unique-matching"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "perfect-3-dimensional-matching/isolated-elements",
+      "problem": "perfect-3-dimensional-matching",
+      "instance": {
+        "model": "PerfectThreeMatching",
+        "fields": {
+          "part_size": 2,
+          "triples": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "isolated-element"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "perfect-3-dimensional-matching/complete-two-parts",
+      "problem": "perfect-3-dimensional-matching",
+      "instance": {
+        "model": "PerfectThreeMatching",
+        "fields": {
+          "part_size": 2,
+          "triples": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      "expected_count": 4,
+      "roles": [],
+      "categories": [
+        "canonical-complete"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "perfect-3-dimensional-matching/greedy-trap",
+      "problem": "perfect-3-dimensional-matching",
+      "instance": {
+        "model": "PerfectThreeMatching",
+        "fields": {
+          "part_size": 2,
+          "triples": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "challenge",
+        "greedy-trap"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    },
+    {
+      "id": "perfect-3-dimensional-matching/complete-four-parts",
+      "problem": "perfect-3-dimensional-matching",
+      "instance": {
+        "model": "PerfectThreeMatching",
+        "fields": {
+          "part_size": 4,
+          "triples": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              3
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              3,
+              1
+            ],
+            [
+              0,
+              3,
+              2
+            ],
+            [
+              0,
+              3,
+              3
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              3,
+              0
+            ],
+            [
+              1,
+              3,
+              1
+            ],
+            [
+              1,
+              3,
+              2
+            ],
+            [
+              1,
+              3,
+              3
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              0,
+              2
+            ],
+            [
+              2,
+              0,
+              3
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              3
+            ],
+            [
+              2,
+              2,
+              0
+            ],
+            [
+              2,
+              2,
+              1
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              3
+            ],
+            [
+              2,
+              3,
+              0
+            ],
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              2,
+              3,
+              2
+            ],
+            [
+              2,
+              3,
+              3
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              1
+            ],
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              3,
+              0,
+              3
+            ],
+            [
+              3,
+              1,
+              0
+            ],
+            [
+              3,
+              1,
+              1
+            ],
+            [
+              3,
+              1,
+              2
+            ],
+            [
+              3,
+              1,
+              3
+            ],
+            [
+              3,
+              2,
+              0
+            ],
+            [
+              3,
+              2,
+              1
+            ],
+            [
+              3,
+              2,
+              2
+            ],
+            [
+              3,
+              2,
+              3
+            ],
+            [
+              3,
+              3,
+              0
+            ],
+            [
+              3,
+              3,
+              1
+            ],
+            [
+              3,
+              3,
+              2
+            ],
+            [
+              3,
+              3,
+              3
+            ]
+          ]
+        }
+      },
+      "expected_count": 576,
+      "roles": [],
+      "categories": [
+        "challenge",
+        "canonical-complete"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Hand-derived instance checked by independent complete eligible-subset or coordinate-injection enumeration; no external exercise text copied."
+      }
+    }
+  ]
+}

@@ -1,0 +1,658 @@
+{
+  "successful": true,
+  "canonical_admission": false,
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1100000000
+  },
+  "peak_job_commit_bytes": 901468160,
+  "scope": "Arbitrary width-three CNFs with retained ports, exact decision M/L and helper lower bounds, all-width core and helper capacity, and pointwise decision, exact and factor-two witness correspondences for isolated and conjunctive width-three grid emission.",
+  "width_three_cross_language": {
+    "layouts": 32,
+    "maximum_arity": 4096,
+    "clauses": 30502,
+    "literal_occurrences": 81916,
+    "inverse_profiles": 96
+  },
+  "compiler_cross_language": {
+    "sources": 267,
+    "clauses": 9755,
+    "source_valuations": 1094,
+    "inverse_profiles": 991
+  },
+  "audited_declarations": {
+    "NPFormal.MinimalCNFSize.holds": [],
+    "NPFormal.MinimalCNFSize.occurrences": [],
+    "NPFormal.MinimalCNFSize.trimmed_minimal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.MinimalCNFSize.minimal_occurrences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.MinimalCNFSize.uses": [],
+    "NPFormal.MinimalCNFSize.equality_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RetainedORSize.helperRow": [],
+    "NPFormal.RetainedORSize.portRow": [],
+    "NPFormal.RetainedORSize.row_partition": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.RetainedORSize.literal_partition": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.RetainedORSize.helper_minimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RetainedORSize.ports_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RetainedORSize.core_capacity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RetainedORSize.decision_minima": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RetainedORSize.helper_at_decision_minima": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.ShortResiduals.canonical": [
+      "propext"
+    ],
+    "NPFormal.ShortResiduals.nonincrease": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.ShortResiduals.evaluate_same": [
+      "propext"
+    ],
+    "NPFormal.ShortResiduals.retains_minimality": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.ShortResiduals.binary_shape": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.HelperCapacity.minimal_distinct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.HelperCapacity.width_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RetainedOR.Projection": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.RetainedOR.zero_hot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RetainedOR.arbitrary_cnf_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.RetainedOR.projection_from_fibers": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.WideCapacity.words": [],
+    "NPFormal.WideCapacity.words_complete": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.WideCapacity.words_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.WideCapacity.alphabet": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.WideCapacity.alphabet_complete": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.WideCapacity.alphabet_length": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.WideCapacity.helper_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.WideCapacity.arbitrary_cnf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.AxisSemantics.bit": [],
+    "NPFormal.AxisSemantics.step": [],
+    "NPFormal.AxisSemantics.finish": [],
+    "NPFormal.AxisSemantics.step_iff": [],
+    "NPFormal.AxisSemantics.finish_iff": [],
+    "NPFormal.AxisSemantics.accept": [],
+    "NPFormal.AxisSemantics.prefixes": [],
+    "NPFormal.AxisSemantics.choices": [],
+    "NPFormal.AxisSemantics.trace_valid": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.AxisSemantics.trace": [],
+    "NPFormal.AxisSemantics.trace_choices": [
+      "propext"
+    ],
+    "NPFormal.AxisSemantics.trace_prefixes": [],
+    "NPFormal.AxisSemantics.trace_unique": [],
+    "NPFormal.AxisSemantics.choices_trace": [
+      "propext"
+    ],
+    "NPFormal.AxisSemantics.witnesses": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.AxisRows.gate": [],
+    "NPFormal.AxisRows.exclusion": [],
+    "NPFormal.AxisRows.gates": [],
+    "NPFormal.AxisRows.remaining": [],
+    "NPFormal.AxisRows.rows": [],
+    "NPFormal.AxisRows.values": [],
+    "NPFormal.AxisRows.evaluate_append": [
+      "propext"
+    ],
+    "NPFormal.AxisRows.evaluate_gate": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.AxisRows.evaluate_exclusion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.AxisRows.evaluate_rows": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.AxisRows.clause_count": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.AxisRows.literal_count": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.AxisRows.width_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.AxisRows.Variable": [],
+    "NPFormal.AxisRows.start": [
+      "propext"
+    ],
+    "NPFormal.AxisRows.last": [],
+    "NPFormal.AxisRows.prefixVariable": [
+      "propext"
+    ],
+    "NPFormal.AxisRows.middle": [],
+    "NPFormal.AxisRows.allocated": [
+      "propext"
+    ],
+    "NPFormal.AxisRows.allocated_cost": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.AxisRows.accepted": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.AxisModels.count": [],
+    "NPFormal.AxisModels.count_succ": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.AxisModels.zero_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.AxisModels.oneHot": [],
+    "NPFormal.AxisModels.one_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.AxisModels.trace_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.AxisModels.interpretation": [
+      "propext"
+    ],
+    "NPFormal.AxisModels.model_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.AxisModels.word": [],
+    "NPFormal.AxisModels.word_interpreted": [
+      "propext"
+    ],
+    "NPFormal.AxisModels.unique_word": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.AxisModels.selected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.AxisModels.selected_interpreted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.GridRows.Cell": [],
+    "NPFormal.GridRows.Variable": [],
+    "NPFormal.GridRows.rowChoice": [],
+    "NPFormal.GridRows.colChoice": [],
+    "NPFormal.GridRows.rowPrefix": [
+      "propext"
+    ],
+    "NPFormal.GridRows.colPrefix": [
+      "propext"
+    ],
+    "NPFormal.GridRows.rowCheck": [
+      "propext"
+    ],
+    "NPFormal.GridRows.colCheck": [
+      "propext"
+    ],
+    "NPFormal.GridRows.cellRows": [
+      "propext"
+    ],
+    "NPFormal.GridRows.active": [],
+    "NPFormal.GridRows.interpreted": [
+      "propext"
+    ],
+    "NPFormal.GridRows.accepts_cell": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridRows.axisRows": [
+      "propext"
+    ],
+    "NPFormal.GridRows.cells": [],
+    "NPFormal.GridRows.all_cells": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridRows.portIndex": [],
+    "NPFormal.GridRows.selectionRows": [
+      "propext"
+    ],
+    "NPFormal.GridRows.rows": [
+      "propext"
+    ],
+    "NPFormal.GridRows.selection_spec": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridRows.axes_spec": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridRows.rowWeight": [],
+    "NPFormal.GridRows.colWeight": [],
+    "NPFormal.GridRows.presentCells": [],
+    "NPFormal.GridRows.rowChecks": [],
+    "NPFormal.GridRows.colChecks": [],
+    "NPFormal.GridRows.cell_cost": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridRows.cells_length": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridRows.selection_cost": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridRows.costs": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridWitnesses.assemble": [],
+    "NPFormal.GridWitnesses.assemble_interpreted": [
+      "propext"
+    ],
+    "NPFormal.GridWitnesses.Supported": [],
+    "NPFormal.GridWitnesses.Selection": [],
+    "NPFormal.GridWitnesses.Completion": [
+      "propext"
+    ],
+    "NPFormal.GridWitnesses.assemble_accepted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.GridWitnesses.witnessed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.GridWitnesses.cellCode_injective": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridWitnesses.cellOf": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridWitnesses.code_of": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridWitnesses.port_of": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridWitnesses.code_of_port": [
+      "propext"
+    ],
+    "NPFormal.GridWitnesses.selectionDecision": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridWitnesses.decision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.GridWitnesses.selection_unique": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridWitnesses.selectionExact": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridWitnesses.exactWitnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.GridWitnesses.reject_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.GridWitnesses.strictRows": [
+      "propext"
+    ],
+    "NPFormal.GridWitnesses.StrictCompletion": [
+      "propext"
+    ],
+    "NPFormal.GridWitnesses.strict_accepts": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridWitnesses.strictSplit": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridWitnesses.strictWitnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.ForwardBlocks.Fibre": [],
+    "NPFormal.ForwardBlocks.leftVar": [],
+    "NPFormal.ForwardBlocks.rightVar": [],
+    "NPFormal.ForwardBlocks.append": [],
+    "NPFormal.ForwardBlocks.empty": [],
+    "NPFormal.ForwardBlocks.concat": [],
+    "NPFormal.ForwardBlocks.appendFibre": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.ForwardBlocks.emptyFibre": [
+      "Quot.sound"
+    ],
+    "NPFormal.ForwardBlocks.project": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.ForwardBlocks.pack": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.ForwardBlocks.witnesses": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.ForwardBlocks.parameters": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.ForwardBlocks.width": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridLocal.balanced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.GridLocal.helperCount": [],
+    "NPFormal.GridLocal.helperCode": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridLocal.rename": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridLocal.grid": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridLocal.attach": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridLocal.attached": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridLocal.completion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridLocal.applicable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.GridLocal.decisionWitness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.GridLocal.exactWitness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.GridFormula.Clause": [],
+    "NPFormal.GridFormula.litValues": [],
+    "NPFormal.GridFormula.rowTruth": [],
+    "NPFormal.GridFormula.source_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridFormula.plan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.GridFormula.row_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.GridFormula.row_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.GridFormula.row_decision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.GridFormula.plan_width": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.GridFormula.compiled": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.GridFormula.Source": [],
+    "NPFormal.GridFormula.sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.GridFormula.exactStructured": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.GridFormula.decisionStructured": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.GridFormula.compiled_parameters": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.GridCompiler.packed": [],
+    "NPFormal.GridCompiler.formula": [],
+    "NPFormal.GridCompiler.allAssignments": [
+      "Quot.sound"
+    ],
+    "NPFormal.GridCompiler.structured": [],
+    "NPFormal.GridCompiler.ordinary": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridCompiler.signed": [],
+    "NPFormal.GridCompiler.signed_round_trip": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridCompiler.source": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridCompiler.exactReduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.GridCompiler.decisionReduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.GridCompiler.freeTag": [],
+    "NPFormal.GridCompiler.tagWitnesses": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridCompiler.tagged": [],
+    "NPFormal.GridCompiler.taggedWitnesses": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridCompiler.strictReduction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.GridCompiler.width_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridCompiler.target_parameters": [
+      "propext",
+      "Quot.sound"
+    ],
+    "NPFormal.GridCompiler.exact_width": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.GridCompiler.decision_width": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NPFormal.GridCompiler.strict_width": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "sha256": {
+    "np/formal/verification.json": "b6008462ad8095bf3733f763d43d57bd2138173239ade945eb81d8df800c8a96",
+    "np/research/retained_or/verify_lean.py": "83d04c24c24e0c8da4a1f179d4665717ae19cdc7d02cdfce2110757da74623a1",
+    "np/research/retained_or/grid.py": "39a65cdfe74588b2a73675160625a1193210688ed37946d0ce8f2ec5e117ebdf",
+    "np/research/retained_or/compiler.py": "8cae0c2dcc49ce71a31271b2da164221b08765a6bcabe2ac37c80c8ae7743579",
+    "np/research/retained_or/verify.py": "934a61eee77cc5aa3fcb0046989a084b286d239a6d37db8dc0ce278b726210d0",
+    "np/research/retained_or/formal/GridReplay.lean": "c5bf488845cce4b2d62803fdcb8fd9c0aaa3e2d940c91cb1305df9c908cd7380",
+    "np/research/retained_or/formal/FormulaReplay.lean": "a0c7ed2fa69e13398a8361f4b13d517a7e06e57c147f5844d2286d54dd657787",
+    "np/research/retained_or/formal/MinimalCNFSize.lean": "606679a14ffa77605b7c01bb9c44a8e534f690e28b1b44ffb7405b39a928e673",
+    "np/research/retained_or/formal/RetainedORSize.lean": "8a76d7a5b07f38690cc52d015647d919bd5d9cf33b21fd6fe4846e41c5e8da70",
+    "np/research/retained_or/formal/ShortResiduals.lean": "9055cd60e162e34ba1080322c77958b4d6ccbd74297721c6092b66661d559f06",
+    "np/research/retained_or/formal/HelperCapacity.lean": "3cba277415c4144aa8386d5c7cfdf2f9894eb31012f532de8eceda584ad5a12b",
+    "np/research/retained_or/formal/RetainedOR.lean": "d417f79664f2fc74cd0a7dac99a0036cea2384ee1e8e7d27ebce8aa1faa797dd",
+    "np/research/retained_or/formal/WideCapacity.lean": "d30f7b67fdb5da90deb6a5a1b569bfef28eaae174512a2391344fb2b78d55c4c",
+    "np/research/retained_or/formal/AxisSemantics.lean": "28ac49542875d866cb72880da7566eac7fabb2c31652e81e57b1794cfbb247fc",
+    "np/research/retained_or/formal/AxisRows.lean": "651e2b2fbc97374450c7d8b07ff8fd01ee48ce80cfee9f84d5296975c005be63",
+    "np/research/retained_or/formal/AxisModels.lean": "28a528beb632dcedfbeab4f2735bacc4057556b07f200341d3e00c7c16334368",
+    "np/research/retained_or/formal/GridRows.lean": "a8ea31caf0569154af7b35b638240f145935dd1b80a91bc5588bf81e77df6e0a",
+    "np/research/retained_or/formal/GridWitnesses.lean": "3a0673568fa6465adc0caa186eee011075f1b63b96be39b8e0da471a74a042ed",
+    "np/research/retained_or/formal/ForwardBlocks.lean": "cb85102426e3401d73b94e9a986d67ae0cfe2b71ef5f6ab93272bf8291ed30b2",
+    "np/research/retained_or/formal/GridLocal.lean": "cbc4103888126bd2f4d6fcb86d6daf92234992bdec974129357e8cd690d113ef",
+    "np/research/retained_or/formal/GridFormula.lean": "fc4c4d5fa2ae2ee65fbdaef82ed8bb529c7f18acc31f2c8ee65a08b88057ede6",
+    "np/research/retained_or/formal/GridCompiler.lean": "fc00ca817eabc19f5868abee8858376598f4f86cf74d7b2599fa5a89dca3e384"
+  }
+}

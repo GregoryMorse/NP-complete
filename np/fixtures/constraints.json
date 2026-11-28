@@ -1,0 +1,916 @@
+{
+  "schema_version": 1,
+  "family": "constraints",
+  "cases": [
+    {
+      "id": "pseudo-boolean-sat/nontrivial",
+      "problem": "pseudo-boolean-sat",
+      "instance": {
+        "model": "PseudoBoolean",
+        "fields": {
+          "nvars": 3,
+          "matrix": [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              -1
+            ]
+          ],
+          "relations": [
+            "=",
+            ">="
+          ],
+          "rhs": [
+            1,
+            0
+          ],
+          "coefficient_bits": 2,
+          "rhs_bits": 2
+        }
+      },
+      "expected_count": 3,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    },
+    {
+      "id": "pseudo-boolean-sat/positive-minimal",
+      "problem": "pseudo-boolean-sat",
+      "instance": {
+        "model": "PseudoBoolean",
+        "fields": {
+          "nvars": 0,
+          "matrix": [],
+          "relations": [],
+          "rhs": [],
+          "coefficient_bits": 1,
+          "rhs_bits": 1
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "empty-conjunction"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    },
+    {
+      "id": "pseudo-boolean-sat/negative-minimal",
+      "problem": "pseudo-boolean-sat",
+      "instance": {
+        "model": "PseudoBoolean",
+        "fields": {
+          "nvars": 0,
+          "matrix": [
+            []
+          ],
+          "relations": [
+            "="
+          ],
+          "rhs": [
+            1
+          ],
+          "coefficient_bits": 1,
+          "rhs_bits": 2
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "zero-row"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    },
+    {
+      "id": "pseudo-boolean-sat/unused-variables",
+      "problem": "pseudo-boolean-sat",
+      "instance": {
+        "model": "PseudoBoolean",
+        "fields": {
+          "nvars": 3,
+          "matrix": [],
+          "relations": [],
+          "rhs": [],
+          "coefficient_bits": 1,
+          "rhs_bits": 1
+        }
+      },
+      "expected_count": 8,
+      "roles": [],
+      "categories": [
+        "free-variable"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    },
+    {
+      "id": "pseudo-boolean-sat/opposite-rows",
+      "problem": "pseudo-boolean-sat",
+      "instance": {
+        "model": "PseudoBoolean",
+        "fields": {
+          "nvars": 1,
+          "matrix": [
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "relations": [
+            "<=",
+            ">="
+          ],
+          "rhs": [
+            0,
+            1
+          ],
+          "coefficient_bits": 2,
+          "rhs_bits": 2
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "contradictory"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    },
+    {
+      "id": "pseudo-boolean-sat/minimum-signed-negation",
+      "problem": "pseudo-boolean-sat",
+      "instance": {
+        "model": "PseudoBoolean",
+        "fields": {
+          "nvars": 1,
+          "matrix": [
+            [
+              -128
+            ]
+          ],
+          "relations": [
+            ">="
+          ],
+          "rhs": [
+            -128
+          ],
+          "coefficient_bits": 8,
+          "rhs_bits": 8
+        }
+      },
+      "expected_count": 2,
+      "roles": [],
+      "categories": [
+        "bit-width"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    },
+    {
+      "id": "qubo-threshold/nontrivial",
+      "problem": "qubo-threshold",
+      "instance": {
+        "model": "QUBO",
+        "fields": {
+          "nvars": 3,
+          "linear": [
+            -1,
+            -1,
+            0
+          ],
+          "quadratic": [
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "constant": 0,
+          "budget": -1,
+          "coefficient_bits": 3,
+          "constant_bits": 1,
+          "budget_bits": 2
+        }
+      },
+      "expected_count": 4,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    },
+    {
+      "id": "qubo-threshold/positive-minimal",
+      "problem": "qubo-threshold",
+      "instance": {
+        "model": "QUBO",
+        "fields": {
+          "nvars": 0,
+          "linear": [],
+          "quadratic": [],
+          "constant": 0,
+          "budget": 0,
+          "coefficient_bits": 1,
+          "constant_bits": 1,
+          "budget_bits": 1
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "constant"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    },
+    {
+      "id": "qubo-threshold/negative-minimal",
+      "problem": "qubo-threshold",
+      "instance": {
+        "model": "QUBO",
+        "fields": {
+          "nvars": 0,
+          "linear": [],
+          "quadratic": [],
+          "constant": 1,
+          "budget": 0,
+          "coefficient_bits": 1,
+          "constant_bits": 2,
+          "budget_bits": 1
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "constant"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    },
+    {
+      "id": "qubo-threshold/all-feasible",
+      "problem": "qubo-threshold",
+      "instance": {
+        "model": "QUBO",
+        "fields": {
+          "nvars": 3,
+          "linear": [
+            0,
+            0,
+            0
+          ],
+          "quadratic": [],
+          "constant": 0,
+          "budget": 0,
+          "coefficient_bits": 1,
+          "constant_bits": 1,
+          "budget_bits": 1
+        }
+      },
+      "expected_count": 8,
+      "roles": [],
+      "categories": [
+        "unused-variables"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    },
+    {
+      "id": "qubo-threshold/diagonal-and-cancelling-pairs",
+      "problem": "qubo-threshold",
+      "instance": {
+        "model": "QUBO",
+        "fields": {
+          "nvars": 2,
+          "linear": [
+            1,
+            0
+          ],
+          "quadratic": [],
+          "constant": 0,
+          "budget": 0,
+          "coefficient_bits": 3,
+          "constant_bits": 1,
+          "budget_bits": 1
+        }
+      },
+      "expected_count": 2,
+      "roles": [],
+      "categories": [
+        "normalization"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    },
+    {
+      "id": "qubo-threshold/negative-quadratic",
+      "problem": "qubo-threshold",
+      "instance": {
+        "model": "QUBO",
+        "fields": {
+          "nvars": 2,
+          "linear": [
+            0,
+            0
+          ],
+          "quadratic": [
+            [
+              0,
+              1,
+              -1
+            ]
+          ],
+          "constant": 0,
+          "budget": -1,
+          "coefficient_bits": 2,
+          "constant_bits": 1,
+          "budget_bits": 2
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "negative-coefficient"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    },
+    {
+      "id": "finite-csp/nontrivial",
+      "problem": "finite-csp",
+      "instance": {
+        "model": "FiniteCSP",
+        "fields": {
+          "domains": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              4,
+              9
+            ]
+          ],
+          "tables": [
+            [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                [
+                  0,
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  1,
+                  9
+                ],
+                [
+                  1,
+                  0,
+                  9
+                ],
+                [
+                  1,
+                  1,
+                  4
+                ]
+              ]
+            ]
+          ],
+          "kind": "finite-csp"
+        }
+      },
+      "expected_count": 4,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    },
+    {
+      "id": "finite-csp/positive-minimal",
+      "problem": "finite-csp",
+      "instance": {
+        "model": "FiniteCSP",
+        "fields": {
+          "domains": [],
+          "tables": [],
+          "kind": "finite-csp"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "empty-conjunction"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    },
+    {
+      "id": "finite-csp/negative-minimal",
+      "problem": "finite-csp",
+      "instance": {
+        "model": "FiniteCSP",
+        "fields": {
+          "domains": [],
+          "tables": [
+            [
+              [],
+              []
+            ]
+          ],
+          "kind": "finite-csp"
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "zero-arity-false"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    },
+    {
+      "id": "finite-csp/empty-domain",
+      "problem": "finite-csp",
+      "instance": {
+        "model": "FiniteCSP",
+        "fields": {
+          "domains": [
+            []
+          ],
+          "tables": [],
+          "kind": "finite-csp"
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "empty-domain"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    },
+    {
+      "id": "finite-csp/duplicate-table-rows",
+      "problem": "finite-csp",
+      "instance": {
+        "model": "FiniteCSP",
+        "fields": {
+          "domains": [
+            [
+              0,
+              1
+            ]
+          ],
+          "tables": [
+            [
+              [
+                0
+              ],
+              [
+                [
+                  1
+                ]
+              ]
+            ]
+          ],
+          "kind": "finite-csp"
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "duplicate"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    },
+    {
+      "id": "finite-csp/repeated-scope",
+      "problem": "finite-csp",
+      "instance": {
+        "model": "FiniteCSP",
+        "fields": {
+          "domains": [
+            [
+              0,
+              1
+            ]
+          ],
+          "tables": [
+            [
+              [
+                0
+              ],
+              [
+                [
+                  0
+                ],
+                [
+                  1
+                ]
+              ]
+            ]
+          ],
+          "kind": "finite-csp"
+        }
+      },
+      "expected_count": 2,
+      "roles": [],
+      "categories": [
+        "repetition"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    },
+    {
+      "id": "finite-csp/unused-labels",
+      "problem": "finite-csp",
+      "instance": {
+        "model": "FiniteCSP",
+        "fields": {
+          "domains": [
+            [
+              3,
+              9
+            ],
+            [
+              340282366920938463463374607431768211456
+            ]
+          ],
+          "tables": [],
+          "kind": "finite-csp"
+        }
+      },
+      "expected_count": 2,
+      "roles": [],
+      "categories": [
+        "free-variable",
+        "bit-width"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    },
+    {
+      "id": "finite-csp/zero-arity-true",
+      "problem": "finite-csp",
+      "instance": {
+        "model": "FiniteCSP",
+        "fields": {
+          "domains": [],
+          "tables": [
+            [
+              [],
+              [
+                []
+              ]
+            ]
+          ],
+          "kind": "finite-csp"
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "zero-arity-true"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    },
+    {
+      "id": "binary-csp/nontrivial",
+      "problem": "binary-csp",
+      "instance": {
+        "model": "FiniteCSP",
+        "fields": {
+          "domains": [
+            [
+              2,
+              7
+            ],
+            [
+              1,
+              9
+            ],
+            [
+              5
+            ]
+          ],
+          "tables": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                [
+                  2,
+                  9
+                ],
+                [
+                  7,
+                  1
+                ]
+              ]
+            ]
+          ],
+          "kind": "binary-csp"
+        }
+      },
+      "expected_count": 2,
+      "roles": [
+        "nontrivial"
+      ],
+      "categories": [],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    },
+    {
+      "id": "binary-csp/positive-minimal",
+      "problem": "binary-csp",
+      "instance": {
+        "model": "FiniteCSP",
+        "fields": {
+          "domains": [],
+          "tables": [],
+          "kind": "binary-csp"
+        }
+      },
+      "expected_count": 1,
+      "roles": [
+        "positive-minimal"
+      ],
+      "categories": [
+        "empty-conjunction"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    },
+    {
+      "id": "binary-csp/negative-minimal",
+      "problem": "binary-csp",
+      "instance": {
+        "model": "FiniteCSP",
+        "fields": {
+          "domains": [],
+          "tables": [
+            [
+              [],
+              []
+            ]
+          ],
+          "kind": "binary-csp"
+        }
+      },
+      "expected_count": 0,
+      "roles": [
+        "negative-minimal"
+      ],
+      "categories": [
+        "zero-arity-false"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    },
+    {
+      "id": "binary-csp/empty-domain",
+      "problem": "binary-csp",
+      "instance": {
+        "model": "FiniteCSP",
+        "fields": {
+          "domains": [
+            []
+          ],
+          "tables": [],
+          "kind": "binary-csp"
+        }
+      },
+      "expected_count": 0,
+      "roles": [],
+      "categories": [
+        "empty-domain"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    },
+    {
+      "id": "binary-csp/duplicate-table-rows",
+      "problem": "binary-csp",
+      "instance": {
+        "model": "FiniteCSP",
+        "fields": {
+          "domains": [
+            [
+              0,
+              1
+            ]
+          ],
+          "tables": [
+            [
+              [
+                0
+              ],
+              [
+                [
+                  1
+                ]
+              ]
+            ]
+          ],
+          "kind": "binary-csp"
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "duplicate"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    },
+    {
+      "id": "binary-csp/repeated-scope",
+      "problem": "binary-csp",
+      "instance": {
+        "model": "FiniteCSP",
+        "fields": {
+          "domains": [
+            [
+              0,
+              1
+            ]
+          ],
+          "tables": [
+            [
+              [
+                0
+              ],
+              [
+                [
+                  0
+                ],
+                [
+                  1
+                ]
+              ]
+            ]
+          ],
+          "kind": "binary-csp"
+        }
+      },
+      "expected_count": 2,
+      "roles": [],
+      "categories": [
+        "repetition"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    },
+    {
+      "id": "binary-csp/unused-labels",
+      "problem": "binary-csp",
+      "instance": {
+        "model": "FiniteCSP",
+        "fields": {
+          "domains": [
+            [
+              3,
+              9
+            ],
+            [
+              340282366920938463463374607431768211456
+            ]
+          ],
+          "tables": [],
+          "kind": "binary-csp"
+        }
+      },
+      "expected_count": 2,
+      "roles": [],
+      "categories": [
+        "free-variable",
+        "bit-width"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    },
+    {
+      "id": "binary-csp/zero-arity-true",
+      "problem": "binary-csp",
+      "instance": {
+        "model": "FiniteCSP",
+        "fields": {
+          "domains": [],
+          "tables": [
+            [
+              [],
+              [
+                []
+              ]
+            ]
+          ],
+          "kind": "binary-csp"
+        }
+      },
+      "expected_count": 1,
+      "roles": [],
+      "categories": [
+        "zero-arity-true"
+      ],
+      "provenance": {
+        "kind": "project-derived",
+        "description": "Explicit small constraint instance with hand-expected count checked by independent assignment product."
+      }
+    }
+  ]
+}

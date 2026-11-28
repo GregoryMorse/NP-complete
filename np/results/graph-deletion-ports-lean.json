@@ -1,0 +1,234 @@
+{
+  "successful": true,
+  "audited_declarations": {
+    "NPFormal.DeletionPorts.Direction": [],
+    "NPFormal.DeletionPorts.Detour": [],
+    "NPFormal.DeletionPorts.Vertex": [],
+    "NPFormal.DeletionPorts.Arc": [],
+    "NPFormal.DeletionPorts.origin": [],
+    "NPFormal.DeletionPorts.destination": [],
+    "NPFormal.DeletionPorts.start": [],
+    "NPFormal.DeletionPorts.finish": [],
+    "NPFormal.DeletionPorts.Walk": [],
+    "NPFormal.DeletionPorts.DAG": [],
+    "NPFormal.DeletionPorts.coreMask": [],
+    "NPFormal.DeletionPorts.rank": [],
+    "NPFormal.DeletionPorts.covered_direction": [
+      "propext"
+    ],
+    "NPFormal.DeletionPorts.rank_increases": [
+      "propext"
+    ],
+    "NPFormal.DeletionPorts.ranked_DAG": [],
+    "NPFormal.DeletionPorts.cover_DAG": [
+      "propext"
+    ],
+    "NPFormal.DeletionPorts.hasPath": [],
+    "NPFormal.DeletionPorts.surviving_walk": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionPorts.uncovered_cycle": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionPorts.chargedSide": [],
+    "NPFormal.DeletionPorts.charged_side_blocked": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionPorts.directions": [],
+    "NPFormal.DeletionPorts.direction_member": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionPorts.connectors": [],
+    "NPFormal.DeletionPorts.auxiliary": [],
+    "NPFormal.DeletionPorts.deletedAux": [],
+    "NPFormal.DeletionPorts.cutPath": [],
+    "NPFormal.DeletionPorts.choice_deleted": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionPorts.payments": [],
+    "NPFormal.DeletionPorts.payment_width": [
+      "propext"
+    ],
+    "NPFormal.DeletionPorts.payment_selected": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionPorts.arcEdge": [],
+    "NPFormal.DeletionPorts.detourIndex": [],
+    "NPFormal.DeletionPorts.payment_edge": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionPorts.payment_nodup": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionPorts.distinct_payments": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionPorts.weighted_charges": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionPorts.accepted_charges": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionPorts.accepts": [],
+    "NPFormal.DeletionPorts.extend": [],
+    "NPFormal.DeletionPorts.extension_aux_empty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionPorts.extend_cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionPorts.core_restrict": [],
+    "NPFormal.DeletionPorts.no_aux_cut": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionPorts.extend_restrict": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionPorts.exact_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionPorts.decision": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionPorts.detourVertices": [],
+    "NPFormal.DeletionPorts.emittedVertices": [],
+    "NPFormal.DeletionPorts.emittedArcs": [],
+    "NPFormal.DeletionPorts.emittedEdges": [],
+    "NPFormal.DeletionPorts.direction_size": [
+      "propext"
+    ],
+    "NPFormal.DeletionPorts.two_slots_size": [
+      "propext"
+    ],
+    "NPFormal.DeletionPorts.connector_size": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionPorts.detourSum": [],
+    "NPFormal.DeletionPorts.emitted_sizes": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.pair": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.edgeIndex": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.cutArc": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.cutSlot": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.cut_slot_arc": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.cut_arc_slot": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.singleCut": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.cyclePosition": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.heightAfter": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.remaining_arc_increases": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.removedSlots": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.physical_slots": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.removed_slot_count": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.singleton_inventory": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.single_cut_accepted": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.one_cut_required": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.encode": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.decode": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.tag_accepted": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.decode_encode": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.encode_decode": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.alternate_cut_extra_witness": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "replay": {
+    "layouts": 9,
+    "core_words": 193,
+    "isolated_tag_words": 4
+  },
+  "sha256": {
+    "research/graph_deletion/TightCoverBudget.lean": "97cb8fa54071219a510af7a9a056a18400cae43dcb5cbec907f883f4526805ba",
+    "research/graph_deletion/DeletionFan.lean": "a8fe8554cc10b6f89c6c91d249dd49f5b5d0978d3ee7436f08f8cc5263056d99",
+    "research/graph_deletion/DeletionPorts.lean": "3d529d270f6fab3d2cad2f312fcbdb79589f1c2b05e71f6e1ed6121e018a72b2",
+    "research/graph_deletion/DeletionArcTag.lean": "cb30ce4579db767a43f8c16e863352f8b775dd22057216c4996c96fb69a83194",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "research/graph_deletion/verify_fan.py": "4d28f8047455ccb5b40acd1f48dfec4a7b470bc031aefede54e3288f4b7e156f",
+    "research/graph_deletion/tight_cover.py": "829a5cf0ffd8ad3b58488a2f6155682769acbc329e810fcadb3df4f19185a86d",
+    "encodings/deletion_layout.py": "b848c9c426d470ac6bf1db5b29cbbd0a19bd79c8628456fa6f18abafc33b83a6",
+    "transforms/deletions.py": "d1af19dc9c456f6b8799c5d74e119d0bded95253ed35f07bf326e77e089bffc8",
+    "encodings/local_tuples.py": "85fa8bb017a0046ba87aedf63faff7a6b9dad933c1eccb1aefc81d1dff30a9c7",
+    "families/deletions.py": "32a92c29b7134579c2c01453d804b72fdc166e8cc2594ffc753b999e56d0bf2a",
+    "graphs.py": "a7f7c58d90fc79f593c0b955821f1b6ecdccfcf3901dc57b4d1b9755ff6bccf6",
+    "classic.py": "17ee6726d6cbc22a3c3728fbc7368ab1152f45abbd3354cdc01bfc0704318f8e",
+    "model.py": "22a1bf4f8749270ecd1e7ffa60c4f3c3143f3b035d186043485dbe1c5af506c1"
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 700000000
+  },
+  "peak_job_commit_bytes": 552099840
+}

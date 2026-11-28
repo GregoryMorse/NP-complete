@@ -1,0 +1,96 @@
+{
+  "certificate": {
+    "schema_version": 1,
+    "kind": "boundary_relabel_v1",
+    "rule": "signed_boundary_substitution",
+    "basis": {
+      "schema_version": 1,
+      "kind": "boolean_infeasibility_lift_v1",
+      "rule": "decision_infeasibility_inclusion",
+      "basis": {
+        "schema_version": 1,
+        "kind": "nae_symmetry_obstruction_v1",
+        "rule": "boundary_complement_closure",
+        "specification": {
+          "boundary": 3,
+          "auxiliary": 0,
+          "width": 3,
+          "relation": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "contract": "decision",
+          "factor": 1,
+          "family": "nae",
+          "reference_mode": "none"
+        },
+        "specification_sha256": "1031fa84602e5b5e036242ed771e7940bdb13f4220a885899ce34e5bea421201",
+        "witness_boundary": 1,
+        "independently_proven": true,
+        "global_reduction_optimality": false,
+        "scope": "All unanchored signed NAE formulas under this decoder; same obstruction for every number of additional private variables."
+      },
+      "basis_sha256": "96c7408f9f477c68d578160ca4bfd92b9ace4ca01d7b50d78f8fa2bf3b8ebe25",
+      "specification": {
+        "boundary": 3,
+        "auxiliary": 0,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "contract": "exact",
+        "factor": 1,
+        "family": "nae",
+        "reference_mode": "none"
+      },
+      "specification_sha256": "a71bb6a6d90fe7c03648ea29a005ebf9cece2791070f9434aa550d575ac2411f",
+      "independently_proven": true,
+      "global_reduction_optimality": false,
+      "scope": "Whole finite-slot constraint template; inherited decision infeasibility."
+    },
+    "basis_sha256": "3cc2cb30c84865f58864db07581d92897132a30d8054b11ab930fff25f7dd6a8",
+    "permutation": [
+      0,
+      1,
+      2
+    ],
+    "flips": 7,
+    "specification": {
+      "boundary": 3,
+      "auxiliary": 0,
+      "width": 3,
+      "relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "contract": "exact",
+      "factor": 1,
+      "family": "nae",
+      "reference_mode": "none"
+    },
+    "specification_sha256": "2d0fd787cf437aca317e169fa615910235a5630c7efcef89df20e88c76a2a5e3",
+    "independently_proven": true,
+    "global_reduction_optimality": false,
+    "unbounded_auxiliary_minimum_constraints": false,
+    "unbounded_lower_contract": null
+  }
+}

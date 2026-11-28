@@ -1,0 +1,13 @@
+# Next gates: edge clique cover, biclique and further graph families
+
+The selected set now contains 50 executable canonical relations. Ranks 49, 51 and 52 join the existing 1-47 prefix through [clique partitions](CLIQUE_PARTITIONS.md) and [long paths/cycles](LONG_WALKS.md). Ranks 48 and 50 remain independent admission gates. The selected-family square and contiguous prefix must remain separate; see STATUS.md for current certification.
+
+For edge clique cover, [P88 and its review](research/clique_cover_review.md) provide a concrete cross-domain donor: VCC rules lifted into ECC and a compatibility graph of exact size n_H=m, m_H=3T+3Q. That optimization map is not a raw-family count bijection. Ordering, duplicate/singleton cliques, redundancy and a polynomial certificate bound must be fixed explicitly. K3 has eight bounded distinct raw families versus five edge partitions. Find an exact incoming construction or a proved smaller count-recovery alternative; a guessed ratio cannot pass admission.
+
+For balanced biclique, freeze the two disjoint sides, orientation quotient, induced versus ordinary edges and zero-bound semantics. Its profile lists the required dimensions and widths. Investigate direct row/column support and matching bounds, but prove count fibers before admitting any clique-to-biclique gadget.
+
+The normalized coloring counter now uses partition/component and chordal coefficient kernels. A further native transfer is to evaluate their coefficients with falling factorial weights for raw labeled palettes, retaining anchored/list restrictions separately. This is a candidate improvement, not implemented coverage. Additional routing, numeric and set families may be admitted out of rank order when shared kernels make that cleaner.
+
+Every primitive still needs a positive fixture, exact parameter program and witness argument; every genuinely nonbijective algorithm also needs a strict count increase and an exact comparator on the same source. Family gates require independent native/target oracles, portable BVA cases and a concrete transfer record. Global literature optimality, complete handbook-technique closure and competitive performance remain open.
+
+All 899 source records remain visible with separate alias/classification states. The six [primary reviews](research/source_reviews.json) do not promote optimization entries or unresolved counting conventions automatically. P86's stronger numerical-matching promise and undirected-only exact incoming graph-map restrictions are separate audits. Existing Lean declarations do not yet formalize these newer Python kernels and gadgets. The full 899-record goal remains active.

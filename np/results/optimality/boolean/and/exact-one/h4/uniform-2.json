@@ -1,0 +1,262 @@
+{
+  "certificate": {
+    "schema_version": 1,
+    "kind": "boundary_relabel_v1",
+    "rule": "signed_boundary_substitution",
+    "basis": {
+      "schema_version": 1,
+      "kind": "unbounded_specialization_v1",
+      "basis": {
+        "schema_version": 1,
+        "kind": "witness_columns_minimum_v1",
+        "specification": {
+          "boundary": 3,
+          "auxiliary": 3,
+          "width": 3,
+          "relation": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "contract": "decision",
+          "factor": 1,
+          "family": "exact-one",
+          "reference_mode": "none"
+        },
+        "specification_sha256": "4c90b44777cbe4ac701b60e0399551c75552a33a956254b21f5b8e2d88fe9d19",
+        "canonical_specification": {
+          "boundary": 3,
+          "auxiliary": 5,
+          "width": 3,
+          "relation": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "contract": "decision",
+          "factor": 1,
+          "family": "exact-one",
+          "reference_mode": "none"
+        },
+        "canonical_witnesses": 1725449750734099516507026205323057104283738043392985082036969613033600,
+        "column_matrix": {
+          "positive_boundary_rows": [
+            0,
+            5,
+            6,
+            7
+          ],
+          "boundary_columns": [
+            10,
+            12,
+            14
+          ],
+          "represented_column_pairs": [
+            1,
+            3,
+            5
+          ],
+          "missing_column_pairs": [
+            0,
+            2,
+            4,
+            6,
+            7
+          ],
+          "required_helpers": 5
+        },
+        "lower_bound": {
+          "status": "no_gadget_within_bound",
+          "nodes": 3,
+          "witness_nodes": 0,
+          "cover_nodes": 3,
+          "elapsed_seconds": 0.2039801999926567,
+          "method": "witness_cover"
+        },
+        "clauses": [
+          [
+            1,
+            -3,
+            4
+          ],
+          [
+            2,
+            -3,
+            5
+          ],
+          [
+            4,
+            5,
+            6
+          ]
+        ],
+        "fiber_counts": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "size": {
+          "variables": 6,
+          "auxiliary": 3,
+          "clauses": 3,
+          "literals": 9,
+          "maximum_width": 3
+        },
+        "independently_proven": true,
+        "global_reduction_optimality": false,
+        "unbounded_auxiliary_minimum_constraints": true,
+        "unbounded_lower_contract": {
+          "kind": "decision"
+        },
+        "literal_optimal_at_minimum_clauses": true,
+        "scope": "Minimum constraints over every finite helper count in this full signed catalog and retained-boundary/reference interface. No arbitrary NP-reduction claim."
+      },
+      "basis_sha256": "d17725d9a1e1a88eb422b32b25dc68e3acd13c546c66b644cede78f449ad8208",
+      "specification": {
+        "boundary": 3,
+        "auxiliary": 4,
+        "width": 3,
+        "relation": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "contract": "uniform",
+        "factor": 2,
+        "family": "exact-one",
+        "reference_mode": "none"
+      },
+      "specification_sha256": "224ada2fb7ebb34fe0ee28ff6b9b0aba41a9f6d9ebbcb166e67945a8f9fbb06f",
+      "clauses": [
+        [
+          1,
+          -3,
+          4
+        ],
+        [
+          2,
+          -3,
+          5
+        ],
+        [
+          4,
+          5,
+          6
+        ]
+      ],
+      "fiber_counts": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2
+      ],
+      "size": {
+        "variables": 7,
+        "auxiliary": 4,
+        "clauses": 3,
+        "literals": 9,
+        "maximum_width": 3
+      },
+      "independently_proven": true,
+      "global_reduction_optimality": false,
+      "unbounded_auxiliary_minimum_constraints": true,
+      "unbounded_lower_contract": {
+        "kind": "decision"
+      },
+      "literal_optimal_at_minimum_clauses": true,
+      "scope": "A checked upper bound attains the inherited minimum over all helper counts in this interface and counting contract."
+    },
+    "basis_sha256": "a303cb0e65f3d921a585a3eb47cf693b23b1b2cbafd3b03ea4034a2b09d1b947",
+    "permutation": [
+      0,
+      1,
+      2
+    ],
+    "flips": 7,
+    "specification": {
+      "boundary": 3,
+      "auxiliary": 4,
+      "width": 3,
+      "relation": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "contract": "uniform",
+      "factor": 2,
+      "family": "exact-one",
+      "reference_mode": "none"
+    },
+    "specification_sha256": "1fa2e9da7202e3808a93230046265c7ec2565d4fe13450f551af86ef8c7d9c98",
+    "independently_proven": true,
+    "global_reduction_optimality": false,
+    "unbounded_auxiliary_minimum_constraints": true,
+    "unbounded_lower_contract": {
+      "kind": "decision"
+    },
+    "clauses": [
+      [
+        -1,
+        3,
+        4
+      ],
+      [
+        -2,
+        3,
+        5
+      ],
+      [
+        4,
+        5,
+        6
+      ]
+    ],
+    "fiber_counts": [
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    "size": {
+      "variables": 7,
+      "auxiliary": 4,
+      "clauses": 3,
+      "literals": 9,
+      "maximum_width": 3
+    },
+    "literal_optimal_at_minimum_clauses": true
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "successful": true,
+  "scope": "All four named Boolean ports, one hidden variable",
+  "boolean_relations": 65536,
+  "decision_exact_layouts_checked": 131072,
+  "decision_gains": 1796,
+  "first_decision_gain": {
+    "mask": 855,
+    "decision": [
+      [
+        2,
+        12
+      ]
+    ],
+    "exact": [
+      [
+        3,
+        15
+      ]
+    ]
+  },
+  "strict_factor_searches": 1212,
+  "volume_pruned": 5992,
+  "strict_factor_gains": [],
+  "ternary_prototype": {
+    "cases": 264,
+    "strictly_smaller": 221,
+    "complete_target_worlds": 4941,
+    "inverses": 1032
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 175000000
+  },
+  "peak_job_commit_bytes": 40435712,
+  "elapsed_seconds": 70.61651540000457,
+  "sha256": {
+    "np/research/finite_tables/box_frontier.py": "78d8552b6e431f291211df998efd43422fc1f1efea68b58c668a9969d698a901",
+    "np/research/finite_tables/ternary_tables.py": "3a61541f6b29a1eb08e7f024b0f55be57176d347949d9a587d9b2b68c4fdce06",
+    "np/research/finite_tables/verify_boxes.py": "5764d2e5a35a5a872c70f57f078d0d88e17f5547b82881e4057fbaf15e51ffbb",
+    "np/research/finite_tables/check_hidden_tables.py": "3d630a0839b095c6921e053824cdca2cd2c72c77108d5b30ac15b5d43aec720a",
+    "np/families/csp.py": "51ae559eeaad6c416bdcd13e13d3b93d66203d6c68f5b3c1161fdc229ef6b58c",
+    "np/transforms/constraints.py": "fed164a3f8f6fdf8da0b9168d4ddb6542bbcea07d141fb9466b61414560de073"
+  }
+}

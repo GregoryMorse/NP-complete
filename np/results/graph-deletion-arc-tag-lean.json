@@ -1,0 +1,85 @@
+{
+  "successful": true,
+  "audited_declarations": {
+    "NPFormal.DeletionArcTag.pair": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.edgeIndex": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.cutArc": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.cutSlot": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.cut_slot_arc": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.cut_arc_slot": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.singleCut": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.cyclePosition": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.heightAfter": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.remaining_arc_increases": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.removedSlots": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.physical_slots": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.removed_slot_count": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.singleton_inventory": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.single_cut_accepted": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.one_cut_required": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.encode": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.decode": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.tag_accepted": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.decode_encode": [
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.encode_decode": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionArcTag.alternate_cut_extra_witness": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "peak_job_commit_bytes": 549101568,
+  "sha256": {
+    "research/graph_deletion/TightCoverBudget.lean": "97cb8fa54071219a510af7a9a056a18400cae43dcb5cbec907f883f4526805ba",
+    "research/graph_deletion/DeletionFan.lean": "a8fe8554cc10b6f89c6c91d249dd49f5b5d0978d3ee7436f08f8cc5263056d99",
+    "research/graph_deletion/DeletionPorts.lean": "3d529d270f6fab3d2cad2f312fcbdb79589f1c2b05e71f6e1ed6121e018a72b2",
+    "research/graph_deletion/DeletionArcTag.lean": "cb30ce4579db767a43f8c16e863352f8b775dd22057216c4996c96fb69a83194",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

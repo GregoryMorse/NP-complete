@@ -1,0 +1,23 @@
+Full verifier PID 18184
+test_all_graphs_small_palettes_and_explicit_precolors (test_coloring_count.ColoringCountTests.test_all_graphs_small_palettes_and_explicit_precolors) ... ok
+test_huge_palettes_and_stirling_counts_without_enumeration (test_coloring_count.ColoringCountTests.test_huge_palettes_and_stirling_counts_without_enumeration) ... ok
+test_all_graphs_through_five_every_signed_bound (test_partitions.PartitionTests.test_all_graphs_through_five_every_signed_bound) ... ok
+test_all_tiny_cnf_modes_both_widths_and_independent_target_truths (test_partitions.PartitionTests.test_all_tiny_cnf_modes_both_widths_and_independent_target_truths) ... ok
+test_binary_value_precedence_arithmetic_and_unique_gate_extensions (test_partitions.PartitionTests.test_binary_value_precedence_arithmetic_and_unique_gate_extensions) ... ok
+test_complement_bijections_all_small_graphs_and_color_bounds (test_partitions.PartitionTests.test_complement_bijections_all_small_graphs_and_color_bounds) ... ok
+test_complete_cardinality_polynomials_and_structural_kernels (test_partitions.PartitionTests.test_complete_cardinality_polynomials_and_structural_kernels) ... ok
+test_direct_closed_forms_and_growing_domain_shapes (test_partitions.PartitionTests.test_direct_closed_forms_and_growing_domain_shapes) ... ok
+test_free_matching_tradeoff_normalization_and_dense_binary_scenario (test_partitions.PartitionTests.test_free_matching_tradeoff_normalization_and_dense_binary_scenario) ... ok
+test_frontier_deduplication_widths_and_invalid_options (test_partitions.PartitionTests.test_frontier_deduplication_widths_and_invalid_options) ... ok
+test_large_cluster_chordal_and_huge_bounds_without_enumeration (test_partitions.PartitionTests.test_large_cluster_chordal_and_huge_bounds_without_enumeration) ... ok
+test_raw_label_and_edge_cover_counts_are_separate_relations (test_partitions.PartitionTests.test_raw_label_and_edge_cover_counts_are_separate_relations) ... ok
+test_relabeling_and_canonical_block_vectors (test_partitions.PartitionTests.test_relabeling_and_canonical_block_vectors) ... ok
+test_sat_palette_bijections_all_small_and_all_eight_clause_subsets (test_partitions.PartitionTests.test_sat_palette_bijections_all_small_and_all_eight_clause_subsets) ... ok
+test_validation_empty_signed_boundaries_and_source_independence (test_partitions.PartitionTests.test_validation_empty_signed_boundaries_and_source_independence) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 22.260s
+
+OK
+test_all_small_graphs_native_paths_cycles_and_every_bound (test_walks.LongestWalkTests.test_all_small_graphs_native_paths_cycles_and_every_bound) ... ok
+test_all_tiny_outgoing_modes_widths_sizes_and_full_target_oracles (test_walks.LongestWalkTests.test_all_tiny_outgoing_modes_widths_sizes_and_full_target_oracles) ... 

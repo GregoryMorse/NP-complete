@@ -1,0 +1,59 @@
+{
+  "specification": {
+    "boundary": 4,
+    "auxiliary": 1,
+    "width": 3,
+    "relation": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "contract": "exact",
+    "factor": 1
+  },
+  "max_clauses": 4,
+  "complete_within_bounds": true,
+  "audited_through_clause_budget": 4,
+  "points": [
+    {
+      "clauses": 4,
+      "literals": 10,
+      "formula": [
+        [
+          -1,
+          -5
+        ],
+        [
+          -2,
+          -5
+        ],
+        [
+          1,
+          2,
+          5
+        ],
+        [
+          3,
+          4,
+          -5
+        ]
+      ]
+    }
+  ],
+  "nodes": 66690,
+  "elapsed_seconds": 0.2558039999566972,
+  "scope": "All canonical CNFs with these fixed slots/width/contract and at most max_clauses clauses; no global reduction claim."
+}

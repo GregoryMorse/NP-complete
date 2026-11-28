@@ -1,0 +1,65 @@
+{
+  "scope": "single tiny complete six-vertex unit-weight TSP encoding; same branching rule; one timing run per setting",
+  "source": {
+    "vertices": 6,
+    "weight_bits": 1,
+    "budget": 6
+  },
+  "target_size": {
+    "variables": 166,
+    "clauses": 646,
+    "literals": 1656
+  },
+  "clauses_sha256": "2ea449dfe72f07de4318dd86fec080e6ff5dca5798784a7d14322b45104e3711",
+  "records": [
+    {
+      "check_every": null,
+      "model_count": 60,
+      "seconds": 1.1311582999769598,
+      "nodes": 159,
+      "decisions": 79,
+      "boolean_conflicts": 20,
+      "structural_calls": 0,
+      "reasons": 0,
+      "learned_clauses": 0,
+      "structural_conflicts": 0
+    },
+    {
+      "check_every": 1,
+      "model_count": 60,
+      "seconds": 1.0815902999602258,
+      "nodes": 145,
+      "decisions": 72,
+      "boolean_conflicts": 13,
+      "structural_calls": 145,
+      "reasons": 41,
+      "learned_clauses": 28,
+      "structural_conflicts": 0
+    },
+    {
+      "check_every": 8,
+      "model_count": 60,
+      "seconds": 1.1614084999309853,
+      "nodes": 157,
+      "decisions": 78,
+      "boolean_conflicts": 18,
+      "structural_calls": 20,
+      "reasons": 7,
+      "learned_clauses": 7,
+      "structural_conflicts": 1
+    },
+    {
+      "check_every": 32,
+      "model_count": 60,
+      "seconds": 1.23037080001086,
+      "nodes": 159,
+      "decisions": 79,
+      "boolean_conflicts": 20,
+      "structural_calls": 5,
+      "reasons": 2,
+      "learned_clauses": 2,
+      "structural_conflicts": 0
+    }
+  ],
+  "interpretation": "Node counts are deterministic here. Single-run timings are noisy; no held-out or broad speedup claim."
+}

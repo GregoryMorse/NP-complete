@@ -1,0 +1,97 @@
+{
+  "certificate": {
+    "schema_version": 1,
+    "kind": "cnf_projection_minimum_clause_v1",
+    "specification": {
+      "boundary": 4,
+      "auxiliary": 2,
+      "width": 3,
+      "relation": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "contract": "uniform",
+      "factor": 2
+    },
+    "specification_sha256": "3a1abc3e1b1a74637395b5b1c5c76cc5788d1b2dfea12b7dc4f6ae923d3daa73",
+    "clauses": [
+      [
+        -1,
+        -5
+      ],
+      [
+        -2,
+        -5
+      ],
+      [
+        1,
+        2,
+        5
+      ],
+      [
+        3,
+        4,
+        -5
+      ]
+    ],
+    "fiber_counts": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "size": {
+      "variables": 6,
+      "auxiliary": 2,
+      "clauses": 4,
+      "literals": 10,
+      "maximum_width": 3
+    },
+    "lower_bound": {
+      "status": "no_gadget_within_bound",
+      "complete_through": 3,
+      "nodes": 136736,
+      "elapsed_seconds": 0.8041192999808118,
+      "admissible_clauses": 168,
+      "total_clauses": 233
+    },
+    "independently_proven": true,
+    "scope": "Full frozen constraint universe and explicit decoder/witness domain at declared slots; minimum constraint count only.",
+    "global_reduction_optimality": false,
+    "literal_lower_bound": {
+      "status": "no_gadget_within_bound",
+      "complete_through": 4,
+      "nodes": 272563,
+      "elapsed_seconds": 1.844613799941726,
+      "admissible_clauses": 168,
+      "total_clauses": 233
+    },
+    "literal_optimal_at_minimum_clauses": true
+  }
+}
