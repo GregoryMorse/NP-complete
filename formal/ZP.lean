@@ -63,6 +63,10 @@ public import ZP.Cryptid.LogicErdosMoser
 public import ZP.Cryptid.CertErdosMoser
 public import ZP.Cryptid.ErdosMoserSeg
 public import ZP.Cryptid.ErdosMoser
+public import ZP.Cryptid.LogicErdosStraus
+public import ZP.Cryptid.CertErdosStraus
+public import ZP.Cryptid.ErdosStrausSeg
+public import ZP.Cryptid.ErdosStraus
 public import ZP.Count
 public import ZP.PairBPP
 public import ZP.PairPP

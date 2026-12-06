@@ -44,7 +44,7 @@ protected sink state so two states merge only if they halt on exactly the same i
 | perfect cuboid | BB | no perfect cuboid exists | 66 | 111 | `cuboid.py`, `test_cuboid.py`, `machines/perfectcuboid_native.*` |
 | Gilbreath | BB | every difference row of the primes starts with 1 | 114 | 194 | `gilbreath.py`, `test_gilbreath.py`, `machines/gilbreath_native.*` |
 | abc (flagship) | BBBB | the abc conjecture | 196 | 547 | `abcrad.py`, `test_abcrad.py`, `machines/abc_native.*` |
-| Singmaster (full) | BBB | N(a), the multiplicity of a in Pascal's triangle, is bounded | 72 | 203 | `singmaster.py`, `test_singmaster.py`, `machines/singmaster_native.*` |
+| Singmaster (full) | BBB | N(a), the multiplicity of a in Pascal's triangle, is bounded | 72 | 123 | `singmaster.py`, `test_singmaster.py`, `machines/singmaster_native.*` |
 | Mersenne primes | BBB | infinitely many Mersenne primes | (direct 2-symbol) | 22 | `mersenne.py`, `test_mersenne.py`, `machines/mersenne_native.*` |
 | Erdős–Moser | BB | 1^k + … + (m−1)^k = m^k only for 1 + 2 = 3 | 68 | 126 | `erdosmoser.py`, `test_erdosmoser.py`, `machines/erdosmoser_native.*` |
 | 196 / Lychrel | BB | 196's reverse-and-add trajectory never reaches a palindrome | 87 | 141 | `lychrel.py`, `test_lychrel.py`, `machines/lychrel196_native.*` |

@@ -25,3 +25,8 @@ theorem ZC.cuboid_halts_iff : ZC.Halts ZC.cuboidMachine ↔ ¬ ZC.NoPerfectCuboi
 `m ≥ 1` and `k ≥ 2`. -/
 theorem ZC.erdosMoser_halts_iff : ZC.Halts ZC.erdosMoserMachine ↔ ¬ ZC.ErdosMoser := by
   sorry
+
+/-- The Erdős–Straus machine (184 states) halts iff some `n ≥ 2` has no positive `x, y, z` with
+`4 / n = 1 / x + 1 / y + 1 / z`. -/
+theorem ZC.erdosStraus_halts_iff : ZC.Halts ZC.erdosStrausMachine ↔ ¬ ZC.ErdosStraus := by
+  sorry

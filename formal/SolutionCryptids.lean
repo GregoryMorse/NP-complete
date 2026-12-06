@@ -4,6 +4,7 @@ public import ZP.Cryptid.Mersenne
 public import ZP.Cryptid.Lychrel
 public import ZP.Cryptid.Cuboid
 public import ZP.Cryptid.ErdosMoser
+public import ZP.Cryptid.ErdosStraus
 
 public section
 
@@ -25,3 +26,6 @@ theorem ZC.cuboid_halts_iff : ZC.Halts ZC.cuboidMachine ↔ ¬ ZC.NoPerfectCuboi
 
 theorem ZC.erdosMoser_halts_iff : ZC.Halts ZC.erdosMoserMachine ↔ ¬ ZC.ErdosMoser :=
   ZC.erdosMoserHalts_iff
+
+theorem ZC.erdosStraus_halts_iff : ZC.Halts ZC.erdosStrausMachine ↔ ¬ ZC.ErdosStraus :=
+  ZC.erdosStrausHalts_iff

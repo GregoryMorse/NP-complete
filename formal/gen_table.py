@@ -64,6 +64,7 @@ CTABLES = {
     'lychrel196_native': ('lychrelMachine', 'Lychrel'),
     'perfectcuboid_native': ('cuboidMachine', 'Cuboid'),
     'erdosmoser_native': ('erdosMoserMachine', 'ErdosMoser'),
+    'erdosstraus_native': ('erdosStrausMachine', 'ErdosStraus'),
 }
 
 

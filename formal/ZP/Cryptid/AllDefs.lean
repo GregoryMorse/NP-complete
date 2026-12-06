@@ -75,6 +75,10 @@ def powSum : Nat → Nat → Nat
 solution (the only solution with `k ≥ 1` is `1 + 2 = 3`). -/
 def ErdosMoser : Prop :=
   ∀ m k, 0 < m → 2 ≤ k → powSum m k ≠ m ^ k
+/-- The Erdős–Straus conjecture: for every `n ≥ 2`, `4 / n = 1 / x + 1 / y + 1 / z` for some
+positive integers `x, y, z` (with the denominators cleared). -/
+def ErdosStraus : Prop :=
+  ∀ n, 2 ≤ n → ∃ x y z, 0 < x ∧ 0 < y ∧ 0 < z ∧ 4 * x * y * z = n * (y * z + x * z + x * y)
 def mersenneMachineRows0 : List (Nat × Nat) := [(8,35),(30,8),(23,15),(19,16),(24,20),(26,4),(29,26),(11,30),(0,39),(41,49),(77,0),(73,49),(53,50),(60,54),(61,67),(59,62),(71,68),(48,72),(77,74),(8,82),(88,82),(35,88)]
 /-- `machines/mersenne_native.txt` (22 states, beep state 10, SHA-256 of the
 standard text 27d040128694474b8138c9e973889d9ca69db40fdd3b90ea355d699cd0c9d0af). Row q is (code on 0, code on 1). -/
@@ -123,4 +127,21 @@ def erdosMoserMachineTable : List (Nat × Nat) :=
   erdosMoserMachineRows3
 /-- erdosmoser_native as a machine (its beep field is unused). -/
 def erdosMoserMachine : TM := ⟨erdosMoserMachineTable, 126⟩
+def erdosStrausMachineRows0 : List (Nat × Nat) := [(327,532),(329,334),(25,340),(343,348),(21,18),(349,354),(357,362),(367,372),(375,379),(41,383),(122,386),(706,390),(395,399),(403,88),(41,408),(409,414),(350,154),(75,92),(420,76),(423,493),(425,430),(71,56),(103,72),(433,440),(443,446),(702,96),(374,66),(113,104),(128,450),(42,314),(154,42),(455,328)]
+def erdosStrausMachineRows1 : List (Nat × Nat) := [(141,460),(463,468),(469,526),(474,480),(481,480),(173,486),(65,418),(489,494),(499,504),(505,512),(515,520),(179,522),(193,424),(189,536),(539,536),(541,276),(545,550),(505,556),(197,560),(561,566),(571,576),(725,579),(0,583),(0,587),(0,591),(0,596),(599,603),(605,610),(454,398),(733,614),(619,624),(627,632)]
+def erdosStrausMachineRows2 : List (Nat × Nat) := [(17,297),(503,572),(269,635),(269,610),(639,644),(647,596),(651,506),(571,656),(301,660),(661,666),(241,672),(486,308),(675,680),(102,682),(117,542),(687,692),(205,588),(314,128),(339,6),(5,6),(11,15),(257,16),(15,16),(88,22),(191,696),(699,26),(25,26),(149,32),(32,32),(56,213),(589,589),(213,213)]
+def erdosStrausMachineRows3 : List (Nat × Nat) := [(45,42),(399,46),(55,245),(245,245),(55,60),(59,413),(704,62),(61,62),(699,80),(430,525),(707,82),(81,82),(109,110),(95,97),(310,598),(97,98),(113,114),(656,132),(131,135),(694,136),(135,136),(531,138),(211,142),(147,148),(303,580),(153,302),(504,158),(157,158),(537,164),(163,164),(281,282),(168,722)]
+def erdosStrausMachineRows4 : List (Nat × Nat) := [(589,172),(171,172),(711,174),(137,138),(3,183),(187,188),(149,188),(715,720),(619,194),(193,194),(560,172),(203,204),(475,206),(205,206),(264,292),(287,15),(479,219),(287,223),(324,227),(729,232),(279,280),(445,215),(235,235),(603,238),(237,238),(721,246),(199,264),(509,255),(341,256),(255,256),(267,267),(299,268)]
+def erdosStrausMachineRows5 : List (Nat × Nat) := [(276,190),(297,280),(287,166),(287,288),(291,661),(639,294),(293,294),(217,706),(709,308),(307,308),(313,310),(442,320),(319,320),(138,333),(31,168),(106,434),(92,242),(309,180),(187,324),(642,319),(249,250),(37,38),(33,34),(49,50)]
+/-- `machines/erdosstraus_native.txt` (184 states, no beep state, SHA-256 of the
+standard text 29562a78e19211ce3c2e4aa6ea4567839deed99a8830eeb8c0918a23b1b986a2). Row q is (code on 0, code on 1). -/
+def erdosStrausMachineTable : List (Nat × Nat) :=
+  erdosStrausMachineRows0 ++
+  erdosStrausMachineRows1 ++
+  erdosStrausMachineRows2 ++
+  erdosStrausMachineRows3 ++
+  erdosStrausMachineRows4 ++
+  erdosStrausMachineRows5
+/-- erdosstraus_native as a machine (its beep field is unused). -/
+def erdosStrausMachine : TM := ⟨erdosStrausMachineTable, 184⟩
 end ZC
