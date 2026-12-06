@@ -75,6 +75,10 @@ public import ZP.Cryptid.LogicBeal
 public import ZP.Cryptid.CertBeal
 public import ZP.Cryptid.BealSeg
 public import ZP.Cryptid.Beal
+public import ZP.Cryptid.LogicGraceful
+public import ZP.Cryptid.CertGraceful
+public import ZP.Cryptid.GracefulSeg
+public import ZP.Cryptid.Graceful
 public import ZP.Count
 public import ZP.PairBPP
 public import ZP.PairPP

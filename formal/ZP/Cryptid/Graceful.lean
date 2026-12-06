@@ -1,7 +1,7 @@
 module
 
 public import ZP.Cryptid.GracefulSeg
-public import ZP.Cryptid.DefsGraceful
+public import ZP.Cryptid.CertGraceful
 
 @[expose] public section
 
@@ -2367,4 +2367,450 @@ theorem candStep (w : Nat) (hw : 1 ≤ w) (Vf ρf : Fn) (hV : ∀ k, k ≤ w →
     obtain ⟨y, hy, hreach⟩ := hsw1.2 this
     exact hNL D true y hy (h4.trans hreach)
 
+/-! ## Odometer values -/
+
+/-- The odometer's value, in mixed radix: digit `k` (`lo k ≤ f k ≤ hi k`) has `hi k - lo k + 1`
+values, and digit `0` is the most significant. -/
+def oval (hi lo f : Fn) : Nat → Nat
+  | 0 => f 0 - lo 0
+  | j + 1 => oval hi lo f j * (hi (j + 1) - lo (j + 1) + 1) + (f (j + 1) - lo (j + 1))
+
+def otot (hi lo : Fn) : Nat → Nat
+  | 0 => hi 0 - lo 0 + 1
+  | j + 1 => otot hi lo j * (hi (j + 1) - lo (j + 1) + 1)
+
+def OInv (hi lo f : Fn) (j : Nat) : Prop := ∀ k, k ≤ j → lo k ≤ f k ∧ f k ≤ hi k
+
+theorem oval_congr (hi lo f g : Fn) : ∀ j, (∀ k, k ≤ j → f k = g k) → oval hi lo f j = oval hi lo g j := by
+  intro j
+  induction j with
+  | zero => intro h; simp [oval, h 0 (Nat.le_refl _)]
+  | succ j ih => intro h; simp only [oval]; rw [ih fun k hk => h k (by omega), h (j + 1) (Nat.le_refl _)]
+
+theorem oval_lo (hi lo : Fn) : ∀ j, oval hi lo lo j = 0 := by
+  intro j
+  induction j with
+  | zero => simp [oval]
+  | succ j ih => simp [oval, ih]
+
+theorem oval_lt (hi lo f : Fn) : ∀ j, OInv hi lo f j → oval hi lo f j < otot hi lo j := by
+  intro j
+  induction j with
+  | zero => intro h; have := h 0 (Nat.le_refl _); simp only [oval, otot]; omega
+  | succ j ih =>
+    intro h
+    have h1 := ih fun k hk => h k (by omega)
+    have h2 := h (j + 1) (Nat.le_refl _)
+    simp only [oval, otot]
+    have := Nat.mul_le_mul_right (hi (j + 1) - lo (j + 1) + 1) (Nat.succ_le_of_lt h1)
+    rw [Nat.succ_mul] at this
+    omega
+
+theorem osucc_some (hi lo f : Fn) : ∀ j g, OInv hi lo f j → osucc hi lo f j = some g →
+    OInv hi lo g j ∧ oval hi lo g j = oval hi lo f j + 1 ∧ ∀ k, j < k → g k = lo k := by
+  intro j
+  induction j with
+  | zero =>
+    intro g h e
+    have h0 := h 0 (Nat.le_refl _)
+    simp only [osucc] at e
+    split at e
+    · cases e
+      refine ⟨fun k hk => ?_, ?_, fun k hk => ?_⟩
+      · obtain rfl : k = 0 := by omega
+        simp [bump]; omega
+      · simp [oval, bump]; omega
+      · simp [bump]; omega
+    · cases e
+  | succ j ih =>
+    intro g h e
+    have h0 := h (j + 1) (Nat.le_refl _)
+    simp only [osucc] at e
+    split at e
+    · cases e
+      have e1 : oval hi lo (bump lo f (j + 1)) j = oval hi lo f j :=
+        oval_congr _ _ _ _ j fun k hk => by simp [bump]; omega
+      refine ⟨fun k hk => ?_, ?_, fun k hk => ?_⟩
+      · by_cases hkj : k = j + 1
+        · subst hkj; simp [bump]; omega
+        · have := h k hk; simp [bump]; split <;> omega
+      · simp only [oval, e1]; simp [bump]; omega
+      · unfold bump; rw [if_neg (by omega), if_neg (by omega)]
+    · rename_i hlt
+      obtain ⟨hg, hv, hl⟩ := ih g (fun k hk => h k (by omega)) e
+      have hf : f (j + 1) = hi (j + 1) := by omega
+      have hg1 := hl (j + 1) (Nat.lt_add_one _)
+      refine ⟨fun k hk => ?_, ?_, fun k hk => hl k (by omega)⟩
+      · by_cases hkj : k = j + 1
+        · subst hkj; rw [hg1]; omega
+        · exact hg k (by omega)
+      · simp only [oval, hv, hg1, hf, Nat.sub_self, Nat.add_zero, Nat.succ_mul]
+        omega
+
+theorem osucc_none (hi lo f : Fn) : ∀ j, OInv hi lo f j → osucc hi lo f j = none →
+    oval hi lo f j + 1 = otot hi lo j := by
+  intro j
+  induction j with
+  | zero =>
+    intro h e
+    have h0 := h 0 (Nat.le_refl _)
+    simp only [osucc] at e
+    split at e
+    · cases e
+    · simp only [oval, otot]; omega
+  | succ j ih =>
+    intro h e
+    have h0 := h (j + 1) (Nat.le_refl _)
+    simp only [osucc] at e
+    split at e
+    · cases e
+    · have hv := ih (fun k hk => h k (by omega)) e
+      have hf : f (j + 1) = hi (j + 1) := by omega
+      simp only [oval, otot, hf, ← hv, Nat.succ_mul]
+      omega
+
+theorem divmod_eq (v d v' d' m : Nat) (hd : d < m) (hd' : d' < m) (e : v * m + d = v' * m + d') :
+    v = v' ∧ d = d' := by
+  have hm : 0 < m := by omega
+  have e1 : (d + v * m) / m = (d' + v' * m) / m := by rw [Nat.add_comm d, Nat.add_comm d', e]
+  have e2 : (d + v * m) % m = (d' + v' * m) % m := by rw [Nat.add_comm d, Nat.add_comm d', e]
+  rw [Nat.add_mul_div_right _ _ hm, Nat.add_mul_div_right _ _ hm, Nat.div_eq_of_lt hd,
+    Nat.div_eq_of_lt hd'] at e1
+  rw [Nat.add_mul_mod_self_right, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hd,
+    Nat.mod_eq_of_lt hd'] at e2
+  omega
+
+theorem oval_inj (hi lo f g : Fn) : ∀ j, OInv hi lo f j → OInv hi lo g j → oval hi lo f j = oval hi lo g j →
+    ∀ k, k ≤ j → f k = g k := by
+  intro j
+  induction j with
+  | zero =>
+    intro hf hg e k hk
+    obtain rfl : k = 0 := by omega
+    have := hf 0 (Nat.le_refl _); have := hg 0 (Nat.le_refl _)
+    simp only [oval] at e; omega
+  | succ j ih =>
+    intro hf hg e k hk
+    have a := hf (j + 1) (Nat.le_refl _); have b := hg (j + 1) (Nat.le_refl _)
+    simp only [oval] at e
+    obtain ⟨e1, e2⟩ := divmod_eq _ _ _ _ _ (by omega) (by omega) e
+    by_cases hkj : k = j + 1
+    · subst hkj; omega
+    · exact ih (fun k hk => hf k (by omega)) (fun k hk => hg k (by omega)) e1 k (by omega)
+
+/-- A search along an odometer: from `f`, reach `X` if some state at or after `f` satisfies `G`,
+else `Y`. -/
+theorem search (Inv : Fn → Prop) (val : Fn → Nat) (N : Nat) (G : Fn → Prop) (step : Fn → Option Fn)
+    (X Y : Fn → Prop)
+    (hlt : ∀ f, Inv f → val f < N)
+    (hsome : ∀ f g, Inv f → step f = some g → Inv g ∧ val g = val f + 1)
+    (hnone : ∀ f, Inv f → step f = none → val f + 1 = N)
+    (hinj : ∀ f g, Inv f → Inv g → val f = val g → G f → G g)
+    (hX : ∀ f, Inv f → G f → X f)
+    (hXs : ∀ f g, Inv f → ¬ G f → step f = some g → X g → X f)
+    (hYs : ∀ f g, Inv f → ¬ G f → step f = some g → Y g → Y f)
+    (hYn : ∀ f, Inv f → ¬ G f → step f = none → Y f) :
+    ∀ f, Inv f → ((∃ g, Inv g ∧ val f ≤ val g ∧ G g) → X f) ∧
+      ((∀ g, Inv g → val f ≤ val g → ¬ G g) → Y f) := by
+  suffices ∀ n f, Inv f → N - val f ≤ n → ((∃ g, Inv g ∧ val f ≤ val g ∧ G g) → X f) ∧
+      ((∀ g, Inv g → val f ≤ val g → ¬ G g) → Y f) from fun f hf => this _ f hf (Nat.le_refl _)
+  intro n
+  induction n with
+  | zero => intro f hf hn; have := hlt f hf; omega
+  | succ n ih =>
+    intro f hf hn
+    by_cases hG : G f
+    · exact ⟨fun _ => hX f hf hG, fun h => absurd hG (h f hf (Nat.le_refl _))⟩
+    · cases e : step f with
+      | none =>
+        have hv := hnone f hf e
+        refine ⟨fun ⟨g, hg, hfg, hGg⟩ => ?_, fun _ => hYn f hf hG e⟩
+        have := hlt g hg
+        exact absurd (hinj g f hg hf (by omega) hGg) hG
+      | some g =>
+        obtain ⟨hg, hv⟩ := hsome f g hf e
+        have := ih g hg (by omega)
+        refine ⟨fun ⟨g', hg', hfg', hGg'⟩ => hXs f g hf hG e (this.1 ⟨g', hg', ?_, hGg'⟩),
+          fun h => hYs f g hf hG e (this.2 fun g' hg' hle => h g' hg' (by omega))⟩
+        by_cases heq : val f = val g'
+        · exact absurd (hinj g' f hg' hf heq.symm hGg') hG
+        · omega
+
+theorem Rep_congr (w : Nat) (V V' ρ ρ' : Fn) (rows : List Row) (hV : ∀ k, k ≤ w → V k = V' k)
+    (hρ : ∀ k, k ≤ w → ρ k = ρ' k) (h : Rep w V ρ rows) : Rep w V' ρ' rows :=
+  ⟨h.1, fun j hj => by
+    have hj' : j ≤ w := by have := h.1; omega
+    rw [← hV j hj', ← hρ j hj']; exact h.2 j hj⟩
+
+theorem Good_congr (w : Nat) (f g ρ ρ' : Fn) (hf : ∀ k, k ≤ w → f k = g k) (hρ : ∀ k, k ≤ w → ρ k = ρ' k)
+    (hG : Good w f ρ) : Good w g ρ' := by
+  have e1 : (List.range (w + 1)).map f = (List.range (w + 1)).map g :=
+    List.map_congr_left fun k hk => hf k (by simp at hk; omega)
+  have e2 : (List.range (w + 1)).map (Dg w f ρ) = (List.range (w + 1)).map (Dg w g ρ') :=
+    List.map_congr_left fun k hk => by
+      simp at hk; simp only [Dg]; rw [hρ k (by omega), hf k (by omega), hf (k - ρ' k) (by omega)]
+  exact ⟨e1 ▸ hG.1, e2 ▸ hG.2⟩
+
+theorem osucc_lo (hi lo lo' f : Fn) (h : ∀ k, 0 < k → lo k = lo' k) : ∀ j, osucc hi lo f j = osucc hi lo' f j := by
+  have hb : ∀ j, bump lo f j = bump lo' f j := fun j => funext fun k => by
+    unfold bump; split
+    · rfl
+    · split
+      · rfl
+      · exact h k (by omega)
+  intro j
+  induction j with
+  | zero => simp only [osucc, hb]
+  | succ j ih => simp only [osucc, hb, ih]
+
+/-! ## The labelings of one tree -/
+
+/-- From candidate `Vf`: the first graceful labeling at or after it, else a halt. -/
+def LX (w : Nat) (ρf Vf : Fn) : Prop := ∀ x rows, Rep w Vf ρf rows → ∃ A a l, A.length = w ∧
+  Rep w (fun _ => 0) ρf (A ++ [(a, l)]) ∧ LL.Reach (CAc w x rows) (TIc (List.replicate (w + 1) 3) A (a, l) [])
+
+def LY (w : Nat) (ρf Vf : Fn) : Prop := ∀ x rows, Rep w Vf ρf rows →
+  ∃ L R, LL.Reach (CAc w x rows) (hdR QGraceful.«NZ0e» L (2 :: R))
+
+theorem w23_N (y : Bool) (w : Nat) : W23 (cv y :: List.replicate w 3) := by
+  intro a ha
+  simp only [List.mem_cons, List.mem_replicate] at ha
+  rcases ha with rfl | ⟨-, rfl⟩
+  · cases y <;> simp [S23, cv]
+  · simp [S23]
+
+theorem labNext (w : Nat) (hw : 1 ≤ w) (ρf Vf g : Fn) (hV : OInv (fun _ => w) (fun _ => 0) Vf w)
+    (hρ : ∀ j, 1 ≤ j → j ≤ w → 1 ≤ ρf j ∧ ρf j ≤ j) (hG : ¬ Good w Vf ρf) (x : Bool) (rows : List Row)
+    (hR : Rep w Vf ρf rows) :
+    (osucc (fun _ => w) (fun _ => 0) Vf w = some g →
+      ∃ y rows', Rep w g ρf rows' ∧ LL.Reach (CAc w x rows) (CAc w y rows')) ∧
+    (osucc (fun _ => w) (fun _ => 0) Vf w = none →
+      ∃ L R, LL.Reach (CAc w x rows) (hdR QGraceful.«NZ0e» L (2 :: R))) := by
+  have hV' : ∀ k, k ≤ w → Vf k ≤ w := fun k hk => (hV k hk).2
+  obtain ⟨T, y, A, a, l, hT, hA, hR', h1⟩ := (candStep w hw Vf ρf hV' hρ rows hR x).2 hG
+  have h2 := nlRun w hw (cv y :: List.replicate w 3) (w23_N y w) Vf ρf hV' w (Nat.le_refl _) T A a l [] hT hA
+    (Rep_congr w _ _ _ _ _ (fun k hk => by simp [hk]) (fun _ _ => rfl) hR') (fun k h1 h2 => by omega)
+  refine ⟨fun e => ?_, fun e => ?_⟩
+  · obtain ⟨rows', hr, h3⟩ := h2.1 g e
+    exact ⟨y, rows', hr, h1.trans h3⟩
+  · obtain ⟨L, R, h3⟩ := h2.2 e
+    exact ⟨L, R, h1.trans h3⟩
+
+theorem labLoop (w : Nat) (hw : 1 ≤ w) (ρf : Fn) (hρ : ∀ j, 1 ≤ j → j ≤ w → 1 ≤ ρf j ∧ ρf j ≤ j) :
+    ∀ f, OInv (fun _ => w) (fun _ => 0) f w →
+      ((∃ g, OInv (fun _ => w) (fun _ => 0) g w ∧ oval (fun _ => w) (fun _ => 0) f w ≤
+          oval (fun _ => w) (fun _ => 0) g w ∧ Good w g ρf) → LX w ρf f) ∧
+      ((∀ g, OInv (fun _ => w) (fun _ => 0) g w → oval (fun _ => w) (fun _ => 0) f w ≤
+          oval (fun _ => w) (fun _ => 0) g w → ¬ Good w g ρf) → LY w ρf f) :=
+  search (fun f => OInv (fun _ => w) (fun _ => 0) f w) (fun f => oval (fun _ => w) (fun _ => 0) f w)
+    (otot (fun _ => w) (fun _ => 0) w) (fun f => Good w f ρf) (fun f => osucc (fun _ => w) (fun _ => 0) f w)
+    (LX w ρf) (LY w ρf)
+    (fun f hf => oval_lt _ _ f w hf)
+    (fun f g hf e => let h := osucc_some _ _ f w g hf e; ⟨h.1, h.2.1⟩)
+    (fun f hf e => osucc_none _ _ f w hf e)
+    (fun f g hf hg e hG => Good_congr w f g ρf ρf (oval_inj _ _ f g w hf hg e) (fun _ _ => rfl) hG)
+    (fun f hf hG x rows hR => (candStep w hw f ρf (fun k hk => (hf k hk).2) hρ rows hR x).1 hG)
+    (fun f g hf hG e hX x rows hR => by
+      obtain ⟨y, rows', hr, h⟩ := (labNext w hw ρf f g hf hρ hG x rows hR).1 e
+      obtain ⟨A, a, l, hA, hR', h'⟩ := hX y rows' hr
+      exact ⟨A, a, l, hA, hR', h.trans h'⟩)
+    (fun f g hf hG e hY x rows hR => by
+      obtain ⟨y, rows', hr, h⟩ := (labNext w hw ρf f g hf hρ hG x rows hR).1 e
+      obtain ⟨L, R, h'⟩ := hY y rows' hr
+      exact ⟨L, R, h.trans h'⟩)
+    (fun f hf hG e x rows hR => (labNext w hw ρf f f hf hρ hG x rows hR).2 e)
+
+/-! ## All the trees of one size -/
+
+def TX (w : Nat) (ρf : Fn) : Prop := ∀ x rows, Rep w (fun _ => 0) ρf rows →
+  ∃ L R, LL.Reach (CAc w x rows) (hdR QGraceful.«NZ0e» L (2 :: R))
+
+def TY (w : Nat) (ρf : Fn) : Prop := ∀ x rows, Rep w (fun _ => 0) ρf rows →
+  LL.Reach (CAc w x rows) (hdR QGraceful.«BA» (1 :: List.replicate (w + 1) 3 ++ [3]) [])
+
+/-- The tree `ρf` has no graceful labeling. -/
+def Bad (w : Nat) (ρf : Fn) : Prop := ¬ ∃ L, OInv (fun _ => w) (fun _ => 0) L w ∧ Good w L ρf
+
+theorem labStart (w : Nat) (hw : 1 ≤ w) (ρf : Fn) (hρ : ∀ j, 1 ≤ j → j ≤ w → 1 ≤ ρf j ∧ ρf j ≤ j) :
+    (¬ Bad w ρf → LX w ρf (fun _ => 0)) ∧ (Bad w ρf → LY w ρf (fun _ => 0)) := by
+  have h := labLoop w hw ρf hρ (fun _ => 0) (fun k _ => ⟨Nat.le_refl _, Nat.zero_le _⟩)
+  rw [oval_lo] at h
+  refine ⟨fun hb => h.1 ?_, fun hb => h.2 fun g hg _ hG => hb ⟨g, hg, hG⟩⟩
+  obtain ⟨L, hL, hG⟩ := Classical.not_not.1 hb
+  exact ⟨L, hL, Nat.zero_le _, hG⟩
+
+theorem treeNext (w : Nat) (hw : 1 ≤ w) (ρf : Fn) (hρ : OInv (fun k => k) (fun k => min k 1) ρf w) :
+    ∀ x rows, Rep w (fun _ => 0) ρf rows → ¬ Bad w ρf →
+      (∀ g, osucc (fun k => k) (fun _ => 1) ρf w = some g →
+        ∃ rows', Rep w (fun _ => 0) g rows' ∧ LL.Reach (CAc w x rows) (CAc w true rows')) ∧
+      (osucc (fun k => k) (fun _ => 1) ρf w = none →
+        LL.Reach (CAc w x rows) (hdR QGraceful.«BA» (1 :: List.replicate (w + 1) 3 ++ [3]) [])) := by
+  intro x rows hR hb
+  have hρ' : ∀ j, 1 ≤ j → j ≤ w → 1 ≤ ρf j ∧ ρf j ≤ j := fun j h1 h2 => by
+    have := hρ j h2; simp only [Nat.min_def] at this; split at this <;> omega
+  obtain ⟨A, a, l, hA, hR', h1⟩ := (labStart w hw ρf hρ').1 hb x rows hR
+  have h2 := tiRun w hw ρf (fun k hk => (hρ k hk).2) w (Nat.le_refl _) A a l [] hA
+    (Rep_congr w _ _ _ _ _ (fun _ _ => rfl) (fun k hk => by simp [hk]) hR') (fun k h1 h2 => by omega)
+  refine ⟨fun g e => ?_, fun e => h1.trans (h2.2 e)⟩
+  obtain ⟨rows', hr, h3⟩ := h2.1 g e
+  exact ⟨rows', hr, h1.trans h3⟩
+
+theorem treeLoop (w : Nat) (hw : 1 ≤ w) :
+    ∀ f, OInv (fun k => k) (fun k => min k 1) f w →
+      ((∃ g, OInv (fun k => k) (fun k => min k 1) g w ∧ oval (fun k => k) (fun k => min k 1) f w ≤
+          oval (fun k => k) (fun k => min k 1) g w ∧ Bad w g) → TX w f) ∧
+      ((∀ g, OInv (fun k => k) (fun k => min k 1) g w → oval (fun k => k) (fun k => min k 1) f w ≤
+          oval (fun k => k) (fun k => min k 1) g w → ¬ Bad w g) → TY w f) := by
+  have hst : ∀ f, osucc (fun k => k) (fun _ => 1) f w = osucc (fun k => k) (fun k => min k 1) f w :=
+    fun f => osucc_lo _ _ _ f (fun k hk => by simp [Nat.min_def]; omega) w
+  exact search (fun f => OInv (fun k => k) (fun k => min k 1) f w) (fun f => oval (fun k => k) (fun k => min k 1) f w)
+    (otot (fun k => k) (fun k => min k 1) w) (Bad w) (fun f => osucc (fun k => k) (fun _ => 1) f w)
+    (TX w) (TY w)
+    (fun f hf => oval_lt _ _ f w hf)
+    (fun f g hf e => by rw [hst] at e; exact let h := osucc_some _ _ f w g hf e; ⟨h.1, h.2.1⟩)
+    (fun f hf e => by rw [hst] at e; exact osucc_none _ _ f w hf e)
+    (fun f g hf hg e hB ⟨L, hL, hG⟩ => hB ⟨L, hL, Good_congr w L L g f (fun _ _ => rfl)
+      (fun k hk => (oval_inj _ _ f g w hf hg e k hk).symm) hG⟩)
+    (fun f hf hB x rows hR => (labStart w hw f (fun j h1 h2 => by
+      have := hf j h2; simp only [Nat.min_def] at this; split at this <;> omega)).2 hB x rows hR)
+    (fun f g hf hB e hX x rows hR => by
+      obtain ⟨rows', hr, h⟩ := (treeNext w hw f hf x rows hR hB).1 g e
+      exact let ⟨L, R, h'⟩ := hX true rows' hr; ⟨L, R, h.trans h'⟩)
+    (fun f g hf hB e hY x rows hR => by
+      obtain ⟨rows', hr, h⟩ := (treeNext w hw f hf x rows hR hB).1 g e
+      exact h.trans (hY true rows' hr))
+    (fun f hf hB e x rows hR => (treeNext w hw f hf x rows hR hB).2 e)
+
+/-! ## The conjecture, size by size -/
+
+/-- Every tree on `n` vertices has a graceful labeling. -/
+def GR (n : Nat) : Prop := ∀ p, ZC.IsTree n p → ∃ L, ZC.IsGraceful n p L
+
+theorem isGraceful_congr (n : Nat) (p p' L : Fn) (h : ∀ i, 0 < i → i < n → p i = p' i)
+    (hg : ZC.IsGraceful n p L) : ZC.IsGraceful n p' L :=
+  ⟨hg.1, hg.2.1, fun i j hi hin hj hjn e =>
+    hg.2.2 i j hi hin hj hjn (by rw [h i hi hin, h j hj hjn]; exact e)⟩
+
+theorem tinv_valid (w : Nat) (ρf : Fn) (hρ : OInv (fun k => k) (fun k => min k 1) ρf w) :
+    ∀ j, 1 ≤ j → j ≤ w → 1 ≤ ρf j ∧ ρf j ≤ j := fun j h1 h2 => by
+  have := hρ j h2; simp only [Nat.min_def] at this; split at this <;> omega
+
+theorem bad_iff (w : Nat) (ρf : Fn) (hρ : ∀ j, 1 ≤ j → j ≤ w → 1 ≤ ρf j ∧ ρf j ≤ j) :
+    Bad w ρf ↔ ¬ ∃ L, ZC.IsGraceful (w + 1) (fun j => j - ρf j) L :=
+  not_congr ⟨fun ⟨L, _, hG⟩ => ⟨L, (good_iff w L ρf hρ).1 hG⟩, fun ⟨L, hL⟩ =>
+    ⟨L, fun k hk => ⟨Nat.zero_le _, by have := hL.1 k (by omega); show L k ≤ w; omega⟩, (good_iff w L ρf hρ).2 hL⟩⟩
+
+theorem gr_iff (w : Nat) : GR (w + 1) ↔ ∀ ρf, OInv (fun k => k) (fun k => min k 1) ρf w → ¬ Bad w ρf := by
+  constructor
+  · intro h ρf hρ
+    have hv := tinv_valid w ρf hρ
+    rw [bad_iff w ρf hv, Classical.not_not]
+    exact h _ fun i hi hin => by have := hv i hi (by omega); omega
+  · intro h p hp
+    have hρ : OInv (fun k => k) (fun k => min k 1) (fun j => j - p j) w := fun k hk => by
+      by_cases k0 : k = 0
+      · subst k0; simp
+      · have := hp k (by omega) (by omega); simp only [Nat.min_def]; split <;> omega
+    have := h _ hρ
+    rw [bad_iff w _ (tinv_valid w _ hρ), Classical.not_not] at this
+    obtain ⟨L, hL⟩ := this
+    exact ⟨L, isGraceful_congr _ _ _ _ (fun i hi hin => by
+      have := hp i hi hin; show i - (i - p i) = p i; omega) hL⟩
+
+theorem graceful_iff : ZC.Graceful ↔ ∀ k, GR (k + 2) := by
+  refine ⟨fun h k => h (k + 2), fun h n => ?_⟩
+  match n with
+  | 0 => exact fun _ _ => ⟨fun _ => 0, fun i hi => absurd hi (Nat.not_lt_zero _),
+      fun i _ hi => absurd hi (Nat.not_lt_zero _), fun i _ _ hi => absurd hi (Nat.not_lt_zero _)⟩
+  | 1 => exact fun _ _ => ⟨fun _ => 0, fun _ _ => Nat.one_pos, fun i j hi hj _ => by omega,
+      fun i _ hi hi1 => by omega⟩
+  | k + 2 => exact h k
+
+/-! ## The run -/
+
+/-- A run of at least one step. -/
+def Reach1 (c c' : ZC) : Prop := ∃ k, 0 < k ∧ LL.zrun k c = some c'
+
+theorem Reach1.of {a b c : ZC} (h1 : LL.Reach a b) (hq : a.q ≠ b.q) (h2 : LL.Reach b c) : Reach1 a c := by
+  obtain ⟨n, hn, e1⟩ := reach_pos h1 hq
+  obtain ⟨m, e2⟩ := h2
+  exact ⟨n + m, by omega, by rw [LTM.zrun_add, e1]; exact e2⟩
+
+/-- `n` vertices, from their start. -/
+def cfgBA (n : Nat) : ZC := hdR QGraceful.«BA» (1 :: List.replicate n 3) []
+
+theorem sizeStep (w : Nat) (hw : 1 ≤ w) :
+    (GR (w + 1) → Reach1 (cfgBA (w + 1)) (cfgBA (w + 2))) ∧
+    (¬ GR (w + 1) → ∃ L R, LL.Reach (cfgBA (w + 1)) (hdR QGraceful.«NZ0e» L (2 :: R))) := by
+  obtain ⟨rows, hR, h0⟩ := build w hw
+  have h := treeLoop w hw (fun k => min k 1) (fun k _ => ⟨Nat.le_refl _, Nat.min_le_left _ _⟩)
+  rw [oval_lo] at h
+  have e : hdR QGraceful.«CAn» [1] (List.replicate (w + 1) 3 ++ mt rows) = CAc w true rows := rfl
+  rw [e] at h0
+  refine ⟨fun hg => Reach1.of h0 (by show QGraceful.«BA» ≠ QGraceful.«CAn»; decide) ?_, fun hg => ?_⟩
+  · have := h.2 (fun g hg' _ => (gr_iff w).1 hg g hg') true rows hR
+    rw [List.cons_append, ← List.replicate_succ'] at this
+    exact this
+  · obtain ⟨ρf, hρ, hb⟩ : ∃ ρf, OInv (fun k => k) (fun k => min k 1) ρf w ∧ Bad w ρf :=
+      Classical.byContradiction fun hc => hg ((gr_iff w).2 fun ρf hρ hb => hc ⟨ρf, hρ, hb⟩)
+    obtain ⟨L, R, h1⟩ := h.1 ⟨ρf, hρ, Nat.zero_le _, hb⟩ true rows hR
+    exact ⟨L, R, h0.trans h1⟩
+
+/-- With every size before `k + 2` graceful, the machine reaches size `k + 2`. -/
+theorem reachM : ∀ k, (∀ j, j < k → GR (j + 2)) → ∃ t, k ≤ t ∧ LL.zconf t = some (cfgBA (k + 2)) := by
+  intro k
+  induction k with
+  | zero =>
+    intro _
+    obtain ⟨m, hm⟩ := init
+    exact ⟨0 + m, Nat.zero_le _, (zconf_add LL 0 m rfl hm).1⟩
+  | succ k ih =>
+    intro hc
+    obtain ⟨t, ht, h⟩ := ih fun j hj => hc j (by omega)
+    obtain ⟨m, hm, e⟩ := (sizeStep (k + 1) (by omega)).1 (hc k (by omega))
+    exact ⟨t + m, by omega, (zconf_add LL t m h e).1⟩
+
+theorem haltAt (k : Nat) (hb : ∀ j, j < k → GR (j + 2)) (hk : ¬ GR (k + 2)) :
+    ∃ t c, gracefulLogic.conf t = some c ∧ (c.q, c.tape c.head) ∈ gracefulHalt := by
+  obtain ⟨t, -, h0⟩ := reachM k hb
+  obtain ⟨L', R', m, hm⟩ := (sizeStep (k + 1) (by omega)).2 hk
+  obtain ⟨c', hc', hrel⟩ := zconf_rel LL (t + m) _ (zconf_add LL t m h0 hm).1
+  refine ⟨t + m, c', hc', ?_⟩
+  have h1 : c'.q = QGraceful.«NZ0e» := by rw [hrel.q]; rfl
+  have h2 : c'.tape c'.head = 2 := by
+    have := hrel.R 0
+    simp at this
+    rw [this]
+    rfl
+  rw [h1, h2]
+  decide
+
+theorem haltOf : ∀ n, (∃ k ≤ n, ¬ GR (k + 2)) →
+    ∃ t c, gracefulLogic.conf t = some c ∧ (c.q, c.tape c.head) ∈ gracefulHalt := by
+  intro n
+  induction n with
+  | zero =>
+    rintro ⟨k, hk, h⟩
+    obtain rfl : k = 0 := by omega
+    exact haltAt 0 (fun j hj => absurd hj (Nat.not_lt_zero _)) h
+  | succ n ih =>
+    rintro ⟨k, hk, h⟩
+    by_cases h' : ∃ k' ≤ n, ¬ GR (k' + 2)
+    · exact ih h'
+    · have hk' : k = n + 1 := Nat.le_antisymm hk (Nat.not_lt.1 fun hlt => h' ⟨k, by omega, h⟩)
+      subst hk'
+      exact haltAt (n + 1) (fun j hj => Classical.byContradiction fun hc => h' ⟨j, by omega, hc⟩) h
+
 end ZP.GT
+
+/-- The graceful tree machine halts iff some tree has no graceful labeling. -/
+theorem ZC.gracefulHalts_iff : ZC.Halts ZC.gracefulMachine ↔ ¬ ZC.Graceful := by
+  refine ZP.graceful_halts_iff ZC.Graceful (fun hH k => ?_) (fun hH => ?_)
+  · obtain ⟨t, hk, h⟩ := ZP.GT.reachM k fun j _ => ZP.GT.graceful_iff.1 hH j
+    obtain ⟨y, hy⟩ := ZP.Cry.zconf_pre' _ k (t - k) _ (by rw [Nat.add_sub_cancel' hk]; exact h)
+    obtain ⟨c, hc, -⟩ := ZP.zconf_rel _ k y hy
+    exact ⟨c, hc⟩
+  · have : ∃ k, ¬ ZP.GT.GR (k + 2) := Classical.byContradiction fun h =>
+      hH (ZP.GT.graceful_iff.2 fun k => Classical.byContradiction fun hc => h ⟨k, hc⟩)
+    obtain ⟨k, h⟩ := this
+    exact ZP.GT.haltOf k ⟨k, Nat.le_refl _, h⟩

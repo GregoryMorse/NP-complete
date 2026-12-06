@@ -65,7 +65,12 @@ comparator-checked theorem in its own Challenge, `ChallengeCryptids.lean` (the m
      by unary multiply-and-compare over the bases `c` while `c^3 ≤ w`, the pairs `(P, N - P)` over
      the stored powers, and the in-place subtractive Euclid whose gaps grow as runs of `M`; the
      statement takes `A, B ≥ 2`, the case `A = 1` being Mihăilescu's theorem).
-     Next: Gilbreath, graceful tree. 196 took about 1300 lines in all.
+     **The graceful tree is done** (`ZP/Cryptid/Graceful.lean` on the segments from
+     `scripts/gen_graceful.py`: rows of thermometer-coded groups, a column sweep on a signed tally
+     checks that the labels and then the computed differences are permutations of `0, …, n - 1`;
+     two odometers, labelings inside trees, are enumerated in order through a mixed-radix value
+     `oval`, so the first graceful labeling is reached, or the labelings run out and it halts).
+     Next: Gilbreath. 196 took about 1300 lines in all.
 3. **Singmaster** (BBB, compiled): `MacroSimB` for a compiled machine via `ZP/GenStep.lean`'s
    `quasihalts_iff_of_macroSimB`, one round per `a`.
 4. **abc** (BBBB): define `Pseudoquasihalts` (beep counts between consecutive boops take some value
@@ -83,5 +88,6 @@ comparator-checked theorem in its own Challenge, `ChallengeCryptids.lean` (the m
 - [x] Erdős–Straus
 - [x] Hadamard
 - [x] Beal
-- [ ] Gilbreath, graceful tree
+- [x] graceful tree
+- [ ] Gilbreath
 - [ ] Singmaster, abc

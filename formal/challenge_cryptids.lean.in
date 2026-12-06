@@ -40,3 +40,8 @@ theorem ZC.hadamard_halts_iff : ZC.Halts ZC.hadamardMachine ↔ ¬ ZC.Hadamard :
 `A, B ≥ 2`, `x, y, z ≥ 3` and `gcd(A, B) = 1`. -/
 theorem ZC.beal_halts_iff : ZC.Halts ZC.bealMachine ↔ ¬ ZC.Beal := by
   sorry
+
+/-- The graceful tree machine (372 states) halts iff the graceful tree conjecture fails: some tree
+on `n` vertices has no labeling by distinct `0, …, n - 1` with distinct edge differences. -/
+theorem ZC.graceful_halts_iff : ZC.Halts ZC.gracefulMachine ↔ ¬ ZC.Graceful := by
+  sorry

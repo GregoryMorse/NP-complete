@@ -108,6 +108,7 @@ Challenge is at its size cap. Their trusted definitions are in the namespace `ZC
 | Erdős–Straus (184) | `ZC.erdosStraus_halts_iff` | `Cryptid/DefsErdosStraus Cryptid/TableErdosStraus CompileHalt Cryptid/LogicErdosStraus Cryptid/CertErdosStraus Cryptid/ErdosStrausSeg Cryptid/ErdosStraus` |
 | Hadamard (167) | `ZC.hadamard_halts_iff` | `Cryptid/DefsHadamard Cryptid/TableHadamard CompileHalt Cryptid/LogicHadamard Cryptid/CertHadamard Cryptid/HadamardSeg Cryptid/Hadamard` |
 | Beal (216) | `ZC.beal_halts_iff` | `Cryptid/DefsBeal Cryptid/TableBeal CompileHalt Cryptid/LogicBeal Cryptid/CertBeal Cryptid/BealSeg Cryptid/Beal` |
+| graceful tree (372) | `ZC.graceful_halts_iff` | `Cryptid/DefsGraceful Cryptid/TableGraceful CompileHalt Cryptid/LogicGraceful Cryptid/CertGraceful Cryptid/GracefulSeg Cryptid/Graceful` |
 
 `ZP/CompileHalt.lean` (`Cert.halts_iff`) and `gen_cryptid.py` reduce each BB cryptid's table to its logical
 machine; the plan for the rest is `plans/16-cryptids.md`.

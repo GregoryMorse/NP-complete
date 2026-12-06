@@ -64,7 +64,7 @@ jobs:
       - name: Generated tables match machines/*.tbl
         run: |
           for m in zp_native zpp_native zps_native zfactor_native zdlog_native zgi_native twinprime_native zconp_native zmul_native zmm_native mersenne_native \
-                   lychrel196_native perfectcuboid_native erdosmoser_native erdosstraus_native hadamard_native beal_native; do
+                   lychrel196_native perfectcuboid_native erdosmoser_native erdosstraus_native hadamard_native beal_native graceful_native; do
             python3 formal/gen_table.py $m
           done
           git diff --exit-code formal/ZP/Table*.lean formal/ZP/Cryptid/Table*.lean
@@ -73,14 +73,15 @@ jobs:
           for m in zp base zpp zps zfac zdl zgi zconp baseconp basemul zmul zmm; do
             python3 formal/gen_logic.py $m
           done
-          python3 formal/gen_cryptid.py lychrel cuboid erdosmoser erdosstraus hadamard beal
-          python3 formal/gen_cryptid.py cert lychrel cuboid erdosmoser erdosstraus hadamard beal
+          python3 formal/gen_cryptid.py lychrel cuboid erdosmoser erdosstraus hadamard beal graceful
+          python3 formal/gen_cryptid.py cert lychrel cuboid erdosmoser erdosstraus hadamard beal graceful
           python3 formal/scripts/gen_lychrel.py
           python3 formal/scripts/gen_cuboid.py
           python3 formal/scripts/gen_erdosmoser.py
           python3 formal/scripts/gen_erdosstraus.py
           python3 formal/scripts/gen_hadamard.py
           python3 formal/scripts/gen_beal.py
+          python3 formal/scripts/gen_graceful.py
           git diff --exit-code formal/ZP/Logic*.lean formal/ZP/Cryptid/
       - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
         with:
