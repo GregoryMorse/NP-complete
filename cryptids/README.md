@@ -44,6 +44,7 @@ protected sink state so two states merge only if they halt on exactly the same i
 | perfect cuboid | BB | no perfect cuboid exists | 66 | 111 | `cuboid.py`, `test_cuboid.py`, `machines/perfectcuboid_native.*` |
 | Gilbreath | BB | every difference row of the primes starts with 1 | 114 | 194 | `gilbreath.py`, `test_gilbreath.py`, `machines/gilbreath_native.*` |
 | abc (flagship) | BBBB | the abc conjecture | 196 | 547 | `abcrad.py`, `test_abcrad.py`, `machines/abc_native.*` |
+| Singmaster (full) | BBB | N(a), the multiplicity of a in Pascal's triangle, is bounded | 72 | 203 | `singmaster.py`, `test_singmaster.py`, `machines/singmaster_native.*` |
 | Mersenne primes | BBB | infinitely many Mersenne primes | (direct 2-symbol) | 22 | `mersenne.py`, `test_mersenne.py`, `machines/mersenne_native.*` |
 
 **Perfect cuboid** (`cuboid.py`). Halts iff some positive a, b, c make a²+b², a²+c², b²+c² and
@@ -91,6 +92,16 @@ not exported.
 rebuild that doubles the block of m + 1 ones (erase the leftmost one, append two beyond a
 separator) so the candidates are 3, 7, 15, 31, … = 2ⁿ − 1. 22 states; the test checks the beeps at
 3, 7, 31, 127 and that the committed files are the design.
+
+**Singmaster** (`singmaster.py`, BBB). It builds Pascal's triangle row by row in unary (each
+entry of the last row is copied twice to the end, closing the open new entry in between, so
+new_k = e_(k-1) + e_k) and keeps a record R at the left edge of the tape, where it can grow.
+For a = 1, 2, … (a is read off the newest row as C(a, a−1)) every entry of rows 0..a is compared
+with a; each match uses up a unit of R, and a match beyond R grows R by one and beeps. So the
+beeps count the increases of the record max N(a): infinitely many iff N is unbounded. Tests: after
+each a ≤ 12 the tape is exactly R = the running record plus rows 0..a, and the beeps come at
+a = 1, 1, 10 (records 2, 3, 4; a = 1 adds a constant). Entries are exact, so row a has 2^a units:
+the machine is correct but reaches a = 120 (the next record, N = 6) only in principle.
 
 `ustack.py` (+ `test_ustack.py`) compiles a small unary stack language (named slots, a FIFO queue,
 beep/boop) to logical machines; it is the quick route for arithmetic programs, at a large size cost.
