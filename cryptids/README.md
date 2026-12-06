@@ -22,7 +22,8 @@ protected sink state so two states merge only if they halt on exactly the same i
 
 - `tm.run(T, start, steps, beep=, boop=, trace=)` — simulate from the blank tape.
 - `tm.tables / tm.export` — the repo's `.txt` / `.tbl` / `.json` formats.
-- `tm.golf(T, start, beep=)` — exact-minimise, returning a renamed machine dict.
+- `tm.reduce` — exact-equivalence pre-pass (partition refinement); `tm.golf(T, start, beep=)`
+  runs it, then SAT-minimises over all state merges, returning a renamed machine dict.
 
 `python3 cryptids/test_harness.py` validates the harness against the committed twin machine
 (exact export match; golf back to the minimal 19 states).
@@ -38,7 +39,7 @@ protected sink state so two states merge only if they halt on exactly the same i
 
 | machine | mode | conjecture | logical states | 2-symbol states | files |
 |---|---|---|---|---|---|
-| perfect cuboid | BB | no perfect cuboid exists | 67 | see `machines/perfectcuboid_native.json` | `cuboid.py`, `test_cuboid.py` |
+| perfect cuboid | BB | no perfect cuboid exists | 67 | 282 | `cuboid.py`, `test_cuboid.py`, `machines/perfectcuboid_native.*` |
 
 **Perfect cuboid** (`cuboid.py`). Halts iff some positive a, b, c make a²+b², a²+c², b²+c² and
 a²+b²+c² all perfect squares. It walks every composition a+b+c = N (N = 3, 4, …), each step a
@@ -47,6 +48,8 @@ and tested by subtracting odd numbers — no multiplication. One step counter on
 fixed schedule `A B Q  A C Q  B C Q  A B C Q  HALT` (X = add x² to the scratch sum, Q = square
 test). `test_cuboid.py` checks the per-triple test outcomes against a reference for all
 compositions up to N = 12, plus two positive controls that halt after 1 or 2 passed tests and
-stop exactly on the reference's first such triple ((3,4,1) and (4,3,3)).
+stop exactly on the reference's first such triple ((3,4,1) and (4,3,3)); the first control is
+also compiled and golfed to 2 symbols and still halts on (3,4,1). The committed table is the
+proven-minimal merge of the compiled machine (415 → 282); it runs 2·10⁷ steps without halting.
 
 Next: Gilbreath (BB), then the abc flagship (BBBB).

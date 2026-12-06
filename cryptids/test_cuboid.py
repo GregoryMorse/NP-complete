@@ -98,9 +98,38 @@ def test_export(steps=3_000_000):
     assert sum(len(r) for r in regs[1:4]) >= 9, ('enumeration too slow', regs)
 
 
+def _decode2(tape):
+    lo, hi = min(tape), max(tape)
+    lo -= lo % 2
+    cells = ''.join({(0, 0): 'B', (0, 1): 'M', (1, 0): '0', (1, 1): '1'}[
+        (tape.get(i, 0), tape.get(i + 1, 0))] for i in range(lo, hi + 1, 2))
+    return tuple(len(p) for p in cells.strip('B').split('M')[1:4])
+
+
+def test_golfed_control():
+    """Compile + golf the halt-after-one-test control to 2 symbols: it must halt on (3,4,1),
+    exactly like the logical machine - the pipeline keeps a specified halt."""
+    import compile42
+    import tm
+    g, halts = cuboid.cuboid(halt_at=4)
+    T, s, _, _ = compile42.compile(g, halts=halts)
+    T2, s2, _ = tm.golf(T, s)
+    tape, h, q = {}, 0, s2
+    for _ in range(5_000_000):
+        a = T2[q][tape.get(h, 0)]
+        if a == tm.HALT:
+            assert _decode2(tape) == (3, 4, 1), _decode2(tape)
+            return
+        assert a is not None, 'reached a don\'t-care'
+        tape[h], mv, q = a
+        h += 1 if mv == 'R' else -1
+    raise AssertionError('control did not halt')
+
+
 if __name__ == '__main__':
     test_logical()
     test_positive_controls()
+    test_golfed_control()
     if os.path.exists(os.path.join(HERE, '..', 'machines', 'perfectcuboid_native.json')):
         test_export()
     print('perfect cuboid ok')

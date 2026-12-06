@@ -132,6 +132,31 @@ def to_exact(T, start, beep=None):
     return t, protected, order, sink
 
 
+def reduce(T, start, beep=None):
+    """Exact-equivalence pre-pass (Moore partition refinement): merge states whose rows are
+    identical up to the classes of their successors, treating a don't-care, a HALT and the beep
+    state as distinct atoms.  Always sound (it merges only truly equivalent states), fast, and it
+    shrinks compiled machines a lot before the SAT golf."""
+    order = _order(T, start)
+    cls = {s: (0 if s != beep else 1) for s in order}
+    while True:
+        sig = {}
+        new = {}
+        for s in order:
+            key = (cls[s],) + tuple(a if a is None or a == HALT else (a[0], a[1], cls[a[2]])
+                                    for a in T[s])
+            new[s] = sig.setdefault(key, len(sig))
+        if len(sig) == len(set(cls.values())):
+            break
+        cls = new
+    rep = {}
+    for s in order:
+        rep.setdefault(cls[s], s)
+    T2 = {rep[cls[s]]: tuple(a if a is None or a == HALT else (a[0], a[1], rep[cls[a[2]]])
+                             for a in T[s]) for s in order if rep[cls[s]] == s}
+    return T2, rep[cls[start]], (rep[cls[beep]] if beep else None)
+
+
 def golf(T, start, beep=None, verbose=False, **kw):
     """Exact-minimise with native/exact.py, preserving specified halts and the beep state.
 
@@ -140,6 +165,7 @@ def golf(T, start, beep=None, verbose=False, **kw):
     import sys
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'native'))
     import exact
+    T, start, beep = reduce(T, start, beep)
     has_halt = any(a == HALT for s in T for a in T[s])
     t, _, order, sink = to_exact(T, start, beep)
     bidx = order.index(beep) if beep else None
