@@ -1,6 +1,7 @@
 module
 
 public import ZP.Cryptid.Mersenne
+public import ZP.Cryptid.Lychrel
 
 public section
 
@@ -13,3 +14,6 @@ Comparator (`comparator_cryptids.json`) checks that each declaration has exactly
 
 theorem ZC.mersenne_quasihalts_iff : ZC.Quasihalts ZC.mersenneMachine ↔ ¬ ZC.MersennePrimes :=
   ZC.mersenneQuasihalts_iff
+
+theorem ZC.lychrel_halts_iff : ZC.Halts ZC.lychrelMachine ↔ ¬ ZC.Lychrel196 :=
+  ZC.lychrelHalts_iff

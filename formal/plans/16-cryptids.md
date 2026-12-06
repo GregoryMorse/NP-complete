@@ -43,9 +43,11 @@ comparator-checked theorem in its own Challenge, `ChallengeCryptids.lean` (the m
      golfed tables are final (`cryptids/golfsearch.py`), since the certificate is for one table.
    - *logical correctness*: `P → ∀ k, ∃ c, L.conf k = some c` and `¬ P → reaches H`, with
      `ZP/SymExec.lean` segments for each phase and loop inductions over the unary tape layout that
-     `cryptids/test_<x>.py` already decodes. Suggested order, cheapest first: 196 (digit arithmetic,
-     87 logical states), perfect cuboid (sums of odd numbers), Erdős–Moser, Gilbreath, Erdős–Straus,
-     Beal, Hadamard, graceful tree. Estimate 2000–5000 lines each.
+     `cryptids/test_<x>.py` already decodes. **196 is done** (`ZP/Cryptid/Lychrel.lean`, 841 lines, on
+     38 generated segments in `ZP/Cryptid/LychrelSeg.lean` from `scripts/gen_lychrel.py`: a compare pass,
+     an add pass digit by digit, a copy, the round end; `lnorm` keeps every junction in one normal form).
+     Next, cheapest first: perfect cuboid (sums of odd numbers), Erdős–Moser, Gilbreath, Erdős–Straus,
+     Beal, Hadamard, graceful tree. 196 took about 1300 lines in all.
 3. **Singmaster** (BBB, compiled): `MacroSimB` for a compiled machine via `ZP/GenStep.lean`'s
    `quasihalts_iff_of_macroSimB`, one round per `a`.
 4. **abc** (BBBB): define `Pseudoquasihalts` (beep counts between consecutive boops take some value
@@ -57,5 +59,6 @@ comparator-checked theorem in its own Challenge, `ChallengeCryptids.lean` (the m
 - [x] `Bridge`, `BinRun`, `CompileHalt`
 - [x] Mersenne
 - [ ] certificates for the eight BB tables (after the golf audit)
-- [ ] 196, cuboid, Erdős–Moser, Gilbreath, Erdős–Straus, Beal, Hadamard, graceful tree
+- [x] 196 (certificate and logic)
+- [ ] cuboid, Erdős–Moser, Gilbreath, Erdős–Straus, Beal, Hadamard, graceful tree
 - [ ] Singmaster, abc

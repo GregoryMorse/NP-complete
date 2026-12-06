@@ -40,6 +40,25 @@ def Quasihalts (M : TM) : Prop :=
 def IsPrime (p : Nat) : Prop := 2 ≤ p ∧ ∀ d, d < p → 2 ≤ d → p % d ≠ 0
 /-- There are infinitely many Mersenne primes `2 ^ p - 1`. -/
 def MersennePrimes : Prop := ∀ n, ∃ p, n ≤ p ∧ IsPrime (2 ^ p - 1)
+/-- Decimal digits of `x`, least significant first (`[]` for `0`), with fuel `f`. -/
+def digitsF : Nat → Nat → List Nat
+  | 0, _ => []
+  | f + 1, x => if x = 0 then [] else x % 10 :: digitsF f (x / 10)
+/-- Decimal digits of `x`, least significant first (fuel `x` suffices, as `x / 10 < x`). -/
+def digits (x : Nat) : List Nat := digitsF x x
+/-- The number with decimal digits `ds`, least significant first. -/
+def ofDigits : List Nat → Nat
+  | [] => 0
+  | d :: ds => d + 10 * ofDigits ds
+/-- One reverse-and-add step: `x + rev x`. -/
+def revAdd (x : Nat) : Nat := x + ofDigits (digits x).reverse
+/-- `x` after `n` reverse-and-add steps. -/
+def revAddIter : Nat → Nat → Nat
+  | 0, x => x
+  | n + 1, x => revAddIter n (revAdd x)
+/-- 196 is a Lychrel number: no number on its reverse-and-add trajectory (196 itself included)
+is a palindrome. -/
+def Lychrel196 : Prop := ∀ n, digits (revAddIter n 196) ≠ (digits (revAddIter n 196)).reverse
 def mersenneMachineRows0 : List (Nat × Nat) := [(8,35),(30,8),(23,15),(19,16),(24,20),(26,4),(29,26),(11,30),(0,39),(41,49),(77,0),(73,49),(53,50),(60,54),(61,67),(59,62),(71,68),(48,72),(77,74),(8,82),(88,82),(35,88)]
 /-- `machines/mersenne_native.txt` (22 states, beep state 10, SHA-256 of the
 standard text 27d040128694474b8138c9e973889d9ca69db40fdd3b90ea355d699cd0c9d0af). Row q is (code on 0, code on 1). -/
@@ -75,4 +94,9 @@ core Lean only.
 /-- The Mersenne-prime beeper (22 states) beeps infinitely often iff there are infinitely many
 Mersenne primes. -/
 theorem ZC.mersenne_quasihalts_iff : ZC.Quasihalts ZC.mersenneMachine ↔ ¬ ZC.MersennePrimes := by
+  sorry
+
+/-- The 196 machine (142 states) halts iff 196 is not a Lychrel number: some number on 196's
+reverse-and-add trajectory is a palindrome. -/
+theorem ZC.lychrel_halts_iff : ZC.Halts ZC.lychrelMachine ↔ ¬ ZC.Lychrel196 := by
   sorry

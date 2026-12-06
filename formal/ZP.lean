@@ -52,6 +52,8 @@ public import ZP.Cryptid.Bridge
 public import ZP.Cryptid.Mersenne
 public import ZP.Cryptid.LogicLychrel
 public import ZP.Cryptid.CertLychrel
+public import ZP.Cryptid.LychrelSeg
+public import ZP.Cryptid.Lychrel
 public import ZP.Count
 public import ZP.PairBPP
 public import ZP.PairPP

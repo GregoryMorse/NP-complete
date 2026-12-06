@@ -102,6 +102,7 @@ Challenge is at its size cap. Their trusted definitions are in the namespace `ZC
 | machine (states) | cryptid Challenge theorem | files |
 |---|---|---|
 | Mersenne primes (22) | `ZC.mersenne_quasihalts_iff` | `Cryptid/DefsMersenne Cryptid/TableMersenne BinRun Cryptid/Mersenne` |
+| 196 / Lychrel (142) | `ZC.lychrel_halts_iff` | `Cryptid/DefsLychrel Cryptid/TableLychrel CompileHalt Cryptid/LogicLychrel Cryptid/CertLychrel Cryptid/LychrelSeg Cryptid/Lychrel` |
 
 `ZP/CompileHalt.lean` (`Cert.halts_iff`) and `gen_cryptid.py` reduce each BB cryptid's table to its logical
 machine; the plan for the rest is `plans/16-cryptids.md`.
