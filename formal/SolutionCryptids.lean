@@ -3,6 +3,7 @@ module
 public import ZP.Cryptid.Mersenne
 public import ZP.Cryptid.Lychrel
 public import ZP.Cryptid.Cuboid
+public import ZP.Cryptid.ErdosMoser
 
 public section
 
@@ -21,3 +22,6 @@ theorem ZC.lychrel_halts_iff : ZC.Halts ZC.lychrelMachine ↔ ¬ ZC.Lychrel196 :
 
 theorem ZC.cuboid_halts_iff : ZC.Halts ZC.cuboidMachine ↔ ¬ ZC.NoPerfectCuboid :=
   ZC.cuboidHalts_iff
+
+theorem ZC.erdosMoser_halts_iff : ZC.Halts ZC.erdosMoserMachine ↔ ¬ ZC.ErdosMoser :=
+  ZC.erdosMoserHalts_iff

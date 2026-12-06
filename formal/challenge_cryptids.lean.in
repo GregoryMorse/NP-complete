@@ -20,3 +20,8 @@ theorem ZC.lychrel_halts_iff : ZC.Halts ZC.lychrelMachine ↔ ¬ ZC.Lychrel196 :
 `a, b, c` with `a² + b²`, `a² + c²`, `b² + c²` and `a² + b² + c²` all perfect squares. -/
 theorem ZC.cuboid_halts_iff : ZC.Halts ZC.cuboidMachine ↔ ¬ ZC.NoPerfectCuboid := by
   sorry
+
+/-- The Erdős–Moser machine (126 states) halts iff `1^k + 2^k + ⋯ + (m - 1)^k = m^k` for some
+`m ≥ 1` and `k ≥ 2`. -/
+theorem ZC.erdosMoser_halts_iff : ZC.Halts ZC.erdosMoserMachine ↔ ¬ ZC.ErdosMoser := by
+  sorry

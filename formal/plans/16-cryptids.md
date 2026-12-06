@@ -50,8 +50,10 @@ comparator-checked theorem in its own Challenge, `ChallengeCryptids.lean` (the m
      an add pass digit by digit, a copy, the round end; `lnorm` keeps every junction in one normal form).
      **Perfect cuboid is done** (`ZP/Cryptid/Cuboid.lean`, 513 lines, on 36 segments from
      `scripts/gen_cuboid.py`). The generators share `scripts/segkit.py`, the Lean side
-     `ZP/Cryptid/SegBase.lean`. Next: Erdős–Moser, Gilbreath, Erdős–Straus,
-     Beal, Hadamard, graceful tree. 196 took about 1300 lines in all.
+     `ZP/Cryptid/SegBase.lean`. **Erdős–Moser is done** (`ZP/Cryptid/ErdosMoser.lean` on 33 segments
+     from `scripts/gen_erdosmoser.py`: a multiply pass, a mark-and-search compare, unmarking walks, a
+     reset pass; `S / P` decreases strictly in `k`, and Bernoulli gives `S ≤ P` at `k = (m - 1)² + 2`).
+     Next: Gilbreath, Erdős–Straus, Beal, Hadamard, graceful tree. 196 took about 1300 lines in all.
 3. **Singmaster** (BBB, compiled): `MacroSimB` for a compiled machine via `ZP/GenStep.lean`'s
    `quasihalts_iff_of_macroSimB`, one round per `a`.
 4. **abc** (BBBB): define `Pseudoquasihalts` (beep counts between consecutive boops take some value
@@ -65,5 +67,6 @@ comparator-checked theorem in its own Challenge, `ChallengeCryptids.lean` (the m
 - [ ] certificates for the eight BB tables (after the golf audit)
 - [x] 196 (certificate and logic)
 - [x] perfect cuboid
-- [ ] Erdős–Moser, Gilbreath, Erdős–Straus, Beal, Hadamard, graceful tree
+- [x] Erdős–Moser
+- [ ] Gilbreath, Erdős–Straus, Beal, Hadamard, graceful tree
 - [ ] Singmaster, abc

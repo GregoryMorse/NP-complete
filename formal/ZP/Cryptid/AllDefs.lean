@@ -67,6 +67,14 @@ def NoPerfectCuboid : Prop :=
   ∀ a b c, 0 < a → 0 < b → 0 < c →
     ¬ (IsSquare (a * a + b * b) ∧ IsSquare (a * a + c * c) ∧ IsSquare (b * b + c * c) ∧
       IsSquare (a * a + b * b + c * c))
+/-- `0^k + 1^k + ⋯ + (m - 1)^k` (for `k ≥ 1` the sum `1^k + ⋯ + (m - 1)^k`). -/
+def powSum : Nat → Nat → Nat
+  | 0, _ => 0
+  | m + 1, k => powSum m k + m ^ k
+/-- The Erdős–Moser conjecture, for exponents `k ≥ 2`: `1^k + 2^k + ⋯ + (m - 1)^k = m^k` has no
+solution (the only solution with `k ≥ 1` is `1 + 2 = 3`). -/
+def ErdosMoser : Prop :=
+  ∀ m k, 0 < m → 2 ≤ k → powSum m k ≠ m ^ k
 def mersenneMachineRows0 : List (Nat × Nat) := [(8,35),(30,8),(23,15),(19,16),(24,20),(26,4),(29,26),(11,30),(0,39),(41,49),(77,0),(73,49),(53,50),(60,54),(61,67),(59,62),(71,68),(48,72),(77,74),(8,82),(88,82),(35,88)]
 /-- `machines/mersenne_native.txt` (22 states, beep state 10, SHA-256 of the
 standard text 27d040128694474b8138c9e973889d9ca69db40fdd3b90ea355d699cd0c9d0af). Row q is (code on 0, code on 1). -/
@@ -102,4 +110,17 @@ def cuboidMachineTable : List (Nat × Nat) :=
   cuboidMachineRows3
 /-- perfectcuboid_native as a machine (its beep field is unused). -/
 def cuboidMachine : TM := ⟨cuboidMachineTable, 111⟩
+def erdosMoserMachineRows0 : List (Nat × Nat) := [(220,230),(223,228),(19,234),(239,244),(213,248),(251,240),(255,260),(263,268),(271,264),(274,280),(145,282),(15,286),(290,294),(297,302),(57,230),(307,312),(313,318),(324,378),(327,188),(331,334),(337,344),(347,352),(355,92),(331,358),(139,144),(362,368),(111,362),(151,290),(113,369),(331,117),(375,215),(99,384)]
+def erdosMoserMachineRows1 : List (Nat × Nat) := [(383,384),(387,136),(99,124),(391,100),(396,42),(399,113),(403,408),(411,416),(155,418),(421,426),(431,404),(435,399),(439,408),(443,184),(448,76),(179,450),(453,458),(343,462),(465,470),(445,474),(0,478),(481,57),(16,148),(485,8),(7,8),(9,7),(41,10),(72,24),(15,27),(19,31),(294,24),(490,28)]
+def erdosMoserMachineRows2 : List (Nat × Nat) := [(27,28),(76,36),(31,32),(35,280),(54,66),(39,40),(69,488),(45,46),(361,214),(49,50),(53,248),(53,54),(317,64),(63,64),(79,40),(65,66),(32,152),(334,76),(95,96),(77,78),(493,200),(83,84),(183,338),(490,490),(230,92),(371,244),(105,106),(103,104),(117,91),(123,368),(205,70),(131,136)]
+def erdosMoserMachineRows3 : List (Nat × Nat) := [(466,136),(2,144),(500,156),(426,175),(188,172),(155,159),(454,160),(159,160),(161,162),(165,501),(165,166),(70,172),(450,179),(179,75),(146,184),(176,206),(189,190),(162,194),(197,194),(201,198),(166,202),(197,232),(209,308),(205,210),(139,52),(1,453),(46,494),(85,86),(51,52),(125,126)]
+/-- `machines/erdosmoser_native.txt` (126 states, no beep state, SHA-256 of the
+standard text 3a1ca2baa5d53087d298a1ac4be015bc8bc7403c8891525973c6109349d69404). Row q is (code on 0, code on 1). -/
+def erdosMoserMachineTable : List (Nat × Nat) :=
+  erdosMoserMachineRows0 ++
+  erdosMoserMachineRows1 ++
+  erdosMoserMachineRows2 ++
+  erdosMoserMachineRows3
+/-- erdosmoser_native as a machine (its beep field is unused). -/
+def erdosMoserMachine : TM := ⟨erdosMoserMachineTable, 126⟩
 end ZC

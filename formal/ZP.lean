@@ -59,6 +59,10 @@ public import ZP.Cryptid.LogicCuboid
 public import ZP.Cryptid.CertCuboid
 public import ZP.Cryptid.CuboidSeg
 public import ZP.Cryptid.Cuboid
+public import ZP.Cryptid.LogicErdosMoser
+public import ZP.Cryptid.CertErdosMoser
+public import ZP.Cryptid.ErdosMoserSeg
+public import ZP.Cryptid.ErdosMoser
 public import ZP.Count
 public import ZP.PairBPP
 public import ZP.PairPP
