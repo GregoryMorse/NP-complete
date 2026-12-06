@@ -61,6 +61,7 @@ TABLES = {
 # the cryptids (`cryptids/`): namespace ZC, files ZP/Cryptid/Table<suffix>.lean
 CTABLES = {
     'mersenne_native': ('mersenneMachine', 'Mersenne'),
+    'lychrel196_native': ('lychrelMachine', 'Lychrel'),
 }
 
 

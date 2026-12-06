@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generate formal/ZP/Cryptid/Logic<X>.lean: a BB cryptid's 4-symbol logical machine, its
-compilation certificate for the committed table, and the reduction
-`ZC.Halts ZC.xMachine ↔ ¬ P` to two facts about the logical machine
-(python3 formal/gen_cryptid.py NAME, or `all`).
+"""Generate a BB cryptid's 4-symbol logical machine, formal/ZP/Cryptid/Logic<X>.lean
+(python3 formal/gen_cryptid.py NAME|all), and the compilation certificate for its committed table
+with the reduction `ZC.Halts ZC.xMachine ↔ ¬ P` to two facts about the logical machine,
+formal/ZP/Cryptid/Cert<X>.lean (python3 formal/gen_cryptid.py cert NAME|all).
 
 The logical machine is `cryptids/<module>.py`, numbered with the start first and the others in
 sorted order; symbols B = 0, M = 1, '0' = 2, '1' = 3 (gen_logic.py). The certificate's entry map is
@@ -99,9 +99,49 @@ def chunked(ident, typ, items, k=32):
     return out
 
 
-def gen(name):
-    gs, ident, suf = CRYPTIDS[name]
-    g, halts, beep, boop = golfsearch.load(gs)
+def logical(name):
+    """The logical machine: (g, halts, qs, num, rows, halt list)."""
+    gs = CRYPTIDS[name][0]
+    g, halts, _, _ = golfsearch.load(gs)
+    qs = [g.start] + sorted(({q for q, _ in g.d} | {q for q, _ in halts}) - {g.start})
+    num = {q: i for i, q in enumerate(qs)}
+    rows, hl = [], []
+    for q in qs:
+        r = []
+        for c in 'BM01':
+            tr = g.d.get((q, c))
+            if tr is None:
+                r.append(0)
+                if (q, c) in halts:
+                    hl.append((num[q], SYM[c]))
+                continue
+            w, d, nx = tr
+            w = c if w == '.' else w
+            r.append(1 + SYM[w] + 4 * (d == 'R') + 8 * num[nx])
+        rows.append(r)
+    return g, halts, qs, num, rows, hl
+
+
+def gen_logic(name):
+    gs, I, suf = CRYPTIDS[name]
+    g, halts, qs, num, rows, hl = logical(name)
+    n = len(qs)
+    body = chunked(f'{I}LogicRows', '(List Nat)', ['[' + ', '.join(map(str, r)) + ']' for r in rows])
+    body.append(f'/-- `cryptids/{golfsearch.SPECS[gs][0]}.py` ({n} states; no beep state). -/')
+    body.append(f'def {I}Logic : LTM := ⟨{I}LogicRows, {n}⟩\n')
+    body.append('/-- The specified halts `(state, symbol)`. -/')
+    body.append(f'def {I}Halt : List (Nat × Nat) :=\n  [' + ', '.join(f'({a}, {b})' for a, b in hl) + ']\n')
+    body.append(f'-- State numbers of `{I}Logic`, by their names in `cryptids/{golfsearch.SPECS[gs][0]}.py`.')
+    body.append(f'namespace Q{suf}\n' + ''.join(f'def «{q}» : Nat := {num[q]}\n' for q in qs) + f'end Q{suf}\n')
+    write(f'Logic{suf}.lean', 'ZP.LTM', name, None, body)
+    print(name, n, 'logical states,', len(hl), 'specified halts')
+
+
+def gen_cert(name):
+    gs, I, suf = CRYPTIDS[name]
+    g, halts, qs, num, rows, hl = logical(name)
+    _, _, beep, boop = golfsearch.load(gs)
+    n = len(qs)
     out = golfsearch.SPECS[gs][2]
     meta = json.load(open(os.path.join(ROOT, 'machines', out + '.json')))
     tab = read_tbl(out)
@@ -125,55 +165,42 @@ def gen(name):
     if side:
         sd.update(side)
     sd[g.start] = 0
-    qs = [g.start] + sorted({q for q, _ in g.d} - {g.start} | {q for q, _ in halts} - {g.start})
-    num = {q: i for i, q in enumerate(qs)}
-    n = len(qs)
     entry = [cls[f'P/{q}'] for q in qs]
     sides = [sd.get(q, 0) for q in qs]
-    rows, glen, hl = [], [], []
+    glen = []
     for q in qs:
-        r, gl = [], []
+        gl = []
         for c in 'BM01':
             tr = g.d.get((q, c))
             if tr is None:
-                r.append(0)
                 if (q, c) in halts:
                     k, st, _, _ = run_gadget(tab, entry[num[q]], sides[num[q]], SYM[c], lambda *a: False)
                     assert st is None
                     gl.append(k + 1)
-                    hl.append(f'({num[q]}, {SYM[c]})')
                 else:
                     gl.append(0)
                 continue
             w, d, nx = tr
             w = c if w == '.' else w
-            r.append(1 + SYM[w] + 4 * (d == 'R') + 8 * num[nx])
             target = (2 if d == 'R' else -2) + sd[nx]
             k, st, h, tape = run_gadget(tab, entry[num[q]], sides[num[q]], SYM[c],
                                         lambda st, h, tp: st == entry[num[nx]] and h == target)
             assert st is not None and (tape[0], tape[1]) == ENC[SYM[w]], (q, c)
             gl.append(k)
-        rows.append('[' + ', '.join(map(str, r)) + ']')
         glen.append('[' + ', '.join(map(str, gl)) + ']')
-    I = ident
-    body = []
-    body += chunked(f'{I}LogicRows', '(List Nat)', rows)
-    body.append(f'/-- `cryptids/{golfsearch.SPECS[gs][0]}.py` ({n} states; no beep state). -/')
-    body.append(f'def {I}Logic : LTM := ⟨{I}LogicRows, {n}⟩\n')
-    body.append(f'def {I}Entry : List Nat :=\n  [' + ', '.join(map(str, entry)) + ']\n')
-    body.append(f'def {I}Side : List Nat :=\n  [' + ', '.join(map(str, sides)) + ']\n')
-    body += chunked(f'{I}Glen', '(List Nat)', glen)
-    body.append('/-- The specified halts `(state, symbol)`. -/')
-    body.append(f'def {I}Halt : List (Nat × Nat) :=\n  [' + ', '.join(hl) + ']\n')
-    body.append(f'def {I}Cert : Cert := ⟨{I}Logic, ZC.{I}Machine.toZP, {I}Entry, {I}Side, {I}Glen⟩\n')
+    cb = []
+    cb.append(f'def {I}Entry : List Nat :=\n  [' + ', '.join(map(str, entry)) + ']\n')
+    cb.append(f'def {I}Side : List Nat :=\n  [' + ', '.join(map(str, sides)) + ']\n')
+    cb += chunked(f'{I}Glen', '(List Nat)', glen)
+    cb.append(f'def {I}Cert : Cert := ⟨{I}Logic, ZC.{I}Machine.toZP, {I}Entry, {I}Side, {I}Glen⟩\n')
     chunks = [(a, min(32, n - a)) for a in range(0, n, 32)]
     for i, (a, k) in enumerate(chunks):
-        body.append(f'theorem {I}Chk{i} : Cert.allFrom {a} {k} (Cert.checkQ {I}Cert) = true := by decide +kernel')
-    body.append(f'\ntheorem {I}Logic_len : {I}Logic.table.length = {n} := by decide +kernel\n')
-    body.append(f'def {I}BeepOK : Bool :=\n  Cert.allFrom 0 {n} fun q =>\n'
+        cb.append(f'theorem {I}Chk{i} : Cert.allFrom {a} {k} (Cert.checkQ {I}Cert) = true := by decide +kernel')
+    cb.append(f'\ntheorem {I}Logic_len : {I}Logic.table.length = {n} := by decide +kernel\n')
+    cb.append(f'def {I}BeepOK : Bool :=\n  Cert.allFrom 0 {n} fun q =>\n'
                 f'    decide ((Cert.cEntry {I}Cert q = {I}Cert.T.beep) ↔ (q = {I}Logic.beep))\n')
-    body.append(f'theorem {I}BeepOK_true : {I}BeepOK = true := by decide +kernel\n')
-    body.append(f'theorem {I}HaltOK : ({I}Halt.all fun p => Cert.checkHalt {I}Cert p.1 p.2) = true := by\n'
+    cb.append(f'theorem {I}BeepOK_true : {I}BeepOK = true := by decide +kernel\n')
+    cb.append(f'theorem {I}HaltOK : ({I}Halt.all fun p => Cert.checkHalt {I}Cert p.1 p.2) = true := by\n'
                 f'  decide +kernel\n')
     def chk_lines(i, ind):
         a, k = chunks[i]
@@ -184,7 +211,7 @@ def gen(name):
         rest[0] = ind + '· ' + rest[0].lstrip()
         return [ind + f'by_cases h{i} : q < {a + k}', ind + '· ' + ex] + rest
     chk_txt = '\n'.join(chk_lines(0, '    '))
-    body.append(f'''theorem {I}Cert_ok : {I}Cert.OK where
+    cb.append(f'''theorem {I}Cert_ok : {I}Cert.OK where
   chk q hq := by
     have hq' : q < {n} := by
       have : {I}Cert.L.table.length = {n} := {I}Logic_len
@@ -206,17 +233,20 @@ theorem {I}_halts_iff (P : Prop) (hrun : P → ∀ k, ∃ c, {I}Logic.conf k = s
   (ZC.halts_iff _).trans (Cert.halts_iff {I}Cert_ok P {I}Halt
     (fun p hp => List.all_eq_true.1 {I}HaltOK p hp) hrun hhalt)
 ''')
-    body.append(f'-- State numbers of `{I}Logic`, by their names in `cryptids/{golfsearch.SPECS[gs][0]}.py`.')
-    body.append(f'namespace Q{suf}\n' + ''.join(f'def «{q}» : Nat := {num[q]}\n' for q in qs) + f'end Q{suf}\n')
-    text = ('module\n\npublic import ZP.Cryptid.Bridge\n\n@[expose] public section\n\n'
-            f'/-! Generated by `formal/gen_cryptid.py {name}` from `cryptids/{golfsearch.SPECS[gs][0]}.py` and '
-            f'`machines/{out}.tbl`; do not edit. -/\n\nnamespace ZP\n\n' + '\n'.join(body) + '\nend ZP\n')
-    path = os.path.join(ROOT, 'formal', 'ZP', 'Cryptid', f'Logic{suf}.lean')
-    open(path, 'w').write(text)
-    print(path, n, 'logical states,', len(tab), 'table states,', len(hl), 'halts, max gadget',
-          max(max(map(int, x[1:-1].split(', '))) for x in glen))
+    write(f'Cert{suf}.lean', f'ZP.Cryptid.Logic{suf}\npublic import ZP.Cryptid.Bridge', name, out, cb)
+    print(name, len(tab), 'table states, max gadget', max(max(map(int, x[1:-1].split(', '))) for x in glen))
+
+
+def write(fname, imports, name, out, body):
+    src = f'`cryptids/{golfsearch.SPECS[CRYPTIDS[name][0]][0]}.py`' + (f' and `machines/{out}.tbl`' if out else '')
+    text = (f'module\n\npublic import {imports}\n\n@[expose] public section\n\n'
+            f'/-! Generated by `formal/gen_cryptid.py{" cert" if out else ""} {name}` from {src}; do not edit. -/'
+            '\n\nnamespace ZP\n\n' + '\n'.join(body) + '\nend ZP\n')
+    open(os.path.join(ROOT, 'formal', 'ZP', 'Cryptid', fname), 'w').write(text)
 
 
 if __name__ == '__main__':
-    for nm in (CRYPTIDS if sys.argv[1] == 'all' else sys.argv[1:]):
-        gen(nm)
+    args = sys.argv[1:]
+    cert = args[:1] == ['cert']
+    for nm in (CRYPTIDS if args[cert:] == ['all'] else args[cert:]):
+        (gen_cert if cert else gen_logic)(nm)
