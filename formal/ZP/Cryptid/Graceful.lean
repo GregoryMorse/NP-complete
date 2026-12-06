@@ -429,7 +429,7 @@ def pj (g : Gp) : Bool × Bool × Bool := (g.v, g.e, g.r)
 
 /-- At the next labeling, with the labels, indices and parent offsets of `rows`. -/
 def NLo (N : List Nat) (rows : List (List Gp)) (c : ZC) : Prop :=
-  ∃ T A f l C, W23 T ∧ c = NLc T N A (f, l) C ∧ (A ++ (f, l) :: C).map (fun x => x.2.map pj) = rows.map (·.map pj)
+  ∃ T A f l, W23 T ∧ c = NLc T N A (f, l) [] ∧ (A ++ [(f, l)]).map (fun x => x.2.map pj) = rows.map (·.map pj)
 
 theorem mk_pj (c : Nat) (l : List Gp) : (mk c l).map pj = l.map pj := by
   rw [mk, List.map_append, List.map_map]
@@ -556,7 +556,7 @@ theorem sweep (x : Bool) (w : Nat) (l0 l1 : List Gp) (R : List (List Gp))
       exact ⟨y, hy, (hok h0).trans hr'⟩
     · have h2 := colFail (colsum c rows) h0 (cv x :: List.replicate w 3) hN A' hA z.2
       rw [← hzt, hlast] at h2
-      refine ⟨_, ⟨Tenc (colsum c rows), A', z.1, z.2, [], w2_Tenc _, rfl, ?_⟩, h1.trans h2⟩
+      refine ⟨_, ⟨Tenc (colsum c rows), A', z.1, z.2, w2_Tenc _, rfl, ?_⟩, h1.trans h2⟩
       show (A' ++ [z]).map (fun x => x.2.map pj) = rows.map (·.map pj)
       rw [hlast, List.map_map]
       exact List.map_congr_left fun l _ => mk_pj (c + 1) l
@@ -2014,5 +2014,357 @@ theorem build (w : Nat) (hw : 1 ≤ w) :
   · unfold RWc
     rw [Nat.sub_self, List.replicate_zero, List.append_nil, mt_snoc]
     exact rwEnd _ (w + 1) (by simp)
+
+/-! ## Column counts, permutations, graceful labelings -/
+
+theorem countP_le_split (a : Nat) (l : List Nat) :
+    l.countP (fun x => decide (a ≤ x)) = l.countP (fun x => decide (a < x)) + l.count a := by
+  induction l with
+  | nil => rfl
+  | cons x l ih =>
+    rw [List.countP_cons, List.countP_cons, List.count_cons, ih]
+    by_cases h1 : a < x
+    · simp [h1, Nat.le_of_lt h1, show x ≠ a by omega]; omega
+    · by_cases h2 : x = a
+      · subst h2; simp <;> omega
+      · simp [h1, h2, show ¬ a ≤ x by omega]
+
+/-- Lists of values `≤ w`, of one length, with the same number of values above each `c < w`, are
+permutations of each other. -/
+theorem perm_of_countP (w : Nat) (l₁ l₂ : List Nat) (hlen : l₁.length = l₂.length)
+    (h₁ : ∀ x ∈ l₁, x ≤ w) (h₂ : ∀ x ∈ l₂, x ≤ w)
+    (h : ∀ c, c < w → l₁.countP (fun x => decide (c < x)) = l₂.countP (fun x => decide (c < x))) :
+    l₁.Perm l₂ := by
+  have hall : ∀ c, l₁.countP (fun x => decide (c < x)) = l₂.countP (fun x => decide (c < x)) := by
+    intro c
+    by_cases hc : c < w
+    · exact h c hc
+    · rw [List.countP_eq_zero.2 (fun x hx => by have := h₁ x hx; simp; omega),
+        List.countP_eq_zero.2 (fun x hx => by have := h₂ x hx; simp; omega)]
+  have hle : ∀ a (l : List Nat), l.countP (fun x => decide (a ≤ x)) =
+      if a = 0 then l.length else l.countP (fun x => decide (a - 1 < x)) := by
+    intro a l
+    split
+    · subst a; exact List.countP_eq_length.2 (fun x _ => by simp)
+    · exact List.countP_congr (fun x _ => by simp; omega)
+  refine List.perm_iff_count.2 fun a => ?_
+  have e₁ := countP_le_split a l₁
+  have e₂ := countP_le_split a l₂
+  rw [hle] at e₁ e₂
+  by_cases ha : a = 0
+  · rw [if_pos ha] at e₁ e₂; rw [hlen, hall] at e₁; omega
+  · rw [if_neg ha] at e₁ e₂; rw [hall, hall] at e₁; omega
+
+theorem countP_perm (l₁ l₂ : List Nat) (h : l₁.Perm l₂) (c : Nat) :
+    l₁.countP (fun x => decide (c < x)) = l₂.countP (fun x => decide (c < x)) := h.countP_eq _
+
+theorem dl_decide (P Q : Prop) [Decidable P] [Decidable Q] :
+    dl (decide P) (decide Q) = (if P then 1 else 0) - (if Q then 1 else 0) := by
+  by_cases hP : P <;> by_cases hQ : Q <;> simp [hP, hQ, dl]
+
+theorem sum_dl (c : Nat) (F : Fn) : ∀ l : List Nat,
+    (l.map fun j => dl (decide (c < F j)) (decide (c < j))).sum =
+      ((l.map F).countP (fun x => decide (c < x)) : Int) - (l.countP (fun x => decide (c < x)) : Int) := by
+  intro l
+  induction l with
+  | nil => simp
+  | cons x l ih =>
+    rw [List.map_cons, List.sum_cons, ih]
+    simp only [List.map_cons, List.countP_cons, dl_decide]
+    by_cases h1 : c < F x <;> by_cases h2 : c < x <;>
+      simp only [h1, h2, decide_true, decide_false, ite_true, ite_false, Bool.false_eq_true] <;> push_cast <;> omega
+
+theorem seg_range {α : Type} (F : Nat → α) : ∀ n, seg F 0 n = (List.range n).map F := by
+  intro n
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [seg_snoc, ih, List.range_succ, List.map_append]; simp
+
+/-- The column sums of rows with `d` counts `F j` and `e` counts `j`. -/
+theorem colsum_tg (w : Nat) (Vf F ρf : Fn) (μ : Nat) (c : Nat) (hc : c < w) :
+    colsum c (seg (fun j => tg μ (Vf j) (F j) j (ρf j) 0 w) 0 (w + 1)) =
+      (((List.range (w + 1)).map F).countP (fun x => decide (c < x)) : Int) -
+        ((List.range (w + 1)).countP (fun x => decide (c < x)) : Int) := by
+  rw [← sum_dl c F (List.range (w + 1)), colsum, seg_range, List.map_map]
+  congr 1
+  refine List.map_congr_left fun j _ => ?_
+  simp only [Function.comp]
+  have hl : c < (tg μ (Vf j) (F j) j (ρf j) 0 w).length := by simp [tg]; exact hc
+  rw [getD_lt _ c hl]
+  unfold tg at hl ⊢
+  rw [getElem_seg]
+  simp [grp]
+
+/-- All columns balanced iff the counts `F 0, …, F w` are `0, …, w` in some order. -/
+theorem cols_iff (w : Nat) (Vf F ρf : Fn) (μ : Nat) (hF : ∀ j, j ≤ w → F j ≤ w) :
+    (∀ c, c < w → colsum c (seg (fun j => tg μ (Vf j) (F j) j (ρf j) 0 w) 0 (w + 1)) = 0) ↔
+      ((List.range (w + 1)).map F).Perm (List.range (w + 1)) := by
+  constructor
+  · intro h
+    refine perm_of_countP w _ _ (by simp) (fun x hx => ?_) (fun x hx => ?_) (fun c hc => ?_)
+    · simp only [List.mem_map, List.mem_range] at hx
+      obtain ⟨j, hj, rfl⟩ := hx; exact hF j (by omega)
+    · simp only [List.mem_range] at hx; omega
+    · have := h c hc; rw [colsum_tg w Vf F ρf μ c hc] at this; omega
+  · intro h c hc
+    rw [colsum_tg w Vf F ρf μ c hc, countP_perm _ _ h c]
+    omega
+
+/-- A sublist argument: a duplicate-free list inside another one of the same length is a
+permutation of it. -/
+theorem nodup_perm : ∀ (l m : List Nat), l.Nodup → m.Nodup → (∀ x ∈ l, x ∈ m) → l.length = m.length → l.Perm m := by
+  intro l
+  induction l with
+  | nil => intro m _ _ _ h; rw [List.eq_nil_of_length_eq_zero h.symm]
+  | cons x l ih =>
+    intro m hl hm hsub hlen
+    have hx : x ∈ m := hsub x (by simp)
+    obtain ⟨hxl, hl'⟩ := List.nodup_cons.1 hl
+    have h1 := ih (m.erase x) hl' (hm.erase x) (fun y hy => (List.mem_erase_of_ne (by
+      intro e; subst e; exact hxl hy)).2 (hsub y (by simp [hy])))
+      (by rw [List.length_erase_of_mem hx]; simp at hlen; omega)
+    exact (h1.cons x).trans (List.perm_cons_erase hx).symm
+
+theorem nodup_map_range (n : Nat) (F : Fn) :
+    ((List.range n).map F).Nodup ↔ ∀ i j, i < j → j < n → F i ≠ F j := by
+  unfold List.Nodup
+  rw [List.pairwise_map, List.pairwise_iff_getElem]
+  constructor
+  · intro h i j hij hjn
+    have := h i j (by simp; omega) (by simp; omega) hij
+    simpa using this
+  · intro h i j hi hj hij
+    simp only [List.getElem_range]
+    exact h i j hij (by simpa using hj)
+
+theorem perm_range_iff (n : Nat) (F : Fn) :
+    ((List.range n).map F).Perm (List.range n) ↔ (∀ i, i < n → F i < n) ∧ ∀ i j, i < j → j < n → F i ≠ F j := by
+  constructor
+  · intro h
+    refine ⟨fun i hi => ?_, (nodup_map_range n F).1 (h.nodup_iff.2 List.nodup_range)⟩
+    have : F i ∈ (List.range n).map F := List.mem_map.2 ⟨i, List.mem_range.2 hi, rfl⟩
+    exact List.mem_range.1 (h.mem_iff.1 this)
+  · rintro ⟨h1, h2⟩
+    refine nodup_perm _ _ ((nodup_map_range n F).2 h2) List.nodup_range (fun x hx => ?_) (by simp)
+    simp only [List.mem_map, List.mem_range] at hx ⊢
+    obtain ⟨i, hi, rfl⟩ := hx; exact h1 i hi
+
+/-- The difference counts: `0` at the root, `|L i - L (i - r i)|` at vertex `i`. -/
+def Dg (w : Nat) (Vf ρf : Fn) : Fn := fun j => if j = 0 then 0 else ham w (Vf j) (Vf (j - ρf j))
+
+/-- The labeling `Vf` of the tree with parent offsets `ρf` passes both checks. -/
+def Good (w : Nat) (Vf ρf : Fn) : Prop :=
+  ((List.range (w + 1)).map Vf).Perm (List.range (w + 1)) ∧
+    ((List.range (w + 1)).map (Dg w Vf ρf)).Perm (List.range (w + 1))
+
+theorem good_iff (w : Nat) (Vf ρf : Fn) (hρ : ∀ j, 1 ≤ j → j ≤ w → 1 ≤ ρf j ∧ ρf j ≤ j) :
+    Good w Vf ρf ↔ ZC.IsGraceful (w + 1) (fun j => j - ρf j) Vf := by
+  unfold Good ZC.IsGraceful
+  rw [perm_range_iff, perm_range_iff]
+  constructor
+  · rintro ⟨⟨hv1, hv2⟩, -, hd2⟩
+    refine ⟨hv1, fun i j hi hj e => ?_, fun i j hi1 hi hj1 hj e => ?_⟩
+    · rcases Nat.lt_trichotomy i j with h | h | h
+      · exact absurd e (hv2 i j h hj)
+      · exact h
+      · exact absurd e.symm (hv2 j i h hi)
+    · have hvi := hv1 i hi; have hvi' := hv1 (i - ρf i) (by omega)
+      have hvj := hv1 j hj; have hvj' := hv1 (j - ρf j) (by omega)
+      have hD : ∀ k, 1 ≤ k → k ≤ w → Dg w Vf ρf k = max (Vf k) (Vf (k - ρf k)) - min (Vf k) (Vf (k - ρf k)) := by
+        intro k hk1 hk2
+        have := hv1 k (by omega); have := hv1 (k - ρf k) (by omega)
+        simp only [Dg, show k ≠ 0 by omega, ite_false, ham]; omega
+      rcases Nat.lt_trichotomy i j with h | h | h
+      · exact absurd (by rw [hD i hi1 (by omega), hD j hj1 (by omega)]; exact e) (hd2 i j h hj)
+      · exact h
+      · exact absurd (by rw [hD i hi1 (by omega), hD j hj1 (by omega)]; exact e.symm) (hd2 j i h hi)
+  · rintro ⟨hv1, hv2, hd⟩
+    have hD : ∀ k, 1 ≤ k → k ≤ w → Dg w Vf ρf k = max (Vf k) (Vf (k - ρf k)) - min (Vf k) (Vf (k - ρf k)) := by
+      intro k hk1 hk2
+      have := hv1 k (by omega); have := hv1 (k - ρf k) (by omega)
+      simp only [Dg, show k ≠ 0 by omega, ite_false, ham]; omega
+    refine ⟨⟨hv1, fun i j h hj e => absurd (hv2 i j (by omega) hj e) (by omega)⟩, ⟨fun i hi => ?_, fun i j h hj e => ?_⟩⟩
+    · rcases Nat.eq_zero_or_pos i with rfl | hi1
+      · simp [Dg]
+      · rw [hD i hi1 (by omega)]; have := hv1 i hi; have := hv1 (i - ρf i) (by omega); omega
+    · have hne : ∀ k, 1 ≤ k → k ≤ w → Vf k ≠ Vf (k - ρf k) := fun k hk1 hk2 e =>
+        absurd (hv2 k (k - ρf k) (by omega) (by omega) e) (by have := hρ k hk1 hk2; omega)
+      rcases Nat.eq_zero_or_pos i with rfl | hi1
+      · rw [show Dg w Vf ρf 0 = 0 by simp [Dg]] at e
+        rw [hD j (by omega) (by omega)] at e
+        have := hne j (by omega) (by omega); omega
+      · rw [hD i hi1 (by omega), hD j (by omega) (by omega)] at e
+        exact absurd (hd i j hi1 (by omega) (by omega) hj e) (by omega)
+
+/-! ## One candidate: both checks -/
+
+theorem map_seg {α β : Type} (F : Nat → α) (g : α → β) : ∀ n k, (seg F k n).map g = seg (fun j => g (F j)) k n := by
+  intro n
+  induction n with
+  | zero => intro k; rfl
+  | succ n ih => intro k; rw [seg_succ, seg_succ, List.map_cons, ih]
+
+theorem mk_zero (l : List Gp) : mk 0 l = l := by simp [mk]
+
+theorem RowP_pj {w V ε ρ : Nat} {l l' : List Gp} (h : l.map pj = l'.map pj) (hl : RowP w V ε ρ l) :
+    RowP w V ε ρ l' := by
+  have hlen : l.length = l'.length := by simpa using congrArg List.length h
+  refine ⟨hlen ▸ hl.1, fun i hi => ?_⟩
+  have := congrArg (fun m => m[i]?) h
+  simp only [List.getElem?_map, List.getElem?_eq_getElem hi, List.getElem?_eq_getElem (hlen ▸ hi : i < l.length),
+    Option.map_some, Option.some.injEq] at this
+  rw [← this]; exact hl.2 i _
+
+/-- A row of counts, as a list of groups. -/
+def tgRows (w : Nat) (Vf F ρf : Fn) : List (List Gp) := seg (fun j => tg 0 (Vf j) (F j) j (ρf j) 0 w) 0 (w + 1)
+
+theorem getElem_tgRows (w : Nat) (Vf F ρf : Fn) (j : Nat) (h : j < (tgRows w Vf F ρf).length) :
+    (tgRows w Vf F ρf)[j] = tg 0 (Vf j) (F j) j (ρf j) 0 w := by
+  have := getElem_seg (fun j => tg 0 (Vf j) (F j) j (ρf j) 0 w) (w + 1) 0 j h
+  simp only [Nat.zero_add] at this; exact this
+
+theorem getElem_tg (μ V δ ε ρ n i : Nat) (h : i < (tg μ V δ ε ρ 0 n).length) :
+    (tg μ V δ ε ρ 0 n)[i] = grp μ V δ ε ρ i := by
+  have := getElem_seg (grp μ V δ ε ρ) n 0 i h
+  simp only [Nat.zero_add] at this; exact this
+
+theorem RowP_tgRows (w : Nat) (Vf F ρf : Fn) (j : Nat) (h : j < (tgRows w Vf F ρf).length) :
+    RowP w (Vf j) j (ρf j) (tgRows w Vf F ρf)[j] := by
+  rw [getElem_tgRows]; exact RowP_tg 0 (Vf j) (F j) j (ρf j) w
+
+theorem Rep_of_pj (w : Nat) (Vf F ρf : Fn) (A : List Row)
+    (h : A.map (fun x => x.2.map pj) = (tgRows w Vf F ρf).map (·.map pj)) : Rep w Vf ρf A := by
+  have hlen : A.length = w + 1 := by simpa [tgRows] using congrArg List.length h
+  refine ⟨hlen, fun j hj => ?_⟩
+  have := congrArg (fun m => m[j]?) h
+  simp only [List.getElem?_map, List.getElem?_eq_getElem hj,
+    List.getElem?_eq_getElem (show j < (tgRows w Vf F ρf).length by simp [tgRows]; omega),
+    Option.map_some, Option.some.injEq] at this
+  exact RowP_pj this.symm (RowP_tgRows w Vf F ρf j _)
+
+theorem Rep_caG (w : Nat) (Vf ρf : Fn) (rows : List Row) (h : Rep w Vf ρf rows) :
+    rows.map (fun x => x.2.map caG') = tgRows w Vf Vf ρf := by
+  refine List.ext_getElem (by simp [tgRows, h.1]) fun j h1 h2 => ?_
+  have hr := h.2 j (by simpa using h1)
+  simp only [List.getElem_map]
+  rw [getElem_tgRows]
+  refine List.ext_getElem (by simp [hr.1, tg]) fun i i1 i2 => ?_
+  rw [getElem_tg]
+  simp only [List.getElem_map]
+  have hp := hr.2 i (by simpa using i1)
+  simp only [pj, Prod.mk.injEq] at hp
+  simp [caG', grp, hp.1, hp.2.1, hp.2.2]
+
+theorem tgRows_clG (w : Nat) (Vf F ρf : Fn) (j : Nat) :
+    (tg 0 (Vf j) (F j) j (ρf j) 0 w).map clG' = tg 0 (Vf j) 0 j (ρf j) 0 w := by
+  unfold tg; rw [map_seg]; exact seg_congr _ _ _ _ fun i _ _ => by simp [clG', grp]
+
+/-- At a candidate: `CA` next, any mode. -/
+def CAc (w : Nat) (x : Bool) (rows : List Row) : ZC :=
+  hdR QGraceful.«CAn» [1] (cv x :: (List.replicate w 3 ++ mt rows))
+
+theorem candStep (w : Nat) (hw : 1 ≤ w) (Vf ρf : Fn) (hV : ∀ k, k ≤ w → Vf k ≤ w)
+    (hρ : ∀ j, 1 ≤ j → j ≤ w → 1 ≤ ρf j ∧ ρf j ≤ j) (rows : List Row) (hR : Rep w Vf ρf rows) (x : Bool) :
+    (Good w Vf ρf → ∃ A f l, A.length = w ∧ Rep w (fun _ => 0) ρf (A ++ [(f, l)]) ∧
+      LL.Reach (CAc w x rows) (TIc (List.replicate (w + 1) 3) A (f, l) [])) ∧
+    (¬ Good w Vf ρf → ∃ T y A f l, W23 T ∧ A.length = w ∧ Rep w Vf ρf (A ++ [(f, l)]) ∧
+      LL.Reach (CAc w x rows) (NLc T (cv y :: List.replicate w 3) A (f, l) [])) := by
+  have hne : rows ≠ [] := by intro h; have := hR.1; simp [h] at this
+  obtain ⟨B, z, hBz⟩ : ∃ B z, rows = B ++ [z] :=
+    ⟨rows.dropLast, rows.getLast hne, (List.dropLast_concat_getLast hne).symm⟩
+  -- the candidate, then the labels' sweep
+  have hca : LL.Reach (CAc w x rows) (SC 0 (cv false :: List.replicate w 3) (swRows 0 (tgRows w Vf Vf ρf))) := by
+    have := caPhase x w B z.1 z.2
+    rw [← hBz] at this
+    unfold CAc SC
+    have e : rows.map caR = swRows 0 (tgRows w Vf Vf ρf) := by
+      rw [← Rep_caG w Vf ρf rows hR, swRows, List.map_map]; simp [caR, mk_zero]
+    rw [← e]; simpa [Tenc] using this
+  obtain ⟨l0, l1, R', hls⟩ : ∃ l0 l1 R', tgRows w Vf Vf ρf = l0 :: l1 :: R' :=
+    ⟨_, _, _, by unfold tgRows; rw [show w + 1 = (w - 1) + 1 + 1 by omega, seg_succ, seg_succ]⟩
+  have hr : ∀ F : Fn, ∀ l ∈ tgRows w Vf F ρf, l.length = w ∧ ∀ g ∈ l, g.m = false := by
+    intro F l hl
+    obtain ⟨j, -, -, rfl⟩ := mem_seg _ _ _ _ hl
+    refine ⟨by simp [tg], fun g hg => ?_⟩
+    obtain ⟨i, -, -, rfl⟩ := mem_seg _ _ _ _ hg
+    simp [grp]
+  have hsw0 := sweep false w l0 l1 R' (hls ▸ hr Vf) w 0 (by omega)
+  rw [← hls] at hsw0
+  have hVperm := cols_iff w Vf Vf ρf 0 hV
+  have hNL : ∀ (F : Fn) (y : Bool) (c : ZC), NLo (cv y :: List.replicate w 3) (tgRows w Vf F ρf) c →
+      LL.Reach (CAc w x rows) c → ∃ T y A f l, W23 T ∧ A.length = w ∧ Rep w Vf ρf (A ++ [(f, l)]) ∧
+        LL.Reach (CAc w x rows) (NLc T (cv y :: List.replicate w 3) A (f, l) []) := by
+    rintro F y c ⟨T, A, f, l, hT, rfl, hpj⟩ hreach
+    have hRep := Rep_of_pj w Vf F ρf _ hpj
+    exact ⟨T, y, A, f, l, hT, by have := hRep.1; simp at this; omega, hRep, hreach⟩
+  by_cases h0' : ¬ ((List.range (w + 1)).map Vf).Perm (List.range (w + 1))
+  · have h0 := h0'
+    refine ⟨fun hg => absurd hg.1 h0, fun _ => ?_⟩
+    have : ∃ c', 0 ≤ c' ∧ c' < w ∧ colsum c' (tgRows w Vf Vf ρf) ≠ 0 := by
+      refine Classical.byContradiction fun hc => h0 (hVperm.1 fun c hc' => ?_)
+      exact Classical.byContradiction fun hne => hc ⟨c, Nat.zero_le _, hc', hne⟩
+    obtain ⟨y, hy, hreach⟩ := hsw0.2 this
+    exact hNL Vf false y hy (hca.trans hreach)
+  -- the labels pass: clear, the differences, the differences' sweep
+  have h0 := Classical.not_not.1 h0'
+  have h1 := hca.trans (hsw0.1 fun c _ hc => hVperm.2 h0 c hc)
+  have h2 := clPhase w l0 l1 R'
+  obtain ⟨D, hD⟩ : ∃ D, D = Dg w Vf ρf := ⟨_, rfl⟩
+  have hDw : ∀ j, j ≤ w → D j ≤ w := by
+    intro j _; rw [hD]; unfold Dg ham; split <;> omega
+  have hseg : tgRows w Vf Vf ρf = seg (fun j => tg 0 (Vf j) (Vf j) j (ρf j) 0 w) 0 (w + 1) := rfl
+  rw [hseg, show w + 1 = (w - 1) + 1 + 1 by omega, seg_succ, seg_succ] at hls
+  obtain ⟨rfl, rfl, rfl⟩ : _ ∧ _ ∧ _ := by
+    simp only [List.cons.injEq] at hls; exact ⟨hls.1.symm, hls.2.1.symm, hls.2.2.symm⟩
+  have h3 := dlLoop w Vf D ρf hρ (fun j h1 h2 => by rw [hD]; simp [Dg, show j ≠ 0 by omega]) (w - 1) 1
+    (by omega) (Nat.le_refl _)
+  have h4 : LL.Reach (CAc w x rows)
+      (hdR QGraceful.«SWn» [1] (List.replicate (w + 1) 3 ++ mt (seg (abR Vf D ρf w) 0 (w + 1)))) := by
+    refine (h1.trans h2).trans (LTM.Reach.trans ?_ h3)
+    unfold DLc
+    rw [map_seg, tgRows_clG, tgRows_clG]
+    have hD0 : D 0 = 0 := by rw [hD]; simp [Dg]
+    have e4 : seg (fun j => (false, (tg 0 (Vf j) (Vf j) j (ρf j) 0 w).map clG')) (0 + 1 + 1) (w - 1) =
+        seg (abR Vf (fun _ => 0) ρf w) (1 + 1) (w - 1) := seg_congr _ _ _ _ fun j _ _ => by
+      rw [tgRows_clG]; rfl
+    simp only [Nat.zero_add] at e4
+    simp only [Nat.zero_add, e4, seg_succ, seg_zero, mt_cons, mt_nil, abR, hD0, List.append_nil, cv_f,
+      List.append_assoc, List.cons_append, List.nil_append]
+    exact LTM.Reach.refl LL _
+  have e5 : seg (abR Vf D ρf w) 0 (w + 1) = swRows 0 (tgRows w Vf D ρf) := by
+    unfold tgRows swRows; rw [map_seg]; exact seg_congr _ _ _ _ fun j _ _ => by simp [abR, mk_zero]
+  rw [e5, show List.replicate (w + 1) 3 = cv true :: List.replicate w 3 from rfl] at h4
+  change LL.Reach (CAc w x rows) (SC 0 (cv true :: List.replicate w 3) (swRows 0 (tgRows w Vf D ρf))) at h4
+  obtain ⟨m0, m1, M', hms⟩ : ∃ m0 m1 M', tgRows w Vf D ρf = m0 :: m1 :: M' :=
+    ⟨_, _, _, by unfold tgRows; rw [show w + 1 = (w - 1) + 1 + 1 by omega, seg_succ, seg_succ]⟩
+  have hsw1 := sweep true w m0 m1 M' (hms ▸ hr D) w 0 (by omega)
+  rw [← hms] at hsw1
+  have hDperm := cols_iff w Vf D ρf 0 hDw
+  have hgood : Good w Vf ρf ↔ ((List.range (w + 1)).map D).Perm (List.range (w + 1)) := by
+    rw [hD]; exact ⟨fun h => h.2, fun h => ⟨h0, h⟩⟩
+  by_cases h5 : ((List.range (w + 1)).map D).Perm (List.range (w + 1))
+  · refine ⟨fun _ => ?_, fun hg => absurd (hgood.2 h5) hg⟩
+    have h6 := h4.trans (hsw1.1 fun c _ hc => hDperm.2 h5 c hc)
+    obtain ⟨A, z, hAz, h7⟩ := grPhase w m0 m1 M'
+    refine ⟨A, z.1, z.2, ?_, ?_, h6.trans h7⟩
+    · have := congrArg List.length hAz
+      have h8 := congrArg List.length hms
+      simp [tgRows] at this h8; omega
+    · have hRep : Rep w Vf ρf ((tgRows w Vf D ρf).map fun l => (false, l)) :=
+        Rep_of_pj w Vf D ρf _ (by rw [List.map_map]; rfl)
+      rw [show ((z.1, z.2) : Row) = z from rfl, hAz]
+      refine ⟨by simpa [hms] using hRep.1, fun j hj => ?_⟩
+      have := hRep.2 j (by simpa [hms] using hj)
+      simp only [List.getElem_map, hms] at this ⊢
+      cases j with
+      | zero => exact (RowP_pj (mk_pj w m0).symm this).zv
+      | succ j => simp only [List.getElem_cons_succ, List.getElem_map] at this ⊢
+                  exact (RowP_pj (mk_pj w _).symm this).zv
+  · refine ⟨fun hg => absurd (hgood.1 hg) h5, fun _ => ?_⟩
+    have : ∃ c', 0 ≤ c' ∧ c' < w ∧ colsum c' (tgRows w Vf D ρf) ≠ 0 := by
+      refine Classical.byContradiction fun hc => h5 (hDperm.1 fun c hc' => ?_)
+      exact Classical.byContradiction fun hne => hc ⟨c, Nat.zero_le _, hc', hne⟩
+    obtain ⟨y, hy, hreach⟩ := hsw1.2 this
+    exact hNL D true y hy (h4.trans hreach)
 
 end ZP.GT
