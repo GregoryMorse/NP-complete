@@ -1,8 +1,8 @@
 {
  "name": "hadamard_native",
- "states": 170,
+ "states": 167,
  "start": 0,
- "sha256": "ec7eff6d9d45153393c8197fefea975bebfec9d7eeca47a2944f33baeffe5df0",
+ "sha256": "838fb68b083923312f811b12c2afc8090f936d9b2a4550700926d193b26a4a34",
  "reference": "cryptids/test_hadamard.py (passed)",
  "design": "cryptids/hadamard.py",
  "format": "states '_'-separated; state = 'w0M0n0,w1M1n1'; '---' halt/undefined; start = 0",
@@ -173,10 +173,30 @@
   "q163",
   "q164",
   "q165",
-  "q166",
-  "q167",
-  "q168",
-  "q169"
+  "q166"
  ],
- "property": "halts iff some order 4k has no Hadamard matrix (Hadamard conjecture false)"
+ "property": "halts iff some order 4k has no Hadamard matrix (Hadamard conjecture false)",
+ "sides": {
+  "ADV": 0,
+  "ADf": 1,
+  "BA": 1,
+  "BA2": 1,
+  "CBm00": 0,
+  "CHK": 0,
+  "CLv": 0,
+  "CPY": 1,
+  "CPm": 1,
+  "INCD": 1,
+  "INCv": 0,
+  "R1": 1,
+  "R1a": 1,
+  "RWa": 1,
+  "SF4": 0,
+  "TN": 1,
+  "TN3": 1,
+  "TP": 1,
+  "TP3": 0,
+  "UMf": 1,
+  "UMm": 1
+ }
 }
