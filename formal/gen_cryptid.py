@@ -35,6 +35,7 @@ CRYPTIDS = {
     'beal': ('beal', 'beal', 'Beal'),
     'hadamard': ('hadamard', 'hadamard', 'Hadamard'),
     'graceful': ('graceful', 'graceful', 'Graceful'),
+    'singmaster': ('singmaster', 'singmaster', 'Singmaster'),
 }
 
 
@@ -137,8 +138,12 @@ def gen_logic(name):
     g, halts, qs, num, rows, hl = logical(name)
     n = len(qs)
     body = chunked(f'{I}LogicRows', '(List Nat)', ['[' + ', '.join(map(str, r)) + ']' for r in rows])
-    body.append(f'/-- `cryptids/{golfsearch.SPECS[gs][0]}.py` ({n} states; no beep state). -/')
-    body.append(f'def {I}Logic : LTM := ⟨{I}LogicRows, {n}⟩\n')
+    if getattr(g, 'beep', None):
+        body.append(f'/-- `cryptids/{golfsearch.SPECS[gs][0]}.py` ({n} states; beep state `{g.beep}`). -/')
+        body.append(f'def {I}Logic : LTM := ⟨{I}LogicRows, {num[g.beep]}⟩\n')
+    else:
+        body.append(f'/-- `cryptids/{golfsearch.SPECS[gs][0]}.py` ({n} states; no beep state). -/')
+        body.append(f'def {I}Logic : LTM := ⟨{I}LogicRows, {n}⟩\n')
     body.append('/-- The specified halts `(state, symbol)`. -/')
     body.append(f'def {I}Halt : List (Nat × Nat) :=\n  [' + ', '.join(f'({a}, {b})' for a, b in hl) + ']\n')
     body.append(f'-- State numbers of `{I}Logic`, by their names in `cryptids/{golfsearch.SPECS[gs][0]}.py`.')

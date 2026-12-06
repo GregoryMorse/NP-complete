@@ -69,6 +69,7 @@ CTABLES = {
     'beal_native': ('bealMachine', 'Beal'),
     'graceful_native': ('gracefulMachine', 'Graceful'),
     'gilbreath_native': ('gilbreathMachine', 'Gilbreath'),
+    'singmaster_native': ('singmasterMachine', 'Singmaster'),
 }
 
 

@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Generate formal/ZP/Cryptid/SingmasterSeg.lean: the segment lemmas of the Singmaster logical machine
+(`singmasterLogic`, formal/ZP/Cryptid/LogicSingmaster.lean); ZP/Cryptid/Singmaster.lean puts them
+together.  Tape `1^R M  M  row_0 M  row_1 M ..` (`cryptids/singmaster.py`): the record `R` (used units
+`0` during a compare), then the rows of Pascal's triangle, an entry `1^e M` each, every row ended by
+an extra `M` (an empty entry)."""
+import segkit as K
+from segkit import cnt, wrd
+
+K.init('Singmaster', 'singmaster')
+
+X, R = wrd('X', 'S0123'), wrd('R', 'S0123')
+Y, D = wrd('Y', 'S13'), wrd('D', 'S13')
+Z = wrd('Z', 'S23')
+U = wrd('U', 'S123')
+c, i, j, k, u, v = (cnt(x) for x in 'cijkuv')
+S = K.S
+
+
+def gen():
+    S('init', 'From the blank tape: `R = 1` and row 0.', [], 'I0', '', '', False, 'BL1', '1 M M 1 M M', '', True)
+    # ---- the next row ------------------------------------------------------------------------------
+    S('bl1', 'Off the row end.', [X], 'BL1', 'X M M', '', True, 'BLs', 'X M', 'M', True)
+    S('blsEnt', 'Back over an entry.', [X, c, R], 'BLs', 'X M 1 c>1 M', 'R', True, 'BLs', 'X M', '1 c>1 M R', True)
+    S('blsEnd', 'At the start of the last row.', [X, R], 'BLs', 'X M M', 'R', True, 'NX', 'X M M', 'R', False)
+    S('cpFirst', 'Copy 1: the first unit.', [X, c, Y, k],
+      'NX', 'X', '1 c>1 M Y k>1', False, 'CX', 'X 0', 'c>1 M Y k>1 1', False)
+    S('cpUnit', 'Copy 1: a further unit.', [X, c, Y, k],
+      'CX', 'X', '1 c>1 M Y k>1', False, 'CX', 'X 0', 'c>1 M Y k>1 1', False)
+    S('cpClose', 'Copy 1 done: the new entry closed.', [X, j, Y, k],
+      'CX', 'X M 0 j>0', 'M Y k>1', False, 'CY', 'X M', '0 j>0 M Y k>1 M', False)
+    S('cyUnit', 'Copy 2: a unit.', [X, j, c, Y, k],
+      'CY', 'X j>B', '0 0 c>0 M Y k>1', False, 'CY', 'X j>B B', '0 c>0 M Y k>1 1', False)
+    S('cyLast', 'Copy 2: the last unit.', [X, Y, k],
+      'CY', 'X', '0 M Y k>1', False, 'NX', 'X B M', 'Y k>1 1', False)
+    S('rowEnd', 'The row end: the new row closed, the last old entry restored.', [X, c, Y, k],
+      'NX', 'X M B c>B M', 'M Y k>1', False, 'RS1', 'X M', '1 c>1 M M Y k>1 M M', True)
+    S('rsEnt', 'An old entry restored.', [X, c, R], 'RS1', 'X M B c>B M', 'R', True, 'RS1', 'X M', '1 c>1 M R', True)
+    S('rsEnd', 'The old row restored.', [X, R], 'RS1', 'X 1 M M', 'R', True, 'CC0', 'X 1', 'M M R', False)
+    # ---- a = C(a, a - 1) copied past a blank ----------------------------------------------------------
+    S('ccWalk', 'To the last unit of `a`.', [X, Y, c],
+      'CC0', 'X', 'Y 1 c>1 M 1 M M', False, 'RQ2', 'X Y 1 c>1', 'M 1 M M', True)
+    S('rqFirst', 'The first unit of `a` copied.', [X, c],
+      'RQ2', 'X c>1 1', 'M 1 M M', True, 'RQ2', 'X c>1', '0 M 1 M M B 1', True)
+    S('rqStep', 'A unit of `a` copied.', [X, c, j],
+      'RQ2', 'X c>1 1', '0 j>0 M 1 M M B 1 j>1', True, 'RQ2', 'X c>1', '0 0 j>0 M 1 M M B 1 1 j>1', True)
+    S('rqEnd', '`a` copied: to the first entry.', [c, Y, j],
+      'RQ2', 'c>1 M Y M', '0 j>0 M 1 M M B 1 j>1', True, 'NXE', 'c>1 M', 'Y M 1 j>1 M 1 M M B 1 j>1 M', False)
+    # ---- every entry against the copy -----------------------------------------------------------------
+    S('nxeM', 'An empty entry (a row end).', [X, R], 'NXE', 'X', 'M R', False, 'NXE', 'X M', 'R', False)
+    S('cmFirst', 'A unit of the entry against one of the copy.', [X, c, Y, i, k],
+      'NXE', 'X', '1 c>1 M Y B i>1 1 k>0 M', False, 'E1', 'X 0', 'c>1 M Y B i>1 0 k>0 M', False)
+    S('cmStep', 'A unit of the entry against one of the copy.', [X, c, Y, i, k],
+      'E1', 'X', '1 c>1 M Y B i>1 1 k>0 M', False, 'E1', 'X 0', 'c>1 M Y B i>1 0 k>0 M', False)
+    S('cmLess', 'The entry is less than `a`: both restored.', [X, j, Y, i],
+      'E1', 'X M 0 j>0', 'M Y B i>1 1 0 j>0 M', False, 'NXE', 'X M 1 j>1 M', 'Y B i>1 1 1 j>1 M', False)
+    S('cmMore', 'The entry is more than `a`: both restored.', [X, k, c, Y, j],
+      'E1', 'X M 0 k>0', '1 c>1 M Y B 0 j>0 M', False, 'NXE', 'X M 1 k>1 1 c>1 M', 'Y B 1 j>1 M', False)
+    S('cmEq', 'The entry is `a`: the copy restored, to the record.', [U, j, Y],
+      'E1', 'U 0 j>0', 'M Y B 0 j>0 M', False, 'RR', '', 'U 0 j>0 M Y B 1 j>1 M', False)
+    S('rrUse', 'A unit of the record used.', [u, R], 'RR', '', 'u>0 1 R', False, 'RB', 'u>0 0', 'R', False)
+    S('rrGrow', 'No unit left: the record grows, the beep.', [u, R],
+      'RR', '', '0 u>0 M R', False, 'BEEP', '0', '0 u>0 M R', False)
+    S('rbWalk', 'Back to the entry, restored.', [X, Z, D, j, R],
+      'RB', 'X', 'Z M M D 0 j>0 M R', False, 'NXE', 'X Z M M D 1 j>1 M', 'R', False)
+    # ---- the value done -------------------------------------------------------------------------------
+    S('dn', 'The copy erased, the record restored: the next row.', [u, v, Y, j],
+      'NXE', 'u>0 v>1 M Y M', 'B 1 j>1 M', False, 'BL1', 'u>1 v>1 M Y M', '', True)
+
+
+HEAD = """module
+
+public import ZP.Cryptid.SegBase
+public import ZP.Cryptid.LogicSingmaster
+
+@[expose] public section
+
+/-! Generated by `formal/scripts/gen_singmaster.py`; do not edit. The segments of the Singmaster
+logical machine `singmasterLogic` (`ZP/Cryptid/Singmaster.lean` puts them together). -/
+
+namespace ZP.SM
+
+open ZP.Cry
+
+abbrev LL : LTM := singmasterLogic
+
+"""
+
+if __name__ == '__main__':
+    gen()
+    K.write('SingmasterSeg.lean', HEAD, 'ZP.SM')

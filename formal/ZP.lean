@@ -83,6 +83,10 @@ public import ZP.Cryptid.LogicGilbreath
 public import ZP.Cryptid.CertGilbreath
 public import ZP.Cryptid.GilbreathSeg
 public import ZP.Cryptid.Gilbreath
+public import ZP.Cryptid.LogicSingmaster
+public import ZP.Cryptid.CertSingmaster
+public import ZP.Cryptid.SingmasterSeg
+public import ZP.Cryptid.Singmaster
 public import ZP.Count
 public import ZP.PairBPP
 public import ZP.PairPP

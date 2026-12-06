@@ -124,6 +124,16 @@ def diffRow (l : List Nat) : Nat → List Nat
 Row `k` of the primes below `n` is the start of row `k` of all the primes. -/
 def Gilbreath : Prop :=
   ∀ n k, 1 ≤ k → k < (primesBelow n).length → (diffRow (primesBelow n) k).head? = some 1
+/-- The binomial coefficient `C(n, k)`, by Pascal's rule (core Lean has no `Nat.choose`). -/
+def choose : Nat → Nat → Nat
+  | _, 0 => 1
+  | 0, _ + 1 => 0
+  | n + 1, k + 1 => choose n k + choose n (k + 1)
+/-- Singmaster's conjecture: the number of times a value `a ≥ 2` occurs in Pascal's triangle is
+bounded. Some `B` bounds every list of distinct positions `(n, k)`, `k ≤ n`, that hold `a`. -/
+def Singmaster : Prop :=
+  ∃ B, ∀ a, 2 ≤ a → ∀ S : List (Nat × Nat), S.Nodup →
+    (∀ p ∈ S, p.2 ≤ p.1 ∧ choose p.1 p.2 = a) → S.length ≤ B
 def mersenneMachineRows0 : List (Nat × Nat) := [(8,35),(30,8),(23,15),(19,16),(24,20),(26,4),(29,26),(11,30),(0,39),(41,49),(77,0),(73,49),(53,50),(60,54),(61,67),(59,62),(71,68),(48,72),(77,74),(8,82),(88,82),(35,88)]
 /-- `machines/mersenne_native.txt` (22 states, beep state 10, SHA-256 of the
 standard text 27d040128694474b8138c9e973889d9ca69db40fdd3b90ea355d699cd0c9d0af). Row q is (code on 0, code on 1). -/
@@ -271,4 +281,17 @@ def gilbreathMachineTable : List (Nat × Nat) :=
   gilbreathMachineRows5
 /-- gilbreath_native as a machine (its beep field is unused). -/
 def gilbreathMachine : TM := ⟨gilbreathMachineTable, 182⟩
+def singmasterMachineRows0 : List (Nat × Nat) := [(232,52),(235,240),(243,248),(25,252),(255,260),(263,268),(244,272),(0,388),(273,280),(41,11),(442,290),(485,282),(51,152),(61,286),(291,364),(40,110),(341,294),(364,298),(301,229),(305,136),(311,40),(319,315),(259,272),(93,46),(323,328),(331,104),(335,340),(65,340),(345,342),(351,364),(355,148),(357,88)]
+def singmasterMachineRows1 : List (Nat × Nat) := [(63,366),(365,372),(365,376),(378,148),(351,124),(147,40),(383,340),(227,388),(389,396),(397,402),(291,228),(405,410),(413,422),(51,418),(125,428),(194,430),(194,434),(437,442),(445,438),(451,456),(73,460),(463,336),(77,468),(159,380),(43,172),(92,274),(402,8),(7,8),(470,12),(11,12),(15,16),(474,20)]
+def singmasterMachineRows2 : List (Nat × Nat) := [(84,20),(27,24),(23,24),(251,28),(33,34),(107,230),(3,54),(45,54),(53,60),(69,66),(177,70),(479,74),(483,78),(72,8),(91,87),(430,93),(103,46),(490,490),(37,104),(215,216),(112,207),(113,114),(427,114),(132,156),(88,124),(492,126),(120,60),(137,138),(136,136),(378,130),(224,142),(87,156)]
+def singmasterMachineRows3 : List (Nat × Nat) := [(159,160),(161,162),(83,474),(165,126),(165,166),(173,178),(173,174),(383,178),(181,182),(479,484),(187,159),(189,190),(193,364),(201,202),(197,198),(151,202),(211,208),(207,208),(211,212),(219,216),(219,220),(390,174),(182,390),(135,224),(111,23),(97,98),(31,486)]
+/-- `machines/singmaster_native.txt` (123 states, beep state 7, SHA-256 of the
+standard text a6aa2b3c006ec5be61c7aafa5c7db869e6437c498d4cd1523fa87058042b3882). Row q is (code on 0, code on 1). -/
+def singmasterMachineTable : List (Nat × Nat) :=
+  singmasterMachineRows0 ++
+  singmasterMachineRows1 ++
+  singmasterMachineRows2 ++
+  singmasterMachineRows3
+/-- singmaster_native as a machine with its designated beep state. -/
+def singmasterMachine : TM := ⟨singmasterMachineTable, 7⟩
 end ZC

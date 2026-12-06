@@ -75,8 +75,12 @@ comparator-checked theorem in its own Challenge, `ChallengeCryptids.lean` (the m
      column of the difference rows, is rebuilt one `|A - B|` at a time, and `gilbreath_iff` reduces
      the conjecture to the last entry being `1` for every prime `p ≥ 3`).
      196 took about 1300 lines in all.
-3. **Singmaster** (BBB, compiled): `MacroSimB` for a compiled machine via `ZP/GenStep.lean`'s
-   `quasihalts_iff_of_macroSimB`, one round per `a`.
+3. **Singmaster** (BBB, compiled) **is done** (`ZP/Cryptid/Singmaster.lean` on the segments from
+   `scripts/gen_singmaster.py`): one round per value `a + 1` builds row `a + 1` and compares every
+   token with a copy of `a + 1`; a round can beep several times, so its runs are `BR` (steps
+   through the beep state, beeping iff) and `macroSim_of_BR` gives the `LMacroSimB`. The record
+   ends at `max R (cnt (a + 1))`, and `bound_iff`/`quasi_iff` turn "finitely many beeping rounds"
+   into a bound on the multiplicities.
 4. **abc** (BBBB): define `Pseudoquasihalts` (beep counts between consecutive boops take some value
    infinitely often) in `ZP/Cryptid/Defs.lean`, then prove it the same way as Singmaster.
 
@@ -94,4 +98,5 @@ comparator-checked theorem in its own Challenge, `ChallengeCryptids.lean` (the m
 - [x] Beal
 - [x] graceful tree
 - [x] Gilbreath
-- [ ] Singmaster, abc
+- [x] Singmaster
+- [ ] abc
