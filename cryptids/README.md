@@ -43,6 +43,8 @@ protected sink state so two states merge only if they halt on exactly the same i
 |---|---|---|---|---|---|
 | perfect cuboid | BB | no perfect cuboid exists | 66 | 111 | `cuboid.py`, `test_cuboid.py`, `machines/perfectcuboid_native.*` |
 | Gilbreath | BB | every difference row of the primes starts with 1 | 114 | 194 | `gilbreath.py`, `test_gilbreath.py`, `machines/gilbreath_native.*` |
+| abc (flagship) | BBBB | the abc conjecture | 196 | 547 | `abcrad.py`, `test_abcrad.py`, `machines/abc_native.*` |
+| Mersenne primes | BBB | infinitely many Mersenne primes | (direct 2-symbol) | 22 | `mersenne.py`, `test_mersenne.py`, `machines/mersenne_native.*` |
 
 **Perfect cuboid** (`cuboid.py`). Halts iff some positive a, b, c make a²+b², a²+c², b²+c² and
 a²+b²+c² all perfect squares. It walks every composition a+b+c = N (N = 3, 4, …), each step a
@@ -64,4 +66,33 @@ generator never reaches it. Tests: the array equals the reference diagonal at ea
 30 checks (primes to 127), the gap never closes, and an `expect=2` control halts at the first
 check both logically and after compile + golf.
 
-Next: the abc flagship (BBBB), then the remaining BB/BBB cryptids.
+**abc** (`abcrad.py`, BBBB). For every coprime a + b = c (all compositions of c = 2, 3, …,
+coprimality by subtractive Euclid on copies) with r = rad(abc) < c, it outputs n₀ + 1 — that many
+beeps, then a boop — where n₀ is the least n with cⁿ > rⁿ⁺¹. If abc fails, some n has infinitely
+many triples with cⁿ > rⁿ⁺¹, all with n₀ ≤ n, so some value recurs forever (pseudoquasihalts); if
+abc holds, a value m + 1 needs cᵐ > rᵐ⁺¹, which only finitely many triples satisfy. ("For each n,
+finitely many triples with cⁿ > rⁿ⁺¹" is the standard equivalent of the ∀n ∃K form cⁿ ≤ K·rⁿ⁺¹.)
+The radical needs no factor list: x = abc is reduced in place by `while d² | x: x := x/d`
+(one pass divides by d while a second hole counts the quotient mod d) until d > x. The power
+loop keeps `c r [gap] L R` with L = cⁿ, R = rⁿ⁺¹ and a single shared multiplier: the operand is
+marked by one 0 cursor in c or r, and the product of it with the first block after the gap is
+appended at the end while that block is erased, so the shape is preserved and the cursor's block
+tells the two multiplications apart. Tests: the (a, b, c, rad) reaching the c > r check match the
+reference for the first 22 coprime triples; the power loop beeps n₀ + 1 times from constructed
+tapes; the oracle variant (cⁿ > rⁿ, `machine(oracle=True)`) outputs 1 exactly at (1, 8, 9) and
+(8, 1, 9), logically and after compile + golf. The committed 547-state table was run in C to its
+first two outputs: 6 at (1, 8, 9) (9⁵ > 6⁶) after 4.18·10¹⁰ steps, and 6 again at (8, 1, 9).
+`abcconj.py` is an earlier stack-language program for the literal ∀n ∃K form (one counter Kₙ per
+n on a FIFO queue); it is verified logically but compiles far larger (996 states), so it is
+not exported.
+
+**Mersenne primes** (`mersenne.py`, BBB). Designed directly in 2 symbols, like the
+[twin-prime beeper](../twin/): the same `D 0 R` trial-division walk, a check for d | m only, and a
+rebuild that doubles the block of m + 1 ones (erase the leftmost one, append two beyond a
+separator) so the candidates are 3, 7, 15, 31, … = 2ⁿ − 1. 22 states; the test checks the beeps at
+3, 7, 31, 127 and that the committed files are the design.
+
+`ustack.py` (+ `test_ustack.py`) compiles a small unary stack language (named slots, a FIFO queue,
+beep/boop) to logical machines; it is the quick route for arithmetic programs, at a large size cost.
+
+Next: the remaining BB/BBB cryptids.
