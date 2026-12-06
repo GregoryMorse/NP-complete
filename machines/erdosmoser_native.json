@@ -1,8 +1,8 @@
 {
  "name": "erdosmoser_native",
- "states": 131,
+ "states": 126,
  "start": 0,
- "sha256": "33ee07ebe431ab03ef4de089a0cc347aad2f3dea4a6cf687a84f75a363b27abd",
+ "sha256": "3a1ca2baa5d53087d298a1ac4be015bc8bc7403c8891525973c6109349d69404",
  "reference": "cryptids/test_erdosmoser.py (passed)",
  "design": "cryptids/erdosmoser.py",
  "format": "states '_'-separated; state = 'w0M0n0,w1M1n1'; '---' halt/undefined; start = 0",
@@ -132,12 +132,7 @@
   "q122",
   "q123",
   "q124",
-  "q125",
-  "q126",
-  "q127",
-  "q128",
-  "q129",
-  "q130"
+  "q125"
  ],
  "property": "halts iff 1^k+...+(m-1)^k = m^k for some m, k >= 2 (Erd\u0151s\u2013Moser false)"
 }
