@@ -1,8 +1,8 @@
 {
  "name": "erdosstraus_native",
- "states": 187,
+ "states": 184,
  "start": 0,
- "sha256": "2bc58e53d3adfb34092411fdb15333cc7e54945fa9669e960da58a7a0d7c7a9a",
+ "sha256": "29562a78e19211ce3c2e4aa6ea4567839deed99a8830eeb8c0918a23b1b986a2",
  "reference": "cryptids/test_erdosstraus.py (passed)",
  "design": "cryptids/erdosstraus.py",
  "format": "states '_'-separated; state = 'w0M0n0,w1M1n1'; '---' halt/undefined; start = 0",
@@ -190,10 +190,29 @@
   "q180",
   "q181",
   "q182",
-  "q183",
-  "q184",
-  "q185",
-  "q186"
+  "q183"
  ],
- "property": "halts iff some n >= 2 has no x, y, z with 4/n = 1/x + 1/y + 1/z (Erd\u0151s\u2013Straus false)"
+ "property": "halts iff some n >= 2 has no x, y, z with 4/n = 1/x + 1/y + 1/z (Erd\u0151s\u2013Straus false)",
+ "sides": {
+  "C0": 1,
+  "C2": 0,
+  "C5": 1,
+  "C6": 0,
+  "E1": 0,
+  "E2": 0,
+  "E5": 0,
+  "H4": 0,
+  "H7": 0,
+  "J7": 1,
+  "T6": 0,
+  "TR": 1,
+  "W0": 1,
+  "XN3": 0,
+  "XN5b": 1,
+  "XW": 0,
+  "Y0": 0,
+  "Y3": 1,
+  "Z0": 0,
+  "Z1": 1
+ }
 }
