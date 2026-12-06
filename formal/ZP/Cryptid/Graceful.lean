@@ -1558,4 +1558,461 @@ theorem caPhase (x : Bool) (w : Nat) (A : List Row) (f : Bool) (l : List Gp) :
   simp only [List.append_assoc, List.cons_append, List.nil_append, List.append_nil, cv_f] at *
   exact h1.trans (h2.trans (h3.trans (h4.trans h5)))
 
+/-! ## The next tree -/
+
+/-- At row `x`'s flag for the next tree; no tally. -/
+def TIc (N : List Nat) (A : List Row) (x : Row) (C : List Row) : ZC :=
+  hdR QGraceful.«TIf» (1 :: (N ++ mt A ++ [1])) (cv x.1 :: (gs x.2 ++ mt C))
+
+/-- A group with `r := 0`. -/
+def rz (g : Gp) : Gp := ⟨g.m, g.v, g.d, g.e, false⟩
+
+/-- Passing the first `ρ` groups (`e = r = 1`). -/
+theorem tiPass (w V ε ρ : Nat) (l : List Gp) (hl : RowP w V ε ρ l) (hρ : ρ ≤ ε) (L R : List Nat)
+    (hL : W0123 L) (hR : W0123 R) :
+    LL.Reach (hdR QGraceful.«TIm» L (gs (l.take ρ) ++ R)) (hdR QGraceful.«TIm» (L ++ gs (l.take ρ)) R) :=
+  takePass QGraceful.«TIm» (fun g => g.e = true ∧ g.r = true) (fun g hg L R hL hR => by
+      obtain ⟨m, v, d, e, r⟩ := g; obtain ⟨he, hr⟩ := hg; simp only at he hr; subst he; subst hr
+      exact tiSkip m v d L R hL hR)
+    l ρ (fun i h hi => by
+      show (l[i]).e = true ∧ (l[i]).r = true
+      rw [hl.e i h, hl.r i h]; simp; omega) L R hL hR
+
+/-- `r` one more (`r < e`): the next candidate. -/
+theorem tiRowInc (w V ε ρ : Nat) (f : Bool) (l : List Gp) (hl : RowP w V ε ρ l) (hρ : ρ < ε) (hεw : ε ≤ w)
+    (Y R : List Nat) (hY : W123 Y) (hR : W0123 R) :
+    ∃ l', RowP w V ε (ρ + 1) l' ∧
+      LL.Reach (hdR QGraceful.«TIf» (1 :: Y) (cv f :: (gs l ++ R)))
+        (hdR QGraceful.«CAn» [1] (Y ++ cv f :: (gs l' ++ R))) := by
+  have hρl : ρ < l.length := by rw [hl.1]; omega
+  obtain ⟨g, hg⟩ : ∃ g, g = l[ρ] := ⟨_, rfl⟩
+  have he : g.e = true := by rw [hg, hl.e ρ hρl]; simp [hρ]
+  have hr : g.r = false := by rw [hg, hl.r ρ hρl]; simp
+  refine ⟨l.set ρ ⟨g.m, g.v, g.d, g.e, true⟩, ⟨by simp [hl.1], fun i hi => ?_⟩, ?_⟩
+  · rw [List.getElem_set]
+    by_cases hiρ : ρ = i
+    · subst hiρ
+      rw [if_pos rfl]
+      simp only [pj, hg, hl.v ρ hρl, hl.e ρ hρl, Nat.lt_add_one, decide_true]
+    · rw [if_neg hiρ, hl.2 i (by simpa using hi)]
+      simp only [Prod.mk.injEq, true_and]
+      by_cases h : i < ρ
+      · simp [h, show i < ρ + 1 by omega]
+      · simp [h, show ¬ i < ρ + 1 by omega]
+  · rw [List.set_eq_take_append_cons_drop, if_pos hρl]
+    obtain ⟨P, hP⟩ : ∃ P, P = l.take ρ := ⟨_, rfl⟩
+    obtain ⟨Q, hQ⟩ : ∃ Q, Q = l.drop (ρ + 1) := ⟨_, rfl⟩
+    have hsp : l = P ++ g :: Q := by rw [hP, hQ, hg]; exact split_at l ρ hρl
+    have h2 := tiPass w V ε ρ l hl (by omega) (1 :: Y ++ [cv f]) (ge g ++ gs Q ++ R) (by simp [hY.w0]) (by simp [hR])
+    rw [← hP] at h2
+    rw [← hP, ← hQ, hsp]
+    have h1 := tiF f (1 :: Y) (gs (P ++ g :: Q) ++ R) (by simp [hY.w0]) (by simp [hR])
+    have h3 := tiInc g.m g.v g.d [] (Y ++ cv f :: gs P) (gs Q ++ R) (by simp) (by simp [hY]) (by simp [hR])
+    obtain ⟨m, v, d, e, r⟩ := g
+    simp only at he hr; subst he; subst hr
+    simp only [ge, gs_append, gs_cons, cv_t, cv_f, List.append_assoc, List.cons_append, List.nil_append,
+      List.length_nil, List.replicate_zero] at h1 h2 h3 ⊢
+    exact h1.trans (h2.trans h3)
+
+/-- `r = e`: to the reset of the row. -/
+theorem tiToTR (w V ε : Nat) (f : Bool) (l : List Gp) (hl : RowP w V ε ε l) (hεw : ε ≤ w) (L : List Nat)
+    (C : List Row) (hL : W0123 L) :
+    LL.Reach (hdR QGraceful.«TIf» (L ++ [1]) (cv f :: (gs l ++ mt C)))
+      (hdR QGraceful.«TRf» (L ++ [1]) (cv f :: (gs l ++ mt C))) := by
+  have h1 := tiF f (L ++ [1]) (gs l ++ mt C) (by simp [hL]) (by simp)
+  refine h1.trans ?_
+  rcases Nat.lt_or_ge ε w with hlt | hge
+  · have hεl : ε < l.length := by rw [hl.1]; exact hlt
+    obtain ⟨P, hP⟩ : ∃ P, P = l.take ε := ⟨_, rfl⟩
+    obtain ⟨Q, hQ⟩ : ∃ Q, Q = l.drop (ε + 1) := ⟨_, rfl⟩
+    obtain ⟨g, hg⟩ : ∃ g, g = l[ε] := ⟨_, rfl⟩
+    have he : g.e = false := by rw [hg, hl.e ε hεl]; simp
+    have hr : g.r = false := by rw [hg, hl.r ε hεl]; simp
+    have hsp : l = P ++ g :: Q := by rw [hP, hQ, hg]; exact split_at l ε hεl
+    have h2 := tiPass w V ε ε l hl (Nat.le_refl _) (L ++ [1] ++ [cv f]) (ge g ++ gs Q ++ mt C) (by simp [hL])
+      (by simp)
+    rw [← hP] at h2
+    rw [hsp]
+    have h3 := tiOv g.m g.v g.d L (cv f :: gs P) (gs Q ++ mt C) hL (by simp) (by simp)
+    obtain ⟨m, v, d, e, r⟩ := g
+    simp only at he hr; subst he; subst hr
+    simp only [ge, gs_append, gs_cons, cv_f, List.append_assoc, List.cons_append, List.nil_append] at h2 h3 ⊢
+    exact h2.trans h3
+  · obtain rfl : ε = w := by omega
+    have h2 := tiPass ε V ε ε l hl (Nat.le_refl _) (L ++ [1] ++ [cv f]) (mt C) (by simp [hL]) (by simp)
+    rw [List.take_of_length_le (by simp [hl.1])] at h2
+    refine h2.trans ?_
+    cases C with
+    | nil =>
+      have := tiFullB L (cv f :: gs l) hL (by simp)
+      simpa using this
+    | cons x C =>
+      have := tiFullM L (cv f :: gs l) (cv x.1 :: (gs x.2 ++ mt C)) hL (by simp) (by simp)
+      simpa using this
+
+/-- A row `i ≥ 1` reset to `r = 1`: the carry into the row above. -/
+theorem trRow (w V ε : Nat) (hw : 1 ≤ w) (hε : 1 ≤ ε) (f f2 : Bool) (l l2 : List Gp) (hl : RowP w V ε ε l)
+    (N : List Nat) (A C : List Row) (hN : W23 N) (hεw : ε ≤ w) :
+    ∃ l', RowP w V ε 1 l' ∧ LL.Reach (TIc N (A ++ [(f2, l2)]) (f, l) C) (TIc N A (f2, l2) ((f, l') :: C)) := by
+  obtain ⟨g, lt, rfl⟩ : ∃ g lt, l = g :: lt := by
+    cases l with
+    | nil => have := hl.1; simp at this; omega
+    | cons g lt => exact ⟨g, lt, rfl⟩
+  have he : g.e = true := by have := hl.e 0 (by simp); simp at this; simp [this]; omega
+  refine ⟨⟨g.m, g.v, g.d, g.e, true⟩ :: lt.map rz, ⟨by simpa using hl.1, fun i hi => ?_⟩, ?_⟩
+  · cases i with
+    | zero => simp only [List.getElem_cons_zero, pj, Nat.zero_lt_one, decide_true]
+              have := hl.2 0 (by simp); simp only [List.getElem_cons_zero, pj, Prod.mk.injEq] at this
+              simp [this.1, this.2.1]
+    | succ i =>
+      have := hl.2 (i + 1) (by simpa using hi)
+      simp only [List.getElem_cons_succ, List.getElem_map, pj, rz, Prod.mk.injEq] at this ⊢
+      simp [this.1, this.2.1]
+  · unfold TIc
+    have h1 := tiToTR w V ε f (g :: lt) hl hεw (1 :: (N ++ mt (A ++ [(f2, l2)]))) C (by simp [hN.w.w0])
+    have h2 := trF f (1 :: (N ++ mt (A ++ [(f2, l2)])) ++ [1]) (gs (g :: lt) ++ mt C) (by simp [hN.w.w0]) (by simp)
+    obtain ⟨m, v, d, e, r⟩ := g
+    simp only at he; subst he
+    have h3 := tr0 m v d r (1 :: (N ++ mt (A ++ [(f2, l2)])) ++ [1] ++ [cv f]) (gs lt ++ mt C)
+      (by simp [hN.w.w0]) (by simp)
+    have h4 := gpass QGraceful.«TRm» (fun _ => True) rz (fun g _ L R hL hR => by
+        obtain ⟨m, v, d, e, r⟩ := g; exact trG m v d e r L R hL hR) lt (fun _ _ => trivial)
+      (1 :: (N ++ mt (A ++ [(f2, l2)])) ++ [1] ++ [cv f] ++ [cv m, cv v, cv d, 3, 3]) (mt C)
+      (by simp [hN.w.w0]) (by simp)
+    have h5 : LL.Reach (hdR QGraceful.«TRm» (1 :: (N ++ mt A) ++ 1 :: ((cv f2 :: gs l2) ++
+        1 :: (cv f :: gs (⟨m, v, d, true, true⟩ :: lt.map rz)))) (mt C))
+        (hdR QGraceful.«TIf» (1 :: (N ++ mt A) ++ [1]) ((cv f2 :: gs l2) ++ 1 ::
+          (cv f :: gs (⟨m, v, d, true, true⟩ :: lt.map rz) ++ mt C))) := by
+      cases C with
+      | nil =>
+        have := trEndB (1 :: (N ++ mt A)) (cv f2 :: gs l2) (cv f :: gs (⟨m, v, d, true, true⟩ :: lt.map rz))
+          (by simp [hN.w.w0]) (by simp) (by simp)
+        simpa using this
+      | cons x C =>
+        have := trEndM (1 :: (N ++ mt A)) (cv f2 :: gs l2) (cv f :: gs (⟨m, v, d, true, true⟩ :: lt.map rz))
+          (cv x.1 :: (gs x.2 ++ mt C)) (by simp [hN.w.w0]) (by simp) (by simp) (by simp)
+        simpa using this
+    simp only [mt_append, mt_cons, mt_nil, gs_cons, ge, cv_t, List.append_assoc,
+      List.cons_append, List.nil_append, List.append_nil] at h1 h2 h3 h4 h5 ⊢
+    exact h1.trans (h2.trans (h3.trans (h4.trans h5)))
+
+/-- Row 0 reached: every tree done, `n + 1`. -/
+theorem trSUrow (w V : Nat) (hw : 1 ≤ w) (f : Bool) (l : List Gp) (hl : RowP w V 0 0 l) (C : List Row) :
+    LL.Reach (TIc (List.replicate (w + 1) 3) [] (f, l) C)
+      (hdR QGraceful.«BA» (1 :: List.replicate (w + 1) 3 ++ [3]) []) := by
+  unfold TIc
+  have h1 := tiToTR w V 0 f l hl (by omega) (1 :: (List.replicate (w + 1) 3 ++ mt [])) C (by simp)
+  have h2 := trF f (1 :: (List.replicate (w + 1) 3 ++ mt []) ++ [1]) (gs l ++ mt C) (by simp) (by simp)
+  obtain ⟨g, lt, rfl⟩ : ∃ g lt, l = g :: lt := by
+    cases l with
+    | nil => have := hl.1; simp at this; omega
+    | cons g lt => exact ⟨g, lt, rfl⟩
+  have he : g.e = false := by have := hl.e 0 (by simp); simpa using this
+  obtain ⟨m, v, d, e, r⟩ := g
+  simp only at he; subst he
+  have h3 := trSU f m v d (cv r :: (gs lt ++ mt C)) (w + 1) (by simp)
+  simp only [mt_nil, gs_cons, ge, cv_f, List.append_assoc, List.cons_append, List.nil_append,
+    List.append_nil] at h1 h2 h3 ⊢
+  exact h1.trans (h2.trans h3)
+
+theorem tiRowAt (w j : Nat) (ρf : Fn) (A : List Row) (f : Bool) (l : List Gp) (C : List Row)
+    (hA : A.length = j) (hR : Rep w (fun _ => 0) (fun k => if k ≤ j then ρf k else 1) (A ++ (f, l) :: C)) :
+    RowP w 0 j (ρf j) l := by
+  have := Rep_row w _ _ A C (f, l) hR
+  simpa [hA] using this
+
+/-- The next tree, carried from row `j` up (the rows below `j` reset to `r = 1`). -/
+theorem tiRun (w : Nat) (hw : 1 ≤ w) (ρf : Fn) (hρ : ∀ k, k ≤ w → ρf k ≤ k) :
+    ∀ j, j ≤ w → ∀ A f l C, A.length = j →
+      Rep w (fun _ => 0) (fun k => if k ≤ j then ρf k else 1) (A ++ (f, l) :: C) →
+      (∀ k, j < k → k ≤ w → ρf k = k) →
+      (∀ g, osucc (fun k => k) (fun _ => 1) ρf j = some g →
+        ∃ rows, Rep w (fun _ => 0) g rows ∧
+          LL.Reach (TIc (List.replicate (w + 1) 3) A (f, l) C)
+            (hdR QGraceful.«CAn» [1] (List.replicate (w + 1) 3 ++ mt rows))) ∧
+      (osucc (fun k => k) (fun _ => 1) ρf j = none →
+        LL.Reach (TIc (List.replicate (w + 1) 3) A (f, l) C)
+          (hdR QGraceful.«BA» (1 :: List.replicate (w + 1) 3 ++ [3]) [])) := by
+  intro j
+  induction j with
+  | zero =>
+    intro _ A f l C hA hR _
+    have h0 : ρf 0 = 0 := by have := hρ 0 (by omega); omega
+    refine ⟨fun g hg => by simp [osucc, h0] at hg, fun _ => ?_⟩
+    obtain rfl : A = [] := List.eq_nil_of_length_eq_zero hA
+    have hl := tiRowAt w 0 ρf [] f l C rfl hR
+    rw [h0] at hl
+    exact trSUrow w 0 hw f l hl C
+  | succ j ih =>
+    intro hj A f l C hA hR hfull
+    have hl := tiRowAt w (j + 1) ρf A f l C hA hR
+    by_cases hlt : ρf (j + 1) < j + 1
+    · refine ⟨fun g hg => ?_, fun hg => by simp [osucc, hlt] at hg⟩
+      simp only [osucc, if_pos hlt, Option.some.injEq] at hg; subst hg
+      obtain ⟨l', hl', hr⟩ := tiRowInc w 0 (j + 1) (ρf (j + 1)) f l hl hlt hj
+        (List.replicate (w + 1) 3 ++ mt A ++ [1]) (mt C) (by simp) (by simp)
+      refine ⟨A ++ (f, l') :: C, ?_, by unfold TIc; simpa using hr⟩
+      refine ⟨by simpa using hR.1, fun k hk => ?_⟩
+      by_cases hkA : k = A.length
+      · subst hkA; rw [getElem_at]; simpa [hA, bump] using hl'
+      · rw [← getElem_mid A C (f, l) (f, l') k (by simpa using hk) hk hkA]
+        have := hR.2 k (by simpa using hk)
+        rw [hA] at hkA
+        by_cases h1 : k < j + 1
+        · simpa [bump, h1, show k ≤ j + 1 by omega] using this
+        · simpa [bump, h1, hkA, show ¬ k ≤ j + 1 by omega] using this
+    · have hV : ρf (j + 1) = j + 1 := by have := hρ (j + 1) hj; omega
+      rw [hV] at hl
+      have hne : A ≠ [] := by intro h; subst h; simp at hA
+      obtain ⟨A', x, rfl⟩ : ∃ A' x, A = A' ++ [x] :=
+        ⟨A.dropLast, A.getLast hne, (List.dropLast_concat_getLast hne).symm⟩
+      obtain ⟨f2, l2⟩ := x
+      have hA' : A'.length = j := by simp at hA; omega
+      obtain ⟨l', hl', h1⟩ := trRow w 0 (j + 1) hw (by omega) f f2 l l2 hl (List.replicate (w + 1) 3) A' C
+        (by simp) hj
+      have hR' : Rep w (fun _ => 0) (fun k => if k ≤ j then ρf k else 1) (A' ++ (f2, l2) :: (f, l') :: C) := by
+        have : Rep w (fun _ => 0) (fun k => if k ≤ j then ρf k else 1) ((A' ++ [(f2, l2)]) ++ (f, l') :: C) := by
+          refine ⟨by simpa using hR.1, fun k hk => ?_⟩
+          by_cases hkA : k = (A' ++ [(f2, l2)]).length
+          · subst hkA; rw [getElem_at]; simpa [hA', show ¬ j + 1 ≤ j by omega] using hl'
+          · rw [← getElem_mid (A' ++ [(f2, l2)]) C (f, l) (f, l') k (by simpa using hk) hk hkA]
+            have := hR.2 k (by simpa using hk)
+            simp only [List.length_append, List.length_singleton, hA'] at hkA
+            by_cases h1 : k ≤ j
+            · simpa [h1, show k ≤ j + 1 by omega] using this
+            · simpa [h1, show ¬ k ≤ j + 1 by omega] using this
+        simpa using this
+      have hos : osucc (fun k => k) (fun _ => 1) ρf (j + 1) = osucc (fun k => k) (fun _ => 1) ρf j := by
+        simp [osucc, hlt]
+      obtain ⟨ih1, ih2⟩ := ih (by omega) A' f2 l2 ((f, l') :: C) hA' hR' (fun k hk1 hk2 => by
+        rcases Nat.eq_or_lt_of_le hk1 with rfl | h
+        · exact hV
+        · exact hfull k h hk2)
+      rw [hos]
+      exact ⟨fun g hg => by obtain ⟨rows, hr, h2⟩ := ih1 g hg; exact ⟨rows, hr, h1.trans h2⟩,
+        fun hg => h1.trans (ih2 hg)⟩
+
+/-- A graceful labeling found: every `v := 0`, to the last row for the next tree. -/
+theorem grPhase (w : Nat) (l0 l1 : List Gp) (R : List (List Gp)) :
+    ∃ A z, A ++ [z] = ((true, mk w l0) :: (l1 :: R).map fun l => (false, mk w l)).map
+        (fun x => (x.1, x.2.map zv)) ∧
+      LL.Reach (DNc true w l0 (l1 :: R)) (TIc (List.replicate (w + 1) 3) A z []) := by
+  obtain ⟨rows, hrows⟩ : ∃ rows, rows = (true, mk w l0) :: (l1 :: R).map fun l => (false, mk w l) := ⟨_, rfl⟩
+  have hne : rows ≠ [] := by rw [hrows]; simp
+  obtain ⟨B, z, hBz⟩ : ∃ B z, rows = B ++ [z] := ⟨rows.dropLast, rows.getLast hne,
+    (List.dropLast_concat_getLast hne).symm⟩
+  refine ⟨B.map fun x => (x.1, x.2.map zv), (z.1, z.2.map zv), by rw [← hrows, hBz]; simp, ?_⟩
+  unfold DNc qDN TIc
+  simp only [ite_true]
+  rw [← hrows, hBz, mt_snoc]
+  have h1 := grN [1, 3] (rl B ++ cv z.1 :: gs z.2) w (by simp) (by simp)
+  have h2 := rpass QGraceful.«GRf» QGraceful.«GRm» (fun _ => True) zv id
+    (fun f L R hL hR => grF f L R hL hR)
+    (fun g _ L R hL hR => by obtain ⟨m, v, d, e, r⟩ := g; exact grG m v d e r L R hL hR)
+    (fun L R hL hR => grM L R hL hR) B (fun _ _ _ _ => trivial) ([1, 3] ++ (List.replicate w 3 ++ [1]))
+    (cv z.1 :: gs z.2) (by simp) (by simp)
+  have h3 := grF z.1 ([1, 3] ++ (List.replicate w 3 ++ [1]) ++ rl (B.map fun x => (id x.1, x.2.map zv)))
+    (gs z.2) (by simp) (by simp)
+  have h4 := gpass QGraceful.«GRm» (fun _ => True) zv
+    (fun g _ L R hL hR => by obtain ⟨m, v, d, e, r⟩ := g; exact grG m v d e r L R hL hR) z.2
+    (fun _ _ => trivial) ([1, 3] ++ (List.replicate w 3 ++ [1]) ++ rl (B.map fun x => (id x.1, x.2.map zv)) ++
+      [cv z.1]) [] (by simp) (by simp)
+  have h5 := grEnd (1 :: 3 :: (List.replicate w 3 ++ mt (B.map fun x => (x.1, x.2.map zv))))
+    (cv z.1 :: gs (z.2.map zv)) (by simp) (by simp)
+  have e := mt_rl (B.map fun x => (x.1, x.2.map zv)) (cv z.1 :: gs (z.2.map zv))
+  simp only [id, List.replicate_succ, List.append_assoc, List.cons_append, List.nil_append, List.append_nil,
+    mt_nil] at h1 h2 h3 h4 h5 e ⊢
+  rw [e] at h5
+  exact h1.trans (h2.trans (h3.trans (h4.trans h5)))
+
+/-! ## Building the rows of a new `n` -/
+
+theorem tg_congr (μ V δ ε ρ μ' V' δ' ε' ρ' k n : Nat)
+    (h : ∀ j, k ≤ j → j < k + n → grp μ V δ ε ρ j = grp μ' V' δ' ε' ρ' j) :
+    tg μ V δ ε ρ k n = tg μ' V' δ' ε' ρ' k n := seg_congr _ _ n k h
+
+theorem gs_zero : ∀ n k, gs (tg 0 0 0 0 0 k n) = List.replicate (5 * n) 2 := by
+  intro n
+  induction n with
+  | zero => intro k; rfl
+  | succ n ih =>
+    intro k
+    unfold tg at ih ⊢
+    rw [seg_succ, gs_cons, ih, show 5 * (n + 1) = 5 + 5 * n by omega, rep_add]
+    simp [ge, grp]
+
+theorem b1Loop : ∀ b a z, LL.Reach (hdR QGraceful.«B1n» [1] (List.replicate a 2 ++ List.replicate b 3 ++
+    1 :: 2 :: List.replicate z 2))
+    (hdR QGraceful.«B1n» [1] (List.replicate (a + b) 2 ++ 1 :: 2 :: List.replicate (z + 5 * b) 2)) := by
+  intro b
+  induction b with
+  | zero => intro a z; simpa using LTM.Reach.refl LL _
+  | succ b ih =>
+    intro a z
+    have h1 := b1Step a b z
+    have h2 := ih (a + 1) (z + 5)
+    rw [show a + 1 + b = a + (b + 1) by omega, show z + 5 + 5 * b = z + 5 * (b + 1) by omega] at h2
+    refine LTM.Reach.trans ?_ h2
+    rw [List.replicate_succ, rep_add z 5]
+    simpa [List.replicate_succ] using h1
+
+/-- An old row (copied from, every group marked) and the last row built, `j`. -/
+def bOld (w j : Nat) : Row := (false, tg w 0 0 j (min j 1) 0 w)
+def bNew (w j : Nat) : Row := (false, tg 0 0 0 j (min j 1) 0 w)
+
+/-- Rows `0, …, i` built. -/
+def RWc (w i : Nat) : ZC :=
+  hdR QGraceful.«RWn» [1] (List.replicate (i + 1) 2 ++ List.replicate (w - i) 3 ++
+    mt (seg (bOld w) 0 i ++ [bNew w i]))
+
+theorem buildRow0 (w : Nat) (hw : 1 ≤ w) :
+    LL.Reach (hdR QGraceful.«BA» (1 :: List.replicate (w + 1) 3) []) (RWc w 0) := by
+  obtain ⟨b, rfl⟩ : ∃ b, w = b + 1 := ⟨w - 1, by omega⟩
+  have h1 := ba b
+  have h2 := b1Loop b 2 5
+  have h3 := b1End (b + 1) (5 + 5 * b)
+  unfold RWc bNew
+  simp only [seg_zero, List.nil_append, mt_cons, mt_nil, cv_f, List.append_nil]
+  rw [show min 0 1 = 0 from rfl, gs_zero, show 5 * (b + 1) = 5 + 5 * b by omega]
+  rw [show 2 + b = b + 1 + 1 by omega] at h2
+  simp only [List.replicate_succ, List.replicate, List.append_assoc, List.cons_append, List.nil_append,
+    Nat.sub_zero, Nat.zero_add] at h1 h2 h3 ⊢
+  exact h1.trans (h2.trans h3)
+
+/-- Copying the source row's first `c` groups onto the new row (its `e`, the rest `0`). -/
+theorem cpLoop (w i ρ : Nat) (L0 : List Nat) (hL0 : W0123 L0) :
+    ∀ c, c ≤ w → LL.Reach (hdR QGraceful.«CPf» (L0 ++ [1]) (cv false :: (gs (tg 0 0 0 i ρ 0 w) ++ [1, 2])))
+      (hdR QGraceful.«CPf» (L0 ++ [1]) (cv false :: (gs (tg c 0 0 i ρ 0 w) ++ 1 :: 2 :: gs (tg 0 0 0 i 0 0 c)))) := by
+  intro c
+  induction c with
+  | zero => intro _; simpa [tg] using LTM.Reach.refl LL _
+  | succ c ih =>
+    intro hc
+    refine (ih (by omega)).trans ?_
+    rw [tg_at c 0 0 i ρ w c (by omega), tg_mark c 0 0 i ρ w c (by omega) rfl]
+    obtain ⟨P, hP⟩ : ∃ P, P = tg c 0 0 i ρ 0 c := ⟨_, rfl⟩
+    obtain ⟨Q, hQ⟩ : ∃ Q, Q = tg c 0 0 i ρ (c + 1) (w - c - 1) := ⟨_, rfl⟩
+    have hPm : ∀ g ∈ P, g.m = true := hP ▸ tg_marked c _ _ _ _ c (Nat.le_refl _)
+    rw [← hP, ← hQ]
+    have hN : tg 0 0 0 i 0 0 (c + 1) = tg 0 0 0 i 0 0 c ++ [grp 0 0 0 i 0 c] := by unfold tg; rw [seg_snoc, Nat.zero_add]
+    rw [hN]
+    have h1 := cpFlag false (L0 ++ [1]) (gs (P ++ grp c 0 0 i ρ c :: Q) ++ 1 :: 2 :: gs (tg 0 0 0 i 0 0 c))
+      (by simp [hL0]) (by simp)
+    have h2 := mpass QGraceful.«CPm» cpSkip P hPm (L0 ++ [1] ++ [cv false])
+      (ge (grp c 0 0 i ρ c) ++ gs Q ++ 1 :: 2 :: gs (tg 0 0 0 i 0 0 c)) (by simp [hL0]) (by simp)
+    have h3 := cpCopy false false (decide (c < i)) (decide (c < ρ)) L0 (cv false :: gs P) (gs Q)
+      (2 :: gs (tg 0 0 0 i 0 0 c)) hL0 (by simp) (by simp) (by simp)
+    simp only [gs_append, gs_cons, gs_nil, ge, grp, Nat.lt_irrefl, decide_false, Nat.lt_add_one, decide_true,
+      Nat.not_lt_zero, cv_f, cv_t, List.append_assoc, List.cons_append, List.nil_append, List.append_nil]
+      at h1 h2 h3 ⊢
+    exact h1.trans (h2.trans h3)
+
+/-- The new row's `e` one more and `r = 1`. -/
+theorem feRow (w i : Nat) (hi : i < w) (Y : List Nat) (hY : W123 Y) :
+    LL.Reach (hdR QGraceful.«FE» (1 :: Y) (2 :: gs (tg 0 0 0 i 0 0 w)))
+      (hdR QGraceful.«RWn» [1] (Y ++ 2 :: gs (tg 0 0 0 (i + 1) 1 0 w))) := by
+  rcases Nat.eq_zero_or_pos i with rfl | hi1
+  · rw [tg_at 0 0 0 0 0 w 0 hi, tg_at 0 0 0 1 1 w 0 hi,
+      tg_congr 0 0 0 1 1 0 0 0 0 0 1 (w - 0 - 1) (fun j h1 _ => by simp [grp]; omega)]
+    have := fe0 Y (gs (tg 0 0 0 0 0 1 (w - 0 - 1))) hY (by simp)
+    simpa [tg, grp, ge] using this
+  · have e1 : tg 0 0 0 i 0 0 w = grp 0 0 0 i 0 0 :: (tg 0 0 0 i 0 1 (i - 1) ++ grp 0 0 0 i 0 i ::
+        tg 0 0 0 i 0 (i + 1) (w - i - 1)) := by
+      obtain ⟨m, rfl⟩ : ∃ m, w = 1 + (i - 1) + (m + 1) := ⟨w - i - 1, by omega⟩
+      unfold tg
+      rw [seg_add, seg_add, seg_succ, seg_succ, seg_zero]
+      simp only [Nat.zero_add, List.cons_append, List.nil_append]
+      rw [show 1 + (i - 1) = i by omega, show i + (m + 1) - i - 1 = m by omega]
+    have e2 : tg 0 0 0 (i + 1) 1 0 w = grp 0 0 0 (i + 1) 1 0 :: (tg 0 0 0 i 0 1 (i - 1) ++
+        grp 0 0 0 (i + 1) 1 i :: tg 0 0 0 i 0 (i + 1) (w - i - 1)) := by
+      rw [← tg_congr 0 0 0 (i + 1) 1 0 0 0 i 0 1 (i - 1) (fun j h1 h2 => by simp [grp]; omega),
+        ← tg_congr 0 0 0 (i + 1) 1 0 0 0 i 0 (i + 1) (w - i - 1) (fun j h1 h2 => by simp [grp]; omega)]
+      obtain ⟨m, rfl⟩ : ∃ m, w = 1 + (i - 1) + (m + 1) := ⟨w - i - 1, by omega⟩
+      unfold tg
+      rw [seg_add, seg_add, seg_succ, seg_succ, seg_zero]
+      simp only [Nat.zero_add, List.cons_append, List.nil_append]
+      rw [show 1 + (i - 1) = i by omega, show i + (m + 1) - i - 1 = m by omega]
+    rw [e1, e2]
+    have hmid : ∀ g ∈ tg 0 0 0 i 0 1 (i - 1), g = ⟨false, false, false, true, false⟩ := by
+      intro g hg; obtain ⟨j, h1, h2, rfl⟩ := mem_seg _ _ _ _ hg; simp [grp]; omega
+    have h1 := fe1 (1 :: Y) (gs (tg 0 0 0 i 0 1 (i - 1) ++ grp 0 0 0 i 0 i :: tg 0 0 0 i 0 (i + 1) (w - i - 1)))
+      (by simp [hY.w0]) (by simp)
+    have h2 := gpass QGraceful.«FEm» (fun g => g = ⟨false, false, false, true, false⟩) id (fun g hg L R hL hR => by
+        subst hg; exact feSkip L R hL hR) _ hmid (1 :: Y ++ [2, 2, 2, 2, 3, 3])
+      (gs (grp 0 0 0 i 0 i :: tg 0 0 0 i 0 (i + 1) (w - i - 1))) (by simp [hY.w0]) (by simp)
+    have h3 := feEnd (Y ++ [2, 2, 2, 2, 3, 3] ++ gs (tg 0 0 0 i 0 1 (i - 1)))
+      (2 :: gs (tg 0 0 0 i 0 (i + 1) (w - i - 1))) (by simp [hY]) (by simp)
+    simp only [List.map_id, gs_append, gs_cons, ge, grp, Nat.lt_irrefl, decide_false, Nat.lt_add_one, decide_true,
+      cv_f, cv_t, List.append_assoc, List.cons_append, List.nil_append, List.append_nil,
+      show (0 < i) = True from propext ⟨fun _ => trivial, fun _ => hi1⟩, decide_true,
+      Nat.not_lt_zero, Nat.zero_lt_one, show ¬ i < 1 by omega] at h1 h2 h3 ⊢
+    exact h1.trans (h2.trans h3)
+
+theorem rwStep (w i : Nat) (hi : i < w) : LL.Reach (RWc w i) (RWc w (i + 1)) := by
+  unfold RWc
+  obtain ⟨A, hA⟩ : ∃ A, A = seg (bOld w) 0 i := ⟨_, rfl⟩
+  have hsA : seg (bOld w) 0 (i + 1) = A ++ [bOld w i] := by rw [hA, seg_snoc, Nat.zero_add]
+  rw [← hA, hsA, show w - i = (w - i - 1) + 1 by omega, List.replicate_succ, rep_add (i + 1) 1]
+  unfold bNew bOld
+  rw [show min (i + 1) 1 = 1 by omega, show w - (i + 1) = w - i - 1 by omega]
+  obtain ⟨L0, hL0⟩ : ∃ L0, L0 = 1 :: (List.replicate (i + 1) 2 ++ 2 :: (List.replicate (w - i - 1) 3 ++ mt A)) :=
+    ⟨_, rfl⟩
+  have hw0 : W0123 L0 := by rw [hL0]; simp
+  have h1 := rwStart (mt A) (cv false :: gs (tg 0 0 0 i (min i 1) 0 w)) (i + 1) (w - i - 1) (by simp) (by simp)
+  have h2 := cpLoop w i (min i 1) L0 hw0 w (Nat.le_refl _)
+  have h3 := cpFlag false (L0 ++ [1]) (gs (tg w 0 0 i (min i 1) 0 w) ++ 1 :: 2 :: gs (tg 0 0 0 i 0 0 w))
+    (by simp [hw0]) (by simp)
+  have h4 := mpass QGraceful.«CPm» cpSkip (tg w 0 0 i (min i 1) 0 w) (tg_marked w _ _ _ _ w (Nat.le_refl _))
+    (L0 ++ [1] ++ [cv false]) (1 :: 2 :: gs (tg 0 0 0 i 0 0 w)) (by simp [hw0]) (by simp)
+  have h5 := cpDone (L0 ++ [1] ++ [cv false] ++ gs (tg w 0 0 i (min i 1) 0 w)) (2 :: gs (tg 0 0 0 i 0 0 w))
+    (by simp [hw0]) (by simp)
+  have h6 := feRow w i hi ((List.replicate (i + 1) 2 ++ 2 :: (List.replicate (w - i - 1) 3 ++ mt A)) ++
+    [1, cv false] ++ gs (tg w 0 0 i (min i 1) 0 w) ++ [1]) (by simp)
+  rw [hL0] at h2 h3 h4 h5
+  simp only [mt_append, mt_cons, mt_nil, cv_f, List.replicate, List.append_assoc, List.cons_append,
+    List.nil_append, List.append_nil] at h1 h2 h3 h4 h5 h6 ⊢
+  exact h1.trans (h2.trans (h3.trans (h4.trans (h5.trans h6))))
+
+theorem getElem_seg {α : Type} (F : Nat → α) : ∀ n k i (h : i < (seg F k n).length), (seg F k n)[i] = F (k + i) := by
+  intro n
+  induction n with
+  | zero => intro k i h; simp at h
+  | succ n ih =>
+    intro k i h
+    cases i with
+    | zero => rfl
+    | succ i =>
+      simp only [seg_succ, List.getElem_cons_succ]
+      rw [ih (k + 1) i (by simpa using h)]
+      congr 1; omega
+
+theorem RowP_tg (μ V δ ε ρ w : Nat) : RowP w V ε ρ (tg μ V δ ε ρ 0 w) := by
+  refine ⟨by simp [tg], fun i hi => ?_⟩
+  unfold tg at hi ⊢
+  rw [getElem_seg]
+  simp [pj, grp]
+
+/-- Every row built: the first candidate (labels `0`, the path `r = 1`). -/
+theorem build (w : Nat) (hw : 1 ≤ w) :
+    ∃ rows, Rep w (fun _ => 0) (fun k => min k 1) rows ∧
+      LL.Reach (hdR QGraceful.«BA» (1 :: List.replicate (w + 1) 3) [])
+        (hdR QGraceful.«CAn» [1] (List.replicate (w + 1) 3 ++ mt rows)) := by
+  have hloop : ∀ i, i ≤ w → LL.Reach (RWc w 0) (RWc w i) := by
+    intro i
+    induction i with
+    | zero => intro _; exact LTM.Reach.refl LL _
+    | succ i ih => intro hi; exact (ih (by omega)).trans (rwStep w i (by omega))
+  refine ⟨seg (bOld w) 0 w ++ [bNew w w], ⟨by simp, fun j hj => ?_⟩,
+    (buildRow0 w hw).trans ((hloop w (Nat.le_refl _)).trans ?_)⟩
+  · by_cases hjw : j < w
+    · rw [List.getElem_append_left (by simpa using hjw)]
+      rw [getElem_seg]
+      simpa [bOld] using RowP_tg w 0 0 j (min j 1) w
+    · obtain rfl : j = w := by simp at hj; omega
+      rw [List.getElem_append_right (by simp)]
+      simpa [bNew] using RowP_tg 0 0 0 j (min j 1) j
+  · unfold RWc
+    rw [Nat.sub_self, List.replicate_zero, List.append_nil, mt_snoc]
+    exact rwEnd _ (w + 1) (by simp)
+
 end ZP.GT
