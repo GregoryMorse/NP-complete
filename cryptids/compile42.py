@@ -18,8 +18,12 @@ ENC = {'B': (0, 0), 'M': (0, 1), '0': (1, 0), '1': (1, 1)}
 DEC = {v: k for k, v in ENC.items()}
 
 
-def compile(m, beep=None, boop=None):
-    """m: a native.logic.LTM.  Returns (T, start, beep2, boop2) for tm.py."""
+def compile(m, beep=None, boop=None, halts=None):
+    """m: a native.logic.LTM.  Returns (T, start, beep2, boop2) for tm.py.
+
+    halts: if given, the set of logical (state, symbol) pairs that are *specified* halts; every
+    other undefined logical transition becomes a don't-care (None) that golfing may fill.  If
+    omitted, every undefined logical transition is a specified halt."""
     T = {}
 
     def R0(q):
@@ -35,7 +39,7 @@ def compile(m, beep=None, boop=None):
         return f'SK@{n}@{mv}'
 
     # read phase: R0 reads p0 (identity write, move R); R1 reads p1 and dispatches on S
-    states = {q for q, _ in m.d} | {n for (_, _, n) in m.d.values()}
+    states = {q for q, _ in m.d} | {n for (_, _, n) in m.d.values()} | set(q for q, _ in halts or ())
     for q in sorted(states):
         T[R0(q)] = ((0, 'R', R1(q, 0)), (1, 'R', R1(q, 1)))
         for b0 in (0, 1):
@@ -43,7 +47,12 @@ def compile(m, beep=None, boop=None):
             for b1 in (0, 1):
                 s = DEC[(b0, b1)]
                 tr = m.d.get((q, s))
-                branch.append(HALT if tr is None else WB(q, s))
+                if tr is not None:
+                    branch.append(WB(q, s))
+                elif halts is None or (q, s) in halts:
+                    branch.append(HALT)
+                else:
+                    branch.append(None)
             T[R1(q, b0)] = (_entry(branch[0], m, q, DEC[(b0, 0)]),
                             _entry(branch[1], m, q, DEC[(b0, 1)]))
     # write phase: WB writes w0 on the 1st cell (w1 was written by R1), steps into move dir
@@ -68,8 +77,8 @@ def compile(m, beep=None, boop=None):
 def _entry(target, m, q, s):
     """R1's branch cell: if it is a WB (defined transition) we move L onto the 1st cell here,
     writing p1 first; if HALT, halt in place."""
-    if target == HALT:
-        return HALT
+    if target == HALT or target is None:
+        return target
     w = m.d[(q, s)][0]
     _, w1 = ENC[w if w != '.' else s]
     return (w1, 'L', target)          # write 2nd cell, step L onto 1st cell

@@ -92,7 +92,8 @@ def export(T, start, name, out, beep=None, boop=None, property='', reference='',
             'sha256': hashlib.sha256(txt.encode()).hexdigest(),
             'reference': reference, 'design': design,
             'format': "states '_'-separated; state = 'w0M0n0,w1M1n1'; '---' halt/undefined; start = 0",
-            'state_names': order, 'standard_text': std, 'property': property}
+            'state_names': order, 'standard_text': std if len(order) <= 26 else '',
+            'property': property}
     meta = {k: v for k, v in meta.items() if v != '' and not (k in ('beep', 'boop') and v == -1)}
     os.makedirs(out, exist_ok=True)
     open(f'{out}/{name}.txt', 'w').write(txt + '\n')
