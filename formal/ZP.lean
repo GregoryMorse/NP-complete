@@ -50,6 +50,8 @@ public import ZP.BinRun
 public import ZP.Cryptid.AllDefs
 public import ZP.Cryptid.Bridge
 public import ZP.Cryptid.Mersenne
+public import ZP.Cryptid.LogicLychrel
+public import ZP.Cryptid.CertLychrel
 public import ZP.Count
 public import ZP.PairBPP
 public import ZP.PairPP
