@@ -111,6 +111,8 @@ def minimize(t, beep, start=0, bound=None, verbose=True, solver='cadical153', bu
             print('classes', k, flush=True)
         hi = k - 1
         S2.delete()
+    if best is None:                       # budget ran out before any solution: no merges
+        best = (n, set())
     k, model = best
     # build classes
     par = list(range(n))

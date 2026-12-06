@@ -87,3 +87,44 @@ def _entry(target, m, q, s):
 def _wb(w0, mv, n):
     # on the 1st cell: write w0, then move toward the next logical cell via a skip state
     return ((w0, mv, f'SK@{n}@{mv}'), (w0, mv, f'SK@{n}@{mv}'))
+
+
+HSINK = '__HALT__'
+
+
+def compile_sides(m, halts=None, beep=None, boop=None, side=None):
+    """The repo's side-aware 4->2 compiler (native/compile2.compile_sides: each logical state
+    is entered on the pair cell it reads first, skipped reads and writes are folded away) wrapped
+    for tm.py: specified halts survive as HALT, every other undefined transition is a don't-care,
+    and beep/boop map to the states entered once per logical visit.
+
+    Returns (T, start, beep2, boop2)."""
+    import copy
+    import os
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'native'))
+    import compile2
+    mm = copy.deepcopy(m)
+    halts = set(halts) if halts is not None else {
+        (q, s) for q in {q for q, _ in m.d} for s in 'BM01' if (q, s) not in m.d}
+    for (q, s) in halts:
+        mm.d[(q, s)] = (s, 'R', HSINK)
+    mm.d[(HSINK, 'B')] = ('B', 'R', HSINK)       # placeholder row so the sink is a state
+    mm.beep = beep if beep is not None else m.start
+    sd = compile2.default_sides(mm)
+    if side:
+        sd.update(side)
+    sd[mm.start] = 0
+    sd[HSINK] = 0
+    table, _, names = compile2.compile_sides(mm, ENC, sd)
+    key = {v: k for k, v in names.items()}
+    dead = {i for i, k in key.items() if HSINK in k}
+    name = {i: '/'.join(map(str, key[i])) for i in range(len(table))}
+    T = {}
+    for i, row in enumerate(table):
+        if i in dead:
+            continue
+        T[name[i]] = tuple(None if a is None else (HALT if a[2] in dead else (a[0], a[1], name[a[2]]))
+                           for a in row)
+    pn = lambda q: name[names[('P', q)]] if q is not None else None
+    return T, pn(m.start), pn(beep), pn(boop)

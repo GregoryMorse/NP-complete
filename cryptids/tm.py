@@ -133,12 +133,16 @@ def to_exact(T, start, beep=None):
 
 
 def reduce(T, start, beep=None):
+    return reduce4(T, start, beep)[:3]
+
+
+def reduce4(T, start, beep=None, boop=None):
     """Exact-equivalence pre-pass (Moore partition refinement): merge states whose rows are
     identical up to the classes of their successors, treating a don't-care, a HALT and the beep
     state as distinct atoms.  Always sound (it merges only truly equivalent states), fast, and it
     shrinks compiled machines a lot before the SAT golf."""
     order = _order(T, start)
-    cls = {s: (0 if s != beep else 1) for s in order}
+    cls = {s: (2 if s == boop else 1 if s == beep else 0) for s in order}
     while True:
         sig = {}
         new = {}
@@ -154,41 +158,55 @@ def reduce(T, start, beep=None):
         rep.setdefault(cls[s], s)
     T2 = {rep[cls[s]]: tuple(a if a is None or a == HALT else (a[0], a[1], rep[cls[a[2]]])
                              for a in T[s]) for s in order if rep[cls[s]] == s}
-    return T2, rep[cls[start]], (rep[cls[beep]] if beep else None)
+    return (T2, rep[cls[start]], (rep[cls[beep]] if beep else None),
+            (rep[cls[boop]] if boop else None))
 
 
-def golf(T, start, beep=None, verbose=False, **kw):
-    """Exact-minimise with native/exact.py, preserving specified halts and the beep state.
+def golf(T, start, beep=None, boop=None, verbose=False, budget=2_000_000, seeds=8):
+    """Minimise state count, preserving specified halts and the beep/boop states.
 
-    Returns a new machine dict ``T2`` (states renamed q0, q1, ...), its start name and beep name.
+    Moore reduction, then the best of a few randomised greedy merges (native/dcmin.py), then an
+    exact SAT search (native/exact.py) seeded with the greedy merge and bounded below it, under a
+    conflict budget; if the budget runs out the best merge found so far is kept.  Protected states
+    (halt sink, beep, boop) get a private write value in an extra pseudo-symbol column, so no
+    merge - greedy or exact - can touch them.  Returns (T2, start_name, beep_name, boop_name) if
+    boop is given, else (T2, start_name, beep_name).
     """
+    import random
     import sys
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'native'))
     import exact
-    T, start, beep = reduce(T, start, beep)
-    has_halt = any(a == HALT for s in T for a in T[s])
+    import dcmin
+    T, start, beep, boop = reduce4(T, start, beep, boop)
     t, _, order, sink = to_exact(T, start, beep)
-    bidx = order.index(beep) if beep else None
-    if has_halt:
-        out, _, cls = exact.minimize(t, beep=sink, protect=([bidx] if beep else []),
-                                     start=0, verbose=verbose, ret_map=True, **kw)
-        sc = cls[sink]
-    else:                                              # no specified halt: drop the sink row
-        out, _, cls = exact.minimize(t[:-1], beep=(bidx if beep else 0), start=0,
-                                     verbose=verbose, ret_map=True, **kw)
-        sc = None
+    prot = [sink] + [order.index(x) for x in (beep, boop) if x]
+    t3 = [list(r) + [(0, 0, 0)] for r in t]
+    for k, p in enumerate(prot):
+        t3[p][2] = (k + 1, 0, 0)
+    best = None
+    for sd in range(seeds):
+        r = random.Random(sd)
+        g, _, mp = dcmin.merge_all(t3, sink, order=None if sd == 0 else
+                                   (lambda xs: r.sample(xs, len(xs))), ret_map=True)
+        if best is None or len(g) < len(best[0]):
+            best = (g, mp)
+    if verbose:
+        print('reduced', len(t3), 'greedy', len(best[0]), flush=True)
+    out, cls = best
+    try:
+        o2, _, c2 = exact.minimize(t3, sink, start=0, bound=len(out) - 1, budget=budget,
+                                   hint=cls, verbose=verbose, ret_map=True)
+        if len(o2) < len(out):
+            out, cls = o2, c2
+    except Exception as e:                     # pragma: no cover - keep the greedy merge
+        if verbose:
+            print('exact failed', e)
+    sc = cls[sink]
     reps = [c for c in range(len(out)) if c != sc]
-    ren = {c: i for i, c in enumerate(reps)}
-    name = {c: f'q{i}' for c, i in ren.items()}
+    name = {c: f'q{i}' for i, c in enumerate(reps)}
     T2 = {}
     for c in reps:
-        row = []
-        for a in out[c]:
-            if a is None:
-                row.append(None)
-            elif a[2] == sc:
-                row.append(HALT)
-            else:
-                row.append((a[0], 'R' if a[1] else 'L', name[a[2]]))
-        T2[name[c]] = tuple(row)
-    return T2, name[cls[0]], (name[cls[bidx]] if beep else None)
+        T2[name[c]] = tuple(None if a is None else (HALT if a[2] == sc else
+                            (a[0], 'R' if a[1] in (1, 'R') else 'L', name[a[2]])) for a in out[c][:2])
+    res = (T2, name[cls[0]], name[cls[order.index(beep)]] if beep else None)
+    return res + ((name[cls[order.index(boop)]],) if boop else ())

@@ -112,8 +112,8 @@ def test_golfed_control():
     import compile42
     import tm
     g, halts = cuboid.cuboid(halt_at=4)
-    T, s, _, _ = compile42.compile(g, halts=halts)
-    T2, s2, _ = tm.golf(T, s)
+    T, s, _, _ = compile42.compile_sides(g, halts=halts)
+    T2, s2, _ = tm.golf(T, s, budget=100_000)
     tape, h, q = {}, 0, s2
     for _ in range(5_000_000):
         a = T2[q][tape.get(h, 0)]
