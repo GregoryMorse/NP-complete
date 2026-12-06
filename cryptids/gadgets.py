@@ -94,3 +94,49 @@ def mod_block(p='md', div='DIV', ndiv='NDIV'):
         m.t(pre + 'L2', '0', '1', 'L', pre + 'L2')
         m.t(pre + 'L2', 'M', '.', 'R', res)
     return m
+
+
+def cmp_block(p='cm', eq='EQ', neq='NEQ'):
+    """`M 1^m M 1^d M` (head on left wall, m,d>=1) -> state `eq` if m==d else `neq`.
+
+    Tape restored, head one cell right of the left wall.  Pairs ones from the two blocks until one
+    is exhausted.  States prefixed with `p`.
+    """
+    m = logic.LTM(p + '0')
+    s = lambda x: p + x
+    m.t(s('0'), 'M', '.', 'R', s('M'))
+    m.t(s('M'), '1', '0', 'R', s('gd'))          # mark an m-one, go mark a d-one
+    m.t(s('M'), '0', '.', 'R', s('M'))
+    m.t(s('M'), 'M', '.', 'R', s('de'))          # m exhausted -> is d empty?
+    m.t(s('gd'), '1', '.', 'R', s('gd'))
+    m.t(s('gd'), '0', '.', 'R', s('gd'))
+    m.t(s('gd'), 'M', '.', 'R', s('d'))
+    m.t(s('d'), '0', '.', 'R', s('d'))
+    m.t(s('d'), '1', '0', 'L', s('ret'))         # mark a d-one
+    m.t(s('d'), 'M', '.', 'L', s('neqR'))        # d exhausted, m had one -> neq
+    m.t(s('ret'), '1', '.', 'L', s('ret'))
+    m.t(s('ret'), '0', '.', 'L', s('ret'))
+    m.t(s('ret'), 'M', '.', 'L', s('ret2'))
+    m.t(s('ret2'), '1', '.', 'L', s('ret2'))
+    m.t(s('ret2'), '0', '.', 'L', s('ret2'))
+    m.t(s('ret2'), 'M', '.', 'R', s('M'))
+    m.t(s('de'), '1', '.', 'R', s('neqR0'))      # d nonempty -> neq
+    m.t(s('de'), '0', '.', 'R', s('de'))
+    m.t(s('de'), 'M', '.', 'L', s('eqR'))        # d empty too -> eq
+
+    def restore(entry, res):
+        m.t(entry, '1', '.', 'R', entry)
+        m.t(entry, '0', '.', 'R', entry)
+        m.t(entry, 'M', '.', 'L', entry + 'b')
+        m.t(entry + 'b', '1', '.', 'L', entry + 'b')
+        m.t(entry + 'b', '0', '1', 'L', entry + 'b')
+        m.t(entry + 'b', 'M', '.', 'L', entry + 'c')
+        m.t(entry + 'c', '1', '.', 'L', entry + 'c')
+        m.t(entry + 'c', '0', '1', 'L', entry + 'c')
+        m.t(entry + 'c', 'M', '.', 'R', res)
+    restore(s('neqR'), neq)
+    restore(s('eqR'), eq)
+    m.t(s('neqR0'), '1', '.', 'R', s('neqR0'))
+    m.t(s('neqR0'), '0', '.', 'R', s('neqR0'))
+    m.t(s('neqR0'), 'M', '.', 'L', s('neqR') + 'b')
+    return m

@@ -43,7 +43,26 @@ def test_mod():
                 'M' + '1' * mm + 'M' + '1' * d + 'M', (mm, d, 'restore')
 
 
+def test_cmp():
+    m = gadgets.cmp_block()
+    for a in range(1, 13):
+        for b in range(1, 13):
+            q, tp, h = _run(m, _build('M' + '1' * a + 'M' + '1' * b + 'M'), {'EQ', 'NEQ'})
+            assert (q == 'EQ') == (a == b), (a, b, q)
+            assert ''.join(tp.get(i, 'B') for i in range(0, max(tp) + 1)) == \
+                'M' + '1' * a + 'M' + '1' * b + 'M'
+
+
+def test_prime_generator():
+    import primes
+    g = primes.prime_generator()
+    got = primes.emitted(g, 15)
+    assert got == [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47], got
+
+
 if __name__ == '__main__':
     test_copy()
     test_mod()
-    print('cryptids gadgets ok')
+    test_cmp()
+    test_prime_generator()
+    print('cryptids gadgets + prime generator ok')
