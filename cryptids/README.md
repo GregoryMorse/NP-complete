@@ -51,6 +51,7 @@ protected sink state so two states merge only if they halt on exactly the same i
 | Erdős–Straus | BB | every n ≥ 2 has 4/n = 1/x + 1/y + 1/z | 91 | 187 | `erdosstraus.py`, `test_erdosstraus.py`, `machines/erdosstraus_native.*` |
 | Beal | BB | A^x + B^y = C^z, x, y, z ≥ 3 forces a common factor of A, B | 119 | 216 | `beal.py`, `test_beal.py`, `machines/beal_native.*` |
 | Hadamard | BB | a Hadamard matrix of every order 4k exists | 100 | 170 | `hadamard.py`, `test_hadamard.py`, `machines/hadamard_native.*` |
+| Graceful tree | BB | every tree has a graceful labeling | 250 | 384 | `graceful.py`, `test_graceful.py`, `machines/graceful_native.*` |
 
 **Perfect cuboid** (`cuboid.py`). Halts iff some positive a, b, c make a²+b², a²+c², b²+c² and
 a²+b²+c² all perfect squares. It walks every composition a+b+c = N (N = 3, 4, …), each step a
@@ -158,7 +159,28 @@ out, there is no Hadamard matrix of that order: HALT. Tests:
 - started at the odd order 3, it halts after all 2⁹ candidates, both logically and after
   compiling and golfing.
 
+**Graceful tree** (`graceful.py`, BB). For n = 2, 3, … the machine runs through every tree on
+n vertices as a parent array p_i = i − r_i (1 ≤ r_i ≤ i). For each tree it tries every labeling
+in {0..n−1}^n. Each vertex is a row of 5-cell groups holding thermometer codes:
+- v, the label;
+- d, the edge difference;
+- e, the row's own index i;
+- r, the parent offset;
+- m, a mark.
+
+Thermometer column counts determine a multiset. So a column sweep that adds x − e to a signed
+tally, column by column, checks that the labels are a permutation (x = v) and then that the
+differences are too (x = d, with d_0 = 0). To compute d_i, a cursor flag walks up r_i rows to
+the parent, and the two rows are compared column by column: the Hamming distance of two
+thermometer codes is the difference of their values. A graceful labeling moves on to the next
+tree. If the labelings run out, the machine HALTs. If the trees run out, it rebuilds the rows
+for n + 1. Tests:
+- every accepted (tree, labeling) for n ≤ 5 matches the reference: every tree in order, each
+  with its first graceful labeling, and every e and d field checks out;
+- an oracle that rejects every labeling halts on the first tree, both logically and after
+  compiling and golfing.
+
 `ustack.py` (+ `test_ustack.py`) compiles a small unary stack language (named slots, a FIFO queue,
 beep/boop) to logical machines; it is the quick route for arithmetic programs, at a large size cost.
 
-Next: the remaining BB/BBB cryptids.
+All of the BB, BBB and BBBB cryptids listed above are done.
