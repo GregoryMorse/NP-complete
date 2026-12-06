@@ -50,6 +50,7 @@ protected sink state so two states merge only if they halt on exactly the same i
 | 196 / Lychrel | BB | 196's reverse-and-add trajectory never reaches a palindrome | 87 | 142 | `lychrel.py`, `test_lychrel.py`, `machines/lychrel196_native.*` |
 | Erdős–Straus | BB | every n ≥ 2 has 4/n = 1/x + 1/y + 1/z | 91 | 187 | `erdosstraus.py`, `test_erdosstraus.py`, `machines/erdosstraus_native.*` |
 | Beal | BB | A^x + B^y = C^z, x, y, z ≥ 3 forces a common factor of A, B | 119 | 216 | `beal.py`, `test_beal.py`, `machines/beal_native.*` |
+| Hadamard | BB | a Hadamard matrix of every order 4k exists | 100 | 170 | `hadamard.py`, `test_hadamard.py`, `machines/hadamard_native.*` |
 
 **Perfect cuboid** (`cuboid.py`). Halts iff some positive a, b, c make a²+b², a²+c², b²+c² and
 a²+b²+c² all perfect squares. It walks every composition a+b+c = N (N = 3, 4, …), each step a
@@ -145,6 +146,17 @@ together, and the gcd is 1 iff exactly one unit remains. Tests:
 - the gcd routine alone is right for all pairs up to 24;
 - an oracle without the gcd test halts at 8 + 8 = 16, both logically and after compiling and
   golfing.
+
+**Hadamard** (`hadamard.py`, BB). For n = 4, 8, … every ±1 matrix is tried, counting through
+them as an n²-bit number. Each row is M, a flag, then n (entry, mark) pairs. The two flagged
+rows are compared column by column, adding ±1 to a signed tally at the left end, and they are
+orthogonal iff the tally comes back empty. The flags step through every pair (i, j). If all
+pairs pass, n += 4 is written over the matrix and a fresh one is built. If the counter carries
+out, there is no Hadamard matrix of that order: HALT. Tests:
+- every candidate is decoded: 0, 1, … for n = 4 up to the first Hadamard matrix (854), then
+  500 more for n = 8;
+- started at the odd order 3, it halts after all 2⁹ candidates, both logically and after
+  compiling and golfing.
 
 `ustack.py` (+ `test_ustack.py`) compiles a small unary stack language (named slots, a FIFO queue,
 beep/boop) to logical machines; it is the quick route for arithmetic programs, at a large size cost.
