@@ -36,6 +36,7 @@ CRYPTIDS = {
     'hadamard': ('hadamard', 'hadamard', 'Hadamard'),
     'graceful': ('graceful', 'graceful', 'Graceful'),
     'singmaster': ('singmaster', 'singmaster', 'Singmaster'),
+    'abc': ('abc', 'abc', 'ABC'),
 }
 
 
@@ -141,6 +142,10 @@ def gen_logic(name):
     if getattr(g, 'beep', None):
         body.append(f'/-- `cryptids/{golfsearch.SPECS[gs][0]}.py` ({n} states; beep state `{g.beep}`). -/')
         body.append(f'def {I}Logic : LTM := ⟨{I}LogicRows, {num[g.beep]}⟩\n')
+        boop = golfsearch.load(gs)[3]
+        if boop:
+            body.append(f'/-- The same machine with its boop state `{boop}` as the beep state. -/')
+            body.append(f'def {I}LogicB : LTM := ⟨{I}LogicRows, {num[boop]}⟩\n')
     else:
         body.append(f'/-- `cryptids/{golfsearch.SPECS[gs][0]}.py` ({n} states; no beep state). -/')
         body.append(f'def {I}Logic : LTM := ⟨{I}LogicRows, {n}⟩\n')
@@ -210,40 +215,46 @@ def gen_cert(name):
     cb.append(f'def {I}Entry : List Nat :=\n  [' + ', '.join(map(str, entry)) + ']\n')
     cb.append(f'def {I}Side : List Nat :=\n  [' + ', '.join(map(str, sides)) + ']\n')
     cb += chunked(f'{I}Glen', '(List Nat)', glen)
-    cb.append(f'def {I}Cert : Cert := ⟨{I}Logic, ZC.{I}Machine.toZP, {I}Entry, {I}Side, {I}Glen⟩\n')
+    variants = [('', f'ZC.{I}Machine.toZP', f'{I}Logic')]
+    if boop:
+        variants.append(('B', f'⟨ZC.{I}Machine.table, ZC.{I}Boop⟩', f'{I}LogicB'))
     chunks = [(a, min(32, n - a)) for a in range(0, n, 32)]
-    for i, (a, k) in enumerate(chunks):
-        cb.append(f'theorem {I}Chk{i} : Cert.allFrom {a} {k} (Cert.checkQ {I}Cert) = true := by decide +kernel')
-    cb.append(f'\ntheorem {I}Logic_len : {I}Logic.table.length = {n} := by decide +kernel\n')
-    cb.append(f'def {I}BeepOK : Bool :=\n  Cert.allFrom 0 {n} fun q =>\n'
-                f'    decide ((Cert.cEntry {I}Cert q = {I}Cert.T.beep) ↔ (q = {I}Logic.beep))\n')
-    cb.append(f'theorem {I}BeepOK_true : {I}BeepOK = true := by decide +kernel\n')
-    cb.append(f'theorem {I}HaltOK : ({I}Halt.all fun p => Cert.checkHalt {I}Cert p.1 p.2) = true := by\n'
-                f'  decide +kernel\n')
     def chk_lines(i, ind):
         a, k = chunks[i]
-        ex = f'exact Cert.allFrom_spec _ _ {a} q {I}Chk{i} (by omega) (by omega)'
+        ex = f'exact Cert.allFrom_spec _ _ {a} q {I}{V}Chk{i} (by omega) (by omega)'
         if i == len(chunks) - 1:
             return [ind + ex]
         rest = chk_lines(i + 1, ind + '  ')
         rest[0] = ind + '· ' + rest[0].lstrip()
         return [ind + f'by_cases h{i} : q < {a + k}', ind + '· ' + ex] + rest
-    chk_txt = '\n'.join(chk_lines(0, '    '))
-    cb.append(f'''theorem {I}Cert_ok : {I}Cert.OK where
+    for V, Tx, Lx in variants:
+        cb.append(f'def {I}Cert{V} : Cert := ⟨{Lx}, {Tx}, {I}Entry, {I}Side, {I}Glen⟩\n')
+        for i, (a, k) in enumerate(chunks):
+            cb.append(f'theorem {I}{V}Chk{i} : Cert.allFrom {a} {k} (Cert.checkQ {I}Cert{V}) = true := by decide +kernel')
+        if V == '':
+            cb.append(f'\ntheorem {I}Logic_len : {I}Logic.table.length = {n} := by decide +kernel\n')
+        cb.append(f'def {I}BeepOK{V} : Bool :=\n  Cert.allFrom 0 {n} fun q =>\n'
+                    f'    decide ((Cert.cEntry {I}Cert{V} q = {I}Cert{V}.T.beep) ↔ (q = {Lx}.beep))\n')
+        cb.append(f'theorem {I}BeepOK{V}_true : {I}BeepOK{V} = true := by decide +kernel\n')
+        if V == '':
+            cb.append(f'theorem {I}HaltOK : ({I}Halt.all fun p => Cert.checkHalt {I}Cert p.1 p.2) = true := by\n'
+                        f'  decide +kernel\n')
+        chk_txt = '\n'.join(chk_lines(0, '    '))
+        cb.append(f'''theorem {I}Cert{V}_ok : {I}Cert{V}.OK where
   chk q hq := by
     have hq' : q < {n} := by
-      have : {I}Cert.L.table.length = {n} := {I}Logic_len
+      have : {I}Cert{V}.L.table.length = {n} := {I}Logic_len
       omega
 {chk_txt}
   beep q hq := by
     have hq' : q < {n} := by
-      have : {I}Cert.L.table.length = {n} := {I}Logic_len
+      have : {I}Cert{V}.L.table.length = {n} := {I}Logic_len
       omega
-    exact of_decide_eq_true (Cert.allFrom_spec _ _ 0 q {I}BeepOK_true (by omega) (by omega))
+    exact of_decide_eq_true (Cert.allFrom_spec _ _ 0 q {I}BeepOK{V}_true (by omega) (by omega))
   e0 := by decide +kernel
   s0 := by decide +kernel
-
-/-- The table halts iff `P` fails, given that the logical machine runs forever under `P` and
+''')
+    cb.append(f'''/-- The table halts iff `P` fails, given that the logical machine runs forever under `P` and
 otherwise reaches one of its specified halts. -/
 theorem {I}_halts_iff (P : Prop) (hrun : P → ∀ k, ∃ c, {I}Logic.conf k = some c)
     (hhalt : ¬ P → ∃ k c, {I}Logic.conf k = some c ∧ (c.q, c.tape c.head) ∈ {I}Halt) :

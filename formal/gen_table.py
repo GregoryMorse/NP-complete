@@ -35,6 +35,9 @@ def lean_table(name, ident):
     out.append(f'\n/-- {name} as a machine' + (' (its beep field is unused).' if nobeep
                else ' with its designated beep state.') + ' -/')
     out.append(f'def {ident} : TM := ⟨{ident}Table, {beep}⟩\n')
+    if 'boop' in meta:   # a BBBB machine: its boop state
+        out.append(f'/-- The designated boop state of `{ident}`. -/')
+        out.append(f'def {ident[:-len("Machine")]}Boop : Nat := {meta["boop"]}\n')
     return '\n'.join(out), n
 
 
@@ -70,6 +73,7 @@ CTABLES = {
     'graceful_native': ('gracefulMachine', 'Graceful'),
     'gilbreath_native': ('gilbreathMachine', 'Gilbreath'),
     'singmaster_native': ('singmasterMachine', 'Singmaster'),
+    'abc_native': ('abcMachine', 'ABC'),
 }
 
 

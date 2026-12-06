@@ -87,6 +87,8 @@ public import ZP.Cryptid.LogicSingmaster
 public import ZP.Cryptid.CertSingmaster
 public import ZP.Cryptid.SingmasterSeg
 public import ZP.Cryptid.Singmaster
+public import ZP.Cryptid.LogicABC
+public import ZP.Cryptid.CertABC
 public import ZP.Count
 public import ZP.PairBPP
 public import ZP.PairPP

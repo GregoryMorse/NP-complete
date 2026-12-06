@@ -134,6 +134,26 @@ bounded. Some `B` bounds every list of distinct positions `(n, k)`, `k ≤ n`, t
 def Singmaster : Prop :=
   ∃ B, ∀ a, 2 ≤ a → ∀ S : List (Nat × Nat), S.Nodup →
     (∀ p ∈ S, p.2 ≤ p.1 ∧ choose p.1 p.2 = a) → S.length ≤ B
+/-- The state `k` steps from the blank tape (`none` once halted). -/
+def TM.stateAt (M : TM) (k : Nat) : Option Nat := (M.conf k).map (·.q)
+/-- The number of times strictly between `i` and `j` at which the machine is in its beep state. -/
+def TM.beepsBetween (M : TM) (i j : Nat) : Nat :=
+  ((List.range (j - i - 1)).filter fun t => M.stateAt (i + 1 + t) == some M.beep).length
+/-- BBBB: a machine with a beep state and a boop state outputs, at each boop, the number of beeps
+since the previous boop. It pseudoquasihalts iff some output recurs forever: arbitrarily late
+there are consecutive boops with exactly `v` beeps between them. -/
+def Pseudoquasihalts (M : TM) (boop : Nat) : Prop :=
+  ∃ v, ∀ N, ∃ i j, N ≤ i ∧ i < j ∧ M.stateAt i = some boop ∧ M.stateAt j = some boop ∧
+    (∀ k, i < k → k < j → M.stateAt k ≠ some boop) ∧ M.beepsBetween i j = v
+open Classical in
+/-- The radical of `n`: the product of the distinct primes dividing it. -/
+noncomputable def rad (n : Nat) : Nat :=
+  ((List.range (n + 1)).map fun p => if IsPrime p ∧ n % p = 0 then p else 1).foldl (· * ·) 1
+/-- The abc conjecture: for every `ε = 1 / n` only finitely many coprime `a + b = c` have
+`c > rad(abc)^(1 + ε)`, that is `c^n > rad(abc)^(n + 1)`; only finitely many, as a bound on `c`. -/
+def ABC : Prop :=
+  ∀ n, 1 ≤ n → ∃ C, ∀ a b, 1 ≤ a → 1 ≤ b → Nat.gcd a b = 1 →
+    rad (a * b * (a + b)) ^ (n + 1) < (a + b) ^ n → a + b ≤ C
 def mersenneMachineRows0 : List (Nat × Nat) := [(8,35),(30,8),(23,15),(19,16),(24,20),(26,4),(29,26),(11,30),(0,39),(41,49),(77,0),(73,49),(53,50),(60,54),(61,67),(59,62),(71,68),(48,72),(77,74),(8,82),(88,82),(35,88)]
 /-- `machines/mersenne_native.txt` (22 states, beep state 10, SHA-256 of the
 standard text 27d040128694474b8138c9e973889d9ca69db40fdd3b90ea355d699cd0c9d0af). Row q is (code on 0, code on 1). -/
@@ -294,6 +314,35 @@ def singmasterMachineTable : List (Nat × Nat) :=
   singmasterMachineRows3
 /-- singmaster_native as a machine with its designated beep state. -/
 def singmasterMachine : TM := ⟨singmasterMachineTable, 7⟩
+def abcMachineRows0 : List (Nat × Nat) := [(587,705),(19,538),(0,56),(63,64),(587,568),(591,596),(599,604),(27,195),(605,870),(59,610),(615,640),(619,624),(627,632),(41,636),(643,296),(3,572),(645,650),(655,659),(661,666),(669,674),(85,274),(92,678),(683,628),(721,686),(691,696),(699,704),(711,300),(715,720),(32,879),(725,730),(733,738),(743,747)]
+def abcMachineRows1 : List (Nat × Nat) := [(751,755),(759,763),(767,771),(773,1014),(779,784),(787,792),(795,800),(803,804),(369,806),(809,814),(469,476),(818,824),(827,832),(836,876),(839,844),(847,600),(851,856),(860,884),(864,888),(865,866),(892,278),(259,894),(899,904),(907,912),(915,719),(917,922),(925,930),(209,808),(935,528),(939,944),(947,252),(951,948)]
+def abcMachineRows2 : List (Nat × Nat) := [(907,960),(961,966),(971,268),(461,976),(1297,978),(1311,210),(5,380),(981,136),(1154,986),(59,107),(956,108),(991,996),(321,992),(997,1002),(1005,1010),(1013,1018),(1021,1026),(175,1032),(1033,1038),(1043,1046),(343,1050),(425,1054),(351,1058),(1182,1063),(1065,1070),(363,1074),(361,458),(371,1078),(161,1064),(1081,1086),(695,284),(385,656)]
+def abcMachineRows3 : List (Nat × Nat) := [(1331,386),(391,1092),(1095,396),(1099,1104),(703,404),(1107,1111),(763,1107),(445,1116),(429,1118),(427,1122),(341,418),(1125,436),(1131,432),(973,450),(1133,148),(1139,1142),(441,1146),(224,454),(365,379),(1217,1150),(1270,1158),(488,1164),(1167,172),(479,1171),(485,1171),(1174,60),(349,1179),(1186,544),(1190,970),(553,1194),(1198,998),(1001,1202)]
+def abcMachineRows4 : List (Nat × Nat) := [(1207,1212),(517,1214),(1221,1226),(531,244),(443,532),(1229,1230),(5,6),(1235,496),(545,1022),(1239,1244),(1247,1252),(505,1256),(19,564),(497,1260),(493,1264),(559,1266),(1273,148),(1277,128),(200,24),(116,1284),(23,179),(722,192),(27,179),(33,34),(1339,38),(43,48),(204,52),(47,187),(538,92),(51,187),(55,56),(635,107)]
+def abcMachineRows5 : List (Nat × Nat) := [(1270,516),(65,65),(659,3),(1033,1065),(1033,1033),(596,73),(767,655),(77,77),(1285,767),(165,94),(1190,1005),(695,94),(1290,870),(384,100),(103,1094),(416,104),(65,1115),(962,112),(111,1154),(111,1293),(93,82),(117,118),(121,118),(121,122),(443,122),(127,131),(127,127),(131,545),(131,131),(135,139),(135,135),(139,669)]
+def abcMachineRows6 : List (Nat × Nat) := [(139,139),(141,142),(147,160),(147,151),(151,156),(151,152),(155,370),(155,725),(159,1302),(465,247),(165,166),(169,166),(174,174),(215,216),(1166,180),(179,180),(1082,116),(1186,188),(187,188),(1198,192),(184,196),(195,196),(48,211),(52,212),(33,206),(37,34),(184,184),(200,200),(203,203),(204,204),(60,460),(1307,176)]
+def abcMachineRows7 : List (Nat × Nat) := [(219,492),(183,183),(227,224),(223,224),(227,243),(229,944),(229,230),(233,1308),(233,234),(243,108),(251,248),(247,248),(251,256),(255,300),(930,52),(260,223),(261,1312),(261,262),(533,272),(437,437),(290,278),(285,286),(1315,290),(1021,308),(303,304),(537,310),(1319,1324),(1285,314),(309,314),(317,582),(321,318),(1045,322)]
+def abcMachineRows8 : List (Nat × Nat) := [(329,684),(328,328),(1345,330),(1319,1032),(43,1022),(333,334),(337,338),(345,86),(1127,346),(1154,399),(73,354),(1073,354),(357,358),(1327,366),(1327,374),(373,374),(395,810),(1,1336),(399,392),(399,404),(411,411),(407,407),(83,337),(1121,472),(421,422),(429,352),(435,82),(441,692),(459,460),(1147,446),(453,1140),(289,462)]
+def abcMachineRows9 : List (Nat × Nat) := [(13,162),(1119,466),(818,11),(374,480),(483,483),(1308,170),(491,491),(142,430),(1046,494),(501,498),(501,502),(509,506),(509,510),(515,518),(516,516),(461,518),(521,1316),(521,912),(521,522),(63,534),(1344,544),(1330,552),(551,552),(1351,560),(1194,556),(559,551),(567,555),(571,563),(573,574),(205,578),(577,577),(743,286)]
+def abcMachineRows10 : List (Nat × Nat) := [(31,32),(81,82),(704,442),(229,34),(217,218),(141,438),(240,220),(267,260),(1150,488),(1355,408),(1202,303),(19,372),(574,384),(343,344),(0,400),(75,76),(69,70),(63,64),(243,244)]
+/-- `machines/abc_native.txt` (339 states, beep state 2, SHA-256 of the
+standard text b1af34d9e3e1133d871450ed9f03b0111cd5fcb8bce79891223c98c39744d744). Row q is (code on 0, code on 1). -/
+def abcMachineTable : List (Nat × Nat) :=
+  abcMachineRows0 ++
+  abcMachineRows1 ++
+  abcMachineRows2 ++
+  abcMachineRows3 ++
+  abcMachineRows4 ++
+  abcMachineRows5 ++
+  abcMachineRows6 ++
+  abcMachineRows7 ++
+  abcMachineRows8 ++
+  abcMachineRows9 ++
+  abcMachineRows10
+/-- abc_native as a machine with its designated beep state. -/
+def abcMachine : TM := ⟨abcMachineTable, 2⟩
+/-- The designated boop state of `abcMachine`. -/
+def abcBoop : Nat := 3
 end ZC
 
 /-!
@@ -316,6 +365,12 @@ theorem ZC.singmaster_quasihalts_iff : ZC.Quasihalts ZC.singmasterMachine ↔ ZC
 
 /-- The 196 machine (141 states) halts iff 196 is not a Lychrel number: some number on 196's
 reverse-and-add trajectory is a palindrome. -/
+/-- The abc machine (339 states, a beep state and a boop state) outputs, at each boop, the number
+of beeps since the previous one: `n + 1` for each coprime `a + b = c` with `c > rad(abc)`, `n ≥ 1`
+least with `cⁿ > rad(abc)ⁿ⁺¹`. Some output recurs forever iff the abc conjecture fails. -/
+theorem ZC.abc_pseudoquasihalts_iff : ZC.Pseudoquasihalts ZC.abcMachine ZC.abcBoop ↔ ¬ ZC.ABC := by
+  sorry
+
 theorem ZC.lychrel_halts_iff : ZC.Halts ZC.lychrelMachine ↔ ¬ ZC.Lychrel196 := by
   sorry
 
