@@ -61,7 +61,11 @@ comparator-checked theorem in its own Challenge, `ChallengeCryptids.lean` (the m
      the candidate test is a double loop over row pairs with a signed unary tally, failure clears the
      marks and increments the matrix as one binary counter; `val`/`cur` enumerate every candidate in
      order, so the first orthogonal one is reached, or the counter overflows and the machine halts).
-     Next: Gilbreath, Beal, graceful tree. 196 took about 1300 lines in all.
+     **Beal is done** (`ZP/Cryptid/Beal.lean` on the segments from `scripts/gen_beal.py`: `is_power`
+     by unary multiply-and-compare over the bases `c` while `c^3 ≤ w`, the pairs `(P, N - P)` over
+     the stored powers, and the in-place subtractive Euclid whose gaps grow as runs of `M`; the
+     statement takes `A, B ≥ 2`, the case `A = 1` being Mihăilescu's theorem).
+     Next: Gilbreath, graceful tree. 196 took about 1300 lines in all.
 3. **Singmaster** (BBB, compiled): `MacroSimB` for a compiled machine via `ZP/GenStep.lean`'s
    `quasihalts_iff_of_macroSimB`, one round per `a`.
 4. **abc** (BBBB): define `Pseudoquasihalts` (beep counts between consecutive boops take some value
@@ -78,5 +82,6 @@ comparator-checked theorem in its own Challenge, `ChallengeCryptids.lean` (the m
 - [x] Erdős–Moser
 - [x] Erdős–Straus
 - [x] Hadamard
-- [ ] Gilbreath, Beal, graceful tree
+- [x] Beal
+- [ ] Gilbreath, graceful tree
 - [ ] Singmaster, abc

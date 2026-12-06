@@ -6,6 +6,7 @@ public import ZP.Cryptid.Cuboid
 public import ZP.Cryptid.ErdosMoser
 public import ZP.Cryptid.ErdosStraus
 public import ZP.Cryptid.Hadamard
+public import ZP.Cryptid.Beal
 
 public section
 
@@ -33,3 +34,6 @@ theorem ZC.erdosStraus_halts_iff : ZC.Halts ZC.erdosStrausMachine ↔ ¬ ZC.Erdo
 
 theorem ZC.hadamard_halts_iff : ZC.Halts ZC.hadamardMachine ↔ ¬ ZC.Hadamard :=
   ZC.hadamardHalts_iff
+
+theorem ZC.beal_halts_iff : ZC.Halts ZC.bealMachine ↔ ¬ ZC.Beal :=
+  ZC.bealHalts_iff

@@ -66,6 +66,7 @@ CTABLES = {
     'erdosmoser_native': ('erdosMoserMachine', 'ErdosMoser'),
     'erdosstraus_native': ('erdosStrausMachine', 'ErdosStraus'),
     'hadamard_native': ('hadamardMachine', 'Hadamard'),
+    'beal_native': ('bealMachine', 'Beal'),
 }
 
 

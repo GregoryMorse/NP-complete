@@ -35,3 +35,8 @@ theorem ZC.erdosStraus_halts_iff : ZC.Halts ZC.erdosStrausMachine ↔ ¬ ZC.Erdo
 `n` rows of `n` signs `±1`, pairwise orthogonal. -/
 theorem ZC.hadamard_halts_iff : ZC.Halts ZC.hadamardMachine ↔ ¬ ZC.Hadamard := by
   sorry
+
+/-- The Beal machine (216 states) halts iff Beal's conjecture fails: `A^x + B^y = C^z` with
+`A, B ≥ 2`, `x, y, z ≥ 3` and `gcd(A, B) = 1`. -/
+theorem ZC.beal_halts_iff : ZC.Halts ZC.bealMachine ↔ ¬ ZC.Beal := by
+  sorry
