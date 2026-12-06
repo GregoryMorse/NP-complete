@@ -46,6 +46,8 @@ protected sink state so two states merge only if they halt on exactly the same i
 | abc (flagship) | BBBB | the abc conjecture | 196 | 547 | `abcrad.py`, `test_abcrad.py`, `machines/abc_native.*` |
 | Singmaster (full) | BBB | N(a), the multiplicity of a in Pascal's triangle, is bounded | 72 | 203 | `singmaster.py`, `test_singmaster.py`, `machines/singmaster_native.*` |
 | Mersenne primes | BBB | infinitely many Mersenne primes | (direct 2-symbol) | 22 | `mersenne.py`, `test_mersenne.py`, `machines/mersenne_native.*` |
+| Erdős–Moser | BB | 1^k + … + (m−1)^k = m^k only for 1 + 2 = 3 | 68 | 131 | `erdosmoser.py`, `test_erdosmoser.py`, `machines/erdosmoser_native.*` |
+| 196 / Lychrel | BB | 196's reverse-and-add trajectory never reaches a palindrome | 87 | 142 | `lychrel.py`, `test_lychrel.py`, `machines/lychrel196_native.*` |
 
 **Perfect cuboid** (`cuboid.py`). Halts iff some positive a, b, c make a²+b², a²+c², b²+c² and
 a²+b²+c² all perfect squares. It walks every composition a+b+c = N (N = 3, 4, …), each step a
@@ -102,6 +104,21 @@ beeps count the increases of the record max N(a): infinitely many iff N is unbou
 each a ≤ 12 the tape is exactly R = the running record plus rows 0..a, and the beeps come at
 a = 1, 1, 10 (records 2, 3, 4; a = 1 adds a constant). Entries are exact, so row a has 2^a units:
 the machine is correct but reaches a = 120 (the next record, N = 6) only in principle.
+
+**Erdős–Moser** (`erdosmoser.py`, BB). For each m the tape holds the pairs (i, i^k), i = 1..m,
+in unary; a multiply pass rebuilds the list beyond its end with p → b·p, and S = p_1 + … + p_(m−1)
+is compared with P = p_m unit by unit. S/P = Σ (i/m)^k falls strictly in k, so k grows until
+S ≤ P: equality halts, S < P resets the list to (i, i) for m + 1 (whose first multiply pass gives
+k = 2, so 1 + 2 = 3 is never seen). Tests: the (m, k, S, P) sequence for m ≤ 7 decoded at every
+compare, and a k = 1 oracle that halts at 1 + 2 = 3, logically and compiled + golfed.
+
+**196 / Lychrel** (`lychrel.py`, BB). Decimal digits are unary blocks (d + 1 ones). The tape keeps x
+twice, LSD first (S) and reversed (P), so x + rev(x) is a zip of P and S; each pair's units are
+appended at the right end into a block that already holds the carry, a count back over 12 units
+decides the next carry, and the finished digit is copied to the left end, so the next round
+again finds its number and its reversal side by side. A palindrome check (P = S blockwise) runs
+before each round. Tests: x = 196, 887, 1675, … (10 rounds) decoded at every compare;
+controls 87 (4 rounds), 89 (24 rounds), 10, 19, 5, 1221 halt at the right palindromes.
 
 `ustack.py` (+ `test_ustack.py`) compiles a small unary stack language (named slots, a FIFO queue,
 beep/boop) to logical machines; it is the quick route for arithmetic programs, at a large size cost.
