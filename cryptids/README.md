@@ -43,7 +43,7 @@ protected sink state so two states merge only if they halt on exactly the same i
 |---|---|---|---|---|---|
 | perfect cuboid | BB | no perfect cuboid exists | 66 | 111 | `cuboid.py`, `test_cuboid.py`, `machines/perfectcuboid_native.*` |
 | Gilbreath | BB | every difference row of the primes starts with 1 | 114 | 194 | `gilbreath.py`, `test_gilbreath.py`, `machines/gilbreath_native.*` |
-| abc (flagship) | BBBB | the abc conjecture | 196 | 547 | `abcrad.py`, `test_abcrad.py`, `machines/abc_native.*` |
+| abc (flagship) | BBBB | the abc conjecture | 196 | 339 | `abcrad.py`, `test_abcrad.py`, `machines/abc_native.*` |
 | Singmaster (full) | BBB | N(a), the multiplicity of a in Pascal's triangle, is bounded | 72 | 123 | `singmaster.py`, `test_singmaster.py`, `machines/singmaster_native.*` |
 | Mersenne primes | BBB | infinitely many Mersenne primes | (direct 2-symbol) | 22 | `mersenne.py`, `test_mersenne.py`, `machines/mersenne_native.*` |
 | Erdős–Moser | BB | 1^k + … + (m−1)^k = m^k only for 1 + 2 = 3 | 68 | 126 | `erdosmoser.py`, `test_erdosmoser.py`, `machines/erdosmoser_native.*` |
@@ -87,7 +87,7 @@ appended at the end while that block is erased, so the shape is preserved and th
 tells the two multiplications apart. Tests: the (a, b, c, rad) reaching the c > r check match the
 reference for the first 22 coprime triples; the power loop beeps n₀ + 1 times from constructed
 tapes; the oracle variant (cⁿ > rⁿ, `machine(oracle=True)`) outputs 1 exactly at (1, 8, 9) and
-(8, 1, 9), logically and after compile + golf. The committed 547-state table was run in C to its
+(8, 1, 9), logically and after compile + golf. The committed 339-state table was run in C to its
 first two outputs: 6 at (1, 8, 9) (9⁵ > 6⁶) after 4.18·10¹⁰ steps, and 6 again at (8, 1, 9).
 `abcconj.py` is an earlier stack-language program for the literal ∀n ∃K form (one counter Kₙ per
 n on a FIFO queue); it is verified logically but compiles far larger (996 states), so it is

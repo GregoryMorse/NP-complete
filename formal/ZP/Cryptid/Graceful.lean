@@ -1242,6 +1242,290 @@ theorem dlLoop (w : Nat) (Vf D ρf : Fn)
       (by simp) (by simp)
     simpa [abR] using this
 
+
+/-! ## The next labeling -/
+
+/-- Row `l` holds `v = V`, `e = ε`, `r = ρ` (thermometers of width `w`); its marks and `d` anything. -/
+def RowP (w V ε ρ : Nat) (l : List Gp) : Prop :=
+  l.length = w ∧ ∀ i (h : i < l.length), pj l[i] = (decide (i < V), decide (i < ε), decide (i < ρ))
+
+theorem RowP.v {w V ε ρ : Nat} {l : List Gp} (h : RowP w V ε ρ l) (i : Nat) (hi : i < l.length) :
+    (l[i]).v = decide (i < V) := by
+  have := h.2 i hi; simp only [pj, Prod.mk.injEq] at this; exact this.1
+
+theorem RowP.e {w V ε ρ : Nat} {l : List Gp} (h : RowP w V ε ρ l) (i : Nat) (hi : i < l.length) :
+    (l[i]).e = decide (i < ε) := by
+  have := h.2 i hi; simp only [pj, Prod.mk.injEq] at this; exact this.2.1
+
+theorem RowP.r {w V ε ρ : Nat} {l : List Gp} (h : RowP w V ε ρ l) (i : Nat) (hi : i < l.length) :
+    (l[i]).r = decide (i < ρ) := by
+  have := h.2 i hi; simp only [pj, Prod.mk.injEq] at this; exact this.2.2
+
+/-- Passing the first `k` groups of `l`, each with `P`. -/
+theorem takePass (q : Nat) (P : Gp → Prop)
+    (hs : ∀ g, P g → ∀ L R, W0123 L → W0123 R → LL.Reach (hdR q L (ge g ++ R)) (hdR q (L ++ ge g) R))
+    (l : List Gp) (k : Nat) (hk : ∀ i (h : i < l.length), i < k → P l[i]) (L R : List Nat)
+    (hL : W0123 L) (hR : W0123 R) :
+    LL.Reach (hdR q L (gs (l.take k) ++ R)) (hdR q (L ++ gs (l.take k)) R) := by
+  have := gpass q P id (fun g hg L R hL hR => hs g hg L R hL hR) (l.take k) (fun g hg => by
+    obtain ⟨i, hi, rfl⟩ := List.mem_iff_getElem.1 hg
+    rw [List.getElem_take]
+    simp only [List.length_take] at hi
+    exact hk i _ (by omega)) L R hL hR
+  simpa using this
+
+theorem split_at (l : List Gp) (k : Nat) (hk : k < l.length) : l = l.take k ++ l[k] :: l.drop (k + 1) := by
+  rw [← List.drop_eq_getElem_cons hk, List.take_append_drop]
+
+/-- `v` one more in a row that is not full: the next candidate. -/
+theorem nlRowInc (w V ε ρ : Nat) (f : Bool) (l : List Gp) (hl : RowP w V ε ρ l) (hV : V < w)
+    (T Y R : List Nat) (hT : W23 T) (hY : W123 Y) (hR : W0123 R) :
+    ∃ l', RowP w (V + 1) ε ρ l' ∧
+      LL.Reach (hdR QGraceful.«NLf» (T ++ 1 :: Y) (cv f :: (gs l ++ R)))
+        (hdR QGraceful.«CAn» [1] (Y ++ cv f :: (gs l' ++ R))) := by
+  have hVl : V < l.length := by rw [hl.1]; exact hV
+  obtain ⟨g, hg⟩ : ∃ g, g = l[V] := ⟨_, rfl⟩
+  have hv : g.v = false := by rw [hg, hl.v V hVl]; simp
+  refine ⟨l.set V ⟨g.m, true, g.d, g.e, g.r⟩, ⟨by simp [hl.1], fun i hi => ?_⟩, ?_⟩
+  · rw [List.getElem_set]
+    by_cases hiV : V = i
+    · subst hiV
+      rw [if_pos rfl]
+      simp only [pj, hg, hl.e V hVl, hl.r V hVl, Nat.lt_add_one, decide_true]
+    · rw [if_neg hiV, hl.2 i (by simpa using hi)]
+      simp only [Prod.mk.injEq, and_true]
+      by_cases h : i < V
+      · simp [h, show i < V + 1 by omega]
+      · simp [h, show ¬ i < V + 1 by omega]
+  · rw [List.set_eq_take_append_cons_drop, if_pos hVl]
+    obtain ⟨P, hP⟩ : ∃ P, P = l.take V := ⟨_, rfl⟩
+    obtain ⟨Q, hQ⟩ : ∃ Q, Q = l.drop (V + 1) := ⟨_, rfl⟩
+    have hsp : l = P ++ g :: Q := by rw [hP, hQ, hg]; exact split_at l V hVl
+    have h2 := takePass QGraceful.«NLm» (fun g => g.v = true) (fun g hg L R hL hR => by
+        obtain ⟨m, v, d, e, r⟩ := g; simp only at hg; subst hg; exact nlSkip m d e r L R hL hR)
+      l V (fun i h hi => by show (l[i]).v = true; rw [hl.v i h]; simp [hi]) (T ++ 1 :: Y ++ [cv f]) (ge g ++ gs Q ++ R)
+      (by simp [hT.w.w0, hY.w0]) (by simp [hR])
+    rw [← hP] at h2
+    rw [← hP, ← hQ, hsp]
+    have h1 := nlF f (T ++ 1 :: Y) (gs (P ++ g :: Q) ++ R) (by simp [hT.w.w0, hY.w0]) (by simp [hR])
+    have h3 := nlInc g.m T (Y ++ cv f :: gs P) (cv g.d :: cv g.e :: cv g.r :: (gs Q ++ R)) hT (by simp [hY]) (by simp [hR])
+    rw [hdR_rep0] at h3
+    obtain ⟨m, v, d, e, r⟩ := g
+    simp only at hv; subst hv
+    simp only [ge, gs_append, gs_cons, cv_t, cv_f, List.append_assoc, List.cons_append, List.nil_append] at h1 h2 h3 ⊢
+    exact h1.trans (h2.trans h3)
+
+
+/-- A group with `v := 0`. -/
+def zv (g : Gp) : Gp := ⟨g.m, false, g.d, g.e, g.r⟩
+
+theorem RowP.zv {w V ε ρ : Nat} {l : List Gp} (h : RowP w V ε ρ l) : RowP w 0 ε ρ (l.map zv) := by
+  refine ⟨by simp [h.1], fun i hi => ?_⟩
+  have hi' : i < l.length := by simpa using hi
+  simp only [List.getElem_map]
+  show (false, (l[i]).e, (l[i]).r) = _
+  rw [h.e i (by simpa using hi), h.r i (by simpa using hi)]
+  simp
+
+/-- Through a full row (`v = w`) to the first group's `e`. -/
+theorem nlFull (w ε ρ : Nat) (f : Bool) (l : List Gp) (hl : RowP w w ε ρ l) (L : List Nat) (C : List Row)
+    (hL : W0123 L) :
+    LL.Reach (hdR QGraceful.«NLf» (L ++ [1]) (cv f :: (gs l ++ mt C)))
+      (hdR QGraceful.«NZ0m» (L ++ [1, cv f]) (gs l ++ mt C)) := by
+  have h1 := nlF f (L ++ [1]) (gs l ++ mt C) (by simp [hL]) (by simp)
+  have h2 := takePass QGraceful.«NLm» (fun g => g.v = true) (fun g hg L R hL hR => by
+      obtain ⟨m, v, d, e, r⟩ := g; simp only at hg; subst hg; exact nlSkip m d e r L R hL hR)
+    l w (fun i h hi => by show (l[i]).v = true; rw [hl.v i h]; simp [hi]) (L ++ [1] ++ [cv f]) (mt C)
+    (by simp [hL]) (by simp)
+  rw [List.take_of_length_le (by simp [hl.1])] at h2
+  refine h1.trans (h2.trans ?_)
+  have h4 := nzF f (L ++ [1]) (gs l ++ mt C) (by simp [hL]) (by simp)
+  refine LTM.Reach.trans ?_ (by simpa using h4)
+  cases C with
+  | nil =>
+    have := nlFullB L (cv f :: gs l) hL (by simp)
+    simpa using this
+  | cons x C =>
+    have := nlFullM L (cv f :: gs l) (cv x.1 :: (gs x.2 ++ mt C)) hL (by simp) (by simp)
+    simpa using this
+
+/-- A full row `i ≥ 1` zeroed: the carry into the row above. -/
+theorem nlRowFull (w ε ρ : Nat) (hw : 1 ≤ w) (hε : 1 ≤ ε) (f f2 : Bool) (l l2 : List Gp)
+    (hl : RowP w w ε ρ l) (T N : List Nat) (A : List Row) (C : List Row) (hT : W23 T) (hN : W23 N) :
+    LL.Reach (NLc T N (A ++ [(f2, l2)]) (f, l) C) (NLc T N A (f2, l2) ((f, l.map zv) :: C)) := by
+  unfold NLc
+  have h1 := nlFull w ε ρ f l hl (T ++ 1 :: (N ++ mt (A ++ [(f2, l2)]))) C (by simp [hT.w.w0, hN.w.w0])
+  refine (by simpa using h1 : LL.Reach _ _).trans ?_
+  obtain ⟨g, lt, rfl⟩ : ∃ g lt, l = g :: lt := by
+    cases l with
+    | nil => have := hl.1; simp at this; omega
+    | cons g lt => exact ⟨g, lt, rfl⟩
+  have he : g.e = true := by have := hl.e 0 (by simp); simp at this; simp [this]; omega
+  obtain ⟨m, v, d, e, r⟩ := g
+  simp only at he; subst he
+  have h2 := nz0 m v d r (T ++ 1 :: (N ++ mt (A ++ [(f2, l2)])) ++ [1, cv f]) (gs lt ++ mt C)
+    (by simp [hT.w.w0, hN.w.w0]) (by simp)
+  have h3 := gpass QGraceful.«NZm» (fun _ => True) zv (fun g _ L R hL hR => by
+      obtain ⟨m, v, d, e, r⟩ := g; exact nzG m v d e r L R hL hR) lt (fun _ _ => trivial)
+    (T ++ 1 :: (N ++ mt (A ++ [(f2, l2)])) ++ [1, cv f] ++ [cv m, 2, cv d, 3, cv r]) (mt C)
+    (by simp [hT.w.w0, hN.w.w0]) (by simp)
+  have h4 : LL.Reach (hdR QGraceful.«NZm» (T ++ 1 :: (N ++ mt A) ++ 1 :: ((cv f2 :: gs l2) ++
+      1 :: (cv f :: gs ((⟨m, v, d, true, r⟩ :: lt).map zv)))) (mt C))
+      (hdR QGraceful.«NLf» (T ++ 1 :: (N ++ mt A) ++ [1]) ((cv f2 :: gs l2) ++ 1 ::
+        (cv f :: gs ((⟨m, v, d, true, r⟩ :: lt).map zv) ++ mt C))) := by
+    cases C with
+    | nil =>
+      have := nzEndB (T ++ 1 :: (N ++ mt A)) (cv f2 :: gs l2) (cv f :: gs ((⟨m, v, d, true, r⟩ :: lt).map zv))
+        (by simp [hT.w.w0, hN.w.w0]) (by simp) (by simp)
+      simpa using this
+    | cons x C =>
+      have := nzEndM (T ++ 1 :: (N ++ mt A)) (cv f2 :: gs l2) (cv f :: gs ((⟨m, v, d, true, r⟩ :: lt).map zv))
+        (cv x.1 :: (gs x.2 ++ mt C)) (by simp [hT.w.w0, hN.w.w0]) (by simp) (by simp) (by simp)
+      simpa using this
+  simp only [mt_append, mt_cons, mt_nil, List.map_cons, gs_cons, gs_append, ge, zv, cv_t, cv_f, List.append_assoc,
+    List.cons_append, List.nil_append, List.append_nil] at h2 h3 h4 ⊢
+  exact h2.trans (h3.trans h4)
+
+/-- Row 0 full: no labeling is left, the halt. -/
+theorem nlRowHalt (w ρ : Nat) (hw : 1 ≤ w) (f : Bool) (l : List Gp) (hl : RowP w w 0 ρ l)
+    (T N : List Nat) (C : List Row) (hT : W23 T) (hN : W23 N) :
+    ∃ L R, LL.Reach (NLc T N [] (f, l) C) (hdR QGraceful.«NZ0e» L (2 :: R)) := by
+  unfold NLc
+  have h1 := nlFull w 0 ρ f l hl (T ++ 1 :: (N ++ mt [])) C (by simp [hT.w.w0, hN.w.w0])
+  obtain ⟨g, lt, rfl⟩ : ∃ g lt, l = g :: lt := by
+    cases l with
+    | nil => have := hl.1; simp at this; omega
+    | cons g lt => exact ⟨g, lt, rfl⟩
+  have he : g.e = false := by have := hl.e 0 (by simp); simpa using this
+  obtain ⟨m, v, d, e, r⟩ := g
+  simp only at he; subst he
+  have h2 := nzHalt m v d (T ++ 1 :: (N ++ mt []) ++ [1, cv f]) (cv r :: (gs lt ++ mt C))
+    (by simp [hT.w.w0, hN.w.w0]) (by simp)
+  simp only [mt_nil, gs_cons, ge, cv_f, List.append_assoc, List.cons_append, List.nil_append,
+    List.append_nil] at h1 h2 ⊢
+  exact ⟨_, _, h1.trans h2⟩
+
+
+/-- `f` with digit `j` one more and the digits after it reset to `lo`. -/
+def bump (lo f : Fn) (j : Nat) : Fn := fun k => if k < j then f k else if k = j then f k + 1 else lo k
+
+/-- The odometer's next value, from the digits `0, …, j` (digit `k` runs up to `hi k`); `none` past
+the last. -/
+def osucc (hi lo f : Fn) : Nat → Option Fn
+  | 0 => if f 0 < hi 0 then some (bump lo f 0) else none
+  | j + 1 => if f (j + 1) < hi (j + 1) then some (bump lo f (j + 1)) else osucc hi lo f j
+
+/-- The rows hold the labels `Vf` and parent offsets `ρf` (row `j` has `e = j`). -/
+def Rep (w : Nat) (Vf ρf : Fn) (rows : List Row) : Prop :=
+  rows.length = w + 1 ∧ ∀ j (h : j < rows.length), RowP w (Vf j) j (ρf j) rows[j].2
+
+theorem getElem_mid {α : Type} (A C : List α) (x y : α) (k : Nat) (h1 : k < (A ++ x :: C).length)
+    (h2 : k < (A ++ y :: C).length) (hk : k ≠ A.length) : (A ++ x :: C)[k] = (A ++ y :: C)[k] := by
+  simp only [List.getElem_append, List.getElem_cons]
+  split
+  · rfl
+  · rw [dif_neg (by omega), dif_neg (by omega)]
+
+theorem getElem_at {α : Type} (A C : List α) (x : α) (h : A.length < (A ++ x :: C).length) :
+    (A ++ x :: C)[A.length] = x := by
+  simp [List.getElem_append]
+
+/-- Row `j = |A|` replaced. -/
+theorem Rep_mid (w : Nat) (Vf Vf' ρf : Fn) (A C : List Row) (x y : Row) (h : Rep w Vf ρf (A ++ x :: C))
+    (hy : RowP w (Vf' A.length) A.length (ρf A.length) y.2) (he : ∀ k, k ≠ A.length → Vf k = Vf' k) :
+    Rep w Vf' ρf (A ++ y :: C) := by
+  refine ⟨by simpa using h.1, fun k hk => ?_⟩
+  by_cases hkA : k = A.length
+  · subst hkA; rw [getElem_at]; exact hy
+  · rw [← getElem_mid A C x y k (by simpa using hk) hk hkA, ← he k hkA]
+    exact h.2 k (by simpa using hk)
+
+theorem Rep_row (w : Nat) (Vf ρf : Fn) (A C : List Row) (x : Row) (h : Rep w Vf ρf (A ++ x :: C)) :
+    RowP w (Vf A.length) A.length (ρf A.length) x.2 := by
+  have := h.2 A.length (by simp)
+  rwa [getElem_at] at this
+
+theorem nlRowAt (w j : Nat) (Vf ρf : Fn) (A : List Row) (f : Bool) (l : List Gp) (C : List Row)
+    (hA : A.length = j) (hR : Rep w (fun k => if k ≤ j then Vf k else 0) ρf (A ++ (f, l) :: C)) :
+    RowP w (Vf j) j (ρf j) l := by
+  have := Rep_row w _ ρf A C (f, l) hR
+  simpa [hA] using this
+
+theorem nlIncAt (w j : Nat) (N : List Nat) (hN : W23 N) (Vf ρf : Fn) (T : List Nat) (A : List Row) (f : Bool)
+    (l : List Gp) (C : List Row) (hT : W23 T) (hA : A.length = j)
+    (hR : Rep w (fun k => if k ≤ j then Vf k else 0) ρf (A ++ (f, l) :: C)) (hlt : Vf j < w) :
+    ∃ rows, Rep w (bump (fun _ => 0) Vf j) ρf rows ∧
+      LL.Reach (NLc T N A (f, l) C) (hdR QGraceful.«CAn» [1] (N ++ mt rows)) := by
+  obtain ⟨l', hl', hr⟩ := nlRowInc w (Vf j) j (ρf j) f l (nlRowAt w j Vf ρf A f l C hA hR) hlt T
+    (N ++ mt A ++ [1]) (mt C) hT (by simp [hN.w]) (by simp)
+  refine ⟨A ++ (f, l') :: C, Rep_mid w _ _ ρf A C (f, l) (f, l') hR (by simpa [hA, bump] using hl') ?_, ?_⟩
+  · intro k hk; rw [hA] at hk; simp only [bump]
+    by_cases h1 : k < j
+    · simp [h1, show k ≤ j by omega]
+    · simp [h1, hk, show ¬ k ≤ j by omega]
+  · unfold NLc
+    simpa using hr
+
+/-- The next labeling, carried from row `j` up (the rows below `j` full, already zeroed). -/
+theorem nlRun (w : Nat) (hw : 1 ≤ w) (N : List Nat) (hN : W23 N) (Vf ρf : Fn) (hVf : ∀ k, k ≤ w → Vf k ≤ w) :
+    ∀ j, j ≤ w → ∀ T A f l C, W23 T → A.length = j →
+      Rep w (fun k => if k ≤ j then Vf k else 0) ρf (A ++ (f, l) :: C) → (∀ k, j < k → k ≤ w → Vf k = w) →
+      (∀ g, osucc (fun _ => w) (fun _ => 0) Vf j = some g →
+        ∃ rows, Rep w g ρf rows ∧ LL.Reach (NLc T N A (f, l) C) (hdR QGraceful.«CAn» [1] (N ++ mt rows))) ∧
+      (osucc (fun _ => w) (fun _ => 0) Vf j = none →
+        ∃ L R, LL.Reach (NLc T N A (f, l) C) (hdR QGraceful.«NZ0e» L (2 :: R))) := by
+  intro j
+  induction j with
+  | zero =>
+    intro _ T A f l C hT hA hR hfull
+    by_cases hlt : Vf 0 < w
+    · refine ⟨fun g hg => ?_, fun hg => ?_⟩
+      · simp only [osucc, if_pos hlt, Option.some.injEq] at hg; subst hg
+        exact nlIncAt w 0 N hN Vf ρf T A f l C hT hA hR hlt
+      · simp [osucc, hlt] at hg
+    · refine ⟨fun g hg => ?_, fun _ => ?_⟩
+      · simp [osucc, hlt] at hg
+      · obtain rfl : A = [] := List.eq_nil_of_length_eq_zero hA
+        have hl := nlRowAt w 0 Vf ρf [] f l C rfl hR
+        rw [show Vf 0 = w by have := hVf 0 (by omega); omega] at hl
+        exact nlRowHalt w (ρf 0) hw f l hl T N C hT hN
+  | succ j ih =>
+    intro hj T A f l C hT hA hR hfull
+    by_cases hlt : Vf (j + 1) < w
+    · refine ⟨fun g hg => ?_, fun hg => ?_⟩
+      · simp only [osucc, if_pos hlt, Option.some.injEq] at hg; subst hg
+        exact nlIncAt w (j + 1) N hN Vf ρf T A f l C hT hA hR hlt
+      · simp [osucc, hlt] at hg
+    · have hV : Vf (j + 1) = w := by have := hVf (j + 1) hj; omega
+      have hl := nlRowAt w (j + 1) Vf ρf A f l C hA hR
+      rw [hV] at hl
+      have hne : A ≠ [] := by intro h; subst h; simp at hA
+      obtain ⟨A', x, rfl⟩ : ∃ A' x, A = A' ++ [x] :=
+        ⟨A.dropLast, A.getLast hne, (List.dropLast_concat_getLast hne).symm⟩
+      obtain ⟨f2, l2⟩ := x
+      have hA' : A'.length = j := by simp at hA; omega
+      have h1 := nlRowFull w (j + 1) (ρf (j + 1)) hw (by omega) f f2 l l2 hl T N A' C hT hN
+      have hR' : Rep w (fun k => if k ≤ j then Vf k else 0) ρf (A' ++ (f2, l2) :: (f, l.map zv) :: C) := by
+        have := Rep_mid w _ (fun k => if k ≤ j then Vf k else 0) ρf (A' ++ [(f2, l2)]) C (f, l) (f, l.map zv) hR
+          (by simpa [hA', show ¬ j + 1 ≤ j by omega] using hl.zv) (fun k hk => by
+            simp only [List.length_append, List.length_singleton, hA'] at hk
+            by_cases h1 : k ≤ j
+            · simp [h1, show k ≤ j + 1 by omega]
+            · simp [h1, show ¬ k ≤ j + 1 by omega])
+        simpa using this
+      have hos : osucc (fun _ => w) (fun _ => 0) Vf (j + 1) = osucc (fun _ => w) (fun _ => 0) Vf j := by
+        simp [osucc, hlt]
+      obtain ⟨ih1, ih2⟩ := ih (by omega) T A' f2 l2 ((f, l.map zv) :: C) hT hA' hR' (fun k hk1 hk2 => by
+        rcases Nat.eq_or_lt_of_le hk1 with rfl | h
+        · exact hV
+        · exact hfull k h hk2)
+      rw [hos]
+      refine ⟨fun g hg => ?_, fun hg => ?_⟩
+      · obtain ⟨rows, hr, h2⟩ := ih1 g hg
+        exact ⟨rows, hr, h1.trans h2⟩
+      · obtain ⟨L, R, h2⟩ := ih2 hg
+        exact ⟨L, R, h1.trans h2⟩
+
 /-! ## A candidate: flags, marks and the tally cleared, `d := v` -/
 
 
