@@ -9,12 +9,13 @@ number of classes with a MaxSAT / iterative cardinality search.
 import itertools
 
 
-def compat(t, beep):
+def compat(t, beep, protect=()):
     n = len(t)
     ns = len(t[0])
+    guard = set(protect) | ({beep} if beep is not None else set())
 
     def ok(p, q):
-        if beep in (p, q):
+        if p in guard or q in guard:
             return False
         for s in range(ns):
             x, y = t[p][s], t[q][s]
@@ -37,13 +38,13 @@ def compat(t, beep):
     return comp
 
 
-def minimize(t, beep, start=0, bound=None, verbose=True, solver='cadical153', budget=None, hint=None, ret_map=False):
+def minimize(t, beep, start=0, bound=None, verbose=True, solver='cadical153', budget=None, hint=None, ret_map=False, protect=()):
     from pysat.formula import IDPool       # only needed to search, not to apply a map
     from pysat.card import CardEnc, EncType
     from pysat.solvers import Solver
     n = len(t)
     ns = len(t[0])
-    comp = compat(t, beep)
+    comp = compat(t, beep, protect)
     pool = IDPool()
     def M(p, q):
         if p == q:
