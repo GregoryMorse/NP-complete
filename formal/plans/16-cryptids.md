@@ -57,7 +57,11 @@ comparator-checked theorem in its own Challenge, `ChallengeCryptids.lean` (the m
      `scripts/gen_erdosstraus.py`: for each `n` the search over `x = n, n - 1, …` and `y = 1, 2, …`
      keeps `D = a y - b` signed in unary and tests `D ∣ b y` by a counter that cycles mod `D`; sorting
      `x ≤ y ≤ z` puts every solution in the search, and `grind` does the ring identities).
-     Next: Gilbreath, Beal, Hadamard, graceful tree. 196 took about 1300 lines in all.
+     **Hadamard is done** (`ZP/Cryptid/Hadamard.lean` on the segments from `scripts/gen_hadamard.py`:
+     the candidate test is a double loop over row pairs with a signed unary tally, failure clears the
+     marks and increments the matrix as one binary counter; `val`/`cur` enumerate every candidate in
+     order, so the first orthogonal one is reached, or the counter overflows and the machine halts).
+     Next: Gilbreath, Beal, graceful tree. 196 took about 1300 lines in all.
 3. **Singmaster** (BBB, compiled): `MacroSimB` for a compiled machine via `ZP/GenStep.lean`'s
    `quasihalts_iff_of_macroSimB`, one round per `a`.
 4. **abc** (BBBB): define `Pseudoquasihalts` (beep counts between consecutive boops take some value
@@ -73,5 +77,6 @@ comparator-checked theorem in its own Challenge, `ChallengeCryptids.lean` (the m
 - [x] perfect cuboid
 - [x] Erdős–Moser
 - [x] Erdős–Straus
-- [ ] Gilbreath, Beal, Hadamard, graceful tree
+- [x] Hadamard
+- [ ] Gilbreath, Beal, graceful tree
 - [ ] Singmaster, abc

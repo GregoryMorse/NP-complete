@@ -79,6 +79,16 @@ def ErdosMoser : Prop :=
 positive integers `x, y, z` (with the denominators cleared). -/
 def ErdosStraus : Prop :=
   ∀ n, 2 ≤ n → ∃ x y z, 0 < x ∧ 0 < y ∧ 0 < z ∧ 4 * x * y * z = n * (y * z + x * z + x * y)
+/-- The agreement of two `±1` rows (`true` / `false` for the two signs): the number of equal
+entries minus the number of different ones, i.e. their dot product. -/
+def agree : List Bool → List Bool → Int
+  | a :: s, b :: t => (if a = b then 1 else -1) + agree s t
+  | _, _ => 0
+/-- An `n × n` Hadamard matrix, given by its rows: pairwise orthogonal `±1` rows. -/
+def IsHadamard (n : Nat) (M : List (List Bool)) : Prop :=
+  M.length = n ∧ (∀ r ∈ M, r.length = n) ∧ M.Pairwise fun r s => agree r s = 0
+/-- The Hadamard conjecture: every order `4k` (`k ≥ 1`) has a Hadamard matrix. -/
+def Hadamard : Prop := ∀ k, ∃ M, IsHadamard (4 * (k + 1)) M
 def mersenneMachineRows0 : List (Nat × Nat) := [(8,35),(30,8),(23,15),(19,16),(24,20),(26,4),(29,26),(11,30),(0,39),(41,49),(77,0),(73,49),(53,50),(60,54),(61,67),(59,62),(71,68),(48,72),(77,74),(8,82),(88,82),(35,88)]
 /-- `machines/mersenne_native.txt` (22 states, beep state 10, SHA-256 of the
 standard text 27d040128694474b8138c9e973889d9ca69db40fdd3b90ea355d699cd0c9d0af). Row q is (code on 0, code on 1). -/
@@ -144,6 +154,23 @@ def erdosStrausMachineTable : List (Nat × Nat) :=
   erdosStrausMachineRows5
 /-- erdosstraus_native as a machine (its beep field is unused). -/
 def erdosStrausMachine : TM := ⟨erdosStrausMachineTable, 184⟩
+def hadamardMachineRows0 : List (Nat × Nat) := [(271,460),(341,346),(203,350),(27,32),(436,356),(359,364),(267,372),(195,376),(371,256),(379,56),(383,380),(575,388),(39,392),(311,396),(399,404),(408,484),(105,420),(409,414),(299,424),(349,428),(407,432),(431,436),(437,444),(151,448),(451,456),(559,464),(218,468),(626,128),(251,472),(107,112),(115,120),(618,124)]
+def hadamardMachineRows1 : List (Nat × Nat) := [(475,438),(271,479),(487,492),(493,498),(503,508),(142,4),(167,512),(148,172),(515,520),(519,528),(333,524),(179,479),(487,180),(528,276),(260,338),(532,234),(536,20),(537,542),(35,78),(213,548),(313,314),(313,0),(549,554),(449,560),(233,564),(530,256),(190,168),(565,570),(381,576),(229,580),(583,228),(39,36)]
+def hadamardMachineRows2 : List (Nat × Nat) := [(192,368),(585,590),(327,652),(184,328),(596,596),(600,600),(604,604),(607,611),(289,492),(613,618),(301,624),(17,210),(625,630),(209,636),(584,658),(331,332),(331,331),(639,272),(639,644),(185,185),(645,646),(51,6),(5,6),(9,10),(31,23),(345,260),(23,24),(414,414),(27,28),(31,32),(43,44),(515,48)]
+def hadamardMachineRows3 : List (Nat × Nat) := [(43,51),(51,52),(60,60),(589,260),(59,60),(67,68),(435,70),(69,70),(83,92),(96,92),(100,92),(83,84),(87,88),(129,130),(75,80),(95,96),(120,104),(99,100),(95,124),(99,128),(626,124),(618,128),(135,90),(175,175),(139,139),(309,64),(63,64),(155,142),(141,142),(421,148),(147,148),(171,172)]
+def hadamardMachineRows4 : List (Nat × Nat) := [(152,156),(163,164),(655,656),(188,565),(196,230),(492,435),(11,198),(197,198),(542,301),(567,218),(217,218),(223,224),(227,559),(115,238),(237,238),(243,244),(247,575),(88,248),(27,262),(261,262),(280,280),(284,284),(288,288),(289,287),(287,287),(75,294),(293,294),(633,533),(55,306),(305,306),(533,302),(77,664)]
+def hadamardMachineRows5 : List (Nat × Nat) := [(667,668),(237,334),(15,16),(159,160),(205,206),(319,320),(323,324)]
+/-- `machines/hadamard_native.txt` (167 states, no beep state, SHA-256 of the
+standard text 838fb68b083923312f811b12c2afc8090f936d9b2a4550700926d193b26a4a34). Row q is (code on 0, code on 1). -/
+def hadamardMachineTable : List (Nat × Nat) :=
+  hadamardMachineRows0 ++
+  hadamardMachineRows1 ++
+  hadamardMachineRows2 ++
+  hadamardMachineRows3 ++
+  hadamardMachineRows4 ++
+  hadamardMachineRows5
+/-- hadamard_native as a machine (its beep field is unused). -/
+def hadamardMachine : TM := ⟨hadamardMachineTable, 167⟩
 end ZC
 
 /-!
@@ -177,4 +204,9 @@ theorem ZC.erdosMoser_halts_iff : ZC.Halts ZC.erdosMoserMachine ↔ ¬ ZC.ErdosM
 /-- The Erdős–Straus machine (184 states) halts iff some `n ≥ 2` has no positive `x, y, z` with
 `4 / n = 1 / x + 1 / y + 1 / z`. -/
 theorem ZC.erdosStraus_halts_iff : ZC.Halts ZC.erdosStrausMachine ↔ ¬ ZC.ErdosStraus := by
+  sorry
+
+/-- The Hadamard machine (167 states) halts iff some order `4 k` (`k ≥ 1`) has no Hadamard matrix:
+`n` rows of `n` signs `±1`, pairwise orthogonal. -/
+theorem ZC.hadamard_halts_iff : ZC.Halts ZC.hadamardMachine ↔ ¬ ZC.Hadamard := by
   sorry

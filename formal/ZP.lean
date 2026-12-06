@@ -67,6 +67,10 @@ public import ZP.Cryptid.LogicErdosStraus
 public import ZP.Cryptid.CertErdosStraus
 public import ZP.Cryptid.ErdosStrausSeg
 public import ZP.Cryptid.ErdosStraus
+public import ZP.Cryptid.LogicHadamard
+public import ZP.Cryptid.CertHadamard
+public import ZP.Cryptid.HadamardSeg
+public import ZP.Cryptid.Hadamard
 public import ZP.Count
 public import ZP.PairBPP
 public import ZP.PairPP

@@ -30,7 +30,7 @@ def init(suffix, ident):
 
 
 SYM = {'B': 0, 'M': 1, '0': 2, '1': 3}
-SETS = {'S0': [0], 'S1': [1], 'S13': [1, 3], 'S12': [1, 2], 'S123': [1, 2, 3]}
+SETS = {'S0': [0], 'S1': [1], 'S13': [1, 3], 'S12': [1, 2], 'S123': [1, 2, 3], 'S0123': [0, 1, 2, 3], 'S23': [2, 3]}
 
 # variable kinds: a count n (word `List.replicate n 0`, always used as `n>c`) or a word
 def cnt(n):
@@ -127,7 +127,7 @@ def bnd(vs):
         out += '(%s : List Nat) ' % ' '.join(x[0] for x in ws)
     if ns:
         out += '(%s : Nat) ' % ' '.join(x[0] for x in ns)
-    pred = {'S123': 'W123', 'S13': 'W13', 'S12': 'W12'}
+    pred = {'S123': 'W123', 'S13': 'W13', 'S12': 'W12', 'S0123': 'W0123', 'S23': 'W23'}
     out += ' '.join('(h%s : %s %s)' % (x[0], pred[x[1]], x[0]) for x in ws)
     return out.strip()
 

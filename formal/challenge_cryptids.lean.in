@@ -30,3 +30,8 @@ theorem ZC.erdosMoser_halts_iff : ZC.Halts ZC.erdosMoserMachine ↔ ¬ ZC.ErdosM
 `4 / n = 1 / x + 1 / y + 1 / z`. -/
 theorem ZC.erdosStraus_halts_iff : ZC.Halts ZC.erdosStrausMachine ↔ ¬ ZC.ErdosStraus := by
   sorry
+
+/-- The Hadamard machine (167 states) halts iff some order `4 k` (`k ≥ 1`) has no Hadamard matrix:
+`n` rows of `n` signs `±1`, pairwise orthogonal. -/
+theorem ZC.hadamard_halts_iff : ZC.Halts ZC.hadamardMachine ↔ ¬ ZC.Hadamard := by
+  sorry
