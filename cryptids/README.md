@@ -49,6 +49,7 @@ protected sink state so two states merge only if they halt on exactly the same i
 | Erdős–Moser | BB | 1^k + … + (m−1)^k = m^k only for 1 + 2 = 3 | 68 | 131 | `erdosmoser.py`, `test_erdosmoser.py`, `machines/erdosmoser_native.*` |
 | 196 / Lychrel | BB | 196's reverse-and-add trajectory never reaches a palindrome | 87 | 142 | `lychrel.py`, `test_lychrel.py`, `machines/lychrel196_native.*` |
 | Erdős–Straus | BB | every n ≥ 2 has 4/n = 1/x + 1/y + 1/z | 91 | 187 | `erdosstraus.py`, `test_erdosstraus.py`, `machines/erdosstraus_native.*` |
+| Beal | BB | A^x + B^y = C^z, x, y, z ≥ 3 forces a common factor of A, B | 119 | 216 | `beal.py`, `test_beal.py`, `machines/beal_native.*` |
 
 **Perfect cuboid** (`cuboid.py`). Halts iff some positive a, b, c make a²+b², a²+c², b²+c² and
 a²+b²+c² all perfect squares. It walks every composition a+b+c = N (N = 3, 4, …), each step a
@@ -130,6 +131,20 @@ walking a mark through D once per unit of by. Each x-step takes 4 off a and n of
 out, HALT. Tests: every divisibility test for n ≤ 14 is decoded and matches the reference, in
 the reference's order. An x = n-only oracle halts at n = 7, both logically and after compiling
 and golfing.
+
+**Beal** (`beal.py`, BB). The machine runs N = 2, 3, … in unary. If N is a perfect power with
+exponent ≥ 3, it tries every smaller such power P with Q = N − P. If Q is also such a power and
+gcd(P, Q) = 1, it HALTs. A or B = 1 can be skipped because, by Mihăilescu, 1 + B^y = C^z has no
+solution with y, z ≥ 3. The perfect-power test takes c = 2, 3, … and multiplies p = c^k up to
+the target in unary, so N is a power iff some c^k equals it. It stops once c³ exceeds the
+target. The powers found so far form a growing list on the tape. Subtractive Euclid works in
+place: the larger number loses the prefix that matched the smaller, until both run out
+together, and the gcd is 1 iff exactly one unit remains. Tests:
+- every power test up to N = 130 is decoded: the list holds exactly the powers below N, and the
+  (N, P) pairs come in the reference's order;
+- the gcd routine alone is right for all pairs up to 24;
+- an oracle without the gcd test halts at 8 + 8 = 16, both logically and after compiling and
+  golfing.
 
 `ustack.py` (+ `test_ustack.py`) compiles a small unary stack language (named slots, a FIFO queue,
 beep/boop) to logical machines; it is the quick route for arithmetic programs, at a large size cost.
