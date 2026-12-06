@@ -45,3 +45,9 @@ theorem ZC.beal_halts_iff : ZC.Halts ZC.bealMachine ↔ ¬ ZC.Beal := by
 on `n` vertices has no labeling by distinct `0, …, n - 1` with distinct edge differences. -/
 theorem ZC.graceful_halts_iff : ZC.Halts ZC.gracefulMachine ↔ ¬ ZC.Graceful := by
   sorry
+
+/-- The Gilbreath machine (182 states) halts iff Gilbreath's conjecture fails: some difference row
+`k ≥ 1` of the primes (row `k + 1` the absolute differences of consecutive entries of row `k`)
+starts with something other than `1`. -/
+theorem ZC.gilbreath_halts_iff : ZC.Halts ZC.gilbreathMachine ↔ ¬ ZC.Gilbreath := by
+  sorry

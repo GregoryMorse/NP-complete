@@ -79,6 +79,10 @@ public import ZP.Cryptid.LogicGraceful
 public import ZP.Cryptid.CertGraceful
 public import ZP.Cryptid.GracefulSeg
 public import ZP.Cryptid.Graceful
+public import ZP.Cryptid.LogicGilbreath
+public import ZP.Cryptid.CertGilbreath
+public import ZP.Cryptid.GilbreathSeg
+public import ZP.Cryptid.Gilbreath
 public import ZP.Count
 public import ZP.PairBPP
 public import ZP.PairPP

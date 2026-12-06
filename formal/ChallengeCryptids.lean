@@ -106,6 +106,24 @@ def IsGraceful (n : Nat) (p L : Nat → Nat) : Prop :=
     max (L i) (L (p i)) - min (L i) (L (p i)) = max (L j) (L (p j)) - min (L j) (L (p j)) → i = j
 /-- The graceful tree conjecture (Ringel–Kotzig): every tree has a graceful labeling. -/
 def Graceful : Prop := ∀ n p, IsTree n p → ∃ L, IsGraceful n p L
+instance (p : Nat) : Decidable (IsPrime p) :=
+  inferInstanceAs (Decidable (2 ≤ p ∧ ∀ d, d < p → 2 ≤ d → p % d ≠ 0))
+/-- The primes below `n`, in increasing order. -/
+def primesBelow (n : Nat) : List Nat := (List.range n).filter fun p => decide (IsPrime p)
+/-- `|a - b|`. -/
+def absDiff (a b : Nat) : Nat := a - b + (b - a)
+/-- The absolute differences of consecutive entries. -/
+def diffs : List Nat → List Nat
+  | a :: b :: t => absDiff b a :: diffs (b :: t)
+  | _ => []
+/-- The `k`-th difference row of `l` (row `0` is `l`). -/
+def diffRow (l : List Nat) : Nat → List Nat
+  | 0 => l
+  | k + 1 => diffs (diffRow l k)
+/-- Gilbreath's conjecture: every difference row of the primes after the first starts with `1`.
+Row `k` of the primes below `n` is the start of row `k` of all the primes. -/
+def Gilbreath : Prop :=
+  ∀ n k, 1 ≤ k → k < (primesBelow n).length → (diffRow (primesBelow n) k).head? = some 1
 def mersenneMachineRows0 : List (Nat × Nat) := [(8,35),(30,8),(23,15),(19,16),(24,20),(26,4),(29,26),(11,30),(0,39),(41,49),(77,0),(73,49),(53,50),(60,54),(61,67),(59,62),(71,68),(48,72),(77,74),(8,82),(88,82),(35,88)]
 /-- `machines/mersenne_native.txt` (22 states, beep state 10, SHA-256 of the
 standard text 27d040128694474b8138c9e973889d9ca69db40fdd3b90ea355d699cd0c9d0af). Row q is (code on 0, code on 1). -/
@@ -236,6 +254,23 @@ def gracefulMachineTable : List (Nat × Nat) :=
   gracefulMachineRows11
 /-- graceful_native as a machine (its beep field is unused). -/
 def gracefulMachine : TM := ⟨gracefulMachineTable, 372⟩
+def gilbreathMachineRows0 : List (Nat × Nat) := [(343,460),(347,352),(145,354),(145,150),(357,362),(365,370),(375,380),(383,388),(391,396),(397,404),(133,280),(105,282),(57,406),(409,414),(417,422),(427,431),(434,426),(437,442),(445,450),(421,456),(462,510),(466,466),(470,470),(474,474),(478,478),(482,274),(225,46),(485,226),(117,602),(298,114),(490,152),(494,108)]
+def gilbreathMachineRows1 : List (Nat × Nat) := [(138,498),(353,502),(184,726),(183,477),(13,506),(513,658),(86,514),(517,522),(527,530),(535,540),(543,548),(551,556),(79,560),(563,184),(567,568),(305,666),(197,570),(197,106),(575,556),(579,584),(211,216),(587,216),(592,220),(595,592),(109,598),(485,606),(489,610),(615,618),(623,616),(125,624),(625,626),(631,258)]
+def gilbreathMachineRows2 : List (Nat × Nat) := [(253,254),(635,632),(281,636),(639,644),(113,640),(43,44),(53,648),(649,650),(315,308),(655,296),(121,656),(14,662),(193,327),(322,662),(671,340),(277,672),(339,322),(695,676),(679,682),(685,690),(305,316),(694,4),(685,8),(7,8),(9,10),(21,18),(17,18),(559,22),(21,22),(7,28),(27,28),(697,32)]
+def gilbreathMachineRows3 : List (Nat × Nat) := [(31,32),(403,36),(35,36),(405,392),(39,40),(49,50),(375,54),(347,700),(459,58),(459,704),(69,175),(63,63),(102,66),(73,708),(69,70),(431,74),(73,74),(79,80),(3,4),(86,207),(89,89),(94,94),(98,98),(141,141),(710,271),(713,230),(126,234),(82,625),(129,130),(497,134),(0,82),(9,0)]
+def gilbreathMachineRows4 : List (Nat × Nat) := [(153,154),(529,158),(157,158),(175,518),(161,162),(171,168),(167,168),(709,172),(171,172),(279,36),(175,167),(179,27),(183,188),(717,184),(193,194),(203,36),(211,208),(207,240),(219,216),(224,224),(666,204),(591,464),(233,496),(723,484),(583,258),(244,244),(237,238),(248,248),(229,250),(264,264),(268,268),(275,276)]
+def gilbreathMachineRows5 : List (Nat × Nat) := [(271,272),(303,304),(129,286),(300,300),(295,150),(665,310),(189,190),(320,320),(327,328),(331,332),(333,696),(18,334),(301,708),(65,680),(406,521),(455,31),(442,649),(45,46),(113,114),(101,102),(0,256),(289,290)]
+/-- `machines/gilbreath_native.txt` (182 states, no beep state, SHA-256 of the
+standard text 395584d39e638b3f49a45ff83a0ae6cbff5354f703cd629f8dcf3f7f128f0b16). Row q is (code on 0, code on 1). -/
+def gilbreathMachineTable : List (Nat × Nat) :=
+  gilbreathMachineRows0 ++
+  gilbreathMachineRows1 ++
+  gilbreathMachineRows2 ++
+  gilbreathMachineRows3 ++
+  gilbreathMachineRows4 ++
+  gilbreathMachineRows5
+/-- gilbreath_native as a machine (its beep field is unused). -/
+def gilbreathMachine : TM := ⟨gilbreathMachineTable, 182⟩
 end ZC
 
 /-!
@@ -284,4 +319,10 @@ theorem ZC.beal_halts_iff : ZC.Halts ZC.bealMachine ↔ ¬ ZC.Beal := by
 /-- The graceful tree machine (372 states) halts iff the graceful tree conjecture fails: some tree
 on `n` vertices has no labeling by distinct `0, …, n - 1` with distinct edge differences. -/
 theorem ZC.graceful_halts_iff : ZC.Halts ZC.gracefulMachine ↔ ¬ ZC.Graceful := by
+  sorry
+
+/-- The Gilbreath machine (182 states) halts iff Gilbreath's conjecture fails: some difference row
+`k ≥ 1` of the primes (row `k + 1` the absolute differences of consecutive entries of row `k`)
+starts with something other than `1`. -/
+theorem ZC.gilbreath_halts_iff : ZC.Halts ZC.gilbreathMachine ↔ ¬ ZC.Gilbreath := by
   sorry

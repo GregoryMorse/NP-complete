@@ -8,6 +8,7 @@ public import ZP.Cryptid.ErdosStraus
 public import ZP.Cryptid.Hadamard
 public import ZP.Cryptid.Beal
 public import ZP.Cryptid.Graceful
+public import ZP.Cryptid.Gilbreath
 
 public section
 
@@ -41,3 +42,6 @@ theorem ZC.beal_halts_iff : ZC.Halts ZC.bealMachine ↔ ¬ ZC.Beal :=
 
 theorem ZC.graceful_halts_iff : ZC.Halts ZC.gracefulMachine ↔ ¬ ZC.Graceful :=
   ZC.gracefulHalts_iff
+
+theorem ZC.gilbreath_halts_iff : ZC.Halts ZC.gilbreathMachine ↔ ¬ ZC.Gilbreath :=
+  ZC.gilbreathHalts_iff

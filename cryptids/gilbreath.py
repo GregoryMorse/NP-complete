@@ -12,14 +12,15 @@ new_{j+1} = R_{j+1}[0] is checked against 1.
 Tape (blank elsewhere), symbols B M 0 1:
 
     [prime generator]  B..B  [old L]  B  [new]
-     M 1^m M 1^d M          1^v M 1^v M ...    each array entry is 1^v M (v >= 0)
+     M 1^d M 1^m W          1^v M 1^v M ...    each array entry is 1^v M (v >= 0)
 
-The prime generator (`primes.py`, started at m = 3 so the array starts as [2]) enters `PR` once
-per prime.  `PR` copies m into a fresh block at the far right (the start of `new`), then each round
-pairs off the first old block A against the last new block B (marking both with `0`), appends
-the leftover D = |A - B| as `0`s, terminates it, unmarks, and erases A.  When `old` is empty the
-last block must be exactly `1 M`, else HALT.  The array drifts right as it is rebuilt, so the gap
-to the generator only grows.
+The prime generator is `primes.py`'s mirrored (every move reversed), so it grows leftwards into the
+blank tape and its home wall W stays put: the gap to the array never closes, whatever the prime gaps.
+It starts at m = 3, so the array starts as [2], and enters `PR` (head on W) once per prime.  `PR`
+copies m into a fresh block at the far right (the start of `new`), then each round pairs off the first
+old block A against the last new block B (marking both with `0`), appends the leftover D = |A - B| as
+`0`s, terminates it, unmarks, and erases A.  When `old` is empty the last block must be exactly
+`1 M`, else HALT.  The array drifts right as it is rebuilt, so the gap only grows.
 """
 import logic
 import primes
@@ -29,22 +30,23 @@ def gilbreath(expect=1):
     """expect != 1 gives a test oracle that halts at the first check."""
     g = primes.prime_generator()
     for q in ('n0', 'n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'nret'):
-        for s in 'BM01':
-            g.d.pop((q, s), None)
+        for x in 'BM01':
+            g.d.pop((q, x), None)
     del g.d[('PR', 'M')]
+    g.d = {k: (w, 'L' if mv == 'R' else 'R', nx) for k, (w, mv, nx) in g.d.items()}   # mirrored
     g.beep = None
-    # ---- init, written right to left:  M111M11M BBBB 11M  (generator m=3,d=2; array [2]) ----
-    seq = ['M', '1', '1', 'B', 'B', 'B', 'B', 'M', '1', '1', 'M', '1', '1', '1', 'M']
+    # ---- init, written right to left:  M11M111W BBBB 11M  (generator d=2, m=3; array [2]) ----
+    seq = ['M', '1', '1', 'B', 'B', 'B', 'B', 'M', '1', '1', '1', 'M', '1', '1', 'M']
     for i, sym in enumerate(seq):
         g.t(f'I{i}', 'B', sym, 'L', f'I{i + 1}' if i + 1 < len(seq) else 'Iend')
-    g.t('Iend', 'B', '.', 'R', 'cm0')
+    g.t('Iend', 'B', '.', 'R', 'WL')          # walk to W, then compare
     g.start = 'I0'
     # ---- transfer the prime m into a new block at the far right ------------------------------
-    g.t('PR', 'M', '.', 'R', 'XTA')
-    g.t('XTA', '0', '.', 'R', 'XTA')
+    g.t('PR', 'M', '.', 'L', 'XTA')
+    g.t('XTA', '0', '.', 'L', 'XTA')
     g.t('XTA', '1', '0', 'R', 'XT1')
-    g.t('XTA', 'M', '.', 'L', 'XTR')
-    g.t('XT1', '01M', '.', 'R', 'XT1')        # generator
+    g.t('XTA', 'M', '.', 'R', 'XTR')
+    g.t('XT1', '0M', '.', 'R', 'XT1')         # marked units, W
     g.t('XT1', 'B', '.', 'R', 'XT2')
     g.t('XT2', 'B', '.', 'R', 'XT2')          # gap
     g.t('XT2', '1M', '.', 'R', 'XT3')
@@ -58,13 +60,9 @@ def gilbreath(expect=1):
     g.t('XB2', '1M', '.', 'L', 'XB2')
     g.t('XB2', 'B', '.', 'L', 'XB3')
     g.t('XB3', 'B', '.', 'L', 'XB3')
-    g.t('XB3', '1M', '.', 'L', 'XB4')
-    g.t('XB4', '1M', '.', 'L', 'XB4')
-    g.t('XB4', '0', '.', 'R', 'XTA')
-    g.t('XTR', '0', '1', 'L', 'XTR')          # m copied: restore it, go to A
-    g.t('XTR', 'M', '.', 'R', 'XG1')
-    g.t('XG1', '1M', '.', 'R', 'XG1')
-    g.t('XG1', 'B', '.', 'R', 'XG2')
+    g.t('XB3', 'M', '.', 'L', 'XTA')          # W: on to the next unit of m
+    g.t('XTR', '0', '1', 'R', 'XTR')          # m copied: restore it, go to A
+    g.t('XTR', 'M', '.', 'R', 'XG2')
     g.t('XG2', 'B', '.', 'R', 'XG2')
     g.t('XG2', '1', '0', 'R', 'PE')
     g.t('XG2', 'M', '.', 'R', 'CBg')
@@ -144,9 +142,7 @@ def gilbreath(expect=1):
     g.t('BA1', '1M', '.', 'L', 'BA1')         # back to the generator, next candidate
     g.t('BA1', 'B', '.', 'L', 'BA2')
     g.t('BA2', 'B', '.', 'L', 'BA2')
-    g.t('BA2', '1M', '.', 'L', 'BA3')
-    g.t('BA3', '1M', '.', 'L', 'BA3')
-    g.t('BA3', 'B', '.', 'R', 'NC')
+    g.t('BA2', 'M', '.', 'L', 'NC1')          # W
     return g, halts
 
 

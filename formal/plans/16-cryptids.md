@@ -70,7 +70,11 @@ comparator-checked theorem in its own Challenge, `ChallengeCryptids.lean` (the m
      checks that the labels and then the computed differences are permutations of `0, …, n - 1`;
      two odometers, labelings inside trees, are enumerated in order through a mixed-radix value
      `oval`, so the first graceful labeling is reached, or the labelings run out and it halts).
-     Next: Gilbreath. 196 took about 1300 lines in all.
+     **Gilbreath is done** (`ZP/Cryptid/Gilbreath.lean` on the segments from `scripts/gen_gilbreath.py`:
+     the prime generator is mirrored so it grows away from the array; per prime the array, the last
+     column of the difference rows, is rebuilt one `|A - B|` at a time, and `gilbreath_iff` reduces
+     the conjecture to the last entry being `1` for every prime `p ≥ 3`).
+     196 took about 1300 lines in all.
 3. **Singmaster** (BBB, compiled): `MacroSimB` for a compiled machine via `ZP/GenStep.lean`'s
    `quasihalts_iff_of_macroSimB`, one round per `a`.
 4. **abc** (BBBB): define `Pseudoquasihalts` (beep counts between consecutive boops take some value
@@ -89,5 +93,5 @@ comparator-checked theorem in its own Challenge, `ChallengeCryptids.lean` (the m
 - [x] Hadamard
 - [x] Beal
 - [x] graceful tree
-- [ ] Gilbreath
+- [x] Gilbreath
 - [ ] Singmaster, abc
