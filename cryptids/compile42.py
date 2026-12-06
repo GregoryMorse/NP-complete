@@ -1,0 +1,80 @@
+"""Compile a 4-symbol logical machine (native/logic.py LTM, symbols B M 0 1) to a 2-symbol
+Turing machine in the cryptids/tm.py dict form, preserving specified halts and beep/boop states.
+
+Each logical cell is two physical cells, encoded (first cell = p0, second = p1):
+    B=(0,0)  M=(0,1)  0=(1,0)  1=(1,1)                  (native/final.ENC)
+The head sits on the first (even) physical cell at the start of every logical step. A logical
+transition (read S, write W, move, next) becomes:
+    R0@q   read p0, move R                       -> R1@q@<p0>
+    R1@q@b read p1; now S is known               -> WB@q@S   (or HALT if (q,S) undefined)
+    WB@q@S write p1=w1 was already... (see below)
+We write the second cell first (we are on it), step back, write the first cell, then step over
+the logical cell in the move direction.  A missing logical transition compiles to a specified
+HALT.  The logical start/beep/boop states map to their R0@ states (entered once per visit).
+"""
+from tm import HALT
+
+ENC = {'B': (0, 0), 'M': (0, 1), '0': (1, 0), '1': (1, 1)}
+DEC = {v: k for k, v in ENC.items()}
+
+
+def compile(m, beep=None, boop=None):
+    """m: a native.logic.LTM.  Returns (T, start, beep2, boop2) for tm.py."""
+    T = {}
+
+    def R0(q):
+        return f'R0@{q}'
+
+    def R1(q, b0):
+        return f'R1@{q}@{b0}'
+
+    def WB(q, s):
+        return f'WB@{q}@{s}'
+
+    def SK(n, mv):
+        return f'SK@{n}@{mv}'
+
+    # read phase: R0 reads p0 (identity write, move R); R1 reads p1 and dispatches on S
+    states = {q for q, _ in m.d} | {n for (_, _, n) in m.d.values()}
+    for q in sorted(states):
+        T[R0(q)] = ((0, 'R', R1(q, 0)), (1, 'R', R1(q, 1)))
+        for b0 in (0, 1):
+            branch = []
+            for b1 in (0, 1):
+                s = DEC[(b0, b1)]
+                tr = m.d.get((q, s))
+                branch.append(HALT if tr is None else WB(q, s))
+            T[R1(q, b0)] = (_entry(branch[0], m, q, DEC[(b0, 0)]),
+                            _entry(branch[1], m, q, DEC[(b0, 1)]))
+    # write phase: WB writes w0 on the 1st cell (w1 was written by R1), steps into move dir
+    for (q, s), (w, mv, n) in m.d.items():
+        w0, _ = ENC[w if w != '.' else s]
+        T[WB(q, s)] = _wb(w0, mv, n)
+    # skip states: after writing w0 on the 1st cell, cross the logical cell to the next even cell
+    seen = set()
+    for (q, s), (w, mv, n) in m.d.items():
+        key = (n, mv)
+        if key in seen:
+            continue
+        seen.add(key)
+        if mv == 'R':                 # at 1st cell; R to 2nd, R to next even
+            T[SK(n, mv)] = ((0, 'R', R0(n)), (1, 'R', R0(n)))
+        else:                         # at 1st cell; L to prev 2nd, L to prev even
+            T[SK(n, mv)] = ((0, 'L', R0(n)), (1, 'L', R0(n)))
+    start = R0(m.start)
+    return T, start, (R0(beep) if beep else None), (R0(boop) if boop else None)
+
+
+def _entry(target, m, q, s):
+    """R1's branch cell: if it is a WB (defined transition) we move L onto the 1st cell here,
+    writing p1 first; if HALT, halt in place."""
+    if target == HALT:
+        return HALT
+    w = m.d[(q, s)][0]
+    _, w1 = ENC[w if w != '.' else s]
+    return (w1, 'L', target)          # write 2nd cell, step L onto 1st cell
+
+
+def _wb(w0, mv, n):
+    # on the 1st cell: write w0, then move toward the next logical cell via a skip state
+    return ((w0, mv, f'SK@{n}@{mv}'), (w0, mv, f'SK@{n}@{mv}'))
