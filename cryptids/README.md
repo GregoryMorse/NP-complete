@@ -48,6 +48,7 @@ protected sink state so two states merge only if they halt on exactly the same i
 | Mersenne primes | BBB | infinitely many Mersenne primes | (direct 2-symbol) | 22 | `mersenne.py`, `test_mersenne.py`, `machines/mersenne_native.*` |
 | Erdős–Moser | BB | 1^k + … + (m−1)^k = m^k only for 1 + 2 = 3 | 68 | 131 | `erdosmoser.py`, `test_erdosmoser.py`, `machines/erdosmoser_native.*` |
 | 196 / Lychrel | BB | 196's reverse-and-add trajectory never reaches a palindrome | 87 | 142 | `lychrel.py`, `test_lychrel.py`, `machines/lychrel196_native.*` |
+| Erdős–Straus | BB | every n ≥ 2 has 4/n = 1/x + 1/y + 1/z | 91 | 187 | `erdosstraus.py`, `test_erdosstraus.py`, `machines/erdosstraus_native.*` |
 
 **Perfect cuboid** (`cuboid.py`). Halts iff some positive a, b, c make a²+b², a²+c², b²+c² and
 a²+b²+c² all perfect squares. It walks every composition a+b+c = N (N = 3, 4, …), each step a
@@ -119,6 +120,16 @@ decides the next carry, and the finished digit is copied to the left end, so the
 again finds its number and its reversal side by side. A palindrome check (P = S blockwise) runs
 before each round. Tests: x = 196, 887, 1675, … (10 rounds) decoded at every compare;
 controls 87 (4 rounds), 89 (24 rounds), 10, 19, 5, 1221 halt at the right palindromes.
+
+**Erdős–Straus** (`erdosstraus.py`, BB). With a = 4x − n and b = nx the equation becomes
+1/y + 1/z = a/b, so z = by/D with D = ay − b. For each n the machine tries x = n, n − 1, … while
+a ≥ 1, and for each x it tries y = 1, 2, … while D ≤ b. D > 0 with D | by is a solution. The tape
+holds D as signed unary at its left end (zeros negative, ones positive), then a, n², n, b and
+by. Each y-step adds a to D one unit at a time and appends b to by. Divisibility is checked by
+walking a mark through D once per unit of by. Each x-step takes 4 off a and n off b. If a runs
+out, HALT. Tests: every divisibility test for n ≤ 14 is decoded and matches the reference, in
+the reference's order. An x = n-only oracle halts at n = 7, both logically and after compiling
+and golfing.
 
 `ustack.py` (+ `test_ustack.py`) compiles a small unary stack language (named slots, a FIFO queue,
 beep/boop) to logical machines; it is the quick route for arithmetic programs, at a large size cost.
