@@ -63,10 +63,10 @@ jobs:
         run: python3 formal/gen_challenge.py --check
       - name: Generated tables match machines/*.tbl
         run: |
-          for m in zp_native zpp_native zps_native zfactor_native zdlog_native zgi_native twinprime_native zconp_native zmul_native zmm_native; do
+          for m in zp_native zpp_native zps_native zfactor_native zdlog_native zgi_native twinprime_native zconp_native zmul_native zmm_native mersenne_native; do
             python3 formal/gen_table.py $m
           done
-          git diff --exit-code formal/ZP/Table*.lean
+          git diff --exit-code formal/ZP/Table*.lean formal/ZP/Cryptid/Table*.lean
       - name: Generated logical machines and certificates match native/*.py
         run: |
           for m in zp base zpp zps zfac zdl zgi zconp baseconp basemul zmul zmm; do
@@ -86,7 +86,6 @@ jobs:
             python3 scripts/annotate.py build.log
             exit 1
           }
-
   comparator:
     name: Palomar Comparator
     runs-on: ubuntu-latest
@@ -110,5 +109,12 @@ jobs:
           set -o pipefail
           ./formal/scripts/verify-comparator.sh 2>&1 | tee comparator.log || {
             tail -c 2500 comparator.log | python3 -c 'import sys; print("::error::" + sys.stdin.read().replace("%", "%25").replace("\n", "%0A"))'
+            exit 1
+          }
+      - name: lake comparator (cryptids)
+        run: |
+          set -o pipefail
+          ./formal/scripts/verify-comparator.sh comparator_cryptids.json 2>&1 | tee comparator_cryptids.log || {
+            tail -c 2500 comparator_cryptids.log | python3 -c 'import sys; print("::error::" + sys.stdin.read().replace("%", "%25").replace("\n", "%0A"))'
             exit 1
           }

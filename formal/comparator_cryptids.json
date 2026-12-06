@@ -1,0 +1,7 @@
+{
+  "challenge_module": "ChallengeCryptids",
+  "solution_module": "SolutionCryptids",
+  "theorem_names": ["ZC.mersenne_quasihalts_iff"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

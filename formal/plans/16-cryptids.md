@@ -1,0 +1,61 @@
+# 16 — Cryptids (`cryptids/`): one theorem per machine
+
+Eleven hand-designed machines for open problems (`cryptids/README.md`). Each gets a
+comparator-checked theorem in its own Challenge, `ChallengeCryptids.lean` (the main
+`Challenge.lean` is at its 100 KiB cap):
+
+| machine | mode | statement |
+|---|---|---|
+| Mersenne primes | BBB | `ZC.Quasihalts ZC.mersenneMachine ↔ ¬ ZC.MersennePrimes` |
+| Singmaster (full) | BBB | `ZC.Quasihalts ZC.singmasterMachine ↔ ZC.Singmaster` (N bounded) |
+| perfect cuboid, Gilbreath, Erdős–Moser, 196, Erdős–Straus, Beal, Hadamard, graceful tree | BB | `ZC.Halts ZC.xMachine ↔ ¬ ZC.X` |
+| abc | BBBB | `ZC.Pseudoquasihalts ZC.abcMachine ↔ ¬ ZC.ABC` (definition to add) |
+
+## Layout (done)
+
+- **Trusted:** `ZP/Cryptid/Defs.lean` (namespace `ZC`): verbatim copies of `TM`, `Conf`, `TM.step`,
+  `TM.conf`, `Quasihalts`, plus `Halts` and `IsPrime`. One `ZP/Cryptid/Defs<X>.lean` per conjecture and
+  the generated `ZP/Cryptid/Table<X>.lean` (`gen_table.py` `CTABLES`; a BB machine has no beep, so
+  its `beep` field is the table length). The definitions live in their own namespace because the
+  cryptid Challenge must be self-contained: the project module `ZP/Cryptid/AllDefs.lean` is the same
+  generated block (`gen_challenge.py`, `CROOTS`), and it can sit beside `ZP/AllDefs.lean` in one
+  environment only under another namespace.
+- **Bridge** (`ZP/Cryptid/Bridge.lean`): `ZC.TM.toZP`, `conf_toZP`, `halts_iff`, `quasihalts_iff`, so
+  the whole `ZP` development applies.
+- **Direct tables** (`ZP/BinRun.lean`): the twin proof's stream-zipper lemmas with the machine as a
+  parameter, and `quasihalts_of_segs` (a sequence of segments, each beeping once iff `bad n`, gives
+  `Quasihalts M ↔ ∃ N, ∀ n ≥ N, ¬ bad n`).
+- **Compiled halting** (`ZP/CompileHalt.lean`): `Cert.halts_iff`. If the logical machine runs forever
+  exactly when `P` holds and otherwise reaches one of the listed specified halts `H`, and the kernel
+  checks (`checkHalt`) that the table, entered as each listed gadget, halts within its window, then
+  `Halts K.T ↔ ¬ P`.
+
+## Per machine
+
+1. **Mersenne** (`ZP/Cryptid/Mersenne.lean`), done: the twin walk renumbered, a `d ∣ m`-only
+   check, the doubling rebuild (`dblStep`, `dbl`, `rb`), candidates `2 ^ (n + 2) - 1`.
+2. **BB machines**, each in two parts:
+   - *certificate*: `gen_cryptid.py NAME` (written; tried on 196, whose entry map it recovers)
+     writes `ZP/Cryptid/Logic<X>.lean`: the `LTM` table, `entry`/`side`/`glen`, the halt list `H`,
+     `Cert.OK` and the `checkHalt` facts by `decide +kernel`, and `x_halts_iff` (the table halts iff `¬ P`
+     given the two logical facts). It needs `ZC.xMachine`: add the table to `gen_table.py`'s `CTABLES`
+     and `gen_challenge.py`'s `CROOTS`. Do this only after the
+     golfed tables are final (`cryptids/golfsearch.py`), since the certificate is for one table.
+   - *logical correctness*: `P → ∀ k, ∃ c, L.conf k = some c` and `¬ P → reaches H`, with
+     `ZP/SymExec.lean` segments for each phase and loop inductions over the unary tape layout that
+     `cryptids/test_<x>.py` already decodes. Suggested order, cheapest first: 196 (digit arithmetic,
+     87 logical states), perfect cuboid (sums of odd numbers), Erdős–Moser, Gilbreath, Erdős–Straus,
+     Beal, Hadamard, graceful tree. Estimate 2000–5000 lines each.
+3. **Singmaster** (BBB, compiled): `MacroSimB` for a compiled machine via `ZP/GenStep.lean`'s
+   `quasihalts_iff_of_macroSimB`, one round per `a`.
+4. **abc** (BBBB): define `Pseudoquasihalts` (beep counts between consecutive boops take some value
+   infinitely often) in `ZP/Cryptid/Defs.lean`, then prove it the same way as Singmaster.
+
+## Checklist
+
+- [x] namespace `ZC`, `ChallengeCryptids.lean`, `SolutionCryptids.lean`, `comparator_cryptids.json`
+- [x] `Bridge`, `BinRun`, `CompileHalt`
+- [x] Mersenne
+- [ ] certificates for the eight BB tables (after the golf audit)
+- [ ] 196, cuboid, Erdős–Moser, Gilbreath, Erdős–Straus, Beal, Hadamard, graceful tree
+- [ ] Singmaster, abc

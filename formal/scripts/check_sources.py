@@ -3,7 +3,7 @@
 
 * every .lean file starts with the `module` header (comments allowed before it);
 * no file exceeds 10,000 lines;
-* prints each `sorry` outside Challenge.lean (Challenge's are deliberate).
+* prints each `sorry` outside the Challenge files (their sorries are deliberate).
 """
 import pathlib
 import re
@@ -24,7 +24,7 @@ for p in sorted(root.rglob('*.lean')):
     if text.count('\n') > 10000:
         print(f'{p.relative_to(root)}: over 10,000 lines')
         bad = True
-    if p.name != 'Challenge.lean':
+    if p.name not in ('Challenge.lean', 'ChallengeCryptids.lean'):
         for i, line in enumerate(body.split('\n'), 1):
             if re.search(r'\bsorry\b', line):
                 sorries.append(f'{p.relative_to(root)}:{i}')

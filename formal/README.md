@@ -92,6 +92,20 @@ Shared infrastructure: `Ext` (extension of logical machines), `LogicBase` (zp2 w
 transitions that the derived machines change), `LogicalG` (generic simulation from a per-pair
 lemma), `Compile` (generic over a `Cert`), `GenericP` (any truth function).
 
+## Cryptids
+The hand-designed machines of `cryptids/` (open problems: Mersenne primes, perfect cuboid, Beal, …) have their
+own Challenge, `ChallengeCryptids.lean`, with `SolutionCryptids.lean` and `comparator_cryptids.json`; the main
+Challenge is at its size cap. Their trusted definitions are in the namespace `ZC` (`ZP/Cryptid/Defs*.lean`,
+`ZP/Cryptid/Table*.lean`, assembled by `gen_challenge.py` into the Challenge and `ZP/Cryptid/AllDefs.lean`), and
+`ZP/Cryptid/Bridge.lean` proves they agree with `ZP`'s. Proved so far:
+
+| machine (states) | cryptid Challenge theorem | files |
+|---|---|---|
+| Mersenne primes (22) | `ZC.mersenne_quasihalts_iff` | `Cryptid/DefsMersenne Cryptid/TableMersenne BinRun Cryptid/Mersenne` |
+
+`ZP/CompileHalt.lean` (`Cert.halts_iff`) and `gen_cryptid.py` reduce each BB cryptid's table to its logical
+machine; the plan for the rest is `plans/16-cryptids.md`.
+
 ## Status
 * CI (`.github/workflows/ci.yml`, job *Lean*) builds everything and prints a census of the
   open `sorry`s. It also checks that `ZP/Table.lean` matches the current `machines/zp_native.tbl` and that

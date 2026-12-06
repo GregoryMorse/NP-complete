@@ -45,6 +45,11 @@ public import ZP.ChecksTwin
 public import ZP.TwinTM
 public import ZP.TwinRound
 public import ZP.MainTwin
+public import ZP.CompileHalt
+public import ZP.BinRun
+public import ZP.Cryptid.AllDefs
+public import ZP.Cryptid.Bridge
+public import ZP.Cryptid.Mersenne
 public import ZP.Count
 public import ZP.PairBPP
 public import ZP.PairPP

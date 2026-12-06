@@ -1,0 +1,12 @@
+/-!
+# Cryptids: advertised statements
+
+Hand-designed 2-symbol machines for open problems (`cryptids/README.md`). Each table is the literal
+file `machines/<name>.txt`; `ZC.Halts`, `ZC.Quasihalts` and the conjectures are defined above, in
+core Lean only.
+-/
+
+/-- The Mersenne-prime beeper (22 states) beeps infinitely often iff there are infinitely many
+Mersenne primes. -/
+theorem ZC.mersenne_quasihalts_iff : ZC.Quasihalts ZC.mersenneMachine ↔ ¬ ZC.MersennePrimes := by
+  sorry

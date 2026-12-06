@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Generate Challenge.lean and ZP/AllDefs.lean: a self-contained module (Lean core only) made of the trusted
+"""Generate Challenge.lean and ZP/AllDefs.lean (and, the same way for the cryptids, ChallengeCryptids.lean
+and ZP/Cryptid/AllDefs.lean): a self-contained module (Lean core only) made of the trusted
 definition files in the import closure of the old Challenge, followed by `challenge_statements.lean.in`.
 
 Palomar compiles the Challenge alone against Lean core, so it may not import project modules.
@@ -15,6 +16,8 @@ ROOT = Path(__file__).parent
 ROOTS = ['ZP.Defs', 'ZP.Table', 'ZP.DefsPP', 'ZP.DefsBPP', 'ZP.DefsMH', 'ZP.DefsLP', 'ZP.DefsLNL', 'ZP.TablePoly', 'ZP.TableLP', 'ZP.TableLNL', 'ZP.TableMM', 'ZP.DefsPS', 'ZP.DefsF', 'ZP.DefsD', 'ZP.DefsG',
          'ZP.DefsNTT', 'ZP.TableNTT', 'ZP.DefsTwin', 'ZP.TableTwin', 'ZP.DefsMul', 'ZP.DefsMM', 'ZP.TableMul',
          'ZP.DefsConp', 'ZP.TableConp', 'ZP.DefsPoly']
+# the cryptids (`cryptids/`, namespace ZC) have their own Challenge, ChallengeCryptids.lean
+CROOTS = ['ZP.Cryptid.Defs', 'ZP.Cryptid.DefsMersenne', 'ZP.Cryptid.TableMersenne']
 WIDTH = 600
 
 def path(m): return ROOT / (m.replace('.', '/') + '.lean')
@@ -22,7 +25,7 @@ def path(m): return ROOT / (m.replace('.', '/') + '.lean')
 def imports(m):
     return re.findall(r'^public import (\S+)$', path(m).read_text(), re.M)
 
-def build(roots):
+def build(roots, ns='ZP'):
     order, seen = [], set()
     def visit(m):
         if m in seen: return
@@ -71,25 +74,31 @@ def build(roots):
     # one namespace block (the sources only open and close `namespace ZP`) and no provenance headers: the Challenge is
     # capped at 1,000 lines and 100 KiB
     defs = re.sub(r'/- ## \S+ -/\n', '', defs)
-    defs = re.sub(r'end ZP\n\s*namespace ZP\n', '', defs)
+    defs = re.sub(rf'end {ns}\n\s*namespace {ns}\n', '', defs)
     defs = re.sub(r'\n\n+', '\n', defs)
     defs = re.sub(r'(/- ## \S+ -/\n)\n', r'\1', defs)
-    defs = re.sub(r'(namespace ZP\n)\n', r'\1', defs)
+    defs = re.sub(rf'(namespace {ns}\n)\n', r'\1', defs)
     defs = re.sub(r'(\]\n)\n(?=def \w+Rows\d+ )', r'\1', defs)
     return defs
 
-defs = build(ROOTS)
-alldefs_body = defs
-stm = (ROOT / 'challenge_statements.lean.in').read_text()
-out = ('module\n\n@[expose] public section\n\n' + defs.strip('\n') + '\n\n' + stm)
-alldefs = 'module\n\n@[expose] public section\n\n' + alldefs_body.strip('\n') + '\n'
-f = ROOT / 'Challenge.lean'
-fa = ROOT / 'ZP' / 'AllDefs.lean'
+TARGETS = [(ROOTS, 'ZP', 'challenge_statements.lean.in', 'Challenge.lean', 'ZP/AllDefs.lean'),
+           (CROOTS, 'ZC', 'challenge_cryptids.lean.in', 'ChallengeCryptids.lean',
+            'ZP/Cryptid/AllDefs.lean')]
+stale = []
+for roots, ns, stmf, chf, adf in TARGETS:
+    defs = build(roots, ns)
+    stm = (ROOT / stmf).read_text()
+    out = ('module\n\n@[expose] public section\n\n' + defs.strip('\n') + '\n\n' + stm)
+    alldefs = 'module\n\n@[expose] public section\n\n' + defs.strip('\n') + '\n'
+    f, fa = ROOT / chf, ROOT / adf
+    if '--check' in sys.argv:
+        if not f.exists() or f.read_text() != out or fa.read_text() != alldefs:
+            stale.append(f'{chf} / {adf}')
+    else:
+        f.write_text(out)
+        fa.write_text(alldefs)
+        print(chf, len(out.splitlines()), 'lines', len(out.encode()), 'bytes')
+if stale:
+    sys.exit(', '.join(stale) + ' out of date: run python3 gen_challenge.py')
 if '--check' in sys.argv:
-    if f.read_text() != out or fa.read_text() != alldefs:
-        sys.exit('Challenge.lean / ZP/AllDefs.lean are out of date: run python3 gen_challenge.py')
-    print('Challenge.lean up to date')
-else:
-    f.write_text(out)
-    fa.write_text(alldefs)
-    print(len(out.splitlines()), 'lines', len(out.encode()), 'bytes')
+    print('Challenge files up to date')

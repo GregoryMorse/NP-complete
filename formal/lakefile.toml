@@ -1,6 +1,6 @@
 name = "ZP"
 version = "0.1.0"
-defaultTargets = ["ZP", "Challenge", "Solution"]
+defaultTargets = ["ZP", "Challenge", "Solution", "ChallengeCryptids", "SolutionCryptids"]
 
 [[lean_lib]]
 name = "ZP"
@@ -12,3 +12,11 @@ roots = ["Challenge"]
 [[lean_lib]]
 name = "Solution"
 roots = ["Solution"]
+
+[[lean_lib]]
+name = "ChallengeCryptids"
+roots = ["ChallengeCryptids"]
+
+[[lean_lib]]
+name = "SolutionCryptids"
+roots = ["SolutionCryptids"]
