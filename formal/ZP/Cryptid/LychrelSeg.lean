@@ -1,6 +1,6 @@
 module
 
-public import ZP.SymExec
+public import ZP.Cryptid.SegBase
 public import ZP.Cryptid.LogicLychrel
 
 @[expose] public section
@@ -10,29 +10,9 @@ machine `lychrelLogic` (`ZP/Cryptid/Lychrel.lean` puts them together). -/
 
 namespace ZP.Lyc
 
+open ZP.Cry
+
 abbrev LL : LTM := lychrelLogic
-
-def S0 : List Nat := [0]
-def S1 : List Nat := [1]
-def S12 : List Nat := [1, 2]
-def S13 : List Nat := [1, 3]
-def S123 : List Nat := [1, 2, 3]
-
-def W12 (w : List Nat) : Prop := ∀ a ∈ w, a ∈ S12
-def W13 (w : List Nat) : Prop := ∀ a ∈ w, a ∈ S13
-def W123 (w : List Nat) : Prop := ∀ a ∈ w, a ∈ S123
-
-theorem rep0 (n : Nat) : ∀ a ∈ List.replicate n 0, a ∈ S0 := by
-  intro a h
-  rw [List.eq_of_mem_replicate h]
-  simp [S0]
-
-theorem map_constF (c : Nat) : ∀ l : List Nat, l.map (Fn.const c).app = List.replicate l.length c
-  | [] => rfl
-  | _ :: l => congrArg (c :: ·) (map_constF c l)
-
-macro "osimp" : tactic =>
-  `(tactic| simp [dR, Item.den, List.getD, map_id_app, Fn.app, map_constF])
 
 /-- From the blank tape: `0 M`, `P = 000`, `M`, `S = 196`, the first digit round begins. -/
 theorem init  :

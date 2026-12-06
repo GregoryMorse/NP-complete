@@ -47,7 +47,7 @@ protected sink state so two states merge only if they halt on exactly the same i
 | Singmaster (full) | BBB | N(a), the multiplicity of a in Pascal's triangle, is bounded | 72 | 203 | `singmaster.py`, `test_singmaster.py`, `machines/singmaster_native.*` |
 | Mersenne primes | BBB | infinitely many Mersenne primes | (direct 2-symbol) | 22 | `mersenne.py`, `test_mersenne.py`, `machines/mersenne_native.*` |
 | Erdős–Moser | BB | 1^k + … + (m−1)^k = m^k only for 1 + 2 = 3 | 68 | 126 | `erdosmoser.py`, `test_erdosmoser.py`, `machines/erdosmoser_native.*` |
-| 196 / Lychrel | BB | 196's reverse-and-add trajectory never reaches a palindrome | 87 | 142 | `lychrel.py`, `test_lychrel.py`, `machines/lychrel196_native.*` |
+| 196 / Lychrel | BB | 196's reverse-and-add trajectory never reaches a palindrome | 87 | 141 | `lychrel.py`, `test_lychrel.py`, `machines/lychrel196_native.*` |
 | Erdős–Straus | BB | every n ≥ 2 has 4/n = 1/x + 1/y + 1/z | 91 | 187 | `erdosstraus.py`, `test_erdosstraus.py`, `machines/erdosstraus_native.*` |
 | Beal | BB | A^x + B^y = C^z, x, y, z ≥ 3 forces a common factor of A, B | 119 | 216 | `beal.py`, `test_beal.py`, `machines/beal_native.*` |
 | Hadamard | BB | a Hadamard matrix of every order 4k exists | 100 | 170 | `hadamard.py`, `test_hadamard.py`, `machines/hadamard_native.*` |

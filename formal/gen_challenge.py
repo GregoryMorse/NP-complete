@@ -17,8 +17,8 @@ ROOTS = ['ZP.Defs', 'ZP.Table', 'ZP.DefsPP', 'ZP.DefsBPP', 'ZP.DefsMH', 'ZP.Defs
          'ZP.DefsNTT', 'ZP.TableNTT', 'ZP.DefsTwin', 'ZP.TableTwin', 'ZP.DefsMul', 'ZP.DefsMM', 'ZP.TableMul',
          'ZP.DefsConp', 'ZP.TableConp', 'ZP.DefsPoly']
 # the cryptids (`cryptids/`, namespace ZC) have their own Challenge, ChallengeCryptids.lean
-CROOTS = ['ZP.Cryptid.Defs', 'ZP.Cryptid.DefsMersenne', 'ZP.Cryptid.DefsLychrel', 'ZP.Cryptid.TableMersenne',
-          'ZP.Cryptid.TableLychrel']
+CROOTS = ['ZP.Cryptid.Defs', 'ZP.Cryptid.DefsMersenne', 'ZP.Cryptid.DefsLychrel', 'ZP.Cryptid.DefsCuboid',
+          'ZP.Cryptid.TableMersenne', 'ZP.Cryptid.TableLychrel', 'ZP.Cryptid.TableCuboid']
 WIDTH = 600
 
 def path(m): return ROOT / (m.replace('.', '/') + '.lean')

@@ -1,8 +1,8 @@
 {
  "name": "lychrel196_native",
- "states": 142,
+ "states": 141,
  "start": 0,
- "sha256": "d25953fa0a08fcec648d6c96cee3f079535b0c8b797da3b2ee00af07537515a7",
+ "sha256": "bd8869a792b9584d3d3163bc20373f3f300acc7b60f1af72853e16e7f5ababdf",
  "reference": "cryptids/test_lychrel.py (passed)",
  "design": "cryptids/lychrel.py",
  "format": "states '_'-separated; state = 'w0M0n0,w1M1n1'; '---' halt/undefined; start = 0",
@@ -147,8 +147,22 @@
   "q137",
   "q138",
   "q139",
-  "q140",
-  "q141"
+  "q140"
  ],
- "property": "halts iff the reverse-and-add trajectory of 196 reaches a palindrome (196 not a Lychrel number)"
+ "property": "halts iff the reverse-and-add trajectory of 196 reaches a palindrome (196 not a Lychrel number)",
+ "sides": {
+  "AF": 1,
+  "CL": 0,
+  "CL0": 0,
+  "CR": 0,
+  "ER": 0,
+  "K3": 1,
+  "RR": 1,
+  "RS": 0,
+  "SM": 0,
+  "SW": 0,
+  "TSL": 1,
+  "TSL2": 1,
+  "TSl": 1
+ }
 }

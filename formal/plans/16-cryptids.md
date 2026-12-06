@@ -35,7 +35,9 @@ comparator-checked theorem in its own Challenge, `ChallengeCryptids.lean` (the m
 1. **Mersenne** (`ZP/Cryptid/Mersenne.lean`), done: the twin walk renumbered, a `d ∣ m`-only
    check, the doubling rebuild (`dblStep`, `dbl`, `rb`), candidates `2 ^ (n + 2) - 1`.
 2. **BB machines**, each in two parts:
-   - *certificate*: `gen_cryptid.py NAME` (written; tried on 196, whose entry map it recovers)
+   - *certificate*: (a gadget may read the neighbouring cells: `checkOne` runs it in the 6-cell
+     window under all 16 neighbour contents, and `gen_cryptid.py` simulates the same; exact golfs
+     produce such gadgets) `gen_cryptid.py NAME` (written; tried on 196, whose entry map it recovers)
      writes `ZP/Cryptid/Logic<X>.lean`: the `LTM` table, `entry`/`side`/`glen`, the halt list `H`,
      `Cert.OK` and the `checkHalt` facts by `decide +kernel`, and `x_halts_iff` (the table halts iff `¬ P`
      given the two logical facts). It needs `ZC.xMachine`: add the table to `gen_table.py`'s `CTABLES`
@@ -46,7 +48,9 @@ comparator-checked theorem in its own Challenge, `ChallengeCryptids.lean` (the m
      `cryptids/test_<x>.py` already decodes. **196 is done** (`ZP/Cryptid/Lychrel.lean`, 841 lines, on
      38 generated segments in `ZP/Cryptid/LychrelSeg.lean` from `scripts/gen_lychrel.py`: a compare pass,
      an add pass digit by digit, a copy, the round end; `lnorm` keeps every junction in one normal form).
-     Next, cheapest first: perfect cuboid (sums of odd numbers), Erdős–Moser, Gilbreath, Erdős–Straus,
+     **Perfect cuboid is done** (`ZP/Cryptid/Cuboid.lean`, 513 lines, on 36 segments from
+     `scripts/gen_cuboid.py`). The generators share `scripts/segkit.py`, the Lean side
+     `ZP/Cryptid/SegBase.lean`. Next: Erdős–Moser, Gilbreath, Erdős–Straus,
      Beal, Hadamard, graceful tree. 196 took about 1300 lines in all.
 3. **Singmaster** (BBB, compiled): `MacroSimB` for a compiled machine via `ZP/GenStep.lean`'s
    `quasihalts_iff_of_macroSimB`, one round per `a`.
@@ -60,5 +64,6 @@ comparator-checked theorem in its own Challenge, `ChallengeCryptids.lean` (the m
 - [x] Mersenne
 - [ ] certificates for the eight BB tables (after the golf audit)
 - [x] 196 (certificate and logic)
-- [ ] cuboid, Erdős–Moser, Gilbreath, Erdős–Straus, Beal, Hadamard, graceful tree
+- [x] perfect cuboid
+- [ ] Erdős–Moser, Gilbreath, Erdős–Straus, Beal, Hadamard, graceful tree
 - [ ] Singmaster, abc

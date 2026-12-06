@@ -59,6 +59,14 @@ def revAddIter : Nat → Nat → Nat
 /-- 196 is a Lychrel number: no number on its reverse-and-add trajectory (196 itself included)
 is a palindrome. -/
 def Lychrel196 : Prop := ∀ n, digits (revAddIter n 196) ≠ (digits (revAddIter n 196)).reverse
+/-- `n` is a perfect square. -/
+def IsSquare (n : Nat) : Prop := ∃ r, r * r = n
+/-- No perfect cuboid exists: no positive integers `a, b, c` make the face diagonals
+`a² + b²`, `a² + c²`, `b² + c²` and the space diagonal `a² + b² + c²` all perfect squares. -/
+def NoPerfectCuboid : Prop :=
+  ∀ a b c, 0 < a → 0 < b → 0 < c →
+    ¬ (IsSquare (a * a + b * b) ∧ IsSquare (a * a + c * c) ∧ IsSquare (b * b + c * c) ∧
+      IsSquare (a * a + b * b + c * c))
 def mersenneMachineRows0 : List (Nat × Nat) := [(8,35),(30,8),(23,15),(19,16),(24,20),(26,4),(29,26),(11,30),(0,39),(41,49),(77,0),(73,49),(53,50),(60,54),(61,67),(59,62),(71,68),(48,72),(77,74),(8,82),(88,82),(35,88)]
 /-- `machines/mersenne_native.txt` (22 states, beep state 10, SHA-256 of the
 standard text 27d040128694474b8138c9e973889d9ca69db40fdd3b90ea355d699cd0c9d0af). Row q is (code on 0, code on 1). -/
@@ -66,13 +74,13 @@ def mersenneMachineTable : List (Nat × Nat) :=
   mersenneMachineRows0
 /-- mersenne_native as a machine with its designated beep state. -/
 def mersenneMachine : TM := ⟨mersenneMachineTable, 10⟩
-def lychrelMachineRows0 : List (Nat × Nat) := [(492,507),(193,198),(201,510),(553,206),(211,492),(0,492),(215,220),(239,244),(388,222),(412,566),(263,184),(311,188),(323,192),(484,338),(252,342),(256,346),(260,350),(268,354),(272,358),(276,362),(280,366),(284,370),(288,374),(292,378),(296,386),(133,392),(393,398),(403,264),(407,228),(304,411),(413,418),(1,562)]
-def lychrelMachineRows1 : List (Nat × Nat) := [(47,422),(507,426),(431,436),(308,438),(316,442),(447,452),(455,460),(323,464),(467,472),(467,464),(475,480),(483,488),(483,480),(320,140),(328,43),(332,172),(491,6),(5,6),(495,10),(13,14),(84,24),(497,28),(27,28),(561,34),(229,227),(229,234),(336,10),(501,32),(31,32),(510,48),(64,0),(68,0)]
-def lychrelMachineRows2 : List (Nat × Nat) := [(44,0),(72,156),(76,0),(80,0),(88,0),(52,0),(92,0),(96,0),(100,0),(520,0),(120,0),(144,0),(48,0),(148,32),(184,0),(112,0),(188,168),(116,0),(164,0),(36,0),(508,66),(383,62),(383,520),(383,70),(383,74),(383,78),(383,82),(383,86),(383,90),(383,94),(383,58),(97,384)]
-def lychrelMachineRows3 : List (Nat × Nat) := [(40,9),(104,0),(523,528),(105,106),(514,152),(192,120),(56,112),(531,535),(121,122),(129,130),(133,134),(538,140),(139,140),(145,142),(543,142),(546,152),(151,152),(550,156),(155,156),(159,160),(172,164),(163,559),(236,180),(171,172),(60,176),(175,515),(19,51),(28,0),(33,0),(37,0),(247,544),(9,10)]
-def lychrelMachineRows4 : List (Nat × Nat) := [(105,6),(300,4),(519,104),(558,553),(562,0),(566,0),(130,0),(340,116),(54,0),(142,0),(496,14),(5,106),(125,394),(121,508)]
-/-- `machines/lychrel196_native.txt` (142 states, no beep state, SHA-256 of the
-standard text d25953fa0a08fcec648d6c96cee3f079535b0c8b797da3b2ee00af07537515a7). Row q is (code on 0, code on 1). -/
+def lychrelMachineRows0 : List (Nat × Nat) := [(536,48),(535,198),(557,206),(211,216),(0,216),(219,224),(247,252),(256,191),(312,196),(360,226),(376,522),(259,188),(287,256),(388,310),(488,314),(492,318),(504,322),(512,326),(516,330),(528,334),(532,338),(264,342),(268,346),(272,350),(276,358),(364,406),(367,372),(280,376),(379,548),(383,144),(284,387),(391,396)]
+def lychrelMachineRows1 : List (Nat × Nat) := [(1,518),(47,398),(403,406),(411,416),(292,418),(296,422),(425,432),(435,440),(287,444),(447,452),(447,444),(455,460),(463,468),(463,460),(300,543),(304,36),(308,236),(5,6),(241,242),(9,10),(80,20),(15,51),(481,24),(23,24),(517,38),(487,492),(237,235),(237,242),(479,202),(493,28),(27,28),(544,176)]
+def lychrelMachineRows2 : List (Nat × Nat) := [(68,28),(92,0),(96,0),(100,0),(112,0),(124,0),(52,0),(148,172),(152,0),(120,0),(168,0),(176,0),(36,0),(40,66),(355,62),(355,512),(355,70),(355,74),(355,78),(355,82),(355,86),(355,90),(355,94),(355,58),(97,356),(44,201),(103,104),(111,506),(514,514),(56,403),(188,432),(506,124)]
+def lychrelMachineRows3 : List (Nat × Nat) := [(60,116),(518,522),(526,530),(133,134),(3,4),(137,138),(538,144),(143,144),(149,146),(543,146),(548,552),(155,156),(554,160),(159,160),(163,164),(192,168),(167,475),(180,184),(175,176),(196,180),(179,507),(105,106),(197,470),(24,562),(37,0),(64,364),(48,557),(41,0),(125,126),(72,32),(469,198),(76,32)]
+def lychrelMachineRows4 : List (Nat × Nat) := [(84,470),(129,230),(497,504),(116,497),(88,498),(15,474),(134,0),(547,120),(562,160),(431,0),(146,0),(480,10),(201,54)]
+/-- `machines/lychrel196_native.txt` (141 states, no beep state, SHA-256 of the
+standard text bd8869a792b9584d3d3163bc20373f3f300acc7b60f1af72853e16e7f5ababdf). Row q is (code on 0, code on 1). -/
 def lychrelMachineTable : List (Nat × Nat) :=
   lychrelMachineRows0 ++
   lychrelMachineRows1 ++
@@ -80,7 +88,20 @@ def lychrelMachineTable : List (Nat × Nat) :=
   lychrelMachineRows3 ++
   lychrelMachineRows4
 /-- lychrel196_native as a machine (its beep field is unused). -/
-def lychrelMachine : TM := ⟨lychrelMachineTable, 142⟩
+def lychrelMachine : TM := ⟨lychrelMachineTable, 141⟩
+def cuboidMachineRows0 : List (Nat × Nat) := [(247,166),(5,250),(0,186),(31,70),(73,254),(0,258),(0,262),(330,0),(189,266),(69,270),(87,274),(0,278),(0,282),(185,286),(83,290),(68,294),(299,304),(173,18),(305,310),(315,319),(99,323),(179,300),(325,330),(177,324),(103,100),(336,104),(0,340),(161,114),(0,158),(95,343),(0,348),(0,352)]
+def cuboidMachineRows1 : List (Nat × Nat) := [(356,114),(0,137),(142,138),(439,142),(352,360),(0,363),(0,368),(0,195),(328,162),(5,2),(165,170),(169,174),(370,184),(375,380),(173,34),(424,190),(383,196),(385,390),(393,398),(404,404),(407,407),(412,412),(415,415),(420,420),(383,383),(424,424),(427,427),(432,432),(435,435),(208,96),(1,10),(169,22)]
+def cuboidMachineRows2 : List (Nat × Nat) := [(165,26),(299,30),(169,38),(299,42),(173,46),(165,50),(299,54),(169,58),(165,62),(299,14),(37,68),(67,68),(0,74),(439,444),(5,79),(79,79),(0,67),(43,120),(89,90),(0,108),(0,112),(0,124),(0,128),(0,132),(16,136),(148,152),(0,156),(0,160),(0,178),(53,184),(183,184),(232,232)]
+def cuboidMachineRows3 : List (Nat × Nat) := [(59,202),(197,198),(64,202),(201,202),(212,212),(216,216),(220,220),(224,224),(228,228),(236,236),(240,240),(244,244),(80,80),(0,148),(0,389)]
+/-- `machines/perfectcuboid_native.txt` (111 states, no beep state, SHA-256 of the
+standard text d1503d6c28fb17bc478b57a35295ec0ed4b647e50a6c2e2c9fbb8e0f324d3717). Row q is (code on 0, code on 1). -/
+def cuboidMachineTable : List (Nat × Nat) :=
+  cuboidMachineRows0 ++
+  cuboidMachineRows1 ++
+  cuboidMachineRows2 ++
+  cuboidMachineRows3
+/-- perfectcuboid_native as a machine (its beep field is unused). -/
+def cuboidMachine : TM := ⟨cuboidMachineTable, 111⟩
 end ZC
 
 /-!
@@ -96,7 +117,12 @@ Mersenne primes. -/
 theorem ZC.mersenne_quasihalts_iff : ZC.Quasihalts ZC.mersenneMachine ↔ ¬ ZC.MersennePrimes := by
   sorry
 
-/-- The 196 machine (142 states) halts iff 196 is not a Lychrel number: some number on 196's
+/-- The 196 machine (141 states) halts iff 196 is not a Lychrel number: some number on 196's
 reverse-and-add trajectory is a palindrome. -/
 theorem ZC.lychrel_halts_iff : ZC.Halts ZC.lychrelMachine ↔ ¬ ZC.Lychrel196 := by
+  sorry
+
+/-- The perfect-cuboid machine (111 states) halts iff a perfect cuboid exists: positive integers
+`a, b, c` with `a² + b²`, `a² + c²`, `b² + c²` and `a² + b² + c²` all perfect squares. -/
+theorem ZC.cuboid_halts_iff : ZC.Halts ZC.cuboidMachine ↔ ¬ ZC.NoPerfectCuboid := by
   sorry

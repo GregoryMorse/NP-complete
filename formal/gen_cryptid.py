@@ -71,16 +71,17 @@ def recover(T, start, tab):
     return cls
 
 
-def run_gadget(tab, e, hd, sym, stop):
-    """Table steps from (e, cell hd) of a pair holding `sym`, with unknown neighbours, until
-    `stop(st, h, tape)`; returns (steps, st, h, tape) or (steps, None, ...) on a halt."""
-    tape = {0: ENC[sym][0], 1: ENC[sym][1]}
+def run_gadget(tab, e, hd, sym, stop, nb=(0, 0, 0, 0)):
+    """Table steps from (e, cell hd) of a pair holding `sym`, neighbour bits `nb` (two cells on each
+    side: the window of ZP/Compile.lean's `checkOne`), until `stop(st, h, tape)`; returns
+    (steps, st, h, tape) or (steps, None, ...) on a halt."""
+    tape = {-2: nb[0], -1: nb[1], 0: ENC[sym][0], 1: ENC[sym][1], 2: nb[2], 3: nb[3]}
     st, h = e, hd
     for k in range(0, 24):
         if stop(st, h, tape) and k > 0:
             return k, st, h, tape
         b = tape.get(h)
-        assert b is not None, 'gadget reads a neighbour cell'
+        assert b is not None, 'gadget leaves its window'
         tr = tab[st][b]
         if tr is None:
             return k, None, h, tape
@@ -88,6 +89,15 @@ def run_gadget(tab, e, hd, sym, stop):
         h += 1 if tr[1] == 'R' else -1
         st = tr[2]
     raise AssertionError('gadget too long')
+
+
+NBS = [(a, b, c, d) for a in (0, 1) for b in (0, 1) for c in (0, 1) for d in (0, 1)]
+
+
+def run_all(tab, e, hd, sym, stop):
+    """`run_gadget` under every neighbour content; the step count must not depend on it."""
+    rs = [run_gadget(tab, e, hd, sym, stop, nb) for nb in NBS]
+    return rs
 
 
 def chunked(ident, typ, items, k=32):
@@ -174,19 +184,22 @@ def gen_cert(name):
             tr = g.d.get((q, c))
             if tr is None:
                 if (q, c) in halts:
-                    k, st, _, _ = run_gadget(tab, entry[num[q]], sides[num[q]], SYM[c], lambda *a: False)
-                    assert st is None
-                    gl.append(k + 1)
+                    rs = run_all(tab, entry[num[q]], sides[num[q]], SYM[c], lambda *a: False)
+                    assert all(st is None for _, st, _, _ in rs)
+                    gl.append(max(k for k, _, _, _ in rs) + 1)
                 else:
                     gl.append(0)
                 continue
             w, d, nx = tr
             w = c if w == '.' else w
             target = (2 if d == 'R' else -2) + sd[nx]
-            k, st, h, tape = run_gadget(tab, entry[num[q]], sides[num[q]], SYM[c],
-                                        lambda st, h, tp: st == entry[num[nx]] and h == target)
-            assert st is not None and (tape[0], tape[1]) == ENC[SYM[w]], (q, c)
-            gl.append(k)
+            rs = run_all(tab, entry[num[q]], sides[num[q]], SYM[c],
+                         lambda st, h, tp: st == entry[num[nx]] and h == target)
+            for nb, (k, st, h, tape) in zip(NBS, rs):
+                assert st is not None and (tape[0], tape[1]) == ENC[SYM[w]], (q, c)
+                assert (tape[-2], tape[-1], tape[2], tape[3]) == nb, (q, c, 'neighbour changed')
+            assert len({r[0] for r in rs}) == 1, (q, c, 'length depends on the neighbours')
+            gl.append(rs[0][0])
         glen.append('[' + ', '.join(map(str, gl)) + ']')
     cb = []
     cb.append(f'def {I}Entry : List Nat :=\n  [' + ', '.join(map(str, entry)) + ']\n')

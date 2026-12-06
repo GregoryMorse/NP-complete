@@ -18,6 +18,8 @@ to the left end, so that the next round holds `x + rev x`. The segments are `ZP/
 
 namespace ZP.Lyc
 
+open ZP.Cry
+
 /-! ## Encodings -/
 
 def blkU (d : Nat) : List Nat := List.replicate (d + 1) 3 ++ [1]
@@ -44,57 +46,6 @@ theorem encZ_nil : encZ [] = [] := rfl
 
 theorem catB_nil (f : Nat → List Nat) : catB f [] = [] := rfl
 theorem catB_cons (f : Nat → List Nat) (d : Nat) (ds : List Nat) : catB f (d :: ds) = f d ++ catB f ds := rfl
-
-theorem rep_one {α : Type} (a : α) : List.replicate 1 a = [a] := rfl
-
-theorem W123.app {u v : List Nat} (hu : W123 u) (hv : W123 v) : W123 (u ++ v) := by
-  intro a h
-  rcases List.mem_append.1 h with h | h
-  · exact hu a h
-  · exact hv a h
-
-theorem W13.app {u v : List Nat} (hu : W13 u) (hv : W13 v) : W13 (u ++ v) := by
-  intro a h
-  rcases List.mem_append.1 h with h | h
-  · exact hu a h
-  · exact hv a h
-
-theorem W13.w {u : List Nat} (h : W13 u) : W123 u := by
-  intro a ha
-  have := h a ha
-  simp [S13] at this
-  rcases this with rfl | rfl <;> simp [S123]
-
-theorem W12.w {u : List Nat} (h : W12 u) : W123 u := by
-  intro a ha
-  have := h a ha
-  simp [S12] at this
-  rcases this with rfl | rfl <;> simp [S123]
-
-theorem W123.nil : W123 [] := fun _ h => nomatch h
-theorem W13.nil : W13 [] := fun _ h => nomatch h
-
-theorem W123.cons {a : Nat} {u : List Nat} (ha : a = 1 ∨ a = 2 ∨ a = 3) (h : W123 u) : W123 (a :: u) := by
-  intro b hb
-  rcases List.mem_cons.1 hb with rfl | hb
-  · rcases ha with rfl | rfl | rfl <;> simp [S123]
-  · exact h b hb
-
-theorem W13.cons {a : Nat} {u : List Nat} (ha : a = 1 ∨ a = 3) (h : W13 u) : W13 (a :: u) := by
-  intro b hb
-  rcases List.mem_cons.1 hb with rfl | hb
-  · rcases ha with rfl | rfl <;> simp [S13]
-  · exact h b hb
-
-theorem W13.rep {a n : Nat} (ha : a = 1 ∨ a = 3) : W13 (List.replicate n a) := by
-  intro b hb
-  rw [List.eq_of_mem_replicate hb]
-  rcases ha with rfl | rfl <;> simp [S13]
-
-theorem W123.rep {a n : Nat} (ha : a = 1 ∨ a = 2 ∨ a = 3) : W123 (List.replicate n a) := by
-  intro b hb
-  rw [List.eq_of_mem_replicate hb]
-  rcases ha with rfl | rfl | rfl <;> simp [S123]
 
 theorem W13_enc (ds : List Nat) : W13 (enc ds) := by
   induction ds with
@@ -723,13 +674,6 @@ theorem revAddIter_pos : ∀ n, 0 < ZC.revAddIter n 196
 
 /-! ## Rounds -/
 
-theorem reach_pos {c c' : ZC} (h : LL.Reach c c') (hq : c.q ≠ c'.q) : ∃ n, 0 < n ∧ LL.zrun n c = some c' := by
-  obtain ⟨n, hn⟩ := h
-  refine ⟨n, ?_, hn⟩
-  cases n with
-  | zero => cases hn; exact absurd rfl hq
-  | succ n => omega
-
 /-- One round from `x`: halt if `x` is a palindrome, else the round for `x + rev x`. -/
 theorem round (x g : Nat) (hx : 0 < x) :
     (ZC.digits x = (ZC.digits x).reverse →
@@ -755,17 +699,6 @@ theorem round (x g : Nat) (hx : 0 < x) :
       (canon_lt _ hd) (by omega)
     rw [List.nil_append, addD_revAdd hx] at e2
     exact ⟨g', n1 + n2, by omega, by rw [LTM.zrun_add, e1]; exact e2⟩
-
-theorem zconf_pre' (k : Nat) : ∀ m y, LL.zconf (k + m) = some y → ∃ y', LL.zconf k = some y' := by
-  intro m
-  induction m with
-  | zero => intro y h; exact ⟨y, h⟩
-  | succ m ih =>
-    intro y h
-    have h' : (LL.zconf (k + m)).bind LL.zstep = some y := h
-    cases e : LL.zconf (k + m) with
-    | none => rw [e] at h'; cases h'
-    | some z => exact ih z e
 
 /-- The blank tape reaches the first round, for `196`. -/
 theorem start : ∃ k g, LL.zconf k = some (cqS (ZC.digits 196).reverse (ZC.digits 196) g) := by
@@ -833,7 +766,7 @@ trajectory is a palindrome. -/
 theorem ZC.lychrelHalts_iff : ZC.Halts ZC.lychrelMachine ↔ ¬ ZC.Lychrel196 := by
   refine ZP.lychrel_halts_iff ZC.Lychrel196 (fun hL k => ?_) (fun hL => ?_)
   · obtain ⟨k', g, hk, h⟩ := ZP.Lyc.reachRound k fun r _ => hL r
-    obtain ⟨y, hy⟩ := ZP.Lyc.zconf_pre' k (k' - k) _ (by rw [Nat.add_sub_cancel' hk]; exact h)
+    obtain ⟨y, hy⟩ := ZP.Cry.zconf_pre' _ k (k' - k) _ (by rw [Nat.add_sub_cancel' hk]; exact h)
     obtain ⟨c, hc, -⟩ := ZP.zconf_rel _ k y hy
     exact ⟨c, hc⟩
   · have : ∃ n, ZP.Lyc.Pal n := Classical.byContradiction fun h => hL fun n hn => h ⟨n, hn⟩

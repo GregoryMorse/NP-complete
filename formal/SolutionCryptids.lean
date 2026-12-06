@@ -2,6 +2,7 @@ module
 
 public import ZP.Cryptid.Mersenne
 public import ZP.Cryptid.Lychrel
+public import ZP.Cryptid.Cuboid
 
 public section
 
@@ -17,3 +18,6 @@ theorem ZC.mersenne_quasihalts_iff : ZC.Quasihalts ZC.mersenneMachine ↔ ¬ ZC.
 
 theorem ZC.lychrel_halts_iff : ZC.Halts ZC.lychrelMachine ↔ ¬ ZC.Lychrel196 :=
   ZC.lychrelHalts_iff
+
+theorem ZC.cuboid_halts_iff : ZC.Halts ZC.cuboidMachine ↔ ¬ ZC.NoPerfectCuboid :=
+  ZC.cuboidHalts_iff
