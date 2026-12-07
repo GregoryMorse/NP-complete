@@ -84,6 +84,7 @@ jobs:
           python3 formal/scripts/gen_graceful.py
           python3 formal/scripts/gen_gilbreath.py
           python3 formal/scripts/gen_singmaster.py
+          python3 formal/scripts/gen_abc.py
           git diff --exit-code formal/ZP/Logic*.lean formal/ZP/Cryptid/
       - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
         with:
