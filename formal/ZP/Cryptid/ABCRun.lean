@@ -2,6 +2,7 @@ module
 
 public import ZP.Cryptid.ABCSeg
 public import ZP.Cryptid.Singmaster
+public import ZP.Cryptid.ABCMath
 
 @[expose] public section
 
@@ -907,5 +908,255 @@ theorem compact (X R : List Nat) (hX : W0123 X) (hR : W0123 R) : ∀ n, ∀ w : 
           (h9.trans h10))))))))
 
 theorem w0_rev {v : List Nat} (h : W0123 v) : W0123 v.reverse := fun b hb => h b (List.mem_reverse.1 hb)
+
+@[simp] theorem w23_nil : W23 [] := fun _ h => by simp at h
+
+@[simp] theorem w23_app {u v : List Nat} : W23 (u ++ v) ↔ W23 u ∧ W23 v :=
+  ⟨fun h => ⟨fun a ha => h a (by simp [ha]), fun a ha => h a (by simp [ha])⟩,
+   fun ⟨h1, h2⟩ a ha => (List.mem_append.1 ha).elim (h1 a) (h2 a)⟩
+
+@[simp] theorem w23_cons {a : Nat} {u : List Nat} : W23 (a :: u) ↔ (a = 2 ∨ a = 3) ∧ W23 u :=
+  ⟨fun h => ⟨by simpa [S23] using h a (by simp), fun b hb => h b (by simp [hb])⟩,
+   fun ⟨h1, h2⟩ b hb => by
+     rcases List.mem_cons.1 hb with rfl | hb
+     · rcases h1 with rfl | rfl <;> simp [S23]
+     · exact h2 b hb⟩
+
+theorem w0_of_23 {w : List Nat} (h : W23 w) : W0123 w := fun a ha => by
+  have := h a ha; simp [S23] at this; rcases this with rfl | rfl <;> simp [S0123]
+
+@[simp] theorem w23_O (k : Nat) : W23 O[k] := fun a ha => by
+  rw [List.eq_of_mem_replicate ha]; simp [S23]
+
+theorem kp_count : ∀ v : List Nat, (∀ a ∈ v, a = 0 ∨ a = 2) → (v.map kp).count 3 = v.count 2
+  | [], _ => rfl
+  | a :: v, hv => by
+    have ih := kp_count v (fun b hb => hv b (by simp [hb]))
+    rcases hv a (by simp) with rfl | rfl <;> simp [kp, ih]
+
+theorem kp_03 (v : List Nat) : ∀ a ∈ (v.map kp).reverse, a = 0 ∨ a = 3 := by
+  intro a ha
+  simp only [List.mem_reverse, List.mem_map] at ha
+  obtain ⟨b, -, rfl⟩ := ha
+  unfold kp; split <;> simp
+
+/-! ## The radical: the end of a pass -/
+
+/-- At the start of a pass: `x`, the gap `g`, the divisor blocks of length `d`. -/
+def ps (X : List Nat) (x g d : Nat) : ZC :=
+  hdR QABC.«SF» (X ++ [1]) (O[x] ++ 1 :: B[g] ++ dblk d 0 ++ 1 :: dblk d 0 ++ [1])
+
+theorem su2Any (V R : List Nat) (hV : W0123 V) (hR : W0123 R) (g : Nat) :
+    R2 (hd QABC.«SU2» (V ++ 1 :: B[g] ++ [2]) R) (hd QABC.«SU4» V (1 :: B[g] ++ 2 :: R)) := by
+  cases g with
+  | zero => simpa using su2NoGap V R hV hR
+  | succ g => have h := su2Gap V R g hV hR; cnorm; exact h
+
+theorem fd2Any (V R : List Nat) (hV : W0123 V) (hR : W0123 R) (g : Nat) :
+    R2 (hd QABC.«FD2» (V ++ 1 :: B[g] ++ [2]) R) (hd QABC.«FR0» V (1 :: B[g] ++ 2 :: R)) := by
+  cases g with
+  | zero => simpa using fd2NoGap V R hV hR
+  | succ g => have h := fd2Gap V R g hV hR; cnorm; exact h
+
+theorem seNAny (V R : List Nat) (hV : W0123 V) (hR : W0123 R) (g : Nat) :
+    R2 (hdR QABC.«SF» V (1 :: B[g] ++ 3 :: R)) (hd QABC.«FR0» V (1 :: B[g] ++ 3 :: R)) := by
+  cases g with
+  | zero => simpa using seNNoGap V R hV hR
+  | succ g => have h := seNGap V R g hV hR; cnorm; exact h
+
+theorem ibAny (V R : List Nat) (hV : W0123 V) (hR : W0123 R) (g k m : Nat) :
+    R2 (hd QABC.«IB1» (V ++ 1 :: B[g] ++ 2 :: O[k] ++ 1 :: 2 :: O[m]) (1 :: R))
+      (hd QABC.«SFL» V (1 :: B[g] ++ 2 :: O[k] ++ 1 :: 2 :: O[m] ++ 1 :: R)) := by
+  cases g with
+  | zero => simpa using ibNoGap V R k m hV hR
+  | succ g => have h := ibGap V R g k m hV hR; cnorm; exact h
+
+theorem dblk_cons (d h : Nat) (hh : h < d) :
+    ∃ y P, dblk d h = y :: P ∧ (y = 2 ∨ y = 3) ∧ W23 P ∧ P.length = d - 1 ∧ (h = 0 → y = 2) := by
+  cases h with
+  | zero => exact ⟨2, O[d - 1], by simp [dblk], by simp, by simp, by simp, fun _ => rfl⟩
+  | succ h => exact ⟨3, O[h] ++ 2 :: O[d - 1 - (h + 1)], by simp [dblk, List.replicate_succ], by simp,
+      by simp, by simp; omega, fun e => by omega⟩
+
+theorem incStep (W P R : List Nat) (hW : W0123 W) (hP : W23 P) (hR : W0123 R) (g y z : Nat)
+    (hy : y = 2 ∨ y = 3) (hz : z = 2 ∨ z = 3) :
+    R2 (hdR QABC.«INC1» W (B[g] ++ y :: P ++ 1 :: z :: R))
+      (hdR QABC.«IN4» (W ++ B[g] ++ 2 :: O[P.length] ++ [3, 1]) R) := by
+  rcases hy with rfl | rfl <;> rcases hz with rfl | rfl
+  · simpa using inc00 W P R g hW hP hR
+  · simpa using inc01 W P R g hW hP hR
+  · simpa using inc10 W P R g hW hP hR
+  · simpa using inc11 W P R g hW hP hR
+
+theorem in4Any (W Q : List Nat) (hW : W0123 W) (hQ : W23 Q) (z : Nat) (_hz : z = 2 ∨ z = 3) :
+    R2 (hdR QABC.«IN4» W (Q ++ [1])) (hd QABC.«IB1» (W ++ 2 :: O[Q.length + 1]) [1]) := by
+  cases Q with
+  | nil => simpa using in4One W hW
+  | cons y Q =>
+    simp only [w23_cons] at hQ
+    rcases hQ.1 with rfl | rfl
+    · have h := in40 W Q hW hQ.2; simp only [List.length_cons]; cnorm; exact h
+    · have h := in41 W Q hW hQ.2; simp only [List.length_cons]; cnorm; exact h
+
+/-- `d := d + 1`, both holes back at 0. -/
+theorem incW (X : List Nat) (hX : W0123 X) (x g d h h' : Nat) (hx : 1 ≤ x) (hd : 1 ≤ d)
+    (hh : h < d) (hh' : h' < d) :
+    R2 (hdR QABC.«INC1» (X ++ 1 :: O[x] ++ [1]) (B[g] ++ dblk d h ++ 1 :: dblk d h' ++ [1]))
+      (ps X x g (d + 1)) := by
+  obtain ⟨e, rfl⟩ : ∃ e, d = e + 1 := ⟨d - 1, by omega⟩
+  obtain ⟨y, P, e1, hy, hP, lP, -⟩ := dblk_cons (e + 1) h hh
+  obtain ⟨z, Q, e2, hz, hQ, lQ, -⟩ := dblk_cons (e + 1) h' hh'
+  have h1 := incStep (X ++ 1 :: O[x] ++ [1]) P (Q ++ [1]) (by simp [hX]) hP (by simp [w0_of_23 hQ]) g y z hy hz
+  have h2 := in4Any (X ++ 1 :: O[x] ++ [1] ++ B[g] ++ 2 :: O[P.length] ++ [3, 1]) Q (by simp [hX]) hQ z hz
+  have h3 := ibAny (X ++ 1 :: O[x]) [] (by simp [hX]) (by simp) g (e + 1) (e + 1)
+  obtain ⟨u, rfl⟩ : ∃ u, x = u + 1 := ⟨x - 1, by omega⟩
+  have h4 := sfl X (1 :: B[g] ++ 2 :: O[e + 1] ++ 1 :: 2 :: O[e + 1] ++ [1]) u hX (by simp)
+  rw [lP, lQ, Nat.add_sub_cancel] at *
+  rw [e1, e2]
+  unfold ps dblk
+  simp only [Nat.sub_zero, Nat.add_sub_cancel, List.replicate_zero, List.nil_append] at *
+  cnorm
+  exact h1.trans (h2.trans (h3.trans h4))
+
+theorem dblk_zero (e : Nat) : dblk (e + 2) 0 = 2 :: O[e + 1] := by simp [dblk]
+
+theorem dblk_pos (d h : Nat) (hh : 0 < h) : dblk d h = 3 :: (O[h - 1] ++ 2 :: O[d - 1 - h]) := by
+  obtain ⟨h, rfl⟩ : ∃ k, h = k + 1 := ⟨h - 1, by omega⟩
+  simp [dblk, List.replicate_succ]
+
+theorem pass_end (X : List Nat) (hX : W0123 X) (e g x : Nat) :
+    R2 (ps X x g (e + 2)) (hdR QABC.«SF» (X ++ 1 :: (procR (e + 2) x).reverse) (1 :: B[g] ++
+      dblk (e + 2) (x % (e + 2)) ++ 1 :: dblk (e + 2) (x / (e + 2) % (e + 2)) ++ [1])) := by
+  simpa [ps] using passN X hX e g x x (Nat.le_refl _)
+
+theorem w0_procR (X : List Nat) (hX : W0123 X) (d x : Nat) : W0123 (X ++ 1 :: (procR d x).reverse) := by
+  simp [hX, w0_of_02 (fun b hb => procR_02 d x b (List.mem_reverse.1 hb))]
+
+/-- `d² | x`: `x := x / d`. -/
+theorem passSq (X : List Nat) (hX : W0123 X) (e g x : Nat) (hx : 1 ≤ x)
+    (h1 : x % (e + 2) = 0) (h2 : x / (e + 2) % (e + 2) = 0) :
+    ∃ g', R2 (ps X x g (e + 2)) (ps X (x / (e + 2)) g' (e + 2)) := by
+  have s0 := pass_end X hX e g x
+  rw [h1, h2, dblk_zero] at s0
+  have hV := w0_procR X hX (e + 2) x
+  have hP := procR_02 (e + 2) x
+  have s1 := seSq (X ++ 1 :: (procR (e + 2) x).reverse) g (e + 1) (e + 1) hV
+  have s2 := su2Any _ (O[e + 1] ++ 1 :: 2 :: O[e + 1] ++ [1]) hV (by simp) g
+  have hR0 : W0123 (B[g] ++ 2 :: O[e + 1] ++ 1 :: 2 :: O[e + 1] ++ [1]) := by simp
+  have s3 := su4W X (1 :: (B[g] ++ 2 :: O[e + 1] ++ 1 :: 2 :: O[e + 1] ++ [1])) hX (by simp) _ hP
+  have hw := kp_03 (procR (e + 2) x)
+  have s4 := su4End X (((procR (e + 2) x).map kp).reverse ++ 1 :: (B[g] ++ 2 :: O[e + 1] ++ 1 :: 2 :: O[e + 1] ++ [1]))
+    hX (by simp [w0_of_03 hw])
+  have s5 := su5W (X ++ [1]) (1 :: (B[g] ++ 2 :: O[e + 1] ++ 1 :: 2 :: O[e + 1] ++ [1])) (by simp [hX])
+    (by simp) _ hw
+  have s6 := su5End (X ++ [1] ++ ((procR (e + 2) x).map kp).reverse) (B[g] ++ 2 :: O[e + 1] ++ 1 :: 2 :: O[e + 1] ++ [1])
+    (by simp [hX, w0_of_03 hw]) hR0
+  have hc : (((procR (e + 2) x).map kp).reverse).count 3 = x / (e + 2) := by
+    rw [List.count_reverse, kp_count _ hP, count_procR _ (by omega)]
+  have hle : e + 2 ≤ x := Nat.le_of_dvd (by omega) (Nat.dvd_of_mod_eq_zero h1)
+  have hq : 1 ≤ x / (e + 2) := Nat.div_pos hle (by omega)
+  obtain ⟨m, s7⟩ := compact X _ hX hR0 _ _ (Nat.le_refl _) hw (by rw [hc]; exact hq)
+  rw [hc] at s7
+  obtain ⟨u, hu⟩ : ∃ u, x / (e + 2) = u + 1 := ⟨x / (e + 2) - 1, by omega⟩
+  rw [hu] at s7 ⊢
+  have s8 := sfl X (1 :: B[m] ++ (B[g] ++ 2 :: O[e + 1] ++ 1 :: 2 :: O[e + 1] ++ [1])) u hX (by simp)
+  refine ⟨m + g, ?_⟩
+  unfold ps at s0 ⊢; simp only [dblk_zero] at s0 ⊢
+  cnorm
+  exact s0.trans (s1.trans (s2.trans (s3.trans (s4.trans (s5.trans (s6.trans (s7.trans s8)))))))
+
+/-- Not `d² | x`: `x` restored (the `FR0` sweep). -/
+theorem passFR (X : List Nat) (hX : W0123 X) (e g x : Nat)
+    (hn : ¬ (x % (e + 2) = 0 ∧ x / (e + 2) % (e + 2) = 0)) :
+    R2 (ps X x g (e + 2)) (hd QABC.«FR0» (X ++ 1 :: (procR (e + 2) x).reverse) (1 :: B[g] ++
+      dblk (e + 2) (x % (e + 2)) ++ 1 :: dblk (e + 2) (x / (e + 2) % (e + 2)) ++ [1])) := by
+  have s0 := pass_end X hX e g x
+  have hV := w0_procR X hX (e + 2) x
+  by_cases h1 : x % (e + 2) = 0
+  · have h2 : 0 < x / (e + 2) % (e + 2) := by omega
+    rw [h1, dblk_zero, dblk_pos _ _ h2] at s0 ⊢
+    have s1 := seNq (X ++ 1 :: (procR (e + 2) x).reverse) g (e + 1) (x / (e + 2) % (e + 2) - 1)
+      (e + 2 - 1 - x / (e + 2) % (e + 2)) hV
+    have s2 := fd2Any _ (O[e + 1] ++ 1 :: 3 :: (O[x / (e + 2) % (e + 2) - 1] ++ 2 ::
+      O[e + 2 - 1 - x / (e + 2) % (e + 2)]) ++ [1]) hV (by simp) g
+    cnorm
+    exact s0.trans (s1.trans s2)
+  · rw [dblk_pos _ _ (by omega : 0 < x % (e + 2))] at s0 ⊢
+    have s1 := seNAny (X ++ 1 :: (procR (e + 2) x).reverse) ((O[x % (e + 2) - 1] ++ 2 ::
+      O[e + 2 - 1 - x % (e + 2)]) ++ 1 :: dblk (e + 2) (x / (e + 2) % (e + 2)) ++ [1]) hV (by simp) g
+    cnorm
+    exact s0.trans s1
+
+/-- Not `d² | x`, `d ≤ x`: `d := d + 1`. -/
+theorem passNx (X : List Nat) (hX : W0123 X) (e g x : Nat) (hle : e + 2 ≤ x)
+    (hn : ¬ (x % (e + 2) = 0 ∧ x / (e + 2) % (e + 2) = 0)) :
+    R2 (ps X x g (e + 2)) (ps X x g (e + 3)) := by
+  have s1 := passFR X hX e g x hn
+  have s2 := (fr0W X (1 :: B[g] ++ dblk (e + 2) (x % (e + 2)) ++ 1 :: dblk (e + 2) (x / (e + 2) % (e + 2)) ++ [1])
+    hX (by simp) _ (procR_02 (e + 2) x)).1 ((mem_procR _ (by omega) x).2 hle)
+  obtain ⟨u, rfl⟩ : ∃ u, x = u + 1 := ⟨x - 1, by omega⟩
+  have s3 := fr1M X (B[g] ++ dblk (e + 2) ((u + 1) % (e + 2)) ++ 1 :: dblk (e + 2) ((u + 1) / (e + 2) % (e + 2)) ++ [1])
+    u hX (by simp)
+  have s4 := incW X hX (u + 1) g (e + 2) ((u + 1) % (e + 2)) ((u + 1) / (e + 2) % (e + 2)) (by omega) (by omega)
+    (Nat.mod_lt _ (by omega)) (Nat.mod_lt _ (by omega))
+  simp only [procR_length] at s2
+  cnorm
+  exact s1.trans (s2.trans (s3.trans s4))
+
+/-- `x < d`: the radical done, `x` restored. -/
+theorem passDone (X : List Nat) (hX : W0123 X) (e g x : Nat) (hx : 1 ≤ x) (hlt : x < e + 2) :
+    R2 (ps X x g (e + 2)) (hdR QABC.«TM1» (X ++ [1]) (O[x] ++ 1 :: B[g] ++ dblk (e + 2) x ++ 1 ::
+      dblk (e + 2) 0 ++ [1])) := by
+  have hm : x % (e + 2) = x := Nat.mod_eq_of_lt hlt
+  have hd : x / (e + 2) = 0 := Nat.div_eq_of_lt hlt
+  have s1 := passFR X hX e g x (by omega)
+  have s2 := (fr0W X (1 :: B[g] ++ dblk (e + 2) (x % (e + 2)) ++ 1 :: dblk (e + 2) (x / (e + 2) % (e + 2)) ++ [1])
+    hX (by simp) _ (procR_02 (e + 2) x)).2 (fun h => by have := (mem_procR _ (by omega) x).1 h; omega)
+  have s3 := fr0M X (O[x] ++ 1 :: B[g] ++ dblk (e + 2) (x % (e + 2)) ++ 1 :: dblk (e + 2) (x / (e + 2) % (e + 2)) ++ [1])
+    hX (by simp)
+  rw [hm, hd, Nat.zero_mod] at s1 s2 s3
+  simp only [procR_length] at s2
+  cnorm
+  exact s1.trans (s2.trans s3)
+
+/-- The radical done: `r` left, the blocks of length `d`. -/
+def tm1 (X : List Nat) (r g d : Nat) : ZC :=
+  hdR QABC.«TM1» (X ++ [1]) (O[r] ++ 1 :: B[g] ++ dblk d r ++ 1 :: dblk d 0 ++ [1])
+
+/-- The radical loop: from `x` and `d = e + 2` (no `m² | x` for `2 ≤ m < d`) to `r = rad x`. -/
+theorem radLoop (X : List Nat) (hX : W0123 X) : ∀ x, 1 ≤ x → ∀ k e g, x + 1 - (e + 2) ≤ k →
+    (∀ m, 2 ≤ m → m < e + 2 → ¬ m * m ∣ x) →
+    ∃ r d g', PD x r ∧ SqF r ∧ 1 ≤ r ∧ r < d ∧ 2 ≤ d ∧ R2 (ps X x g (e + 2)) (tm1 X r g' d) := by
+  intro x
+  induction x using Nat.strongRecOn with
+  | _ x ihx =>
+    intro hx k
+    have done : ∀ e g, x < e + 2 → (∀ m, 2 ≤ m → m < e + 2 → ¬ m * m ∣ x) →
+        ∃ r d g', PD x r ∧ SqF r ∧ 1 ≤ r ∧ r < d ∧ 2 ≤ d ∧ R2 (ps X x g (e + 2)) (tm1 X r g' d) :=
+      fun e g hlt hinv => ⟨x, e + 2, g, pd_refl x, fun m hm hd => hinv m hm
+        (by have := Nat.le_of_dvd (by omega) hd; have := Nat.le_mul_self m; omega) hd,
+        hx, hlt, by omega, passDone X hX e g x hx hlt⟩
+    induction k with
+    | zero => intro e g hk hinv; exact done e g (by omega) hinv
+    | succ k ihk =>
+      intro e g hk hinv
+      by_cases hlt : x < e + 2
+      · exact done e g hlt hinv
+      by_cases hs : x % (e + 2) = 0 ∧ x / (e + 2) % (e + 2) = 0
+      · obtain ⟨g', h1⟩ := passSq X hX e g x hx hs.1 hs.2
+        have hdv := (sq_iff x (e + 2) (by omega)).2 hs
+        have hq : 1 ≤ x / (e + 2) := Nat.div_pos (by omega) (by omega)
+        have hlt' : x / (e + 2) < x := Nat.div_lt_self (by omega) (by omega)
+        have hxd : x / (e + 2) ∣ x := Nat.div_dvd_of_dvd (Nat.dvd_of_mod_eq_zero hs.1)
+        obtain ⟨r, d, g'', p1, p2, p3, p4, p5, h2⟩ := ihx _ hlt' hq (x / (e + 2) + 1) e g' (by omega)
+          (fun m hm hm' hd => hinv m hm hm' (Nat.dvd_trans hd hxd))
+        exact ⟨r, d, g'', pd_trans (pd_div x (e + 2) (by omega) hdv) p1, p2, p3, p4, p5, h1.trans h2⟩
+      · have h1 := passNx X hX e g x (by omega) hs
+        obtain ⟨r, d, g', p1, p2, p3, p4, p5, h2⟩ := ihk (e + 1) g (by omega) (fun m hm hm' hd => by
+          rcases Nat.lt_or_ge m (e + 2) with l | l
+          · exact hinv m hm l hd
+          · obtain rfl : m = e + 2 := by omega
+            exact hs ((sq_iff x _ (by omega)).1 hd))
+        exact ⟨r, d, g', p1, p2, p3, p4, p5, h1.trans h2⟩
 
 end ZP.AB
