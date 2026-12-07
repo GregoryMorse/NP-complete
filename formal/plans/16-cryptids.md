@@ -92,7 +92,7 @@ comparator-checked theorem in its own Challenge, `ChallengeCryptids.lean` (the m
 - [x] namespace `ZC`, `ChallengeCryptids.lean`, `SolutionCryptids.lean`, `comparator_cryptids.json`
 - [x] `Bridge`, `BinRun`, `CompileHalt`
 - [x] Mersenne
-- [ ] certificates for the eight BB tables (after the golf audit)
+- [x] certificates for the eight BB tables (after the golf audit)
 - [x] 196 (certificate and logic)
 - [x] perfect cuboid
 - [x] Erdős–Moser
