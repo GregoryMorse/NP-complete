@@ -61,16 +61,17 @@ def gen():
     Z, P, C = wrd('Z', 'S0123'), wrd('P', 'S23'), wrd('C', 'S13')
     S('xIc', 'A unit of `c`: a unit appended to `x`.', [Z, i, k, j],
       'XIc', 'Z i>0', '1 k>1 M j>1', False, 'XIc', 'Z i>0 0', 'k>1 M j>1 1', False)
-    S('xIcEnd', '`c` done: the next unit of `b`.', [Y, P, i, j],
-      'XIc', 'Y M P M i>0', 'M j>1', False, 'XMb', 'Y M', 'P M i>1 M j>1', False)
-    S('xMb', 'A unit of `b`: through `c`.', [Y, i, k, C, j],
-      'XMb', 'Y M', 'i>0 1 k>1 M C M j>1', False, 'XIc', 'Y M i>0 0 k>1 M', 'C M j>1', False)
+    S('xIcEnd', '`c` done: the next unit of `b`.', [X, P, i, j],
+      'XIc', 'X M P M i>0', 'M j>1', False, 'XMb', 'X M', 'P M i>1 M j>1', False)
+    S('xMb', 'A unit of `b`: through `c`.', [X, i, k, C, j],
+      'XMb', 'X M', 'i>0 1 k>1 M C M j>1', False, 'XIc', 'X M i>0 0 k>1 M', 'C M j>1', False)
     S('xMbEnd', '`b` done: the next unit of `a`.', [P, i, R],
       'XMb', 'M P M', 'i>0 M R', False, 'XOa', 'M', 'P M i>1 M R', False)
+    S('xo0', 'To `a`.', [R], 'XO0', '', 'M R', False, 'XOa', 'M', 'R', False)
     S('xOa', 'A unit of `a`: through `b`.', [i, k, R],
       'XOa', 'M', 'i>0 1 k>1 M R', False, 'XMb', 'M i>0 0 k>1 M', 'R', False)
     S('xEnd', '`x` done: `d = d\' = 1`, the first radical pass.', [i, Y],
-      'XOa', 'M i>0', 'M Y', False, 'INC1', 'M i>1 M Y M 0', 'M 0 M', True)
+      'XOa', 'M', 'i>0 M Y', False, 'INC1', 'M i>1 M Y M 0', 'M 0 M', True)
     # ---- the radical: one pass of `x` against the trial divisor `d` -----------------------------
     W, V, Q2 = wrd('W', 'S0123'), wrd('V', 'S0123'), wrd('Q', 'S0123')
     g, h, d, e = cnt('g'), cnt('h'), cnt('d'), cnt('e')
@@ -80,8 +81,6 @@ def gen():
       'SGp', 'W', 'g>B 0 1 r>1 M R', False, 'RD2', 'W g>B 1', '0 r>1 M R', True)
     S('sgDelH', 'Hole advanced: the unit is deleted.', [W, g, h, r, R],
       'SGp', 'W', 'g>B 1 h>1 0 1 r>1 M R', False, 'RD2', 'W g>B 1', 'h>1 1 0 r>1 M R', True)
-    S('sgKeep0', 'Hole wraps (`d = 1`): the unit is kept.', [W, g, R],
-      'SGp', 'W', 'g>B 0 M R', False, 'SW', 'W g>B 1', 'M R', True)
     S('sgKeepH', 'Hole wraps: the unit is kept.', [W, g, h, R],
       'SGp', 'W', 'g>B 1 h>1 0 M R', False, 'SW', 'W g>B 1', 'h>1 1 M R', True)
     S('rdGap', 'Back over the gap.', [V, g, R],
@@ -100,8 +99,6 @@ def gen():
       'SDH', 'Q M', '0 1 r>1 M R', False, 'RK2', 'Q', 'M 1 0 r>1 M R', True)
     S('eAdvH', 'Hole of `d\'` advanced.', [Q2, h, r, R],
       'SDH', 'Q M', '1 h>1 0 1 r>1 M R', False, 'RK2', 'Q', 'M 1 h>1 1 0 r>1 M R', True)
-    S('eWrap0', 'Hole of `d\'` wraps (`d = 1`).', [Q2, R],
-      'SDH', 'Q M', '0 M R', False, 'RK2', 'Q', 'M 0 M R', True)
     S('eWrapH', 'Hole of `d\'` wraps.', [Q2, h, R],
       'SDH', 'Q M', '1 h>1 0 M R', False, 'RK2', 'Q', 'M 0 h>1 1 M R', True)
     S('rkGap', 'Back over the gap.', [V, g, k, R],
@@ -121,11 +118,13 @@ def gen():
         S(st.lower() + 'Gap', 'Back over the gap.', [V, g, R],
           st, 'V M B g>B 0', 'R', True, nx, 'V', 'M B g>B 0 R', True)
         S(st.lower() + 'NoGap', 'Back to `x`.', [V, R], st, 'V M 0', 'R', True, nx, 'V', 'M 0 R', True)
-    S('su4Blk', 'A kept unit restored.', [X, n, R], 'SU4', 'X n>B 0', 'R', True, 'SU4', 'X', 'n>B 1 R', True)
     S('su4End', 'To the start of `x`.', [X, R], 'SU4', 'X M', 'R', True, 'SU5', 'X M', 'R', False)
-    S('su5Blk', 'Over a block.', [X, n, R], 'SU5', 'X', 'n>B 1 R', False, 'SU5', 'X n>B 1', 'R', False)
     S('su5End', 'To the end of `x`.', [X, R], 'SU5', 'X', 'M R', False, 'CP2', 'X', 'M R', True)
     # compaction: the last unit to the first hole; trailing holes absorbed by the terminator
+    S('su4B', 'A deleted unit.', [X, R], 'SU4', 'X B', 'R', True, 'SU4', 'X', 'B R', True)
+    S('su4K', 'A kept unit restored.', [X, R], 'SU4', 'X 0', 'R', True, 'SU4', 'X', '1 R', True)
+    S('su5B', 'Over a hole.', [X, R], 'SU5', 'X', 'B R', False, 'SU5', 'X B', 'R', False)
+    S('su5One', 'Over a unit.', [X, R], 'SU5', 'X', '1 R', False, 'SU5', 'X 1', 'R', False)
     S('cpAbs', 'A trailing hole absorbed.', [X, R], 'CP2', 'X B', 'M R', True, 'CP2', 'X', 'M B R', True)
     S('cpLast', 'A unit last.', [X, R], 'CP2', 'X 1', 'M R', True, 'CP4', 'X', '1 M R', True)
     S('cp4One', 'Back.', [X, R], 'CP4', 'X 1', 'R', True, 'CP4', 'X', '1 R', True)
@@ -139,12 +138,13 @@ def gen():
     S('cp6End', 'The last unit removed.', [X, R], 'CP6', 'X 1', 'M R', False, 'CP2', 'X B', 'M R', True)
     S('sfl', 'To the start of `x`.', [X, u, R], 'SFL', 'X M 1 u>1', 'R', True, 'SF', 'X M', '1 u>1 R', False)
     # restore x
-    S('fr0Kept', 'Trailing deleted units restored, a kept unit found.', [X, n, R],
-      'FR0', 'X 0 n>B', 'R', True, 'FR1', 'X', '1 n>1 R', True)
-    S('fr0None', 'No unit kept: `d > x`, the radical done.', [X, n, R],
-      'FR0', 'X M n>B', 'R', True, 'TM1', 'X M', 'n>1 R', False)
-    S('fr1Blk', 'A block restored.', [X, n, R], 'FR1', 'X n>B 0', 'R', True, 'FR1', 'X', 'n>1 1 R', True)
-    S('fr1End', '`x` restored: `d := d + 1`.', [X, u, R],
+    for st in ('FR0', 'FR1'):
+        nx = st.lower()
+        S(nx + 'B', 'A deleted unit restored.', [X, R], st, 'X B', 'R', True, st, 'X', '1 R', True)
+        S(nx + 'K', 'A kept unit restored.', [X, R], st, 'X 0', 'R', True, 'FR1', 'X', '1 R', True)
+    S('fr0M', 'No unit kept: `d > x`, the radical done.', [X, R],
+      'FR0', 'X M', 'R', True, 'TM1', 'X M', 'R', False)
+    S('fr1M', '`x` restored: `d := d + 1`.', [X, u, R],
       'FR1', 'X M', '1 u>1 M R', True, 'INC1', 'X M 1 u>1 M', 'R', False)
     # d := d + 1, d' := d' + 1, holes at 0
     P2, Q3 = wrd('P', 'S23'), wrd('Q', 'S23')

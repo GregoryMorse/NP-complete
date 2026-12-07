@@ -149,20 +149,20 @@ theorem xIc (Z : List Nat) (i k j : Nat) (hZ : W0123 Z) :
     (ls' := [.blk 0 .id, .blk 1 (.const 2), .sym 2]) (rs' := [.blk 2 (.const 3), .sym 1, .blk 3 (.const 3), .sym 3])
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
 /-- `c` done: the next unit of `b`. -/
-theorem xIcEnd (Y P : List Nat) (i j : Nat) (hY : W13 Y) (hP : W23 P) :
-    LL.Reach (hdR QABC.«XIc» (Y ++ (1 :: (P ++ (1 :: (List.replicate i 2))))) (1 :: (List.replicate j 3)))
-      (hdR QABC.«XMb» (Y ++ [1]) (P ++ (1 :: ((List.replicate i 3) ++ (1 :: (List.replicate j 3)))))) := by
-  have hV : Valid [S13, S23, S0, S0] [Y, P, List.replicate i 0, List.replicate j 0] := Valid.cons (hY) (Valid.cons (hP) (Valid.cons (rep0 i) (Valid.cons (rep0 j) (Valid.nil _))))
-  exact checkFF (env := [Y, P, List.replicate i 0, List.replicate j 0]) (E := []) (k := 5) hV trivial
+theorem xIcEnd (X P : List Nat) (i j : Nat) (hX : W0123 X) (hP : W23 P) :
+    LL.Reach (hdR QABC.«XIc» (X ++ (1 :: (P ++ (1 :: (List.replicate i 2))))) (1 :: (List.replicate j 3)))
+      (hdR QABC.«XMb» (X ++ [1]) (P ++ (1 :: ((List.replicate i 3) ++ (1 :: (List.replicate j 3)))))) := by
+  have hV : Valid [S0123, S23, S0, S0] [X, P, List.replicate i 0, List.replicate j 0] := Valid.cons (hX) (Valid.cons (hP) (Valid.cons (rep0 i) (Valid.cons (rep0 j) (Valid.nil _))))
+  exact checkFF (env := [X, P, List.replicate i 0, List.replicate j 0]) (E := []) (k := 5) hV trivial
     (ls := [.blk 0 .id, .sym 1, .blk 1 .id, .sym 1, .blk 2 (.const 2)]) (rs := [.sym 1, .blk 3 (.const 3)])
     (ls' := [.blk 0 .id, .sym 1]) (rs' := [.blk 1 .id, .sym 1, .blk 2 (.const 3), .sym 1, .blk 3 (.const 3)])
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
 /-- A unit of `b`: through `c`. -/
-theorem xMb (Y C : List Nat) (i k j : Nat) (hY : W13 Y) (hC : W13 C) :
-    LL.Reach (hdR QABC.«XMb» (Y ++ [1]) ((List.replicate i 2) ++ (3 :: ((List.replicate k 3) ++ (1 :: (C ++ (1 :: (List.replicate j 3))))))))
-      (hdR QABC.«XIc» (Y ++ (1 :: ((List.replicate i 2) ++ (2 :: ((List.replicate k 3) ++ [1]))))) (C ++ (1 :: (List.replicate j 3)))) := by
-  have hV : Valid [S13, S0, S0, S13, S0] [Y, List.replicate i 0, List.replicate k 0, C, List.replicate j 0] := Valid.cons (hY) (Valid.cons (rep0 i) (Valid.cons (rep0 k) (Valid.cons (hC) (Valid.cons (rep0 j) (Valid.nil _)))))
-  exact checkFF (env := [Y, List.replicate i 0, List.replicate k 0, C, List.replicate j 0]) (E := []) (k := 4) hV trivial
+theorem xMb (X C : List Nat) (i k j : Nat) (hX : W0123 X) (hC : W13 C) :
+    LL.Reach (hdR QABC.«XMb» (X ++ [1]) ((List.replicate i 2) ++ (3 :: ((List.replicate k 3) ++ (1 :: (C ++ (1 :: (List.replicate j 3))))))))
+      (hdR QABC.«XIc» (X ++ (1 :: ((List.replicate i 2) ++ (2 :: ((List.replicate k 3) ++ [1]))))) (C ++ (1 :: (List.replicate j 3)))) := by
+  have hV : Valid [S0123, S0, S0, S13, S0] [X, List.replicate i 0, List.replicate k 0, C, List.replicate j 0] := Valid.cons (hX) (Valid.cons (rep0 i) (Valid.cons (rep0 k) (Valid.cons (hC) (Valid.cons (rep0 j) (Valid.nil _)))))
+  exact checkFF (env := [X, List.replicate i 0, List.replicate k 0, C, List.replicate j 0]) (E := []) (k := 4) hV trivial
     (ls := [.blk 0 .id, .sym 1]) (rs := [.blk 1 (.const 2), .sym 3, .blk 2 (.const 3), .sym 1, .blk 3 .id, .sym 1, .blk 4 (.const 3)])
     (ls' := [.blk 0 .id, .sym 1, .blk 1 (.const 2), .sym 2, .blk 2 (.const 3), .sym 1]) (rs' := [.blk 3 .id, .sym 1, .blk 4 (.const 3)])
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
@@ -175,6 +175,15 @@ theorem xMbEnd (P R : List Nat) (i : Nat) (hP : W23 P) (hR : W0123 R) :
     (ls := [.sym 1, .blk 0 .id, .sym 1]) (rs := [.blk 1 (.const 2), .sym 1, .blk 2 .id])
     (ls' := [.sym 1]) (rs' := [.blk 0 .id, .sym 1, .blk 1 (.const 3), .sym 1, .blk 2 .id])
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
+/-- To `a`. -/
+theorem xo0 (R : List Nat) (hR : W0123 R) :
+    LL.Reach (hdR QABC.«XO0» ([]) (1 :: R))
+      (hdR QABC.«XOa» ([1]) (R)) := by
+  have hV : Valid [S0123] [R] := Valid.cons (hR) (Valid.nil _)
+  exact checkFF (env := [R]) (E := []) (k := 1) hV trivial
+    (ls := []) (rs := [.sym 1, .blk 0 .id])
+    (ls' := [.sym 1]) (rs' := [.blk 0 .id])
+    (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
 /-- A unit of `a`: through `b`. -/
 theorem xOa (R : List Nat) (i k : Nat) (hR : W0123 R) :
     LL.Reach (hdR QABC.«XOa» ([1]) ((List.replicate i 2) ++ (3 :: ((List.replicate k 3) ++ (1 :: R)))))
@@ -186,11 +195,11 @@ theorem xOa (R : List Nat) (i k : Nat) (hR : W0123 R) :
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
 /-- `x` done: `d = d' = 1`, the first radical pass. -/
 theorem xEnd (Y : List Nat) (i : Nat) (hY : W13 Y) :
-    LL.Reach (hdR QABC.«XOa» (1 :: (List.replicate i 2)) (1 :: Y))
+    LL.Reach (hdR QABC.«XOa» ([1]) ((List.replicate i 2) ++ (1 :: Y)))
       (hd QABC.«INC1» (1 :: ((List.replicate i 3) ++ (1 :: (Y ++ (1 :: [2]))))) (1 :: (2 :: [1]))) := by
   have hV : Valid [S0, S13] [List.replicate i 0, Y] := Valid.cons (rep0 i) (Valid.cons (hY) (Valid.nil _))
-  exact checkFT (env := [List.replicate i 0, Y]) (E := []) (k := 13) hV trivial
-    (ls := [.sym 1, .blk 0 (.const 2)]) (rs := [.sym 1, .blk 1 .id])
+  exact checkFT (env := [List.replicate i 0, Y]) (E := []) (k := 14) hV trivial
+    (ls := [.sym 1]) (rs := [.blk 0 (.const 2), .sym 1, .blk 1 .id])
     (ls' := [.sym 1, .blk 0 (.const 3), .sym 1, .blk 1 .id, .sym 1, .sym 2]) (rs' := [.sym 1, .sym 2, .sym 1])
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
 /-- The next unit of `x`: to `d`. -/
@@ -219,15 +228,6 @@ theorem sgDelH (W R : List Nat) (g h r : Nat) (hW : W0123 W) (hR : W0123 R) :
   exact checkFT (env := [W, List.replicate g 0, List.replicate h 0, List.replicate r 0, R]) (E := []) (k := 7) hV trivial
     (ls := [.blk 0 .id]) (rs := [.blk 1 (.const 0), .sym 3, .blk 2 (.const 3), .sym 2, .sym 3, .blk 3 (.const 3), .sym 1, .blk 4 .id])
     (ls' := [.blk 0 .id, .blk 1 (.const 0), .sym 3]) (rs' := [.blk 2 (.const 3), .sym 3, .sym 2, .blk 3 (.const 3), .sym 1, .blk 4 .id])
-    (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
-/-- Hole wraps (`d = 1`): the unit is kept. -/
-theorem sgKeep0 (W R : List Nat) (g : Nat) (hW : W0123 W) (hR : W0123 R) :
-    LL.Reach (hdR QABC.«SGp» (W) ((List.replicate g 0) ++ (2 :: (1 :: R))))
-      (hd QABC.«SW» (W ++ ((List.replicate g 0) ++ [3])) (1 :: R)) := by
-  have hV : Valid [S0123, S0, S0123] [W, List.replicate g 0, R] := Valid.cons (hW) (Valid.cons (rep0 g) (Valid.cons (hR) (Valid.nil _)))
-  exact checkFT (env := [W, List.replicate g 0, R]) (E := []) (k := 3) hV trivial
-    (ls := [.blk 0 .id]) (rs := [.blk 1 (.const 0), .sym 2, .sym 1, .blk 2 .id])
-    (ls' := [.blk 0 .id, .blk 1 (.const 0), .sym 3]) (rs' := [.sym 1, .blk 2 .id])
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
 /-- Hole wraps: the unit is kept. -/
 theorem sgKeepH (W R : List Nat) (g h : Nat) (hW : W0123 W) (hR : W0123 R) :
@@ -346,15 +346,6 @@ theorem eAdvH (Q R : List Nat) (h r : Nat) (hQ : W0123 Q) (hR : W0123 R) :
     (ls := [.blk 0 .id, .sym 1]) (rs := [.sym 3, .blk 1 (.const 3), .sym 2, .sym 3, .blk 2 (.const 3), .sym 1, .blk 3 .id])
     (ls' := [.blk 0 .id]) (rs' := [.sym 1, .sym 3, .blk 1 (.const 3), .sym 3, .sym 2, .blk 2 (.const 3), .sym 1, .blk 3 .id])
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
-/-- Hole of `d'` wraps (`d = 1`). -/
-theorem eWrap0 (Q R : List Nat) (hQ : W0123 Q) (hR : W0123 R) :
-    LL.Reach (hdR QABC.«SDH» (Q ++ [1]) (2 :: (1 :: R)))
-      (hd QABC.«RK2» (Q) (1 :: (2 :: (1 :: R)))) := by
-  have hV : Valid [S0123, S0123] [Q, R] := Valid.cons (hQ) (Valid.cons (hR) (Valid.nil _))
-  exact checkFT (env := [Q, R]) (E := []) (k := 6) hV trivial
-    (ls := [.blk 0 .id, .sym 1]) (rs := [.sym 2, .sym 1, .blk 1 .id])
-    (ls' := [.blk 0 .id]) (rs' := [.sym 1, .sym 2, .sym 1, .blk 1 .id])
-    (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
 /-- Hole of `d'` wraps. -/
 theorem eWrapH (Q R : List Nat) (h : Nat) (hQ : W0123 Q) (hR : W0123 R) :
     LL.Reach (hdR QABC.«SDH» (Q ++ [1]) (3 :: ((List.replicate h 3) ++ (2 :: (1 :: R)))))
@@ -454,15 +445,6 @@ theorem fd2NoGap (V R : List Nat) (hV : W0123 V) (hR : W0123 R) :
     (ls := [.blk 0 .id, .sym 1, .sym 2]) (rs := [.blk 1 .id])
     (ls' := [.blk 0 .id]) (rs' := [.sym 1, .sym 2, .blk 1 .id])
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
-/-- A kept unit restored. -/
-theorem su4Blk (X R : List Nat) (n : Nat) (hX : W0123 X) (hR : W0123 R) :
-    LL.Reach (hd QABC.«SU4» (X ++ ((List.replicate n 0) ++ [2])) (R))
-      (hd QABC.«SU4» (X) ((List.replicate n 0) ++ (3 :: R))) := by
-  have hV : Valid [S0123, S0, S0123] [X, List.replicate n 0, R] := Valid.cons (hX) (Valid.cons (rep0 n) (Valid.cons (hR) (Valid.nil _)))
-  exact checkTT (env := [X, List.replicate n 0, R]) (E := []) (k := 2) hV trivial
-    (ls := [.blk 0 .id, .blk 1 (.const 0), .sym 2]) (rs := [.blk 2 .id])
-    (ls' := [.blk 0 .id]) (rs' := [.blk 1 (.const 0), .sym 3, .blk 2 .id])
-    (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
 /-- To the start of `x`. -/
 theorem su4End (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
     LL.Reach (hd QABC.«SU4» (X ++ [1]) (R))
@@ -472,15 +454,6 @@ theorem su4End (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
     (ls := [.blk 0 .id, .sym 1]) (rs := [.blk 1 .id])
     (ls' := [.blk 0 .id, .sym 1]) (rs' := [.blk 1 .id])
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
-/-- Over a block. -/
-theorem su5Blk (X R : List Nat) (n : Nat) (hX : W0123 X) (hR : W0123 R) :
-    LL.Reach (hdR QABC.«SU5» (X) ((List.replicate n 0) ++ (3 :: R)))
-      (hdR QABC.«SU5» (X ++ ((List.replicate n 0) ++ [3])) (R)) := by
-  have hV : Valid [S0123, S0, S0123] [X, List.replicate n 0, R] := Valid.cons (hX) (Valid.cons (rep0 n) (Valid.cons (hR) (Valid.nil _)))
-  exact checkFF (env := [X, List.replicate n 0, R]) (E := []) (k := 2) hV trivial
-    (ls := [.blk 0 .id]) (rs := [.blk 1 (.const 0), .sym 3, .blk 2 .id])
-    (ls' := [.blk 0 .id, .blk 1 (.const 0), .sym 3]) (rs' := [.blk 2 .id])
-    (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
 /-- To the end of `x`. -/
 theorem su5End (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
     LL.Reach (hdR QABC.«SU5» (X) (1 :: R))
@@ -489,6 +462,42 @@ theorem su5End (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
   exact checkFT (env := [X, R]) (E := []) (k := 1) hV trivial
     (ls := [.blk 0 .id]) (rs := [.sym 1, .blk 1 .id])
     (ls' := [.blk 0 .id]) (rs' := [.sym 1, .blk 1 .id])
+    (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
+/-- A deleted unit. -/
+theorem su4B (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
+    LL.Reach (hd QABC.«SU4» (X ++ [0]) (R))
+      (hd QABC.«SU4» (X) (0 :: R)) := by
+  have hV : Valid [S0123, S0123] [X, R] := Valid.cons (hX) (Valid.cons (hR) (Valid.nil _))
+  exact checkTT (env := [X, R]) (E := []) (k := 1) hV trivial
+    (ls := [.blk 0 .id, .sym 0]) (rs := [.blk 1 .id])
+    (ls' := [.blk 0 .id]) (rs' := [.sym 0, .blk 1 .id])
+    (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
+/-- A kept unit restored. -/
+theorem su4K (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
+    LL.Reach (hd QABC.«SU4» (X ++ [2]) (R))
+      (hd QABC.«SU4» (X) (3 :: R)) := by
+  have hV : Valid [S0123, S0123] [X, R] := Valid.cons (hX) (Valid.cons (hR) (Valid.nil _))
+  exact checkTT (env := [X, R]) (E := []) (k := 1) hV trivial
+    (ls := [.blk 0 .id, .sym 2]) (rs := [.blk 1 .id])
+    (ls' := [.blk 0 .id]) (rs' := [.sym 3, .blk 1 .id])
+    (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
+/-- Over a hole. -/
+theorem su5B (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
+    LL.Reach (hdR QABC.«SU5» (X) (0 :: R))
+      (hdR QABC.«SU5» (X ++ [0]) (R)) := by
+  have hV : Valid [S0123, S0123] [X, R] := Valid.cons (hX) (Valid.cons (hR) (Valid.nil _))
+  exact checkFF (env := [X, R]) (E := []) (k := 1) hV trivial
+    (ls := [.blk 0 .id]) (rs := [.sym 0, .blk 1 .id])
+    (ls' := [.blk 0 .id, .sym 0]) (rs' := [.blk 1 .id])
+    (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
+/-- Over a unit. -/
+theorem su5One (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
+    LL.Reach (hdR QABC.«SU5» (X) (3 :: R))
+      (hdR QABC.«SU5» (X ++ [3]) (R)) := by
+  have hV : Valid [S0123, S0123] [X, R] := Valid.cons (hX) (Valid.cons (hR) (Valid.nil _))
+  exact checkFF (env := [X, R]) (E := []) (k := 1) hV trivial
+    (ls := [.blk 0 .id]) (rs := [.sym 3, .blk 1 .id])
+    (ls' := [.blk 0 .id, .sym 3]) (rs' := [.blk 1 .id])
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
 /-- A trailing hole absorbed. -/
 theorem cpAbs (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
@@ -598,35 +607,53 @@ theorem sfl (X R : List Nat) (u : Nat) (hX : W0123 X) (hR : W0123 R) :
     (ls := [.blk 0 .id, .sym 1, .sym 3, .blk 1 (.const 3)]) (rs := [.blk 2 .id])
     (ls' := [.blk 0 .id, .sym 1]) (rs' := [.sym 3, .blk 1 (.const 3), .blk 2 .id])
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
-/-- Trailing deleted units restored, a kept unit found. -/
-theorem fr0Kept (X R : List Nat) (n : Nat) (hX : W0123 X) (hR : W0123 R) :
-    LL.Reach (hd QABC.«FR0» (X ++ (2 :: (List.replicate n 0))) (R))
-      (hd QABC.«FR1» (X) (3 :: ((List.replicate n 3) ++ R))) := by
-  have hV : Valid [S0123, S0, S0123] [X, List.replicate n 0, R] := Valid.cons (hX) (Valid.cons (rep0 n) (Valid.cons (hR) (Valid.nil _)))
-  exact checkTT (env := [X, List.replicate n 0, R]) (E := []) (k := 2) hV trivial
-    (ls := [.blk 0 .id, .sym 2, .blk 1 (.const 0)]) (rs := [.blk 2 .id])
-    (ls' := [.blk 0 .id]) (rs' := [.sym 3, .blk 1 (.const 3), .blk 2 .id])
+/-- A deleted unit restored. -/
+theorem fr0B (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
+    LL.Reach (hd QABC.«FR0» (X ++ [0]) (R))
+      (hd QABC.«FR0» (X) (3 :: R)) := by
+  have hV : Valid [S0123, S0123] [X, R] := Valid.cons (hX) (Valid.cons (hR) (Valid.nil _))
+  exact checkTT (env := [X, R]) (E := []) (k := 1) hV trivial
+    (ls := [.blk 0 .id, .sym 0]) (rs := [.blk 1 .id])
+    (ls' := [.blk 0 .id]) (rs' := [.sym 3, .blk 1 .id])
+    (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
+/-- A kept unit restored. -/
+theorem fr0K (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
+    LL.Reach (hd QABC.«FR0» (X ++ [2]) (R))
+      (hd QABC.«FR1» (X) (3 :: R)) := by
+  have hV : Valid [S0123, S0123] [X, R] := Valid.cons (hX) (Valid.cons (hR) (Valid.nil _))
+  exact checkTT (env := [X, R]) (E := []) (k := 1) hV trivial
+    (ls := [.blk 0 .id, .sym 2]) (rs := [.blk 1 .id])
+    (ls' := [.blk 0 .id]) (rs' := [.sym 3, .blk 1 .id])
+    (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
+/-- A deleted unit restored. -/
+theorem fr1B (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
+    LL.Reach (hd QABC.«FR1» (X ++ [0]) (R))
+      (hd QABC.«FR1» (X) (3 :: R)) := by
+  have hV : Valid [S0123, S0123] [X, R] := Valid.cons (hX) (Valid.cons (hR) (Valid.nil _))
+  exact checkTT (env := [X, R]) (E := []) (k := 1) hV trivial
+    (ls := [.blk 0 .id, .sym 0]) (rs := [.blk 1 .id])
+    (ls' := [.blk 0 .id]) (rs' := [.sym 3, .blk 1 .id])
+    (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
+/-- A kept unit restored. -/
+theorem fr1K (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
+    LL.Reach (hd QABC.«FR1» (X ++ [2]) (R))
+      (hd QABC.«FR1» (X) (3 :: R)) := by
+  have hV : Valid [S0123, S0123] [X, R] := Valid.cons (hX) (Valid.cons (hR) (Valid.nil _))
+  exact checkTT (env := [X, R]) (E := []) (k := 1) hV trivial
+    (ls := [.blk 0 .id, .sym 2]) (rs := [.blk 1 .id])
+    (ls' := [.blk 0 .id]) (rs' := [.sym 3, .blk 1 .id])
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
 /-- No unit kept: `d > x`, the radical done. -/
-theorem fr0None (X R : List Nat) (n : Nat) (hX : W0123 X) (hR : W0123 R) :
-    LL.Reach (hd QABC.«FR0» (X ++ (1 :: (List.replicate n 0))) (R))
-      (hdR QABC.«TM1» (X ++ [1]) ((List.replicate n 3) ++ R)) := by
-  have hV : Valid [S0123, S0, S0123] [X, List.replicate n 0, R] := Valid.cons (hX) (Valid.cons (rep0 n) (Valid.cons (hR) (Valid.nil _)))
-  exact checkTF (env := [X, List.replicate n 0, R]) (E := []) (k := 2) hV trivial
-    (ls := [.blk 0 .id, .sym 1, .blk 1 (.const 0)]) (rs := [.blk 2 .id])
-    (ls' := [.blk 0 .id, .sym 1]) (rs' := [.blk 1 (.const 3), .blk 2 .id])
-    (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
-/-- A block restored. -/
-theorem fr1Blk (X R : List Nat) (n : Nat) (hX : W0123 X) (hR : W0123 R) :
-    LL.Reach (hd QABC.«FR1» (X ++ ((List.replicate n 0) ++ [2])) (R))
-      (hd QABC.«FR1» (X) ((List.replicate n 3) ++ (3 :: R))) := by
-  have hV : Valid [S0123, S0, S0123] [X, List.replicate n 0, R] := Valid.cons (hX) (Valid.cons (rep0 n) (Valid.cons (hR) (Valid.nil _)))
-  exact checkTT (env := [X, List.replicate n 0, R]) (E := []) (k := 2) hV trivial
-    (ls := [.blk 0 .id, .blk 1 (.const 0), .sym 2]) (rs := [.blk 2 .id])
-    (ls' := [.blk 0 .id]) (rs' := [.blk 1 (.const 3), .sym 3, .blk 2 .id])
+theorem fr0M (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
+    LL.Reach (hd QABC.«FR0» (X ++ [1]) (R))
+      (hdR QABC.«TM1» (X ++ [1]) (R)) := by
+  have hV : Valid [S0123, S0123] [X, R] := Valid.cons (hX) (Valid.cons (hR) (Valid.nil _))
+  exact checkTF (env := [X, R]) (E := []) (k := 1) hV trivial
+    (ls := [.blk 0 .id, .sym 1]) (rs := [.blk 1 .id])
+    (ls' := [.blk 0 .id, .sym 1]) (rs' := [.blk 1 .id])
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
 /-- `x` restored: `d := d + 1`. -/
-theorem fr1End (X R : List Nat) (u : Nat) (hX : W0123 X) (hR : W0123 R) :
+theorem fr1M (X R : List Nat) (u : Nat) (hX : W0123 X) (hR : W0123 R) :
     LL.Reach (hd QABC.«FR1» (X ++ [1]) (3 :: ((List.replicate u 3) ++ (1 :: R))))
       (hdR QABC.«INC1» (X ++ (1 :: (3 :: ((List.replicate u 3) ++ [1])))) (R)) := by
   have hV : Valid [S0123, S0, S0123] [X, List.replicate u 0, R] := Valid.cons (hX) (Valid.cons (rep0 u) (Valid.cons (hR) (Valid.nil _)))
@@ -1138,20 +1165,20 @@ theorem xIc (Z : List Nat) (i k j : Nat) (hZ : W0123 Z) :
     (ls' := [.blk 0 .id, .blk 1 (.const 2), .sym 2]) (rs' := [.blk 2 (.const 3), .sym 1, .blk 3 (.const 3), .sym 3])
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
 /-- `c` done: the next unit of `b`. -/
-theorem xIcEnd (Y P : List Nat) (i j : Nat) (hY : W13 Y) (hP : W23 P) :
-    LL.Reach (hdR QABC.«XIc» (Y ++ (1 :: (P ++ (1 :: (List.replicate i 2))))) (1 :: (List.replicate j 3)))
-      (hdR QABC.«XMb» (Y ++ [1]) (P ++ (1 :: ((List.replicate i 3) ++ (1 :: (List.replicate j 3)))))) := by
-  have hV : Valid [S13, S23, S0, S0] [Y, P, List.replicate i 0, List.replicate j 0] := Valid.cons (hY) (Valid.cons (hP) (Valid.cons (rep0 i) (Valid.cons (rep0 j) (Valid.nil _))))
-  exact checkFF (env := [Y, P, List.replicate i 0, List.replicate j 0]) (E := []) (k := 5) hV trivial
+theorem xIcEnd (X P : List Nat) (i j : Nat) (hX : W0123 X) (hP : W23 P) :
+    LL.Reach (hdR QABC.«XIc» (X ++ (1 :: (P ++ (1 :: (List.replicate i 2))))) (1 :: (List.replicate j 3)))
+      (hdR QABC.«XMb» (X ++ [1]) (P ++ (1 :: ((List.replicate i 3) ++ (1 :: (List.replicate j 3)))))) := by
+  have hV : Valid [S0123, S23, S0, S0] [X, P, List.replicate i 0, List.replicate j 0] := Valid.cons (hX) (Valid.cons (hP) (Valid.cons (rep0 i) (Valid.cons (rep0 j) (Valid.nil _))))
+  exact checkFF (env := [X, P, List.replicate i 0, List.replicate j 0]) (E := []) (k := 5) hV trivial
     (ls := [.blk 0 .id, .sym 1, .blk 1 .id, .sym 1, .blk 2 (.const 2)]) (rs := [.sym 1, .blk 3 (.const 3)])
     (ls' := [.blk 0 .id, .sym 1]) (rs' := [.blk 1 .id, .sym 1, .blk 2 (.const 3), .sym 1, .blk 3 (.const 3)])
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
 /-- A unit of `b`: through `c`. -/
-theorem xMb (Y C : List Nat) (i k j : Nat) (hY : W13 Y) (hC : W13 C) :
-    LL.Reach (hdR QABC.«XMb» (Y ++ [1]) ((List.replicate i 2) ++ (3 :: ((List.replicate k 3) ++ (1 :: (C ++ (1 :: (List.replicate j 3))))))))
-      (hdR QABC.«XIc» (Y ++ (1 :: ((List.replicate i 2) ++ (2 :: ((List.replicate k 3) ++ [1]))))) (C ++ (1 :: (List.replicate j 3)))) := by
-  have hV : Valid [S13, S0, S0, S13, S0] [Y, List.replicate i 0, List.replicate k 0, C, List.replicate j 0] := Valid.cons (hY) (Valid.cons (rep0 i) (Valid.cons (rep0 k) (Valid.cons (hC) (Valid.cons (rep0 j) (Valid.nil _)))))
-  exact checkFF (env := [Y, List.replicate i 0, List.replicate k 0, C, List.replicate j 0]) (E := []) (k := 4) hV trivial
+theorem xMb (X C : List Nat) (i k j : Nat) (hX : W0123 X) (hC : W13 C) :
+    LL.Reach (hdR QABC.«XMb» (X ++ [1]) ((List.replicate i 2) ++ (3 :: ((List.replicate k 3) ++ (1 :: (C ++ (1 :: (List.replicate j 3))))))))
+      (hdR QABC.«XIc» (X ++ (1 :: ((List.replicate i 2) ++ (2 :: ((List.replicate k 3) ++ [1]))))) (C ++ (1 :: (List.replicate j 3)))) := by
+  have hV : Valid [S0123, S0, S0, S13, S0] [X, List.replicate i 0, List.replicate k 0, C, List.replicate j 0] := Valid.cons (hX) (Valid.cons (rep0 i) (Valid.cons (rep0 k) (Valid.cons (hC) (Valid.cons (rep0 j) (Valid.nil _)))))
+  exact checkFF (env := [X, List.replicate i 0, List.replicate k 0, C, List.replicate j 0]) (E := []) (k := 4) hV trivial
     (ls := [.blk 0 .id, .sym 1]) (rs := [.blk 1 (.const 2), .sym 3, .blk 2 (.const 3), .sym 1, .blk 3 .id, .sym 1, .blk 4 (.const 3)])
     (ls' := [.blk 0 .id, .sym 1, .blk 1 (.const 2), .sym 2, .blk 2 (.const 3), .sym 1]) (rs' := [.blk 3 .id, .sym 1, .blk 4 (.const 3)])
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
@@ -1164,6 +1191,15 @@ theorem xMbEnd (P R : List Nat) (i : Nat) (hP : W23 P) (hR : W0123 R) :
     (ls := [.sym 1, .blk 0 .id, .sym 1]) (rs := [.blk 1 (.const 2), .sym 1, .blk 2 .id])
     (ls' := [.sym 1]) (rs' := [.blk 0 .id, .sym 1, .blk 1 (.const 3), .sym 1, .blk 2 .id])
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
+/-- To `a`. -/
+theorem xo0 (R : List Nat) (hR : W0123 R) :
+    LL.Reach (hdR QABC.«XO0» ([]) (1 :: R))
+      (hdR QABC.«XOa» ([1]) (R)) := by
+  have hV : Valid [S0123] [R] := Valid.cons (hR) (Valid.nil _)
+  exact checkFF (env := [R]) (E := []) (k := 1) hV trivial
+    (ls := []) (rs := [.sym 1, .blk 0 .id])
+    (ls' := [.sym 1]) (rs' := [.blk 0 .id])
+    (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
 /-- A unit of `a`: through `b`. -/
 theorem xOa (R : List Nat) (i k : Nat) (hR : W0123 R) :
     LL.Reach (hdR QABC.«XOa» ([1]) ((List.replicate i 2) ++ (3 :: ((List.replicate k 3) ++ (1 :: R)))))
@@ -1175,11 +1211,11 @@ theorem xOa (R : List Nat) (i k : Nat) (hR : W0123 R) :
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
 /-- `x` done: `d = d' = 1`, the first radical pass. -/
 theorem xEnd (Y : List Nat) (i : Nat) (hY : W13 Y) :
-    LL.Reach (hdR QABC.«XOa» (1 :: (List.replicate i 2)) (1 :: Y))
+    LL.Reach (hdR QABC.«XOa» ([1]) ((List.replicate i 2) ++ (1 :: Y)))
       (hd QABC.«INC1» (1 :: ((List.replicate i 3) ++ (1 :: (Y ++ (1 :: [2]))))) (1 :: (2 :: [1]))) := by
   have hV : Valid [S0, S13] [List.replicate i 0, Y] := Valid.cons (rep0 i) (Valid.cons (hY) (Valid.nil _))
-  exact checkFT (env := [List.replicate i 0, Y]) (E := []) (k := 13) hV trivial
-    (ls := [.sym 1, .blk 0 (.const 2)]) (rs := [.sym 1, .blk 1 .id])
+  exact checkFT (env := [List.replicate i 0, Y]) (E := []) (k := 14) hV trivial
+    (ls := [.sym 1]) (rs := [.blk 0 (.const 2), .sym 1, .blk 1 .id])
     (ls' := [.sym 1, .blk 0 (.const 3), .sym 1, .blk 1 .id, .sym 1, .sym 2]) (rs' := [.sym 1, .sym 2, .sym 1])
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
 /-- The next unit of `x`: to `d`. -/
@@ -1208,15 +1244,6 @@ theorem sgDelH (W R : List Nat) (g h r : Nat) (hW : W0123 W) (hR : W0123 R) :
   exact checkFT (env := [W, List.replicate g 0, List.replicate h 0, List.replicate r 0, R]) (E := []) (k := 7) hV trivial
     (ls := [.blk 0 .id]) (rs := [.blk 1 (.const 0), .sym 3, .blk 2 (.const 3), .sym 2, .sym 3, .blk 3 (.const 3), .sym 1, .blk 4 .id])
     (ls' := [.blk 0 .id, .blk 1 (.const 0), .sym 3]) (rs' := [.blk 2 (.const 3), .sym 3, .sym 2, .blk 3 (.const 3), .sym 1, .blk 4 .id])
-    (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
-/-- Hole wraps (`d = 1`): the unit is kept. -/
-theorem sgKeep0 (W R : List Nat) (g : Nat) (hW : W0123 W) (hR : W0123 R) :
-    LL.Reach (hdR QABC.«SGp» (W) ((List.replicate g 0) ++ (2 :: (1 :: R))))
-      (hd QABC.«SW» (W ++ ((List.replicate g 0) ++ [3])) (1 :: R)) := by
-  have hV : Valid [S0123, S0, S0123] [W, List.replicate g 0, R] := Valid.cons (hW) (Valid.cons (rep0 g) (Valid.cons (hR) (Valid.nil _)))
-  exact checkFT (env := [W, List.replicate g 0, R]) (E := []) (k := 3) hV trivial
-    (ls := [.blk 0 .id]) (rs := [.blk 1 (.const 0), .sym 2, .sym 1, .blk 2 .id])
-    (ls' := [.blk 0 .id, .blk 1 (.const 0), .sym 3]) (rs' := [.sym 1, .blk 2 .id])
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
 /-- Hole wraps: the unit is kept. -/
 theorem sgKeepH (W R : List Nat) (g h : Nat) (hW : W0123 W) (hR : W0123 R) :
@@ -1335,15 +1362,6 @@ theorem eAdvH (Q R : List Nat) (h r : Nat) (hQ : W0123 Q) (hR : W0123 R) :
     (ls := [.blk 0 .id, .sym 1]) (rs := [.sym 3, .blk 1 (.const 3), .sym 2, .sym 3, .blk 2 (.const 3), .sym 1, .blk 3 .id])
     (ls' := [.blk 0 .id]) (rs' := [.sym 1, .sym 3, .blk 1 (.const 3), .sym 3, .sym 2, .blk 2 (.const 3), .sym 1, .blk 3 .id])
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
-/-- Hole of `d'` wraps (`d = 1`). -/
-theorem eWrap0 (Q R : List Nat) (hQ : W0123 Q) (hR : W0123 R) :
-    LL.Reach (hdR QABC.«SDH» (Q ++ [1]) (2 :: (1 :: R)))
-      (hd QABC.«RK2» (Q) (1 :: (2 :: (1 :: R)))) := by
-  have hV : Valid [S0123, S0123] [Q, R] := Valid.cons (hQ) (Valid.cons (hR) (Valid.nil _))
-  exact checkFT (env := [Q, R]) (E := []) (k := 6) hV trivial
-    (ls := [.blk 0 .id, .sym 1]) (rs := [.sym 2, .sym 1, .blk 1 .id])
-    (ls' := [.blk 0 .id]) (rs' := [.sym 1, .sym 2, .sym 1, .blk 1 .id])
-    (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
 /-- Hole of `d'` wraps. -/
 theorem eWrapH (Q R : List Nat) (h : Nat) (hQ : W0123 Q) (hR : W0123 R) :
     LL.Reach (hdR QABC.«SDH» (Q ++ [1]) (3 :: ((List.replicate h 3) ++ (2 :: (1 :: R)))))
@@ -1443,15 +1461,6 @@ theorem fd2NoGap (V R : List Nat) (hV : W0123 V) (hR : W0123 R) :
     (ls := [.blk 0 .id, .sym 1, .sym 2]) (rs := [.blk 1 .id])
     (ls' := [.blk 0 .id]) (rs' := [.sym 1, .sym 2, .blk 1 .id])
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
-/-- A kept unit restored. -/
-theorem su4Blk (X R : List Nat) (n : Nat) (hX : W0123 X) (hR : W0123 R) :
-    LL.Reach (hd QABC.«SU4» (X ++ ((List.replicate n 0) ++ [2])) (R))
-      (hd QABC.«SU4» (X) ((List.replicate n 0) ++ (3 :: R))) := by
-  have hV : Valid [S0123, S0, S0123] [X, List.replicate n 0, R] := Valid.cons (hX) (Valid.cons (rep0 n) (Valid.cons (hR) (Valid.nil _)))
-  exact checkTT (env := [X, List.replicate n 0, R]) (E := []) (k := 2) hV trivial
-    (ls := [.blk 0 .id, .blk 1 (.const 0), .sym 2]) (rs := [.blk 2 .id])
-    (ls' := [.blk 0 .id]) (rs' := [.blk 1 (.const 0), .sym 3, .blk 2 .id])
-    (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
 /-- To the start of `x`. -/
 theorem su4End (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
     LL.Reach (hd QABC.«SU4» (X ++ [1]) (R))
@@ -1461,15 +1470,6 @@ theorem su4End (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
     (ls := [.blk 0 .id, .sym 1]) (rs := [.blk 1 .id])
     (ls' := [.blk 0 .id, .sym 1]) (rs' := [.blk 1 .id])
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
-/-- Over a block. -/
-theorem su5Blk (X R : List Nat) (n : Nat) (hX : W0123 X) (hR : W0123 R) :
-    LL.Reach (hdR QABC.«SU5» (X) ((List.replicate n 0) ++ (3 :: R)))
-      (hdR QABC.«SU5» (X ++ ((List.replicate n 0) ++ [3])) (R)) := by
-  have hV : Valid [S0123, S0, S0123] [X, List.replicate n 0, R] := Valid.cons (hX) (Valid.cons (rep0 n) (Valid.cons (hR) (Valid.nil _)))
-  exact checkFF (env := [X, List.replicate n 0, R]) (E := []) (k := 2) hV trivial
-    (ls := [.blk 0 .id]) (rs := [.blk 1 (.const 0), .sym 3, .blk 2 .id])
-    (ls' := [.blk 0 .id, .blk 1 (.const 0), .sym 3]) (rs' := [.blk 2 .id])
-    (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
 /-- To the end of `x`. -/
 theorem su5End (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
     LL.Reach (hdR QABC.«SU5» (X) (1 :: R))
@@ -1478,6 +1478,42 @@ theorem su5End (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
   exact checkFT (env := [X, R]) (E := []) (k := 1) hV trivial
     (ls := [.blk 0 .id]) (rs := [.sym 1, .blk 1 .id])
     (ls' := [.blk 0 .id]) (rs' := [.sym 1, .blk 1 .id])
+    (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
+/-- A deleted unit. -/
+theorem su4B (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
+    LL.Reach (hd QABC.«SU4» (X ++ [0]) (R))
+      (hd QABC.«SU4» (X) (0 :: R)) := by
+  have hV : Valid [S0123, S0123] [X, R] := Valid.cons (hX) (Valid.cons (hR) (Valid.nil _))
+  exact checkTT (env := [X, R]) (E := []) (k := 1) hV trivial
+    (ls := [.blk 0 .id, .sym 0]) (rs := [.blk 1 .id])
+    (ls' := [.blk 0 .id]) (rs' := [.sym 0, .blk 1 .id])
+    (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
+/-- A kept unit restored. -/
+theorem su4K (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
+    LL.Reach (hd QABC.«SU4» (X ++ [2]) (R))
+      (hd QABC.«SU4» (X) (3 :: R)) := by
+  have hV : Valid [S0123, S0123] [X, R] := Valid.cons (hX) (Valid.cons (hR) (Valid.nil _))
+  exact checkTT (env := [X, R]) (E := []) (k := 1) hV trivial
+    (ls := [.blk 0 .id, .sym 2]) (rs := [.blk 1 .id])
+    (ls' := [.blk 0 .id]) (rs' := [.sym 3, .blk 1 .id])
+    (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
+/-- Over a hole. -/
+theorem su5B (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
+    LL.Reach (hdR QABC.«SU5» (X) (0 :: R))
+      (hdR QABC.«SU5» (X ++ [0]) (R)) := by
+  have hV : Valid [S0123, S0123] [X, R] := Valid.cons (hX) (Valid.cons (hR) (Valid.nil _))
+  exact checkFF (env := [X, R]) (E := []) (k := 1) hV trivial
+    (ls := [.blk 0 .id]) (rs := [.sym 0, .blk 1 .id])
+    (ls' := [.blk 0 .id, .sym 0]) (rs' := [.blk 1 .id])
+    (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
+/-- Over a unit. -/
+theorem su5One (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
+    LL.Reach (hdR QABC.«SU5» (X) (3 :: R))
+      (hdR QABC.«SU5» (X ++ [3]) (R)) := by
+  have hV : Valid [S0123, S0123] [X, R] := Valid.cons (hX) (Valid.cons (hR) (Valid.nil _))
+  exact checkFF (env := [X, R]) (E := []) (k := 1) hV trivial
+    (ls := [.blk 0 .id]) (rs := [.sym 3, .blk 1 .id])
+    (ls' := [.blk 0 .id, .sym 3]) (rs' := [.blk 1 .id])
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
 /-- A trailing hole absorbed. -/
 theorem cpAbs (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
@@ -1587,35 +1623,53 @@ theorem sfl (X R : List Nat) (u : Nat) (hX : W0123 X) (hR : W0123 R) :
     (ls := [.blk 0 .id, .sym 1, .sym 3, .blk 1 (.const 3)]) (rs := [.blk 2 .id])
     (ls' := [.blk 0 .id, .sym 1]) (rs' := [.sym 3, .blk 1 (.const 3), .blk 2 .id])
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
-/-- Trailing deleted units restored, a kept unit found. -/
-theorem fr0Kept (X R : List Nat) (n : Nat) (hX : W0123 X) (hR : W0123 R) :
-    LL.Reach (hd QABC.«FR0» (X ++ (2 :: (List.replicate n 0))) (R))
-      (hd QABC.«FR1» (X) (3 :: ((List.replicate n 3) ++ R))) := by
-  have hV : Valid [S0123, S0, S0123] [X, List.replicate n 0, R] := Valid.cons (hX) (Valid.cons (rep0 n) (Valid.cons (hR) (Valid.nil _)))
-  exact checkTT (env := [X, List.replicate n 0, R]) (E := []) (k := 2) hV trivial
-    (ls := [.blk 0 .id, .sym 2, .blk 1 (.const 0)]) (rs := [.blk 2 .id])
-    (ls' := [.blk 0 .id]) (rs' := [.sym 3, .blk 1 (.const 3), .blk 2 .id])
+/-- A deleted unit restored. -/
+theorem fr0B (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
+    LL.Reach (hd QABC.«FR0» (X ++ [0]) (R))
+      (hd QABC.«FR0» (X) (3 :: R)) := by
+  have hV : Valid [S0123, S0123] [X, R] := Valid.cons (hX) (Valid.cons (hR) (Valid.nil _))
+  exact checkTT (env := [X, R]) (E := []) (k := 1) hV trivial
+    (ls := [.blk 0 .id, .sym 0]) (rs := [.blk 1 .id])
+    (ls' := [.blk 0 .id]) (rs' := [.sym 3, .blk 1 .id])
+    (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
+/-- A kept unit restored. -/
+theorem fr0K (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
+    LL.Reach (hd QABC.«FR0» (X ++ [2]) (R))
+      (hd QABC.«FR1» (X) (3 :: R)) := by
+  have hV : Valid [S0123, S0123] [X, R] := Valid.cons (hX) (Valid.cons (hR) (Valid.nil _))
+  exact checkTT (env := [X, R]) (E := []) (k := 1) hV trivial
+    (ls := [.blk 0 .id, .sym 2]) (rs := [.blk 1 .id])
+    (ls' := [.blk 0 .id]) (rs' := [.sym 3, .blk 1 .id])
+    (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
+/-- A deleted unit restored. -/
+theorem fr1B (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
+    LL.Reach (hd QABC.«FR1» (X ++ [0]) (R))
+      (hd QABC.«FR1» (X) (3 :: R)) := by
+  have hV : Valid [S0123, S0123] [X, R] := Valid.cons (hX) (Valid.cons (hR) (Valid.nil _))
+  exact checkTT (env := [X, R]) (E := []) (k := 1) hV trivial
+    (ls := [.blk 0 .id, .sym 0]) (rs := [.blk 1 .id])
+    (ls' := [.blk 0 .id]) (rs' := [.sym 3, .blk 1 .id])
+    (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
+/-- A kept unit restored. -/
+theorem fr1K (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
+    LL.Reach (hd QABC.«FR1» (X ++ [2]) (R))
+      (hd QABC.«FR1» (X) (3 :: R)) := by
+  have hV : Valid [S0123, S0123] [X, R] := Valid.cons (hX) (Valid.cons (hR) (Valid.nil _))
+  exact checkTT (env := [X, R]) (E := []) (k := 1) hV trivial
+    (ls := [.blk 0 .id, .sym 2]) (rs := [.blk 1 .id])
+    (ls' := [.blk 0 .id]) (rs' := [.sym 3, .blk 1 .id])
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
 /-- No unit kept: `d > x`, the radical done. -/
-theorem fr0None (X R : List Nat) (n : Nat) (hX : W0123 X) (hR : W0123 R) :
-    LL.Reach (hd QABC.«FR0» (X ++ (1 :: (List.replicate n 0))) (R))
-      (hdR QABC.«TM1» (X ++ [1]) ((List.replicate n 3) ++ R)) := by
-  have hV : Valid [S0123, S0, S0123] [X, List.replicate n 0, R] := Valid.cons (hX) (Valid.cons (rep0 n) (Valid.cons (hR) (Valid.nil _)))
-  exact checkTF (env := [X, List.replicate n 0, R]) (E := []) (k := 2) hV trivial
-    (ls := [.blk 0 .id, .sym 1, .blk 1 (.const 0)]) (rs := [.blk 2 .id])
-    (ls' := [.blk 0 .id, .sym 1]) (rs' := [.blk 1 (.const 3), .blk 2 .id])
-    (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
-/-- A block restored. -/
-theorem fr1Blk (X R : List Nat) (n : Nat) (hX : W0123 X) (hR : W0123 R) :
-    LL.Reach (hd QABC.«FR1» (X ++ ((List.replicate n 0) ++ [2])) (R))
-      (hd QABC.«FR1» (X) ((List.replicate n 3) ++ (3 :: R))) := by
-  have hV : Valid [S0123, S0, S0123] [X, List.replicate n 0, R] := Valid.cons (hX) (Valid.cons (rep0 n) (Valid.cons (hR) (Valid.nil _)))
-  exact checkTT (env := [X, List.replicate n 0, R]) (E := []) (k := 2) hV trivial
-    (ls := [.blk 0 .id, .blk 1 (.const 0), .sym 2]) (rs := [.blk 2 .id])
-    (ls' := [.blk 0 .id]) (rs' := [.blk 1 (.const 3), .sym 3, .blk 2 .id])
+theorem fr0M (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
+    LL.Reach (hd QABC.«FR0» (X ++ [1]) (R))
+      (hdR QABC.«TM1» (X ++ [1]) (R)) := by
+  have hV : Valid [S0123, S0123] [X, R] := Valid.cons (hX) (Valid.cons (hR) (Valid.nil _))
+  exact checkTF (env := [X, R]) (E := []) (k := 1) hV trivial
+    (ls := [.blk 0 .id, .sym 1]) (rs := [.blk 1 .id])
+    (ls' := [.blk 0 .id, .sym 1]) (rs' := [.blk 1 .id])
     (by decide +kernel) (by osimp) (by osimp) (by osimp) (by osimp)
 /-- `x` restored: `d := d + 1`. -/
-theorem fr1End (X R : List Nat) (u : Nat) (hX : W0123 X) (hR : W0123 R) :
+theorem fr1M (X R : List Nat) (u : Nat) (hX : W0123 X) (hR : W0123 R) :
     LL.Reach (hd QABC.«FR1» (X ++ [1]) (3 :: ((List.replicate u 3) ++ (1 :: R))))
       (hdR QABC.«INC1» (X ++ (1 :: (3 :: ((List.replicate u 3) ++ [1])))) (R)) := by
   have hV : Valid [S0123, S0, S0123] [X, List.replicate u 0, R] := Valid.cons (hX) (Valid.cons (rep0 u) (Valid.cons (hR) (Valid.nil _)))
@@ -2067,20 +2121,25 @@ theorem xIc (Z : List Nat) (i k j : Nat) (hZ : W0123 Z) :
       (hdR QABC.«XIc» (Z ++ ((List.replicate i 2) ++ [2])) ((List.replicate k 3) ++ (1 :: ((List.replicate j 3) ++ [3])))) :=
   ⟨L.xIc Z i k j hZ, LB.xIc Z i k j hZ⟩
 
-theorem xIcEnd (Y P : List Nat) (i j : Nat) (hY : W13 Y) (hP : W23 P) :
-    R2 (hdR QABC.«XIc» (Y ++ (1 :: (P ++ (1 :: (List.replicate i 2))))) (1 :: (List.replicate j 3)))
-      (hdR QABC.«XMb» (Y ++ [1]) (P ++ (1 :: ((List.replicate i 3) ++ (1 :: (List.replicate j 3)))))) :=
-  ⟨L.xIcEnd Y P i j hY hP, LB.xIcEnd Y P i j hY hP⟩
+theorem xIcEnd (X P : List Nat) (i j : Nat) (hX : W0123 X) (hP : W23 P) :
+    R2 (hdR QABC.«XIc» (X ++ (1 :: (P ++ (1 :: (List.replicate i 2))))) (1 :: (List.replicate j 3)))
+      (hdR QABC.«XMb» (X ++ [1]) (P ++ (1 :: ((List.replicate i 3) ++ (1 :: (List.replicate j 3)))))) :=
+  ⟨L.xIcEnd X P i j hX hP, LB.xIcEnd X P i j hX hP⟩
 
-theorem xMb (Y C : List Nat) (i k j : Nat) (hY : W13 Y) (hC : W13 C) :
-    R2 (hdR QABC.«XMb» (Y ++ [1]) ((List.replicate i 2) ++ (3 :: ((List.replicate k 3) ++ (1 :: (C ++ (1 :: (List.replicate j 3))))))))
-      (hdR QABC.«XIc» (Y ++ (1 :: ((List.replicate i 2) ++ (2 :: ((List.replicate k 3) ++ [1]))))) (C ++ (1 :: (List.replicate j 3)))) :=
-  ⟨L.xMb Y C i k j hY hC, LB.xMb Y C i k j hY hC⟩
+theorem xMb (X C : List Nat) (i k j : Nat) (hX : W0123 X) (hC : W13 C) :
+    R2 (hdR QABC.«XMb» (X ++ [1]) ((List.replicate i 2) ++ (3 :: ((List.replicate k 3) ++ (1 :: (C ++ (1 :: (List.replicate j 3))))))))
+      (hdR QABC.«XIc» (X ++ (1 :: ((List.replicate i 2) ++ (2 :: ((List.replicate k 3) ++ [1]))))) (C ++ (1 :: (List.replicate j 3)))) :=
+  ⟨L.xMb X C i k j hX hC, LB.xMb X C i k j hX hC⟩
 
 theorem xMbEnd (P R : List Nat) (i : Nat) (hP : W23 P) (hR : W0123 R) :
     R2 (hdR QABC.«XMb» (1 :: (P ++ [1])) ((List.replicate i 2) ++ (1 :: R)))
       (hdR QABC.«XOa» ([1]) (P ++ (1 :: ((List.replicate i 3) ++ (1 :: R))))) :=
   ⟨L.xMbEnd P R i hP hR, LB.xMbEnd P R i hP hR⟩
+
+theorem xo0 (R : List Nat) (hR : W0123 R) :
+    R2 (hdR QABC.«XO0» ([]) (1 :: R))
+      (hdR QABC.«XOa» ([1]) (R)) :=
+  ⟨L.xo0 R hR, LB.xo0 R hR⟩
 
 theorem xOa (R : List Nat) (i k : Nat) (hR : W0123 R) :
     R2 (hdR QABC.«XOa» ([1]) ((List.replicate i 2) ++ (3 :: ((List.replicate k 3) ++ (1 :: R)))))
@@ -2088,7 +2147,7 @@ theorem xOa (R : List Nat) (i k : Nat) (hR : W0123 R) :
   ⟨L.xOa R i k hR, LB.xOa R i k hR⟩
 
 theorem xEnd (Y : List Nat) (i : Nat) (hY : W13 Y) :
-    R2 (hdR QABC.«XOa» (1 :: (List.replicate i 2)) (1 :: Y))
+    R2 (hdR QABC.«XOa» ([1]) ((List.replicate i 2) ++ (1 :: Y)))
       (hd QABC.«INC1» (1 :: ((List.replicate i 3) ++ (1 :: (Y ++ (1 :: [2]))))) (1 :: (2 :: [1]))) :=
   ⟨L.xEnd Y i hY, LB.xEnd Y i hY⟩
 
@@ -2106,11 +2165,6 @@ theorem sgDelH (W R : List Nat) (g h r : Nat) (hW : W0123 W) (hR : W0123 R) :
     R2 (hdR QABC.«SGp» (W) ((List.replicate g 0) ++ (3 :: ((List.replicate h 3) ++ (2 :: (3 :: ((List.replicate r 3) ++ (1 :: R))))))))
       (hd QABC.«RD2» (W ++ ((List.replicate g 0) ++ [3])) ((List.replicate h 3) ++ (3 :: (2 :: ((List.replicate r 3) ++ (1 :: R)))))) :=
   ⟨L.sgDelH W R g h r hW hR, LB.sgDelH W R g h r hW hR⟩
-
-theorem sgKeep0 (W R : List Nat) (g : Nat) (hW : W0123 W) (hR : W0123 R) :
-    R2 (hdR QABC.«SGp» (W) ((List.replicate g 0) ++ (2 :: (1 :: R))))
-      (hd QABC.«SW» (W ++ ((List.replicate g 0) ++ [3])) (1 :: R)) :=
-  ⟨L.sgKeep0 W R g hW hR, LB.sgKeep0 W R g hW hR⟩
 
 theorem sgKeepH (W R : List Nat) (g h : Nat) (hW : W0123 W) (hR : W0123 R) :
     R2 (hdR QABC.«SGp» (W) ((List.replicate g 0) ++ (3 :: ((List.replicate h 3) ++ (2 :: (1 :: R))))))
@@ -2177,11 +2231,6 @@ theorem eAdvH (Q R : List Nat) (h r : Nat) (hQ : W0123 Q) (hR : W0123 R) :
       (hd QABC.«RK2» (Q) (1 :: (3 :: ((List.replicate h 3) ++ (3 :: (2 :: ((List.replicate r 3) ++ (1 :: R)))))))) :=
   ⟨L.eAdvH Q R h r hQ hR, LB.eAdvH Q R h r hQ hR⟩
 
-theorem eWrap0 (Q R : List Nat) (hQ : W0123 Q) (hR : W0123 R) :
-    R2 (hdR QABC.«SDH» (Q ++ [1]) (2 :: (1 :: R)))
-      (hd QABC.«RK2» (Q) (1 :: (2 :: (1 :: R)))) :=
-  ⟨L.eWrap0 Q R hQ hR, LB.eWrap0 Q R hQ hR⟩
-
 theorem eWrapH (Q R : List Nat) (h : Nat) (hQ : W0123 Q) (hR : W0123 R) :
     R2 (hdR QABC.«SDH» (Q ++ [1]) (3 :: ((List.replicate h 3) ++ (2 :: (1 :: R)))))
       (hd QABC.«RK2» (Q) (1 :: (2 :: ((List.replicate h 3) ++ (3 :: (1 :: R)))))) :=
@@ -2237,25 +2286,35 @@ theorem fd2NoGap (V R : List Nat) (hV : W0123 V) (hR : W0123 R) :
       (hd QABC.«FR0» (V) (1 :: (2 :: R))) :=
   ⟨L.fd2NoGap V R hV hR, LB.fd2NoGap V R hV hR⟩
 
-theorem su4Blk (X R : List Nat) (n : Nat) (hX : W0123 X) (hR : W0123 R) :
-    R2 (hd QABC.«SU4» (X ++ ((List.replicate n 0) ++ [2])) (R))
-      (hd QABC.«SU4» (X) ((List.replicate n 0) ++ (3 :: R))) :=
-  ⟨L.su4Blk X R n hX hR, LB.su4Blk X R n hX hR⟩
-
 theorem su4End (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
     R2 (hd QABC.«SU4» (X ++ [1]) (R))
       (hdR QABC.«SU5» (X ++ [1]) (R)) :=
   ⟨L.su4End X R hX hR, LB.su4End X R hX hR⟩
 
-theorem su5Blk (X R : List Nat) (n : Nat) (hX : W0123 X) (hR : W0123 R) :
-    R2 (hdR QABC.«SU5» (X) ((List.replicate n 0) ++ (3 :: R)))
-      (hdR QABC.«SU5» (X ++ ((List.replicate n 0) ++ [3])) (R)) :=
-  ⟨L.su5Blk X R n hX hR, LB.su5Blk X R n hX hR⟩
-
 theorem su5End (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
     R2 (hdR QABC.«SU5» (X) (1 :: R))
       (hd QABC.«CP2» (X) (1 :: R)) :=
   ⟨L.su5End X R hX hR, LB.su5End X R hX hR⟩
+
+theorem su4B (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
+    R2 (hd QABC.«SU4» (X ++ [0]) (R))
+      (hd QABC.«SU4» (X) (0 :: R)) :=
+  ⟨L.su4B X R hX hR, LB.su4B X R hX hR⟩
+
+theorem su4K (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
+    R2 (hd QABC.«SU4» (X ++ [2]) (R))
+      (hd QABC.«SU4» (X) (3 :: R)) :=
+  ⟨L.su4K X R hX hR, LB.su4K X R hX hR⟩
+
+theorem su5B (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
+    R2 (hdR QABC.«SU5» (X) (0 :: R))
+      (hdR QABC.«SU5» (X ++ [0]) (R)) :=
+  ⟨L.su5B X R hX hR, LB.su5B X R hX hR⟩
+
+theorem su5One (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
+    R2 (hdR QABC.«SU5» (X) (3 :: R))
+      (hdR QABC.«SU5» (X ++ [3]) (R)) :=
+  ⟨L.su5One X R hX hR, LB.su5One X R hX hR⟩
 
 theorem cpAbs (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
     R2 (hd QABC.«CP2» (X ++ [0]) (1 :: R))
@@ -2317,25 +2376,35 @@ theorem sfl (X R : List Nat) (u : Nat) (hX : W0123 X) (hR : W0123 R) :
       (hdR QABC.«SF» (X ++ [1]) (3 :: ((List.replicate u 3) ++ R))) :=
   ⟨L.sfl X R u hX hR, LB.sfl X R u hX hR⟩
 
-theorem fr0Kept (X R : List Nat) (n : Nat) (hX : W0123 X) (hR : W0123 R) :
-    R2 (hd QABC.«FR0» (X ++ (2 :: (List.replicate n 0))) (R))
-      (hd QABC.«FR1» (X) (3 :: ((List.replicate n 3) ++ R))) :=
-  ⟨L.fr0Kept X R n hX hR, LB.fr0Kept X R n hX hR⟩
+theorem fr0B (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
+    R2 (hd QABC.«FR0» (X ++ [0]) (R))
+      (hd QABC.«FR0» (X) (3 :: R)) :=
+  ⟨L.fr0B X R hX hR, LB.fr0B X R hX hR⟩
 
-theorem fr0None (X R : List Nat) (n : Nat) (hX : W0123 X) (hR : W0123 R) :
-    R2 (hd QABC.«FR0» (X ++ (1 :: (List.replicate n 0))) (R))
-      (hdR QABC.«TM1» (X ++ [1]) ((List.replicate n 3) ++ R)) :=
-  ⟨L.fr0None X R n hX hR, LB.fr0None X R n hX hR⟩
+theorem fr0K (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
+    R2 (hd QABC.«FR0» (X ++ [2]) (R))
+      (hd QABC.«FR1» (X) (3 :: R)) :=
+  ⟨L.fr0K X R hX hR, LB.fr0K X R hX hR⟩
 
-theorem fr1Blk (X R : List Nat) (n : Nat) (hX : W0123 X) (hR : W0123 R) :
-    R2 (hd QABC.«FR1» (X ++ ((List.replicate n 0) ++ [2])) (R))
-      (hd QABC.«FR1» (X) ((List.replicate n 3) ++ (3 :: R))) :=
-  ⟨L.fr1Blk X R n hX hR, LB.fr1Blk X R n hX hR⟩
+theorem fr1B (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
+    R2 (hd QABC.«FR1» (X ++ [0]) (R))
+      (hd QABC.«FR1» (X) (3 :: R)) :=
+  ⟨L.fr1B X R hX hR, LB.fr1B X R hX hR⟩
 
-theorem fr1End (X R : List Nat) (u : Nat) (hX : W0123 X) (hR : W0123 R) :
+theorem fr1K (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
+    R2 (hd QABC.«FR1» (X ++ [2]) (R))
+      (hd QABC.«FR1» (X) (3 :: R)) :=
+  ⟨L.fr1K X R hX hR, LB.fr1K X R hX hR⟩
+
+theorem fr0M (X R : List Nat) (hX : W0123 X) (hR : W0123 R) :
+    R2 (hd QABC.«FR0» (X ++ [1]) (R))
+      (hdR QABC.«TM1» (X ++ [1]) (R)) :=
+  ⟨L.fr0M X R hX hR, LB.fr0M X R hX hR⟩
+
+theorem fr1M (X R : List Nat) (u : Nat) (hX : W0123 X) (hR : W0123 R) :
     R2 (hd QABC.«FR1» (X ++ [1]) (3 :: ((List.replicate u 3) ++ (1 :: R))))
       (hdR QABC.«INC1» (X ++ (1 :: (3 :: ((List.replicate u 3) ++ [1])))) (R)) :=
-  ⟨L.fr1End X R u hX hR, LB.fr1End X R u hX hR⟩
+  ⟨L.fr1M X R u hX hR, LB.fr1M X R u hX hR⟩
 
 theorem inc00 (W P R : List Nat) (g : Nat) (hW : W0123 W) (hP : W23 P) (hR : W0123 R) :
     R2 (hdR QABC.«INC1» (W) ((List.replicate g 0) ++ (2 :: (P ++ (1 :: (2 :: R))))))
