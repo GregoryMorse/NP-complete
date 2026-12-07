@@ -1,8 +1,8 @@
 {
  "name": "perfectcuboid_native",
- "states": 111,
+ "states": 110,
  "start": 0,
- "sha256": "d1503d6c28fb17bc478b57a35295ec0ed4b647e50a6c2e2c9fbb8e0f324d3717",
+ "sha256": "b4ec1fd86c104441148eccdf0e7af6fe3ea406650d4a970719606498aa5167ec",
  "reference": "cryptids/test_cuboid.py (passed)",
  "design": "cryptids/cuboid.py",
  "format": "states '_'-separated; state = 'w0M0n0,w1M1n1'; '---' halt/undefined; start = 0",
@@ -116,8 +116,16 @@
   "q106",
   "q107",
   "q108",
-  "q109",
-  "q110"
+  "q109"
  ],
- "property": "halts iff a perfect cuboid exists (a^2+b^2, a^2+c^2, b^2+c^2, a^2+b^2+c^2 all square)"
+ "property": "halts iff a perfect cuboid exists (a^2+b^2, a^2+c^2, b^2+c^2, a^2+b^2+c^2 all square)",
+ "sides": {
+  "C11": 0,
+  "C13": 0,
+  "CP": 0,
+  "N4": 0,
+  "NA5": 0,
+  "RA3": 1,
+  "SD": 1
+ }
 }

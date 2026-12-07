@@ -41,7 +41,7 @@ protected sink state so two states merge only if they halt on exactly the same i
 
 | machine | mode | conjecture | logical states | 2-symbol states | files |
 |---|---|---|---|---|---|
-| perfect cuboid | BB | no perfect cuboid exists | 66 | 111 | `cuboid.py`, `test_cuboid.py`, `machines/perfectcuboid_native.*` |
+| perfect cuboid | BB | no perfect cuboid exists | 66 | 110 | `cuboid.py`, `test_cuboid.py`, `machines/perfectcuboid_native.*` |
 | Gilbreath | BB | every difference row of the primes starts with 1 | 111 | 182 | `gilbreath.py`, `test_gilbreath.py`, `machines/gilbreath_native.*` |
 | abc (flagship) | BBBB | the abc conjecture | 196 | 339 | `abcrad.py`, `test_abcrad.py`, `machines/abc_native.*` |
 | Singmaster (full) | BBB | N(a), the multiplicity of a in Pascal's triangle, is bounded | 72 | 123 | `singmaster.py`, `test_singmaster.py`, `machines/singmaster_native.*` |
@@ -62,7 +62,7 @@ test). `test_cuboid.py` checks the per-triple test outcomes against a reference 
 compositions up to N = 12, plus two positive controls that halt after 1 or 2 passed tests and
 stop exactly on the reference's first such triple ((3,4,1) and (4,3,3)); the first control is
 also compiled and golfed to 2 symbols and still halts on (3,4,1). The committed table (154
-compiled → 111 golfed) runs 2·10⁷ steps without halting.
+compiled → 110 golfed) runs 2·10⁷ steps without halting.
 
 **Gilbreath** (`gilbreath.py`). The prime generator of `primes.py`, mirrored so it grows leftwards
 and its home wall stays put (started at m = 3), feeds a rolling anti-diagonal `L = [R_0[j], R_1[j-1], …, R_j[0]]` held far to its right: each new prime p
