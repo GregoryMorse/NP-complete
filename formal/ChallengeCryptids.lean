@@ -363,14 +363,14 @@ theorem ZC.mersenne_quasihalts_iff : ZC.Quasihalts ZC.mersenneMachine ↔ ¬ ZC.
 theorem ZC.singmaster_quasihalts_iff : ZC.Quasihalts ZC.singmasterMachine ↔ ZC.Singmaster := by
   sorry
 
-/-- The 196 machine (141 states) halts iff 196 is not a Lychrel number: some number on 196's
-reverse-and-add trajectory is a palindrome. -/
 /-- The abc machine (339 states, a beep state and a boop state) outputs, at each boop, the number
 of beeps since the previous one: `n + 1` for each coprime `a + b = c` with `c > rad(abc)`, `n ≥ 1`
 least with `cⁿ > rad(abc)ⁿ⁺¹`. Some output recurs forever iff the abc conjecture fails. -/
 theorem ZC.abc_pseudoquasihalts_iff : ZC.Pseudoquasihalts ZC.abcMachine ZC.abcBoop ↔ ¬ ZC.ABC := by
   sorry
 
+/-- The 196 machine (141 states) halts iff 196 is not a Lychrel number: some number on 196's
+reverse-and-add trajectory is a palindrome. -/
 theorem ZC.lychrel_halts_iff : ZC.Halts ZC.lychrelMachine ↔ ¬ ZC.Lychrel196 := by
   sorry
 

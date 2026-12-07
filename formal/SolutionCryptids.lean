@@ -10,6 +10,7 @@ public import ZP.Cryptid.Beal
 public import ZP.Cryptid.Graceful
 public import ZP.Cryptid.Gilbreath
 public import ZP.Cryptid.Singmaster
+public import ZP.Cryptid.ABC
 
 public section
 
@@ -49,3 +50,6 @@ theorem ZC.gilbreath_halts_iff : ZC.Halts ZC.gilbreathMachine ↔ ¬ ZC.Gilbreat
 
 theorem ZC.singmaster_quasihalts_iff : ZC.Quasihalts ZC.singmasterMachine ↔ ZC.Singmaster :=
   ZC.singmasterQuasihalts_iff
+
+theorem ZC.abc_pseudoquasihalts_iff : ZC.Pseudoquasihalts ZC.abcMachine ZC.abcBoop ↔ ¬ ZC.ABC :=
+  ZC.abcPseudoquasihalts_iff

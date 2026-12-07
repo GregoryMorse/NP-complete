@@ -9,7 +9,7 @@ comparator-checked theorem in its own Challenge, `ChallengeCryptids.lean` (the m
 | Mersenne primes | BBB | `ZC.Quasihalts ZC.mersenneMachine ↔ ¬ ZC.MersennePrimes` |
 | Singmaster (full) | BBB | `ZC.Quasihalts ZC.singmasterMachine ↔ ZC.Singmaster` (N bounded) |
 | perfect cuboid, Gilbreath, Erdős–Moser, 196, Erdős–Straus, Beal, Hadamard, graceful tree | BB | `ZC.Halts ZC.xMachine ↔ ¬ ZC.X` |
-| abc | BBBB | `ZC.Pseudoquasihalts ZC.abcMachine ↔ ¬ ZC.ABC` (definition to add) |
+| abc | BBBB | `ZC.Pseudoquasihalts ZC.abcMachine ZC.abcBoop ↔ ¬ ZC.ABC` |
 
 ## Layout (done)
 
@@ -81,8 +81,11 @@ comparator-checked theorem in its own Challenge, `ChallengeCryptids.lean` (the m
    through the beep state, beeping iff) and `macroSim_of_BR` gives the `LMacroSimB`. The record
    ends at `max R (cnt (a + 1))`, and `bound_iff`/`quasi_iff` turn "finitely many beeping rounds"
    into a bound on the multiplicities.
-4. **abc** (BBBB): define `Pseudoquasihalts` (beep counts between consecutive boops take some value
-   infinitely often) in `ZP/Cryptid/Defs.lean`, then prove it the same way as Singmaster.
+4. **abc** (BBBB) **is done** (`ZP/Cryptid/ABC.lean`): `ABCRun.lean` runs one round per composition
+   `pp n` (`round`, on the segments from `scripts/gen_abc.py`), a round booping at most once with the
+   output `Out`; `rounds_recur` (`Boop.lean`) turns the rounds into "some output recurs forever",
+   `abc_iff` (`ABCMath.lean`) shows that is `¬ ABC`, and two certificates (beep and boop, the same
+   gadgets) carry both events to the table at the same host times (`Cert.event`, `recur_iff`).
 
 ## Checklist
 
@@ -99,4 +102,4 @@ comparator-checked theorem in its own Challenge, `ChallengeCryptids.lean` (the m
 - [x] graceful tree
 - [x] Gilbreath
 - [x] Singmaster
-- [ ] abc
+- [x] abc

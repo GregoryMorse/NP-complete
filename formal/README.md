@@ -97,7 +97,7 @@ The hand-designed machines of `cryptids/` (open problems: Mersenne primes, perfe
 own Challenge, `ChallengeCryptids.lean`, with `SolutionCryptids.lean` and `comparator_cryptids.json`; the main
 Challenge is at its size cap. Their trusted definitions are in the namespace `ZC` (`ZP/Cryptid/Defs*.lean`,
 `ZP/Cryptid/Table*.lean`, assembled by `gen_challenge.py` into the Challenge and `ZP/Cryptid/AllDefs.lean`), and
-`ZP/Cryptid/Bridge.lean` proves they agree with `ZP`'s. Proved so far:
+`ZP/Cryptid/Bridge.lean` proves they agree with `ZP`'s. All eleven are proved:
 
 | machine (states) | cryptid Challenge theorem | files |
 |---|---|---|
@@ -111,9 +111,11 @@ Challenge is at its size cap. Their trusted definitions are in the namespace `ZC
 | graceful tree (372) | `ZC.graceful_halts_iff` | `Cryptid/DefsGraceful Cryptid/TableGraceful CompileHalt Cryptid/LogicGraceful Cryptid/CertGraceful Cryptid/GracefulSeg Cryptid/Graceful` |
 | Gilbreath (182) | `ZC.gilbreath_halts_iff` | `Cryptid/DefsGilbreath Cryptid/TableGilbreath CompileHalt Cryptid/LogicGilbreath Cryptid/CertGilbreath Cryptid/GilbreathSeg Cryptid/Gilbreath` |
 | Singmaster (123, beeper) | `ZC.singmaster_quasihalts_iff` | `Cryptid/DefsSingmaster Cryptid/TableSingmaster GenStep Cryptid/LogicSingmaster Cryptid/CertSingmaster Cryptid/SingmasterSeg Cryptid/Singmaster` |
+| abc (339, beep and boop) | `ZC.abc_pseudoquasihalts_iff` | `Cryptid/DefsABC Cryptid/TableABC Cryptid/LogicABC Cryptid/CertABC Cryptid/Boop Cryptid/ABCSeg Cryptid/ABCMath Cryptid/ABCRun Cryptid/ABC` |
 
 `ZP/CompileHalt.lean` (`Cert.halts_iff`) and `gen_cryptid.py` reduce each BB cryptid's table to its logical
-machine; the plan for the rest is `plans/16-cryptids.md`.
+machine; `ZP/Cryptid/Boop.lean` (`Cert.event`, `recur_iff`, `rounds_recur`) does the same for the beep and
+boop of abc. The plan is `plans/16-cryptids.md`.
 
 ## Status
 * CI (`.github/workflows/ci.yml`, job *Lean*) builds everything and prints a census of the
