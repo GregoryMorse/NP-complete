@@ -1,0 +1,64 @@
+/-!
+# Cryptids: advertised statements
+
+Hand-designed 2-symbol machines for open problems (`cryptids/README.md`). Each table is the literal
+file `machines/<name>.txt`; `ZC.Halts`, `ZC.Quasihalts` and the conjectures are defined above, in
+core Lean only.
+-/
+
+/-- The Mersenne-prime beeper (22 states) beeps infinitely often iff there are infinitely many
+Mersenne primes. -/
+theorem ZC.mersenne_quasihalts_iff : ZC.Quasihalts ZC.mersenneMachine ↔ ¬ ZC.MersennePrimes := by
+  sorry
+
+/-- The Singmaster beeper (123 states) beeps infinitely often iff the number of times a value
+`a ≥ 2` occurs in Pascal's triangle is unbounded (Singmaster's conjecture fails). -/
+theorem ZC.singmaster_quasihalts_iff : ZC.Quasihalts ZC.singmasterMachine ↔ ZC.Singmaster := by
+  sorry
+
+/-- The abc machine (339 states, a beep state and a boop state) outputs, at each boop, the number
+of beeps since the previous one: `n + 1` for each coprime `a + b = c` with `c > rad(abc)`, `n ≥ 1`
+least with `cⁿ > rad(abc)ⁿ⁺¹`. Some output recurs forever iff the abc conjecture fails. -/
+theorem ZC.abc_pseudoquasihalts_iff : ZC.Pseudoquasihalts ZC.abcMachine ZC.abcBoop ↔ ¬ ZC.ABC := by
+  sorry
+
+/-- The 196 machine (141 states) halts iff 196 is not a Lychrel number: some number on 196's
+reverse-and-add trajectory is a palindrome. -/
+theorem ZC.lychrel_halts_iff : ZC.Halts ZC.lychrelMachine ↔ ¬ ZC.Lychrel196 := by
+  sorry
+
+/-- The perfect-cuboid machine (110 states) halts iff a perfect cuboid exists: positive integers
+`a, b, c` with `a² + b²`, `a² + c²`, `b² + c²` and `a² + b² + c²` all perfect squares. -/
+theorem ZC.cuboid_halts_iff : ZC.Halts ZC.cuboidMachine ↔ ¬ ZC.NoPerfectCuboid := by
+  sorry
+
+/-- The Erdős–Moser machine (126 states) halts iff `1^k + 2^k + ⋯ + (m - 1)^k = m^k` for some
+`m ≥ 1` and `k ≥ 2`. -/
+theorem ZC.erdosMoser_halts_iff : ZC.Halts ZC.erdosMoserMachine ↔ ¬ ZC.ErdosMoser := by
+  sorry
+
+/-- The Erdős–Straus machine (184 states) halts iff some `n ≥ 2` has no positive `x, y, z` with
+`4 / n = 1 / x + 1 / y + 1 / z`. -/
+theorem ZC.erdosStraus_halts_iff : ZC.Halts ZC.erdosStrausMachine ↔ ¬ ZC.ErdosStraus := by
+  sorry
+
+/-- The Hadamard machine (167 states) halts iff some order `4 k` (`k ≥ 1`) has no Hadamard matrix:
+`n` rows of `n` signs `±1`, pairwise orthogonal. -/
+theorem ZC.hadamard_halts_iff : ZC.Halts ZC.hadamardMachine ↔ ¬ ZC.Hadamard := by
+  sorry
+
+/-- The Beal machine (216 states) halts iff Beal's conjecture fails: `A^x + B^y = C^z` with
+`A, B ≥ 2`, `x, y, z ≥ 3` and `gcd(A, B) = 1`. -/
+theorem ZC.beal_halts_iff : ZC.Halts ZC.bealMachine ↔ ¬ ZC.Beal := by
+  sorry
+
+/-- The graceful tree machine (372 states) halts iff the graceful tree conjecture fails: some tree
+on `n` vertices has no labeling by distinct `0, …, n - 1` with distinct edge differences. -/
+theorem ZC.graceful_halts_iff : ZC.Halts ZC.gracefulMachine ↔ ¬ ZC.Graceful := by
+  sorry
+
+/-- The Gilbreath machine (182 states) halts iff Gilbreath's conjecture fails: some difference row
+`k ≥ 1` of the primes (row `k + 1` the absolute differences of consecutive entries of row `k`)
+starts with something other than `1`. -/
+theorem ZC.gilbreath_halts_iff : ZC.Halts ZC.gilbreathMachine ↔ ¬ ZC.Gilbreath := by
+  sorry

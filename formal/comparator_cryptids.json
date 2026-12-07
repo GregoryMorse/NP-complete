@@ -1,0 +1,7 @@
+{
+  "challenge_module": "ChallengeCryptids",
+  "solution_module": "SolutionCryptids",
+  "theorem_names": ["ZC.mersenne_quasihalts_iff", "ZC.singmaster_quasihalts_iff", "ZC.abc_pseudoquasihalts_iff", "ZC.lychrel_halts_iff", "ZC.cuboid_halts_iff", "ZC.erdosMoser_halts_iff", "ZC.erdosStraus_halts_iff", "ZC.hadamard_halts_iff", "ZC.beal_halts_iff", "ZC.graceful_halts_iff", "ZC.gilbreath_halts_iff"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
