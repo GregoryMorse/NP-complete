@@ -181,4 +181,61 @@ theorem pd_trans {x y z : Nat} (h1 : PD x y) (h2 : PD y z) : PD x z :=
 
 theorem pd_refl (x : Nat) : PD x x := fun _ _ => Iff.rfl
 
+/-! ## The power loop ends -/
+
+theorem bern (r : Nat) : ∀ N, r ^ N * (r + N) ≤ (r + 1) ^ N * r
+  | 0 => by simp
+  | N + 1 => by
+    have ih := bern r N
+    have hp : r ^ N ≤ (r + 1) ^ N := Nat.pow_le_pow_left (Nat.le_succ r) N
+    calc r ^ (N + 1) * (r + (N + 1)) = r * (r ^ N * (r + N)) + r ^ N * r := by
+          rw [Nat.pow_succ]; simp only [Nat.mul_add, Nat.mul_one]; ac_rfl
+      _ ≤ r * ((r + 1) ^ N * r) + (r + 1) ^ N * r :=
+          Nat.add_le_add (Nat.mul_le_mul_left r ih) (Nat.mul_le_mul_right r hp)
+      _ = (r + 1) ^ (N + 1) * r := by
+          rw [Nat.pow_succ]; simp only [Nat.mul_add, Nat.add_mul, Nat.mul_one]; ac_rfl
+
+/-- For `r < c` some `c^n` beats `r^(n+1)`. -/
+theorem exists_gt (c r : Nat) (hr : 1 ≤ r) (hrc : r < c) : ∃ n, r ^ (n + 1) < c ^ n := by
+  refine ⟨r * r + 1, ?_⟩
+  have b := bern r (r * r + 1)
+  have hp : 0 < r ^ (r * r + 1) := Nat.pow_pos hr
+  have h1 : r ^ (r * r + 1) * (r * r) < r ^ (r * r + 1) * (r + (r * r + 1)) :=
+    (Nat.mul_lt_mul_left hp).2 (by omega)
+  have h2 : (r + 1) ^ (r * r + 1) * r ≤ c ^ (r * r + 1) * r :=
+    Nat.mul_le_mul_right r (Nat.pow_le_pow_left hrc _)
+  have h3 : r ^ (r * r + 1 + 1) * r = r ^ (r * r + 1) * (r * r) := by
+    rw [Nat.pow_succ]; ac_rfl
+  exact Nat.lt_of_mul_lt_mul_right (a := r) (by omega)
+
+theorem gt_succ (c r m : Nat) (hr : 1 ≤ r) (hrc : r < c) (h : r ^ (m + 1) < c ^ m) :
+    r ^ (m + 1 + 1) < c ^ (m + 1) := by
+  rw [Nat.pow_succ, Nat.pow_succ c]
+  calc r ^ (m + 1) * r < c ^ m * r := (Nat.mul_lt_mul_right hr).2 h
+    _ ≤ c ^ m * c := Nat.mul_le_mul_left _ (Nat.le_of_lt hrc)
+
+theorem gt_mono (c r : Nat) (hr : 1 ≤ r) (hrc : r < c) (j : Nat) (h : r ^ (j + 1) < c ^ j) :
+    ∀ k, r ^ (j + k + 1) < c ^ (j + k)
+  | 0 => h
+  | k + 1 => gt_succ c r (j + k) hr hrc (gt_mono c r hr hrc j h k)
+
+theorem pr_pos (f : Nat → Nat) (h : ∀ p, 1 ≤ f p) : ∀ N, 1 ≤ pr f N
+  | 0 => Nat.le_refl _
+  | N + 1 => by simp only [pr]; exact Nat.mul_le_mul (pr_pos f h N) (h N)
+
+open Classical in
+theorem rad_pos (n : Nat) : 1 ≤ rad n := by
+  rw [rad_pr]
+  refine pr_pos _ (fun p => ?_) _
+  unfold fx; split
+  · rename_i h; have := h.1.1; omega
+  · exact Nat.le_refl _
+
+/-- What a round with the composition `a + b` outputs: nothing, or the index `v` of the first
+compare `c^(v-1)` against `rad(abc)^v` that `c` wins. -/
+def Out (a b : Nat) : Option Nat → Prop
+  | none => ¬ (Nat.gcd a b = 1 ∧ rad (a * b * (a + b)) < a + b)
+  | some v => Nat.gcd a b = 1 ∧ 1 ≤ v ∧ rad (a * b * (a + b)) ^ v < (a + b) ^ (v - 1) ∧
+      ∀ j, j + 1 < v → (a + b) ^ j ≤ rad (a * b * (a + b)) ^ (j + 1)
+
 end ZP.AB

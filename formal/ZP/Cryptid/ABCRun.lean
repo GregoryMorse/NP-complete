@@ -346,10 +346,13 @@ theorem finish (a b k : Nat) (ha : 1 ≤ a) (hb : 1 ≤ b) :
     cnorm
     exact this
 
+/-- `a`, `b` copied, before Euclid. -/
+def cpd (a b : Nat) : ZC :=
+  hdR QABC.«EUu» (1 :: O[a + 1] ++ 1 :: O[b + 1] ++ [1]) (O[a + 1] ++ 1 :: O[b + 1] ++ [1])
+
 /-- A composition with `gcd(a, b) > 1`: nothing output. -/
 theorem notCoprime (a b : Nat) (h : Nat.gcd (a + 1) (b + 1) ≠ 1) :
-    R2 (lay (a + 1) (b + 1)) (lay (nxt (a + 1) (b + 1)).1 (nxt (a + 1) (b + 1)).2) := by
-  have h1 := copy a b
+    R2 (cpd a b) (lay (nxt (a + 1) (b + 1)).1 (nxt (a + 1) (b + 1)).2) := by
   have h2 := euclid (1 :: O[a + 1] ++ 1 :: O[b + 1]) (by simp) (a + 1 + (b + 1)) (a + 1) (b + 1) 0 0
     (Nat.le_refl _) (by omega) (by omega)
   simp only [List.replicate_zero, List.nil_append] at h2
@@ -359,13 +362,13 @@ theorem notCoprime (a b : Nat) (h : Nat.gcd (a + 1) (b + 1) ≠ 1) :
   have h4 := finish (a + 1) (b + 1) (0 + 0 + (a + 1) + (b + 1) + 1 + 1) (by omega) (by omega)
   rw [show (1 :: B[0 + 0 + (a + 1) + (b + 1) + 1 + 1] : List Nat) =
     1 :: (B[0 + 0 + (a + 1) + (b + 1) + 1] ++ [0]) by simp [List.replicate_succ']] at h4
+  unfold cpd
   cnorm
-  exact h1.trans (h2.trans (h3.trans h4))
+  exact h2.trans (h3.trans h4)
 
 /-- A coprime composition: on to `c := a + b`. -/
 theorem coprime (a b : Nat) (h : Nat.gcd (a + 1) (b + 1) = 1) :
-    R2 (lay (a + 1) (b + 1)) (hdR QABC.«CC» [] (1 :: O[a + 1] ++ 1 :: O[b + 1] ++ [1])) := by
-  have h1 := copy a b
+    R2 (cpd a b) (hdR QABC.«CC» [] (1 :: O[a + 1] ++ 1 :: O[b + 1] ++ [1])) := by
   have h2 := euclid (1 :: O[a + 1] ++ 1 :: O[b + 1]) (by simp) (a + 1 + (b + 1)) (a + 1) (b + 1) 0 0
     (Nat.le_refl _) (by omega) (by omega)
   simp only [List.replicate_zero, List.nil_append] at h2
@@ -377,8 +380,9 @@ theorem coprime (a b : Nat) (h : Nat.gcd (a + 1) (b + 1) = 1) :
     hdR_B] at h3
   rw [show ([0] : List Nat) = [] ++ B[1] from rfl, hd_B,
     show 0 + 0 + (a + 1) + (b + 1) + 1 = a + 1 + (b + 1) + 1 by omega] at h2
+  unfold cpd
   cnorm
-  exact h1.trans (h2.trans h3)
+  exact h2.trans h3
 
 /-! ## `c := a + b` and `x := a b c` -/
 
@@ -1428,5 +1432,168 @@ theorem afterBoop (a b c r g P Q : Nat) (ha : 1 ≤ a) (hb : 1 ≤ b) :
   simp only [List.replicate_zero, List.nil_append] at h1 ⊢
   cnorm
   exact h1.trans hf
+
+/-- `L ≤ R`: `(L, R) := (L c, R r)`, then the beep before the next compare. -/
+theorem cycle (Y : List Nat) (hY : W0123 Y) (c r g P Q : Nat) (hP : 1 ≤ P) (hPQ : P ≤ Q) :
+    OR (cg Y c r g P Q) (cg Y c r (g + P + Q + 2) (P * (c + 2)) (Q * (r + 1))) 1 := by
+  have h1 := cmpLe Y hY c r g P Q hP hPQ
+  have h2 := mulAll Y (O[r + 1] ++ [1]) hY (by simp) (c + 1) 0 Q P g 0
+  have h3 := doneC Y hY (c + 1) r (g + P) 0 Q (P * (c + 2))
+  have h4 := mulAll (Y ++ 1 :: O[c + 2]) [] (by simp [hY]) (by simp) r 0 (P * (c + 2)) Q (g + P + 1) 0
+  have h5 := doneR Y hY c r (g + P + 1 + Q) 0 (P * (c + 2)) (Q * (r + 1))
+  rw [show g + 1 + P = g + P + 1 by omega, Nat.zero_add] at h2
+  rw [show g + P + 0 + 2 = g + P + 1 + 1 by omega] at h3
+  rw [Nat.zero_add] at h4
+  have e : R2 (cg Y c r g P Q) (hdR QABC.«MA» (Y ++ 1 :: O[c + 2] ++ 1 :: 2 :: O[r] ++ [1])
+      (T (g + P + 1 + Q + 1) 0 0 (P * (c + 2)) (Q * (r + 1)))) := by
+    rw [show g + P + 1 + Q + 1 = g + P + 1 + 1 + Q by omega]
+    simp only [List.append_assoc, List.cons_append] at h1 h2 h3 h4 ⊢
+    exact h1.trans (h2.trans (h3.trans h4))
+  have := (OR.of_R2 e).trans h5
+  rw [Nat.zero_add] at this
+  unfold cg
+  rw [show g + P + Q + 2 + 1 = g + P + 1 + Q + 0 + 2 by omega]
+  exact this
+
+/-- From the check (`c > r`): `R := r`, the beep, the first compare `1` against `r`. -/
+theorem powStart (Y : List Nat) (hY : W0123 Y) (c r G H : Nat) :
+    OR (hdR QABC.«MA» (Y ++ 1 :: O[c + 2] ++ 1 :: 2 :: O[r] ++ [1]) (B[G + 1] ++ 3 :: 1 :: B[H] ++ [3, 1]))
+      (cg Y c r (G + H + 2) 1 (r + 1)) 1 := by
+  have h1 := mulAll (Y ++ 1 :: O[c + 2]) [] (by simp [hY]) (by simp) r H 1 1 G 0
+  have h2 := doneR Y hY c r (G + 1) H 1 (r + 1)
+  rw [Nat.zero_add, Nat.one_mul] at h1
+  have e : R2 (hdR QABC.«MA» (Y ++ 1 :: O[c + 2] ++ 1 :: 2 :: O[r] ++ [1]) (B[G + 1] ++ 3 :: 1 :: B[H] ++ [3, 1]))
+      (hdR QABC.«MA» (Y ++ 1 :: O[c + 2] ++ 1 :: 2 :: O[r] ++ [1]) (T (G + 1 + 1) 0 H 1 (r + 1))) := by
+    have e2 : T (G + 1) 1 H 1 0 = B[G + 1] ++ 3 :: 1 :: B[H] ++ [3, 1] := by simp [T]
+    rw [← e2]
+    simp only [List.append_assoc, List.cons_append] at h1 ⊢
+    exact h1
+  have := (OR.of_R2 e).trans h2
+  rw [Nat.zero_add] at this
+  unfold cg
+  rw [show G + H + 2 + 1 = G + 1 + H + 2 by omega]
+  exact this
+
+/-- The power loop from the compare `(c+2)^m` against `(r+1)^(m+1)` to the first win, at `K`. -/
+theorem powLoop (Y : List Nat) (hY : W0123 Y) (c r : Nat) : ∀ N m g,
+    (r + 1) ^ (m + N + 1) < (c + 2) ^ (m + N) →
+    ∃ K g', m ≤ K ∧ (r + 1) ^ (K + 1) < (c + 2) ^ K ∧
+      (∀ j, m ≤ j → j < K → (c + 2) ^ j ≤ (r + 1) ^ (j + 1)) ∧
+      OR (cg Y c r g ((c + 2) ^ m) ((r + 1) ^ (m + 1)))
+        (hdR QABC.«BOOP» (bpW Y c r g' ((c + 2) ^ K) ((r + 1) ^ (K + 1) - 1)) [2, 1]) (K - m) := by
+  intro N
+  induction N with
+  | zero =>
+    intro m g h
+    simp only [Nat.add_zero] at h
+    refine ⟨m, g, Nat.le_refl _, h, fun j h1 h2 => absurd h2 (by omega), ?_⟩
+    have hq : 1 ≤ (r + 1) ^ (m + 1) := Nat.pow_pos (by omega)
+    have := cmpGt Y hY c r g ((c + 2) ^ m) ((r + 1) ^ (m + 1) - 1) (by omega)
+    rw [Nat.sub_add_cancel hq] at this
+    simpa using OR.of_R2 this
+  | succ N ih =>
+    intro m g h
+    by_cases hw : (r + 1) ^ (m + 1) < (c + 2) ^ m
+    · refine ⟨m, g, Nat.le_refl _, hw, fun j h1 h2 => absurd h2 (by omega), ?_⟩
+      have hq : 1 ≤ (r + 1) ^ (m + 1) := Nat.pow_pos (by omega)
+      have := cmpGt Y hY c r g ((c + 2) ^ m) ((r + 1) ^ (m + 1) - 1) (by omega)
+      rw [Nat.sub_add_cancel hq] at this
+      simpa using OR.of_R2 this
+    · have hP : 1 ≤ (c + 2) ^ m := Nat.pow_pos (by omega)
+      have h1 := cycle Y hY c r g ((c + 2) ^ m) ((r + 1) ^ (m + 1)) hP (by omega)
+      rw [← Nat.pow_succ, ← Nat.pow_succ] at h1
+      obtain ⟨K, g', k1, k2, k3, k4⟩ := ih (m + 1) _ (by rw [show m + 1 + N = m + (N + 1) by omega]; exact h)
+      refine ⟨K, g', by omega, k2, fun j h1 h2 => ?_, ?_⟩
+      · rcases Nat.lt_or_ge m j with l | l
+        · exact k3 j (by omega) h2
+        · obtain rfl : j = m := by omega
+          omega
+      · have := h1.trans k4
+        rw [show 1 + (K - (m + 1)) = K - m by omega] at this
+        exact this
+
+/-! ## A round -/
+
+/-- A quiet run of at least one step. -/
+def QR1 (c c' : ZC) : Prop :=
+  ∃ n, 1 ≤ n ∧ zall LL c n = some c' ∧ ∀ j, j < n → ∃ y, zall LL c j = some y ∧
+    y.q ≠ abcLogic.beep ∧ y.q ≠ abcLogicB.beep
+
+theorem QR1.mk {c x c' : ZC} (h1 : QR c x) (hq : x.q ≠ c.q) (h2 : QR x c') : QR1 c c' := by
+  obtain ⟨n, e1, f1⟩ := h1
+  obtain ⟨m, e2, f2⟩ := h2
+  have hn : 1 ≤ n := by
+    rcases n with _ | n
+    · have : some c = some x := e1
+      cases this; exact absurd rfl hq
+    · omega
+  refine ⟨n + m, by omega, by rw [zall_add, e1]; exact e2, fun j hj => ?_⟩
+  by_cases l : j < n
+  · exact f1 j l
+  · obtain ⟨y, hy, hq⟩ := f2 (j - n) (by omega)
+    exact ⟨y, by rw [show j = n + (j - n) by omega, zall_add, e1]; exact hy, hq⟩
+
+/-- A round from `c` to `c'`: quiet, or beeping `v` times up to a boop. -/
+def RR (c c' : ZC) : Option Nat → Prop
+  | none => QR1 c c'
+  | some v => ∃ bp bp', OR c bp v ∧ bp.q = QABC.«BOOP» ∧ LL.zstep bp = some bp' ∧ QR bp' c'
+
+theorem lay_q (a b : Nat) : (lay a b).q = QABC.«A0» := by unfold lay; rw [hd_eq]
+
+theorem cpd_q (a b : Nat) : (cpd a b).q = QABC.«EUu» := by unfold cpd; rw [hdR_eq]
+
+/-- One round. -/
+theorem round (a b : Nat) : ∃ o, Out (a + 1) (b + 1) o ∧
+    RR (lay (a + 1) (b + 1)) (lay (nxt (a + 1) (b + 1)).1 (nxt (a + 1) (b + 1)).2) o := by
+  have h0 : R2 (lay (a + 1) (b + 1)) (cpd a b) := copy a b
+  have hq0 : (cpd a b).q ≠ (lay (a + 1) (b + 1)).q := by rw [lay_q, cpd_q]; decide
+  rcases (Classical.em (Nat.gcd (a + 1) (b + 1) = 1)).symm with hg | hg
+  · exact ⟨none, fun h => hg h.1, QR1.mk (QR.of_R2 h0) hq0 (QR.of_R2 (notCoprime a b hg))⟩
+  -- the coprime case: `c`, `x`, the radical
+  have hA := coprime a b hg
+  have hB := sumC (a + 1) (b + 1)
+  have hC := prod (a + 1) (b + 1)
+  have hX : W0123 (1 :: O[a + 1] ++ 1 :: O[b + 1] ++ 1 :: O[a + 1 + (b + 1)]) := by simp
+  have hx : 1 ≤ (a + 1) * ((b + 1) * (a + 1 + (b + 1))) :=
+    Nat.mul_pos (by omega) (Nat.mul_pos (by omega) (by omega))
+  have hD := incW _ hX ((a + 1) * ((b + 1) * (a + 1 + (b + 1)))) 0 1 0 0 hx (Nat.le_refl _) (by omega) (by omega)
+  obtain ⟨r, d, g, pd, sq, hr, hrd, hd2, hE⟩ := radLoop _ hX _ hx (((a + 1) * ((b + 1) * (a + 1 + (b + 1)))) + 1)
+    0 0 (by omega) (fun m h1 h2 => absurd h2 (by omega))
+  have hrad : ZC.rad ((a + 1) * (b + 1) * (a + 1 + (b + 1))) = r := by
+    rw [Nat.mul_assoc]; exact rad_eq hx hr pd sq
+  obtain ⟨e, rfl⟩ : ∃ e, d = e + 2 := ⟨d - 2, by omega⟩
+  have hF := tmW _ hX r g e hrd
+  have e1 : R2 (lay (a + 1) (b + 1)) (cpd a b) := h0
+  have e2 : R2 (cpd a b) (hd QABC.«PR» (1 :: O[a + 1] ++ 1 :: O[b + 1] ++ 1 :: O[a + 1 + (b + 1)] ++ 1 :: O[r])
+      (1 :: B[g + e + 1] ++ 3 :: 1 :: B[e + 1] ++ [3, 1])) := by
+    have := hA.trans (hB.trans hC)
+    rw [show X0 (a + 1) (b + 1) (a + 1 + (b + 1)) ++ O[(a + 1) * ((b + 1) * (a + 1 + (b + 1)))] ++ [1] =
+      (1 :: O[a + 1] ++ 1 :: O[b + 1] ++ 1 :: O[a + 1 + (b + 1)]) ++ 1 ::
+        O[(a + 1) * ((b + 1) * (a + 1 + (b + 1)))] ++ [1] by simp [X0]] at this
+    exact this.trans (hD.trans (hE.trans (by simpa only [List.append_assoc, List.cons_append] using hF)))
+  rcases (Nat.lt_or_ge r (a + 1 + (b + 1))).symm with hge | hlt
+  · refine ⟨none, fun h => by rw [hrad] at h; omega, QR1.mk (QR.of_R2 e1) hq0 (QR.of_R2 (e2.trans ?_))⟩
+    simpa only [List.append_assoc, List.cons_append] using checkLe (a + 1) (b + 1) _ r (g + e) e (by omega) (by omega) hge
+  -- `c > r`: the power loop
+  obtain ⟨r, rfl⟩ : ∃ k, r = k + 1 := ⟨r - 1, by omega⟩
+  have hY : W0123 (1 :: O[a + 1] ++ 1 :: O[b + 1]) := by simp
+  have hG := checkGt _ (B[g + e + 1] ++ 3 :: 1 :: B[e + 1] ++ [3, 1]) hY (by simp) (a + 1 + (b + 1)) (r + 1) (by omega) hlt
+  rw [show a + 1 + (b + 1) = a + b + 2 by omega, Nat.add_sub_cancel] at hG
+  have hH := powStart _ hY (a + b) r (g + e) (e + 1)
+  obtain ⟨N, hN⟩ := exists_gt (a + b + 2) (r + 1) (by omega) (by omega)
+  obtain ⟨K, g', -, k2, k3, k4⟩ := powLoop _ hY (a + b) r N 0 (g + e + (e + 1) + 2) (by simpa using hN)
+  rw [Nat.pow_zero, Nat.zero_add, Nat.pow_one, Nat.sub_zero] at k4
+  refine ⟨some (K + 1), ⟨hg, by omega, ?_, fun j hj => ?_⟩,
+    hdR QABC.«BOOP» (bpW (1 :: O[a + 1] ++ 1 :: O[b + 1]) (a + b) r g' ((a + b + 2) ^ K) ((r + 1) ^ (K + 1) - 1)) [2, 1],
+    _, ?_, by rw [hdR_eq], boop_step _ _, QR.of_R2 ?_⟩
+  · rw [hrad, show a + 1 + (b + 1) = a + b + 2 by omega]; simpa using k2
+  · rw [hrad, show a + 1 + (b + 1) = a + b + 2 by omega]; exact k3 j (Nat.zero_le _) (by omega)
+  · have := (OR.of_R2 (e1.trans (e2.trans ?_))).trans (hH.trans k4)
+    · rw [show 0 + (1 + K) = K + 1 by omega] at this; exact this
+    · rw [show a + 1 + (b + 1) = a + b + 2 by omega]
+      have e3 : B[g + e + 1] = B[g + e] ++ [0] := by simp [List.replicate_succ']
+      simpa only [List.append_assoc, List.cons_append, e3] using hG
+  · have := afterBoop (a + 1) (b + 1) (a + b) r g' ((a + b + 2) ^ K) ((r + 1) ^ (K + 1) - 1) (by omega) (by omega)
+    simpa only [List.append_assoc] using this
 
 end ZP.AB
