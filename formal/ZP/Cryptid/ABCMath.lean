@@ -238,4 +238,172 @@ def Out (a b : Nat) : Option Nat → Prop
   | some v => Nat.gcd a b = 1 ∧ 1 ≤ v ∧ rad (a * b * (a + b)) ^ v < (a + b) ^ (v - 1) ∧
       ∀ j, j + 1 < v → (a + b) ^ j ≤ rad (a * b * (a + b)) ^ (j + 1)
 
+/-! ## The compositions in order -/
+
+/-- The composition after `(a, b)`. -/
+def nxt (a b : Nat) : Nat × Nat := if 2 ≤ b then (a + 1, b - 1) else (1, a + 1)
+
+/-- The `m`-th composition: `(1, 1), (1, 2), (2, 1), (1, 3), …`. -/
+def pp : Nat → Nat × Nat
+  | 0 => (1, 1)
+  | m + 1 => nxt (pp m).1 (pp m).2
+
+def tri : Nat → Nat
+  | 0 => 0
+  | n + 1 => tri n + n + 1
+
+/-- The index of `(a, b)`. -/
+def idx (a b : Nat) : Nat := tri (a + b - 2) + a - 1
+
+theorem pp_pos : ∀ m, 1 ≤ (pp m).1 ∧ 1 ≤ (pp m).2
+  | 0 => ⟨Nat.le_refl _, Nat.le_refl _⟩
+  | m + 1 => by
+    have := pp_pos m
+    simp only [pp, nxt]; split <;> simp <;> omega
+
+theorem idx_pp : ∀ m, idx (pp m).1 (pp m).2 = m
+  | 0 => rfl
+  | m + 1 => by
+    have ih := idx_pp m
+    have hp := pp_pos m
+    simp only [pp, nxt]
+    generalize (pp m).1 = a, (pp m).2 = b at ih hp
+    unfold idx at ih ⊢
+    split
+    · simp only
+      rw [show a + 1 + (b - 1) - 2 = a + b - 2 by omega]; omega
+    · simp only
+      rw [show 1 + (a + 1) - 2 = (a + b - 2) + 1 by omega, tri]; omega
+
+theorem tri_zero : ∀ n, tri n = 0 → n = 0
+  | 0, _ => rfl
+  | n + 1, h => by simp [tri] at h
+
+theorem pp_idx : ∀ n a b, 1 ≤ a → 1 ≤ b → idx a b = n → pp n = (a, b)
+  | 0, a, b, ha, hb, h => by
+    unfold idx at h
+    have h1 : a = 1 := by omega
+    have h2 := tri_zero (a + b - 2) (by omega)
+    simp [pp]; omega
+  | n + 1, a, b, ha, hb, h => by
+    unfold idx at h
+    rcases Nat.lt_or_ge 1 a with l | l
+    · have := pp_idx n (a - 1) (b + 1) (by omega) (by omega)
+        (by unfold idx; rw [show a - 1 + (b + 1) - 2 = a + b - 2 by omega]; omega)
+      simp only [pp, this, nxt]
+      rw [ite_eq_left (by omega)]; congr 1 <;> omega
+    · obtain rfl : a = 1 := by omega
+      obtain ⟨k, hk⟩ : ∃ k, 1 + b - 2 = k + 1 := by
+        rcases Nat.lt_or_ge 1 b with l' | l'
+        · exact ⟨b - 2, by omega⟩
+        · rw [show 1 + b - 2 = 0 by omega] at h; simp [tri] at h
+      rw [hk, tri] at h
+      have := pp_idx n (b - 1) 1 (by omega) (Nat.le_refl _)
+        (by unfold idx; rw [show b - 1 + 1 - 2 = k by omega]; omega)
+      simp only [pp, this, nxt]
+      rw [ite_eq_right (by omega)]; congr 1; omega
+
+theorem tri_mono : ∀ {m n}, m ≤ n → tri m ≤ tri n := by
+  intro m n h
+  induction n with
+  | zero => obtain rfl : m = 0 := by omega
+            exact Nat.le_refl _
+  | succ n ih =>
+    rcases Nat.eq_or_lt_of_le h with e | l
+    · exact e ▸ Nat.le_refl _
+    · have := ih (by omega); simp only [tri]; omega
+
+theorem tri_ge : ∀ n, n ≤ tri n
+  | 0 => Nat.le_refl _
+  | n + 1 => by have := tri_ge n; simp only [tri]; omega
+
+/-- A late composition is a big one. -/
+theorem pp_big (m : Nat) : m ≤ tri ((pp m).1 + (pp m).2) := by
+  have h := idx_pp m
+  have hp := pp_pos m
+  unfold idx at h
+  have := tri_mono (show (pp m).1 + (pp m).2 - 2 + 1 ≤ (pp m).1 + (pp m).2 by omega)
+  simp only [tri] at this
+  omega
+
+def sumTo (f : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | k + 1 => sumTo f k + f k
+
+theorem le_sumTo (f : Nat → Nat) : ∀ k v, v < k → f v ≤ sumTo f k
+  | 0, _, h => absurd h (Nat.not_lt_zero _)
+  | k + 1, v, h => by
+    simp only [sumTo]
+    rcases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ h) with e | l
+    · subst e; omega
+    · have := le_sumTo f k v l; omega
+
+theorem out_lt {a b v : Nat} (h : Out a b (some v)) : rad (a * b * (a + b)) < a + b := by
+  obtain ⟨-, h1, h2, -⟩ := h
+  have hr := rad_pos (a * b * (a + b))
+  apply Classical.byContradiction
+  intro c
+  have : (a + b) ^ (v - 1) ≤ rad (a * b * (a + b)) ^ v :=
+    Nat.le_trans (Nat.pow_le_pow_left (by omega) _) (Nat.pow_le_pow_right (by omega) (by omega))
+  omega
+
+/-- abc fails iff some round output recurs forever. -/
+theorem abc_iff (o : Nat → Option Nat) (ho : ∀ m, Out (pp m).1 (pp m).2 (o m)) :
+    ¬ ABC ↔ ∃ v, ∀ N, ∃ m, N ≤ m ∧ o m = some v := by
+  constructor
+  · intro hn
+    apply Classical.byContradiction
+    intro hc
+    apply hn
+    intro n hn1
+    have hb : ∀ v, ∃ N, ∀ m, N ≤ m → o m ≠ some v := fun v =>
+      Classical.byContradiction fun c => hc ⟨v, fun N => Classical.byContradiction fun c' =>
+        c ⟨N, fun m hm e => c' ⟨m, hm, e⟩⟩⟩
+    refine ⟨sumTo (fun v => Classical.choose (hb v)) (n + 2) + 2, fun a b ha hb' hg hlt => Classical.byContradiction fun hC => ?_⟩
+    have hi := pp_idx (idx a b) a b ha hb' rfl
+    have hge : sumTo (fun v => Classical.choose (hb v)) (n + 2) < idx a b := by
+      have := tri_ge (a + b - 2); unfold idx; omega
+    have hm := ho (idx a b)
+    rw [hi] at hm
+    dsimp only at hm
+    cases e : o (idx a b) with
+    | none =>
+      rw [e] at hm
+      apply hm ⟨hg, ?_⟩
+      apply Classical.byContradiction
+      intro c
+      have : (a + b) ^ n ≤ rad (a * b * (a + b)) ^ (n + 1) :=
+        Nat.le_trans (Nat.pow_le_pow_left (by omega) _)
+          (Nat.pow_le_pow_right (by have := rad_pos (a * b * (a + b)); omega) (by omega))
+      omega
+    | some v =>
+      rw [e] at hm
+      obtain ⟨-, hv1, -, hv3⟩ := hm
+      have hvn : v < n + 2 := Classical.byContradiction fun c => by
+        have := hv3 n (by omega); omega
+      have := Classical.choose_spec (hb v) (idx a b)
+        (by have := le_sumTo (fun v => Classical.choose (hb v)) (n + 2) v hvn; omega)
+      exact this e
+  · rintro ⟨v, hv⟩ habc
+    obtain ⟨m0, -, e0⟩ := hv 0
+    have h0 := ho m0
+    rw [e0] at h0
+    obtain ⟨-, hv1, hv2, -⟩ := h0
+    have hv2' : 2 ≤ v := by
+      have := rad_pos ((pp m0).1 * (pp m0).2 * ((pp m0).1 + (pp m0).2))
+      rcases Nat.lt_or_ge v 2 with l | l
+      · obtain rfl : v = 1 := by omega
+        simp at hv2; omega
+      · exact l
+    obtain ⟨C, hC⟩ := habc (v - 1) (by omega)
+    obtain ⟨m, hm, e⟩ := hv (tri C + 1)
+    have h := ho m
+    rw [e] at h
+    obtain ⟨hg, -, h2, -⟩ := h
+    have hp := pp_pos m
+    have c1 := hC _ _ hp.1 hp.2 hg (by rw [show v - 1 + 1 = v by omega]; exact h2)
+    have c2 := pp_big m
+    have c3 := tri_mono c1
+    omega
+
 end ZP.AB

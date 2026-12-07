@@ -326,9 +326,6 @@ theorem euclid (X : List Nat) (hX : W0123 X) : ∀ N U V p q, U + V ≤ N → 1 
 
 /-! ## The next composition -/
 
-/-- The composition after `(a, b)`. -/
-def nxt (a b : Nat) : Nat × Nat := if 2 ≤ b then (a + 1, b - 1) else (1, a + 1)
-
 theorem finish (a b k : Nat) (ha : 1 ≤ a) (hb : 1 ≤ b) :
     R2 (hd QABC.«N2» (1 :: O[a] ++ 1 :: O[b]) (1 :: B[k])) (lay (nxt a b).1 (nxt a b).2) := by
   rw [show (1 :: B[k] : List Nat) = [1] ++ B[k] from rfl, hd_B]
