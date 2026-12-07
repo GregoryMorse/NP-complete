@@ -117,6 +117,8 @@ def default_side(g, q):
     import copy
     import compile2
     mm = copy.deepcopy(g)
+    for n in {n for (_, _, n) in mm.d.values()} - {p for p, _ in mm.d}:
+        mm.d[(n, 'B')] = ('B', 'R', n)      # a halt-only target (as compile_sides does)
     return compile2.default_sides(mm).get(q, 0)
 
 
