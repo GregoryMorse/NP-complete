@@ -34,6 +34,10 @@ def TM.conf (M : TM) : Nat → Option Conf
 /-- The machine is in its beep state at only finitely many times. -/
 def Quasihalts (M : TM) : Prop :=
   ∃ N, ∀ k, N ≤ k → ∀ c, M.conf k = some c → c.q ≠ M.beep
+/-- Beep transition instead of beep state: the machine is in state `q` reading `b` (about to run that
+instruction) at only finitely many times. -/
+def QuasihaltsAt (M : TM) (q : Nat) (b : Bool) : Prop :=
+  ∃ N, ∀ k, N ≤ k → ∀ c, M.conf k = some c → ¬ (c.q = q ∧ c.tape c.head = b)
 /-- Cyclic bit `i` of `R`. -/
 def cyc (R : List Bool) (i : Nat) : Bool := R.getD (i % R.length) false
 /-- Length of the run of 1s in `R` starting at cyclic position `i`, capped at `f`. -/
@@ -962,4 +966,11 @@ theorem ZP.zlp_quasihalts_iff_sentence : ZP.Quasihalts ZP.zlpMachine ↔ ZP.Sent
 `|s|+1` makes the one-way program `s` accept within `|s|+1` steps; a candidate `J` is a multihead automaton judged on
 whether, within the clock `(|s|+2)^(|J|+1) - 1`, its run on `s` agrees with `L_NL`. -/
 theorem ZP.zlnl_quasihalts_iff_sentence : ZP.Quasihalts ZP.zlnlMachine ↔ ZP.SentenceLNL := by
+  sorry
+
+/-- Beep transitions: each machine with its beep on one instruction, state `q` reading `b`
+(`ZP.QuasihaltsAt`), instead of on its beep state. The two notions agree, so each statement above
+also holds for the beep-transition machine `(M, q, b)`. -/
+theorem ZP.beep_transitions : ∀ x ∈ [(ZP.zpMachine, 10, true), (ZP.zppMachine, 15, true), (ZP.zpsMachine, 10, true), (ZP.zfacMachine, 5, true), (ZP.zdlMachine, 4, true), (ZP.zgiMachine, 4, true), (ZP.znttMachine, 441, false), (ZP.zmulMachine, 30, false), (ZP.zconpMachine, 7, false), (ZP.twinMachine, 5, false), (ZP.zbppMachine, 15, true), (ZP.zppolyMachine, 308, false), (ZP.zmmMachine, 30, false), (ZP.zlpMachine, 6, true), (ZP.zlnlMachine, 6, true)],
+    (ZP.QuasihaltsAt x.1 x.2.1 x.2.2 ↔ ZP.Quasihalts x.1) := by
   sorry

@@ -41,7 +41,7 @@ An explicit 1-tape, 2-symbol Turing machine **Z_P** with a designated beep state
 | **Z_LP native (quasihalts iff L = P)** | **373** | `machines/zlp_native.txt` (`native/zlp.py`, ref `ref/zmh_ref.py`) |
 | **Z_LNL native (quasihalts iff L = NL)** | **415** | `machines/zlnl_native.txt` (`native/zlnl.py`, ref `ref/znl_ref.py`) |
 | **Z_MATMUL native (quasihalts iff multitape TMs compute the GF(2) matrix product in linear time)** | **494** | `machines/zmm_native.txt` (`native/zmm.py`, ref `ref/zmm_ref.py`) |
-| **twin-prime beeper native (quasihalts iff finitely many twin primes)** | **19** | `machines/twinprime_native.txt` (`twin/`; 18 with a beep transition, tying the best known) |
+| **twin-prime beeper native (quasihalts iff finitely many twin primes)** | **19** | `machines/twinprime_native.txt` (`twin/`; 18 with a beep transition, tying the best known: `machines/twinprime_tr_native.txt`, Lean-proved) |
 | twin-prime beeper (counter-machine compile) | 265 | `machines/twinprime.txt` |
 
 Z_P v2 is designed directly as a tape machine (`native/`, spec `docs/native.md`) and is
@@ -57,8 +57,10 @@ wiki records a P = NP beeper by Mira (GPT-6.1 Terra) on 2026-10-31 (BBB(290); [T
 with a Lean-formalized 285-state P = NP beeper announced by Mira-Cult on 2026-11-04 and 284- and 266-state
 NP = coNP beepers on 2026-11-06 ([TMBR November 2026](https://wiki.bbchallenge.org/wiki/TMBR:_November_2026)).
 The same page records this repository's 278-, 295- and 291-state machines (P = NP, P = PP, P = PSPACE;
-announced 2026-11-01) and the fifteen Lean formalizations completed on 2026-11-13. State counts are not directly comparable:
-this repository uses a designated beep state, Mira-Cult's headline counts use designated beep transitions.
+announced 2026-11-01) and the Lean formalizations of its fifteen machines completed on 2026-11-13. The machines were
+designed with a designated beep state, while Mira-Cult's headline counts use designated beep transitions. Each machine
+here is now also Lean-proved with a beep transition: the same table with one marked instruction (`ZP.beep_transitions`).
+For the cryptids, the beep-transition tables are sometimes a state smaller ([cryptids/beep-transitions.md](cryptids/beep-transitions.md)).
 
 **What this does not do.** Knowing BBB(n) does not settle P vs NP by simulation alone
 (`docs/spec.md` §2, *Caution*). For the submitted 278-state machine the account of the construction is

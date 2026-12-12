@@ -13,6 +13,9 @@ Two ways for a machine to stop, one per Busy Beaver variant:
 
 * `Halts` (BB): it reaches a configuration with no transition;
 * `Quasihalts` (BBB): it is in its beep state only finitely often.
+
+`QuasihaltsAt` is BBB with the beep on one instruction (a state and the symbol it reads) instead
+of on a state.
 -/
 
 namespace ZC
@@ -55,6 +58,11 @@ def Halts (M : TM) : Prop := ∃ k, M.conf k = none
 /-- The machine is in its beep state at only finitely many times. -/
 def Quasihalts (M : TM) : Prop :=
   ∃ N, ∀ k, N ≤ k → ∀ c, M.conf k = some c → c.q ≠ M.beep
+
+/-- Beep transition instead of beep state: the machine is in state `q` reading `b` (about to run that
+instruction) at only finitely many times. -/
+def QuasihaltsAt (M : TM) (q : Nat) (b : Bool) : Prop :=
+  ∃ N, ∀ k, N ≤ k → ∀ c, M.conf k = some c → ¬ (c.q = q ∧ c.tape c.head = b)
 
 /-- `p` is prime (core Lean has no `Nat.Prime`). -/
 def IsPrime (p : Nat) : Prop := 2 ≤ p ∧ ∀ d, d < p → 2 ≤ d → p % d ≠ 0

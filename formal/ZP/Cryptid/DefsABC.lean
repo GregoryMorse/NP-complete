@@ -20,6 +20,18 @@ def Pseudoquasihalts (M : TM) (boop : Nat) : Prop :=
   ∃ v, ∀ N, ∃ i j, N ≤ i ∧ i < j ∧ M.stateAt i = some boop ∧ M.stateAt j = some boop ∧
     (∀ k, i < k → k < j → M.stateAt k ≠ some boop) ∧ M.beepsBetween i j = v
 
+/-- The instruction about to run `k` steps from the blank tape: its state and the symbol read
+(`none` once halted). -/
+def TM.instrAt (M : TM) (k : Nat) : Option (Nat × Bool) := (M.conf k).map fun c => (c.q, c.tape c.head)
+
+/-- BBBB with a beep transition and a boop transition, each an instruction `(state, symbol read)`:
+at each boop the machine outputs the number of beeps since the previous boop, and it
+pseudoquasihalts iff some output recurs forever. -/
+def PseudoquasihaltsAt (M : TM) (beep boop : Nat × Bool) : Prop :=
+  ∃ v, ∀ N, ∃ i j, N ≤ i ∧ i < j ∧ M.instrAt i = some boop ∧ M.instrAt j = some boop ∧
+    (∀ k, i < k → k < j → M.instrAt k ≠ some boop) ∧
+    ((List.range (j - i - 1)).filter fun t => M.instrAt (i + 1 + t) == some beep).length = v
+
 open Classical in
 /-- The radical of `n`: the product of the distinct primes dividing it. -/
 noncomputable def rad (n : Nat) : Nat :=

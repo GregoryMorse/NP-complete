@@ -64,7 +64,8 @@ jobs:
       - name: Generated tables match machines/*.tbl
         run: |
           for m in zp_native zpp_native zps_native zfactor_native zdlog_native zgi_native twinprime_native zconp_native zmul_native zmm_native mersenne_native \
-                   lychrel196_native perfectcuboid_native erdosmoser_native erdosstraus_native hadamard_native beal_native graceful_native gilbreath_native singmaster_native abc_native; do
+                   lychrel196_native perfectcuboid_native erdosmoser_native erdosstraus_native hadamard_native beal_native graceful_native gilbreath_native singmaster_native abc_native \
+                   collatz17_native mersenne_tr_native twinprime_tr_native singmaster_tr_native abc_tr_native; do
             python3 formal/gen_table.py $m
           done
           git diff --exit-code formal/ZP/Table*.lean formal/ZP/Cryptid/Table*.lean

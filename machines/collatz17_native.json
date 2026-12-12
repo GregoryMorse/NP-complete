@@ -1,0 +1,30 @@
+{
+ "name": "collatz17_native",
+ "states": 17,
+ "start": 0,
+ "beep": 14,
+ "sha256": "6384ffc4eacecd01d2c63e30b04fbd5ec6ac76feda4b66fcbbf03e63dd68ab7a",
+ "reference": "Mira-Cult/math turing-machines/collatz/beeping17 (collatz_beeping17.tm)",
+ "format": "states '_'-separated; state = 'w0M0n0,w1M1n1'; start = 0",
+ "state_names": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H",
+  "I",
+  "J",
+  "K",
+  "L",
+  "M",
+  "N",
+  "O",
+  "P",
+  "Q"
+ ],
+ "standard_text": "1RL0RB_1LC1RB_0LK0LD_1RE1LD_0RF0RB_0LG0LG_1LH1LG_0RA0RI_1RJ1RI_1RF1RF_0RA1LK_0LM0LM_0LN1LM_1RO1LN_0RA0RP_0RQ1RP_1RL1RQ",
+ "property": "beeps infinitely often iff every positive integer reaches 1 under the Collatz map (beep state O)"
+}

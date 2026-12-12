@@ -184,3 +184,9 @@ for n + 1. Tests:
 beep/boop) to logical machines; it is the quick route for arithmetic programs, at a large size cost.
 
 All of the BB, BBB and BBBB cryptids listed above are done.
+
+**Beep transitions.** Every beeper here also has a version with the beep on one instruction
+instead of a state. Mersenne (21), twin primes (18), Singmaster (122) and abc (337) are smaller by
+a state merge. Mira-Cult's 17-state Collatz beeper is now Lean-proved. See
+[beep-transitions.md](beep-transitions.md), which also covers the other beep-state entries on
+the wiki's Cryptids page.

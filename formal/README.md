@@ -78,8 +78,9 @@ Plans for the rest are in `plans/`.
 | Z_LNL (415) | `ZP.zlnl_quasihalts_iff_sentence` | `ZP.zlnlQuasihalts_iff_sentence` | `DefsLNL TableLNL … MainLNL` |
 | Z_coNP (317) | `ZP.zconp_quasihalts_iff_sentence` | `ZP.zconpQuasihalts_iff_sentence` | `DefsConp TableConp LogicBaseConp LogicConp CompileConp ChecksConp ConpRot ConpFuel ConpInterp ConpRun ConpGad ConpSearch ConpPair MainConp` |
 | twin primes (19) | `ZP.twin_quasihalts_iff` | | `DefsTwin TableTwin TwinRound MainTwin` |
+| all fifteen, beep transition | `ZP.beep_transitions` | | `BeepTr` |
 
-State counts are those of the literal tables selected in `Challenge.lean` (`machines/*_native.tbl`). All fifteen Challenge
+State counts are those of the literal tables selected in `Challenge.lean` (`machines/*_native.tbl`). All sixteen Challenge
 theorems are proved in `Solution.lean`; the older state counts quoted in `plans/` (e.g. 550 for Z_NTT)
 refer to earlier designs.
 
@@ -97,7 +98,7 @@ The hand-designed machines of `cryptids/` (open problems: Mersenne primes, perfe
 own Challenge, `ChallengeCryptids.lean`, with `SolutionCryptids.lean` and `comparator_cryptids.json`; the main
 Challenge is at its size cap. Their trusted definitions are in the namespace `ZC` (`ZP/Cryptid/Defs*.lean`,
 `ZP/Cryptid/Table*.lean`, assembled by `gen_challenge.py` into the Challenge and `ZP/Cryptid/AllDefs.lean`), and
-`ZP/Cryptid/Bridge.lean` proves they agree with `ZP`'s. All eleven are proved:
+`ZP/Cryptid/Bridge.lean` proves they agree with `ZP`'s. All are proved:
 
 | machine (states) | cryptid Challenge theorem | files |
 |---|---|---|
@@ -112,10 +113,18 @@ Challenge is at its size cap. Their trusted definitions are in the namespace `ZC
 | Gilbreath (182) | `ZC.gilbreath_halts_iff` | `Cryptid/DefsGilbreath Cryptid/TableGilbreath CompileHalt Cryptid/LogicGilbreath Cryptid/CertGilbreath Cryptid/GilbreathSeg Cryptid/Gilbreath` |
 | Singmaster (123, beeper) | `ZC.singmaster_quasihalts_iff` | `Cryptid/DefsSingmaster Cryptid/TableSingmaster GenStep Cryptid/LogicSingmaster Cryptid/CertSingmaster Cryptid/SingmasterSeg Cryptid/Singmaster` |
 | abc (339, beep and boop) | `ZC.abc_pseudoquasihalts_iff` | `Cryptid/DefsABC Cryptid/TableABC Cryptid/LogicABC Cryptid/CertABC Cryptid/Boop Cryptid/ABCSeg Cryptid/ABCMath Cryptid/ABCRun Cryptid/ABC` |
+| Collatz (17, Mira-Cult's beeper) | `ZC.collatz_quasihalts_iff` | `Cryptid/DefsCollatz Cryptid/TableCollatz BinRun Cryptid/Collatz` |
+| Mersenne, beep transition (21) | `ZC.mersenne_tr_quasihalts_iff` | `Cryptid/TableMersenneTr BeepTr Cryptid/BeepTr` |
+| twin primes, beep transition (18) | `ZC.twin_tr_quasihalts_iff` | `Cryptid/DefsTwin Cryptid/TableTwinTr BeepTr Cryptid/BeepTr` |
+| Singmaster, beep transition (122) | `ZC.singmaster_tr_quasihalts_iff` | `Cryptid/TableSingmasterTr BeepTr Cryptid/BeepTr` |
+| abc, beep and boop transitions (337) | `ZC.abc_tr_pseudoquasihalts_iff` | `Cryptid/TableABCTr BeepTr Cryptid/BeepTr` |
+| Collatz, beep transition (17) | `ZC.collatz_tr_quasihalts_iff` | `Cryptid/BeepTr` |
 
 `ZP/CompileHalt.lean` (`Cert.halts_iff`) and `gen_cryptid.py` reduce each BB cryptid's table to its logical
 machine; `ZP/Cryptid/Boop.lean` (`Cert.event`, `recur_iff`, `rounds_recur`) does the same for the beep and
-boop of abc. The plan is `plans/16-cryptids.md`.
+boop of abc. The plan is `plans/16-cryptids.md`. The beep-transition tables are the beep-state tables with merged states
+(`cryptids/beeptr.py`); `ZP/Cryptid/BeepTr.lean` transfers each theorem to them through
+`ZP/BeepTr.lean` (`quasihaltsAt_refine`, `quasihaltsAt_of_entry`), see `cryptids/beep-transitions.md`.
 
 ## Status
 * CI (`.github/workflows/ci.yml`, job *Lean*) builds everything and prints a census of the

@@ -1,0 +1,44 @@
+{
+ "name": "mersenne_tr_native",
+ "states": 21,
+ "start": 0,
+ "beep_transition": [
+  9,
+  0
+ ],
+ "sha256": "f5161eb3d908ab045f0415d5876226614d6a7395fb1430add1e8754294e02eb0",
+ "from": "mersenne_native",
+ "merged": [
+  [
+   8,
+   10
+  ]
+ ],
+ "state_map": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  8,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20
+ ],
+ "format": "states '_'-separated; state = 'w0M0n0,w1M1n1'; '---' halt/undefined; start = 0; beep_transition = [state, read bit]",
+ "standard_text": "1RB0RI_1LH1RB_0RF0RD_0RE1RD_1RF1RE_1LG1RA_0LH1LG_0RC1LH_0LS0RJ_0LI0LL_0LR0LL_0LM1LL_1RN1LM_0LO0RP_0RN1LO_0RQ1RP_1RK1RQ_0LS1LR_1RB1LT_1RU1LT_0RI1RU",
+ "property": "beeps exactly once per Mersenne prime 2^n-1 (in order); quasihalts iff finitely many Mersenne primes (beep-transition version: the marked instruction instead of the beep state)"
+}
