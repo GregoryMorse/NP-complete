@@ -44,15 +44,15 @@ class FourthSquareTransferTests(unittest.TestCase):
                 actual = set(cycles(reduction.target,required_edges=required))
                 self.assertEqual(actual,expected)
 
-    def test_selector_trace_all_729_source_edge_contexts_with_disjoint_native_branches(self):
-        graph = Graph(4,tuple((u,v) for u in range(4) for v in range(u+1,4)),False)
+    def check_selector_trace(self, graph, constrained):
         reduction = undirected_to_directed_bijective(graph)
         layout = reduction.metadata
-        anchor,external = layout["anchor"],layout["external"]
+        anchor = layout["anchor"]
+        external = layout.get("external", {v: v for v in range(graph.nvertices)})
         source = list(brute_cycles(graph))
-        for state in it.product((-1,0,1),repeat=6):
-            required = {e for e,value in zip(graph.edges,state) if value == 1}
-            forbidden = {e for e,value in zip(graph.edges,state) if value == -1}
+        for state in it.product((-1,0,1),repeat=len(constrained)):
+            required = {e for e,value in zip(constrained,state) if value == 1}
+            forbidden = {e for e,value in zip(constrained,state) if value == -1}
             expected = {reduction.encode(w) for w in source
                         if required <= edges_of(w) and not forbidden & edges_of(w)}
             actual = []
@@ -64,15 +64,26 @@ class FourthSquareTransferTests(unittest.TestCase):
                        for u,v in required if anchor not in (u,v)]
             for index,pair in enumerate(layout["pairs"]):
                 if not required_neighbors <= set(pair) or forbidden_neighbors & set(pair): continue
-                variable = layout["choices"][index]
-                row_index = layout["row_order"].index(variable)
-                entry = 0 if row_index == 0 else layout["connectors"][row_index-1]
-                select = (entry,layout["rows"][variable][0])
+                if "choices" in layout:
+                    variable = layout["choices"][index]
+                    row_index = layout["row_order"].index(variable)
+                    entry = 0 if row_index == 0 else layout["connectors"][row_index-1]
+                    select = ((entry, layout["rows"][variable][0]),)
+                else:
+                    select = ((anchor, pair[0]), (pair[1], anchor))
                 for orientations in it.product(*choices):
-                    actual.extend(cycles(reduction.target,required_arcs=(select,)+orientations,
+                    actual.extend(cycles(reduction.target,required_arcs=select+orientations,
                                          forbidden_arcs=forbidden_arcs))
             self.assertEqual(set(actual),expected)
             self.assertEqual(len(actual),len(expected))
+
+    def test_compact_selector_trace_all_729_source_edge_contexts(self):
+        graph = Graph(4, tuple(it.combinations(range(4), 2)), False)
+        self.check_selector_trace(graph, graph.edges)
+
+    def test_guarded_selector_trace_on_anchor_and_nonanchor_edges(self):
+        graph = Graph(5, tuple(it.combinations(range(5), 2)), False)
+        self.check_selector_trace(graph, ((0, 1), (0, 2), (1, 2)))
 
 
 if __name__ == "__main__":

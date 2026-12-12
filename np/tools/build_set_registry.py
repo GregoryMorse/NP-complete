@@ -14,7 +14,7 @@ def main():
                             evidence='SET_COVER.md; tests/test_set_cover.py',optimality_status='baseline_not_literature_optimality_audited'))
     for kind in ('set-cover','hitting-set'):
         add('SC01-'+kind,kind,'hitting-set' if kind=='set-cover' else 'set-cover','set_duality')
-        add('SC02-'+kind,kind,'binary-ilp','set_to_ilp')
+        add('SC02-'+kind,kind,'binary-ilp','set_to_ilp',compact=True)
         add('SC03-'+kind,'vertex-cover',kind,'vertex_cover_to_set',target_id=kind)
     data['implementations']=entries
     data['frontier'].update(implemented_k=12,finite_counting_checks_k=12,next_problem='graph-coloring')

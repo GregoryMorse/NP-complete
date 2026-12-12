@@ -633,6 +633,7 @@ class FormalArtifactTests(unittest.TestCase):
         self.assertEqual(atlas['shared_formal_components'],evidence)
         component_ids={component['id'] for component in evidence['components']}
         self.assertEqual(len(component_ids),len(evidence['components']))
+        self.assertTrue(all(entry['lean_scoped_components'] for entry in atlas['primitives']))
         route_semantics=evidence['numeric_route_semantics']
         self.assertTrue(route_semantics['current'])
         self.assertEqual(route_semantics['exact_routes'],report['numeric_routes_proved'])
@@ -668,20 +669,1080 @@ class FormalArtifactTests(unittest.TestCase):
         self.assertEqual(map_semantics['uniform_primitives'],report['graph_map_factorial_primitives'])
         self.assertEqual(map_semantics['cnf_primitives'],report['graph_map_cnf_primitives'])
         self.assertFalse(map_semantics['full_route_optimality'])
-        from np.routing import route_registry
-        by_id={route['id']: (route['source'],route['target']) for route in route_registry()['routes']}
+        from np.routing import approved_fallback, route_registry
+        routes=route_registry()['routes']
+        by_id={route['id']: (route['source'],route['target']) for route in routes}
         annotated={identifier: (cell['source'],cell['target']) for cell in atlas['cells']
                    for identifier in cell.get('lean_verified_exact_routes',[])}
-        self.assertEqual(annotated,{identifier: by_id[identifier]
+        exact_routes={identifier
             for group in (route_semantics,graph_semantics,csp_semantics,subset_semantics,destination_semantics,
                           cover_semantics,map_semantics)
-            for identifier in group['exact_routes']})
+            for identifier in group['exact_routes']}
+        exact_routes.update(identifier for component in evidence['components']
+            if component['evidence']=='kernel_checked_component'
+            for identifier in component.get('exact_route_consumers',[]))
+        grid=set(atlas['selected_problems'])
+        self.assertEqual(annotated,{identifier: by_id[identifier] for identifier in exact_routes
+                                   if set(by_id[identifier])<=grid})
+        registered=registry()
+        missing=[r['id'] for r in routes if r['counting']=='bijective' and set(by_id[r['id']])<=grid and
+                 r['id'] not in annotated and approved_fallback(r,registered)]
+        self.assertEqual(missing,[])
         primitives={row['id']: row for row in atlas['primitives']}
+        deletion_source=next(c for c in evidence['components'] if c['id']=='deletion-sat-source-routes')
+        deletion_receipt=json.loads((ROOT/deletion_source['verification']).read_text(encoding='utf-8'))
+        self.assertEqual(deletion_source['exact_route_consumers'],deletion_receipt['typed_route_ids'])
+        self.assertEqual(len(deletion_source['exact_route_consumers']),51)
+        self.assertTrue(set(deletion_source['theorems']) <= deletion_receipt['audited_declarations'].keys())
+        self.assertTrue(all(identifier in annotated for identifier in deletion_receipt['typed_route_ids']))
+        self.assertFalse(deletion_source['full_route_optimality'])
+        components={c['id']:c for c in evidence['components']}
+        set_cover=components['bounded-set-incidence-reductions']
+        cover_receipt=json.loads((ROOT/set_cover['verification']).read_text(encoding='utf-8'))
+        self.assertEqual(len(set_cover['primitive_consumers']),6)
+        self.assertEqual(set_cover['exact_route_consumers'],cover_receipt['routes'])
+        self.assertEqual(len(set_cover['exact_route_consumers']),36)
+        self.assertTrue(set(cover_receipt['routes']) <= annotated.keys())
+        minimum=components['bounded-set-fixed-budget-ilp-minimum']
+        self.assertEqual(minimum['primitive_consumers'],['SC02-set-cover','SC02-hitting-set'])
+        self.assertFalse(minimum['full_primitive_optimality'] or minimum['full_route_optimality'])
+        guarded=components['bounded-set-guarded-ilp']
+        self.assertEqual(guarded['primitive_consumers'],minimum['primitive_consumers'])
+        self.assertTrue(set(guarded['theorems']) <= cover_receipt['audited_declarations'].keys())
+        self.assertEqual(set(cover_receipt['replay']['budget_cases']),
+                         {'constant_true','constant_false','active_budget','vacuous_budget'})
+        self.assertFalse(guarded['full_primitive_optimality'] or guarded['full_route_optimality'])
+        sparse=components['sparse-hitting-set-dense-count-capacity']
+        self.assertEqual(sparse['primitive_consumers'],['SC02-hitting-set'])
+        self.assertEqual(sparse['applicable_contracts'],['decision','exact','strict_division'])
+        self.assertFalse(sparse['full_primitive_optimality'])
+        from np.research.set_cover_ilp.verify_sparse import (
+            BOUNDARY_THEOREMS, EXTREME_THEOREMS, RESOLVED_THEOREMS,
+        )
+        resolved=components['resolved-set-cover-ilp-bounds']
+        resolved_receipt=json.loads((ROOT/resolved['verification']).read_text(encoding='utf-8'))
+        self.assertEqual(set(resolved['theorems']),set(RESOLVED_THEOREMS))
+        self.assertTrue(set(BOUNDARY_THEOREMS) <= resolved_receipt['audited_declarations'].keys())
+        self.assertFalse(resolved.get('primitive_consumers') or resolved['full_route_optimality'])
+        extreme=components['bounded-set-constant-count-contracts']
+        self.assertEqual(set(extreme['theorems']),set(EXTREME_THEOREMS))
+        self.assertTrue(set(EXTREME_THEOREMS) <= resolved_receipt['audited_declarations'].keys())
+        self.assertFalse(extreme.get('primitive_consumers') or extreme['full_route_optimality'])
+        from np.research.set_cover_ilp.verify_promotion import PROMOTED
+        promotion=json.loads((ROOT/'results/coverage-promotion-routes.json').read_text(encoding='utf-8'))
+        self.assertTrue(promotion['successful'])
+        affected=[r for r in routes if PROMOTED.intersection(r['steps'])]
+        self.assertEqual(promotion['routes'],[r['id'] for r in affected])
+        self.assertEqual(promotion['replay']['strict_positive'],
+                         sum(r['counting']=='constant_factor' for r in affected))
+        for path, digest in promotion['sha256'].items():
+            self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),digest,path)
+        from np.research.set_cover_ilp.deletion_routes import selected as coverage_deletion_routes
+        coverage_deletion=components['bounded-set-to-graph-deletion']
+        expected_routes=[r['id'] for r in coverage_deletion_routes(route_registry())]
+        self.assertEqual(coverage_deletion['exact_route_consumers'],expected_routes)
+        self.assertTrue(set(expected_routes) <= annotated.keys())
+        self.assertFalse(coverage_deletion['full_route_optimality'])
+        from np.research.pseudo_boolean.routes import STEPS as pb_steps, selected as pb_routes
+        pb=components['pseudo-boolean-registered-exact-routes']
+        pb_receipt=json.loads((ROOT/pb['verification']).read_text(encoding='utf-8'))
+        self.assertEqual(pb['primitive_consumers'],list(pb_steps))
+        self.assertEqual(pb['exact_route_consumers'],[r['id'] for r in pb_routes({'routes':routes})])
+        self.assertEqual(pb_receipt['routes'],pb['exact_route_consumers'])
+        self.assertTrue(set(pb_receipt['routes']) <= annotated.keys())
+        self.assertTrue(set(pb['theorems']) <= pb_receipt['audited_declarations'].keys())
+        cardinality_one=components['exactly-one-dense-ilp-fixed-coordinates']
+        self.assertEqual(cardinality_one['primitive_consumers'],['C02','K25-ilp-subset-sum'])
+        self.assertFalse(cardinality_one['full_primitive_optimality'] or cardinality_one['full_route_optimality'])
+        from np.research.quadratic.routes import selected as quadratic_routes
+        quadratic=components['quadratic-registered-exact-routes']
+        quadratic_receipt=json.loads((ROOT/quadratic['verification']).read_text(encoding='utf-8'))
+        self.assertEqual(quadratic['primitive_consumers'],['C05'])
+        self.assertEqual(quadratic['exact_route_consumers'],[r['id'] for r in quadratic_routes({'routes':routes})])
+        self.assertEqual(quadratic_receipt['routes'],quadratic['exact_route_consumers'])
+        self.assertTrue(set(quadratic_receipt['routes']) <= annotated.keys())
+        frontier=components['quadratic-independent-product-layout']
+        self.assertTrue(set(quadratic['theorems']+frontier['theorems']) <=
+                        quadratic_receipt['audited_declarations'].keys())
+        self.assertFalse(frontier['full_primitive_optimality'] or frontier['full_route_optimality'])
+        self.assertIn(frontier['id'],primitives['C05']['lean_scoped_components'])
+        comparisons=quadratic_receipt['replay']['exhaustive']
+        self.assertEqual(comparisons['profiles'],comparisons['completed_targets'])
+        self.assertGreater(min(comparisons[k] for k in ('compact_cheaper','equal_payload','compact_larger')),0)
+        from np.research.quadratic import registered_sat_qubo
+        forward_qubo=components['sat-qubo-normalized-witnesses']
+        qubo_report=json.loads((ROOT/forward_qubo['verification']).read_bytes())
+        expected_qubo=[r['id'] for r in registered_sat_qubo.selected(registry(),{'routes':routes})]
+        self.assertTrue(qubo_report['successful'])
+        self.assertEqual(forward_qubo['primitive_consumers'],['C04-sat','C04-3sat'])
+        self.assertEqual(forward_qubo['exact_route_consumers'],expected_qubo)
+        self.assertEqual(qubo_report['routes'],expected_qubo)
+        self.assertEqual((len(expected_qubo),len(set(expected_qubo)&annotated.keys())),(36,34))
+        self.assertEqual(qubo_report['replay']['direct']['profiles'],182)
+        self.assertEqual(qubo_report['replay']['exact']['profiles'],120)
+        for component_id in ('sat-qubo-normalized-witnesses','sat-qubo-fixed-or-penalty-minimum',
+                             'qubo-fixed-energy-storage-minimum','sat-qubo-binary-prefix-helper-minimum'):
+            component=components[component_id]
+            qubo_evidence=json.loads((ROOT/component['verification']).read_bytes())
+            self.assertTrue(qubo_evidence['successful'])
+            self.assertTrue(set(component['theorems']) <= qubo_evidence['audited_declarations'].keys())
+            self.assertFalse(component['full_primitive_optimality'] or component['full_route_optimality'])
+        from np.optimality.proof_reuse import current_focused_receipt
+        from np.research.pseudo_boolean.sat_ilp_routes import selected as sat_ilp_routes
+        from np.research.pseudo_boolean.verify_sat_ilp_routes import PROOFS as ILP_PROOFS
+        direct_ilp=components['sat-ilp-registered-exact-routes']
+        fields=components['sat-ilp-fixed-row-fields']
+        ilp_receipt=current_focused_receipt(direct_ilp['verification'],ILP_PROOFS)
+        self.assertIsNotNone(ilp_receipt)
+        expected_ilp=[r['id'] for r in sat_ilp_routes(registry(),{'routes':routes})]
+        self.assertEqual(direct_ilp['exact_route_consumers'],expected_ilp)
+        self.assertEqual(ilp_receipt['routes'],expected_ilp)
+        self.assertEqual((len(expected_ilp),len(set(expected_ilp)&annotated.keys())),(20,18))
+        for stats in ilp_receipt['replay'].values():
+            self.assertEqual(stats['profiles'],stats['completed_targets'])
+            self.assertGreater(stats['forward_pairs'],0)
+        self.assertEqual(fields['theorems'],[ILP_PROOFS[-1]])
+        self.assertFalse(fields['full_primitive_optimality'] or fields['full_route_optimality'])
+        from np.research.hamiltonian_ports.verify import PRIMITIVES as PORTS, PROOFS as PORT_PROOFS
+        traversal=components['hamiltonian-guarded-row-traversal']
+        slot_costs=components['hamiltonian-signed-slot-arcs']
+        port=current_focused_receipt(traversal['verification'],PORT_PROOFS)
+        self.assertIsNotNone(port)
+        self.assertEqual(port['replay']['complete_targets'],port['replay']['registered_profiles'])
+        self.assertGreater(min(port['replay'][key] for key in
+            ('permutation_inventories','raw_strict_profiles','registered_strict_profiles','corruption_rejections',
+             'lean_splice_words','lean_label_layouts')),0)
+        for component in (traversal,slot_costs):
+            self.assertEqual(component['primitive_consumers'],PORTS)
+            self.assertNotIn('exact_route_consumers',component)
+            self.assertFalse(component['full_primitive_optimality'] or component['full_route_optimality'])
+        self.assertEqual(slot_costs['lower_bounds'],{'mandatory_arcs':7,'optional_arcs':8})
+        from np.research.hamiltonian_ports import registered_sat_ports, verify_port_sizes, verify_sat_ports
+        hamiltonian_exact=components['sat-hamiltonian-numbered-exact']
+        hamiltonian_decision=components['sat-hamiltonian-numbered-decision']
+        hamiltonian_size=components['sat-hamiltonian-numbered-port-size']
+        numbered=current_focused_receipt(verify_sat_ports.RECEIPT,verify_sat_ports.PROOFS)
+        self.assertIsNotNone(numbered)
+        self.assertEqual(hamiltonian_exact['primitive_consumers'],numbered['replay']['exact_primitives'])
+        self.assertEqual(hamiltonian_decision['primitive_consumers'],numbered['replay']['decision_primitives'])
+        self.assertEqual(set(hamiltonian_exact['primitive_consumers']+hamiltonian_decision['primitive_consumers']),set(PORTS))
+        self.assertEqual(numbered['replay']['profiles'],numbered['replay']['complete_python_targets'])
+        self.assertGreater(min(numbered['replay'][key] for key in ('lean_forward_pairs','strict_profiles')),0)
+        checked_sizes=current_focused_receipt(verify_port_sizes.RECEIPT,verify_port_sizes.PROOFS)
+        self.assertIsNotNone(checked_sizes)
+        self.assertIn('NPFormal.SatPortSizes.live_exact_sizes',hamiltonian_size['theorems'])
+        self.assertEqual(checked_sizes['compared_profiles'],numbered['replay']['profiles'])
+        sat_cycles=components['sat-hamiltonian-registered-exact-routes']
+        expected_cycles=[r['id'] for r in registered_sat_ports.selected(registry(),{'routes':routes})]
+        self.assertEqual(sat_cycles['exact_route_consumers'],expected_cycles)
+        self.assertEqual((len(expected_cycles),len(set(expected_cycles)&annotated.keys())),(70,66))
+        for component in (hamiltonian_exact,hamiltonian_decision,hamiltonian_size,sat_cycles):
+            self.assertFalse(component['full_primitive_optimality'] or component['full_route_optimality'])
+        from np.research.hamiltonian_ports import registered_sat_suffixes, verify_registered_sat_suffixes
+        suffixes=components['sat-cycle-registered-exact-suffixes']
+        dominance=components['sat-undirected-direct-split-dominance']
+        audited=current_focused_receipt(verify_registered_sat_suffixes.RECEIPT,dominance['theorems'])
+        self.assertIsNotNone(audited)
+        expected_suffixes=[r['id'] for r in registered_sat_suffixes.selected(registry(),{'routes':routes})]
+        self.assertEqual(suffixes['exact_route_consumers'],expected_suffixes)
+        self.assertEqual((len(expected_suffixes),len(set(expected_suffixes)&annotated.keys())),(226,214))
+        self.assertEqual(audited['routes'],expected_suffixes)
+        self.assertIn('NPFormal.SatCycleSuffixes.direct_dominates_split',dominance['theorems'])
+        self.assertGreater(min(audited['replay'][key] for key in
+            ('complete_yes','complete_no','lean_pairs','tsp_size_only')),0)
+        for component in (suffixes,dominance):
+            self.assertFalse(component['full_primitive_optimality'] or component['full_route_optimality'])
+        from np.research.hamiltonian_ports import verify_prefix_dominance
+        prefix=current_focused_receipt(verify_prefix_dominance.RECEIPT,verify_prefix_dominance.PROOFS)
+        self.assertIsNotNone(prefix)
+        self.assertEqual(prefix['replay']['complete_targets'],2*prefix['replay']['profiles'])
+        self.assertGreater(prefix['replay']['strict'],0)
+        from np.research.cuts.routes import selected as cut_routes
+        cut=components['cut-registered-exact-routes']
+        cut_receipt=json.loads((ROOT/cut['verification']).read_text(encoding='utf-8'))
+        self.assertEqual(cut['primitive_consumers'],['K25-cut-ilp'])
+        self.assertEqual(cut_receipt['routes'],[r['id'] for r in cut_routes({'routes':routes})])
+        self.assertEqual(cut['exact_route_consumers'],cut_receipt['routes'])
+        self.assertTrue(set(cut_receipt['routes']) <= annotated.keys())
+        cut_min=components['cut-independent-edge-layout']
+        self.assertEqual(cut_min['applicable_contracts'],['decision','exact'])
+        self.assertTrue(set(cut['theorems']+cut_min['theorems']) <= cut_receipt['audited_declarations'].keys())
+        self.assertFalse(cut_min['full_primitive_optimality'] or cut_min['full_route_optimality'])
+        self.assertIn(cut_min['id'],primitives['K25-cut-ilp']['lean_scoped_components'])
+        counted=cut_receipt['replay']['exhaustive']
+        self.assertEqual(counted['one_edge_example'],[2,2,3])
+        self.assertGreater(counted['noninteger_factors'],0)
+        self.assertGreater(counted['nonuniform_fibers'],0)
+        from np.research.cuts import registered_sat_cut
+        sat_cut=components['sat-cut-registered-witnesses']
+        sat_cut_receipt=json.loads((ROOT/sat_cut['verification']).read_bytes())
+        expected_cut=[r['id'] for r in registered_sat_cut.selected(registry(),{'routes':routes})]
+        self.assertTrue(sat_cut_receipt['successful'])
+        self.assertEqual(sat_cut['primitive_consumers'],['K25-cut-sat','K25-cut-3sat'])
+        self.assertEqual(sat_cut['exact_route_consumers'],expected_cut)
+        self.assertEqual(sat_cut_receipt['routes'],expected_cut)
+        self.assertEqual((len(expected_cut),len(set(expected_cut)&annotated.keys())),(36,34))
+        self.assertEqual(sat_cut_receipt['replay']['direct']['profiles'],194)
+        self.assertEqual(sat_cut_receipt['replay']['compact']['profiles'],194)
+        self.assertEqual(sat_cut_receipt['replay']['exact']['profiles'],119)
+        self.assertEqual(sat_cut_receipt['replay']['sampled_word_profiles'],dict(direct=2,compact=0,exact=2))
+        decreases=sat_cut_receipt['replay']['decreases']
+        self.assertGreater(min(decreases[k] for k in ('strict_vertices','strict_edges','independent')),0)
+        for component_id in ('sat-cut-registered-witnesses','signed-cut-common-division',
+                             'cut-independent-clone-paths','sat-cut-simple-graphs'):
+            component=components[component_id]
+            cut_evidence=json.loads((ROOT/component['verification']).read_bytes())
+            self.assertTrue(set(component['theorems']) <= cut_evidence['audited_declarations'].keys())
+            self.assertEqual(component['applicable_contracts'],['exact'])
+            self.assertFalse(component['full_primitive_optimality'] or component['full_route_optimality'])
+        from np.optimality.proof_reuse import current_focused_receipt
+        from np.research.cuts.verify_one_path_counts import PROOFS as ONE_PATH, examples, ternary_example
+        one_path=current_focused_receipt('results/cut-one-path-counts-lean.json',ONE_PATH)
+        self.assertIsNotNone(one_path)
+        self.assertEqual(one_path['cases'],list(examples()))
+        self.assertEqual(one_path['ternary'],ternary_example())
+        self.assertEqual((one_path['ternary']['source_count'],one_path['ternary']['target_count']),(7,2944))
+        cut_division=components['cut-odd-clique-strict-division']
+        self.assertEqual(cut_division['applicable_contracts'],['strict_division'])
+        self.assertFalse(cut_division['primitive_consumers'])
+        self.assertFalse(cut_division['full_primitive_optimality'] or cut_division['full_route_optimality'])
+        division_receipt=json.loads((ROOT/cut_division['verification']).read_text(encoding='utf-8'))
+        self.assertTrue(set(cut_division['theorems']) <= division_receipt['audited_declarations'].keys())
+        self.assertEqual(division_receipt['replay']['divisors'],[3,7,13])
+        self.assertGreater(division_receipt['replay']['complete_targets'],0)
+        self.assertGreater(division_receipt['replay']['rejected'],0)
+        from np.research.cuts.division_routes import guarded_routes
+        guarded=components['cut-odd-clique-guarded-routes']
+        conditional=[r | {'steps':list(r['steps'])} for r in guarded_routes()]
+        guarded_receipt=json.loads((ROOT/guarded['verification']).read_text(encoding='utf-8'))
+        self.assertEqual(guarded['conditional_count_routes'],conditional)
+        self.assertEqual(guarded_receipt['conditional_routes'],conditional)
+        self.assertTrue(set(guarded['theorems']) <= guarded_receipt['audited_declarations'].keys())
+        self.assertEqual(guarded['applicable_contracts'],['strict_division'])
+        self.assertEqual(guarded_receipt['replay']['profiles'],2*len(conditional))
+        conditional_cells={(r['source'],r['target']):r['id'] for r in conditional}
+        for cell in atlas['cells']:
+            conditional_id=conditional_cells.get((cell['source'],cell['target']))
+            self.assertEqual(cell.get('lean_verified_conditional_count_routes'),
+                             [conditional_id] if conditional_id else None)
+        from np.research.maxsat.routes import STEPS as maxsat_steps, selected as maxsat_routes
+        maxsat=components['maxsat-registered-exact-routes']
+        maxsat_receipt=json.loads((ROOT/maxsat['verification']).read_text(encoding='utf-8'))
+        self.assertEqual(maxsat['primitive_consumers'],list(maxsat_steps))
+        self.assertEqual(maxsat['exact_route_consumers'],
+                         [r['id'] for r in maxsat_routes({'routes':routes})])
+        self.assertEqual(maxsat_receipt['routes'],maxsat['exact_route_consumers'])
+        self.assertTrue(set(maxsat_receipt['routes']) <= annotated.keys())
+        self.assertEqual(len(maxsat_receipt['routes']),44)
+        maxsat_min=components['maxsat-fixed-clause-tape']
+        self.assertTrue(set(maxsat['theorems']+maxsat_min['theorems']) <=
+                        maxsat_receipt['audited_declarations'].keys())
+        self.assertFalse(maxsat_min['full_primitive_optimality'] or maxsat_min['full_route_optimality'])
+        compact_counts=maxsat_receipt['replay']['exhaustive']
+        self.assertGreater(compact_counts['smaller_threshold_fields'],0)
+        self.assertLess(compact_counts['attains_pointwise_cutoff'],compact_counts['profiles'])
+        from np.research.maxsat import outgoing_routes, verify_outgoing
+        outgoing=components['maxsat-outgoing-exact']
+        cube_minima=components['maxsat-free-cube-minima']
+        precision=components['maxsat-accumulator-precision']
+        outgoing_report=current_focused_receipt(verify_outgoing.RECEIPT,
+            outgoing['theorems']+cube_minima['theorems']+precision['theorems'])
+        expected_outgoing=[r['id'] for r in outgoing_routes.selected(registry(),{'routes':routes})]
+        self.assertIsNotNone(outgoing_report)
+        self.assertEqual((len(expected_outgoing),len(set(expected_outgoing)&annotated.keys())),(94,86))
+        self.assertEqual(outgoing['exact_route_consumers'],expected_outgoing)
+        self.assertEqual(outgoing_report['routes'],expected_outgoing)
+        self.assertEqual(outgoing_report['direct_variants'],list(outgoing_routes.STEPS))
+        self.assertEqual(outgoing_report['replay']['direct']['profiles'],460)
+        self.assertEqual(outgoing_report['replay']['tagged'],dict(profiles=7,pairs=254))
+        self.assertGreater(outgoing_report['replay']['routes']['complete'],0)
+        for branch in ('free','threshold','hard_empty','over_budget','inactive','active'):
+            self.assertGreater(outgoing_report['replay']['direct'][branch],0)
+        for component in (outgoing,cube_minima,precision):
+            self.assertFalse(component['full_primitive_optimality'] or component['full_route_optimality'])
+        from np.research.tsp import verify_sorted_tour
+        tsp_mask=components['tsp-sorted-tour-mask']
+        tsp_width=components['tsp-degree-two-weight-precision']
+        tour_audit=current_focused_receipt(verify_sorted_tour.RECEIPT,tsp_mask['theorems']+tsp_width['theorems'])
+        self.assertIsNotNone(tour_audit)
+        self.assertEqual(tour_audit['replay']['tours'],684)
+        self.assertEqual(tour_audit['replay']['degree_profiles'],78)
+        self.assertEqual(tour_audit['replay']['complete_target_profiles'],36)
+        self.assertGreater(tour_audit['replay']['smaller_word_width'],0)
+        self.assertGreater(tour_audit['replay']['attained_maximum'],0)
+        tsp_decoder=components['tsp-connected-mask-witnesses']
+        tsp_reach=components['tsp-bounded-frontier-semantics']
+        tsp_degree=components['tsp-exact-degree-prefix']
+        tsp_degree_min=components['tsp-exact-two-retained-port-minima']
+        tsp_arithmetic=components['tsp-guarded-arithmetic-suffix']
+        tsp_rounds=components['tsp-synchronous-degree-two-round-minimum']
+        decoder_audit=current_focused_receipt(tsp_decoder['verification'],tsp_decoder['theorems']+tsp_reach['theorems'])
+        self.assertIsNotNone(decoder_audit)
+        self.assertEqual(decoder_audit['replay']['masks'],1116)
+        self.assertEqual(decoder_audit['replay']['complete_count_checks'],36)
+        self.assertGreater(decoder_audit['replay']['disconnected_degree_two_masks'],0)
+        self.assertGreater(decoder_audit['replay']['over_budget_tours'],0)
+        arithmetic_audit=current_focused_receipt(tsp_arithmetic['verification'],tsp_arithmetic['theorems'])
+        self.assertIsNotNone(arithmetic_audit)
+        self.assertEqual(arithmetic_audit['replay']['production_clause_tapes'],210)
+        self.assertGreater(arithmetic_audit['replay']['active_profiles'],0)
+        self.assertGreater(arithmetic_audit['replay']['vacuous_profiles'],0)
+        rounds_audit=current_focused_receipt(tsp_rounds['verification'],tsp_rounds['theorems'])
+        self.assertIsNotNone(rounds_audit)
+        self.assertGreater(rounds_audit['replay']['profiles'],rounds_audit['replay']['fully_reached'])
+        self.assertEqual(tsp_rounds['lower_bounds'],tsp_rounds['upper_bounds'])
+        degree_audit=current_focused_receipt(tsp_degree['verification'],tsp_degree['theorems'])
+        self.assertIsNotNone(degree_audit)
+        self.assertEqual(degree_audit['replay']['profiles'],48)
+        self.assertIsNotNone(current_focused_receipt(tsp_degree_min['verification'],tsp_degree_min['theorems']))
+        self.assertEqual(tsp_degree_min['applicable_contracts'],['decision','exact'])
+        for component in (tsp_mask,tsp_width,tsp_decoder,tsp_reach,tsp_degree,tsp_degree_min,tsp_arithmetic,tsp_rounds):
+            self.assertFalse(component.get('exact_route_consumers'))
+            self.assertFalse(component['full_primitive_optimality'] or component['full_route_optimality'])
+        from np.research.tsp.registered_routes import selected as tsp_routes
+        tsp_registered=components['tsp-registered-exact-routes']
+        tsp_audit=current_focused_receipt(tsp_registered['verification'],tsp_registered['theorems'])
+        self.assertIsNotNone(tsp_audit)
+        self.assertEqual(tsp_registered['exact_route_consumers'],[r['id'] for r in tsp_routes(registry(),{'routes':routes})])
+        self.assertEqual(len(tsp_registered['exact_route_consumers']),47)
+        self.assertEqual(tsp_audit['replay']['routes']['positive'],47)
+        self.assertEqual(tsp_audit['replay']['routes']['negative'],47)
+        self.assertEqual(len(set(tsp_registered['exact_route_consumers']) & annotated.keys()),43)
+        self.assertFalse(tsp_registered['full_primitive_optimality'] or tsp_registered['full_route_optimality'])
+        tsp_compact=components['tsp-compact-cnf-reference']
+        compact_audit=current_focused_receipt(tsp_compact['verification'],tsp_compact['theorems'])
+        self.assertIsNotNone(compact_audit)
+        self.assertEqual(compact_audit['replay']['profiles'],22)
+        self.assertEqual(compact_audit['replay']['strictly_smaller'],18)
+        self.assertFalse(tsp_compact['primitive_consumers'] or tsp_compact['full_primitive_optimality'])
+        sm08=components['x3c-packing-saturation']
+        sm08_audit=current_focused_receipt(sm08['verification'],sm08['theorems'])
+        self.assertIsNotNone(sm08_audit)
+        self.assertEqual(sm08['primitive_consumers'],['SM08'])
+        self.assertEqual(sm08_audit['replay'],dict(profiles=37,witness_pairs=18,positive=16,negative=21))
+        self.assertEqual(sm08['lower_bounds'],sm08['upper_bounds'])
+        self.assertFalse(sm08['full_primitive_optimality'])
+        adapters=components['shape-preserving-identities-and-inclusions']
+        adapter_audit=current_focused_receipt(adapters['verification'],adapters['theorems'])
+        self.assertIsNotNone(adapter_audit)
+        self.assertEqual(set(adapter_audit['replay']),set(adapters['primitive_consumers']))
+        self.assertTrue(all(row['positive'] and row['negative'] for row in adapter_audit['replay'].values()))
+        list_anchors=components['list-coloring-precoloring-anchors']
+        list_audit=current_focused_receipt(list_anchors['verification'],list_anchors['theorems'])
+        self.assertIsNotNone(list_audit)
+        self.assertEqual(list_anchors['primitive_consumers'],['GM03'])
+        self.assertEqual(list_audit['replay'],dict(profiles=133,witness_pairs=257,positive=100,negative=33))
+        self.assertEqual(list_anchors['lower_bounds'],list_anchors['upper_bounds'])
+        self.assertFalse(list_anchors['full_primitive_optimality'])
+        from np.research.steiner.outgoing_routes import selected as steiner_outgoing_routes
+        steiner_outgoing=components['steiner-outgoing-exact-routes']
+        steiner_audit=current_focused_receipt(steiner_outgoing['verification'],steiner_outgoing['theorems'])
+        self.assertIsNotNone(steiner_audit)
+        expected_steiner=[r['id'] for r in steiner_outgoing_routes(registry(),{'routes':routes})]
+        self.assertEqual(steiner_outgoing['exact_route_consumers'],expected_steiner)
+        self.assertEqual((len(expected_steiner),len(set(expected_steiner)&annotated.keys())),(47,43))
+        self.assertEqual(steiner_audit['replay']['routes']['positive'],47)
+        self.assertEqual(steiner_audit['replay']['routes']['negative'],47)
+        self.assertEqual(steiner_audit['replay']['direct']['complete'],52)
+        self.assertGreater(steiner_audit['replay']['direct']['disconnected_terminals'],0)
+        self.assertFalse(steiner_outgoing['full_primitive_optimality'] or steiner_outgoing['full_route_optimality'])
+        steiner_rounds=components['steiner-synchronous-frontier-round-minimum']
+        steiner_depth_audit=current_focused_receipt(steiner_rounds['verification'],steiner_rounds['theorems'])
+        self.assertIsNotNone(steiner_depth_audit)
+        self.assertEqual(steiner_rounds['lower_bounds'],steiner_rounds['upper_bounds'])
+        self.assertGreater(steiner_depth_audit['replay']['rejecting_depths'],0)
+        from np.research.steiner.routes import PRIMITIVE as steiner_primitive, selected as steiner_routes
+        steiner=components['steiner-registered-exact-routes']
+        steiner_receipt=json.loads((ROOT/steiner['verification']).read_text(encoding='utf-8'))
+        self.assertEqual(steiner['primitive_consumers'],[steiner_primitive])
+        self.assertEqual(steiner['exact_route_consumers'],
+                         [r['id'] for r in steiner_routes({'routes':routes})])
+        self.assertEqual(steiner_receipt['routes'],steiner['exact_route_consumers'])
+        self.assertTrue(set(steiner_receipt['routes']) <= annotated.keys())
+        self.assertEqual(len(steiner_receipt['routes']),23)
+        steiner_min=components['steiner-uniform-penalty-minimum']
+        self.assertTrue(set(steiner['theorems']+steiner_min['theorems']) <=
+                        steiner_receipt['audited_declarations'].keys())
+        self.assertFalse(steiner_min['full_primitive_optimality'] or steiner_min['full_route_optimality'])
+        steiner_cases=steiner_receipt['replay']['exhaustive']
+        self.assertGreater(steiner_cases['smaller_payloads'],0)
+        self.assertEqual(steiner_cases['positive_weak_penalty_gaps'],15)
+        one_element=components['steiner-single-element-count-recovery']
+        one_receipt=json.loads((ROOT/one_element['verification']).read_text(encoding='utf-8'))
+        self.assertEqual(one_element['applicable_contracts'],['decision','exact','strict_division'])
+        self.assertTrue(set(one_element['theorems']) <= one_receipt['audited_declarations'].keys())
+        self.assertEqual(one_receipt['replay']['profiles'],63)
+        self.assertEqual(one_receipt['replay']['payload_savings'],63)
+        self.assertGreater(one_receipt['replay']['strict_profiles'],0)
+        self.assertGreater(one_receipt['replay']['unit_profiles'],0)
+        self.assertFalse(one_element['full_primitive_optimality'] or one_element['full_route_optimality'])
+        from np.research.color_tables.routes import STEPS as color_steps, selected as color_routes
+        colors=components['color-table-registered-exact-routes']
+        colors_receipt=json.loads((ROOT/colors['verification']).read_text(encoding='utf-8'))
+        self.assertEqual(colors['primitive_consumers'],list(color_steps))
+        self.assertEqual(colors['exact_route_consumers'],
+                         [r['id'] for r in color_routes({'routes':routes})])
+        self.assertEqual(colors_receipt['routes'],colors['exact_route_consumers'])
+        self.assertEqual(len(colors_receipt['routes']),48)
+        self.assertTrue(set(colors_receipt['routes']) <= annotated.keys())
+        color_min=components['color-table-local-minimum']
+        self.assertTrue(set(colors['theorems']+color_min['theorems']) <=
+                        colors_receipt['audited_declarations'].keys())
+        self.assertFalse(color_min['full_primitive_optimality'] or color_min['full_route_optimality'])
+        color_cases=colors_receipt['replay']['exhaustive']
+        self.assertEqual(color_cases['profiles'],4782)
+        self.assertGreater(color_cases['shrinking'],color_cases['deleted_tables'])
+        self.assertGreater(color_cases['unary_tables'],0)
+        self.assertGreater(color_cases['nullary_tables'],0)
+        from np.research.color_tables import palette_count_routes, registered_sat_palette
+        palette=components['sat-palette-registered-routes']
+        palette_receipt=json.loads((ROOT/palette['verification']).read_bytes())
+        expected_palette=[r['id'] for r in registered_sat_palette.selected(registry(),{'routes':routes})]
+        self.assertEqual(palette['primitive_consumers'],['GM01-sat','GM01-3sat','GM02'])
+        self.assertEqual(palette_receipt['routes'],expected_palette)
+        self.assertEqual(palette['exact_route_consumers'],expected_palette)
+        self.assertEqual((len(expected_palette),len(set(expected_palette)&annotated.keys())),(72,68))
+        self.assertEqual(palette_receipt['replay']['direct']['profiles'],202)
+        self.assertEqual(palette_receipt['replay']['exact']['profiles'],240)
+        layout=components['sat-palette-output-rail-and-trim']
+        self.assertEqual(layout['lower_bounds'],{'relation_and_output_edges':10})
+        layout_receipt=json.loads((ROOT/layout['verification']).read_bytes())
+        self.assertEqual(layout_receipt['replay'],dict(profiles=99,exact_witnesses=327,labeled_witnesses=1962))
+        normalized=components['sat-palette-normalized-color-routes']
+        labeled=components['sat-palette-labeled-color-routes']
+        count_receipt=json.loads((ROOT/labeled['verification']).read_bytes())
+        expected_exact=[r['id'] for r in palette_count_routes.selected(registry(),{'routes':routes})]
+        expected_labeled=[r['id'] for r in palette_count_routes.selected(registry(),{'routes':routes},counted=True)]
+        self.assertEqual(normalized['exact_route_consumers'],expected_exact)
+        self.assertEqual(labeled['uniform_count_route_consumers'],expected_labeled)
+        self.assertEqual(count_receipt['routes'],expected_exact)
+        self.assertEqual(count_receipt['counted_routes'],expected_labeled)
+        self.assertEqual((len(expected_exact),len(expected_labeled)),(74,74))
+        labels_in_grid={r for cell in atlas['cells'] for r in cell.get('lean_verified_uniform_count_routes',[])}
+        self.assertEqual(len(set(expected_labeled)&labels_in_grid),70)
+        self.assertEqual(labeled['uniform_factor'],6)
+        self.assertEqual(count_receipt['replay']['exact']['profiles'],246)
+        self.assertEqual(count_receipt['replay']['counted']['profiles'],246)
+        from np.research.color_tables.verify_palette_helper_bound import PROOFS as HELPER_PROOFS, independent_census
+        helper=current_focused_receipt('results/sat-palette-helper-bound-lean.json',HELPER_PROOFS)
+        self.assertIsNotNone(helper)
+        replayed=independent_census()
+        replayed['surviving_wrong_word_histogram']={str(k):v for k,v in replayed['surviving_wrong_word_histogram'].items()}
+        self.assertEqual(helper['replay'],replayed)
+        self.assertEqual(helper['replay']['representative_choices'],729)
+        self.assertNotIn('0',helper['replay']['surviving_wrong_word_histogram'])
+        for component_id in ('sat-palette-registered-routes','sat-palette-or-fixed-word-minimum',
+                             'sat-palette-output-rail-and-trim','sat-palette-color-permutations',
+                             'sat-palette-normalized-color-routes','sat-palette-labeled-color-routes'):
+            component=components[component_id]
+            palette_evidence=json.loads((ROOT/component['verification']).read_bytes())
+            self.assertTrue(set(component['theorems']) <= palette_evidence['audited_declarations'].keys())
+            self.assertFalse(component['full_primitive_optimality'] or component['full_route_optimality'])
+        from np.research.triples.routes import STEPS as triple_steps, selected as triple_routes
+        triples=components['triple-registered-exact-routes']
+        triples_receipt=json.loads((ROOT/triples['verification']).read_text(encoding='utf-8'))
+        self.assertEqual(triples['primitive_consumers'],list(triple_steps))
+        self.assertEqual(triples['exact_route_consumers'],
+                         [r['id'] for r in triple_routes({'routes':routes})])
+        self.assertEqual(triples_receipt['routes'],triples['exact_route_consumers'])
+        self.assertEqual(len(triples_receipt['routes']),136)
+        triple_cells={identifier:by_id[identifier] for identifier in triples_receipt['routes']}
+        in_grid={identifier for identifier, endpoints in triple_cells.items() if set(endpoints)<=grid}
+        self.assertEqual(len(in_grid),90)
+        self.assertEqual(in_grid, triple_cells.keys() & annotated.keys())
+        self.assertEqual({source for identifier, (source, _) in triple_cells.items() if identifier not in in_grid},
+                         {'normalized-nae-3sat','normalized-positive-nae-3sat'})
+        triple_min=components['triple-independent-no-aux-minimum']
+        self.assertTrue(set(triples['theorems']+triple_min['theorems']) <=
+                        triples_receipt['audited_declarations'].keys())
+        self.assertFalse(triple_min['full_primitive_optimality'] or triple_min['full_route_optimality'])
+        self.assertEqual(triples_receipt['replay']['exhaustive']['five_vertex_guards'],4)
+        self.assertGreater(triples_receipt['replay']['exhaustive']['repeated_guards'],0)
+        width=components['triple-projected-width-minimum']
+        self.assertEqual(width['applicable_contracts'],['decision','exact','strict_division'])
+        self.assertFalse(width['full_primitive_optimality'] or width['full_route_optimality'])
+        triple_compact=components['triple-aliased-compact-emission']
+        compact_triple_receipt=json.loads((ROOT/triple_compact['verification']).read_text(encoding='utf-8'))
+        self.assertTrue(set(triple_compact['theorems']) <= compact_triple_receipt['audited_declarations'].keys())
+        compact_cases=compact_triple_receipt['replay']['exhaustive']
+        self.assertEqual(compact_cases['profiles'],958)
+        self.assertGreater(compact_cases['smaller_clauses'],0)
+        self.assertGreater(compact_cases['disappearing_tapes'],0)
+        from np.research.nae_reverse.routes import (
+            EXACT as nae_exact, RAW as nae_raw, selected as nae_routes, selected_counted as nae_counted,
+        )
+        nae=components['nae-reverse-registered-routes']
+        nae_receipt=json.loads((ROOT/nae['verification']).read_text(encoding='utf-8'))
+        self.assertEqual(nae['primitive_consumers'],[*nae_exact,*nae_raw])
+        self.assertEqual(nae['exact_route_consumers'],[r['id'] for r in nae_routes({'routes':routes})])
+        self.assertEqual(nae['uniform_count_route_consumers'],
+                         [r['id'] for r in nae_counted({'routes':routes})])
+        self.assertEqual(nae_receipt['routes'],nae['exact_route_consumers'])
+        self.assertEqual(nae_receipt['counted_routes'],nae['uniform_count_route_consumers'])
+        self.assertEqual(len(nae_receipt['routes']),28)
+        self.assertEqual(len(nae_receipt['counted_routes']),28)
+        full_uniform={identifier for component in evidence['components']
+                      if component['evidence']=='kernel_checked_component'
+                      for identifier in component.get('uniform_count_route_consumers',[])}
+        grid_uniform={identifier:(cell['source'],cell['target']) for cell in atlas['cells']
+                      for identifier in cell.get('lean_verified_uniform_count_routes',[])}
+        self.assertEqual(grid_uniform,{identifier:by_id[identifier] for identifier in full_uniform
+                                       if set(by_id[identifier])<=grid})
+        ranked_uniform={r['id'] for r in routes if r['counting']=='constant_factor' and set(by_id[r['id']])<=grid}
+        self.assertEqual(set(grid_uniform),ranked_uniform)
+        counted=components['ranked-registered-strict-count-routes']
+        counted_audit=current_focused_receipt(counted['verification'],counted['theorems'])
+        self.assertIsNotNone(counted_audit)
+        self.assertEqual(counted['uniform_count_route_consumers'],counted_audit['routes'])
+        self.assertEqual(len(counted_audit['routes']),49)
+        self.assertEqual(counted_audit['replay']['positive'],49)
+        self.assertEqual(counted_audit['replay']['negative'],49)
+        self.assertFalse(counted['full_primitive_optimality'] or counted['full_route_optimality'])
+        self.assertEqual(len(set(nae_receipt['counted_routes']) & grid_uniform.keys()),26)
+        nae_min=components['nae-short-terminal-emission']
+        self.assertTrue(set(nae['theorems']+nae_min['theorems']) <=
+                        nae_receipt['audited_declarations'].keys())
+        self.assertEqual(nae['strict_factor'],2)
+        self.assertFalse(nae_min['full_primitive_optimality'] or nae_min['full_route_optimality'])
+        self.assertGreater(nae_receipt['replay']['exhaustive']['variable_savings'],0)
+        self.assertEqual(3*nae_receipt['replay']['exhaustive']['variable_savings'],
+                         nae_receipt['replay']['exhaustive']['triple_savings'])
+        terminal_lean=json.loads((ROOT/'results/nae-terminal-lean.json').read_bytes())
+        terminal_uniform=json.loads((ROOT/'results/nae-terminal-uniform.json').read_bytes())
+        for terminal in (terminal_lean,terminal_uniform):
+            self.assertTrue(terminal['successful'])
+            for path,digest in terminal['sha256'].items():
+                self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),digest,path)
+        self.assertIn('NPFormal.NaeExactMinimum.four_triples_minimum',terminal_lean['audited_declarations'])
+        isolated_nae=components['nae-retained-or-minimum']
+        self.assertIn('NPFormal.NaeWidthMinimum.uniform_lower_bound',isolated_nae['theorems'])
+        self.assertTrue(set(isolated_nae['theorems']) <= terminal_lean['audited_declarations'].keys())
+        self.assertFalse(isolated_nae['full_primitive_optimality'] or isolated_nae['full_route_optimality'])
+        self.assertEqual(terminal_lean['chain_widths'],list(range(2,9)))
+        self.assertEqual(terminal_lean['chain_checked_fibers'],508)
+        self.assertEqual(terminal_uniform['minimum_for_any_positive_uniform_factor'],4)
+        self.assertEqual(terminal_uniform['anchored_exact_fibers'],[0]+[1]*7)
+        self.assertEqual(terminal_uniform['raw_factor_two_fibers'],[0]+[2]*7)
+        self.assertEqual(set(terminal_uniform['anchored_decision_fibers'][1:]),{1,2})
+        from np.research.nae_reverse.positive_routes import selected as positive_nae_routes
+        from np.research.nae_reverse.positive_routes import selected_counted as positive_nae_counted
+        positive_nae=components['positive-nae-registered-routes']
+        anchor=components['positive-nae-unique-phase-anchor']
+        positive_nae_report=json.loads((ROOT/positive_nae['verification']).read_bytes())
+        anchor_report=json.loads((ROOT/anchor['verification']).read_bytes())
+        expected_nae_exact=[r['id'] for r in positive_nae_routes({'routes':routes})]
+        expected_nae_counted=[r['id'] for r in positive_nae_counted({'routes':routes})]
+        self.assertEqual(positive_nae['exact_route_consumers'],expected_nae_exact)
+        self.assertEqual(positive_nae['uniform_count_route_consumers'],expected_nae_counted)
+        self.assertEqual((len(expected_nae_exact),len(expected_nae_counted)),(30,30))
+        self.assertEqual(len(set(expected_nae_counted) & grid_uniform.keys()),28)
+        self.assertEqual(positive_nae_report['replay']['exhaustive']['profiles'],8904)
+        self.assertEqual(positive_nae_report['replay']['exhaustive']['strict_example'],[3,6])
+        self.assertEqual(anchor['upper_bounds'],dict(labels=5,triples=9))
+        self.assertFalse(anchor_report['finite_exclusion_kernel_checked'])
+        self.assertEqual(len(anchor_report['replay']['excluded_cases']),16)
+        self.assertTrue(all(not case['feasible'] for case in anchor_report['replay']['excluded_cases']))
+        for component, proof in ((positive_nae,positive_nae_report),(anchor,anchor_report)):
+            self.assertTrue(set(component['theorems']) <= proof['audited_declarations'].keys())
+            self.assertFalse(component['full_primitive_optimality'] or component['full_route_optimality'])
+        from np.research.exact_one_reverse.routes import STEPS as exact_one_steps, selected as exact_one_routes
+        exact_one=components['exact-one-reverse-registered-routes']
+        exact_one_compact=components['exact-one-short-terminal-emission']
+        exact_one_receipt=json.loads((ROOT/exact_one['verification']).read_bytes())
+        expected_exact_one=[r['id'] for r in exact_one_routes({'routes':routes})]
+        self.assertEqual(exact_one['primitive_consumers'],list(exact_one_steps))
+        self.assertEqual(exact_one['exact_route_consumers'],expected_exact_one)
+        self.assertEqual(exact_one_receipt['routes'],expected_exact_one)
+        self.assertEqual(len(expected_exact_one),28)
+        self.assertEqual(len(set(expected_exact_one) & annotated.keys()),26)
+        self.assertTrue(set(exact_one['theorems']+exact_one_compact['theorems']) <=
+                        exact_one_receipt['audited_declarations'].keys())
+        self.assertFalse(exact_one_compact['full_primitive_optimality'] or exact_one_compact['full_route_optimality'])
+        exact_one_cases=exact_one_receipt['replay']['exhaustive']
+        self.assertEqual(exact_one_cases['profiles'],1123)
+        self.assertEqual(exact_one_cases['variable_savings']-exact_one_cases['triple_savings'],
+                         exact_one_cases['shrinking'])
+        self.assertEqual(exact_one_cases['positive_unit_counterexample'],[[5,4],[8,7]])
+        self.assertEqual(exact_one_cases['positive_binary_savings'],[[11,7],[7,4]])
+        binary_terminal=components['exact-one-binary-terminal-minimum']
+        self.assertEqual(binary_terminal['lower_bounds'],dict(triples=1,helpers=1))
+        self.assertFalse(binary_terminal['full_primitive_optimality'] or binary_terminal['full_route_optimality'])
+        from np.research.exact_one_reverse.positive_routes import selected as positive_exact_one_routes
+        positive=components['positive-exact-one-registered-routes']
+        dense=components['positive-exact-one-dense-layout']
+        minimum=components['positive-exact-one-complement-bank-minimum']
+        expected_positive=[r['id'] for r in positive_exact_one_routes({'routes':routes})]
+        self.assertEqual(positive['exact_route_consumers'],expected_positive)
+        self.assertEqual(len(expected_positive),30)
+        self.assertEqual(len(set(expected_positive) & annotated.keys()),28)
+        self.assertEqual(minimum['lower_bounds'],dict(reference_wires=2,guard_triples='r+1'))
+        self.assertEqual(minimum['lower_bounds'],minimum['upper_bounds'])
+        for component in (positive,dense,minimum):
+            proof=json.loads((ROOT/component['verification']).read_bytes())
+            self.assertTrue(proof['successful'])
+            self.assertTrue(set(component['theorems']) <= proof['audited_declarations'].keys())
+            self.assertFalse(component['full_primitive_optimality'] or component['full_route_optimality'])
+        dense_replay=json.loads((ROOT/dense['verification']).read_bytes())
+        self.assertEqual(dense_replay['exhaustive']['profiles'],4452)
+        self.assertEqual(dense_replay['exhaustive']['zero_counts'],2174)
+        deletion_routes=components['registered-deletion-compiler-routes']
+        arc_minimum=components['deletion-reciprocal-arc-minimum']
+        deletion_proof=json.loads((ROOT/deletion_routes['verification']).read_bytes())
+        self.assertTrue(deletion_proof['successful'])
+        self.assertEqual(deletion_routes['exact_route_consumers'],deletion_proof['routes'])
+        self.assertEqual(deletion_routes['uniform_count_route_consumers'],deletion_proof['counted_routes'])
+        self.assertEqual(len(deletion_routes['primitive_consumers']),65)
+        self.assertEqual(len(deletion_proof['routes']),135)
+        self.assertEqual(len(set(deletion_proof['routes']) & annotated.keys()),125)
+        self.assertEqual(len(set(deletion_proof['counted_routes']) & grid_uniform.keys()),8)
+        self.assertEqual(deletion_routes['strict_factor'],2)
+        self.assertEqual(arc_minimum['lower_bounds'],dict(arcs='2m'))
+        self.assertEqual(arc_minimum['lower_bounds'],arc_minimum['upper_bounds'])
+        for component in (deletion_routes,arc_minimum):
+            self.assertTrue(set(component['theorems']) <= deletion_proof['audited_declarations'].keys())
+            self.assertFalse(component['full_primitive_optimality'] or component['full_route_optimality'])
+        from np.families.deletions import GraphDeletion
+        from np.graphs import Graph
+        from np.registry import build_reduction
+        from np.research.graph_deletion.verify_registered_routes import expected as deletion_inventory
+        from np.routing import build_route
+        for route_id, steps in deletion_proof['counted_steps'].items():
+            with self.subTest(route=route_id):
+                domain=by_id[route_id][0]
+                p=GraphDeletion(Graph(0,(),domain.startswith('directed-')),0,domain)
+                exact=deletion_inventory(steps[0],build_reduction(steps[0],p),steps[:1])
+                uniform=deletion_inventory(route_id,build_route(route_id,p),steps,True)
+                self.assertTrue(exact['complete'] and uniform['complete'])
+                self.assertEqual(len(exact['reverse']),1)
+                self.assertEqual(len(uniform['reverse']),2)
+        from np.research.set_matching.registered_routes import selected as matching_routes, STEPS as matching_steps
+        matching=components['registered-matching-routes']
+        matching_report=json.loads((ROOT/matching['verification']).read_bytes())
+        self.assertTrue(matching_report['successful'])
+        wanted_matching=[r['id'] for r in matching_routes(registry(),{'routes':routes})]
+        wanted_uniform=[r['id'] for r in matching_routes(registry(),{'routes':routes},counted=True)]
+        self.assertEqual(matching['primitive_consumers'],list(matching_steps))
+        self.assertEqual(matching['exact_route_consumers'],wanted_matching)
+        self.assertEqual(matching_report['routes'],wanted_matching)
+        self.assertEqual(matching['uniform_count_route_consumers'],wanted_uniform)
+        self.assertEqual(matching_report['counted_routes'],wanted_uniform)
+        self.assertEqual((len(wanted_matching),len(wanted_uniform)),(59,4))
+        self.assertEqual(len(set(wanted_matching) & annotated.keys()),55)
+        self.assertTrue(set(wanted_uniform) <= grid_uniform.keys())
+        binary_minimum=components['matching-private-binary-minimum']
+        self.assertEqual(binary_minimum['lower_bounds'],dict(part_size=2,triples=4))
+        for component in (matching,binary_minimum,components['matching-distinct-port-minimum'],
+                          components['matching-identity-threshold-minimum']):
+            self.assertTrue(set(component['theorems']) <= matching_report['audited_declarations'].keys())
+            self.assertFalse(component['full_primitive_optimality'] or component['full_route_optimality'])
+        from np.research.set_matching import registered_matching_ilp, verify_matching_ilp
+        matching_ilp=components['matching-incidence-ilp-exact']
+        extremes=components['matching-ilp-full-cube-and-rejection-minima']
+        matching_ilp_report=current_focused_receipt(
+            verify_matching_ilp.RECEIPT,matching_ilp['theorems']+extremes['theorems'])
+        self.assertIsNotNone(matching_ilp_report)
+        expected_ilp=[r['id'] for r in registered_matching_ilp.selected(registry(),{'routes':routes})]
+        self.assertEqual(matching_ilp['exact_route_consumers'],expected_ilp)
+        self.assertEqual(matching_ilp_report['routes'],expected_ilp)
+        self.assertEqual((len(expected_ilp),len(set(expected_ilp)&annotated.keys())),(43,39))
+        self.assertEqual(matching_ilp_report['replay']['direct']['profiles'],28)
+        self.assertEqual(matching_ilp_report['replay']['direct']['completed_targets'],27)
+        self.assertEqual(extremes['applicable_contracts'],['decision','exact','strict_division'])
+        for component in (matching_ilp,extremes):
+            self.assertFalse(component['full_primitive_optimality'] or component['full_route_optimality'])
+        from np.research.clique_partitions import registered_routes as partition_routes, verify as partition_verify
+        partition_maps=components['clique-partition-witness-maps']
+        partition_minima=components['clique-partition-free-cube-minima']
+        label_minima=components['clique-partition-binary-label-minimum']
+        partition_report=current_focused_receipt(
+            partition_verify.RECEIPT,partition_maps['theorems']+partition_minima['theorems']+label_minima['theorems'])
+        self.assertIsNotNone(partition_report)
+        expected=[r['id'] for r in partition_routes.selected(registry(),{'routes':routes})]
+        self.assertEqual(partition_maps['exact_route_consumers'],expected)
+        self.assertEqual(partition_report['routes'],expected)
+        self.assertEqual((len(expected),len(set(expected)&annotated.keys())),(38,36))
+        self.assertEqual(partition_maps['primitive_consumers'],[*partition_routes.STEPS,*partition_routes.COMPLEMENTS])
+        self.assertEqual(partition_report['direct_variants'],partition_maps['primitive_consumers'])
+        for section in ('direct','routes'):
+            for kind in ('complete_yes','complete_no','lean_pairs'):
+                self.assertGreater(partition_report['replay'][section][kind],0)
+        self.assertEqual(partition_minima['applicable_contracts'],['decision','exact','strict_division'])
+        bounds=partition_report['replay']['bounds']
+        self.assertEqual((bounds['strict_profiles'],bounds['strict_words']),(7,254))
+        self.assertEqual((bounds['binary_profiles'],bounds['binary_words']),(12,87))
+        self.assertEqual(label_minima['primitive_consumers'],['CP04-sat-binary','CP04-3sat-binary'])
+        for component in (partition_maps,partition_minima,label_minima):
+            self.assertFalse(component['full_primitive_optimality'] or component['full_route_optimality'])
+        from np.research.clique_partitions import partition_cnf_routes, verify_partition_cnf
+        outgoing=components['clique-partition-binary-cnf-exact']
+        cube_minima=components['clique-partition-cnf-cube-minima']
+        outgoing_report=current_focused_receipt(
+            verify_partition_cnf.RECEIPT,outgoing['theorems']+cube_minima['theorems'])
+        self.assertIsNotNone(outgoing_report)
+        expected_outgoing=[r['id'] for r in partition_cnf_routes.selected(registry(),{'routes':routes})]
+        self.assertEqual(outgoing['exact_route_consumers'],expected_outgoing)
+        self.assertEqual((len(expected_outgoing),len(set(expected_outgoing)&annotated.keys())),(46,43))
+        self.assertEqual(outgoing_report['routes'],expected_outgoing)
+        self.assertEqual(outgoing_report['direct_variants'],list(partition_cnf_routes.STEPS))
+        expected_profiles=sum(len(partition_cnf_routes.route_fixtures(r)) for r in
+                              partition_cnf_routes.selected(registry(),{'routes':routes}))
+        self.assertEqual(outgoing_report['replay']['routes']['profiles'],expected_profiles)
+        self.assertGreater(outgoing_report['replay']['direct']['lean_pairs'],0)
+        self.assertGreater(outgoing_report['replay']['routes']['complete'],0)
+        self.assertEqual(outgoing_report['replay']['strict_cube_profiles'],4)
+        for component in (outgoing,cube_minima):
+            self.assertFalse(component['full_primitive_optimality'] or component['full_route_optimality'])
+        one_hot=components['clique-partition-one-hot-cnf-exact']
+        one_hot_report=current_focused_receipt(one_hot['verification'],one_hot['theorems'])
+        self.assertIsNotNone(one_hot_report)
+        self.assertEqual(one_hot['primitive_consumers'],['CP04-sat-direct','CP04-sat-compact','CP04-3sat-compact'])
+        self.assertEqual(one_hot_report['replay']['profiles'],57)
+        self.assertEqual(one_hot_report['replay']['native_pairs'],417)
+        self.assertTrue(one_hot['exact_parameters_verified'] and one_hot['semantic_verification'])
+        comparison=components['clique-partition-two-block-layout-comparison']
+        comparison_report=current_focused_receipt(comparison['verification'],comparison['theorems'])
+        self.assertIsNotNone(comparison_report)
+        self.assertEqual(comparison_report['replay']['profiles'],28)
+        self.assertEqual(comparison['applicable_contracts'],['decision','exact'])
+        self.assertFalse(comparison['full_primitive_optimality'] or comparison['full_route_optimality'])
+        from np.research.clique_partitions import verify_numeric_frontier as numeric_frontier
+        route_frontier=components['clique-partition-numeric-route-frontier']
+        numeric_cube=components['clique-partition-numeric-cube-minima']
+        route_report=current_focused_receipt(numeric_frontier.RECEIPT,
+                                             route_frontier['theorems']+numeric_cube['theorems'])
+        self.assertIsNotNone(route_report)
+        self.assertEqual(route_report['registered_routes'],numeric_frontier.current_routes())
+        self.assertEqual(route_report['replay']['routes_checked'],12*3*8)
+        self.assertEqual(route_report['cube_profiles'],3)
+        for field in ('independent_counts','complete_target_inventories','strict_raw_positive_profiles',
+                      'raw_zero_profiles','live_width_detours','dominated_recipes'):
+            self.assertGreater(route_report['replay'][field],0)
+        self.assertEqual(len(route_frontier['exact_route_consumers']),3)
+        self.assertEqual(numeric_cube['applicable_contracts'],['decision','exact','strict_division'])
+        four=components['clique-partition-four-vertex-partition-payload']
+        four_report=current_focused_receipt(four['verification'],four['theorems'])
+        self.assertIsNotNone(four_report)
+        self.assertEqual(four_report['replay']['sizes'],dict(normalized_exact=[7,2,14], raw_exact=[5,2,10],
+                                                           raw_strict=[7,2,14], normalized_strict=[8,2,16]))
+        self.assertEqual(four_report['replay']['pairs'],48)
+        mixed_portfolio=components['clique-partition-mixed-route-frontier']
+        portfolio_report=current_focused_receipt(mixed_portfolio['verification'],mixed_portfolio['theorems'])
+        self.assertIsNotNone(portfolio_report)
+        self.assertEqual(portfolio_report['replay']['tapes'],13*3*16)
+        self.assertEqual(portfolio_report['tradeoff']['direct/mixed'],[66,91,6006])
+        self.assertGreater(portfolio_report['replay']['strict_positive'],0)
+        scoped={cell['target']: cell['lean_scoped_route_components'] for cell in atlas['cells']
+                if cell['source']==numeric_frontier.plans.SOURCE and 'lean_scoped_route_components' in cell}
+        self.assertEqual(scoped,{
+            endpoint: [route_frontier['id'],numeric_cube['id'] if endpoint!='partition' else four['id'],
+                       mixed_portfolio['id'],'sat-mixed-radix-suffix']
+            for endpoint in numeric_frontier.plans.TAILS
+        })
+        deletion_scopes={(cell['source'],cell['target']) for cell in atlas['cells']
+                         if 'deletion-signed-numeric-frontier' in cell.get('lean_scoped_route_components',[])}
+        self.assertEqual(deletion_scopes,{
+            (source,endpoint)
+            for source in ('feedback-vertex-set','odd-cycle-transversal','directed-feedback-arc-set',
+                           'directed-feedback-vertex-set')
+            for endpoint in numeric_frontier.plans.TAILS
+        })
+        deletion_portfolio=components['deletion-signed-mixed-numeric-portfolio']
+        deletion_report=current_focused_receipt(deletion_portfolio['verification'],deletion_portfolio['theorems'])
+        self.assertIsNotNone(deletion_report)
+        self.assertEqual(deletion_report['replay']['tapes'],9*3*96)
+        self.assertGreater(deletion_report['replay']['lean_raw_pairs'],0)
+        self.assertEqual(deletion_scopes,{(cell['source'],cell['target']) for cell in atlas['cells']
+                         if deletion_portfolio['id'] in cell.get('lean_scoped_route_components',[])})
+        from np.research.mixed_radix import verify_lean as mixed_radix
+        mixed=components['sat-mixed-radix-suffix']
+        mixed_report=current_focused_receipt(mixed['verification'],mixed['theorems'])
+        self.assertIsNotNone(mixed_report)
+        consumers=mixed_radix.checked_consumers()
+        self.assertEqual(mixed_report['registered_consumers'],consumers)
+        self.assertEqual(mixed['registered_suffix_consumers'],[row['id'] for row in consumers])
+        self.assertEqual(len(consumers),141)
+        self.assertEqual(mixed_report['replay']['composed_prefix_profiles'],32)
+        self.assertGreater(mixed_report['replay']['strict_positive'],0)
+        mixed_cells={(cell['source'],cell['target']) for cell in atlas['cells']
+                     if mixed['id'] in cell.get('lean_scoped_route_components',[])}
+        self.assertEqual(mixed_cells,{(r['source'],r['target']) for r in consumers} |
+                         {('sat','subset-sum'),('3sat','subset-sum')})
+        walk_portfolio=components['long-walk-narrow-prefix-frontier']
+        walk_report=current_focused_receipt(walk_portfolio['verification'],walk_portfolio['theorems'])
+        self.assertIsNotNone(walk_report)
+        self.assertEqual(walk_report['replay']['target_inventories'],144)
+        self.assertGreater(walk_report['replay']['guarded_ties'],0)
+        self.assertGreater(walk_report['replay']['strict_dominance'],0)
+        walk_cells={(cell['source'],cell['target']) for cell in atlas['cells']
+                    if walk_portfolio['id'] in cell.get('lean_scoped_route_components',[])}
+        self.assertEqual(walk_cells,{('longest-path','3sat'),('longest-cycle','3sat')})
+        rank_components=('complete-walk-ranked-cnf','complete-walk-ranked-knapsack')
+        rank_cells={(cell['source'],cell['target']) for cell in atlas['cells']
+                    if set(rank_components) & set(cell.get('lean_scoped_route_components',()))}
+        self.assertEqual(rank_cells,{(s,t) for s in ('longest-path','longest-cycle')
+                                     for t in ('sat','3sat','knapsack')})
+        for key in rank_components:
+            c=components[key]
+            receipt=current_focused_receipt(c['verification'],c['theorems'])
+            self.assertIsNotNone(receipt)
+            self.assertEqual(receipt['replay']['threshold_profiles'],127)
+            self.assertEqual(receipt['replay']['competing_weight_tapes'],767)
+            self.assertFalse(c['full_primitive_optimality'] or c['full_route_optimality'])
+        factor=components['complete-walk-knapsack-factor-minimum']
+        counted=current_focused_receipt(factor['verification'],factor['theorems'])
+        self.assertIsNotNone(counted)
+        self.assertEqual(counted['payload_by_factor']['13'],35)
+        self.assertEqual(counted['tagged_count'],factor['strict_factor']*counted['exact_count'])
+        self.assertEqual({(cell['source'],cell['target']) for cell in atlas['cells']
+                          if factor['id'] in cell.get('lean_scoped_route_components',())},
+                         {('longest-path','knapsack'),('longest-cycle','knapsack')})
+        self.assertFalse(factor['full_primitive_optimality'] or factor['full_route_optimality'])
+        payload=components['complete-walk-knapsack-payload-minima']
+        packed=current_focused_receipt(payload['verification'],payload['theorems'])
+        self.assertIsNotNone(packed)
+        self.assertEqual(packed['one_bit_targets'],4060)
+        self.assertEqual(packed['complete_counted_target_inventories'],8)
+        self.assertEqual((packed['true_decision_payload_bits'],packed['exact_payload_bits'],
+                          packed['strict_payload_bits']),(2,27,29))
+        self.assertEqual({(cell['source'],cell['target']) for cell in atlas['cells']
+                          if payload['id'] in cell.get('lean_scoped_route_components',())},
+                         {('longest-path','knapsack'),('longest-cycle','knapsack')})
+        self.assertFalse(payload['full_primitive_optimality'] or payload['full_route_optimality'])
+        fifteen=components['ranked-fifteen-cnf-frontier']
+        binary=current_focused_receipt(fifteen['verification'],fifteen['theorems'])
+        self.assertIsNotNone(binary)
+        self.assertEqual(binary['pair_spectrum']['pairs'],27261)
+        self.assertEqual(binary['replay']['source_inventories'],24)
+        fifteen_cells={(cell['source'],cell['target']) for cell in atlas['cells']
+                       if fifteen['id'] in cell.get('lean_scoped_route_components',())}
+        self.assertEqual(fifteen_cells,{(s,t) for s in ('longest-path','longest-cycle',
+                         'undirected-hamiltonian-path','undirected-hamiltonian-cycle','tsp')
+                         for t in ('sat','3sat')})
+        self.assertFalse(fifteen['full_primitive_optimality'] or fifteen['full_route_optimality'])
+        from np.research.ranked_choices.verify_fifteen import CHOICE_IDS, WALK_IDS
+
+        choice_expected = {
+            'ranked-choice-fifteen-cnf': {(s,t) for s in CHOICE_IDS for t in ('sat','3sat')},
+            'ranked-choice-fifteen-ilp': {(s,'binary-ilp') for s in (*CHOICE_IDS,*WALK_IDS)},
+        }
+        choice_cells = set()
+        for key, expected in choice_expected.items():
+            component = components[key]
+            verified = current_focused_receipt(component['verification'],component['theorems'])
+            self.assertIsNotNone(verified)
+            self.assertEqual(verified['replay']['target_inventories'],84)
+            self.assertEqual(verified['replay']['large_tapes'],36)
+            covered = {(c['source'],c['target']) for c in atlas['cells']
+                       if key in c.get('lean_scoped_route_components',())}
+            self.assertEqual(covered, expected)
+            self.assertFalse(component['full_primitive_optimality'] or component['full_route_optimality'])
+            choice_cells.update(covered)
+        coloring = components['ranked-choice-fifteen-coloring']
+        self.assertIsNotNone(current_focused_receipt(coloring['verification'],coloring['theorems']))
+        self.assertFalse(coloring['full_primitive_optimality'] or coloring['full_route_optimality'])
+        color_cells = {(c['source'],c['target']) for c in atlas['cells']
+                       if coloring['id'] in c.get('lean_scoped_route_components',())}
+        self.assertEqual(color_cells, {(s,'3-coloring') for s in (*CHOICE_IDS,*WALK_IDS)})
+        subsets = components['ranked-choice-fifteen-subsets']
+        self.assertIsNotNone(current_focused_receipt(subsets['verification'],subsets['theorems']))
+        self.assertFalse(subsets['full_primitive_optimality'] or subsets['full_route_optimality'])
+        subset_targets = {(c['source'],c['target']) for c in atlas['cells']
+                          if subsets['id'] in c.get('lean_scoped_route_components',())}
+        self.assertEqual(subset_targets, {(s,t) for s in (*CHOICE_IDS,*WALK_IDS)
+                                           for t in ('independent-set','vertex-cover','clique')})
+        edge_frontier = components['ranked-choice-fifteen-subset-edge-frontier']
+        edge_replay = current_focused_receipt(edge_frontier['verification'],edge_frontier['theorems'])
+        self.assertIsNotNone(edge_replay)
+        self.assertEqual(edge_replay['replay']['labeled_graphs_through_six'],33868)
+        self.assertGreater(edge_replay['replay']['lean_pairs'],0)
+        self.assertEqual(edge_frontier['applicable_contracts'], ['exact','strict_division'])
+        self.assertFalse(edge_frontier['full_primitive_optimality'] or edge_frontier['full_route_optimality'])
+        edge_targets = {(c['source'],c['target']) for c in atlas['cells']
+                        if edge_frontier['id'] in c.get('lean_scoped_route_components',())}
+        self.assertEqual(edge_targets, {(s,t) for s in (*CHOICE_IDS,*WALK_IDS)
+                                         for t in ('independent-set','vertex-cover')})
+        clique_frontier = components['ranked-choice-fifteen-clique-edge-frontier']
+        self.assertIsNotNone(current_focused_receipt(clique_frontier['verification'],clique_frontier['theorems']))
+        self.assertEqual(clique_frontier['applicable_contracts'],['exact','strict_division'])
+        self.assertFalse(clique_frontier['full_primitive_optimality'] or clique_frontier['full_route_optimality'])
+        self.assertEqual({(c['source'],c['target']) for c in atlas['cells']
+                          if clique_frontier['id'] in c.get('lean_scoped_route_components',())},
+                         {(s,'clique') for s in (*CHOICE_IDS,*WALK_IDS)})
+        self.assertEqual(atlas['scoped_route_optimality_cells'],
+                         len(mixed_cells | deletion_scopes | walk_cells | rank_cells | fifteen_cells | choice_cells | color_cells |
+                             subset_targets | {(numeric_frontier.plans.SOURCE,q) for q in scoped}))
+        self.assertFalse(mixed['full_primitive_optimality'] or mixed['full_route_optimality'])
+        for component in (route_frontier,numeric_cube,four,mixed_portfolio,deletion_portfolio):
+            self.assertFalse(component['full_primitive_optimality'] or component['full_route_optimality'])
+        label_width=components['normalized-coloring-label-width']
+        label_width_report=current_focused_receipt(label_width['verification'],label_width['theorems'])
+        self.assertIsNotNone(label_width_report)
+        self.assertEqual(len(label_width['primitive_consumers']),4)
+        self.assertEqual(label_width_report['replay']['profiles'],104)
+        self.assertEqual(label_width['lower_bounds'],label_width['upper_bounds'])
+        self.assertFalse(label_width.get('semantic_verification') or label_width['full_primitive_optimality'])
+        normalized=components['normalized-coloring-cnf-exact']
+        normalized_report=current_focused_receipt(normalized['verification'],normalized['theorems'])
+        self.assertIsNotNone(normalized_report)
+        self.assertEqual(normalized['primitive_consumers'],label_width['primitive_consumers'])
+        self.assertEqual(normalized_report['replay'],dict(profiles=106,clauses=10656,pairs=802,positive=92,negative=14))
+        self.assertTrue(normalized['semantic_verification'])
+        self.assertFalse(normalized['full_primitive_optimality'] or normalized['full_route_optimality'])
+        from np.research.color_tables import raw_coloring_routes, verify_raw_coloring
+        raw=components['raw-coloring-cnf-exact']
+        minima=components['raw-coloring-edgeless-variable-minima']
+        raw_report=current_focused_receipt(verify_raw_coloring.RECEIPT,raw['theorems']+minima['theorems'])
+        self.assertIsNotNone(raw_report)
+        expected_raw=[r['id'] for r in raw_coloring_routes.selected(registry(),{'routes':routes})]
+        self.assertEqual(raw['exact_route_consumers'],expected_raw)
+        self.assertEqual((len(expected_raw),len(set(expected_raw)&annotated.keys())),(96,88))
+        self.assertEqual(raw_report['routes'],expected_raw)
+        self.assertEqual(raw_report['direct_variants'],list(raw_coloring_routes.STEPS))
+        self.assertEqual(raw_report['replay']['rank']['strict_profiles'],12)
+        self.assertEqual(raw_report['replay']['routes']['profiles'],272)
+        self.assertGreater(raw_report['replay']['rank']['smaller_than_registered'],0)
+        self.assertGreater(raw_report['replay']['direct']['size_only'],0)
+        for component in (raw,minima):
+            self.assertFalse(component['full_primitive_optimality'] or component['full_route_optimality'])
+        from np.research.native_hamiltonian_paths import path_verifier_routes, verify_path_verifier
+        paths=components['hamiltonian-path-verifier-exact']
+        comparisons=components['hamiltonian-path-verifier-comparisons']
+        path_report=current_focused_receipt(verify_path_verifier.RECEIPT,paths['theorems']+comparisons['theorems'])
+        self.assertIsNotNone(path_report)
+        path_routes=[r['id'] for r in path_verifier_routes.selected(registry(),{'routes':routes})]
+        self.assertEqual((len(path_routes),len(set(path_routes)&annotated.keys())),(126,114))
+        self.assertEqual(paths['exact_route_consumers'],path_routes)
+        self.assertEqual(path_report['routes'],path_routes)
+        self.assertEqual(path_report['direct_variants'],list(path_verifier_routes.STEPS))
+        self.assertEqual(path_report['replay']['direct']['profiles'],256)
+        self.assertEqual(path_report['replay']['direct']['smaller'],202)
+        self.assertEqual(path_report['replay']['division']['strict_positive'],12)
+        self.assertGreater(path_report['replay']['routes']['complete'],0)
+        for component in (paths,comparisons):
+            self.assertFalse(component['full_primitive_optimality'] or component['full_route_optimality'])
+        from np.research.long_walks import verify_walk_live, verify_walk_rejections
+        live=components['long-walk-cnf-live']
+        frontier=components['long-walk-cnf-row-frontier']
+        walk_report=current_focused_receipt(verify_walk_live.RECEIPT,live['theorems']+frontier['theorems'])
+        self.assertIsNotNone(walk_report)
+        self.assertEqual(walk_report['direct_variants'],[r['id'] for r in verify_walk_live.entries(registry())])
+        self.assertEqual(walk_report['replay']['live']['profiles'],939)
+        self.assertEqual(walk_report['replay']['live']['complete'],279)
+        self.assertEqual(walk_report['replay']['edgeless']['complete'],39)
+        walk_guards=current_focused_receipt(verify_walk_rejections.RECEIPT,verify_walk_rejections.DECLARATIONS)
+        self.assertIsNotNone(walk_guards)
+        self.assertEqual(walk_guards['replay'],dict(order=167,component=100,forest=81,primitive_profiles=1044))
+        for component in (live,frontier):
+            self.assertFalse(component.get('exact_route_consumers'))
+            self.assertFalse(component['full_primitive_optimality'] or component['full_route_optimality'])
+        from np.research.long_walks import registered_walk_routes, verify_registered_walk_routes
+        walk_routes=components['long-walk-cnf-registered']
+        walk_minima=components['long-walk-edgeless-cube-minima']
+        walk_dispatch=current_focused_receipt(verify_registered_walk_routes.RECEIPT,
+                                              walk_routes['theorems']+walk_minima['theorems'])
+        wanted_walk=[r['id'] for r in registered_walk_routes.selected(registry(),{'routes':routes})]
+        self.assertIsNotNone(walk_dispatch)
+        self.assertEqual((len(wanted_walk),len(set(wanted_walk)&annotated.keys())),(94,86))
+        self.assertEqual(walk_routes['exact_route_consumers'],wanted_walk)
+        self.assertEqual(walk_dispatch['routes'],wanted_walk)
+        self.assertEqual(walk_dispatch['replay']['partitions'],76)
+        self.assertEqual(walk_dispatch['replay']['direct']['profiles'],1368)
+        self.assertEqual(walk_dispatch['replay']['tagged'],dict(profiles=7,pairs=254))
+        for branch in ('order','singleton','component','forest','rank','live'):
+            self.assertGreater(walk_dispatch['replay']['direct'][branch],0)
+        from np.research.graph_deletion import verify_cover_to_directed
+        gd01=components['cover-to-directed-deletion']
+        gd01_report=current_focused_receipt(verify_cover_to_directed.RECEIPT,gd01['theorems'])
+        wanted_gd01=[r['id'] for r in verify_cover_to_directed.selected({'routes':routes})]
+        self.assertIsNotNone(gd01_report)
+        self.assertEqual(len(wanted_gd01),3)
+        self.assertEqual(gd01['exact_route_consumers'],wanted_gd01)
+        self.assertEqual(gd01_report['routes'],wanted_gd01)
+        self.assertGreater(gd01_report['replay']['routes']['positive'],0)
+        for component in (walk_routes,walk_minima,gd01):
+            self.assertFalse(component['full_primitive_optimality'] or component['full_route_optimality'])
+        from np.families.boolean import TripleFormula
+        from np.families.set_matching import matching_oracle
+        free=build_reduction('SM10-1-in-3sat',TripleFormula(1,(),'1-in-3sat'))
+        self.assertEqual(free.target.triples,((0,0,0),(1,1,1),(0,1,1),(1,0,0)))
+        self.assertEqual(set(matching_oracle(free.target)),{free.encode((False,)),free.encode((True,))})
+        from np.research.set_matching.registered_sm10 import STEPS as sm10_steps, selected as sm10_routes
+        sm10=components['exact-one-matching-witnesses']
+        sm10_report=json.loads((ROOT/sm10['verification']).read_bytes())
+        wanted_sm10=[r['id'] for r in sm10_routes(registry(),{'routes':routes})]
+        self.assertTrue(sm10_report['successful'])
+        self.assertEqual(sm10['primitive_consumers'],list(sm10_steps))
+        self.assertEqual(sm10['exact_route_consumers'],wanted_sm10)
+        self.assertEqual(sm10_report['routes'],wanted_sm10)
+        self.assertEqual(len(wanted_sm10),111)
+        self.assertEqual(len(set(wanted_sm10) & annotated.keys()),105)
+        self.assertEqual(sm10_report['replay']['direct']['profiles'],89)
+        self.assertEqual(sm10_report['replay']['independent_targets']['profiles'],63)
+        self.assertTrue(set(sm10['theorems']) <= sm10_report['audited_declarations'].keys())
+        self.assertFalse(sm10['full_primitive_optimality'] or sm10['full_route_optimality'])
+        from np.research.circuits import registered_sat_circuit, registered_circuit_cnf
+        circuit_audits = (
+            (registered_sat_circuit,'sat-circuit-witnesses','sat-circuit-inversion-minimum',36,34,190),
+            (registered_circuit_cnf,'circuit-cnf-witnesses','circuit-cnf-reachable-gate-minimum',31,29,60),
+        )
+        for recipe, exact_id, bound_id, total, ranked, direct in circuit_audits:
+            exact = components[exact_id]
+            bound = components[bound_id]
+            circuit_receipt = json.loads((ROOT/exact['verification']).read_bytes())
+            expected = [r['id'] for r in recipe.selected(registry(),{'routes':routes})]
+            self.assertTrue(circuit_receipt['successful'])
+            self.assertEqual(exact['primitive_consumers'],list(recipe.STEPS))
+            self.assertEqual(exact['exact_route_consumers'],expected)
+            self.assertEqual(circuit_receipt['routes'],expected)
+            self.assertEqual((len(expected),len(set(expected) & annotated.keys())),(total,ranked))
+            self.assertEqual(circuit_receipt['replay']['direct']['profiles'],direct)
+            for component in (exact,bound):
+                self.assertTrue(set(component['theorems']) <= circuit_receipt['audited_declarations'].keys())
+                self.assertFalse(component['full_primitive_optimality'] or component['full_route_optimality'])
+        circuit = components['circuit-cnf-witnesses']
+        counted_circuit = [r['id'] for r in registered_circuit_cnf.selected(registry(),{'routes':routes},counted=True)]
+        self.assertEqual(circuit['uniform_count_route_consumers'],counted_circuit)
+        self.assertEqual(circuit['strict_factor'],2)
+        self.assertEqual(len(counted_circuit),2)
+        self.assertTrue(set(counted_circuit) <= grid_uniform.keys())
+        circuit_receipt = json.loads((ROOT/circuit['verification']).read_bytes())
+        self.assertEqual(circuit_receipt['counted_routes'],counted_circuit)
+        self.assertGreater(circuit_receipt['replay']['factor_two']['forward_pairs'],0)
+        for component_id in ('circuit-and-layout-frontier','circuit-helper-free-or-minimum'):
+            bound = components[component_id]
+            gate_receipt = json.loads((ROOT/bound['verification']).read_bytes())
+            self.assertTrue(gate_receipt['successful'])
+            self.assertEqual(gate_receipt['target_inventories'],32)
+            self.assertTrue(set(bound['theorems']) <= gate_receipt['audited_declarations'].keys())
+            self.assertFalse(bound['full_primitive_optimality'] or bound['full_route_optimality'])
+        domination=components['domination-registered-exact-routes']
+        domination_receipt=json.loads((ROOT/domination['verification']).read_text(encoding='utf-8'))
+        self.assertEqual(set(domination['primitive_consumers']),
+                         {'K25-dom-sat','K25-dom-3sat','K25-dom-cover'})
+        self.assertEqual(domination['exact_route_consumers'],domination_receipt['routes'])
+        self.assertEqual(len(domination['exact_route_consumers']),63)
+        self.assertTrue(set(domination_receipt['routes']) <= annotated.keys())
+        self.assertTrue(set(domination['theorems']) <= domination_receipt['audited_declarations'].keys())
+        self.assertIn('domination-private-block-minimum',primitives['K25-dom-sat']['lean_scoped_components'])
+        self.assertIn('domination-positive-coverage-minimum',primitives['K25-dom-cover']['lean_scoped_components'])
+        self.assertFalse(components['domination-private-block-minimum']['full_primitive_optimality'])
+        fixed_path=next(c for c in evidence['components'] if c['id']=='fixed-hamiltonian-path-cycle')
+        self.assertEqual(set(fixed_path['exact_route_consumers']),
+                         {route['id'] for route in routes if 'K25-st-dhc' in route['steps']})
+        self.assertIn(fixed_path['id'],primitives['K25-st-dhc']['lean_scoped_components'])
+        self.assertFalse(fixed_path['full_primitive_optimality'] or fixed_path['full_route_optimality'])
+        native_paths=next(c for c in evidence['components'] if c['id']=='native-hamiltonian-paths')
+        self.assertIn(native_paths['id'],primitives['LW01-longest-path']['lean_scoped_components'])
+        for identifier in ('RB01-dhp','RB01-uhp'):
+            self.assertIn(native_paths['id'],primitives[identifier]['lean_scoped_components'])
+        self.assertEqual(len(native_paths['exact_route_consumers']),6)
+        self.assertEqual(native_paths['verified_branches']['empty_undirected_path'],[1,0,1])
         self.assertIn('exact-cover-private-agreement',primitives['X01']['lean_scoped_components'])
         self.assertIn('exact-cover-separated-ilp-columns',primitives['X03']['lean_scoped_components'])
         self.assertIn('exact-cover-one-hot-cnf-columns',primitives['X02-sat']['lean_scoped_components'])
         for identifier in ('RB01-dhp','RB01-uhp'):
-            self.assertIn('hamiltonian-path-fixed-attachments',primitives[identifier]['lean_scoped_components'])
+            self.assertIn('hamiltonian-path-detected-attachments',primitives[identifier]['lean_scoped_components'])
+            self.assertNotIn('hamiltonian-path-fixed-attachments',primitives[identifier]['lean_scoped_components'])
         self.assertIn('sat-three-decision-prefix',primitives['R02D']['lean_scoped_components'])
         payload=next(c for c in evidence['components'] if c['id']=='free-three-partition-payload-minima')
         self.assertEqual(payload['lower_bounds'],payload['upper_bounds'])
@@ -894,11 +1955,411 @@ class FormalArtifactTests(unittest.TestCase):
             self.assertEqual(component['evidence'],'kernel_checked_component')
             self.assertFalse(component['full_primitive_optimality'])
             self.assertFalse(component['full_route_optimality'])
-            self.assertEqual(component['strict_division_helper_minimum_proved'],component['id'] in
+            self.assertEqual(component.get('strict_division_helper_minimum_proved',False),component['id'] in
                 {'or4-projection-helpers','or4-independent-compiler-layout',
                  'full-adder-three-contract-frontier','half-adder-three-contract-frontier',
                  'retained-parity-minimum-variable-frontier','all-helper-projected-ilp-row-minimum',
                  'projected-ilp-complete-field-pareto'})
+
+    def test_clique_numeric_route_frontier_retains_width_item_tradeoffs(self):
+        from np.families.partitions import CliquePartition
+        from np.graphs import Graph
+        from np.lab import oracle_models
+        from np.research.clique_partitions.numeric_frontier import route_frontier, size_vector
+
+        source = CliquePartition(Graph(5, ((0, 1),), False), 2)
+        self.assertEqual(list(oracle_models(source)), [])
+        for endpoint, expected in {
+            'subset-sum': {(102, 134, 134, 13802), (98, 135, 135, 13365)},
+            'knapsack': {(102, 134, 134, 134, 134, 27604), (98, 135, 135, 135, 135, 26730)},
+            'partition': {(103, 134, 13802), (99, 135, 13365)},
+        }.items():
+            with self.subTest(endpoint=endpoint):
+                front = route_frontier(source, endpoint)
+                self.assertEqual(set(front), {'direct','compact','compactThree','directChain','compactChain'})
+                self.assertEqual({size_vector(endpoint, r.target) for r in front.values()}, expected)
+
+    def test_mixed_radix_route_size_and_orientation_contracts(self):
+        from itertools import product
+
+        from np.model import CNF
+        from np.reductions import count_factor, decode_with_tag, encode_with_tag, recover_count
+        from np.research.mixed_radix.numeric_routes import build, route_frontier, vector
+
+        source = CNF(2, ((1,), (-1, 2)))
+        for endpoint, expected in {
+            'subset-sum': (5, 5, 6, 31),
+            'knapsack': (5, 5, 5, 6, 6, 62),
+            'partition': (6, 5, 30),
+            'oriented-partition': (6, 5, 30),
+        }.items():
+            with self.subTest(endpoint=endpoint):
+                front = route_frontier(source, endpoint, source_id='3sat')
+                self.assertEqual(list(front), ['mixed'])
+                chosen = front['mixed']
+                self.assertEqual(vector(endpoint, chosen.target), expected)
+                masks = set(product((False, True), repeat=expected[0]))
+                models = {word for word in masks if chosen.target.accepts(word)}
+                factor = 2 if endpoint == 'oriented-partition' else 1
+                self.assertEqual(count_factor(chosen), factor)
+                self.assertEqual(recover_count(chosen, len(models)), 1)
+                for tag in range(factor):
+                    image = encode_with_tag(chosen, (True, True), tag)
+                    self.assertIn(image, models)
+                    self.assertEqual(decode_with_tag(chosen, image), ((True, True), tag))
+        empty = build(CNF(0, ()), 'oriented-partition')
+        false = build(CNF(0, ((),)), 'oriented-partition')
+        self.assertEqual(count_factor(empty), 1)
+        self.assertTrue(empty.target.accepts(()))
+        self.assertEqual(count_factor(false), 2)
+        self.assertFalse(any(false.target.accepts((bit,)) for bit in (False, True)))
+
+    def test_clique_mixed_portfolio_changes_the_winning_prefix(self):
+        from np.families.partitions import CliquePartition
+        from np.graphs import Graph
+        from np.lab import oracle_models
+        from np.reductions import count_factor, decode_with_tag, encode_with_tag
+        from np.research.clique_partitions.mixed_numeric_portfolio import positional_frontier, positional_plans, route_frontier
+        from np.research.clique_partitions.verify_mixed_numeric import tradeoff
+        from np.research.mixed_radix.numeric_routes import vector
+
+        source = tradeoff()
+        plans = positional_plans(source, 'partition')
+        self.assertEqual(len(plans), 16)
+        expected = {
+            ('direct', 'uniform'): (124, 163, 20212),
+            ('compactThree', 'uniform'): (123, 169, 20787),
+            ('direct', 'mixed'): (66, 91, 6006),
+            ('compactThree', 'mixed'): (89, 123, 10947),
+        }
+        for key, size in expected.items():
+            self.assertEqual(vector('partition', plans[key].target), size)
+        full = positional_frontier(source, 'partition')
+        smaller = positional_frontier(source, 'partition', mixed_only=True)
+        self.assertEqual(tuple(full), (('direct', 'mixed'), ('compact', 'mixed')))
+        self.assertEqual(tuple(smaller), tuple(full))
+        raw = positional_frontier(source, 'oriented-partition', divisor=2)
+        self.assertEqual(tuple(raw), tuple(full))
+        self.assertEqual(positional_plans(source, 'oriented-partition', divisor=1), {})
+        witnesses = tuple(oracle_models(source))
+        self.assertEqual(len(witnesses), 6)
+        for key, r in full.items():
+            self.assertEqual(count_factor(r), 1)
+            self.assertEqual(count_factor(raw[key]), 2)
+            for w in witnesses:
+                self.assertEqual(r.decode(r.encode(w)), w)
+                self.assertEqual({decode_with_tag(raw[key], encode_with_tag(raw[key], w, tag)) for tag in (0, 1)},
+                                 {(w, 0), (w, 1)})
+        empty = CliquePartition(Graph(0, (), False), 0)
+        self.assertEqual(positional_plans(empty, 'oriented-partition', divisor=2), {})
+        self.assertTrue(positional_frontier(empty, 'oriented-partition', divisor=1))
+        cube = CliquePartition(Graph(3, ((0, 1), (0, 2), (1, 2)), False), 2)
+        self.assertEqual(list(route_frontier(cube, 'subset-sum')), [('cube', 'exact')])
+
+    def test_one_hot_guards_make_short_walk_prefix_parsimonious(self):
+        from np.families.walks import LongestWalk
+        from np.lab import models
+        from np.model import CNF
+        from np.reductions import cnf_to_3cnf, count_factor, recover_count
+        from np.research.long_walks.narrow_frontier import factor_two, frontier, plans, size
+        from np.research.long_walks.verify_narrow_frontier import chain
+        from np.research.mixed_radix.guarded_prefix import build
+
+        free = CNF(4, ((1, 2, 3, 4),))
+        with self.assertRaises(ValueError):
+            build(free)
+        self.assertEqual(len(tuple(models(free))), 15)
+        self.assertEqual(len(tuple(models(cnf_to_3cnf(free, parsimonious=False).target))), 24)
+        for n, expected, kept in (
+            (4, ((20,80,168,3), (20,80,168,3), (20,88,184,3)), ('compact','guarded')),
+            (5, ((35,168,351,3), (35,173,361,3), (35,193,401,3)), ('compact',)),
+        ):
+            with self.subTest(order=n):
+                p = LongestWalk(chain(n, False), n)
+                routes = plans(p)
+                vectors = {name: size(r) for name, r in routes.items()}
+                self.assertEqual(tuple(vectors.values()), expected)
+                self.assertEqual(frontier(vectors), kept)
+                for r in routes.values():
+                    target = set(models(r.target))
+                    self.assertEqual(target, {r.encode(tuple(range(n)))})
+                    self.assertEqual(count_factor(r), 1)
+                    doubled = factor_two(r)
+                    self.assertEqual(count_factor(doubled), 2)
+                    actual = len(tuple(models(doubled.target)))
+                    self.assertEqual(actual, 2)
+                    self.assertEqual(recover_count(doubled, actual), 1)
+
+    def test_complete_walk_rank_targets_are_exact_and_use_minimal_rank_fields(self):
+        from np.families.walks import LongestWalk
+        from np.lab import models
+        from np.reductions import count_factor, decode_with_tag, encode_with_tag, recover_count
+        from np.research.long_walks import complete_rank as sat, rank_knapsack as knapsack
+        from np.research.long_walks.verify_complete_rank import canonical_words, graph
+
+        p = LongestWalk(graph(5), 5)
+        words = tuple(canonical_words(p))
+        self.assertEqual(sat.count(p), 60)
+        self.assertEqual(sat.cnf_vector(sat.count(p), width_three=True), (7,4,10,3))
+        self.assertEqual(sat.build(p).target.clauses, ((-6,-5,-4,-3),))
+        self.assertEqual(knapsack.threshold_weights(6,59), ((0,0,1,1,1,1),3))
+        for build in (sat.build, lambda source, **kw: sat.build(source, width_three=True, **kw), knapsack.build):
+            exact = build(p)
+            two = build(p, contract='strict_division')
+            self.assertEqual(count_factor(exact), 1)
+            self.assertEqual(count_factor(two), 2)
+            self.assertEqual({exact.encode(w) for w in words}, set(models(exact.target)))
+            tagged = set(models(two.target))
+            self.assertEqual(len(tagged), 120)
+            self.assertEqual(recover_count(two, len(tagged)), 60)
+            self.assertEqual({decode_with_tag(two,w) for w in tagged}, {(w,t) for w in words for t in (0,1)})
+            self.assertEqual({encode_with_tag(two,w,t) for w in words for t in (0,1)},tagged)
+        triangle = LongestWalk(graph(3), -4, 'longest-cycle')
+        self.assertTrue(sat.applies(triangle))
+        self.assertEqual(sat.count(triangle), 1)
+        self.assertFalse(sat.applies(LongestWalk(graph(5), 4)))
+
+    def test_complete_walk_payload_layouts_and_count_recovery(self):
+        from np.families.walks import LongestWalk
+        from np.lab import oracle_models
+        from np.reductions import decode_with_tag, encode_with_tag, recover_count
+        from np.research.long_walks import knapsack_payload
+        from np.research.long_walks.verify_complete_rank import graph
+
+        p = LongestWalk(graph(7), 7)
+        witness = tuple(range(7))
+        for layout, sizes in (('payload', (27,29)), ('one_bit', (28,30))):
+            exact = knapsack_payload.build(p, layout=layout)
+            tagged = knapsack_payload.build(p, layout=layout, contract='strict_division')
+            self.assertEqual(exact.target.parameters['integer_payload_bits'], sizes[0])
+            self.assertEqual(tagged.target.parameters['integer_payload_bits'], sizes[1])
+            self.assertEqual(sum(1 for _ in oracle_models(exact.target)), 2520)
+            raw = sum(1 for _ in oracle_models(tagged.target))
+            self.assertEqual(raw, 5040)
+            self.assertEqual(recover_count(tagged, raw), 2520)
+            self.assertEqual(exact.decode(exact.encode(witness)), witness)
+            for tag in (0,1):
+                self.assertEqual(decode_with_tag(tagged, encode_with_tag(tagged, witness, tag)), (witness,tag))
+        decision = knapsack_payload.build(p, contract='decision')
+        self.assertEqual(decision.target.parameters['integer_payload_bits'], 2)
+        self.assertTrue(p.accepts(decision.decode(())))
+        for unsupported in (LongestWalk(graph(6),6), LongestWalk(graph(7),6)):
+            with self.assertRaises(ValueError):
+                knapsack_payload.build(unsupported)
+        with self.assertRaises(ValueError):
+            knapsack_payload.build(p, layout='unknown')
+
+    def test_ranked_fifteen_guarded_source_frontiers(self):
+        from dataclasses import replace
+        from np.families.walks import LongestWalk
+        from np.lab import oracle_models
+        from np.reductions import decode_with_tag, encode_with_tag, recover_count
+        from np.research.long_walks import ranked_fifteen
+        from np.research.long_walks.verify_fifteen_frontier import fixtures, graph, tour, vector
+
+        for label, p, source_id in fixtures():
+            with self.subTest(source=label):
+                w = tuple(range(5 if label in ('path','walkPath') else 6))
+                for narrow, sizes in ((False, [6,1,4,4]), (True, [7,3,6,2])):
+                    r = ranked_fifteen.build(p, width_three=narrow)
+                    tagged = ranked_fifteen.build(p, width_three=narrow, contract='strict_division')
+                    self.assertEqual(r.source_id, source_id)
+                    self.assertEqual(vector(r.target), sizes)
+                    self.assertEqual(r.decode(r.encode(w)), w)
+                    self.assertEqual(sum(1 for _ in oracle_models(r.target)), 60)
+                    count = sum(1 for _ in oracle_models(tagged.target))
+                    self.assertEqual(count, 120)
+                    self.assertEqual(recover_count(tagged, count), 60)
+                    self.assertEqual(decode_with_tag(tagged, encode_with_tag(tagged,w,1)), (w,1))
+        target, encode, decode = ranked_fifteen.codec(128, tagged=True)
+        rank = (15 << 128)-1
+        self.assertEqual(vector(target), [134,3,6,2])
+        self.assertEqual(decode(encode(rank,1)), (rank,1))
+        for unsupported in (LongestWalk(graph(5),4), LongestWalk(graph(6),6), replace(tour(),budget=17)):
+            with self.assertRaises(ValueError):
+                ranked_fifteen.build(unsupported)
+
+    def test_ranked_choice_fifteen_cnf_and_ilp_targets(self):
+        from np.lab import oracle_models
+        from np.reductions import decode_with_tag, encode_with_tag, recover_count
+        from np.research.ranked_choices import fifteen
+        from np.research.ranked_choices.verify_fifteen import (
+            DESTINATIONS, choice_fixtures, cover, expected_vector, refusals, vector,
+        )
+
+        for p, _, exponent, full in choice_fixtures():
+            if not full or exponent != 2:
+                continue
+            source_id, plan, negate = fifteen.analyze(p)
+            mask = plan.unrank(59)
+            witness = tuple(not bit for bit in mask) if negate else mask
+            self.assertTrue(p.accepts(witness))
+            for destination in DESTINATIONS:
+                exact = fifteen.build(p, destination=destination)
+                strict = fifteen.build(p, destination=destination, contract='strict_division')
+                self.assertEqual(exact.source_id, source_id)
+                self.assertEqual(vector(exact.target), expected_vector(destination,2,1))
+                self.assertEqual(vector(strict.target), expected_vector(destination,2,2))
+                self.assertEqual(exact.decode(exact.encode(witness)), witness)
+                self.assertEqual(decode_with_tag(strict, encode_with_tag(strict,witness,1)), (witness,1))
+                self.assertEqual(sum(1 for _ in oracle_models(exact.target)), 60)
+                raw = sum(1 for _ in oracle_models(strict.target))
+                self.assertEqual(raw, 120)
+                self.assertEqual(recover_count(strict,raw), 60)
+        p = cover(128)
+        _, plan, _ = fifteen.analyze(p)
+        w = plan.unrank(plan.count-1)
+        r = fifteen.build(p,destination='binary-ilp',contract='strict_division')
+        self.assertEqual(vector(r.target),(133,1,4,1,1,134))
+        self.assertEqual(decode_with_tag(r, encode_with_tag(r,w,1)), (w,1))
+        for p, _, _, _ in refusals():
+            with self.assertRaises(ValueError):
+                fifteen.build(p)
+
+    def test_ranked_choice_fifteen_numeric_targets(self):
+        from np.optimality.proof_reuse import current_focused_receipt
+        from np.reductions import count_factor, recover_count
+        from np.research.ranked_choices import fifteen_numeric, verify_numeric as audit
+        from np.research.ranked_choices.verify_fifteen import cover
+
+        report = current_focused_receipt(audit.RECEIPT, audit.DECLARATIONS)
+        self.assertIsNotNone(report)
+        self.assertEqual(report['replay'], dict(lean_pairs=7614, target_inventories=108, large_tapes=36))
+        atlas = json.loads((ROOT/'optimality_atlas.json').read_text(encoding='utf-8'))
+        cells = {(c['source'],c['target']) for c in atlas['cells']
+                 if 'ranked-choice-fifteen-numeric' in c.get('lean_scoped_route_components',())}
+        self.assertEqual(cells, {(s,t) for s in (*audit.CHOICE_IDS,*audit.WALK_IDS)
+                                 for t in audit.DESTINATIONS})
+        source = cover(0)
+        for destination, layout in audit.LAYOUTS:
+            exact = fifteen_numeric.build(source, destination=destination, layout=layout)
+            strict = fifteen_numeric.build(source, destination=destination, layout=layout,
+                                           contract='strict_division')
+            self.assertEqual(count_factor(exact), 1)
+            self.assertEqual(count_factor(strict), 2)
+            self.assertEqual(len(audit.inventory(exact.target)), 15)
+            self.assertEqual(len(audit.inventory(strict.target)), 30)
+            self.assertEqual(recover_count(strict, 30), 15)
+            self.assertGreater(strict.target.parameters['n'], exact.target.parameters['n'])
+            for reduction in (exact, strict):
+                with self.assertRaises(ValueError):
+                    reduction.decode((False,) * reduction.target.parameters['n'])
+
+    def test_ranked_choice_fifteen_coloring_targets(self):
+        from np.optimality.proof_reuse import current_focused_receipt
+        from np.reductions import count_factor, recover_count
+        from np.research.ranked_choices import fifteen_coloring, verify_color_orbits, verify_coloring as audit
+        from np.research.ranked_choices.verify_fifteen import cover
+
+        report = current_focused_receipt(audit.RECEIPT, audit.DECLARATIONS)
+        self.assertIsNotNone(report)
+        orbits = current_focused_receipt(verify_color_orbits.RECEIPT, verify_color_orbits.DECLARATIONS)
+        self.assertIsNotNone(orbits)
+        self.assertEqual(orbits['replay'], dict(edge_profiles=73, edgeless_profiles=7,
+                                              normalized_witnesses=521, labeled_roundtrips=2010))
+        self.assertEqual(report['replay'], dict(lean_pairs=6540, target_inventories=66, large_tapes=20,
+                                                python_large_tapes=4, impossible_exact_profiles=6))
+        with self.assertRaises(ValueError):
+            fifteen_coloring.build(cover(0))
+        for b in (0,1):
+            p = cover(b)
+            for norm in (False, True):
+                strict = fifteen_coloring.build(p, normalized=norm, contract='strict_division')
+                f = 2 if not norm and b == 0 else 3
+                self.assertEqual(count_factor(strict), f)
+                self.assertEqual(len(audit.inventory(strict.target)), f*(15<<b))
+                self.assertEqual(recover_count(strict,f*(15<<b)), 15<<b)
+                if b or norm:
+                    exact = fifteen_coloring.build(p, normalized=norm)
+                    self.assertEqual(len(audit.inventory(exact.target)), 15<<b)
+                    self.assertEqual(len(strict.target.graph.edges), len(exact.target.graph.edges))
+
+    def test_ranked_choice_fifteen_subset_targets(self):
+        from np.optimality.proof_reuse import current_focused_receipt
+        from np.reductions import count_factor, recover_count
+        from np.research.ranked_choices import (
+            fifteen_clique_frontier, fifteen_subset, fifteen_subset_frontier as frontier,
+            verify_clique_frontier, verify_subset_frontier, verify_subsets as audit,
+        )
+        from np.research.ranked_choices.verify_fifteen import cover
+
+        report = current_focused_receipt(audit.RECEIPT, audit.DECLARATIONS)
+        self.assertIsNotNone(report)
+        self.assertEqual(report['replay'], dict(lean_pairs=16740, target_inventories=228,
+                                                lean_large_tapes=0, python_large_tapes=72, sparse_cases=747))
+        for b, exact_n, strict_n in ((0,4,6),(1,6,7),(2,7,7),(3,7,9)):
+            p = cover(b)
+            for kind in audit.DESTINATIONS:
+                exact = fifteen_subset.build(p,kind=kind)
+                strict = fifteen_subset.build(p,kind=kind,contract='strict_division')
+                self.assertEqual(exact.target.graph.nvertices,exact_n)
+                self.assertEqual(strict.target.graph.nvertices,strict_n)
+                self.assertEqual(count_factor(exact),1)
+                self.assertEqual(count_factor(strict),2)
+                self.assertEqual(len(audit.inventory(exact.target)),15<<b)
+                self.assertEqual(len(audit.inventory(strict.target)),30<<b)
+                self.assertEqual(recover_count(strict,30<<b),15<<b)
+
+        frontier_report = current_focused_receipt(verify_subset_frontier.RECEIPT, verify_subset_frontier.DECLARATIONS)
+        self.assertIsNotNone(frontier_report)
+        self.assertEqual(verify_subset_frontier.exhaustive_small(),33868)
+        for kind in verify_subset_frontier.DESTINATIONS:
+            self.assertEqual(frontier.build(cover(2),kind=kind,max_vertices=6),())
+            exact = frontier.build(cover(2),kind=kind,max_vertices=59)
+            strict = frontier.build(cover(3),kind=kind,max_vertices=23,contract='strict_division')
+            self.assertEqual([(r.target.graph.nvertices,len(r.target.graph.edges),count_factor(r)) for r in exact],
+                             [(7,3,1),(17,2,1),(59,0,1)])
+            self.assertEqual([(r.target.graph.nvertices,len(r.target.graph.edges),count_factor(r)) for r in strict],
+                             [(9,3,2),(15,1,131),(23,0,69888)])
+            for r in (*exact,*strict):
+                q = 60 if r.counting == 'bijective' else 120
+                self.assertEqual(recover_count(r,verify_subset_frontier.shape_count(r.target)),q)
+        with self.assertRaises(ValueError):
+            frontier.build(cover(2),kind='clique',max_vertices=59)
+        clique_report = current_focused_receipt(verify_clique_frontier.RECEIPT,verify_clique_frontier.DECLARATIONS)
+        self.assertIsNotNone(clique_report)
+        self.assertEqual(clique_report['replay']['labeled_graphs_through_six'],33868)
+        self.assertEqual(clique_report['replay']['named_optimal_targets'],69)
+        self.assertEqual(clique_report['replay']['capacity_profiles'],len(verify_clique_frontier.CAPACITY_PROFILES))
+        self.assertEqual(verify_clique_frontier.check_no_search(),9)
+        self.assertEqual(clique_report['replay']['sixty_budget_profiles'],2440)
+        self.assertEqual(verify_clique_frontier.check_sixty_budgets(),2440)
+        exact = fifteen_clique_frontier.build(cover(0),max_vertices=14,max_edges=6)
+        self.assertEqual([[r.target.graph.nvertices,len(r.target.graph.edges)] for r in exact],
+                         [[4,6],[7,5],[9,4],[10,3],[12,2],[13,1],[14,0]])
+        for r in exact:
+            self.assertEqual(recover_count(r,len(set(verify_clique_frontier._oracle(r.target)))),15)
+        strict = fifteen_clique_frontier.build(cover(0),max_vertices=6,max_edges=15,contract='strict_division')
+        self.assertEqual([(r.target.graph.nvertices,len(r.target.graph.edges),count_factor(r)) for r in strict],
+                         [(6,12,2)])
+        strict = fifteen_clique_frontier.build(cover(0),max_vertices=29,max_edges=12,contract='strict_division')
+        self.assertEqual(tuple((r.target.graph.nvertices,len(r.target.graph.edges)) for r in strict),
+                         verify_clique_frontier.STRICT_FIFTEEN)
+        for r in strict:
+            self.assertEqual(count_factor(r),2)
+            self.assertEqual(len(set(verify_clique_frontier._oracle(r.target))),30)
+
+    def test_longest_cycle_large_layouts_accept_the_triangle_witness(self):
+        from np.families.walks import LongestWalk
+        from np.graphs import Graph
+        from np.lab import oracle_models
+        from np.reductions import count_factor
+        from np.registry import registry
+        from np.research.clique_partitions.verify_partition_cnf import image
+        from np.research.long_walks import registered_walk_routes
+        from np.routing import build_route, route_registry
+
+        p = LongestWalk(Graph(3,((0,1),(0,2),(1,2)),False),3,'longest-cycle')
+        source = set(oracle_models(p))
+        self.assertEqual(source,{(0,1,2)})
+        routes = [r for r in registered_walk_routes.selected(registry(),route_registry())
+                  if r['source']==p.kind and registered_walk_routes.base.large_layout(r)]
+        self.assertEqual(len(routes),7)
+        for row in routes:
+            with self.subTest(route=row['id']):
+                built = build_route(row['id'],p)
+                self.assertEqual(count_factor(built),1)
+                self.assertEqual(len(image(built,source)),1)
 
     def test_composition_evidence_covers_empty_blocks_zero_domains_and_shared_phase(self):
         report=json.loads((ROOT/'formal/verification.json').read_text(encoding='utf-8'))

@@ -30,6 +30,8 @@ def manifest():
             normalized=entry.get('options',{}).get('normalized',True)
             components += ['boolean/or/nae/h1/anchored-exact.json' if normalized
                            else 'boolean/or/nae/h1/raw-uniform-2.json']
+            terminal = 'anchored-exact' if normalized else 'raw-uniform-two'
+            components += [f'nae_terminal/{terminal}.json']
         if entry['function']=='circuit_to_cnf':
             components += ['and_gate.json','or_gate.json','xor_gate.json']
         primitives.append(dict(id=entry['id'], source=entry['source'], target=entry['target'],
@@ -38,27 +40,54 @@ def manifest():
                                lean_scoped_components=proofs_by_primitive.get(entry['id'], []),
                                component_scope='Local Boolean interface kernels only; neither whole reduction nor Hamiltonian graph size is certified by these components. Shared NAE reference phase contributes one global factor, not one per gate.' if components else None))
     routes_by_cell = defaultdict(list)
+    uniform_by_cell = defaultdict(list)
+    conditional_by_cell = defaultdict(list)
+    scopes_by_cell = defaultdict(list)
     exact_ids = {route for group in ('numeric_route_semantics', 'graph_route_semantics', 'csp_route_semantics',
                                     'subset_route_semantics', 'subset_destination_route_semantics','exact_cover_route_semantics',
                                     'graph_map_route_semantics')
                  for route in formal.get(group, {}).get('exact_routes', [])}
-    if exact_ids:
+    exact_ids.update(
+        route for component in formal['components'] if component['evidence'] == 'kernel_checked_component'
+        for route in component.get('exact_route_consumers', [])
+    )
+    uniform_ids = {route for component in formal['components'] if component['evidence'] == 'kernel_checked_component'
+                   for route in component.get('uniform_count_route_consumers', [])}
+    if exact_ids or uniform_ids:
         for route in route_registry()['routes']:
             if route['id'] in exact_ids:
                 routes_by_cell[route['source'], route['target']].append(route['id'])
+            if route['id'] in uniform_ids:
+                uniform_by_cell[route['source'], route['target']].append(route['id'])
+    for component in formal['components']:
+        if component['evidence'] == 'kernel_checked_component':
+            for route in component.get('conditional_count_routes', []):
+                conditional_by_cell[route['source'], route['target']].append(route['id'])
+            for scope in component.get('scoped_route_cells', []):
+                scopes_by_cell[scope['source'], scope['target']].append(component['id'])
     cells = [dict(source=source, target=target,
                   decision_global_optimality='not_proven',
                   exact_global_optimality='not_proven',
                   uniform_division_global_optimality='not_proven')
              for source in selected for target in selected]
     for cell in cells:
-        verified_routes = routes_by_cell.get((cell['source'], cell['target']))
+        cell_key = cell['source'], cell['target']
+        verified_routes = routes_by_cell.get(cell_key)
         if verified_routes:
             cell['lean_verified_exact_routes'] = verified_routes
+        uniform_routes = uniform_by_cell.get(cell_key)
+        if uniform_routes:
+            cell['lean_verified_uniform_count_routes'] = uniform_routes
+        guarded_routes = conditional_by_cell.get(cell_key)
+        if guarded_routes:
+            cell['lean_verified_conditional_count_routes'] = guarded_routes
+        if cell_key in scopes_by_cell:
+            cell['lean_scoped_route_components'] = scopes_by_cell[cell_key]
     program_path=Path(__file__).resolve().parents[1]/'results/optimality/boolean/index.json'
     program=json.loads(program_path.read_text(encoding='utf-8')) if program_path.exists() else None
     return dict(schema_version=1, shared_formal_components=formal, selected_problems=selected, problem_count=len(selected),
                 ordered_cells=len(cells), globally_proven_cells=0,
+                scoped_route_optimality_cells=sum('lean_scoped_route_components' in cell for cell in cells),
                 interpretation='Unproved is not a claim of suboptimality or existence under each raw count contract. Normalized variants remain separately named.',
                 cells=cells, primitives=primitives,
                 proof_directory='results/optimality',

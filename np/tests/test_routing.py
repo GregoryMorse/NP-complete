@@ -118,6 +118,22 @@ class RoutingTests(unittest.TestCase):
             self.assertEqual(composed.target.nvertices-direct.target.nvertices,477*excess)
             self.assertEqual(len(composed.target.edges)-len(direct.target.edges),648*excess)
 
+    def test_high_degree_h07_compositions_use_the_compact_stage(self):
+        source = Graph(5, tuple((u, v) for u in range(5) for v in range(u+1, 5)), False)
+        routes = [row for row in route_registry()["routes"] if row["steps"][:1] == ["H07"]]
+        self.assertTrue({"directed-hamiltonian-path", "undirected-hamiltonian-path",
+                         "st-directed-hamiltonian-path", "longest-path"} <= {row["target"] for row in routes})
+        source_cycles = list(brute_cycles(source))
+        self.assertEqual(len(source_cycles), 12)
+        for row in routes:
+            with self.subTest(route=row["id"]):
+                result = build_route(row["id"], source)
+                self.assertEqual(result.counting, "bijective")
+                encoded = [result.encode(cycle) for cycle in source_cycles]
+                self.assertEqual(len(set(encoded)), len(source_cycles))
+                self.assertTrue(all(result.target.accepts(witness) for witness in encoded))
+                self.assertEqual([result.decode(witness) for witness in encoded], source_cycles)
+
     def test_published_path_gadget_reuses_backbone_to_reach_sat(self):
         source=HamiltonianPath(Graph(2,((0,1),),False))
         result=build_path("undirected-hamiltonian-path",["RB01-uhp","H07","H01-dhc-sat"],source)

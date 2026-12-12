@@ -1,0 +1,475 @@
+{
+  "audited_declarations": {
+    "NPFormal.NativePathEndpointFrontier.directedWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathEndpointFrontier.directed_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathEndpointFrontier.endMask": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathEndpointFrontier.endpointMask": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathEndpointFrontier.equal_count_iff_admits_all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathEndpointFrontier.startMask": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathEndpointFrontier.support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathEndpointFrontier.support_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathEndpointFrontier.undirectedWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathEndpointFrontier.undirected_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathPrefix.Input": [],
+    "NPFormal.NativePathPrefix.Source": [],
+    "NPFormal.NativePathPrefix.cycle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathPrefix.cycle_symmetric": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathPrefix.directed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathPrefix.directedWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathPrefix.directed_graph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathPrefix.directed_live": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathPrefix.mask_factor_after_suffix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathPrefix.order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathPrefix.orientation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathPrefix.undirected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathPrefix.undirectedWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathPrefix.undirected_graph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathPrefix.witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathRouteSizes.directed_outputs_dominance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathRouteSizes.directed_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathRouteSizes.fixed_path_arcs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathRouteSizes.fixed_path_positions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathRouteSizes.longest_cycle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathRouteSizes.longest_path": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathRouteSizes.longest_path_from_cycle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathRouteSizes.prefix_dominance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathRouteSizes.tsp_format_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathRouteSizes.tsp_parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathRouteSizes.undirected_outputs_dominance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathRouteSizes.undirected_path": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathRouteSizes.undirected_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathRoutes.directedLongest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathRoutes.directedLongestWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathRoutes.fixedPath": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathRoutes.fixedPathWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathRoutes.longestCycle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathRoutes.longestCycleWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathRoutes.longestPath": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathRoutes.longestPathWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathRoutes.split_undirected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathRoutes.tsp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathRoutes.tspWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathRoutes.undirectedPath": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NativePathRoutes.undirectedPathWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredLongestPath.Instance": [],
+    "NPFormal.RegisteredLongestPath.clamp": [],
+    "NPFormal.RegisteredLongestPath.clampedWitnesses": [
+      "propext"
+    ],
+    "NPFormal.RegisteredLongestPath.parameters": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredLongestPath.positiveWitnesses": [],
+    "NPFormal.RegisteredLongestPath.positive_target_vertices": [],
+    "NPFormal.RegisteredLongestPath.problem": [],
+    "NPFormal.RegisteredLongestPath.singleton": [],
+    "NPFormal.RegisteredLongestPath.target": [],
+    "NPFormal.RegisteredLongestPath.threshold_forced": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RegisteredLongestPath.witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SplitArcCardinality.listed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SplitArcCardinality.listed_adjacent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SplitArcCardinality.listed_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SplitArcCardinality.listed_membership": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SplitArcCardinality.listed_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SplitArcCardinality.preserved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SplitArcCardinality.tape_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "memory": {
+    "hard_bytes": 1024000000,
+    "kind": "Windows Job Object commit limit"
+  },
+  "peak_job_commit_bytes": 921726976,
+  "replay": {
+    "directed_cycle_profiles": 73,
+    "directed_path_profiles": 146,
+    "registered_attachment": "endpoint_sensitive",
+    "registered_route_checks": 448,
+    "registered_witness_pairs": 739,
+    "smaller_positive_profiles": 50,
+    "smaller_profiles": 86,
+    "smaller_support_positive_profiles": 33,
+    "support_profiles": 148,
+    "undirected_path_profiles": 156,
+    "universal_route_checks": 375
+  },
+  "route_steps": {
+    "C10-directed-hamiltonian-cycle-longest-path": [
+      "K25-dhc-uhp",
+      "LW01-longest-path"
+    ],
+    "C10-directed-hamiltonian-path-longest-path": [
+      "RB01-dhp",
+      "K25-dhc-uhp",
+      "LW01-longest-path"
+    ],
+    "C10-directed-hamiltonian-path-st-directed-hamiltonian-path": [
+      "RB01-dhp",
+      "K25-dhc-st"
+    ],
+    "C10-directed-hamiltonian-path-undirected-hamiltonian-path": [
+      "RB01-dhp",
+      "K25-dhc-uhp"
+    ],
+    "C10-undirected-hamiltonian-path-longest-cycle": [
+      "RB01-uhp",
+      "LW01-longest-cycle"
+    ],
+    "C10-undirected-hamiltonian-path-tsp": [
+      "RB01-uhp",
+      "H05Z"
+    ]
+  },
+  "routes": [
+    "C10-directed-hamiltonian-cycle-longest-path",
+    "C10-directed-hamiltonian-path-undirected-hamiltonian-path",
+    "C10-directed-hamiltonian-path-st-directed-hamiltonian-path",
+    "C10-directed-hamiltonian-path-longest-path",
+    "C10-undirected-hamiltonian-path-tsp",
+    "C10-undirected-hamiltonian-path-longest-cycle"
+  ],
+  "sha256": {
+    "classic.py": "17ee6726d6cbc22a3c3728fbc7368ab1152f45abbd3354cdc01bfc0704318f8e",
+    "encodings/size_maps.py": "669027ef5fbf096aecdc235876995c732ec91fec14970ef0ab90628cf016b685",
+    "families/walks.py": "d6b12a9c601c5b8ce92eb605af44a6eaafa0363905953b36296cdbb0b1a14020",
+    "formal/NPFormal/BinaryWidths.lean": "444ea824438b197bf88a4265255555d1eaf0869af10f3591846665f9669a56d6",
+    "formal/NPFormal/BitCodes.lean": "ac4e744fb2c908ece481c40e9ce42e90da60c73ce17faf65efa84dd9a85ce19e",
+    "formal/NPFormal/BooleanGadgets.lean": "b7e7cb4ae333bc9551a4047ee05813d3c84ddeac90b6c70022856fe044d6b3ed",
+    "formal/NPFormal/CNFDensity.lean": "e32b471fb983b199ff003dd487216bcdd494b678bdc96810f1ab6ed83de128ed",
+    "formal/NPFormal/CanonicalColumns.lean": "6a4da5bc5894ada585b86466e944f455240a10eb5a1dc3aa58e3e769efba28c1",
+    "formal/NPFormal/ClauseCosts.lean": "49b60bb5d4d000a6fcb7d5cea1ac30b938bed3eaef3859241f765b3a97ab2cba",
+    "formal/NPFormal/CompilerBounds.lean": "4bb6d71478996ae05abbfd188f165a7834bfa2fc13f9a92668d98d6ca531fdc9",
+    "formal/NPFormal/Composition.lean": "243136ecd298e0c0a09669d48d2665d46d1bd9f1dcf2ff75af97dd84f015e97c",
+    "formal/NPFormal/CountContracts.lean": "5ea9824974fe2dbc7e014390081e21f4b48b7168b2e757c95188e70ac67535d6",
+    "formal/NPFormal/CountCubes.lean": "fb7dad305b5896be6c449ca30179e3577a1d22f0f13e5616a1970b85fb8bcb1f",
+    "formal/NPFormal/Counting.lean": "e6cf73b918175940af34e58b27a3b0bdc13114fc75b3f669cc9a97f27c990cac",
+    "formal/NPFormal/CoverChecker.lean": "b3b5deee35392ced762939bb3abf4d5ef7c7bbe4d876dbbb671e62de176e8540",
+    "formal/NPFormal/CyclicPositions.lean": "b8ee4f9fa67518197885893ed74dbc2fa90c295d5f08d191ff2d1e68e8754e1d",
+    "formal/NPFormal/DirectedSplit.lean": "ec1c9a725603ac7debc6fb626788e938a073ccb325a414bfb774ceea2d48f8cb",
+    "formal/NPFormal/Emitted.lean": "553c6483d5444e09694ea4742054724eed9a6b30622e664066da0f1d2ab62bd2",
+    "formal/NPFormal/EncodingBounds.lean": "c625ab9c8303baa84ada4bb038b0c5a62c321defc451ca59c2403c45f7a633a6",
+    "formal/NPFormal/FiniteCNF.lean": "a8141a725567723d07a8c292ec4974482f12cb99c254ce3018824b230ae47574",
+    "formal/NPFormal/FiniteEdgeCodes.lean": "036d23ad34cfa6a10eee56fe203ba9ce9c4475d25de2544177b36be5e9b2a08f",
+    "formal/NPFormal/FiniteGraphCounts.lean": "4b87803afa35fd957d2148d521f471e423dfffb433c17055664b48d98fff1c04",
+    "formal/NPFormal/FiniteModels.lean": "4f7e0720b4d0efb87ad5fdf77888314eb8f24a19603d1dfd3eab552ac1e51d0b",
+    "formal/NPFormal/FinitePairCounts.lean": "fe90f6911a730559fb5b20599932872d2e02ee040d622258766264a36ab0fbaa",
+    "formal/NPFormal/FiniteRegions.lean": "14c0badb0fa0682cdc338d7cd82fe05771d457bef9be95755cdac13c3de5f525",
+    "formal/NPFormal/FlatCompiler.lean": "0c6627b36f5fe9462e42b8dd7fd980b1e048497c044078517201036dcfbe656b",
+    "formal/NPFormal/GadgetSubstitution.lean": "131056bc03e3ba312893ecdf85528cea777d395f81eaf1b87f6a943f9e55c223",
+    "formal/NPFormal/GraphMap/CompactMapWitnesses.lean": "250da1e571b27fff8873637d8d6d3e4b9ec3f5fa15e6e2bb2d6997322a4841e4",
+    "formal/NPFormal/GraphMap/TypedIncidence.lean": "837618e913cc22fbfc3ff33d08e3965f10b1a5f8780163a989cb293b913cd2fb",
+    "formal/NPFormal/GraphMap/TypedSpine.lean": "a981f5ce56555d269dd6683fde7c3266a89439a546cb819ca8bc227e62b293d7",
+    "formal/NPFormal/Hamiltonian/PathCycleConstants.lean": "94ba26723127bf5c86e57585834e53215924dc93e4a96081bbe7cab89329183b",
+    "formal/NPFormal/Hamiltonian/PathCycleCosts.lean": "a2cc3030e2ab5ce681ccf8b80f88ffac6c165cefe3e92b672f5708363705d862",
+    "formal/NPFormal/Hamiltonian/PathCycleMasks.lean": "672cc9e2d1da63ca762527cda067784f2f69d7dd7480c896e23f9b7ee6d3e169",
+    "formal/NPFormal/Hamiltonian/PathCycleProbes.lean": "a5032fc713eaef0c5b657eb6a3071761390f4aa948d3faabaeabe8b64f63ae95",
+    "formal/NPFormal/Hamiltonian/PathCycleSelector.lean": "4db6dd9e1fe498b7f6012215eff9a850b66133958fed756e232093ce9014e8ef",
+    "formal/NPFormal/Hamiltonian/PathCycleSemantics.lean": "4d6b9fab4e9cbe35d7688ec606ca60a0630badee53accca845061641bdedc430",
+    "formal/NPFormal/Hamiltonian/RootedPermutation.lean": "015f3deef1c3bc66ad6fe422c6c6ba6bbdf74b5a6abbdb69ee450597aed0cefb",
+    "formal/NPFormal/HamiltonianBounds.lean": "6a1da89d73e95cd95aefede8a19cea512c05345eaa053396e13f000154ba5e34",
+    "formal/NPFormal/HamiltonianCosts.lean": "5f72304f0607b799bb314be74c603ca1c53d23d682b1695e906f85aacbab54f5",
+    "formal/NPFormal/HamiltonianEncoding.lean": "505192790a32da4d89c424cf2ce231f726b10111af033aaffda9c085d1c8edf9",
+    "formal/NPFormal/HamiltonianMatrix.lean": "186211bab0ecf52124a87d83419bcbf3111ab321999e7a3979c15a4f243b2f7a",
+    "formal/NPFormal/HamiltonianVariants.lean": "eb452b5e8f000d39222d799a4694fa402817eac00e43bf567e2cfa867fdc1609",
+    "formal/NPFormal/InvolutionNormalization.lean": "2a8139d3eed9a3007bd10d4cb710c97eeaccd5d0acf692f974a8cba3e992a1ad",
+    "formal/NPFormal/ModelSuccessor.lean": "fec013a5cf46dc8892937400b5635697119c6ab8484485afaa3223495d20f6bf",
+    "formal/NPFormal/ORFamily.lean": "1126d67ac8704c1920268e5dbd623abc41f199b04ef4d3e0b6808780f63e389c",
+    "formal/NPFormal/ORFamilyBounds.lean": "4dfc771c30e31d0db06cbf30892b49bf00e2467c9e04356eb8b56cb9a7f322c9",
+    "formal/NPFormal/ORRecurrence.lean": "383ba6365368a462e8d327680d4bbbdad03c0b1c68c409e9ec22f16056f41a93",
+    "formal/NPFormal/PalomarBridge.lean": "81406d3122e96aa1ea2ea6f554988c66d0d2f933b0da58b0a280cd546e338be9",
+    "formal/NPFormal/PermutationMatrix.lean": "9ce61bfb6c3124b49dfcc3f38a181d04a10f2dfc8f26dad1a2843c5e8864bf46",
+    "formal/NPFormal/Prefix.lean": "9e525019a416252e4a9e8f9f2d03d5598140d644d2dd0c3bc8cbb6f88696de49",
+    "formal/NPFormal/PrivateBlocks.lean": "370f853bb0cc3b16ddced97fa449ab40b6b975b0ef524d083d41a33e3ad84ecc",
+    "formal/NPFormal/PrivateLayout.lean": "e6ba44524ef6dccf69167a1520b9e5cf5ad5981614a15d20c1bb24386d652157",
+    "formal/NPFormal/Sat3.lean": "b01b78be40745d96184e2fec7b73396359ccf1d615fe3cf95fa4110c3430cea9",
+    "formal/NPFormal/SplitPathContraction.lean": "65f5a6343d33d4e25f79330843741be36cd29447c6c3d2afd216bb32ac12383f",
+    "formal/NPFormal/SplitPathGraph.lean": "714a7f53ff102daf973e5eafb76da895aba822d5dfff9f9d4a5e006b15f1f531",
+    "formal/NPFormal/SymmetricGraphs.lean": "60876b1efe9935f0e293a68efb19d62c294d85b7fab74a81281f2bfdbf347a74",
+    "formal/NPFormal/TemplateBridge.lean": "17d21fbf43ae9e7f3e88ac28b9beba319c9dbcba0adefbb45fc9eb92e73a7281",
+    "formal/NPFormal/TemplateCostBounds.lean": "c9428cb9f18582a5da6346218a6d6f2357110260162f75e00efd6fa37deb06a1",
+    "formal/NPFormal/TemplateEdgeCounts.lean": "754f7d8609013cfed932bccab0a62f429320f49e735dd5e7dd43663af011fc15",
+    "formal/NPFormal/TraversalNeighbors.lean": "5c28253b071a4df949b4f7d9ed2554f0581a608d2f879de305ab52cd2a612dd2",
+    "formal/NPFormal/TraversalSymmetry.lean": "4258bdcd3b93a3f1c548c7ac62d5c1e39c644934fdfdd860d6f962776b98ce36",
+    "formal/NPFormal/TwoPortObstruction.lean": "670155dd29517b6eda7856dc3f367dda04473a78a671719ad24909e789507b37",
+    "formal/NPFormal/UniformCycleTemplate.lean": "ce20c23f10ff648c1291bcbb0523962df495b66ec21d6a26bee93f8e769216be",
+    "formal/NPFormal/WeightedCosts.lean": "25e92083b428293bdecf3b65cc8eedd82482fecdf0854819fbbd0b8035d103de",
+    "formal/NPFormal/WeightedTours.lean": "792110ab5d78e04ee4cc121c72701d055158431c455e829cb87ad87df314c9e5",
+    "formal/NPFormal/Witness.lean": "fdc6283432d55a391e29dbdf5499eecfac57ae3695959599f51f288a5e0e9fbe",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "formal/vendor/palomar/Complexity/SAT.lean": "56edf8fccc9aa9186b8f9ac1f5cec071e05be0c5999d22a1352d41e0851f890c",
+    "formulas.py": "4aded3b267596655f74346639d6bfa966f53a0406ff6c5f7194760673386cbf8",
+    "graphs.py": "a7f7c58d90fc79f593c0b955821f1b6ecdccfcf3901dc57b4d1b9755ff6bccf6",
+    "hamiltonian.py": "7719cecc9771ae05d729bfffb1b9660c4decb544e82f5215417791995e14e2de",
+    "optimality/memory.py": "7b6e2379566e9dce19063bbb9a7e48e5203dd50707c1c573b333cf5033fb09de",
+    "reductions.json": "f37b718d0f0f2cbdc6b355737bd53ec98f5bb9c87fa05dc777817ae3c2fb6aeb",
+    "reductions.py": "ebaf184eaaa8930e160989c1369acab943d795a73f9e853a6d3c358c539f96e4",
+    "registry.py": "b393592ea81ecab4a8f72a706522a9d1f628d4558ce2bcc3ee8a528f6a784710",
+    "research/fixed_path_cycle/verify.py": "bd7c20ee76051961e8f78a705c8c5f3e496c20e427d9e6ae6a6c8b4c77753468",
+    "research/graph_deletion/lean_replay.py": "0229cab919cf7ac063e0d491e68bb9910a4da52420f58675555cf703394b405f",
+    "research/graph_deletion/verify_fan.py": "548c42a725ad19dcd2151c16687d832dc9ed7b0a7816f6154a615a3ca1927d1e",
+    "research/hamiltonian_cycle_destinations/SpanningLongestCycle.lean": "e45cec147e9bc0da8b892773a4d1006200cca30cec7671a721b8542edcbd8a10",
+    "research/hamiltonian_cycle_destinations/SplitCycleDestinations.lean": "1b087ea438cfca37dc936386d5d9fde05082326be0cbcea5bfa0050d0fea7b75",
+    "research/hamiltonian_cycle_destinations/verify.py": "9f8c1546a087192611ad4838385528aea91da52b496285e37f37d6fe7633b359",
+    "research/hamiltonian_cycle_paths/DirectedCyclePaths.lean": "c5efe34f74bf5a0c7b4342f6c71ed21392864e6b0566216aad8ab1a7189718e5",
+    "research/hamiltonian_cycle_paths/DirectedUndirectedPaths.lean": "6dab51dc4e1e1a9ee6eccb9a14ccc4d595b347b687bde3d54db2231d1522fe98",
+    "research/hamiltonian_cycle_paths/FixedCyclePaths.lean": "4c882c580ce7d50ab0460d977889ea60281dc112c4c92b8c6da9f7a386fba473",
+    "research/hamiltonian_cycle_paths/LastPermutation.lean": "bb99f431bfc87b15deef6bb049e42053cd6d68e1f6dafb37885ac6414e8e0f9a",
+    "research/hamiltonian_cycle_paths/OneLeafCyclePath.lean": "8455e1c5a799d45c6922599195880865f9209e6d485028bb60a520be309eb843",
+    "research/hamiltonian_cycle_paths/OneLeafEdgeCounts.lean": "ebac2ece915cf1b788df63b5949b38ab366e5e4c854e4d047e4d1b5d1fa7a042",
+    "research/hamiltonian_cycle_paths/SeamRotation.lean": "97ede8782c34c325248d8bb0134eff269a9287df5ebcb109f978d237d30c0649",
+    "research/hamiltonian_cycle_paths/SpanningLongestPath.lean": "c7a85bf88c56bf112103645807bfb30ac4bb3e4cf97942db41dfeee7a9ab1551",
+    "research/hamiltonian_cycle_paths/SpanningThresholdMinimum.lean": "96d0a76f7783ed636c5009ec742471032bb198b1b545e87ade68358baa11cd32",
+    "research/hamiltonian_cycle_paths/SplitArcTape.lean": "5b3e4368c6d580d23c58b53322ce3dbebb4d633334f2019e5f1dedfa06e1da07",
+    "research/hamiltonian_cycle_paths/UndirectedPathEndpoints.lean": "f8fee6d37f00bb5b97937dba25dd780c1a41601e9d39f74caae9c9a61cf41186",
+    "research/hamiltonian_cycle_paths/undirected_replay.py": "6fac8a6868569714ce2c2b62ecbee7c2e758d25126dbc24699b01c54e88e540c",
+    "research/hamiltonian_cycle_paths/verify.py": "070185a4a398a2f9fc7512b37ac6079d720634b0afac23929cf2ba7ada97e649",
+    "research/hamiltonian_guarded_ports/CycleRooting.lean": "9ee97b9364911b3c529a4efe44bd8101df184a6655c6ca5208ea320b330d94b4",
+    "research/hamiltonian_guarded_ports/verify.py": "a109a5321efdcbb6cc6288e76d9507d6a0918b0ba66024eb309879ff1b359208",
+    "research/native_hamiltonian_paths/NativePathEndpointFrontier.lean": "f7a0be591746b6e41a59c7caae8d03d16417f1ac88baa47981dc77a8fa267776",
+    "research/native_hamiltonian_paths/NativePathPrefix.lean": "d13d71c6bc522bc89ed2c7b41b2745ce704823c57403fc0b51f5ba4027912848",
+    "research/native_hamiltonian_paths/NativePathRouteSizes.lean": "d8255d546d3e6b44449041d3e84b24dbda31ae8d5dc1b6ef6d00c2fd1e0384dd",
+    "research/native_hamiltonian_paths/NativePathRoutes.lean": "7c649af22bff750aeb7bf081e4529cfdaf968b0e2f5269c9e9476a126a1c49ad",
+    "research/native_hamiltonian_paths/RegisteredLongestPath.lean": "5317e8357949e0a5287d3fbd4761a9ef2c428d63a00e166405c04dc76940fedd",
+    "research/native_hamiltonian_paths/SplitArcCardinality.lean": "fcbe361754b548b333c2c6b3624cdf59816a0ac1b7d9b1c49767b734b21ea48d",
+    "research/native_hamiltonian_paths/verify.py": "0192d2fb34c790dfdbbafaacb82aa521cc0a3b28928936c54078495629f6fb01",
+    "routes.json": "89e34e235ca505308efcbab9c84d7b4b6090f319297f0f0942290e4f4166965d",
+    "routing.py": "383828f6efe265e70d6f48c1c0599c2ac7ea4efad8073443246f09812862284f",
+    "rubin.py": "edd1f6fd9a12fcfa6df7369b4d423283e322fcffe26615f648f21fa96f740984",
+    "transforms/paths.py": "de0fcb45c1f269c126b0ed128b7de3a0ace37c6cb07f8c919837ee67b7ebc9c4",
+    "transforms/walks.py": "03de2ef77a8738b0bc9f0c16ed854b4469bb8811a949309e2d2dcfc51c8a6275",
+    "tsp.py": "1279c479085009f33ada1f7c882afd7a253cdab5faec8dc4279ba036032fa906"
+  },
+  "successful": true,
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

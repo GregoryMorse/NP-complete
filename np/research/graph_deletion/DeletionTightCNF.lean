@@ -55,7 +55,9 @@ def parsedFan {m q : Nat} (raw : Edges m) (owner : Fin (DeletionFanParser.coreLa
     WitnessEquiv (DeletionFanRaw.RawWords raw mode ((DeletionFanParser.coreLabels raw).length-q))
       (Solutions satProblem (TightCoverCNF.output (DeletionFanParser.base raw) owner)) :=
   let cert := DeletionFanParser.certificates raw _ (some owner) ok
-  fan cert.1 (partitionOfCheck _ owner _ positive rfl fits complete ((Bool.and_eq_true _ _).mp ok).2) mode
+  let graphCheck := ((Bool.and_eq_true _ _).mp ok).2
+  let guard := ((Bool.and_eq_true _ _).mp graphCheck).2
+  fan cert.1 (partitionOfCheck _ owner _ positive rfl fits complete guard) mode
 
 def parsedPorts {m q : Nat} (raw : Edges m) (owner : Fin (DeletionPortParser.pairs raw).length → Fin q)
     (fits : q≤(DeletionPortParser.pairs raw).length) (complete : cliques (DeletionPortParser.base raw) owner)
@@ -68,8 +70,10 @@ def parsedPorts {m q : Nat} (raw : Edges m) (owner : Fin (DeletionPortParser.pai
   have acceptance : DeletionPortParser.checkWithArcs raw existsArc budget (some owner)=true := by
     simpa [DeletionPortParser.checked,existsArc] using ok
   let cert := DeletionPortParser.certificates raw budget (some owner) ok
+  let graphCheck := ((Bool.and_eq_true _ _).mp acceptance).2
+  let guard := ((Bool.and_eq_true _ _).mp graphCheck).2
   exact ports cert.1 (partitionOfCheck _ owner budget positive rfl fits complete
-    ((Bool.and_eq_true _ _).mp acceptance).2)
+    guard)
 
 def bidirected {n q : Nat} (arcs : Edges n) (valid : DeletionBidirectedView.checked arcs=true)
     (owner : Fin n → Fin q) (complete : cliques (DeletionBidirectedView.base arcs) owner) (fits : q≤n) :

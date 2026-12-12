@@ -2,6 +2,8 @@
 
 from itertools import combinations, product
 import json
+import re
+from subprocess import TimeoutExpired
 
 from np.classic import VertexSubset
 from np.families.set_matching import SetPacking
@@ -77,6 +79,44 @@ def check_bridges(output):
 
 def check_routes(output):
     return check_profiles(output, subset_destinations(route_registry()), samples)
+
+
+def replay_routes(run, root, work):
+    """Replay every generated probe in its original order, with bounded Lean runs."""
+    main = 'def main : IO Unit := do\n'
+    source = (root / 'SubsetDestinationFixtures.lean').read_text(encoding='utf-8')
+    header, separator, body = source.partition(main)
+    if not separator:
+        raise AssertionError('missing subset destination fixture entry point')
+    setup = {}
+    probes = []
+    for line in body.splitlines():
+        binding = re.fullmatch(r'  let (\w+) ← IO\.ofExcept \w+', line)
+        probe = re.fullmatch(r'  probes "([^"]+)" (.+)', line)
+        if binding and not probes and binding[1] not in setup:
+            setup[binding[1]] = line
+        elif probe:
+            probes.append((probe[1], probe[2], line))
+        elif line.strip():
+            raise AssertionError(f'unknown subset destination fixture line: {line}')
+    routes = subset_destinations(route_registry())
+    if [route_id for route_id, _, _ in probes] != [route['id'] for route in routes]:
+        raise AssertionError('subset destination probes differ from the registry')
+
+    outputs = []
+    for offset in range(0, len(probes), 4):
+        batch = probes[offset:offset + 4]
+        words = set(re.findall(r'\b\w+\b', ' '.join(args for _, args, _ in batch)))
+        lines = [line for name, line in setup.items() if name in words]
+        lines.extend(line for _, _, line in batch)
+        path = work / f'SubsetDestinationBatch{offset // 4 + 1}.lean'
+        path.write_text(header + main + '\n'.join(lines) + '\n', encoding='utf-8')
+        try:
+            outputs.append(run('-j', '1', '--run', str(path), timeout=600).rstrip('\n'))
+        except TimeoutExpired as error:
+            route_ids = ', '.join(route_id for route_id, _, _ in batch)
+            raise RuntimeError(f'subset destination replay timed out for {route_ids}') from error
+    return check_routes('\n'.join(outputs))
 
 
 def check_generation(root, audited):

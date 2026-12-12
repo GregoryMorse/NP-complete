@@ -2,7 +2,7 @@
 
 from np.classic import _reduction
 from np.graphs import Graph
-from np.set_cover import BoundedSetSystem
+from np.set_cover import BoundedSetSystem, minimal_obligations
 from np.families.models import DominatingSet
 
 
@@ -34,9 +34,17 @@ def sat_to_dominating(p, *, source_id="sat"):
     )
 
 
-def dominating_to_cover(p):
-    rows = tuple(tuple(sorted((v,) + adj)) for v, adj in enumerate(p.graph.adjacency))
-    out = BoundedSetSystem(p.graph.nvertices, rows, p.threshold, "set-cover")
+def dominating_to_cover(p, *, compact=False):
+    neighborhoods = tuple((v,) + adj for v, adj in enumerate(p.graph.adjacency))
+    if compact:
+        supports = minimal_obligations(neighborhoods)
+        rows = [[] for _ in neighborhoods]
+        for obligation, support in enumerate(supports):
+            for vertex in support:
+                rows[vertex].append(obligation)
+        out = BoundedSetSystem(len(supports), rows, p.threshold, "set-cover")
+    else:
+        out = BoundedSetSystem(p.graph.nvertices, neighborhoods, p.threshold, "set-cover")
     return _reduction(
-        "dominating_to_cover", p, out, "dominating-set", "set-cover", tuple, tuple
+        "dominating_to_cover", p, out, "dominating-set", "set-cover", tuple, tuple, compact=compact
     )

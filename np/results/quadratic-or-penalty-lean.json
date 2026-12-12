@@ -1,0 +1,61 @@
+{
+  "assignments": 5588,
+  "audited_declarations": {
+    "NPFormal.QuadraticOrPenalty.coefficient_form": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.QuadraticOrPenalty.coefficient_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.QuadraticOrPenalty.form_suffices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.QuadraticOrPenalty.formula_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.QuadraticOrPenalty.minima_attained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.QuadraticOrPenalty.suffix_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.QuadraticOrPenalty.tape_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.QuadraticOrPenalty.terminal_correct": []
+  },
+  "memory": {
+    "hard_bytes": 1450000000,
+    "kind": "Windows Job Object commit limit"
+  },
+  "peak_job_commit_bytes": 939888640,
+  "profiles": 182,
+  "sha256": {
+    "families/quadratic.py": "f60b9eebe9d9d1dabcc68666c8927feed2978eed8e205db4d9a0044385915a6a",
+    "formal/NPFormal/PalomarBridge.lean": "81406d3122e96aa1ea2ea6f554988c66d0d2f933b0da58b0a280cd546e338be9",
+    "formal/NPFormal/Prefix.lean": "9e525019a416252e4a9e8f9f2d03d5598140d644d2dd0c3bc8cbb6f88696de49",
+    "formal/NPFormal/Sat3.lean": "b01b78be40745d96184e2fec7b73396359ccf1d615fe3cf95fa4110c3430cea9",
+    "formal/NPFormal/Witness.lean": "fdc6283432d55a391e29dbdf5499eecfac57ae3695959599f51f288a5e0e9fbe",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "formal/vendor/palomar/Complexity/SAT.lean": "56edf8fccc9aa9186b8f9ac1f5cec071e05be0c5999d22a1352d41e0851f890c",
+    "research/lean_checked_replay.py": "732ca98b2891287e0f997e645351ec0a7a16bb3abefbadf17376bae7f50057d7",
+    "research/quadratic/QuadraticOrPenalty.lean": "bf16453974adf80bd3eaaff97b99dd0b6c866c7e7e0fc3425dac1a5e2f8c53c7",
+    "research/quadratic/verify_or_penalty.py": "4d856bbac11f935805b289a1d16e2bddbdb8777a6b91a86b0183b6c6dd96428c",
+    "transforms/constraints.py": "fed164a3f8f6fdf8da0b9168d4ddb6542bbcea07d141fb9466b61414560de073"
+  },
+  "successful": true,
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

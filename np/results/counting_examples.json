@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "successful": true,
-  "primitive_variants": 328,
-  "positive_cases": 328,
-  "strict_count_increase_cases": 25,
+  "primitive_variants": 331,
+  "positive_cases": 331,
+  "strict_count_increase_cases": 28,
   "records": [
     {
       "variant": "R01-sat",
@@ -4020,19 +4020,103 @@
         "minimum_fiber": 2,
         "maximum_fiber": 2
       },
-      "strict_fixture": "undirected-hamiltonian-cycle/dense-k4-size-advantage",
+      "strict_fixture": "undirected-hamiltonian-cycle/dense-k5-size-advantage",
       "strict": {
         "reduction_id": "H04F",
-        "source_count": 3,
-        "target_count": 6,
+        "source_count": 12,
+        "target_count": 24,
         "minimum_fiber": 2,
         "maximum_fiber": 2
       },
       "exact_comparison": "H07",
       "exact": {
         "reduction_id": "H07",
-        "source_count": 3,
-        "target_count": 3,
+        "source_count": 12,
+        "target_count": 12,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": false
+    },
+    {
+      "variant": "GD02F-directed-feedback-arc-set",
+      "positive_fixture": "3sat/positive-minimal",
+      "positive": {
+        "reduction_id": "threecnf_to_deletion",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "strict_fixture": "3sat/free-three-for-partitions",
+      "strict": {
+        "reduction_id": "threecnf_to_deletion",
+        "source_count": 8,
+        "target_count": 64,
+        "minimum_fiber": 8,
+        "maximum_fiber": 8
+      },
+      "exact_comparison": "GD02-directed-feedback-arc-set",
+      "exact": {
+        "reduction_id": "threecnf_to_deletion",
+        "source_count": 8,
+        "target_count": 8,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": false
+    },
+    {
+      "variant": "GD02D-feedback-vertex-set",
+      "positive_fixture": "3sat/positive-minimal",
+      "positive": {
+        "reduction_id": "threecnf_to_deletion",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "strict_fixture": "3sat/free-three-for-partitions",
+      "strict": {
+        "reduction_id": "threecnf_to_deletion",
+        "source_count": 8,
+        "target_count": 27,
+        "minimum_fiber": 1,
+        "maximum_fiber": 8
+      },
+      "exact_comparison": "GD02-feedback-vertex-set",
+      "exact": {
+        "reduction_id": "threecnf_to_deletion",
+        "source_count": 8,
+        "target_count": 8,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "target_relation_changed": false
+    },
+    {
+      "variant": "GD02D-odd-cycle-transversal",
+      "positive_fixture": "3sat/positive-minimal",
+      "positive": {
+        "reduction_id": "threecnf_to_deletion",
+        "source_count": 1,
+        "target_count": 1,
+        "minimum_fiber": 1,
+        "maximum_fiber": 1
+      },
+      "strict_fixture": "3sat/free-three-for-partitions",
+      "strict": {
+        "reduction_id": "threecnf_to_deletion",
+        "source_count": 8,
+        "target_count": 27,
+        "minimum_fiber": 1,
+        "maximum_fiber": 8
+      },
+      "exact_comparison": "GD02-odd-cycle-transversal",
+      "exact": {
+        "reduction_id": "threecnf_to_deletion",
+        "source_count": 8,
+        "target_count": 8,
         "minimum_fiber": 1,
         "maximum_fiber": 1
       },

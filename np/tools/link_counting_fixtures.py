@@ -27,7 +27,7 @@ def main():
         if entry["id"] == "R02D":
             strict = "sat/four-literal-count-increase"
         elif entry["id"] == "H04F":
-            strict = "undirected-hamiltonian-cycle/dense-k4-size-advantage"
+            strict = "undirected-hamiltonian-cycle/dense-k5-size-advantage"
         elif entry["function"] in ("cnf_to_directed_cycle", "cnf_to_undirected_cycle"):
             strict = source + "/two-literal-count-increase"
         entry["strict_fixture"] = strict

@@ -171,6 +171,69 @@ use the established exact circuit cost algebra. The non-emitting arithmetic
 backend computes the full destination vector from this deterministic source
 program; it does not infer counts by inspecting an emitted CNF.
 
+### Checked SAT and circuit compilers
+
+The Lean circuit model uses ordered gate slots and separate constructors for
+Boolean output constants and node indices. The B08 proofs verify the actual
+clause and inversion banks, their exact gate and wire counts, and the witness
+bijection at both SAT widths. In the direct inversion-bank class, every
+distinct negatively used input requires its own inverter and incoming wire.
+The bank attains both bounds. Clause sharing or rewriting the formula changes
+the construction class. [Circuit model](research/circuits/BooleanCircuitModel.lean) ·
+[B08 proof](research/circuits/SatCircuitCompiler.lean) · [B08 replay](results/sat-circuit-lean.json).
+
+For B07, the backward pass finds the least dependency-closed set containing
+the output node. This minimizes the number of retained original gates among
+such sets. The forward proof follows the numbered signed wires, shares one
+forced constant only when a live gate needs it, and applies the same AND fold,
+XOR clauses, OR definition and width-three prefix splits as the Python
+constructor. All source assignments determine unique extension bits. The final
+unit restricts these assignments to those with a true circuit output.
+The proof applies to both widths, including circuits with dead gates, zero
+inputs, unused inputs, direct constants and repeated arguments.
+[Reachability proof](research/circuits/CircuitReachability.lean) ·
+[B07 proof](research/circuits/CircuitSatCompiler.lean) · [B07 replay](results/circuit-cnf-lean.json).
+
+For a node output, let c indicate a required shared constant, a count the
+binary steps of all live AND folds, x count live XOR gates, and D list the
+arities of live OR gates of arity at least two. Set e to zero for SAT and to
+Σ max(d−2,0) over D for 3SAT. The checked totals are
+**n′ = n+c+a+x+|D|+e**, **m′ = 1+c+3a+4x+Σ(d+1)+3e**, and
+**L′ = 1+c+7a+12x+Σ(3d+1)+6e**. The final unit contributes one clause and
+one occurrence. A direct false output gives (0,1,0). A direct true output
+gives (n,0,0). [Cost theorem](research/circuits/CircuitCosts.lean).
+
+The two receipts check 190 B08 and 60 B07 direct fixtures against Python,
+including independent exhaustive target counts on every direct fixture.
+They also check 67 composed exact routes on 213 fixtures and both factor-two
+routes from circuit SAT to the two raw NAE targets on six fixtures. Lean proves the
+typed witness equivalences for every input. Agreement between the Lean and
+Python implementations is established on the replay fixtures. The two
+minima concern the inversion bank and the dependency-closed slice.
+
+### Gate definition minima and an AND improvement
+
+For d≥1 distinct input pins and one output pin, any CNF over those pins
+that defines the full OR table needs d+1 clauses, 3d+1 literal occurrences
+and width d+1. The ordinary full OR definition attains all three minima.
+The all-zero assignment is an isolated model, forcing d+1 clauses.
+Rejecting all-zero inputs with output true requires a clause mentioning
+every pin. Every other clause needs at least two literals because both
+the all-zero and all-one assignments satisfy the definition.
+[Lean proof](research/circuits/CircuitGateMinimum.lean).
+
+For a live AND of arity d>2, the B07 binary fold uses d−1 auxiliaries,
+3d−3 clauses and 7d−7 literal occurrences before any output assertion.
+In unrestricted CNF, a single OR definition on the negated input literals
+with a negated output uses one auxiliary, d+1 clauses and 3d+1 occurrences.
+Lean proves strict savings on all three measures and a unique extension
+for every input. For width three, prefix splitting of the OR definition
+ties the fold on variables and uses strictly more clauses and literals
+than the fold. This compares two specific layouts. The existing B07-SAT
+registry entry still uses the fold, while the separate checked candidate
+exercises the direct layout on 32 exhaustive target inventories.
+[Gate comparison and replay](results/circuit-gate-minimum-lean.json).
+
 All 148 registered primitive variants now have named positive fixtures. All
 19 nonbijective variants have strict count-increase fixtures and exact
 comparisons on the same source instance, with any target-convention change
@@ -208,6 +271,7 @@ related primary reference; the publisher abstract was inspected, not its full
 reduction proofs. Our concrete gadgets have local equations and independent
 finite truth-table checks above.
 
-These implementations are readable exact baselines. Literature-optimal sizes,
-competitive performance and Lean proofs of these new compilers remain separate
-work. The existing Lean core does not formally verify these Python constructors.
+The exact baselines are designed for readable transformations. General circuit
+rewriting and minimum-size CNF synthesis remain outside the checked circuit
+minima. The native solver measurements reported here concern the specified
+fixtures and recognition classes.

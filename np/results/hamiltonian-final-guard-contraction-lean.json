@@ -1,0 +1,84 @@
+{
+  "audited_declarations": {
+    "NPFormal.PortEndContraction.compact_segment": [],
+    "NPFormal.PortEndContraction.directed_savings": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PortEndContraction.original_segment": [],
+    "NPFormal.PortEndContraction.split_savings": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "memory": {
+    "hard_bytes": 1450000000,
+    "kind": "Windows Job Object commit limit"
+  },
+  "peak_job_commit_bytes": 888639488,
+  "replay": {
+    "raw": {
+      "guards_removed": 752,
+      "profiles": 500,
+      "strict_size_improvements": 480,
+      "tours": 1532
+    },
+    "registered": {
+      "guards_removed": 988,
+      "profiles": 120,
+      "strict_size_improvements": 108,
+      "tours": 814
+    }
+  },
+  "sha256": {
+    "formal/NPFormal/BooleanGadgets.lean": "b7e7cb4ae333bc9551a4047ee05813d3c84ddeac90b6c70022856fe044d6b3ed",
+    "formal/NPFormal/CanonicalColumns.lean": "6a4da5bc5894ada585b86466e944f455240a10eb5a1dc3aa58e3e769efba28c1",
+    "formal/NPFormal/CompilerBounds.lean": "4bb6d71478996ae05abbfd188f165a7834bfa2fc13f9a92668d98d6ca531fdc9",
+    "formal/NPFormal/Composition.lean": "243136ecd298e0c0a09669d48d2665d46d1bd9f1dcf2ff75af97dd84f015e97c",
+    "formal/NPFormal/CountContracts.lean": "5ea9824974fe2dbc7e014390081e21f4b48b7168b2e757c95188e70ac67535d6",
+    "formal/NPFormal/Counting.lean": "e6cf73b918175940af34e58b27a3b0bdc13114fc75b3f669cc9a97f27c990cac",
+    "formal/NPFormal/CyclicPositions.lean": "b8ee4f9fa67518197885893ed74dbc2fa90c295d5f08d191ff2d1e68e8754e1d",
+    "formal/NPFormal/Emitted.lean": "553c6483d5444e09694ea4742054724eed9a6b30622e664066da0f1d2ab62bd2",
+    "formal/NPFormal/EncodingBounds.lean": "c625ab9c8303baa84ada4bb038b0c5a62c321defc451ca59c2403c45f7a633a6",
+    "formal/NPFormal/FiniteCNF.lean": "a8141a725567723d07a8c292ec4974482f12cb99c254ce3018824b230ae47574",
+    "formal/NPFormal/FiniteModels.lean": "4f7e0720b4d0efb87ad5fdf77888314eb8f24a19603d1dfd3eab552ac1e51d0b",
+    "formal/NPFormal/FlatCompiler.lean": "0c6627b36f5fe9462e42b8dd7fd980b1e048497c044078517201036dcfbe656b",
+    "formal/NPFormal/GadgetSubstitution.lean": "131056bc03e3ba312893ecdf85528cea777d395f81eaf1b87f6a943f9e55c223",
+    "formal/NPFormal/HamiltonianEncoding.lean": "505192790a32da4d89c424cf2ce231f726b10111af033aaffda9c085d1c8edf9",
+    "formal/NPFormal/HamiltonianMatrix.lean": "186211bab0ecf52124a87d83419bcbf3111ab321999e7a3979c15a4f243b2f7a",
+    "formal/NPFormal/InvolutionNormalization.lean": "2a8139d3eed9a3007bd10d4cb710c97eeaccd5d0acf692f974a8cba3e992a1ad",
+    "formal/NPFormal/PalomarBridge.lean": "81406d3122e96aa1ea2ea6f554988c66d0d2f933b0da58b0a280cd546e338be9",
+    "formal/NPFormal/PermutationMatrix.lean": "9ce61bfb6c3124b49dfcc3f38a181d04a10f2dfc8f26dad1a2843c5e8864bf46",
+    "formal/NPFormal/Prefix.lean": "9e525019a416252e4a9e8f9f2d03d5598140d644d2dd0c3bc8cbb6f88696de49",
+    "formal/NPFormal/Sat3.lean": "b01b78be40745d96184e2fec7b73396359ccf1d615fe3cf95fa4110c3430cea9",
+    "formal/NPFormal/TraversalNeighbors.lean": "5c28253b071a4df949b4f7d9ed2554f0581a608d2f879de305ab52cd2a612dd2",
+    "formal/NPFormal/TraversalSymmetry.lean": "4258bdcd3b93a3f1c548c7ac62d5c1e39c644934fdfdd860d6f962776b98ce36",
+    "formal/NPFormal/Witness.lean": "fdc6283432d55a391e29dbdf5499eecfac57ae3695959599f51f288a5e0e9fbe",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "formal/vendor/palomar/Complexity/SAT.lean": "56edf8fccc9aa9186b8f9ac1f5cec071e05be0c5999d22a1352d41e0851f890c",
+    "graphs.py": "a7f7c58d90fc79f593c0b955821f1b6ecdccfcf3901dc57b4d1b9755ff6bccf6",
+    "hamiltonian.py": "7719cecc9771ae05d729bfffb1b9660c4decb544e82f5215417791995e14e2de",
+    "model.py": "22a1bf4f8749270ecd1e7ffa60c4f3c3143f3b035d186043485dbe1c5af506c1",
+    "research/hamiltonian_guarded_ports/SelectorWalk.lean": "45b5d30383e3ff7dc1af40fe6bad5eaa7dcfcbbe86ea07cbbf0487628ae2a387",
+    "research/hamiltonian_ports/GuardedClauses.lean": "1dc3330ddf07c69733347428daa12075098b81d2434490aeb21ee912b613f014",
+    "research/hamiltonian_ports/GuardedRows.lean": "cf27d1d6a52a2cc43f8bfac78ca77e88c10aedf55aac8cda5ecda14f8efe85e3",
+    "research/hamiltonian_ports/GuardedUniqueness.lean": "971e4269ba37fac35c887cf24ee5e6792612b316f5c7a2a1d09b4a5f234da606",
+    "research/hamiltonian_ports/PortChain.lean": "d0c302815bd97e3ad3349ddb20a64a2e50929424b7f4d2eb5e917956f8c171cd",
+    "research/hamiltonian_ports/PortCodec.lean": "356044dad81a019140ee0a8d56ee4f6a9dfd3cded4c1bf0a7999072d5b36f8d8",
+    "research/hamiltonian_ports/PortCosts.lean": "35d1c4f3506fce6fb8c9fddc4ab7f135acf9c1ea96c0a187d65eb100b97693f6",
+    "research/hamiltonian_ports/PortEndContraction.lean": "3714a3214293f2f62f540197d7d8298a5065bbda841f72327d6d74e3d20ddd5d",
+    "research/hamiltonian_ports/PortEndpoints.lean": "b9c83d0cde6c212a94f04aacc4b0ad394acadf11aaf198f679114d3d51c6b1b0",
+    "research/hamiltonian_ports/PortLabels.lean": "1ef142bb645eebcfb0c291634d229bbbfb2147f10e660551ad85fe3457f4761b",
+    "research/hamiltonian_ports/PortSplice.lean": "33d5a9e6d34cd6860dfa363b6a3a4e678d3d10e728d851256ae00bc441a07943",
+    "research/hamiltonian_ports/PortTraversal.lean": "1e90bfa5da70ba1aed6abec4a4cde3d3bdca1782e40ad639a3fcef81e58ffaf6",
+    "research/hamiltonian_ports/compact.py": "2f2ca82ac7c30728335c2fc187d6260363e461beb6a7983045ca050e2a8d3552",
+    "research/hamiltonian_ports/verify.py": "9ba68f84e640aa6d38bcb72c921224df8798df1905e5526d4bccb4c1ba434900",
+    "research/hamiltonian_ports/verify_compact.py": "ba4ca4413175f488b89f8165b153d951175b15bbe9183b31d3e70b15d787dd18",
+    "research/lean_checked_replay.py": "732ca98b2891287e0f997e645351ec0a7a16bb3abefbadf17376bae7f50057d7",
+    "results/hamiltonian-guarded-ports-lean.json": "22c7f9189408e7d66b092cb08b8dfb54ee90eee7402b3cf33e23f3000fcf6c61"
+  },
+  "successful": true,
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

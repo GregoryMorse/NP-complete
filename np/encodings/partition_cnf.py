@@ -29,6 +29,9 @@ def plan(p, backend, *, width_three=False, domain_encoding="direct"):
     if not p.graph.edges:
         return constant(k == n, tuple(range(n)))
     if domain_encoding == "binary":
+        if k == 2 and len(p.graph.edges) == n * (n - 1) // 2:
+            c = backend(n - 1, constant=False, width_three=width_three)
+            return c, lambda w: tuple(map(bool, w[1:])), lambda w: (0, *map(int, w))
         return binary_plan(p, backend, k, width_three)
     dimensions = tuple(min(i + 1, k) for i in range(n))
     rows = []

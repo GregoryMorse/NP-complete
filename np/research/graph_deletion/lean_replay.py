@@ -10,6 +10,8 @@ from tempfile import TemporaryDirectory
 
 from np.optimality.memory import limit_memory, peak_memory
 
+from .verify_fan import local_proof_closure
+
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -41,8 +43,11 @@ def verify(dependencies, selected, inputs, replay, output):
     for name, value in canonical['sha256'].items():
         if name.startswith('formal/') and name.endswith('.lean'):
             assert sha(ROOT / name) == value, name
-    proofs = [HERE / f'{name}.lean' for name in (*dependencies, *selected)]
-    sources = (*proofs, formal, pin, Path(__file__), ROOT / 'optimality/memory.py', *inputs)
+    roots = (HERE, ROOT / 'formal', ROOT / 'formal/vendor/palomar')
+    closure = local_proof_closure((*dependencies, *selected), roots)
+    proofs = [source for root, source in closure if root == HERE]
+    sources = (*(source for _, source in closure), formal, pin, Path(__file__), HERE / 'verify_fan.py',
+               ROOT / 'optimality/memory.py', *inputs)
 
     def snapshot():
         return {p.relative_to(ROOT).as_posix(): sha(p) for p in sources}
@@ -56,9 +61,9 @@ def verify(dependencies, selected, inputs, replay, output):
         paths = (work, ROOT / 'formal/.lake/build/lib/lean')
         environment = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, paths)))
 
-        def lean(*args):
+        def lean(*args, timeout=120):
             result = subprocess.run([str(executable), '-j', '1', '-s', '8192', *args], cwd=work, env=environment,
-                                    capture_output=True, text=True, encoding='utf-8', timeout=120)
+                                    capture_output=True, text=True, encoding='utf-8', timeout=timeout)
             if result.returncode:
                 raise RuntimeError(result.stdout + result.stderr)
             return result.stdout

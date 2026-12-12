@@ -20,15 +20,19 @@ def main():
         entry["parameter_formula_id"] = entry["id"]
         entry["parameter_formula_file"] = "reduction_formulas.json"
     path.write_text(json.dumps(registry,indent=2)+"\n",encoding="utf-8")
-    square_k=registry["frontier"]["implemented_k"]
-    selected = [row["id"] for row in catalog()[:square_k]]
+    frontier = registry["frontier"]
+    selected = frontier.get("implemented_problem_ids")
+    if selected is None:
+        selected = [row["id"] for row in catalog()[:frontier["implemented_k"]]]
+    square_k = len(selected)
     routes=route_registry()
-    coverage=route_coverage(square_k,data=registry,routes=routes)
-    recovery=count_recovery_coverage(square_k,data=registry,routes=routes)
-    normalized=exact_variant_coverage(square_k,data=registry,routes=routes)
+    square_inputs = dict(data=registry, routes=routes, problem_ids=selected)
+    coverage=route_coverage(square_k,**square_inputs)
+    recovery=count_recovery_coverage(square_k,**square_inputs)
+    normalized=exact_variant_coverage(square_k,**square_inputs)
     family_raw=family_coverage(data=registry,routes=routes)
     family_exact=family_coverage(exact=True,data=registry,routes=routes)
-    del routes
+    del routes, square_inputs
     recover_cells={(c['source'],c['target']):c for c in recovery['cells']}
     routed={(c["source"],c["target"]):c for c in coverage["cells"]}
     from np.testing.fixtures import examples
@@ -50,7 +54,8 @@ def main():
                           "identity_parameter_map":identity_parameters,
                           "decision_alternative_status":"recorded" if decision else
                           "no_separate_nondominated_count_changing_variant_recorded_bijection_also_preserves_decision"})
-    data = {"schema_version":1,"snapshot":"2026-11-05","square_k":square_k,"source_suffix":"_s",
+    data = {"schema_version":1,"snapshot":"2026-11-05","square_k":square_k,
+            "selected_problem_ids":selected,"source_suffix":"_s",
             "destination_suffix":"_t","records":records,"cells":cells,
             'exact_variant_square':normalized,
             'composed_parameter_programs':'routes.json: every fallback stores the ordered exact source-statistic substitution program',
@@ -63,7 +68,7 @@ def main():
              "Every registered variant has a complete destination parameter map below, in [JSON](reduction_formulas.json), and via an independent [executable predictor and expression evaluator](formulas.py). Every witness audit checks the actual emitted instance against both. `_s` means source; `_t` destination. CNF uses n,m,k,L; graphs use v and a/e. Actual k is maximum raw clause width, zero for no clauses; k_bound is an optional separate declaration.", "",
              "Object counts, identifier widths, numeric payload, fixed conventions and constant cases are distinct fields. Output construction resources and solver runtime are not inferred from object counts. These are exact formulas for the specified code, not literature-optimality certificates.", "",
              "`n,m,k` alone can be insufficient: splitting needs S from the clause-width histogram; the orientation selector needs minimum degree d; ILP circuits need signed row profiles; local-tuple gadgets need normalized arities; exact cover needs column frequencies; polarity ILPs need prefix conflict counts. These statistics are explicit rather than silently approximated with km or a worst-case graph density.", "",
-             f"## Every K={square_k} ordered cell", "", "| Source | Destination | Bijective variants | Separate decision-only variants |", "|---|---|---|---|"]
+             f"## Every K={square_k} selected ordered cell", "", "| Source | Destination | Bijective variants | Separate decision-only variants |", "|---|---|---|---|"]
     for cell in cells:
         pars = ", ".join("`"+s+"`" for s in cell["bijective"])
         if cell["composed_bijective"]:pars += ("; " if pars else "")+"composed: "+", ".join(cell["composed_bijective"])

@@ -1,0 +1,1257 @@
+{
+  "audited_declarations": {
+    "NPFormal.CycleRooting.CanonicalAt": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CycleRooting.atVertex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CycleRooting.atVertexWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CycleRooting.canonicalAtWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CycleRooting.normalize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CycleRooting.normalize_fixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CycleRooting.normalize_reverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CycleRooting.normalize_rotate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CycleRooting.normalize_traversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CycleRooting.normalize_twice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CycleRooting.orient": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CycleRooting.orient_canonical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CycleRooting.orient_reverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CycleRooting.orient_root": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CycleRooting.position": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CycleRooting.position_hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CycleRooting.position_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CycleRooting.reroot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CycleRooting.reroot_at": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CycleRooting.reroot_fixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CycleRooting.reroot_reverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CycleRooting.reroot_rotate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CycleRooting.reverse_rotate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CycleRooting.rotate_at_zero": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.GuardedRowIncidence.Adj": [],
+    "NPFormal.GuardedRowIncidence.OccurrenceShape": [],
+    "NPFormal.GuardedRowIncidence.adjacent_vertices_distinct": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.GuardedRowIncidence.guarded_neighbor": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.GuardedRowIncidence.occurrence_traverses": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.GuardedRowIncidence.paired_detour": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.GuardedRowIncidence.predecessor_arc": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.GuardedRowIncidence.row_endpoint": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.GuardedRowIncidence.row_endpoints": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.GuardedRowIncidence.two_neighbors": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Complete.chosenAnchor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Complete.exact_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Complete.input": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Complete.selectorTarget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Complete.selectorWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Complete.target": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Complete.targetWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Complete.target_of_low": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Complete.target_of_selector": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Complete.witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Selection.chosen_key": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Selection.low_delegates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Selection.neighbor_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Selection.selected_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Selection.selected_sizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Selection.selected_target": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Selection.selector_arc_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RowOrientation.BoundaryArcs": [],
+    "NPFormal.RowOrientation.occurrence_boundary": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RowOrientation.reverse_roles": [
+      "propext"
+    ],
+    "NPFormal.RowOrientation.row_has_one_orientation": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RowOrientation.shared_guard_agrees": [],
+    "NPFormal.SelectorBijection.cycleWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorBijection.cycle_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorBijection.decode_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorBijection.encode_decode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorBijection.targetWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorEncode.decision_equivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorEncode.decode_encode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorEncode.encode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorEncode.encode_at": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorEncode.encode_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorEncode.headWord_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorEncode.projectEntry_encode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorEncode.projectExterior_encode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorExterior.exterior_in": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorExterior.exterior_out": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorGraph.Arc": [],
+    "NPFormal.SelectorGraph.adjacent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorGraph.adjacent_roles": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorGraph.arcOwner": [
+      "propext"
+    ],
+    "NPFormal.SelectorGraph.emit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorGraph.emit_loopless": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorGraph.emit_nodup": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorGraph.emit_size": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorGraph.exteriorArc": [],
+    "NPFormal.SelectorGraph.labelArc": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorGraph.labelArc_injective": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorGraph.pairArcs": [
+      "propext"
+    ],
+    "NPFormal.SelectorGraph.pairArcs_loopless": [
+      "propext"
+    ],
+    "NPFormal.SelectorGraph.pairArcs_nodup": [
+      "propext"
+    ],
+    "NPFormal.SelectorGraph.pairArcs_owner": [
+      "propext"
+    ],
+    "NPFormal.SelectorGraph.typedArcs": [
+      "propext"
+    ],
+    "NPFormal.SelectorGraph.vertexOwner": [
+      "propext"
+    ],
+    "NPFormal.SelectorIncidence.connector_in": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorIncidence.connector_out": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorIncidence.entry_local_neighbors": [
+      "propext"
+    ],
+    "NPFormal.SelectorIncidence.exit_local_neighbors": [
+      "propext"
+    ],
+    "NPFormal.SelectorIncidence.exterior_adjacent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorIncidence.incoming_labels": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorIncidence.incoming_local": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorIncidence.localInputs": [
+      "propext"
+    ],
+    "NPFormal.SelectorIncidence.localOutputs": [
+      "propext"
+    ],
+    "NPFormal.SelectorIncidence.local_membership": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorIncidence.outgoing_labels": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorIncidence.outgoing_local": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorIncidence.rowNeighborhoods": [
+      "propext"
+    ],
+    "NPFormal.SelectorIncidence.row_local_neighbors": [
+      "propext"
+    ],
+    "NPFormal.SelectorLabels.Vertex": [],
+    "NPFormal.SelectorLabels.label": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorLabels.label_injective": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorLabels.label_surjective": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorLabels.label_vertexAt": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorLabels.vertexAt": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorLabels.vertexAt_label": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorPathDecode.RootedTarget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorPathDecode.SourcePath": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorPathDecode.decode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorPathDecode.decode_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorPathDecode.decoded_source_edges": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorPathDecode.emitted_tour_decodes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorPathDecode.exteriorAddress": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorPathDecode.exteriorAddress_injective": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorPathDecode.projectEntry": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorPathDecode.projectEntry_decodes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorPathDecode.projectExterior": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorPathDecode.projectExterior_decodes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorPathDecode.sourcePath_ext": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorPathPositions.entry_after_terminal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorPathPositions.entry_index": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorPathPositions.exit_before_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorPathPositions.exit_index": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorPathPositions.exterior_positions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorPathPositions.exterior_start": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorPathPositions.terminalPosition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorPrefix.bit": [],
+    "NPFormal.SelectorPrefix.bitSum": [],
+    "NPFormal.SelectorPrefix.exactOne": [],
+    "NPFormal.SelectorPrefix.outputs": [],
+    "NPFormal.SelectorPrefix.prefix_extension": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorPrefix.valid": [
+      "propext"
+    ],
+    "NPFormal.SelectorPrefix.zero_false": [
+      "propext"
+    ],
+    "NPFormal.SelectorRoster.emitFromSource": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorRoster.emitFromSource_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorRoster.expand_lt": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorRoster.neighborAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorRoster.neighbor_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorRoster.neighbors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorRoster.neighbors_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorRoster.pairAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorRoster.pairAt_covers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorRoster.pairAt_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorRoster.pairAt_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorRoster.pairTable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorRoster.pairTable_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorRoster.pairTable_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorRoster.pairTable_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorRoster.rosterWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorRowSuccessors.direction_of_selection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorRowSuccessors.rowNext": [
+      "propext"
+    ],
+    "NPFormal.SelectorRowSuccessors.row_successors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorRowWord.EmittedEdge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorRowWord.InRowBlock": [],
+    "NPFormal.SelectorRowWord.edge_in_block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorRowWord.rowBlock": [
+      "propext"
+    ],
+    "NPFormal.SelectorRowWord.rowBlock_mem": [
+      "propext"
+    ],
+    "NPFormal.SelectorRowWord.rowBlock_nodup": [
+      "propext"
+    ],
+    "NPFormal.SelectorRowWord.rowVertices": [
+      "propext"
+    ],
+    "NPFormal.SelectorRowWord.row_walk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorRowWord.rowsFrom": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorRowWord.rowsFrom_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorRowWord.rowsFrom_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorRowWord.rows_walk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorShapes.entry_mandatory": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorShapes.entry_occurrence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorShapes.exit_mandatory": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorShapes.exit_occurrence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorShapes.portLabel": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorShapes.port_row_ne": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorShapes.rowLabel": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorShapes.rowLabel_ne": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorShapes.row_inputs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorShapes.row_outputs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSizes.emitter_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSizes.least_degree_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSizes.pairCount": [],
+    "NPFormal.SelectorSizes.pairCount_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSizes.size": [],
+    "NPFormal.SelectorSizes.size_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSizes.size_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSizes.smaller_division": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSource.emitted_arc_count": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSource.emitted_exterior_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSource.emitted_simple": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSource.expand": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSource.expand_away": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSource.expand_pack": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSource.exteriorArcs": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSource.exterior_loopless": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSource.exterior_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSource.exterior_nodup": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSource.exterior_size": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSource.incidentCount": [],
+    "NPFormal.SelectorSource.pack": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSource.pack_expand": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSourceCycle.AnchoredCycle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSourceCycle.ValidPair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSourceCycle.anchoredOrder": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSourceCycle.anchoredOrder_succ": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSourceCycle.anchoredOrder_zero": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSourceCycle.decodeCycle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSourceCycle.restoreAnchor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSourceCycle.undirectedArc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSourceWitnesses.anchored_unanchored": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSourceWitnesses.cyclePath": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSourceWitnesses.cyclePath_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSourceWitnesses.sourceWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSourceWitnesses.unanchoredOrder": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSourceWitnesses.unanchoredOrder_expands": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSourceWitnesses.unanchored_anchored": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSuffix.TargetOrder": [],
+    "NPFormal.SelectorSuffix.TourSuffix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSuffix.emitted_tour_suffix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSuffix.externalRegion": [
+      "propext"
+    ],
+    "NPFormal.SelectorSuffix.label_roleAt": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSuffix.position_roleAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSuffix.roleAt": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSuffix.roleAt_position": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSuffix.role_of_val": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorSuffix.val_of_role": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorTargetWord.encodeWord": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorTargetWord.encodeWord_complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorTargetWord.encodeWord_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorTargetWord.encodeWord_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorTargetWord.exteriorWord": [],
+    "NPFormal.SelectorTargetWord.exteriorWord_at": [
+      "propext"
+    ],
+    "NPFormal.SelectorTargetWord.exteriorWord_length": [
+      "propext"
+    ],
+    "NPFormal.SelectorTargetWord.headWord": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorTargetWord.outsideWord": [],
+    "NPFormal.SelectorTargetWord.outsideWord_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorTargetWord.targetWord": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorTargetWord.targetWord_complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorTargetWord.targetWord_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorTargetWord.targetWord_walk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorTourPorts.ClosedPorts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorTourPorts.LivePorts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorTourPorts.NegativeDirection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorTourPorts.emitted_tour_selects_one_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorTourPorts.position": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorTourPorts.position_label": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorTourPorts.row_ports": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorTourPorts.row_ports_with_direction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorTraversal.mandatory_successors": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorTraversal.rooted_reconstruction_unique": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorTraversal.rooted_suffix": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorTraversal.selected_pair_routes": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorTraversal.terminal_enforces_one_choice": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorTraversal.unary_port_routes": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorWalk.WalkBetween": [],
+    "NPFormal.SelectorWalk.indexed": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorWalk.join": [],
+    "NPFormal.SelectorWalk.map_walk": [],
+    "NPFormal.SelectorWalk.of_indexed": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorWalk.permutationOfWord": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorWalk.permutationOfWord_at": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SelectorWalk.permutationOfWord_traversal": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TourDecoding.clause_has_unique_visit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TourDecoding.decode_clause": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TourDecoding.open_port_available": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TourDecoding.row_attaches": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TourDecoding.signed_occurrence": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "memory": {
+    "hard_bytes": 1024000000,
+    "kind": "Windows Job Object commit limit"
+  },
+  "peak_job_commit_bytes": 912506880,
+  "replay": {
+    "complete_selector_arc_support": 800,
+    "contracted_arcs": 170,
+    "contracted_target_tours": 132,
+    "contracted_vertices": 80,
+    "detour_words": 720,
+    "emitted_endpoints": 104,
+    "emitted_layouts": 14,
+    "emitted_occurrences": 120,
+    "emitted_separators": 120,
+    "endpoint_profiles": 2,
+    "endpoint_words": 120,
+    "external_clause_visits": 4,
+    "forward_bypasses": 6,
+    "full_mandatory_tours": 4,
+    "full_optional_tours": 10,
+    "implicit_false_sources": 1,
+    "implicit_sources": 78,
+    "implicit_supported_arcs": 416,
+    "implicit_tours": 1932,
+    "lean_anchor_reversals": 205,
+    "lean_anchor_round_trips": 435,
+    "lean_compiled_arcs": 12770,
+    "lean_compiled_graphs": 92,
+    "lean_compiled_nonzero_anchors": 30,
+    "lean_emitted_arcs": 12846,
+    "lean_emitted_graphs": 80,
+    "lean_encoded_labels": 13337,
+    "lean_encoded_tours": 151,
+    "lean_projected_tours": 151,
+    "lean_projected_vertices": 734,
+    "lean_projection_corruptions": 2,
+    "mandatory_profiles": 8,
+    "missing_input_guard_counterexamples": 6,
+    "missing_output_guard_counterexamples": 6,
+    "optional_profiles": 14,
+    "paired_visits": 2,
+    "prefix_h07_layouts": 2,
+    "reverse_visits": 6,
+    "row_direction_forward": 2,
+    "row_direction_reverse": 2,
+    "row_direction_words": 720,
+    "selector_direct_target_tours": 132,
+    "selector_false_sources": 1,
+    "selector_port_routes": 1032,
+    "selector_sources": 5,
+    "selector_tours": 132,
+    "whole_clause_layouts": 16,
+    "zero_row_arc_deletions": 90
+  },
+  "sha256": {
+    "formal/NPFormal/BidirectedHamiltonian.lean": "0dc3759ed9e1e74bd4e94a3f993a0a60113cb9b89bea6030ff7717e0d0c5a207",
+    "formal/NPFormal/BooleanGadgets.lean": "b7e7cb4ae333bc9551a4047ee05813d3c84ddeac90b6c70022856fe044d6b3ed",
+    "formal/NPFormal/CanonicalColumns.lean": "6a4da5bc5894ada585b86466e944f455240a10eb5a1dc3aa58e3e769efba28c1",
+    "formal/NPFormal/ClauseCosts.lean": "49b60bb5d4d000a6fcb7d5cea1ac30b938bed3eaef3859241f765b3a97ab2cba",
+    "formal/NPFormal/CompilerBounds.lean": "4bb6d71478996ae05abbfd188f165a7834bfa2fc13f9a92668d98d6ca531fdc9",
+    "formal/NPFormal/Composition.lean": "243136ecd298e0c0a09669d48d2665d46d1bd9f1dcf2ff75af97dd84f015e97c",
+    "formal/NPFormal/CountContracts.lean": "5ea9824974fe2dbc7e014390081e21f4b48b7168b2e757c95188e70ac67535d6",
+    "formal/NPFormal/Counting.lean": "e6cf73b918175940af34e58b27a3b0bdc13114fc75b3f669cc9a97f27c990cac",
+    "formal/NPFormal/CyclicPositions.lean": "b8ee4f9fa67518197885893ed74dbc2fa90c295d5f08d191ff2d1e68e8754e1d",
+    "formal/NPFormal/Emitted.lean": "553c6483d5444e09694ea4742054724eed9a6b30622e664066da0f1d2ab62bd2",
+    "formal/NPFormal/EncodingBounds.lean": "c625ab9c8303baa84ada4bb038b0c5a62c321defc451ca59c2403c45f7a633a6",
+    "formal/NPFormal/FiniteCNF.lean": "a8141a725567723d07a8c292ec4974482f12cb99c254ce3018824b230ae47574",
+    "formal/NPFormal/FiniteGraphCounts.lean": "4b87803afa35fd957d2148d521f471e423dfffb433c17055664b48d98fff1c04",
+    "formal/NPFormal/FiniteModels.lean": "4f7e0720b4d0efb87ad5fdf77888314eb8f24a19603d1dfd3eab552ac1e51d0b",
+    "formal/NPFormal/FinitePairCounts.lean": "fe90f6911a730559fb5b20599932872d2e02ee040d622258766264a36ab0fbaa",
+    "formal/NPFormal/FlatCompiler.lean": "0c6627b36f5fe9462e42b8dd7fd980b1e048497c044078517201036dcfbe656b",
+    "formal/NPFormal/GadgetSubstitution.lean": "131056bc03e3ba312893ecdf85528cea777d395f81eaf1b87f6a943f9e55c223",
+    "formal/NPFormal/HamiltonianBounds.lean": "6a1da89d73e95cd95aefede8a19cea512c05345eaa053396e13f000154ba5e34",
+    "formal/NPFormal/HamiltonianEncoding.lean": "505192790a32da4d89c424cf2ce231f726b10111af033aaffda9c085d1c8edf9",
+    "formal/NPFormal/HamiltonianMatrix.lean": "186211bab0ecf52124a87d83419bcbf3111ab321999e7a3979c15a4f243b2f7a",
+    "formal/NPFormal/InvolutionNormalization.lean": "2a8139d3eed9a3007bd10d4cb710c97eeaccd5d0acf692f974a8cba3e992a1ad",
+    "formal/NPFormal/PalomarBridge.lean": "81406d3122e96aa1ea2ea6f554988c66d0d2f933b0da58b0a280cd546e338be9",
+    "formal/NPFormal/PermutationMatrix.lean": "9ce61bfb6c3124b49dfcc3f38a181d04a10f2dfc8f26dad1a2843c5e8864bf46",
+    "formal/NPFormal/Prefix.lean": "9e525019a416252e4a9e8f9f2d03d5598140d644d2dd0c3bc8cbb6f88696de49",
+    "formal/NPFormal/PrivateBlocks.lean": "370f853bb0cc3b16ddced97fa449ab40b6b975b0ef524d083d41a33e3ad84ecc",
+    "formal/NPFormal/PrivateLayout.lean": "e6ba44524ef6dccf69167a1520b9e5cf5ad5981614a15d20c1bb24386d652157",
+    "formal/NPFormal/Sat3.lean": "b01b78be40745d96184e2fec7b73396359ccf1d615fe3cf95fa4110c3430cea9",
+    "formal/NPFormal/SymmetricGraphs.lean": "60876b1efe9935f0e293a68efb19d62c294d85b7fab74a81281f2bfdbf347a74",
+    "formal/NPFormal/TraversalNeighbors.lean": "5c28253b071a4df949b4f7d9ed2554f0581a608d2f879de305ab52cd2a612dd2",
+    "formal/NPFormal/TraversalSymmetry.lean": "4258bdcd3b93a3f1c548c7ac62d5c1e39c644934fdfdd860d6f962776b98ce36",
+    "formal/NPFormal/Witness.lean": "fdc6283432d55a391e29dbdf5499eecfac57ae3695959599f51f288a5e0e9fbe",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "formal/vendor/palomar/Complexity/SAT.lean": "56edf8fccc9aa9186b8f9ac1f5cec071e05be0c5999d22a1352d41e0851f890c",
+    "graphs.py": "a7f7c58d90fc79f593c0b955821f1b6ecdccfcf3901dc57b4d1b9755ff6bccf6",
+    "hamiltonian.py": "7719cecc9771ae05d729bfffb1b9660c4decb544e82f5215417791995e14e2de",
+    "optimality/memory.py": "7b6e2379566e9dce19063bbb9a7e48e5203dd50707c1c573b333cf5033fb09de",
+    "research/graph_deletion/lean_replay.py": "0229cab919cf7ac063e0d491e68bb9910a4da52420f58675555cf703394b405f",
+    "research/graph_deletion/verify_fan.py": "548c42a725ad19dcd2151c16687d832dc9ed7b0a7816f6154a615a3ca1927d1e",
+    "research/hamiltonian_edge_support/AnchorArcMask.lean": "693c36e04a6f269ce395eeab0ddd406fd726a27aadb81eb52f938bddc3d3325d",
+    "research/hamiltonian_edge_support/DegreeThreeHamiltonian.lean": "52c5cf8e57a44e9a0e32a342389b8b19f86607d1e053d7be39fe418acf208e95",
+    "research/hamiltonian_edge_support/DegreeTwoHamiltonian.lean": "ae3c7f12618f7af34f8f9e1dc556bae927cafbc223ef657e4ce91a5041b56c3d",
+    "research/hamiltonian_edge_support/FiniteCardinality.lean": "f17490195c75fb740c0ee239deccc423d3d1377ec4b2990886b312b2540c8e62",
+    "research/hamiltonian_edge_support/H07Frontend.lean": "ef7c60d3a193b57bc588d25d934adc2984a6f21026e1f0f25c31fd53fc09a0df",
+    "research/hamiltonian_edge_support/HamiltonianPrefix.lean": "92b6e72601c95dc5094610c6ae648e52e4fe212103acbd0e7aa2300ce0ac149a",
+    "research/hamiltonian_edge_support/HamiltonianRing.lean": "dbbcd8756bbba4729c28c1168543eb6bc0ab340027d7c9938063469bf89ee1ef",
+    "research/hamiltonian_edge_support/HamiltonianTriple.lean": "f4a3f7c6ea9f64eed9b9d6d0949e7315982e7e2b46ac27625a59fd772659ad12",
+    "research/hamiltonian_edge_support/IntersectingArcs.lean": "a3d796d4c8371c81dca2a19268af880a5bbce069ab4dce35055bbe0a84cf2631",
+    "research/hamiltonian_edge_support/OrbitSelection.lean": "6114dd6a5855e2fa55ce205a59f3245c668cbbf0a546941cc7f9e419525ddbfe",
+    "research/hamiltonian_edge_support/PairLocalBidirection.lean": "b3dfcb1af6dfcf7b87e215e401dee31e9f2e4c5ba72978b44b89649e6ff19723",
+    "research/hamiltonian_edge_support/PairLocalDecision.lean": "4af88c2da7d06ffbaa930e00bc555650876c63a0ae0849fa729b3b0c3fd345d5",
+    "research/hamiltonian_edge_support/PairLocalExact.lean": "d946cf980d3e0e43726e0693b6ce1cd070a2166079a1e80e8536791d83cb714a",
+    "research/hamiltonian_edge_support/PairLocalSizes.lean": "b29a0f734a5461c2b92f34de5724a3c091a1bedbef3135ac8b233bef23db9bca",
+    "research/hamiltonian_edge_support/PairLocalTriangle.lean": "07a97d7b266b0d4394b2e833c2d1dd19fce9ad0e8462027197b2f28cd9cf1406",
+    "research/hamiltonian_edge_support/SupportedArcs.lean": "5a264a9fc83dd484ec0344313b0411549d4ed37d5d49d27f95ff9b9dd977cb25",
+    "research/hamiltonian_guarded_ports/CycleRooting.lean": "9ee97b9364911b3c529a4efe44bd8101df184a6655c6ca5208ea320b330d94b4",
+    "research/hamiltonian_guarded_ports/GuardedRowIncidence.lean": "77547cba9a436e448dfdcfbbf7c6dc76ba08c64a4789a62ec315249278001b4d",
+    "research/hamiltonian_guarded_ports/H07Complete.lean": "435ae9b40573e61c8f1c58dc6e78f308677be47b8e854fccc6e7a949e676b3f6",
+    "research/hamiltonian_guarded_ports/H07Selection.lean": "040a3bff42ec069dc43f535dc0d3a71d1dc717ff914a60c2dc8d80f8b8130d1d",
+    "research/hamiltonian_guarded_ports/RowOrientation.lean": "6ddd7da669ca6d678c57ee61b7133691d7e9c22bff22b9c4087b761ac6efda07",
+    "research/hamiltonian_guarded_ports/SelectorBijection.lean": "4bc0bc1b265160cfb41bf8f251fd583c5fe5687d0904e445635c9e322ee8204f",
+    "research/hamiltonian_guarded_ports/SelectorEncode.lean": "a545ff0dd0cb039f0bdfcbd8267e8b165e8d7edfafc2a54aeb955a07428b5af2",
+    "research/hamiltonian_guarded_ports/SelectorExterior.lean": "25792d61e8014ba805e1de9875ec91794fc0a558288bab5fc12992d511472687",
+    "research/hamiltonian_guarded_ports/SelectorGraph.lean": "fbe9d802ed5162edaedf597ef972f9325943d13246fda0435094a28c265cb074",
+    "research/hamiltonian_guarded_ports/SelectorIncidence.lean": "7df457adcbdc5b4530721d07cd9aa8aa4ec54ad7997c16cf6a1ff1f54d46f95b",
+    "research/hamiltonian_guarded_ports/SelectorLabels.lean": "154307790f3cff7d92bac74c60d19cddce35b2108565fc142bcbdc4f699ad430",
+    "research/hamiltonian_guarded_ports/SelectorPathDecode.lean": "22458a631aa92b774422b2e9a68f588ed98a8b57016410c8585682124ecbe971",
+    "research/hamiltonian_guarded_ports/SelectorPathPositions.lean": "c46b72bd22af25c9aaf66bcb458acf16b36d6114ca1a5c775386cd8bb8eebfb7",
+    "research/hamiltonian_guarded_ports/SelectorPrefix.lean": "31a200b18536ec79e92bf66d88a920b4d83c89041da24b690a8a16c066e9c2d2",
+    "research/hamiltonian_guarded_ports/SelectorRoster.lean": "c8c5c5fde4815952b3486153b7263566f89815a605e78e4c19cb0a63aefe1af4",
+    "research/hamiltonian_guarded_ports/SelectorRowSuccessors.lean": "7c0612bd243ec78792a51ad41879cb9e3aae229654f6bb965bdf9eef09670f0a",
+    "research/hamiltonian_guarded_ports/SelectorRowWord.lean": "48ab2efcc6791e8f1b891c2c8e89b286aa76b432daf13397d856a5274defce77",
+    "research/hamiltonian_guarded_ports/SelectorShapes.lean": "5b72cd45700953c7d79a505996df99b4f9164696893ae712e0301ffde80930b3",
+    "research/hamiltonian_guarded_ports/SelectorSizes.lean": "38691aeec64666b3edbdce4eceabe94498e89bae045122f015a1ab0cbdf9b154",
+    "research/hamiltonian_guarded_ports/SelectorSource.lean": "40f49a86592a4eaa75ec7778175b8af8856ee4103e31525b3387695b2e7ea6fc",
+    "research/hamiltonian_guarded_ports/SelectorSourceCycle.lean": "90fa236ec44c493a51695b21d80b77249df4442b3aee175f7c31c01978d1acb8",
+    "research/hamiltonian_guarded_ports/SelectorSourceWitnesses.lean": "f118a6bea2a928a90236c2ed18a4fe181bba3ebecc876b1a020c99cba8a138d9",
+    "research/hamiltonian_guarded_ports/SelectorSuffix.lean": "542223f98e1ef99b8bd7d84d34db524d0231b3ac94b6c56a3af246bb0077f197",
+    "research/hamiltonian_guarded_ports/SelectorTargetWord.lean": "b15643e5a0ea647abda59b869707a9148c3124f1ad972a9694dfa4a4b7dc3ae2",
+    "research/hamiltonian_guarded_ports/SelectorTourPorts.lean": "17184e2e225062faece7217a7d3115e2089fc4496af53e8f99c25a897dbed153",
+    "research/hamiltonian_guarded_ports/SelectorTraversal.lean": "95a248b753bbe05bcd03aa5f4ae315fc6d0a4f6d95118a366f2f4d34fb481a23",
+    "research/hamiltonian_guarded_ports/SelectorWalk.lean": "45b5d30383e3ff7dc1af40fe6bad5eaa7dcfcbbe86ea07cbbf0487628ae2a387",
+    "research/hamiltonian_guarded_ports/TourDecoding.lean": "7ed288d210f834c2df241db1cfb830dd87289485df3427c76d83bb17b909290a",
+    "research/hamiltonian_guarded_ports/verify.py": "a109a5321efdcbb6cc6288e76d9507d6a0918b0ba66024eb309879ff1b359208"
+  },
+  "successful": true,
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

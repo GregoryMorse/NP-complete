@@ -1,0 +1,131 @@
+{
+  "audited_declarations": {
+    "NPFormal.CoreIncidences.minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CoreIncidences.support_nonempty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NaeDecisionMinimum.decision_attains": [
+      "propext"
+    ],
+    "NPFormal.NaeDecisionMinimum.nonuniform_fibers": [],
+    "NPFormal.NaeDecisionMinimum.two_triples_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NaeExactMinimum.four_triples_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NaeWidthMinimum.chain_attains": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NaeWidthMinimum.decision_lower_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NaeWidthMinimum.finite_helpers_at_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NaeWidthMinimum.helper_support_at_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NaeWidthMinimum.leaf_at_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NaeWidthMinimum.leaf_count_adds": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NaeWidthMinimum.no_uniform_at_decision_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NaeWidthMinimum.or_chain_attains": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.NaeWidthMinimum.uniform_lower_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "chain_checked_fibers": 508,
+  "chain_widths": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "memory": {
+    "hard_bytes": 1450000000,
+    "kind": "Windows Job Object commit limit"
+  },
+  "peak_job_commit_bytes": 1115750400,
+  "sha256": {
+    "formal/NPFormal/BooleanGadgets.lean": "b7e7cb4ae333bc9551a4047ee05813d3c84ddeac90b6c70022856fe044d6b3ed",
+    "formal/NPFormal/CNFCubes.lean": "bbb728418b11e685663121433bf0b1674a41141628d795af90754a8efaa4ab5c",
+    "formal/NPFormal/CNFDensity.lean": "e32b471fb983b199ff003dd487216bcdd494b678bdc96810f1ab6ed83de128ed",
+    "formal/NPFormal/CanonicalColumns.lean": "6a4da5bc5894ada585b86466e944f455240a10eb5a1dc3aa58e3e769efba28c1",
+    "formal/NPFormal/CatalogueBridge.lean": "d38e4faf6635d236ae0467476e74341284c756758f9bada639bedd0d6659ee1a",
+    "formal/NPFormal/CompilerBounds.lean": "4bb6d71478996ae05abbfd188f165a7834bfa2fc13f9a92668d98d6ca531fdc9",
+    "formal/NPFormal/Composition.lean": "243136ecd298e0c0a09669d48d2665d46d1bd9f1dcf2ff75af97dd84f015e97c",
+    "formal/NPFormal/CountContracts.lean": "5ea9824974fe2dbc7e014390081e21f4b48b7168b2e757c95188e70ac67535d6",
+    "formal/NPFormal/CountCubes.lean": "fb7dad305b5896be6c449ca30179e3577a1d22f0f13e5616a1970b85fb8bcb1f",
+    "formal/NPFormal/CountedProjection.lean": "d6fc063363bd195de58c358505d1797bcde544275397fc5e2ee6a86fa6577c43",
+    "formal/NPFormal/Counting.lean": "e6cf73b918175940af34e58b27a3b0bdc13114fc75b3f669cc9a97f27c990cac",
+    "formal/NPFormal/CoverChecker.lean": "b3b5deee35392ced762939bb3abf4d5ef7c7bbe4d876dbbb671e62de176e8540",
+    "formal/NPFormal/Emitted.lean": "553c6483d5444e09694ea4742054724eed9a6b30622e664066da0f1d2ab62bd2",
+    "formal/NPFormal/EncodingBounds.lean": "c625ab9c8303baa84ada4bb038b0c5a62c321defc451ca59c2403c45f7a633a6",
+    "formal/NPFormal/FiniteModels.lean": "4f7e0720b4d0efb87ad5fdf77888314eb8f24a19603d1dfd3eab552ac1e51d0b",
+    "formal/NPFormal/FlatCompiler.lean": "0c6627b36f5fe9462e42b8dd7fd980b1e048497c044078517201036dcfbe656b",
+    "formal/NPFormal/GadgetSubstitution.lean": "131056bc03e3ba312893ecdf85528cea777d395f81eaf1b87f6a943f9e55c223",
+    "formal/NPFormal/MinimalCores.lean": "77443065de9fcf4144bc8fd5b16671661c647e57fdbaa9c8f836347a4ad4e1c6",
+    "formal/NPFormal/ORFamilyBounds.lean": "4dfc771c30e31d0db06cbf30892b49bf00e2467c9e04356eb8b56cb9a7f322c9",
+    "formal/NPFormal/PalomarBridge.lean": "81406d3122e96aa1ea2ea6f554988c66d0d2f933b0da58b0a280cd546e338be9",
+    "formal/NPFormal/Prefix.lean": "9e525019a416252e4a9e8f9f2d03d5598140d644d2dd0c3bc8cbb6f88696de49",
+    "formal/NPFormal/RepresentationChecker.lean": "62830bbbd6cfd92b3f172193583752b3f3a7da0d600cf8fdeaf6fb60fcbf15a8",
+    "formal/NPFormal/Sat3.lean": "b01b78be40745d96184e2fec7b73396359ccf1d615fe3cf95fa4110c3430cea9",
+    "formal/NPFormal/SupportCompression.lean": "55a891977fe0732c546f02eccd7362c91fc5243b66b0dbce6e398199960344d3",
+    "formal/NPFormal/TemplateBridge.lean": "17d21fbf43ae9e7f3e88ac28b9beba319c9dbcba0adefbb45fc9eb92e73a7281",
+    "formal/NPFormal/TripleCatalogues/AnchoredNAE5.lean": "2b4c22b4c44f8dfe1761d4dce24561da76dcb04a89915242b25a029f8379929a",
+    "formal/NPFormal/TripleCatalogues/AnchoredNAE5/Data.lean": "6eb0dc58cc65965b498ea7aba4cbded672070e1f14ab1b15f35be4028d953f3b",
+    "formal/NPFormal/TripleCatalogues/AnchoredNAE5/Reflection0.lean": "da2d7c6f8c620d418f679100d668bbf1c9409eeb01167e3570a246d3ae810e90",
+    "formal/NPFormal/TripleCatalogues/AnchoredNAE5/Reflection1.lean": "923707cd320f41cf6fb0aee532a9900e1c238bd63ca2982ae47bf503116c052e",
+    "formal/NPFormal/TripleCatalogues/AnchoredNAE5/Reflection2.lean": "1eafc3e4ab069baaa4f8731648b6e85fd7c6bbbababbe3b645e25a44793099ca",
+    "formal/NPFormal/UnitElimination.lean": "9116cfb1d5e3d67fec9d73d74c500218512018f9a9be4560730b9f1be95a2ae3",
+    "formal/NPFormal/Witness.lean": "fdc6283432d55a391e29dbdf5499eecfac57ae3695959599f51f288a5e0e9fbe",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "formal/vendor/palomar/Complexity/SAT.lean": "56edf8fccc9aa9186b8f9ac1f5cec071e05be0c5999d22a1352d41e0851f890c",
+    "research/lean_checked_replay.py": "732ca98b2891287e0f997e645351ec0a7a16bb3abefbadf17376bae7f50057d7",
+    "research/nae_reverse/CoreIncidences.lean": "501e200b7daa30e71d3573450db3a387e4e23cee09abdaeceba35bcf019e21d6",
+    "research/nae_reverse/NaeDecisionMinimum.lean": "f9e60be412f9e07daa4688f60954c2756fd10dfe63d5dc5d4702d2d47881354d",
+    "research/nae_reverse/NaeExactMinimum.lean": "a5994a0f4c7c9b579bb45f6663822ce29d721e19f318961a48fd8b4c8d61c055",
+    "research/nae_reverse/NaeWidthMinimum.lean": "3d39aafa9aa5c48dd4abbb6386d800e48cecf98ad422bf50385f6b1807615868",
+    "research/nae_reverse/verify_terminal.py": "07f84e957a577047a8e4d49b40aa938eee05d32d5323489eca324852f7af9b17"
+  },
+  "successful": true,
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

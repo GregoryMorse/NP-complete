@@ -1,0 +1,184 @@
+{
+  "audited_declarations": {
+    "NPFormal.DegreeTwoWeights.arc_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DegreeTwoWeights.cost_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DegreeTwoWeights.edge_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DegreeTwoWeights.word_fits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SortedTourMask.chosen_width": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SortedTourMask.edges_nodup": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SortedTourMask.full_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SortedTourMask.key_symm": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SortedTourMask.neighbors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SortedTourMask.selected_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SortedTourMask.selected_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SortedTourMask.selected_perm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SortedTourMask.tour_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SortedTourMask.weighted_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SortedTourMask.word_width": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "memory": {
+    "hard_bytes": 1450000000,
+    "kind": "Windows Job Object commit limit"
+  },
+  "peak_job_commit_bytes": 920064000,
+  "replay": {
+    "attained_maximum": 12,
+    "complete_target_profiles": 36,
+    "degree_profiles": 78,
+    "degree_two": 7,
+    "profiles": 36,
+    "smaller_word_width": 12,
+    "target_inverse_profiles": 780,
+    "tours": 684
+  },
+  "sha256": {
+    "circuits.py": "bed3d1003320e59c5be20038c641386bdae5080e7e80873a9a52c72d480b443b",
+    "encodings/cell_inputs.py": "272152eb8ff2b876535962a9318ee972f4c656c60eb063ee69126fa779fc1a79",
+    "encodings/full_adder.py": "5355b5f603396bd03ed96c9fac2760fbb19d67727f20f6d77e583e27d37aad58",
+    "formal/NPFormal/BinaryILP.lean": "6aa04c2c3a41fbe66129659407c7f297782396f81e02cde4c72b9dea3bcd3663",
+    "formal/NPFormal/BinaryWidths.lean": "444ea824438b197bf88a4265255555d1eaf0869af10f3591846665f9669a56d6",
+    "formal/NPFormal/BitCodes.lean": "ac4e744fb2c908ece481c40e9ce42e90da60c73ce17faf65efa84dd9a85ce19e",
+    "formal/NPFormal/BooleanGadgets.lean": "b7e7cb4ae333bc9551a4047ee05813d3c84ddeac90b6c70022856fe044d6b3ed",
+    "formal/NPFormal/BooleanSwitch.lean": "abd568f08ee80a3b63b247874e4368fb6b02cdb0fdf06c48752925c44ab0e734",
+    "formal/NPFormal/CNFDensity.lean": "e32b471fb983b199ff003dd487216bcdd494b678bdc96810f1ab6ed83de128ed",
+    "formal/NPFormal/CanonicalColumns.lean": "6a4da5bc5894ada585b86466e944f455240a10eb5a1dc3aa58e3e769efba28c1",
+    "formal/NPFormal/CardinalityPolarity.lean": "f940b353e5476497d7ea5536c033ca3442d115a935669ff46757c782e507838e",
+    "formal/NPFormal/ClauseCosts.lean": "49b60bb5d4d000a6fcb7d5cea1ac30b938bed3eaef3859241f765b3a97ab2cba",
+    "formal/NPFormal/CompilerBounds.lean": "4bb6d71478996ae05abbfd188f165a7834bfa2fc13f9a92668d98d6ca531fdc9",
+    "formal/NPFormal/Composition.lean": "243136ecd298e0c0a09669d48d2665d46d1bd9f1dcf2ff75af97dd84f015e97c",
+    "formal/NPFormal/CountContracts.lean": "5ea9824974fe2dbc7e014390081e21f4b48b7168b2e757c95188e70ac67535d6",
+    "formal/NPFormal/CountCubes.lean": "fb7dad305b5896be6c449ca30179e3577a1d22f0f13e5616a1970b85fb8bcb1f",
+    "formal/NPFormal/Counting.lean": "e6cf73b918175940af34e58b27a3b0bdc13114fc75b3f669cc9a97f27c990cac",
+    "formal/NPFormal/CoverChecker.lean": "b3b5deee35392ced762939bb3abf4d5ef7c7bbe4d876dbbb671e62de176e8540",
+    "formal/NPFormal/CyclicPositions.lean": "b8ee4f9fa67518197885893ed74dbc2fa90c295d5f08d191ff2d1e68e8754e1d",
+    "formal/NPFormal/Emitted.lean": "553c6483d5444e09694ea4742054724eed9a6b30622e664066da0f1d2ab62bd2",
+    "formal/NPFormal/EncodingBounds.lean": "c625ab9c8303baa84ada4bb038b0c5a62c321defc451ca59c2403c45f7a633a6",
+    "formal/NPFormal/FiniteBooleanCounts.lean": "1084cacbe08448ea1f1afa6f28ecd72bcac44b560dfb127235955f8ef2a6cfc1",
+    "formal/NPFormal/FiniteCNF.lean": "a8141a725567723d07a8c292ec4974482f12cb99c254ce3018824b230ae47574",
+    "formal/NPFormal/FiniteGraphCounts.lean": "4b87803afa35fd957d2148d521f471e423dfffb433c17055664b48d98fff1c04",
+    "formal/NPFormal/FiniteModels.lean": "4f7e0720b4d0efb87ad5fdf77888314eb8f24a19603d1dfd3eab552ac1e51d0b",
+    "formal/NPFormal/FinitePairCounts.lean": "fe90f6911a730559fb5b20599932872d2e02ee040d622258766264a36ab0fbaa",
+    "formal/NPFormal/FiniteRegions.lean": "14c0badb0fa0682cdc338d7cd82fe05771d457bef9be95755cdac13c3de5f525",
+    "formal/NPFormal/FiniteResolution.lean": "812ca25b2611c9431a7887b09dc943695e6df966ce210bc170de68423d132ba4",
+    "formal/NPFormal/FiniteSelections.lean": "d63d2e18226e609647394ec0fe79b9a7b37c4563a9745962d651448dbc0bedf5",
+    "formal/NPFormal/FlatCompiler.lean": "0c6627b36f5fe9462e42b8dd7fd980b1e048497c044078517201036dcfbe656b",
+    "formal/NPFormal/GadgetSubstitution.lean": "131056bc03e3ba312893ecdf85528cea777d395f81eaf1b87f6a943f9e55c223",
+    "formal/NPFormal/GraphComplements.lean": "e1b527af2334d79d09fc2faf8a18d9c3a50cca45797afe538bb650da7825e516",
+    "formal/NPFormal/HamiltonianBounds.lean": "6a1da89d73e95cd95aefede8a19cea512c05345eaa053396e13f000154ba5e34",
+    "formal/NPFormal/HamiltonianCosts.lean": "5f72304f0607b799bb314be74c603ca1c53d23d682b1695e906f85aacbab54f5",
+    "formal/NPFormal/HamiltonianEncoding.lean": "505192790a32da4d89c424cf2ce231f726b10111af033aaffda9c085d1c8edf9",
+    "formal/NPFormal/HamiltonianMatrix.lean": "186211bab0ecf52124a87d83419bcbf3111ab321999e7a3979c15a4f243b2f7a",
+    "formal/NPFormal/ILPCosts.lean": "31a6a706b8658dde828c922cf8e805ef9a59cf2f9d2232cc3a71db135f2f56f7",
+    "formal/NPFormal/ILPCountBounds.lean": "b4618d99c40a94c079f4b42286287ec86620c77f163bee14afedc12562876259",
+    "formal/NPFormal/IntegerSums.lean": "33dc0a3a3f1f7e80b4563eae3d4a182cf9b7c48da194583c8107e3f00cb9a7ab",
+    "formal/NPFormal/InvolutionNormalization.lean": "2a8139d3eed9a3007bd10d4cb710c97eeaccd5d0acf692f974a8cba3e992a1ad",
+    "formal/NPFormal/LayoutCosts.lean": "e03156161b69500afb78a2aaa442c9994bd4ef708a2fc9925ca657b21b742319",
+    "formal/NPFormal/LinearPairs.lean": "5c4e47d4fb550f6384dad7b068a5d14c2ce460a4cfa4308ab71d3b6e13d5cac8",
+    "formal/NPFormal/Numeric/SelectedSums.lean": "6805cf2e419eee0e6ae39ee2e3e6c3d236257c9b2b1e0b19a7afe61f6a8f80cb",
+    "formal/NPFormal/NumericILP.lean": "9e06e17f1bdd72faf74c6143c99872aa8a82f69daf8054f7865a8835e017bdf2",
+    "formal/NPFormal/ORFamily.lean": "1126d67ac8704c1920268e5dbd623abc41f199b04ef4d3e0b6808780f63e389c",
+    "formal/NPFormal/ORFamilyBounds.lean": "4dfc771c30e31d0db06cbf30892b49bf00e2467c9e04356eb8b56cb9a7f322c9",
+    "formal/NPFormal/ORRecurrence.lean": "383ba6365368a462e8d327680d4bbbdad03c0b1c68c409e9ec22f16056f41a93",
+    "formal/NPFormal/PalomarBridge.lean": "81406d3122e96aa1ea2ea6f554988c66d0d2f933b0da58b0a280cd546e338be9",
+    "formal/NPFormal/PartitionCore.lean": "68f14b9fdd7bcb3bd5a812d8b98dfedbf2d615379e96a1e93be574387ba710bd",
+    "formal/NPFormal/PermutationMatrix.lean": "9ce61bfb6c3124b49dfcc3f38a181d04a10f2dfc8f26dad1a2843c5e8864bf46",
+    "formal/NPFormal/Prefix.lean": "9e525019a416252e4a9e8f9f2d03d5598140d644d2dd0c3bc8cbb6f88696de49",
+    "formal/NPFormal/PrivateBlocks.lean": "370f853bb0cc3b16ddced97fa449ab40b6b975b0ef524d083d41a33e3ad84ecc",
+    "formal/NPFormal/PrivateLayout.lean": "e6ba44524ef6dccf69167a1520b9e5cf5ad5981614a15d20c1bb24386d652157",
+    "formal/NPFormal/Sat3.lean": "b01b78be40745d96184e2fec7b73396359ccf1d615fe3cf95fa4110c3430cea9",
+    "formal/NPFormal/SignedFields.lean": "5867de330be2feb53fa322dda6b36cc62387c64fda1014b9060e719927d67893",
+    "formal/NPFormal/SignedWidths.lean": "73e4107ab55b0653341f9b98d6226530a10dbd97ee62721265ac71a7339e4638",
+    "formal/NPFormal/SubsetDuality.lean": "8f418e69d7564849996c1d5999002cebc757a1fb6616c4f67ca7e0c665071e47",
+    "formal/NPFormal/SubsetFieldWidths.lean": "377d92c41727917ce68285cc5c13dffa178f77299fd70783507396495e126c65",
+    "formal/NPFormal/SubsetILP.lean": "4c8714213e4948a4df312b756645eef94e5036990271ea6b4ebdeee428c3b2d7",
+    "formal/NPFormal/SubsetILPBounds.lean": "4714d49d36d4f354bf52ea95a55ce3d8162f889eb51b3dc72eba7098e0c4fda0",
+    "formal/NPFormal/SubsetKernels.lean": "6d83ddaaed7464bc2e978b0590d697f1a6c93882bbed307c3039d000d34241db",
+    "formal/NPFormal/SubsetPolarity.lean": "f222f7eeea352fc9883af285bb3892c971b7879e5da23d0cb4fa3596770a1de5",
+    "formal/NPFormal/SubsetPolarityBounds.lean": "37cabe973c294cb5fda72f090412e46ed6d2779113b9f0ba521e2eb6d9774318",
+    "formal/NPFormal/SubsetPolaritySelection.lean": "44841ad8632ed50a788bf2f9bfbac7205c33f9e4e3aa5887932fe91bc7014bf9",
+    "formal/NPFormal/SubsetRowBounds.lean": "71e6f81cc3063f74e52da37cfb6353634a0ef8a88ef264d55b97664d48e78a1a",
+    "formal/NPFormal/SubsetRows.lean": "99e3c546ef46e62fdf6d7d7fc29d5993c38833b75f0224799afce4c37c60202d",
+    "formal/NPFormal/SubsetSwitch.lean": "dadb9e5c5e9275588244b71657ccaf2ca5e5c2264741d7d894267af11780166b",
+    "formal/NPFormal/SymmetricGraphs.lean": "60876b1efe9935f0e293a68efb19d62c294d85b7fab74a81281f2bfdbf347a74",
+    "formal/NPFormal/TemplateBridge.lean": "17d21fbf43ae9e7f3e88ac28b9beba319c9dbcba0adefbb45fc9eb92e73a7281",
+    "formal/NPFormal/Testing/GraphCases.lean": "8009a8eb2eb6c4b87e56176c0a707734b983c5c9ddc44ee53dbea26c25100fbb",
+    "formal/NPFormal/Testing/TourCases.lean": "6efa71dd070c6a3d6a45dce26335eabba7916d80d6c50f7b5209ff5c8b002713",
+    "formal/NPFormal/TraversalNeighbors.lean": "5c28253b071a4df949b4f7d9ed2554f0581a608d2f879de305ab52cd2a612dd2",
+    "formal/NPFormal/TraversalSymmetry.lean": "4258bdcd3b93a3f1c548c7ac62d5c1e39c644934fdfdd860d6f962776b98ce36",
+    "formal/NPFormal/UnorderedConstraints.lean": "1b9bb5c23fbff9a15b0fd8035a1b66b96d130b0aa5a6008031d181afa53c5699",
+    "formal/NPFormal/VertexSubsets.lean": "3966fdf6a8b0d495be678334596fc550cca081b9144c8a7b295a05564d39edb3",
+    "formal/NPFormal/WeightedCosts.lean": "25e92083b428293bdecf3b65cc8eedd82482fecdf0854819fbbd0b8035d103de",
+    "formal/NPFormal/WeightedTours.lean": "792110ab5d78e04ee4cc121c72701d055158431c455e829cb87ad87df314c9e5",
+    "formal/NPFormal/Witness.lean": "fdc6283432d55a391e29dbdf5499eecfac57ae3695959599f51f288a5e0e9fbe",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "formal/vendor/palomar/Complexity/SAT.lean": "56edf8fccc9aa9186b8f9ac1f5cec071e05be0c5999d22a1352d41e0851f890c",
+    "graphs.py": "a7f7c58d90fc79f593c0b955821f1b6ecdccfcf3901dc57b4d1b9755ff6bccf6",
+    "lab.py": "4c217a0b69e822a63800db0be8362599ae4649053bd6442cf956380651a28a96",
+    "research/lean_checked_replay.py": "732ca98b2891287e0f997e645351ec0a7a16bb3abefbadf17376bae7f50057d7",
+    "research/tsp/DegreeTwoWeights.lean": "1545693888aa3c3d1b5c459d0d7d8124fb47264acacbd690195d5b7206a27d4b",
+    "research/tsp/SortedTourMask.lean": "448804b861896d8c6d9d7fb387eb50879faf137d068fc768f1054d33ce2d015e",
+    "research/tsp/SortedTourProbes.lean": "61de7eb4e09321c820028a26f2e7db9867263e58e3a20886a6428aa8020f7059",
+    "research/tsp/verify_sorted_tour.py": "3c1d968c1e99d1cdd2d6af3dd5fdd4ab9b96d0c01c8ed1287192870a6beabeba",
+    "solvers.py": "3062cd1f2bd98c63b1b0f70bc393de117eb5737dcdfe2831ec8190c7eaf47049",
+    "tsp.py": "1279c479085009f33ada1f7c882afd7a253cdab5faec8dc4279ba036032fa906",
+    "tsp_sizes.py": "1ce45bb2fff98348801cf694a187e2823197d01afc66d93e5766be53c253de8b"
+  },
+  "successful": true,
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

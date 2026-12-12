@@ -1,0 +1,66 @@
+{
+  "audited_declarations": {
+    "NPFormal.MatchingOccurrenceCycle.closed_consistency": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.MatchingOccurrenceCycle.closed_extract": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.MatchingOccurrenceCycle.cycle_constant": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.MatchingOccurrenceCycle.extract_roundtrip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.MatchingOccurrenceCycle.locate_read": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.MatchingOccurrenceCycle.next_previous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.MatchingOccurrenceCycle.owner_next": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.MatchingOccurrenceCycle.previous_next": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.MatchingOccurrenceCycle.read_locate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "links": 42,
+  "memory": {
+    "hard_bytes": 1050000000,
+    "kind": "Windows Job Object commit limit"
+  },
+  "peak_job_commit_bytes": 880123904,
+  "profiles": 12,
+  "sha256": {
+    "families/boolean.py": "5060379ce6a6b2de0246ae2b30120ff1d6fd1e771d6031eb019100cf69f21d4e",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "reductions.json": "f37b718d0f0f2cbdc6b355737bd53ec98f5bb9c87fa05dc777817ae3c2fb6aeb",
+    "research/lean_checked_replay.py": "732ca98b2891287e0f997e645351ec0a7a16bb3abefbadf17376bae7f50057d7",
+    "research/set_matching/MatchingOccurrenceCycle.lean": "e87d65c3fdbb61dd0711ad3f1e80514e89edd895ee5ba66f0aff0befc03fc4df",
+    "research/set_matching/verify_occurrence_cycle.py": "51b697e0384277b1c31fdb97f4d118ea09d246e94725d52119e2d13a3dc1e27e",
+    "transforms/set_matching.py": "80c47459b3c1c2ada586a22caae53e56e3c86dbbfffe82831e155a6d06e91ab2"
+  },
+  "successful": true,
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

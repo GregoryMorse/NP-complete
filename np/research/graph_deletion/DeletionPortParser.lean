@@ -1,4 +1,4 @@
-import DeletionPortRaw
+import DeletionProductionViews
 set_option autoImplicit false
 set_option warningAsError true
 
@@ -85,8 +85,7 @@ def arcName {m : Nat} (raw : Edges m) (someArc : 0<raw.length) (a : Arc (layout 
 def checkWithArcs {m q : Nat} (raw : Edges m) (someArc : 0<raw.length) (budget : Nat)
     (owner : Option (Fin (pairs raw).length → Fin q)) : Bool :=
   decide (1≤budget) && decide (0<(pairs raw).length) && decide (0<(base raw).length) &&
-    DeletionPortRaw.checkShape (layout raw) raw (vertexName raw) (arcName raw someArc) &&
-    DeletionCoverGuard.check (costs (layout raw)) budget owner
+    DeletionProductionViews.portCheck (layout raw) raw (vertexName raw) (arcName raw someArc) budget owner
 
 def checked {m q : Nat} (raw : Edges m) (budget : Nat) (owner : Option (Fin (pairs raw).length → Fin q)) : Bool :=
   if someArc : 0<raw.length then checkWithArcs raw someArc budget owner else false
@@ -103,16 +102,15 @@ theorem certificates {m q : Nat} (raw : Edges m) (budget : Nat)
       DeletionCoverGuard.Guard (costs (layout raw)) budget := by
   have someArc := nonempty_of_checked raw budget owner ok
   have checkedEnough : checkWithArcs raw someArc budget owner=true := by simpa [checked,someArc] using ok
-  have done := (Bool.and_eq_true _ _).mp checkedEnough
-  exact ⟨DeletionPortRaw.checked_shape _ _ _ _ ((Bool.and_eq_true _ _).mp done.1).2,
-    DeletionCoverGuard.check_sound _ budget owner done.2⟩
+  exact DeletionProductionViews.portCertificates _ _ _ _ _ _ ((Bool.and_eq_true _ _).mp checkedEnough).2
 
 def witnesses {m q : Nat} (raw : Edges m) (budget : Nat)
     (owner : Option (Fin (pairs raw).length → Fin q)) (ok : checked raw budget owner=true) :
     let someArc := nonempty_of_checked raw budget owner ok
     WitnessEquiv (DeletionPortRaw.RawWords raw budget)
-      {w // covers (base raw) (fun i => w (arcName raw someArc (.internal i))) ∧ selectedCount w≤budget} :=
-  let proof := certificates raw budget owner ok
-  DeletionPortRaw.witnesses proof.1 budget proof.2
+      {w // covers (base raw) (fun i => w (arcName raw someArc (.internal i))) ∧ selectedCount w≤budget} := by
+  let someArc := nonempty_of_checked raw budget owner ok
+  have checkedEnough : checkWithArcs raw someArc budget owner=true := by simpa [checked,someArc] using ok
+  exact DeletionProductionViews.portWitnesses _ _ _ _ _ _ ((Bool.and_eq_true _ _).mp checkedEnough).2
 
 end NPFormal.DeletionPortParser

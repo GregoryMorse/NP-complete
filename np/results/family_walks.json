@@ -4,7 +4,7 @@
   "tests_run": 11,
   "failures": 0,
   "errors": 0,
-  "elapsed_seconds": 39.85120249999454,
+  "elapsed_seconds": 43.506108100002166,
   "sha256": {
     "families/walks.py": "d6b12a9c601c5b8ce92eb605af44a6eaafa0363905953b36296cdbb0b1a14020",
     "families/partitions.py": "9cf00d2caf08c408ab9287f07644130113c5edd1e9627883e781bc402ad8a2b6",
@@ -15,12 +15,12 @@
     "encodings/functional.py": "b999141c66be5d2a14883e9f4a1d9570c4e9af226399fff4455a52173a48bb8b",
     "encodings/binary_domains.py": "06998583c8cecba1512bea76a4d81417c1cf5e62974ff4f0632a6489893c9cbb",
     "classic.py": "17ee6726d6cbc22a3c3728fbc7368ab1152f45abbd3354cdc01bfc0704318f8e",
-    "rubin.py": "e84b6cb98201b62ccd7ce05c7201c62730877731485ff781b3271e259ee3aced",
+    "rubin.py": "edd1f6fd9a12fcfa6df7369b4d423283e322fcffe26615f648f21fa96f740984",
     "graphs.py": "a7f7c58d90fc79f593c0b955821f1b6ecdccfcf3901dc57b4d1b9755ff6bccf6",
     "circuits.py": "bed3d1003320e59c5be20038c641386bdae5080e7e80873a9a52c72d480b443b",
     "model.py": "22a1bf4f8749270ecd1e7ffa60c4f3c3143f3b035d186043485dbe1c5af506c1",
     "reductions.py": "ebaf184eaaa8930e160989c1369acab943d795a73f9e853a6d3c358c539f96e4",
-    "formulas.py": "5ba36617c9fba0d7f51e8420af79146bae90a635e58404a7f1d4e2adab0a353a",
+    "formulas.py": "4aded3b267596655f74346639d6bfa966f53a0406ff6c5f7194760673386cbf8",
     "lab.py": "4c217a0b69e822a63800db0be8362599ae4649053bd6442cf956380651a28a96",
     "families/dispatch.py": "7c8debba52754ee7d4594ea4634cd2bb4179762c610136a8bbd7922151ae7b99",
     "tests/test_walks.py": "7147c46380eeb1600d5434d562f33944c658906042b82fb3cdd68f42bec0da17",
@@ -30,7 +30,7 @@
     "families/coloring.py": "ef0a7bf59886bb14f0fb97c4e062fb3b8a57f4525c863d2ab5b6ba28ac4cb3c0",
     "transforms/__init__.py": "de550503d2915193c4efe01dfd53042df25f7fae2ce17a0bcbbaa5614684c253",
     "verify.py": "642fac38b05a29e17dff6568b3cfa515d8c1a7022beb52289e721cdd1f8aac2e",
-    "counting_contracts.py": "22836e8382b6416ff45cdbe3a14801fc6d9355a3d6bca317eeb35cd0aa1562ea",
+    "counting_contracts.py": "59c3b823726204d9940c31fcf8c2e08ad3a5b214d7e80a140a831e072329d7d3",
     "families/independent_sets.py": "a1552ae1d587f9e086bfdf299c9039bafe17c8c4bc5d5f58c48afd66aa3438f9",
     "families/exact_cover.py": "58a2421e6452e3ce380d214ca5d0993aaf2e3a8f390a2b953d1e0e89deb3e43b",
     "encodings/exact_one.py": "0c07647e6f3b2072919998dbde3ca649ab7a5bf4c4812f4c7f3ed1ddd69b3dc8",
@@ -49,5 +49,5 @@
     "transforms/ilp_cnf.py": "cdc73cac514dd6670555cc34151ef30f14f25c5d8a671b3ecebac99c6d3c3a1f",
     "tools/verify_family.py": "9030cbb09350c22812ccd5b974f2e6b5052f6d4dc949c6daa7e8798924939281"
   },
-  "test_log": "test_all_small_graphs_native_paths_cycles_and_every_bound (test_walks.LongestWalkTests.test_all_small_graphs_native_paths_cycles_and_every_bound) ... ok\ntest_all_tiny_outgoing_modes_widths_sizes_and_full_target_oracles (test_walks.LongestWalkTests.test_all_tiny_outgoing_modes_widths_sizes_and_full_target_oracles) ... ok\ntest_edgeless_path_index_is_bijective_with_minimum_input_width (test_walks.LongestWalkTests.test_edgeless_path_index_is_bijective_with_minimum_input_width) ... ok\ntest_frontier_deduplication_and_bad_options (test_walks.LongestWalkTests.test_frontier_deduplication_and_bad_options) ... ok\ntest_large_trees_cycles_complete_graphs_and_components_no_enumeration (test_walks.LongestWalkTests.test_large_trees_cycles_complete_graphs_and_components_no_enumeration) ... ok\ntest_raw_direct_closed_counts_for_all_densities_and_bounds (test_walks.LongestWalkTests.test_raw_direct_closed_counts_for_all_densities_and_bounds) ... ok\ntest_spanning_bridges_and_empty_hamiltonian_path_all_small_graphs (test_walks.LongestWalkTests.test_spanning_bridges_and_empty_hamiltonian_path_all_small_graphs) ... ok\ntest_spanning_native_kernel_is_reused_without_source_metadata (test_walks.LongestWalkTests.test_spanning_native_kernel_is_reused_without_source_metadata) ... ok\ntest_unique_sentinel_suffix_and_rejected_padding_holes (test_walks.LongestWalkTests.test_unique_sentinel_suffix_and_rejected_padding_holes) ... ok\ntest_validation_signed_wide_bounds_and_constructor_independence (test_walks.LongestWalkTests.test_validation_signed_wide_bounds_and_constructor_independence) ... ok\ntest_vertex_relabeling_and_cycle_rotation_reversal_conventions (test_walks.LongestWalkTests.test_vertex_relabeling_and_cycle_rotation_reversal_conventions) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 39.851s\n\nOK\n"
+  "test_log": "test_all_small_graphs_native_paths_cycles_and_every_bound (np.tests.test_walks.LongestWalkTests.test_all_small_graphs_native_paths_cycles_and_every_bound) ... ok\ntest_all_tiny_outgoing_modes_widths_sizes_and_full_target_oracles (np.tests.test_walks.LongestWalkTests.test_all_tiny_outgoing_modes_widths_sizes_and_full_target_oracles) ... ok\ntest_edgeless_path_index_is_bijective_with_minimum_input_width (np.tests.test_walks.LongestWalkTests.test_edgeless_path_index_is_bijective_with_minimum_input_width) ... ok\ntest_frontier_deduplication_and_bad_options (np.tests.test_walks.LongestWalkTests.test_frontier_deduplication_and_bad_options) ... ok\ntest_large_trees_cycles_complete_graphs_and_components_no_enumeration (np.tests.test_walks.LongestWalkTests.test_large_trees_cycles_complete_graphs_and_components_no_enumeration) ... ok\ntest_raw_direct_closed_counts_for_all_densities_and_bounds (np.tests.test_walks.LongestWalkTests.test_raw_direct_closed_counts_for_all_densities_and_bounds) ... ok\ntest_spanning_bridges_and_empty_hamiltonian_path_all_small_graphs (np.tests.test_walks.LongestWalkTests.test_spanning_bridges_and_empty_hamiltonian_path_all_small_graphs) ... ok\ntest_spanning_native_kernel_is_reused_without_source_metadata (np.tests.test_walks.LongestWalkTests.test_spanning_native_kernel_is_reused_without_source_metadata) ... ok\ntest_unique_sentinel_suffix_and_rejected_padding_holes (np.tests.test_walks.LongestWalkTests.test_unique_sentinel_suffix_and_rejected_padding_holes) ... ok\ntest_validation_signed_wide_bounds_and_constructor_independence (np.tests.test_walks.LongestWalkTests.test_validation_signed_wide_bounds_and_constructor_independence) ... ok\ntest_vertex_relabeling_and_cycle_rotation_reversal_conventions (np.tests.test_walks.LongestWalkTests.test_vertex_relabeling_and_cycle_rotation_reversal_conventions) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 43.504s\n\nOK\n"
 }

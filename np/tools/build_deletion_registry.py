@@ -25,14 +25,14 @@ def main():
     previous = {r["id"]: r for r in data["implementations"] if r.get("deletion_family")}
     entries = [r for r in data["implementations"] if not r.get("deletion_family")]
 
-    def add(identifier, source, target, function, **options):
+    def add(identifier, source, target, function, *, counting="bijective", **options):
         row = dict(
             id=identifier,
             source=source,
             target=target,
             function=function,
             options=options,
-            counting="bijective",
+            counting=counting,
             direct=True,
             deletion_family=True,
             family="graph-deletion",
@@ -43,10 +43,11 @@ def main():
             evidence="GRAPH_DELETION.md; tests/test_deletion_native.py; tests/test_deletion_encodings.py; fixtures/deletions.json",
             optimality_status="tested_family_frontier_global_literature_optimum_unproved",
         )
-        for key in ("positive_fixture", "positive_counting_passed"):
+        for key in ("positive_fixture", "positive_counting_passed", "strict_counting_passed"):
             if key in previous.get(identifier, {}):
                 row[key] = previous[identifier][key]
         entries.append(row)
+        return row
 
     add(
         "GD01",
@@ -68,6 +69,29 @@ def main():
                         cardinality_encoding=card,
                         graph_encoding=graph,
                     )
+    kind = "directed-feedback-arc-set"
+    divided = add("GD02F-" + kind, "3sat", kind, "threecnf_to_deletion",
+                  counting="constant_factor", target_id=kind, arc_division=True)
+    divided.update(
+        count_factor_kind="arc_deletion_unused_variables",
+        count_factor_formula="1 if z>0 else 2**A",
+        uniform_fiber_proved=True,
+        positive_fixture="3sat/positive-minimal",
+        strict_fixture="3sat/free-three-for-partitions",
+        exact_comparison="GD02-" + kind,
+        evidence="GRAPH_DELETION.md; research/graph_deletion/DeletionSatDivision.lean; "
+                 "tests/test_deletion_encodings.py",
+    )
+    for kind in ("feedback-vertex-set", "odd-cycle-transversal"):
+        decision = add("GD02D-" + kind, "3sat", kind, "threecnf_to_deletion",
+                       counting="decision_only", target_id=kind, fan_decision=True)
+        decision.update(
+            positive_fixture="3sat/positive-minimal",
+            strict_fixture="3sat/free-three-for-partitions",
+            exact_comparison="GD02-" + kind,
+            evidence="GRAPH_DELETION.md; research/graph_deletion/DeletionSatFanDecision.lean; "
+                     "tests/test_deletion_encodings.py",
+        )
     if args.promote:
         report = json.loads(
             (ROOT / "results/family_deletions.json").read_text(encoding="utf-8")
@@ -86,11 +110,16 @@ def main():
         for name, digest in report["sha256"].items():
             if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest:
                 raise AssertionError("stale deletion evidence: " + name)
-        passed = {r["variant"] for r in counted["records"]}
+        passed = {r["variant"]: r for r in counted["records"]}
         for row in entries:
             if row.get("deletion_family"):
                 if row["id"] not in passed:
                     raise AssertionError("positive counting example missing")
+                if row["counting"] != "bijective":
+                    strict = passed[row["id"]].get("strict", {})
+                    if not strict or strict["target_count"] <= strict["source_count"]:
+                        raise AssertionError("strict counting example missing")
+                    row["strict_counting_passed"] = True
                 row.update(
                     status="tested",
                     boundary_tests_passed=True,

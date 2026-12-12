@@ -1,0 +1,66 @@
+{
+  "successful": true,
+  "scope": "Isolated OR3 with retained distinct inputs and one explicit reference.",
+  "minimum_for_any_positive_uniform_factor": 4,
+  "minimum_literal_occurrences_for_any_positive_uniform_factor": 12,
+  "anchored_exact_fibers": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "raw_factor_two_fibers": [
+    0,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "anchored_decision_fibers": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1
+  ],
+  "replay": {
+    "private_helpers_in_replay": 5,
+    "semantic_rows": 409,
+    "viable_rows": 380,
+    "by_triple_count": {
+      "1": {
+        "tested": 380,
+        "decision": 0
+      },
+      "2": {
+        "tested": 72010,
+        "decision": 30
+      },
+      "3": {
+        "tested": 9073260,
+        "decision": 14160
+      }
+    }
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1450000000
+  },
+  "peak_job_commit_bytes": 36261888,
+  "sha256": {
+    "research/nae_reverse/terminal_uniform.py": "a9267d4c97130d9a67494ba082b57ece89532ebfac02c6389ff2da51ca182874",
+    "research/nae_reverse/terminal_certificates.py": "b52da69bec2a2d349a97c70f39c877838ed72784ac59b881fa0334f62016f350",
+    "optimality/spec.py": "40d13f82ef90234ab51fbcfb1ec119b3e2b9edb0e4f3cc7c52d6a6e83092ec6f",
+    "optimality/relations.py": "a0f646752fe21425ada48655d9abdeecf02b955c8c0559f3a5bbbbcbec8c7f79"
+  }
+}

@@ -12,11 +12,11 @@ sys.path.insert(0, str(ROOT.parent))
 from np.optimality.memory import limit_memory, peak_memory
 from np.optimality.atlas import write_manifest
 from np.optimality.exact import verify_certificate
+from np.research.nae_reverse.terminal_uniform import prove_no_three
 
 
 def main():
     memory = limit_memory(2000)
-    write_manifest()
     stream = io.StringIO()
     started = time.monotonic()
     modules = ['np.tests.test_optimality','np.tests.test_optimality_families','np.tests.test_optimality_scope',
@@ -31,6 +31,33 @@ def main():
     modules.append('np.tests.test_linear_equality')
     modules.append('np.tests.test_sum_normalization')
     modules.append('np.tests.test_partition_forward')
+    modules.append('np.tests.test_set_cover')
+    modules.append('np.tests.test_k25')
+    modules.append('np.tests.test_cut_division')
+    modules.append('np.tests.test_partitions')
+    modules.append('np.tests.test_formulas')
+    modules.append('np.tests.test_formal_artifacts.FormalArtifactTests.'
+                   'test_clique_numeric_route_frontier_retains_width_item_tradeoffs')
+    modules.append('np.tests.test_formal_artifacts.FormalArtifactTests.'
+                   'test_mixed_radix_route_size_and_orientation_contracts')
+    modules.append('np.tests.test_formal_artifacts.FormalArtifactTests.'
+                   'test_clique_mixed_portfolio_changes_the_winning_prefix')
+    modules.append('np.tests.test_formal_artifacts.FormalArtifactTests.'
+                   'test_one_hot_guards_make_short_walk_prefix_parsimonious')
+    modules.append('np.tests.test_formal_artifacts.FormalArtifactTests.'
+                   'test_complete_walk_rank_targets_are_exact_and_use_minimal_rank_fields')
+    modules.append('np.tests.test_formal_artifacts.FormalArtifactTests.'
+                   'test_complete_walk_payload_layouts_and_count_recovery')
+    modules.append('np.tests.test_formal_artifacts.FormalArtifactTests.'
+                   'test_ranked_fifteen_guarded_source_frontiers')
+    modules.append('np.tests.test_formal_artifacts.FormalArtifactTests.'
+                   'test_ranked_choice_fifteen_cnf_and_ilp_targets')
+    modules.append('np.tests.test_formal_artifacts.FormalArtifactTests.'
+                   'test_ranked_choice_fifteen_numeric_targets')
+    modules.append('np.tests.test_formal_artifacts.FormalArtifactTests.'
+                   'test_ranked_choice_fifteen_coloring_targets')
+    modules.append('np.tests.test_formal_artifacts.FormalArtifactTests.'
+                   'test_ranked_choice_fifteen_subset_targets')
     hamiltonian_tests = ['np.tests.test_hamiltonian.'+name for name in (
         'NativeGraphTests.test_all_small_graphs_against_permutations',
         'NativeGraphTests.test_witness_and_graph_boundaries',
@@ -53,6 +80,9 @@ def main():
         if certificate and certificate['independently_proven']:
             verify_certificate(certificate)
             certificates.append(str(path.relative_to(ROOT/'results/optimality')).replace('\\','/'))
+    uniform_bound = ROOT/'results/nae-terminal-uniform.json'
+    assert json.loads(uniform_bound.read_bytes())['replay'] == prove_no_three()
+    write_manifest()
     research_sources=['research/or5_optimality.json','research/or5_reencoding.py','research/component_recoding.py',
         'optimality/cnf_spectra.py','tests/test_or5_optimality.py',
         'research/or_family.py','research/or_family_cases.json','preprocessing/or_unfold.py',
@@ -87,7 +117,8 @@ def main():
               ROOT/'tools/build_sum_normalization_fixtures.py',ROOT/'transforms/numeric.py',ROOT/'encodings/size_maps.py']
     files += [ROOT/'research/anchor_free_exact_one.md',ROOT/'research/or4_reencoding.md',ROOT/'research/or4_reencoding.py',ROOT/'tests/test_optimality_scope.py',ROOT/'research/or5_symbolic_proof.md',ROOT/'research/retained_or4_cores.md',ROOT/'research/or4_compiler_layout.md',ROOT/'research/hamiltonian_matrix_proof.md',ROOT/'research/hamiltonian_symmetry_proof.md',ROOT/'research/hamiltonian_split_proof.md',ROOT/'HAMILTONIAN.md']
     files += [ROOT/'rubin.py',ROOT/'tests/test_rubin.py',ROOT/'research/hamiltonian_path_attachment.md']
-    files += [ROOT/'RESEARCH_RESULTS.md',ROOT/'PAPERS.md',ROOT/'research/component_recoding.py',ROOT/'research/or4_optimality.py',ROOT/'research/or4_optimality.json',ROOT/'tests/test_component_recoding.py']
+    files += [ROOT/'RESEARCH_RESULTS.md',ROOT/'PAPERS.md',ROOT/'research/ranked_choices/README.md',
+              ROOT/'research/component_recoding.py',ROOT/'research/or4_optimality.py',ROOT/'research/or4_optimality.json',ROOT/'tests/test_component_recoding.py']
     files += [ROOT/p for p in research_sources]+[ROOT/'results/research_verification.json']
     files += [ROOT/'OR_FAMILY.md',ROOT/'GADGET_UNFOLDING.md',ROOT/'OR_RECURRENCE.md']
     files += [ROOT/'SUBSET_ILP.md',ROOT/'tests/test_subset_ilp.py',ROOT/'encodings/subset_policy.py',ROOT/'transforms/subset_ilp.py']
@@ -145,7 +176,68 @@ def main():
               ROOT/'tools/build_tsp_costs.py',ROOT/'tests/test_tsp_costs.py',ROOT/'tests/test_tsp.py']
     files += [ROOT/'graphs.py',ROOT/'hamiltonian.py',ROOT/'solvers.py',ROOT/'tests/test_hamiltonian.py']
     files += [ROOT/'counting_contracts.py',ROOT/'routing.py',ROOT/'verify.py',ROOT/'tests/test_hamiltonian_counting.py',
-              ROOT/'tools/build_hamiltonian_counting.py']
+              ROOT/'tools/build_hamiltonian_counting.py',ROOT/'GRAPH_DELETION.md',ROOT/'SET_MATCHING.md',
+              ROOT/'BOOLEAN_FAMILY.md',ROOT/'CLIQUE_PARTITIONS.md',ROOT/'LONG_WALKS.md',ROOT/'tests/test_partitions.py',
+              ROOT/'results/family_partitions.json']
+    for name in ('hamiltonian-arc-support-lean.json', 'hamiltonian-guarded-row-lean.json',
+                 'hamiltonian-guarded-ports-lean.json', 'sat-hamiltonian-lean.json',
+                 'sat-hamiltonian-routes-lean.json', 'sat-hamiltonian-suffixes-lean.json', 'hamiltonian-port-size-lean.json',
+                 'hamiltonian-directed-paths-lean.json', 'hamiltonian-undirected-paths-lean.json',
+                 'hamiltonian-cycle-destinations-lean.json', 'fixed-hamiltonian-path-cycle-lean.json',
+                 'native-hamiltonian-paths-lean.json', 'hamiltonian-path-verifier-lean.json', 'long-walk-cnf-live-lean.json',
+                 'long-walk-registered-routes-lean.json', 'long-walk-narrow-frontier-lean.json',
+                 'complete-walk-rank-lean.json', 'complete-walk-knapsack-factor-lean.json',
+                 'complete-walk-knapsack-payload-lean.json',
+                 'ranked-fifteen-frontier-lean.json',
+                 'ranked-choice-fifteen-lean.json',
+                 'ranked-choice-fifteen-numeric-lean.json',
+                 'ranked-choice-fifteen-coloring-lean.json',
+                 'ranked-choice-fifteen-normalized-lean.json',
+                 'ranked-choice-fifteen-subsets-lean.json', 'ranked-choice-fifteen-subset-frontier-lean.json',
+                 'ranked-choice-fifteen-clique-frontier-lean.json',
+                 'graph-deletion-numeric-routes-lean.json',
+                 'graph-deletion-signed-routes-lean.json', 'graph-deletion-sat-source-lean.json',
+                 'graph-deletion-registered-routes-lean.json', 'graph-deletion-cover-to-directed-lean.json',
+                 'matching-registered-routes-lean.json', 'matching-ilp-lean.json', 'x3c-packing-lean.json',
+                 'matching-sm10-lean.json', 'clique-partitions-lean.json', 'clique-partition-binary-cnf-lean.json',
+                 'clique-partition-one-hot-lean.json', 'clique-partition-layout-comparison-lean.json',
+                 'raw-coloring-cnf-lean.json', 'normalized-color-layout-lean.json',
+                 'normalized-color-cnf-lean.json',
+                 'sat-circuit-lean.json', 'circuit-cnf-lean.json',
+                 'circuit-gate-minimum-lean.json',
+                 'set-cover-ilp-lean.json', 'set-cover-sparse-count-lean.json', 'dominating-set-lean.json',
+                 'coverage-promotion-routes.json', 'coverage-deletion-routes-lean.json',
+                 'pseudo-boolean-routes-lean.json', 'pseudo-boolean-cardinality-one-lean.json',
+                 'sat-ilp-routes-lean.json',
+                 'quadratic-routes-lean.json', 'sat-qubo-lean.json', 'sat-qubo-normalization-lean.json',
+                 'cut-routes-lean.json', 'sat-cut-lean.json', 'sat-cut-simple-lean.json',
+                 'cut-odd-clique-lean.json',
+                 'cut-guarded-routes-lean.json', 'maxsat-routes-lean.json', 'maxsat-cnf-outgoing-lean.json',
+                 'tsp-sorted-tour-lean.json', 'tsp-tour-decoder-lean.json', 'tsp-arithmetic-lean.json',
+                 'tsp-cycle-frontier-lean.json', 'tsp-degree-rows-lean.json', 'tsp-registered-routes-lean.json',
+                 'tsp-exact-two-minima-lean.json', 'tsp-compact-cnf-lean.json', 'ranked-counted-routes-lean.json',
+                 'shape-adapters-lean.json', 'clique-partition-numeric-frontier-lean.json',
+                 'clique-partition-four-payload-lean.json',
+                 'clique-partition-mixed-portfolio-lean.json', 'graph-deletion-mixed-portfolio-lean.json',
+                 'sat-mixed-radix-lean.json',
+                 'steiner-routes-lean.json', 'steiner-division-lean.json', 'steiner-cnf-outgoing-lean.json',
+                 'steiner-path-frontier-lean.json',
+                 'color-table-routes-lean.json', 'list-precolor-lean.json', 'sat-palette-lean.json', 'sat-palette-layout-lean.json',
+                 'sat-palette-count-routes-lean.json', 'triple-routes-lean.json',
+                 'triple-width-lean.json', 'triple-compact-lean.json', 'nae-reverse-routes-lean.json',
+                 'nae-terminal-lean.json', 'nae-terminal-uniform.json',
+                 'nae-positive-routes-lean.json', 'nae-positive-anchor-lean.json',
+                 'exact-one-terminals-lean.json', 'exact-one-reverse-routes-lean.json',
+                 'exact-one-positive-index-lean.json', 'exact-one-positive-minimum-lean.json',
+                 'exact-one-positive-routes-lean.json'):
+        focused = ROOT/'results'/name
+        if focused.is_file():
+            files.append(focused)
+            evidence = json.loads(focused.read_text(encoding='utf-8'))
+            files.extend(ROOT/p for p in evidence.get('sha256', {}))
+    files += [ROOT/'tests/test_set_cover.py', ROOT/'tests/test_k25.py', ROOT/'K25.md', ROOT/'SAT_NAE.md',
+              ROOT/'tests/test_cut_division.py', ROOT/'research/cuts/division.py',
+              ROOT/'research/cuts/OddCliqueGap.lean', ROOT/'tests/test_formulas.py']
     files += [p for p in (ROOT/'results/optimality').rglob('*.json') if p.name != 'verification.json']
     report = dict(schema_version=1, successful=result.wasSuccessful(), tests_run=result.testsRun,
                   unittest_names=modules+hamiltonian_tests,focused_hamiltonian_methods=len(hamiltonian_tests),
@@ -153,6 +245,7 @@ def main():
                   elapsed_seconds=time.monotonic()-started,
                   memory=memory, peak_job_commit_bytes=peak_memory(),
                   independently_replayed_certificates=certificates,
+                  independently_replayed_uniform_bounds=[uniform_bound.relative_to(ROOT).as_posix()],
                   full_grid_global_optimality=False,
                   sha256={str(p.relative_to(ROOT)).replace('\\','/'):hashlib.sha256(p.read_bytes()).hexdigest() for p in files},
                   log=stream.getvalue())

@@ -464,11 +464,18 @@ def _cnf_to_cycle_decision(problem, source_id, *, undirected=False):
                      "decision_only", predicted, decode, None, layout)
 
 
+def _orient_at_anchor(cycle, anchor):
+    index = cycle.index(anchor)
+    forward = cycle[index:] + cycle[:index]
+    return forward if forward[1] < forward[-1] else (forward[0],) + forward[:0:-1]
+
+
 def undirected_to_directed_bijective(graph: Graph) -> Reduction:
     """Select exactly one unordered incident pair, fixing its traversal orientation.
 
-    A private guarded-port gadget consumes every unselected entry/exit port.
-    The selected pair leaves exactly two ports for the source spanning path.
+    At degree two or three, deleting two extreme arcs selects one orientation
+    of every pair. At higher degrees the terminal picks one pair and the
+    guarded rows consume the unselected entry and exit ports.
     No SAT encoding, public reduction composition, or solver is called.
     """
     if graph.directed:
@@ -485,77 +492,62 @@ def undirected_to_directed_bijective(graph: Graph) -> Reduction:
                          graph, target, "bijective", GraphSize(0, 0), invalid, invalid,
                          {"anchor": anchor, "degree": degree, "pairs": ()})
 
-    def orient(cycle):
-        index = cycle.index(anchor)
-        forward = cycle[index:] + cycle[:index]
-        return forward if forward[1] < forward[-1] else (forward[0],) + forward[:0:-1]
-
-    if degree == 2:
-        left, right = adjacency[anchor]
-        arcs = [(u, v) for u, v in graph.edges if anchor not in (u, v)]
-        arcs = [a for u, v in arcs for a in ((u, v), (v, u))]
-        arcs.extend(((anchor, left), (right, anchor)))
-        target = Graph(n, tuple(arcs))
+    neighbors = adjacency[anchor]
+    pairs = tuple((u, v) for i, u in enumerate(neighbors) for v in neighbors[i+1:])
+    if degree <= 3:
+        removed = {(neighbors[0], anchor), (anchor, neighbors[-1])}
+        target = Graph(n, tuple(arc for u, v in graph.edges
+                                for arc in ((u, v), (v, u)) if arc not in removed))
         def encode(cycle):
             if not graph.accepts(cycle):
                 raise ValueError("invalid source cycle")
-            return canonical_cycle(orient(tuple(cycle)))
+            return canonical_cycle(_orient_at_anchor(tuple(cycle), anchor))
         def decode(cycle):
             if not target.accepts(cycle):
                 raise ValueError("invalid target cycle")
             return canonical_cycle(cycle, directed=False)
         return Reduction("H07", "undirected-hamiltonian-cycle", "directed-hamiltonian-cycle",
                          graph, target, "bijective", GraphSize(n, 2*e-2), decode, encode,
-                         {"anchor": anchor, "degree": degree, "pairs": ((left, right),)})
+                         {"anchor": anchor, "degree": degree, "pairs": pairs})
 
-    neighbors = adjacency[anchor]
-    pairs = tuple((u, v) for i, u in enumerate(neighbors) for v in neighbors[i+1:])
+    return _compact_cycle_selector(graph, anchor, pairs)
+
+
+def _compact_cycle_selector(graph, anchor, pairs):
     p = len(pairs)
-    zero = 1
-    choices = tuple(range(2, p+2))
-    constraints = [(zero, zero, -zero)]
-    prefixes = []
-    next_var, prefix = p+2, choices[0]
-    for choice in choices[1:-1]:
-        output = next_var
-        next_var += 1
-        constraints.append((prefix, choice, -output))
-        prefixes.append((prefix, choice, output))
-        prefix = output
-    constraints.append((prefix, choices[-1], zero))
-    base_relations = len(constraints)
-    # A false choice consumes its entry and exit vertices inside its row.
-    constraints.extend((-choice,) for choice in choices for _ in range(2))
-    gadget, layout = _port_graph(list(range(1, next_var)), constraints, mandatory=True)
-    entry_ports = layout["clause_vertices"][base_relations::2]
-    exit_ports = layout["clause_vertices"][base_relations+1::2]
-    external = {u: gadget.nvertices+i for i, u in enumerate(u for u in range(n) if u != anchor)}
+    choices = tuple(range(1, p + 1))
+    constraints = tuple((-choice,) for choice in choices for _ in range(2))
+    gadget, layout = _port_graph(choices, constraints, mandatory=True)
+    entry_ports = layout["clause_vertices"][::2]
+    exit_ports = layout["clause_vertices"][1::2]
+    external = {u: gadget.nvertices + i for i, u in enumerate(v for v in range(graph.nvertices)
+                                                             if v != anchor)}
+    terminal = layout["terminal"]
     arcs = set(gadget.edges)
-    arcs.remove((layout["terminal"], 0))
+    arcs.remove((terminal, 0))
     for u, v in graph.edges:
         if anchor not in (u, v):
             arcs.update(((external[u], external[v]), (external[v], external[u])))
-    for (u, v), enter, leave in zip(pairs, entry_ports, exit_ports):
-        arcs.update(((layout["terminal"], enter), (enter, external[u]),
-                     (external[v], leave), (leave, 0)))
-    target = Graph(gadget.nvertices+n-1, tuple(arcs))
-    predicted = GraphSize(n+24*p-3, 2*(e-degree)+51*p-6)
+    for (u, v), enter, leave in zip(pairs, entry_ports, exit_ports, strict=True):
+        arcs.update(((terminal, enter), (enter, external[u]), (external[v], leave), (leave, 0)))
+    target = Graph(gadget.nvertices + graph.nvertices - 1, tuple(arcs))
+    degree = len(graph.adjacency[anchor])
+    predicted = GraphSize(graph.nvertices + 11*p, 2*(len(graph.edges) - degree) + 24*p)
 
     def encode(cycle):
         if not graph.accepts(cycle):
             raise ValueError("invalid source cycle")
-        traversal = orient(tuple(cycle))
+        traversal = _orient_at_anchor(tuple(cycle), anchor)
         selected = pairs.index((traversal[1], traversal[-1]))
-        values = [None, False] + [i == selected for i in range(p)]
-        for a, b, output in prefixes:
-            values.append(values[a] or values[b])
-        path = _port_path(layout, values)
-        result = path + (entry_ports[selected],) + tuple(external[u] for u in traversal[1:]) + (exit_ports[selected],)
+        bits = [False] + [i == selected for i in range(p)]
+        result = (_port_path(layout, bits) + (entry_ports[selected],)
+                  + tuple(external[u] for u in traversal[1:]) + (exit_ports[selected],))
         if not target.accepts(result):
             raise AssertionError("selector encoder invariant failed")
         return result
 
     reverse_external = {v: u for u, v in external.items()}
+
     def decode(cycle):
         if not target.accepts(cycle):
             raise ValueError("invalid target cycle")
@@ -567,7 +559,6 @@ def undirected_to_directed_bijective(graph: Graph) -> Reduction:
 
     return Reduction("H07", "undirected-hamiltonian-cycle", "directed-hamiltonian-cycle",
                      graph, target, "bijective", predicted, decode, encode,
-                     layout | {"anchor": anchor, "degree": degree, "pairs": pairs,
-                               "choices": choices, "prefixes": tuple(prefixes),
+                     layout | {"anchor": anchor, "degree": degree, "pairs": pairs, "choices": choices,
                                "entry_ports": entry_ports, "exit_ports": exit_ports,
-                               "external": external, "base_relations": base_relations})
+                               "external": external})

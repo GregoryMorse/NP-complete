@@ -65,6 +65,8 @@ E_route = E + 648S.
 
 The differences are nonnegative and strictly positive when S>0. This route is retained as a reference, not selected as a fallback over H06. The shorter H03->H02 has the same ordinary-case vector as H06, but materializes an intermediate graph; on the empty true formula it uses 6 vertices/edges versus H06's 3/3. Shared gadget proofs do not justify calling extra transformations free.
 
+Lean proves the two size differences for every nonempty formula without an empty clause. It also proves that the width compiler preserves the empty-clause test and leaves formulas with no clauses intact. Together with the tiny graph cases, this gives direct H06 a simultaneous vertex and edge minimum among the three named layouts for every CNF input. The focused replay checks all 18 target witness sets on nine profiles, including three strict size comparisons. [Comparison proof](research/hamiltonian_ports/SatCyclePrefixDominance.lean) · [Verification receipt](results/sat-cycle-prefix-dominance-lean.json).
+
 ## Reviewed TSP fallbacks and their complete parameter maps
 
 Let V be the final UHC graph order before H05. The three incoming fallbacks produce complete symmetric unsigned TSP with

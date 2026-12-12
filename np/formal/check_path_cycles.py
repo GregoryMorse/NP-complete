@@ -4,8 +4,7 @@ import json
 
 from np.graphs import Graph, brute_cycles
 from np.registry import build_reduction
-from np.rubin import HamiltonianPath, brute_paths
-from np.research.path_masks import reduce_path
+from np.rubin import HamiltonianPath, brute_paths, path_to_cycle
 
 
 def pairs(n, directed):
@@ -62,8 +61,9 @@ def check(output):
         checked.add(key)
         edges = tuple(e for i, e in enumerate(pairs(n, directed)) if mask & (1 << i))
         problem = HamiltonianPath(Graph(n, edges, directed))
-        reference = build_reduction('RB01-dhp' if directed else 'RB01-uhp', problem)
-        compact = reduce_path(problem)
+        reference = path_to_cycle(problem)
+        compact = build_reduction('RB01-dhp' if directed else 'RB01-uhp', problem)
+        assert compact.metadata['endpoint_sensitive']
         source_models = tuple(brute_paths(problem))
         check_profile(row['fixed'], key, problem, reference, source_models, fixed)
         check_profile(row['selected'], key, problem, compact, source_models, selected)

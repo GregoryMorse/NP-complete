@@ -18,6 +18,20 @@ def _target_order(cycle, tag, directed, root):
     return oriented[-k:]+oriented[:-k] if k else oriented
 
 
+def replay_fixtures(run):
+    """Keep every mask, root, and code check in a bounded Lean process."""
+    output = []
+    for n in range(5):
+        for directed in (0, 1):
+            positions = n * (n - 1) // (1 if directed else 2)
+            masks = 3 if n == 4 else 1 << positions
+            for start in range(0, masks, 8):
+                batch = min(8, masks - start)
+                output.append(run('env', 'lean', '-j', '1', '--run', 'HamiltonianVariantFixtures.lean',
+                                  str(n), str(directed), str(start), str(batch), timeout=300))
+    return ''.join(output)
+
+
 def check_fixtures(output):
     entries = registry()['implementations']
     seen = set()

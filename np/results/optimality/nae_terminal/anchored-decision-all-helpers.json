@@ -1,0 +1,135 @@
+{
+  "certificate": {
+    "schema_version": 1,
+    "kind": "finite_support_minimum_v1",
+    "basis": {
+      "schema_version": 1,
+      "kind": "boolean_constraint_cover_minimum_v1",
+      "specification": {
+        "boundary": 3,
+        "auxiliary": 2,
+        "width": 3,
+        "relation": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "contract": "decision",
+        "factor": 1,
+        "family": "nae",
+        "reference_mode": "anchored"
+      },
+      "specification_sha256": "1085a3623dd9238050b86b7dc42cdeab8eb78eceb9c2fa4ab4981382f2ad6c9c",
+      "clauses": [
+        [
+          1,
+          2,
+          5
+        ],
+        [
+          -5,
+          3,
+          4
+        ]
+      ],
+      "fiber_counts": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1
+      ],
+      "size": {
+        "variables": 5,
+        "auxiliary": 2,
+        "clauses": 2,
+        "literals": 6,
+        "maximum_width": 3
+      },
+      "lower_bound": {
+        "status": "no_gadget_within_bound",
+        "nodes": 279,
+        "witness_nodes": 255,
+        "cover_nodes": 24,
+        "elapsed_seconds": 0.007573100010631606,
+        "method": "witness_cover"
+      },
+      "independently_proven": true,
+      "scope": "Full frozen constraint universe and explicit decoder/witness domain at declared slots; minimum constraint count only.",
+      "global_reduction_optimality": false
+    },
+    "basis_sha256": "e51e5bc4aea1ed1c18a9b80058ae517df8e599bb5500111f4dc3f24dc005f5e2",
+    "specification": {
+      "boundary": 3,
+      "auxiliary": 2,
+      "width": 3,
+      "relation": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "contract": "decision",
+      "factor": 1,
+      "family": "nae",
+      "reference_mode": "anchored"
+    },
+    "specification_sha256": "1085a3623dd9238050b86b7dc42cdeab8eb78eceb9c2fa4ab4981382f2ad6c9c",
+    "clauses": [
+      [
+        1,
+        2,
+        5
+      ],
+      [
+        -5,
+        3,
+        4
+      ]
+    ],
+    "fiber_counts": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1
+    ],
+    "size": {
+      "variables": 5,
+      "auxiliary": 2,
+      "clauses": 2,
+      "literals": 6,
+      "maximum_width": 3
+    },
+    "essential_boundary_ports": [
+      0,
+      1,
+      2
+    ],
+    "required_helper_bound": 1,
+    "independently_proven": true,
+    "global_reduction_optimality": false,
+    "unbounded_auxiliary_minimum_constraints": true,
+    "unbounded_lower_contract": {
+      "kind": "decision"
+    },
+    "literal_optimal_at_minimum_clauses": false,
+    "scope": "Minimum constraints over every finite helper count in this family/decoder/reference interface; retained boundary bits. No arbitrary-reduction claim.",
+    "unbounded_auxiliary_minimum_occurrences": 6
+  }
+}

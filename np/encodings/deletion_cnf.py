@@ -2,8 +2,8 @@
 
 from functools import lru_cache
 from itertools import combinations
-from np.families.deletion_views import cover_view
-from np.families.independent_sets import clique_partition, indices as bit_indices
+from np.families.deletion_views import checked_clique_partition, cover_view
+from np.families.independent_sets import indices as bit_indices
 from .logic import Logic
 from .cardinality import upper, choose, ENCODINGS
 
@@ -166,8 +166,9 @@ def plan(
     retained = tuple(range(s))
     partition = ()
     tight = False
-    if view:
-        partition = clique_partition(view.conflicts, (1 << len(view.original)) - 1)
+    checked = None if view is None else checked_clique_partition(view.conflicts)
+    if checked is not None:
+        partition, _ = checked
         lower = len(view.original) - len(partition)
         if lower > p.threshold:
             return constant(False, ())

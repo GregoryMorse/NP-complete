@@ -16,7 +16,15 @@ Native CSP solving converts labels to local ordinal bitsets and uses the shared 
 
 For clause C and variable i, A[C,i]=#(-i in C)-#(i in C) and rhs[C]=#negative occurrences-1. The inequality is equivalent to at least one satisfied occurrence. Variables and clauses remain n,m; nonzeros and minimal signed widths follow these actual coefficients, including cancellation in tautologies. Witnesses are identical.
 
-Pseudo-Boolean to binary ILP keeps <= rows, negates >= rows, and emits both signs of equalities. Thus n'=n and m'=m+#equalities. The reverse map adds <= tags and retains the declared ILP widths. Both directions preserve the same full vector.
+Pseudo-Boolean to binary ILP keeps <= rows, negates >= rows, and emits both signs of equalities. The result keeps $n$ variables and has $m+e$ rows for $e$ equalities. Its nonzero count adds the number of source nonzeros in equality rows. Its two field widths are the minimum signed widths of the expanded coefficient and RHS data. The dense payload is $(m+e)(n b_A+b_{\mathrm{rhs}})$, using the destination widths. The reverse map adds <= tags and retains the declared ILP widths. Both directions preserve the full witness vector. [Signed row proof](research/pseudo_boolean/PseudoBooleanBridge.lean)
+
+Lean also checks the actual SAT and 3SAT coefficient map, including cancellation when the two signs of a variable occur in one clause. The dot product equals the number of negative occurrences minus the number of true literal occurrences. The RHS is the negative count minus one, so the two predicates agree on every assignment. [Clause-to-row proof](research/pseudo_boolean/ClausalPseudoBoolean.lean)
+
+### Exactly-one size minimum
+
+For the isolated equation $\sum_i x_i=1$ on $n\ge2$ labeled Boolean variables, the registered C02 compiler and the all-ones Subset Sum bridge emit the same two inequalities. The exact vector is $(n,2,2n,2,2,4n+4)$ for variables, rows, nonzeros, coefficient bits, RHS bits and dense payload. Lean proves simultaneous minima over all signed dense ILP systems that preserve the full predicate on those labels.
+
+Each row must accept every singleton. A row rejecting the all-zero word has a negative RHS and a negative coefficient in every column. A row rejecting a pair must have two positive coefficients and a positive RHS, so it is distinct from the row rejecting zero. Every coordinate occurs in a pair, so the remaining rows jointly contribute at least (n) nonzeros. The positive coefficients and RHS require at least two signed bits in each field. The registered two opposite inequalities attain the bounds. [Minimum proof](research/pseudo_boolean/CardinalityOne.lean) · [Lean and Python receipt](results/pseudo-boolean-cardinality-one-lean.json)
 
 ## Compact SAT to QUBO
 
@@ -29,6 +37,12 @@ For G=sum max(width(C)-2,0), n'=n+G. Signed literals substitute x or 1-x, and co
 ## QUBO to binary ILP
 
 For each nonzero pair introduce z_ij with z<=x_i, z<=x_j, x_i+x_j-z<=1. These three inequalities uniquely force z=x_i*x_j. Add the objective inequality with RHS B-c. With q nonzero pairs, n'=n+q, m'=3q+1 and nnz'=8q+nnz_linear. Minimal signed widths include actual objective coefficients, gadget coefficients and shifted RHS. Encoding appends the products; decoding discards them. No optimum-only restriction is introduced.
+
+The two-row Fortet encoding uses $-x_i-x_j+2z\le 0$ and $x_i+x_j-z\le 1$. It has the same witness bijection and emits $m'=2q+1$ and $\mathrm{nnz}'=7q+\mathrm{nnz}_{\mathrm{linear}}$. Write $N=n+q$, $A$ for the minimum signed width of the objective coefficients and $B'$ for the minimum signed width of the shifted RHS. When $q>0$, the three-row and two-row coefficient fields are respectively $\max(A,2)$ and $\max(A,3)$, while both RHS fields use $b=\max(B',2)$. When $q=0$, both use $A$ and $B'$. Each dense payload is $m'(N b_A+b)$. [Prior art on binary quadratic linearization](https://link.springer.com/article/10.1007/s10288-020-00460-z) · [Lean size formulas](research/quadratic/QuadraticSizes.lean)
+
+For $q>0$ and $A\ge 3$, the two-row encoding saves $q$ rows and nonzeros at the same field widths. For $q>0$ and $A\le 2$, its dense payload minus the three-row payload equals $N-qb$. The two-row layout can therefore use fewer, equal or more bits. The registered C05 bridge uses three rows per product. The two-row constructor is available as a research reference. [Python reference](research/quadratic/compact.py)
+
+Lean proves the complete frontier within the class of independent product blocks. Each block uses the original two input labels and one designated product output, with arbitrary signed inequalities on those coordinates. The final objective is fixed and rows share uniform signed fields. One of the two constructed layouts weakly dominates every admissible layout in rows, nonzeros, field widths and dense payload, including layouts that mix encodings. Each accepted source word has one completion under this interface. The proof class leaves cross-product inequalities and alternative witness coordinates open. [Product frontier](research/quadratic/ProductRows.lean) · [Composition bound](research/quadratic/ProductLayoutOptimality.lean) · [Lean and Python receipt](results/quadratic-routes-lean.json)
 
 ## Compact SAT to CSP and the hidden-variable map
 
@@ -54,4 +68,6 @@ These are polynomial maps in explicit-domain/table input length. They do not jus
 
 [Portable fixtures](fixtures/constraints.json) include named positive, negative, nontrivial and boundary cases for every new relation. [Saved family verification](results/family_constraints.json) and mandatory primitive counting evidence are required before promotion. The broader family grid is regenerated and audited after promotion.
 
-The local penalty equations and exact-count arguments are derived and tested here. [P83](PAPERS.md) is a relevant optimization/technique-transfer lead whose full construction and counting behavior are not yet audited. Stronger PB reasoning, native QUBO cut/polyhedral reasoning, alternative CSP encodings, scenario-specific Pareto comparisons, broad benchmarks and Lean proofs remain pending.
+The four signed-row adapters also supply typed witness maps for 38 registered routes. The audit checks 209 profiles across the direct and composed maps, including 185 complete target inventories. The probes cover all three row operators, cancellation, a 128-bit sign reversal and declared widths retained by the reverse map. [Lean and Python route receipt](results/pseudo-boolean-routes-lean.json)
+
+The local penalty equations and exact-count arguments are derived and tested here. [P83](PAPERS.md) is a relevant optimization and technique-transfer lead. Its complete construction and counting behavior remain to be audited. Open work includes stronger PB reasoning, native QUBO cut and polyhedral reasoning, alternative CSP encodings, scenario-specific Pareto comparisons, broad benchmarks and additional Lean proofs.

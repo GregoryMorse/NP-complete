@@ -35,15 +35,46 @@ def freeModels {W : Type} {n q p : Nat} {edges : Edges n} {owner : Fin n → Fin
   rw [complete_output s full] at codec
   exact (freeWords p).trans codec.symm
 
-theorem product_capacity {p variables d : Nat}
-    (put : ((Fin p → Bool) × Fin d) → Fin variables → Bool) (injective : Function.Injective put) :
-    2^p*d≤2^variables := by
-  let domain := (CanonicalColumns.columns p).product (finEnumeration d)
+theorem enumeration_capacity {W : Type} {variables : Nat} (domain : Enumeration W)
+    (put : W → Fin variables → Bool) (injective : Function.Injective put) :
+    domain.values.length≤2^variables := by
   let target := CanonicalColumns.columns variables
   have distinct : (domain.values.map put).Nodup := domain.nodup.map _ (fun _ _ neq eq => neq (injective eq))
   have bound := distinct.length_le_of_subset (l₂:=target.values) (fun v _ => target.complete v)
-  simpa only [List.length_map,domain,target,Enumeration.product_length,CanonicalColumns.columns_length,
-    finEnumeration,List.length_finRange] using bound
+  simpa only [List.length_map,target,CanonicalColumns.columns_length] using bound
+
+theorem product_capacity {p variables d : Nat}
+    (put : ((Fin p → Bool) × Fin d) → Fin variables → Bool) (injective : Function.Injective put) :
+    2^p*d≤2^variables := by
+  have limit := enumeration_capacity ((CanonicalColumns.columns p).product (finEnumeration d)) put injective
+  simpa only [Enumeration.product_length,CanonicalColumns.columns_length,finEnumeration,List.length_finRange]
+    using limit
+
+/-- More than half of the words on `p` bits require at least `p` declared bits
+    in any exact ordinary CNF, regardless of the choice of witness codec. -/
+theorem exact_dense_variables {W : Type} {p : Nat} (source : Enumeration W)
+    (dense : 2^p < 2*source.values.length) (target : CNF)
+    (codec : WitnessEquiv W (Solutions satProblem target)) : p≤target.n := by
+  have limit := enumeration_capacity source (fun w => (codec.encode w).val)
+    (fun _ _ equal => codec.encode_injective (Subtype.ext equal))
+  by_cases enough : p≤target.n
+  · exact enough
+  · have power : 2^(target.n+1)≤2^p :=
+      (Nat.pow_le_pow_iff_right (by decide : 1<2)).mpr (by omega)
+    rw [Nat.pow_succ] at power
+    omega
+
+theorem strict_dense_variables {W : Type} {p d : Nat} (source : Enumeration W)
+    (dense : 2^p < 2*source.values.length) (target : CNF)
+    (codec : WitnessEquiv (Solutions satProblem target) (W × Fin d)) (strict : 1<d) :
+    p<target.n := by
+  have limit := enumeration_capacity (source.product (finEnumeration d)) (fun w => (codec.decode w).val)
+    (fun _ _ equal => codec.symm.encode_injective (Subtype.ext equal))
+  simp only [Enumeration.product_length,finEnumeration,List.length_finRange] at limit
+  have lower : 2*source.values.length≤source.values.length*d := by
+    rw [Nat.mul_comm 2]
+    exact Nat.mul_le_mul_left _ (by omega)
+  exact (Nat.pow_lt_pow_iff_right (by decide : 1<2)).mp (Nat.lt_of_lt_of_le dense (Nat.le_trans lower limit))
 
 theorem exact_variables {W : Type} {p : Nat} (free : WitnessEquiv (Fin p → Bool) W)
     (target : CNF) (e : WitnessEquiv W (Solutions satProblem target)) : p≤target.n := by

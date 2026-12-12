@@ -867,7 +867,10 @@
       "parameter_formula_id": "RB01-dhp",
       "parameter_formula_file": "reduction_formulas.json",
       "positive_fixture": "directed-hamiltonian-path/nontrivial",
-      "positive_counting_passed": true
+      "positive_counting_passed": true,
+      "options": {
+        "endpoint_sensitive": true
+      }
     },
     {
       "id": "RB01-uhp",
@@ -885,7 +888,10 @@
       "parameter_formula_id": "RB01-uhp",
       "parameter_formula_file": "reduction_formulas.json",
       "positive_fixture": "undirected-hamiltonian-path/nontrivial",
-      "positive_counting_passed": true
+      "positive_counting_passed": true,
+      "options": {
+        "endpoint_sensitive": true
+      }
     },
     {
       "id": "T01-sat",
@@ -956,7 +962,9 @@
       "source": "set-cover",
       "target": "binary-ilp",
       "function": "set_to_ilp",
-      "options": {},
+      "options": {
+        "compact": true
+      },
       "counting": "bijective",
       "status": "tested",
       "direct": true,
@@ -1018,7 +1026,9 @@
       "source": "hitting-set",
       "target": "binary-ilp",
       "function": "set_to_ilp",
-      "options": {},
+      "options": {
+        "compact": true
+      },
       "counting": "bijective",
       "status": "tested",
       "direct": true,
@@ -7747,7 +7757,9 @@
       "source": "dominating-set",
       "target": "set-cover",
       "function": "dominating_to_cover",
-      "options": {},
+      "options": {
+        "compact": true
+      },
       "counting": "bijective",
       "status": "tested",
       "direct": true,
@@ -7927,13 +7939,97 @@
       "recovery": "#source=#target/2",
       "positive_fixture": "undirected-hamiltonian-cycle/nontrivial",
       "positive_counting_passed": true,
-      "strict_fixture": "undirected-hamiltonian-cycle/dense-k4-size-advantage",
+      "strict_fixture": "undirected-hamiltonian-cycle/dense-k5-size-advantage",
       "strict_counting_passed": true,
       "exact_comparison": "H07",
       "parameter_formula_id": "H04F",
       "parameter_formula_file": "reduction_formulas.json",
-      "preferred_scenario": "minimum_degree>=3; H07 is smaller or equal otherwise",
+      "preferred_scenario": "minimum_degree>=4; H07 is smaller or equal otherwise",
       "comparison": "K25.md; tests/test_k25.py"
+    },
+    {
+      "id": "GD02F-directed-feedback-arc-set",
+      "source": "3sat",
+      "target": "directed-feedback-arc-set",
+      "function": "threecnf_to_deletion",
+      "options": {
+        "target_id": "directed-feedback-arc-set",
+        "arc_division": true
+      },
+      "counting": "constant_factor",
+      "direct": true,
+      "deletion_family": true,
+      "family": "graph-deletion",
+      "status": "tested",
+      "witness_argument_recorded": true,
+      "boundary_tests_passed": true,
+      "counting_tests_passed": true,
+      "evidence": "GRAPH_DELETION.md; research/graph_deletion/DeletionSatDivision.lean; tests/test_deletion_encodings.py",
+      "optimality_status": "tested_family_frontier_global_literature_optimum_unproved",
+      "positive_fixture": "3sat/positive-minimal",
+      "positive_counting_passed": true,
+      "strict_counting_passed": true,
+      "count_factor_kind": "arc_deletion_unused_variables",
+      "count_factor_formula": "1 if z>0 else 2**A",
+      "uniform_fiber_proved": true,
+      "strict_fixture": "3sat/free-three-for-partitions",
+      "exact_comparison": "GD02-directed-feedback-arc-set",
+      "parameter_formula_id": "GD02F-directed-feedback-arc-set",
+      "parameter_formula_file": "reduction_formulas.json"
+    },
+    {
+      "id": "GD02D-feedback-vertex-set",
+      "source": "3sat",
+      "target": "feedback-vertex-set",
+      "function": "threecnf_to_deletion",
+      "options": {
+        "target_id": "feedback-vertex-set",
+        "fan_decision": true
+      },
+      "counting": "decision_only",
+      "direct": true,
+      "deletion_family": true,
+      "family": "graph-deletion",
+      "status": "tested",
+      "witness_argument_recorded": true,
+      "boundary_tests_passed": true,
+      "counting_tests_passed": true,
+      "evidence": "GRAPH_DELETION.md; research/graph_deletion/DeletionSatFanDecision.lean; tests/test_deletion_encodings.py",
+      "optimality_status": "tested_family_frontier_global_literature_optimum_unproved",
+      "positive_fixture": "3sat/positive-minimal",
+      "positive_counting_passed": true,
+      "strict_counting_passed": true,
+      "strict_fixture": "3sat/free-three-for-partitions",
+      "exact_comparison": "GD02-feedback-vertex-set",
+      "parameter_formula_id": "GD02D-feedback-vertex-set",
+      "parameter_formula_file": "reduction_formulas.json"
+    },
+    {
+      "id": "GD02D-odd-cycle-transversal",
+      "source": "3sat",
+      "target": "odd-cycle-transversal",
+      "function": "threecnf_to_deletion",
+      "options": {
+        "target_id": "odd-cycle-transversal",
+        "fan_decision": true
+      },
+      "counting": "decision_only",
+      "direct": true,
+      "deletion_family": true,
+      "family": "graph-deletion",
+      "status": "tested",
+      "witness_argument_recorded": true,
+      "boundary_tests_passed": true,
+      "counting_tests_passed": true,
+      "evidence": "GRAPH_DELETION.md; research/graph_deletion/DeletionSatFanDecision.lean; tests/test_deletion_encodings.py",
+      "optimality_status": "tested_family_frontier_global_literature_optimum_unproved",
+      "positive_fixture": "3sat/positive-minimal",
+      "positive_counting_passed": true,
+      "strict_counting_passed": true,
+      "strict_fixture": "3sat/free-three-for-partitions",
+      "exact_comparison": "GD02-odd-cycle-transversal",
+      "parameter_formula_id": "GD02D-odd-cycle-transversal",
+      "parameter_formula_file": "reduction_formulas.json"
     }
   ],
   "specified_not_implemented": [

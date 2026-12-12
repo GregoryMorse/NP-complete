@@ -2,6 +2,8 @@
 
 Research began on 2026-10-27. Acquisition and verification status are recorded with each source. Local examples below are independently constructed and may be redistributed with this project. Preserve source attribution for imported datasets and respect each source's terms.
 
+The [SAT solver targets](SOLVER_TARGETS.md) give the everyday evaluation split, scoring protocol, and public challenge milestones.
+
 The user's full handbook and Knuth files are now verified in [LOCAL_SOURCES.md](LOCAL_SOURCES.md). Knuth's Fascicle 6, printed pp113–124, contains a “One hundred test cases” discovery section; adopted examples still need individual locators and independently constructed fixtures. Full books and answer keys are not redistributed.
 
 ## Portable counted case library

@@ -96,8 +96,22 @@ def brute_paths(problem,*,max_vertices=9):
             yield path
 
 
-def path_to_cycle(problem):
-    """Rubin section 3: universal vertex; explicit tiny-instance conventions."""
+def endpoint_masks(graph):
+    n = graph.nvertices
+    all_vertices = tuple(range(n))
+    if graph.directed:
+        incoming = {v for _, v in graph.edges}
+        outgoing = {u for u, _ in graph.edges}
+        starts = tuple(v for v in all_vertices if v not in incoming)
+        ends = tuple(v for v in all_vertices if v not in outgoing)
+        return starts or all_vertices, ends or all_vertices
+    leaves = tuple(v for v, neighbors in enumerate(graph.adjacency) if len(neighbors) == 1)
+    endpoints = leaves if len(leaves) == 2 else all_vertices
+    return endpoints, endpoints
+
+
+def path_to_cycle(problem, *, endpoint_sensitive=False):
+    """Fresh-vertex path closure, with optional endpoint-sensitive attachments."""
     graph = problem.graph
     n,e,directed = graph.nvertices,len(graph.edges),graph.directed
     source_id = "directed-hamiltonian-path" if directed else "undirected-hamiltonian-path"
@@ -106,11 +120,14 @@ def path_to_cycle(problem):
     if constant:
         target = Graph(2,((0,1),(1,0))) if directed else Graph(3,((0,1),(1,2),(2,0)),False)
     else:
-        edges = [(u+1,v+1) for u,v in graph.edges]+[(0,v+1) for v in range(n)]
+        starts, ends = endpoint_masks(graph) if endpoint_sensitive else (range(n), range(n))
+        edges = [(u+1,v+1) for u,v in graph.edges]+[(0,v+1) for v in starts]
         if directed:
-            edges.extend((v+1,0) for v in range(n))
+            edges.extend((v+1,0) for v in ends)
         target = Graph(n+1,tuple(edges),directed)
-    predicted = (GraphSize(2,2) if directed else GraphSize(3,3)) if constant else GraphSize(n+1,e+(2*n if directed else n))
+    predicted = (GraphSize(2,2) if directed else GraphSize(3,3)) if constant else GraphSize(
+        n+1, e+len(starts)+(len(ends) if directed else 0)
+    )
     def encode(path):
         if not problem.accepts(path):
             raise ValueError("invalid canonical source path")
@@ -122,8 +139,10 @@ def path_to_cycle(problem):
         if not problem.accepts(result):
             raise AssertionError("universal-vertex inverse invariant failed")
         return result
-    return Reduction("RB01",source_id,target_id,problem,target,"bijective",predicted,decode,encode,
-                     {"source":"Rubin 1974 section 3 p576","tiny_case":constant})
+    metadata = {"source":"Rubin 1974 section 3 p576","tiny_case":constant}
+    if endpoint_sensitive:
+        metadata["endpoint_sensitive"] = True
+    return Reduction("RB01",source_id,target_id,problem,target,"bijective",predicted,decode,encode,metadata)
 
 
 def underlying_connectivity(graph):

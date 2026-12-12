@@ -1,0 +1,166 @@
+{
+  "audited_declarations": {
+    "NPFormal.ExactOneBinaryMinimum.at_least_one_triple": [
+      "propext"
+    ],
+    "NPFormal.ExactOneBinaryMinimum.no_private_helpers": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ExactOneBinaryMinimum.row_rejects_positive": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ExactOneTerminals.binary_terminal": [],
+    "NPFormal.ExactOneTerminals.decision4_complete": [],
+    "NPFormal.ExactOneTerminals.decision4_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ExactOneTerminals.decision_count": [],
+    "NPFormal.ExactOneTerminals.decision_lower_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ExactOneTerminals.exact_witness": [],
+    "NPFormal.ExactOneTerminals.row_has_at_most_one_input": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ExactOneTerminals.unit_terminal": []
+  },
+  "decision_fibers": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1
+  ],
+  "decision_tape": [
+    [
+      1,
+      4,
+      5
+    ],
+    [
+      -2,
+      4,
+      6
+    ],
+    [
+      -3,
+      5,
+      7
+    ]
+  ],
+  "exact_fibers": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "exact_tape": [
+    [
+      1,
+      4,
+      5
+    ],
+    [
+      -2,
+      4,
+      6
+    ],
+    [
+      -3,
+      5,
+      7
+    ],
+    [
+      4,
+      7,
+      8
+    ]
+  ],
+  "memory": {
+    "hard_bytes": 1450000000,
+    "kind": "Windows Job Object commit limit"
+  },
+  "or4_decision_fibers": [
+    0,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "or4_decision_tape": [
+    [
+      1,
+      5,
+      6
+    ],
+    [
+      -2,
+      5,
+      7
+    ],
+    [
+      -6,
+      8,
+      9
+    ],
+    [
+      -3,
+      8,
+      10
+    ],
+    [
+      -4,
+      9,
+      11
+    ]
+  ],
+  "peak_job_commit_bytes": 912330752,
+  "sha256": {
+    "families/boolean.py": "5060379ce6a6b2de0246ae2b30120ff1d6fd1e771d6031eb019100cf69f21d4e",
+    "formal/NPFormal/BooleanGadgets.lean": "b7e7cb4ae333bc9551a4047ee05813d3c84ddeac90b6c70022856fe044d6b3ed",
+    "formal/NPFormal/CanonicalColumns.lean": "6a4da5bc5894ada585b86466e944f455240a10eb5a1dc3aa58e3e769efba28c1",
+    "formal/NPFormal/CountContracts.lean": "5ea9824974fe2dbc7e014390081e21f4b48b7168b2e757c95188e70ac67535d6",
+    "formal/NPFormal/Counting.lean": "e6cf73b918175940af34e58b27a3b0bdc13114fc75b3f669cc9a97f27c990cac",
+    "formal/NPFormal/CoverChecker.lean": "b3b5deee35392ced762939bb3abf4d5ef7c7bbe4d876dbbb671e62de176e8540",
+    "formal/NPFormal/GadgetSubstitution.lean": "131056bc03e3ba312893ecdf85528cea777d395f81eaf1b87f6a943f9e55c223",
+    "formal/NPFormal/MinimalCores.lean": "77443065de9fcf4144bc8fd5b16671661c647e57fdbaa9c8f836347a4ad4e1c6",
+    "formal/NPFormal/TemplateBridge.lean": "17d21fbf43ae9e7f3e88ac28b9beba319c9dbcba0adefbb45fc9eb92e73a7281",
+    "formal/NPFormal/Witness.lean": "fdc6283432d55a391e29dbdf5499eecfac57ae3695959599f51f288a5e0e9fbe",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "optimality/relations.py": "a0f646752fe21425ada48655d9abdeecf02b955c8c0559f3a5bbbbcbec8c7f79",
+    "optimality/spec.py": "40d13f82ef90234ab51fbcfb1ec119b3e2b9edb0e4f3cc7c52d6a6e83092ec6f",
+    "research/exact_one_reverse/ExactOneBinaryMinimum.lean": "75906f4d2cdde16d7017790eeb28302f4ba02125a95ed22a2f5e237b363ace8b",
+    "research/exact_one_reverse/ExactOneTerminals.lean": "76a4c9499ebef266b3dcc79464aa5d59145c6e761c790099db1ffd0792b919d4",
+    "research/exact_one_reverse/verify_terminals.py": "113d1ae4090c1f849b6e7e2bb330a5ad574cb7d3d59cfe5ada604057f0b1ba97",
+    "research/lean_checked_replay.py": "732ca98b2891287e0f997e645351ec0a7a16bb3abefbadf17376bae7f50057d7"
+  },
+  "successful": true,
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "verified_scope": "Retained-input row lower bound and isolated terminal witnesses."
+}

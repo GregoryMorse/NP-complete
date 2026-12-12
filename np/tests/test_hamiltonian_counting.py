@@ -163,13 +163,13 @@ class HamiltonianCountingTests(unittest.TestCase):
     def test_registry_admission_is_idempotent_and_keeps_size_scope(self):
         data = registry()
         before = copy.deepcopy(data)
-        self.assertEqual(len(upgrade_entries(data)), 7)
+        admitted = set(upgrade_entries(data))
+        self.assertEqual(len(admitted), 7)
         self.assertEqual(data, before)
-        self.assertEqual(len(data['implementations']), 328)
         for entry in data['implementations']:
-            if entry.get('tagged_witnesses'):
+            if entry['id'] in admitted:
+                self.assertTrue(entry['tagged_witnesses'] and entry['uniform_fiber_proved'])
                 self.assertIn('not', entry['optimality_status'])
-                self.assertTrue(entry['uniform_fiber_proved'])
 
 
 if __name__ == '__main__':

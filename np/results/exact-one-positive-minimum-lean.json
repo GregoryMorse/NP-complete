@@ -1,0 +1,48 @@
+{
+  "attained": [
+    "2",
+    "r+1"
+  ],
+  "audited_declarations": {
+    "NPFormal.ExactOnePositiveMinimum.guards_collapse": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ExactOnePositiveMinimum.guards_lift": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ExactOnePositiveMinimum.guards_size": [
+      "propext"
+    ],
+    "NPFormal.ExactOnePositiveMinimum.minima": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "memory": {
+    "hard_bytes": 1450000000,
+    "kind": "Windows Job Object commit limit"
+  },
+  "parameter_order": [
+    "reference_wires",
+    "guard_triples"
+  ],
+  "peak_job_commit_bytes": 913321984,
+  "sha256": {
+    "formal/NPFormal/BooleanGadgets.lean": "b7e7cb4ae333bc9551a4047ee05813d3c84ddeac90b6c70022856fe044d6b3ed",
+    "formal/NPFormal/CountContracts.lean": "5ea9824974fe2dbc7e014390081e21f4b48b7168b2e757c95188e70ac67535d6",
+    "formal/NPFormal/Counting.lean": "e6cf73b918175940af34e58b27a3b0bdc13114fc75b3f669cc9a97f27c990cac",
+    "formal/NPFormal/GadgetSubstitution.lean": "131056bc03e3ba312893ecdf85528cea777d395f81eaf1b87f6a943f9e55c223",
+    "formal/NPFormal/MinimalCores.lean": "77443065de9fcf4144bc8fd5b16671661c647e57fdbaa9c8f836347a4ad4e1c6",
+    "formal/NPFormal/Witness.lean": "fdc6283432d55a391e29dbdf5499eecfac57ae3695959599f51f288a5e0e9fbe",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "research/exact_one_reverse/ExactOnePositiveMinimum.lean": "ee051db61a9d4b098d06f4f021257c473ce81dba4d1126edafefb219abfdda38",
+    "research/exact_one_reverse/ExactOneTerminals.lean": "76a4c9499ebef266b3dcc79464aa5d59145c6e761c790099db1ffd0792b919d4",
+    "research/exact_one_reverse/verify_positive_minimum.py": "b9bc25dacd26589cab63aedbf70dc8d74ff657ebb05b76163e92665bc74d20c9",
+    "research/lean_checked_replay.py": "732ca98b2891287e0f997e645351ec0a7a16bb3abefbadf17376bae7f50057d7"
+  },
+  "successful": true,
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

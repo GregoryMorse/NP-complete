@@ -80,6 +80,11 @@ def compose_reductions(stages,*,variant_ids=None):
             widths=list(map(len,stage.source.clauses))
             shape={"width_histogram":dict(Counter(widths)),"empty_clauses":widths.count(0),
                    "S":sum(max(w-3,0) for w in widths)}
+            if entry.get("function") == "threecnf_to_deletion" and entry.get("options", {}).get("arc_division"):
+                from .encodings.deletion_sizes import incoming_statistics
+
+                statistics = incoming_statistics(stage.source)
+                shape.update(A=statistics["A"], z=statistics["z"])
         else:
             graph=getattr(stage.source,"graph",stage.source)
             if hasattr(graph,"adjacency"):

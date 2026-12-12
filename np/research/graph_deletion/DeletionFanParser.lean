@@ -1,10 +1,10 @@
-import DeletionFanRaw
+import DeletionProductionViews
 set_option autoImplicit false
 set_option warningAsError true
 
 namespace NPFormal.DeletionFanParser
 open TightCoverBudget DeletionFan
-open DeletionFanRaw (rawAdjacent checkShape)
+open DeletionFanRaw (rawAdjacent)
 
 def neighbors {m : Nat} (raw : Edges m) (v : Fin m) : List (Fin m) :=
   (List.finRange m).filter (fun u => decide (rawAdjacent raw v u))
@@ -47,23 +47,19 @@ def checked {m q : Nat} (raw : Edges m) (budget : Nat)
     (owner : Option (Fin (coreLabels raw).length → Fin q)) : Bool :=
   decide (1≤budget) && decide ((base raw).length>0) &&
     ((coreLabels raw).all fun v => decide ((neighbors raw v).length≠1)) &&
-    checkShape (proposedFan raw) raw (names raw) &&
-    DeletionCoverGuard.check (proposedFan raw) budget owner
+    DeletionProductionViews.fanCheck (proposedFan raw) raw (names raw) budget owner
 
 theorem certificates {m q : Nat} (raw : Edges m) (budget : Nat)
     (owner : Option (Fin (coreLabels raw).length → Fin q)) (ok : checked raw budget owner=true) :
     DeletionFanRaw.Shape (proposedFan raw) raw (names raw) ∧ DeletionCoverGuard.Guard (proposedFan raw) budget := by
-  have h := (Bool.and_eq_true _ _).mp ok
-  exact ⟨(DeletionFanRaw.check_shape_iff _ _ _).mp ((Bool.and_eq_true _ _).mp h.1).2,
-    DeletionCoverGuard.check_sound _ budget owner h.2⟩
+  exact DeletionProductionViews.fanCertificates _ _ _ _ _ ((Bool.and_eq_true _ _).mp ok).2
 
 theorem accepted_iff {m q : Nat} (raw : Edges m) (budget : Nat)
     (owner : Option (Fin (coreLabels raw).length → Fin q)) (ok : checked raw budget owner=true)
     (mode : Mode) (w : Fin m → Bool) :
     (DeletionFanRaw.rawOK raw mode w ∧ selectedCount w≤budget) ↔
       (covers (base raw) (fun v => w ((coreLabels raw).get v)) ∧ selectedCount w≤budget) :=
-  let proof := certificates raw budget owner ok
-  DeletionFanRaw.checked_cover_view proof.1 mode budget proof.2 w
+  DeletionProductionViews.fanAccepts _ _ _ _ _ ((Bool.and_eq_true _ _).mp ok).2 mode w
 
 def witnesses {m q : Nat} (raw : Edges m) (budget : Nat)
     (owner : Option (Fin (coreLabels raw).length → Fin q)) (ok : checked raw budget owner=true) (mode : Mode) :

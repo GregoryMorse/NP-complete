@@ -1,0 +1,65 @@
+{
+  "audited_declarations": {
+    "NPFormal.PaletteHelperBound.census": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PaletteHelperBound.conflict_bit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PaletteHelperBound.two_helpers_impossible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "memory": {
+    "hard_bytes": 1450000000,
+    "kind": "Windows Job Object commit limit"
+  },
+  "peak_job_commit_bytes": 1012350976,
+  "replay": {
+    "potential_edges": 28,
+    "representative_choices": 729,
+    "surviving_wrong_word_histogram": {
+      "1": 6,
+      "2": 4,
+      "3": 4,
+      "4": 105,
+      "5": 64,
+      "6": 86,
+      "7": 17,
+      "8": 158,
+      "9": 14,
+      "10": 62,
+      "12": 94,
+      "15": 4,
+      "16": 67,
+      "18": 8,
+      "24": 32,
+      "36": 4
+    },
+    "wrong_words": 36
+  },
+  "sha256": {
+    "formal/NPFormal/BooleanGadgets.lean": "b7e7cb4ae333bc9551a4047ee05813d3c84ddeac90b6c70022856fe044d6b3ed",
+    "formal/NPFormal/Composition.lean": "243136ecd298e0c0a09669d48d2665d46d1bd9f1dcf2ff75af97dd84f015e97c",
+    "formal/NPFormal/CountContracts.lean": "5ea9824974fe2dbc7e014390081e21f4b48b7168b2e757c95188e70ac67535d6",
+    "formal/NPFormal/Counting.lean": "e6cf73b918175940af34e58b27a3b0bdc13114fc75b3f669cc9a97f27c990cac",
+    "formal/NPFormal/GadgetSubstitution.lean": "131056bc03e3ba312893ecdf85528cea777d395f81eaf1b87f6a943f9e55c223",
+    "formal/NPFormal/PermutationMatrix.lean": "9ce61bfb6c3124b49dfcc3f38a181d04a10f2dfc8f26dad1a2843c5e8864bf46",
+    "formal/NPFormal/PrivateBlocks.lean": "370f853bb0cc3b16ddced97fa449ab40b6b975b0ef524d083d41a33e3ad84ecc",
+    "formal/NPFormal/PrivateLayout.lean": "e6ba44524ef6dccf69167a1520b9e5cf5ad5981614a15d20c1bb24386d652157",
+    "formal/NPFormal/Witness.lean": "fdc6283432d55a391e29dbdf5499eecfac57ae3695959599f51f288a5e0e9fbe",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "research/color_tables/PaletteHelperBound.lean": "372989273b823c77c9d9bac7b9e1103c3a592b07a2c1812643bea41e76e6a746",
+    "research/color_tables/PaletteOR.lean": "140728b0bf92b5c7398b76fdd70fd822033edc3795b2819f9846c6f966718e48",
+    "research/color_tables/verify_palette_helper_bound.py": "dd96b2b7dcf6477f13e4edf73b68c00bdd6da18e4713fa6180ee46c4acb51a27",
+    "research/lean_checked_replay.py": "732ca98b2891287e0f997e645351ec0a7a16bb3abefbadf17376bae7f50057d7"
+  },
+  "successful": true,
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

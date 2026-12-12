@@ -25,12 +25,54 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ExactFormulaTests(unittest.TestCase):
+    def test_closed_normalized_color_sizes(self):
+        from np.encodings.functional import statistics
+        from np.families.coloring import Coloring
+        from np.research.color_tables.normalized_sizes import closed_sizes
+
+        kind = 'normalized-graph-coloring'
+        for n in range(5):
+            possible = tuple(it.combinations(range(n),2))
+            for mask in range(1 << len(possible)):
+                graph = Graph(n,tuple(e for j,e in enumerate(possible) if mask & (1 << j)),False)
+                for palette in (0,1,2,3,4,5,1 << 128):
+                    source = Coloring(graph,palette,(),kind)
+                    for narrow in (False,True):
+                        sizes,_ = statistics(source,source_id=kind,width_three=narrow)
+                        self.assertEqual(closed_sizes(source,width_three=narrow),
+                                         tuple(sizes[key] for key in ('n','m','L','k')))
+
+    def test_closed_steiner_cnf_sizes(self):
+        from itertools import combinations
+        from np.encodings.functional import statistics
+        from np.families.steiner import SteinerTree
+        from np.graphs import Graph
+        from np.research.steiner.closed_sizes import closed_sizes
+
+        for n in range(5):
+            possible=tuple(combinations(range(n),2))
+            for mask in range(1<<len(possible)):
+                edges=tuple(e for j,e in enumerate(possible) if mask & (1<<j))
+                weights=tuple((u+2*v+mask)%4 for u,v in edges)
+                graph=Graph(n,edges,False)
+                for terminals in dict.fromkeys(((),tuple(range(n)),tuple(range(0,n,2)))):
+                    for budget in {0,sum(weights)}:
+                        source=SteinerTree(graph,weights,terminals,budget,2,max(1,budget.bit_length()))
+                        for narrow in (False,True):
+                            stats,_=statistics(source,source_id='steiner-tree',width_three=narrow)
+                            self.assertEqual(closed_sizes(source,width_three=narrow),
+                                             tuple(stats[key] for key in ('n','m','L','k')))
+
     def test_all_registered_variants_have_current_complete_symbolic_records(self):
         data = json.loads((ROOT / "reduction_formulas.json").read_text(encoding="utf-8"))
-        expected = [formula_spec(r) for r in registry()["implementations"]]
+        registered = registry()
+        expected = [formula_spec(r) for r in registered["implementations"]]
         self.assertEqual(data["records"],expected)
-        self.assertEqual(data["square_k"],registry()["frontier"]["implemented_k"])
-        self.assertEqual(len(data["cells"]),data["square_k"]**2)
+        selected = registered["frontier"]["implemented_problem_ids"]
+        self.assertEqual(data["selected_problem_ids"], selected)
+        self.assertEqual(data["square_k"], len(selected))
+        self.assertEqual([(cell["source"], cell["target"]) for cell in data["cells"]],
+                         list(it.product(selected, repeat=2)))
         from np.testing.fixtures import examples
         schemas={identifier:instance.parameters for identifier,instance in examples().items()}
         for cell in data['cells']:

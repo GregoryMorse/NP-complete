@@ -1,0 +1,939 @@
+{
+  "audited_declarations": {
+    "NPFormal.CountRecoverySearch.Multiple": [],
+    "NPFormal.CountRecoverySearch.choose": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CountRecoverySearch.firstWidth": [],
+    "NPFormal.CountRecoverySearch.firstWidth_correct": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CountRecoverySearch.mersenne": [],
+    "NPFormal.CountRecoverySearch.mersenne_divisor": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CountRecoverySearch.mersenne_power": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CountRecoverySearch.scan": [],
+    "NPFormal.CountRecoverySearch.scanSpec": [],
+    "NPFormal.CountRecoverySearch.scan_correct": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CountRecoverySearch.splitTwos": [
+      "propext"
+    ],
+    "NPFormal.CountRecoverySearch.splitTwos_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DisjointCNF.Models": [],
+    "NPFormal.DisjointCNF.encode_left": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DisjointCNF.encode_right": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DisjointCNF.join": [],
+    "NPFormal.DisjointCNF.join_eval": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DisjointCNF.join_lengths": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DisjointCNF.rename": [],
+    "NPFormal.DisjointCNF.rename_eval": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DisjointCNF.witnessJoin": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ILPActiveColumns.active_le_nonzeros": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ILPActiveColumns.countedSplit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ILPActiveColumns.counted_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ILPActiveColumns.dimension": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ILPActiveColumns.filter_or_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ILPActiveColumns.freeSize": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ILPActiveColumns.live": [],
+    "NPFormal.ILPActiveColumns.odd_use_all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ILPActiveColumns.projected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ILPActiveColumns.projection_truth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ILPActiveColumns.rowUses": [],
+    "NPFormal.ILPActiveColumns.size_eq": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ILPActiveColumns.supported_models": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ILPActiveColumns.truth_uses_only": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ILPActiveColumns.union_nonzeros": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ILPActiveColumns.usesOnly": [],
+    "NPFormal.ILPFreePrefix.code": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ILPFreePrefix.finRange_parts": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ILPFreePrefix.padRow": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ILPFreePrefix.padded_lhs": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ILPFreePrefix.padded_nonzeros": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ILPFreePrefix.prepend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ILPFreePrefix.prepend_accepts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ILPFreePrefix.prepend_nonzeros": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarAnalyze.Analysis": [],
+    "NPFormal.LaminarAnalyze.AnalysisSpec": [],
+    "NPFormal.LaminarAnalyze.analyzeOrdered": [],
+    "NPFormal.LaminarAnalyze.analyzeOrdered_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarAnalyze.disjointB": [],
+    "NPFormal.LaminarAnalyze.disjoint_reflection": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarAnalyze.laminarB": [],
+    "NPFormal.LaminarAnalyze.laminar_reflection": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarAnalyze.liveB": [],
+    "NPFormal.LaminarAnalyze.live_reflection": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarCNFRoute.compile": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarCNFRoute.count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarCNFRoute.decision": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarCNFRoute.decision_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarCNFRoute.exactInfeasible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarCNFRoute.exactRanked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarCNFRoute.taggedRanked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarGreedy.Ascending": [],
+    "NPFormal.LaminarGreedy.Certificate": [],
+    "NPFormal.LaminarGreedy.Laminar": [],
+    "NPFormal.LaminarGreedy.Live": [],
+    "NPFormal.LaminarGreedy.ScanSpec": [],
+    "NPFormal.LaminarGreedy.belowB": [],
+    "NPFormal.LaminarGreedy.below_reflection": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarGreedy.certified_projects": [
+      "Quot.sound"
+    ],
+    "NPFormal.LaminarGreedy.inside": [],
+    "NPFormal.LaminarGreedy.inside_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarGreedy.minima_exact": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarGreedy.scan": [],
+    "NPFormal.LaminarGreedy.scan_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarILPInterval.compile": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarILPInterval.decision": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarILPInterval.decision_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarILPInterval.exactRanked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarILPInterval.taggedRanked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarRadix.Digits": [],
+    "NPFormal.LaminarRadix.boolDigit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarRadix.capacity": [],
+    "NPFormal.LaminarRadix.capacity_product": [
+      "propext"
+    ],
+    "NPFormal.LaminarRadix.digitValue": [],
+    "NPFormal.LaminarRadix.freeCode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarRadix.freeCode_reads_word": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarRadix.freeCode_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarRadix.mixedCode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarRadix.mixedCode_high_rank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarRadix.mixedCode_low_digit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarRadix.mixedCode_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarRadix.packSum": [],
+    "NPFormal.LaminarRadix.packSum_eq_wordValue": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarRadix.packedFreeCode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarRadix.readWord": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarRadix.readWord_is_testBit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarRadix.wordValue": [],
+    "NPFormal.LaminarRank.analyzedRank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarRank.blockWidths": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarRank.choicesCode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarRank.freeSlotsCode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarRank.freeWidth": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarRank.indexedRank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarRank.positive_widths": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarRank.rankedSlots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarRank.sourceCount": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarRank.sourceCount_positive": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarRank.sourceRank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSlots.Block": [],
+    "NPFormal.LaminarSlots.Choices": [],
+    "NPFormal.LaminarSlots.FreeBits": [],
+    "NPFormal.LaminarSlots.Point": [],
+    "NPFormal.LaminarSlots.Projected": [],
+    "NPFormal.LaminarSlots.SlotData": [],
+    "NPFormal.LaminarSlots.freeB": [],
+    "NPFormal.LaminarSlots.free_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSlots.outside_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSlots.picked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSlots.picked_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSlots.readPoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSlots.readPoint_hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSlots.readSlots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSlots.slotEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSlots.usedB": [],
+    "NPFormal.LaminarSlots.used_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSlots.writeSlots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSlots.write_block_selected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSlots.write_read_slots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSlots.written_projection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSlots.zeroB": [],
+    "NPFormal.LaminarSlots.zero_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSparseRank.analyzeSparse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSparseRank.analyzeSparse_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSparseRank.byKey": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSparseRank.infeasible_has_no_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSparseRank.key_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSparseRank.ordered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSparseRank.ordered_ascending": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSparseRank.ordered_members": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSparseRank.ordered_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSparseRank.ranked_has_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSparseRank.same_if_below_and_size": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSparseRank.sparseRank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSparseRank.sparse_rank_live_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSparseRank.supportKey": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSupports.Support": [],
+    "NPFormal.LaminarSupports.below": [],
+    "NPFormal.LaminarSupports.disjoint": [],
+    "NPFormal.LaminarSupports.forcedZero": [],
+    "NPFormal.LaminarSupports.holds": [],
+    "NPFormal.LaminarSupports.indexedColumns": [],
+    "NPFormal.LaminarSupports.indexedWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSupports.indexed_holds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSupports.laminar_projects": [
+      "Quot.sound"
+    ],
+    "NPFormal.LaminarSupports.outside": [],
+    "NPFormal.LaminarSupports.projected_holds": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.LaminarSupports.projects": [],
+    "NPFormal.LaminarSupports.same_supports": [],
+    "NPFormal.LaminarSupports.selected": [],
+    "NPFormal.LaminarSupports.selected_iff": [
+      "propext"
+    ],
+    "NPFormal.LaminarSupports.split_impossible": [
+      "propext"
+    ],
+    "NPFormal.LaminarSupports.witnesses": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.OrdinalBits.Words": [],
+    "NPFormal.OrdinalBits.fits": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.OrdinalBits.strict_width": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.OrdinalBits.width": [],
+    "NPFormal.OrdinalBits.width_le_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.OrdinalBits.wordCode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.OrdinalBits.wordCode_encode_bit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedCNF.accepted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedCNF.cutoffLengths": [],
+    "NPFormal.RankedCNF.cutoffRows": [],
+    "NPFormal.RankedCNF.cutoff_lengths": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedCNF.emit": [],
+    "NPFormal.RankedCNF.emitted_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedCNF.emitted_lengths": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedCNF.exactBit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedCNF.exactCode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedCNF.false_clauses_minimum": [
+      "propext"
+    ],
+    "NPFormal.RankedCNF.prefix_semantics": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedCNF.rows": [],
+    "NPFormal.RankedCNF.taggedBit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedCNF.taggedCode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedCNF.tagged_variable_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedCNF.two_tag_variables": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedCNF.variable_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPActive.base": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPActive.baseRows": [],
+    "NPFormal.RankedILPActive.base_semantics": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPActive.binary_dot": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPActive.code": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPActive.emit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPActive.mask": [
+      "propext"
+    ],
+    "NPFormal.RankedILPActive.place": [],
+    "NPFormal.RankedILPActive.rows_format": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPActive.width": [],
+    "NPFormal.RankedILPFields.active_nonzeros": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPFields.coefficientWidth": [],
+    "NPFormal.RankedILPFields.coefficient_bits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPFields.rhs_bits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPFields.row_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPFields.signed": [
+      "propext"
+    ],
+    "NPFormal.RankedILPFields.signed_fits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPFields.signed_width": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPInterval.code": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPInterval.emit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPInterval.emitted_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPInterval.positiveCode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPInterval.positiveLayout": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPInterval.recover_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPInterval.strict_variable_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPInterval.taggedCode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPInterval.variable_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPInterval.vars": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPInterval.width_pow_mul": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPMinimum.core_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPMinimum.dense_minimum_with_one_bit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPMinimum.nonzero_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPMinimum.positive_parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPMinimum.row_needed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPWords.bits": [
+      "propext"
+    ],
+    "NPFormal.RankedILPWords.ones_value": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPWords.pack_below_ones": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPWords.pack_bits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedILPWords.pack_ones": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedProductCNF.code": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedProductCNF.decode_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedProductCNF.emit": [],
+    "NPFormal.RankedProductCNF.emitted_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedProductCNF.emitted_lengths": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedProductCNF.encode_head": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedProductCNF.encode_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedProductCNF.lengths": [],
+    "NPFormal.RankedProductCNF.rank_high": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedProductCNF.rank_join": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedProductCNF.rank_low": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedProductCNF.rawCode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedProductCNF.row_lengths": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedProductCNF.rows": [],
+    "NPFormal.RankedProductCNF.splitRank": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RankedProductCNF.width": [],
+    "NPFormal.RankedProductCNF.width_sum": [
+      "propext"
+    ]
+  },
+  "peak_job_commit_bytes": 943558656,
+  "sha256": {
+    "classic.py": "17ee6726d6cbc22a3c3728fbc7368ab1152f45abbd3354cdc01bfc0704318f8e",
+    "encodings/cover_incidence.py": "dd3ec5fdec6e6fe11ba4cbd9414da7207c989765b2c50600d81d5a0c9fb08cc9",
+    "encodings/rank_encodings.py": "ec258ddafae118ea0c2a176dc35bcd8470870a781ad996c848f5112d91ca3109",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "research/exact_cover_columns/formal/CountRecoverySearch.lean": "3d7c64041a45fb44bfa1f1b93f36c9cb0d18fa922eac5519d3194da1124d05f4",
+    "research/exact_cover_columns/formal/DisjointCNF.lean": "c954b941d3be597da045e32d484fadc17cddaaf661d02f855b1a95783d02a923",
+    "research/exact_cover_columns/formal/ILPActiveColumns.lean": "4095f5cbc734a144c5848dfae8b13c1c6434541f6bfcc329cb97f9b9b4bc653a",
+    "research/exact_cover_columns/formal/ILPFreePrefix.lean": "c96809b5e2fd20deafe2310fff9894b9b571f633b2c40afdab98237b9545a773",
+    "research/exact_cover_columns/formal/LaminarAnalyze.lean": "d808a8b62945984a69ac569621fcfbfb01dbdcc92167255e940c6948548aa4f9",
+    "research/exact_cover_columns/formal/LaminarCNFRoute.lean": "cd8dd9aaad34b4346d2b04b1f463c75057c93a1fa1cb3ea0bf9b7bcac7fa0837",
+    "research/exact_cover_columns/formal/LaminarGreedy.lean": "7cf4e1d5d51de15f931e2ddde5e62ba21050709357adbc32ed801eb9c95166e4",
+    "research/exact_cover_columns/formal/LaminarILPInterval.lean": "ddfe04f6c369a3d3c2f2dca35b44fd9525964d780d71036f5ab80c5986fc87cf",
+    "research/exact_cover_columns/formal/LaminarRadix.lean": "e365b43555404c8048589f68620c5bdde07607dfb2dbcc379d45f3d25fba992d",
+    "research/exact_cover_columns/formal/LaminarRank.lean": "36ddb4452cc67684f448f2bf29e5ee833b8de9be84a0075b547f5b9819da3fe2",
+    "research/exact_cover_columns/formal/LaminarSlots.lean": "1037179f0c718270f9c4afb326c16870a96831a1929326ff62a1298de0096f74",
+    "research/exact_cover_columns/formal/LaminarSparseRank.lean": "af22e37467bd739b31dfb547cb0bc6a2d77ce2ddcaa03428599c7914bbf3e01a",
+    "research/exact_cover_columns/formal/LaminarSupports.lean": "b0b37de53fe6bf9bca63e2b7e507295489467790242bd69855176fad568893c0",
+    "research/exact_cover_columns/formal/OrdinalBits.lean": "74027fdd993c342c2ee01045c32a6c95ba09cfdf62db8887c43f8f407a9266f8",
+    "research/exact_cover_columns/formal/RankedCNF.lean": "b160535e8e494f98b7e8bb9e4c5f4730aef2686d88a7bcc00cf7f8d3ed1ae15a",
+    "research/exact_cover_columns/formal/RankedILPActive.lean": "4a9804792b2543623bf1df334a0f02c4e53ed20ded89d3bff2510974568df115",
+    "research/exact_cover_columns/formal/RankedILPFields.lean": "f8c7796f15580613189255bf50b1eae1cb1a34726ea693a0327e9434025a8896",
+    "research/exact_cover_columns/formal/RankedILPFixtures.lean": "9616509f23751f75ef44c3d516a5c14c8122b9fd66f0d261e5e4634323763bdb",
+    "research/exact_cover_columns/formal/RankedILPInterval.lean": "0dacdd5c507e9152a4f1cb3c4b23e0013222e83a987313aa02c1b3cd8eb549ee",
+    "research/exact_cover_columns/formal/RankedILPMinimum.lean": "31b672bd384b109beb28aeef33cb9cdf7b66a597a3cff6a19167ad1023ec7aac",
+    "research/exact_cover_columns/formal/RankedILPWords.lean": "59aa72f055ffd346d65b602230ec8b03d6cb9212a761891f755d372c7e254f8d",
+    "research/exact_cover_columns/formal/RankedProductCNF.lean": "74188d0a9f3a4196461639734709dbc5a7b30f7a40f08c9fbcc9b4f0a012a3ed",
+    "research/exact_cover_columns/laminar_rank.py": "76f6a53efa8ffed4d3a363fba6103352cc79c18cd8ae35507f79568717a37f83",
+    "research/exact_cover_columns/replay_ranked_portfolio.py": "1a3ae6d8b3759a4b0bc32f5b8c414afdcab407a55610bf59ff63bb8ebed1ff59",
+    "research/exact_cover_columns/verify_ranked_ilp.py": "eb1ccd350f8056c2a66fbcc0e0fe032414c0cf150b4cc3833be44a1596360497"
+  },
+  "successful": true,
+  "target_replay": {
+    "complete_intervals": 129,
+    "complete_worlds": 10924,
+    "cover_exact_round_trips": 26,
+    "cover_profiles": 7,
+    "cover_tagged_round_trips": 63,
+    "exact_round_trips": 8267,
+    "sampled_ranks": 12,
+    "sampled_worlds": 14,
+    "tagged_layouts": 4,
+    "tagged_round_trips": 104,
+    "wide_intervals": 3
+  },
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

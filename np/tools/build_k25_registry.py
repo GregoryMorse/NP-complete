@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     path = ROOT / "reductions.json"
     data = json.loads(path.read_text(encoding="utf-8"))
+    original_order = {row["id"]: index for index, row in enumerate(data["implementations"])}
     prior = {r['id']: r for r in data['implementations'] if r.get('k25_family')}
     entries = [r for r in data["implementations"] if not r.get("k25_family")]
 
@@ -132,7 +133,7 @@ def main():
     add("K25-sum-partition", "subset-sum", "partition", "sum_to_partition")
     add("K25-partition-sum", "partition", "subset-sum", "partition_to_sum")
     add("K25-cut-ilp", "max-cut", "binary-ilp", "cut_to_ilp")
-    add("K25-dom-cover", "dominating-set", "set-cover", "dominating_to_cover")
+    add("K25-dom-cover", "dominating-set", "set-cover", "dominating_to_cover", compact=True)
     add("K25-exact-steiner", "exact-cover", "steiner-tree", "exact_to_steiner")
     add(
         "K25-dhc-st",
@@ -175,9 +176,11 @@ def main():
         factor=2,
     )
     entries[-1].update(
-        preferred_scenario="minimum_degree>=3; H07 is smaller or equal otherwise",
+        preferred_scenario="minimum_degree>=4; H07 is smaller or equal otherwise",
         comparison="K25.md; tests/test_k25.py",
     )
+    # Preserve the priority of existing rows, including later family additions.
+    entries.sort(key=lambda row: original_order.get(row["id"], len(original_order)))
     data["implementations"] = entries
     data["frontier"].update(
         implemented_k=max(25,data["frontier"].get("implemented_k",0)),

@@ -1,0 +1,108 @@
+{
+  "successful": true,
+  "scope": "Focused current-source Lean axioms and production replay",
+  "toolchain": "Lean 4.35.0",
+  "audited_declarations": {
+    "NPFormal.DeletionSatDivision.reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatDivision.witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatDivision.count_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatDivision.recover_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatDivision.live_dimensions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatDivision.strict_saving": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatDivisionRoute.route": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatDivisionRoute.output_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatDivisionRoute.factor_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatDivisionRoute.witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatDivisionRoute.count_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatDivisionRoute.recover_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionSatPortOptimum.minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "replay": {
+    "source_profiles": 8,
+    "complete_target_inventories": 8,
+    "complete_exact_inventories": 8,
+    "larger_exact_cases": 0,
+    "strict_positive_cases": 4,
+    "tagged_round_trips": 104,
+    "factors": [
+      1,
+      2,
+      4,
+      8,
+      4,
+      1,
+      2,
+      1
+    ]
+  },
+  "sha256": {
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "research/graph_deletion/DeletionSatDivision.lean": "d2b2cebe111da833f6d6aed292ff07e6b8a30c2daf6cd04118e155c4aa8efc4d",
+    "research/graph_deletion/DeletionSatPortOptimum.lean": "d53ac0a404738e21087c76e74b852b707df525c7bd950c3c049040155e898aee",
+    "research/graph_deletion/verify_fan.py": "548c42a725ad19dcd2151c16687d832dc9ed7b0a7816f6154a615a3ca1927d1e",
+    "transforms/deletions.py": "7c97fcbe22ce59485352364bb824e350c9501c9ac91887a9d907dc802b70e902",
+    "encodings/deletion_layout.py": "f869e5b28aff9500ae252a7a9136778fb74b0eb03fd12d085588e04f06c18829",
+    "encodings/deletion_sizes.py": "6a40fcf42d40429dd2ac8211d8c5044b8706b56729f6b335a31c8ad86a39a365",
+    "research/graph_deletion/DeletionSatDivisionRoute.lean": "16171b234800f752d5f77bc4fa4db938b1fc1abbd57585fad2b925a3cb83955c",
+    "formal/NPFormal/TypedCNF.lean": "52081199b43e38470c5e5b7892dd701026385e61b11a679002e85a2ef14b0cec",
+    "formal/NPFormal/ReductionRoute.lean": "dbbd54816f866598cc1b3590452974bc1cae5a36a2c662b2f79584c89b3a783e"
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1450000000
+  },
+  "peak_job_commit_bytes": 960155648,
+  "additional_route_audit_peak_job_commit_bytes": 944672768
+}

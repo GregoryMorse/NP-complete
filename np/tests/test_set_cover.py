@@ -33,7 +33,7 @@ class SetCoverTests(unittest.TestCase):
                             r=set_duality(p);self.audit(r);self.assertEqual(set_duality(r.target).target,p)
                             self.assertEqual(obligations(p),obligations(r.target))
                             self.assertEqual(actual,list(models(r.target)))
-                            self.audit(set_to_ilp(p));fixtures+=1
+                            self.audit(set_to_ilp(p,compact=True));fixtures+=1
         self.assertEqual(fixtures,4335)
 
     def test_vertex_cover_direct_maps_all_small_graphs_and_boundary_thresholds(self):
@@ -75,6 +75,54 @@ class SetCoverTests(unittest.TestCase):
         self.assertEqual(count(BoundedSetSystem(1,((),),1,'hitting-set')),0)
         with self.assertRaises(ValueError):BoundedSetSystem(2,((1,True),),1)
         with self.assertRaises(ValueError):BoundedSetSystem(0,(),True)
+
+    def test_registered_frontier_removes_only_redundant_obligations(self):
+        from np.families.domination import DominatingSet
+        from np.transforms.domination import dominating_to_cover
+
+        # The first and fourth coordinates survive, even when they become free.
+        source=BoundedSetSystem(4,((1,2),(2,),(2,),(0,1,2,3)),3,'hitting-set')
+        compact=build_reduction('SC02-hitting-set',source)
+        reference=set_to_ilp(source)
+        self.assertEqual(compact.target.matrix,((0,0,-1,0),(1,1,1,1)))
+        self.assertLess(compact.target.parameters['integer_payload_bits'],reference.target.parameters['integer_payload_bits'])
+        self.audit(compact)
+
+        # An absent element is visible from the stored incidence inventory.
+        sparse=BoundedSetSystem(2**127,((0,),),1)
+        rejected=build_reduction('SC02-set-cover',sparse)
+        self.assertEqual((rejected.target.nvars,rejected.target.matrix,rejected.target.rhs),(0,((),),(-1,)))
+        self.assertFalse(rejected.target.accepts(()))
+
+        triangle=DominatingSet(Graph(3,((0,1),(1,2),(0,2)),False),2)
+        retained=build_reduction('K25-dom-cover',triangle)
+        self.assertEqual((retained.target.universe,retained.target.sets),(1,((0,),(0,),(0,))))
+        self.assertEqual(dominating_to_cover(triangle).target.parameters['I'],9)
+        self.audit(retained)
+
+    def test_ilp_guard_preserves_zero_and_free_witnesses_in_both_domains(self):
+        examples=(
+            (BoundedSetSystem(0,((),(),()),0), (False,)*3),
+            (BoundedSetSystem(3,(),0,'hitting-set'), (False,)*3),
+        )
+        for source, sole in examples:
+            reduction=build_reduction('SC02-'+source.kind,source)
+            self.assertEqual(reduction.target.parameters['integer_payload_bits'],0)
+            self.assertEqual(reduction.encode(sole),())
+            self.assertEqual(reduction.decode(()),sole)
+            self.audit(reduction)
+
+        cover=BoundedSetSystem(1,((0,),(0,),()),3)
+        for source in (cover,set_duality(cover).target):
+            reduction=build_reduction('SC02-'+source.kind,source)
+            self.assertEqual(reduction.target.matrix,((-1,-1,0),))
+            self.assertEqual(reduction.target.coefficient_bits,1)
+            self.assertEqual(reduction.target.rhs_bits,1)
+            self.assertEqual(reduction.target.parameters['integer_payload_bits'],4)
+            self.assertEqual(self.audit(reduction).source_count,6)
+
+        actual=build_reduction('SC02-hitting-set',BoundedSetSystem(2**127,((),),1,'hitting-set'))
+        self.assertEqual((actual.target.nvars,actual.target.rhs),(0,(-1,)))
 
 
 if __name__=='__main__':unittest.main()

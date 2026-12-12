@@ -70,23 +70,34 @@ def emitVariant (n : Nat) (directed root : Bool) (mask : Nat) (rawCodes threeCod
     ("three_nvars",toJson compiled.1),("three_rows",toJson (codeUpstream compiled.2)),
     ("source",Json.arr source),("target",Json.arr target),("three",Json.arr three)]).compress
 
-def main : IO Unit := do
-  for n in List.range 4 do
-    for directed in [false,true] do
-      let g := graph n directed 0
-      let f := HamiltonianEncoding.output g
-      let rawCodes := samples g f false
-      let threeCodes := samples g f true
-      for mask in List.range (2^(positions n directed).length) do
-        for root in [false,true] do emitVariant n directed root mask rawCodes threeCodes
-  let n := 4
-  let g := graph n true 0
+def variantMasks (n : Nat) (directed : Bool) : List Nat :=
+  let all := positions n directed
+  if n < 4 then List.range (2^all.length)
+  else
+    let cycle := all.foldl (fun mask e => if e.2.val==(e.1.val+1)%n ||
+      (!directed && e.1.val==(e.2.val+1)%n) then mask ||| 2^(all.idxOf e) else mask) 0
+    ([0,2^all.length-1,cycle]).eraseDups
+
+def emitVariantGroup (n : Nat) (directed : Bool) (masks : List Nat) : IO Unit := do
+  let g := graph n (n == 4 || directed) 0
   let f := HamiltonianEncoding.output g
   let rawCodes := samples g f false
   let threeCodes := samples g f true
-  for directed in [false,true] do
-    let all := positions n directed
-    let cycle := all.foldl (fun mask e => if e.2.val==(e.1.val+1)%n ||
-      (!directed && e.1.val==(e.2.val+1)%n) then mask ||| 2^(all.idxOf e) else mask) 0
-    for mask in ([0,2^all.length-1,cycle]).eraseDups do
-      for root in [false,true] do emitVariant n directed root mask rawCodes threeCodes
+  for mask in masks do
+    for root in [false,true] do emitVariant n directed root mask rawCodes threeCodes
+
+def main (args : List String) : IO Unit := do
+  match args with
+  | [] =>
+    for n in List.range 5 do
+      for directed in [false,true] do emitVariantGroup n directed (variantMasks n directed)
+  | [order, direction, offset, length] =>
+    match order.toNat?, direction.toNat?, offset.toNat?, length.toNat? with
+    | some n, some d, some start, some count =>
+      let directed := d == 1
+      let masks := variantMasks n directed
+      if n > 4 || d > 1 || count == 0 || start + count > masks.length then
+        throw (IO.userError "Hamiltonian variant batch outside the fixture range")
+      emitVariantGroup n directed ((masks.drop start).take count)
+    | _, _, _, _ => throw (IO.userError "Hamiltonian variant batch requires four natural numbers")
+  | _ => throw (IO.userError "expected order, direction, mask offset and batch length")

@@ -142,7 +142,8 @@ def main():
               'np/transforms/numeric.py','np/encodings/partition_forward.py',
               'np/families/numeric.py','np/model.py']
     result = dict(successful=True, canonical_admission=False, production_admission=False,
-                  scope='Fixed per-clause binary slack and carry-free positional layout. Python prototype and conditional dominance comparisons; universal Lean obligations remain open.',
+                  scope='Independent Python coefficient, count, and ordering checks for fixed per-clause '
+                        'binary slack and carry-free positional layouts.',
                   stats=stats, orderings=orderings, memory=memory, peak_job_commit_bytes=peak_memory(),
                   elapsed_seconds=time.monotonic()-start,
                   sha256={p: hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in pinned})

@@ -4,7 +4,7 @@
   "tests_run": 12,
   "failures": 0,
   "errors": 0,
-  "elapsed_seconds": 28.045887599990238,
+  "elapsed_seconds": 31.28996379999444,
   "sha256": {
     "families/set_matching.py": "96ba539a034d71894639254c55f85aed2d7a6dc369f4aacdbe8ba7f04a8dc82d",
     "transforms/set_matching.py": "80c47459b3c1c2ada586a22caae53e56e3c86dbbfffe82831e155a6d06e91ab2",
@@ -20,7 +20,7 @@
     "graphs.py": "a7f7c58d90fc79f593c0b955821f1b6ecdccfcf3901dc57b4d1b9755ff6bccf6",
     "model.py": "22a1bf4f8749270ecd1e7ffa60c4f3c3143f3b035d186043485dbe1c5af506c1",
     "reductions.py": "ebaf184eaaa8930e160989c1369acab943d795a73f9e853a6d3c358c539f96e4",
-    "formulas.py": "5ba36617c9fba0d7f51e8420af79146bae90a635e58404a7f1d4e2adab0a353a",
+    "formulas.py": "4aded3b267596655f74346639d6bfa966f53a0406ff6c5f7194760673386cbf8",
     "lab.py": "4c217a0b69e822a63800db0be8362599ae4649053bd6442cf956380651a28a96",
     "families/dispatch.py": "7c8debba52754ee7d4594ea4634cd2bb4179762c610136a8bbd7922151ae7b99",
     "tests/test_set_matching.py": "f5ae3b2fd892310e63df7723960743600f893c598ef4ff8518933b1519e04cd9",
@@ -31,7 +31,7 @@
     "encodings/recipe_sizes.py": "9eccdede7b72c58f062826f65ed78fc32d3f0293a733223c39b3793a22cac103",
     "transforms/__init__.py": "de550503d2915193c4efe01dfd53042df25f7fae2ce17a0bcbbaa5614684c253",
     "verify.py": "642fac38b05a29e17dff6568b3cfa515d8c1a7022beb52289e721cdd1f8aac2e",
-    "counting_contracts.py": "22836e8382b6416ff45cdbe3a14801fc6d9355a3d6bca317eeb35cd0aa1562ea",
+    "counting_contracts.py": "59c3b823726204d9940c31fcf8c2e08ad3a5b214d7e80a140a831e072329d7d3",
     "families/independent_sets.py": "a1552ae1d587f9e086bfdf299c9039bafe17c8c4bc5d5f58c48afd66aa3438f9",
     "families/exact_cover.py": "58a2421e6452e3ce380d214ca5d0993aaf2e3a8f390a2b953d1e0e89deb3e43b",
     "encodings/exact_one.py": "0c07647e6f3b2072919998dbde3ca649ab7a5bf4c4812f4c7f3ed1ddd69b3dc8",
@@ -50,5 +50,5 @@
     "transforms/ilp_cnf.py": "cdc73cac514dd6670555cc34151ef30f14f25c5d8a671b3ecebac99c6d3c3a1f",
     "tools/verify_family.py": "9030cbb09350c22812ccd5b974f2e6b5052f6d4dc949c6daa7e8798924939281"
   },
-  "test_log": "test_all_indexed_packings_empty_equal_rows_and_thresholds (test_set_matching.SetMatchingTests.test_all_indexed_packings_empty_equal_rows_and_thresholds) ... ok\ntest_column_frequency_crossings_all_exact_one_encoding_forms (test_set_matching.SetMatchingTests.test_column_frequency_crossings_all_exact_one_encoding_forms) ... ok\ntest_complete_three_literal_clause_family_and_bit_payload_boundaries (test_set_matching.SetMatchingTests.test_complete_three_literal_clause_family_and_bit_payload_boundaries) ... ok\ntest_incidence_bridge_all_small_graphs_and_isolated_vertices (test_set_matching.SetMatchingTests.test_incidence_bridge_all_small_graphs_and_isolated_vertices) ... ok\ntest_large_independent_components_dense_matching_and_deep_forcing (test_set_matching.SetMatchingTests.test_large_independent_components_dense_matching_and_deep_forcing) ... ok\ntest_perfect_matching_all_small_triple_sets_and_four_bridges (test_set_matching.SetMatchingTests.test_perfect_matching_all_small_triple_sets_and_four_bridges) ... ok\ntest_relabeling_input_order_and_rejected_schemas_and_witnesses (test_set_matching.SetMatchingTests.test_relabeling_input_order_and_rejected_schemas_and_witnesses) ... ok\ntest_sat_and_positive_exact_one_compositions_on_full_small_cnf_family (test_set_matching.SetMatchingTests.test_sat_and_positive_exact_one_compositions_on_full_small_cnf_family) ... ok\ntest_signed_exact_one_full_fibers_repeated_literals_and_unused_bits (test_set_matching.SetMatchingTests.test_signed_exact_one_full_fibers_repeated_literals_and_unused_bits) ... ok\ntest_threshold_matching_all_small_rectangular_parts_and_bounds (test_set_matching.SetMatchingTests.test_threshold_matching_all_small_rectangular_parts_and_bounds) ... ok\ntest_x3c_all_small_distinct_systems_and_every_direct_encoding (test_set_matching.SetMatchingTests.test_x3c_all_small_distinct_systems_and_every_direct_encoding) ... ok\ntest_x3c_binary_universe_omission (test_set_matching.SetMatchingTests.test_x3c_binary_universe_omission) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 28.045s\n\nOK\n"
+  "test_log": "test_all_indexed_packings_empty_equal_rows_and_thresholds (np.tests.test_set_matching.SetMatchingTests.test_all_indexed_packings_empty_equal_rows_and_thresholds) ... ok\ntest_column_frequency_crossings_all_exact_one_encoding_forms (np.tests.test_set_matching.SetMatchingTests.test_column_frequency_crossings_all_exact_one_encoding_forms) ... ok\ntest_complete_three_literal_clause_family_and_bit_payload_boundaries (np.tests.test_set_matching.SetMatchingTests.test_complete_three_literal_clause_family_and_bit_payload_boundaries) ... ok\ntest_incidence_bridge_all_small_graphs_and_isolated_vertices (np.tests.test_set_matching.SetMatchingTests.test_incidence_bridge_all_small_graphs_and_isolated_vertices) ... ok\ntest_large_independent_components_dense_matching_and_deep_forcing (np.tests.test_set_matching.SetMatchingTests.test_large_independent_components_dense_matching_and_deep_forcing) ... ok\ntest_perfect_matching_all_small_triple_sets_and_four_bridges (np.tests.test_set_matching.SetMatchingTests.test_perfect_matching_all_small_triple_sets_and_four_bridges) ... ok\ntest_relabeling_input_order_and_rejected_schemas_and_witnesses (np.tests.test_set_matching.SetMatchingTests.test_relabeling_input_order_and_rejected_schemas_and_witnesses) ... ok\ntest_sat_and_positive_exact_one_compositions_on_full_small_cnf_family (np.tests.test_set_matching.SetMatchingTests.test_sat_and_positive_exact_one_compositions_on_full_small_cnf_family) ... ok\ntest_signed_exact_one_full_fibers_repeated_literals_and_unused_bits (np.tests.test_set_matching.SetMatchingTests.test_signed_exact_one_full_fibers_repeated_literals_and_unused_bits) ... ok\ntest_threshold_matching_all_small_rectangular_parts_and_bounds (np.tests.test_set_matching.SetMatchingTests.test_threshold_matching_all_small_rectangular_parts_and_bounds) ... ok\ntest_x3c_all_small_distinct_systems_and_every_direct_encoding (np.tests.test_set_matching.SetMatchingTests.test_x3c_all_small_distinct_systems_and_every_direct_encoding) ... ok\ntest_x3c_binary_universe_omission (np.tests.test_set_matching.SetMatchingTests.test_x3c_binary_universe_omission) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 31.286s\n\nOK\n"
 }

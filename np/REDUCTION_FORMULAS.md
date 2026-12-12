@@ -6,7 +6,7 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 
 `n,m,k` alone can be insufficient: splitting needs S from the clause-width histogram; the orientation selector needs minimum degree d; ILP circuits need signed row profiles; local-tuple gadgets need normalized arities; exact cover needs column frequencies; polarity ILPs need prefix conflict counts. These statistics are explicit rather than silently approximated with km or a worst-case graph density.
 
-## Every K=47 ordered cell
+## Every K=50 selected ordered cell
 
 | Source | Destination | Bijective variants | Separate decision-only variants |
 |---|---|---|---|
@@ -57,6 +57,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `sat` | `directed-feedback-vertex-set` | composed: C10-sat-directed-feedback-vertex-set; count-recovery track: C10-sat-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `sat` | `directed-feedback-arc-set` | composed: C10-sat-directed-feedback-arc-set; count-recovery track: C10-sat-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `sat` | `odd-cycle-transversal` | composed: C10-sat-odd-cycle-transversal; count-recovery track: C10-sat-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `sat` | `vertex-clique-partition` | `CP01-sat-palette`, `CP01-sat-matching` | No separate variant recorded; bijection also preserves decision. |
+| `sat` | `longest-path` | composed: C10-sat-longest-path; count-recovery track: C10-sat-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `sat` | `longest-cycle` | composed: C10-sat-longest-cycle; count-recovery track: C10-sat-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `3sat` | `sat` | `R03` | No separate variant recorded; bijection also preserves decision. |
 | `3sat` | `3sat` | `R01-3sat` | No separate variant recorded; bijection also preserves decision. |
 | `3sat` | `directed-hamiltonian-cycle` | `H03-3sat` | `H03D-3sat` |
@@ -100,10 +103,13 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `3sat` | `graph-homomorphism` | composed: C10-3sat-graph-homomorphism; count-recovery track: C10-3sat-graph-homomorphism | No separate variant recorded; bijection also preserves decision. |
 | `3sat` | `subgraph-isomorphism` | composed: C10-3sat-subgraph-isomorphism; count-recovery track: C10-3sat-subgraph-isomorphism | No separate variant recorded; bijection also preserves decision. |
 | `3sat` | `induced-subgraph-isomorphism` | composed: C10-3sat-induced-subgraph-isomorphism; count-recovery track: C10-3sat-induced-subgraph-isomorphism | No separate variant recorded; bijection also preserves decision. |
-| `3sat` | `feedback-vertex-set` | `GD02-feedback-vertex-set` | No separate variant recorded; bijection also preserves decision. |
+| `3sat` | `feedback-vertex-set` | `GD02-feedback-vertex-set` | `GD02D-feedback-vertex-set` |
 | `3sat` | `directed-feedback-vertex-set` | `GD02-directed-feedback-vertex-set` | No separate variant recorded; bijection also preserves decision. |
-| `3sat` | `directed-feedback-arc-set` | `GD02-directed-feedback-arc-set` | No separate variant recorded; bijection also preserves decision. |
-| `3sat` | `odd-cycle-transversal` | `GD02-odd-cycle-transversal` | No separate variant recorded; bijection also preserves decision. |
+| `3sat` | `directed-feedback-arc-set` | `GD02-directed-feedback-arc-set`; count-recovery track: GD02F-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
+| `3sat` | `odd-cycle-transversal` | `GD02-odd-cycle-transversal` | `GD02D-odd-cycle-transversal` |
+| `3sat` | `vertex-clique-partition` | `CP01-3sat-palette`, `CP01-3sat-matching` | No separate variant recorded; bijection also preserves decision. |
+| `3sat` | `longest-path` | composed: C10-3sat-longest-path; count-recovery track: C10-3sat-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `3sat` | `longest-cycle` | composed: C10-3sat-longest-cycle; count-recovery track: C10-3sat-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `directed-hamiltonian-cycle` | `sat` | `H01-dhc-sat`; count-recovery track: H01D-dhc-sat | No separate variant recorded; bijection also preserves decision. |
 | `directed-hamiltonian-cycle` | `3sat` | `H01-dhc-3sat`; count-recovery track: H01D-dhc-3sat | No separate variant recorded; bijection also preserves decision. |
 | `directed-hamiltonian-cycle` | `directed-hamiltonian-cycle` | `H00-dhc` | No separate variant recorded; bijection also preserves decision. |
@@ -151,6 +157,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `directed-hamiltonian-cycle` | `directed-feedback-vertex-set` | composed: C10-directed-hamiltonian-cycle-directed-feedback-vertex-set; count-recovery track: C10-directed-hamiltonian-cycle-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `directed-hamiltonian-cycle` | `directed-feedback-arc-set` | composed: C10-directed-hamiltonian-cycle-directed-feedback-arc-set; count-recovery track: C10-directed-hamiltonian-cycle-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `directed-hamiltonian-cycle` | `odd-cycle-transversal` | composed: C10-directed-hamiltonian-cycle-odd-cycle-transversal; count-recovery track: C10-directed-hamiltonian-cycle-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `directed-hamiltonian-cycle` | `vertex-clique-partition` | composed: C10-directed-hamiltonian-cycle-vertex-clique-partition; count-recovery track: C10-directed-hamiltonian-cycle-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `directed-hamiltonian-cycle` | `longest-path` | composed: C10-directed-hamiltonian-cycle-longest-path; count-recovery track: C10-directed-hamiltonian-cycle-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `directed-hamiltonian-cycle` | `longest-cycle` | composed: C10-directed-hamiltonian-cycle-longest-cycle; count-recovery track: C10-directed-hamiltonian-cycle-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `undirected-hamiltonian-cycle` | `sat` | `H01-uhc-sat`; count-recovery track: H01D-uhc-sat, H01U-uhc-sat | No separate variant recorded; bijection also preserves decision. |
 | `undirected-hamiltonian-cycle` | `3sat` | `H01-uhc-3sat`; count-recovery track: H01D-uhc-3sat, H01U-uhc-3sat | No separate variant recorded; bijection also preserves decision. |
 | `undirected-hamiltonian-cycle` | `directed-hamiltonian-cycle` | `H07`; count-recovery track: H04D, H04F | No separate variant recorded; bijection also preserves decision. |
@@ -198,6 +207,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `undirected-hamiltonian-cycle` | `directed-feedback-vertex-set` | composed: C10-undirected-hamiltonian-cycle-directed-feedback-vertex-set; count-recovery track: C10-undirected-hamiltonian-cycle-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `undirected-hamiltonian-cycle` | `directed-feedback-arc-set` | composed: C10-undirected-hamiltonian-cycle-directed-feedback-arc-set; count-recovery track: C10-undirected-hamiltonian-cycle-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `undirected-hamiltonian-cycle` | `odd-cycle-transversal` | composed: C10-undirected-hamiltonian-cycle-odd-cycle-transversal; count-recovery track: C10-undirected-hamiltonian-cycle-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `undirected-hamiltonian-cycle` | `vertex-clique-partition` | composed: C10-undirected-hamiltonian-cycle-vertex-clique-partition; count-recovery track: C10-undirected-hamiltonian-cycle-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `undirected-hamiltonian-cycle` | `longest-path` | composed: C10-undirected-hamiltonian-cycle-longest-path; count-recovery track: C10-undirected-hamiltonian-cycle-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `undirected-hamiltonian-cycle` | `longest-cycle` | `LW01-longest-cycle` | No separate variant recorded; bijection also preserves decision. |
 | `tsp` | `sat` | `T01-sat` | No separate variant recorded; bijection also preserves decision. |
 | `tsp` | `3sat` | `T01-3sat` | No separate variant recorded; bijection also preserves decision. |
 | `tsp` | `directed-hamiltonian-cycle` | composed: C04-tsp-dhc; count-recovery track: C04-tsp-dhc | No separate variant recorded; bijection also preserves decision. |
@@ -245,6 +257,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `tsp` | `directed-feedback-vertex-set` | composed: C10-tsp-directed-feedback-vertex-set; count-recovery track: C10-tsp-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `tsp` | `directed-feedback-arc-set` | composed: C10-tsp-directed-feedback-arc-set; count-recovery track: C10-tsp-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `tsp` | `odd-cycle-transversal` | composed: C10-tsp-odd-cycle-transversal; count-recovery track: C10-tsp-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `tsp` | `vertex-clique-partition` | composed: C10-tsp-vertex-clique-partition; count-recovery track: C10-tsp-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `tsp` | `longest-path` | composed: C10-tsp-longest-path; count-recovery track: C10-tsp-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `tsp` | `longest-cycle` | composed: C10-tsp-longest-cycle; count-recovery track: C10-tsp-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `binary-ilp` | `sat` | `L02-sat`, `L02P-sat` | No separate variant recorded; bijection also preserves decision. |
 | `binary-ilp` | `3sat` | `L02-3sat` | No separate variant recorded; bijection also preserves decision. |
 | `binary-ilp` | `directed-hamiltonian-cycle` | composed: C10-binary-ilp-directed-hamiltonian-cycle; count-recovery track: C10-binary-ilp-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -292,6 +307,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `binary-ilp` | `directed-feedback-vertex-set` | composed: C10-binary-ilp-directed-feedback-vertex-set; count-recovery track: C10-binary-ilp-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `binary-ilp` | `directed-feedback-arc-set` | composed: C10-binary-ilp-directed-feedback-arc-set; count-recovery track: C10-binary-ilp-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `binary-ilp` | `odd-cycle-transversal` | composed: C10-binary-ilp-odd-cycle-transversal; count-recovery track: C10-binary-ilp-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `binary-ilp` | `vertex-clique-partition` | composed: C10-binary-ilp-vertex-clique-partition; count-recovery track: C10-binary-ilp-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `binary-ilp` | `longest-path` | composed: C10-binary-ilp-longest-path; count-recovery track: C10-binary-ilp-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `binary-ilp` | `longest-cycle` | composed: C10-binary-ilp-longest-cycle; count-recovery track: C10-binary-ilp-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `vertex-cover` | `sat` | `V02-vertex-cover-sat` | No separate variant recorded; bijection also preserves decision. |
 | `vertex-cover` | `3sat` | `V02-vertex-cover-3sat` | No separate variant recorded; bijection also preserves decision. |
 | `vertex-cover` | `directed-hamiltonian-cycle` | composed: C10-vertex-cover-directed-hamiltonian-cycle; count-recovery track: C10-vertex-cover-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -339,6 +357,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `vertex-cover` | `directed-feedback-vertex-set` | `GD01` | No separate variant recorded; bijection also preserves decision. |
 | `vertex-cover` | `directed-feedback-arc-set` | composed: C10-vertex-cover-directed-feedback-arc-set; count-recovery track: C10-vertex-cover-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `vertex-cover` | `odd-cycle-transversal` | composed: C10-vertex-cover-odd-cycle-transversal; count-recovery track: C10-vertex-cover-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `vertex-cover` | `vertex-clique-partition` | composed: C10-vertex-cover-vertex-clique-partition; count-recovery track: C10-vertex-cover-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `vertex-cover` | `longest-path` | composed: C10-vertex-cover-longest-path; count-recovery track: C10-vertex-cover-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `vertex-cover` | `longest-cycle` | composed: C10-vertex-cover-longest-cycle; count-recovery track: C10-vertex-cover-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `independent-set` | `sat` | `V02-independent-set-sat` | No separate variant recorded; bijection also preserves decision. |
 | `independent-set` | `3sat` | `V02-independent-set-3sat` | No separate variant recorded; bijection also preserves decision. |
 | `independent-set` | `directed-hamiltonian-cycle` | composed: C10-independent-set-directed-hamiltonian-cycle; count-recovery track: C10-independent-set-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -386,6 +407,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `independent-set` | `directed-feedback-vertex-set` | composed: C10-independent-set-directed-feedback-vertex-set; count-recovery track: C10-independent-set-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `independent-set` | `directed-feedback-arc-set` | composed: C10-independent-set-directed-feedback-arc-set; count-recovery track: C10-independent-set-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `independent-set` | `odd-cycle-transversal` | composed: C10-independent-set-odd-cycle-transversal; count-recovery track: C10-independent-set-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `independent-set` | `vertex-clique-partition` | composed: C10-independent-set-vertex-clique-partition; count-recovery track: C10-independent-set-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `independent-set` | `longest-path` | composed: C10-independent-set-longest-path; count-recovery track: C10-independent-set-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `independent-set` | `longest-cycle` | composed: C10-independent-set-longest-cycle; count-recovery track: C10-independent-set-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `clique` | `sat` | `V02-clique-sat` | No separate variant recorded; bijection also preserves decision. |
 | `clique` | `3sat` | `V02-clique-3sat` | No separate variant recorded; bijection also preserves decision. |
 | `clique` | `directed-hamiltonian-cycle` | composed: C10-clique-directed-hamiltonian-cycle; count-recovery track: C10-clique-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -433,6 +457,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `clique` | `directed-feedback-vertex-set` | composed: C10-clique-directed-feedback-vertex-set; count-recovery track: C10-clique-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `clique` | `directed-feedback-arc-set` | composed: C10-clique-directed-feedback-arc-set; count-recovery track: C10-clique-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `clique` | `odd-cycle-transversal` | composed: C10-clique-odd-cycle-transversal; count-recovery track: C10-clique-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `clique` | `vertex-clique-partition` | composed: C10-clique-vertex-clique-partition; count-recovery track: C10-clique-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `clique` | `longest-path` | composed: C10-clique-longest-path; count-recovery track: C10-clique-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `clique` | `longest-cycle` | composed: C10-clique-longest-cycle; count-recovery track: C10-clique-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `exact-cover` | `sat` | `X02-sat`, `X02-sat-direct`, `X02-sat-counter` | No separate variant recorded; bijection also preserves decision. |
 | `exact-cover` | `3sat` | `X02-3sat`, `X02-3sat-direct`, `X02-3sat-counter` | No separate variant recorded; bijection also preserves decision. |
 | `exact-cover` | `directed-hamiltonian-cycle` | composed: C10-exact-cover-directed-hamiltonian-cycle; count-recovery track: C10-exact-cover-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -480,6 +507,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `exact-cover` | `directed-feedback-vertex-set` | composed: C10-exact-cover-directed-feedback-vertex-set; count-recovery track: C10-exact-cover-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `exact-cover` | `directed-feedback-arc-set` | composed: C10-exact-cover-directed-feedback-arc-set; count-recovery track: C10-exact-cover-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `exact-cover` | `odd-cycle-transversal` | composed: C10-exact-cover-odd-cycle-transversal; count-recovery track: C10-exact-cover-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `exact-cover` | `vertex-clique-partition` | composed: C10-exact-cover-vertex-clique-partition; count-recovery track: C10-exact-cover-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `exact-cover` | `longest-path` | composed: C10-exact-cover-longest-path; count-recovery track: C10-exact-cover-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `exact-cover` | `longest-cycle` | composed: C10-exact-cover-longest-cycle; count-recovery track: C10-exact-cover-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `set-cover` | `sat` | composed: C10-set-cover-sat; count-recovery track: C10-set-cover-sat | No separate variant recorded; bijection also preserves decision. |
 | `set-cover` | `3sat` | composed: C10-set-cover-3sat; count-recovery track: C10-set-cover-3sat | No separate variant recorded; bijection also preserves decision. |
 | `set-cover` | `directed-hamiltonian-cycle` | composed: C10-set-cover-directed-hamiltonian-cycle; count-recovery track: C10-set-cover-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -527,6 +557,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `set-cover` | `directed-feedback-vertex-set` | composed: C10-set-cover-directed-feedback-vertex-set; count-recovery track: C10-set-cover-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `set-cover` | `directed-feedback-arc-set` | composed: C10-set-cover-directed-feedback-arc-set; count-recovery track: C10-set-cover-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `set-cover` | `odd-cycle-transversal` | composed: C10-set-cover-odd-cycle-transversal; count-recovery track: C10-set-cover-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `set-cover` | `vertex-clique-partition` | composed: C10-set-cover-vertex-clique-partition; count-recovery track: C10-set-cover-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `set-cover` | `longest-path` | composed: C10-set-cover-longest-path; count-recovery track: C10-set-cover-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `set-cover` | `longest-cycle` | composed: C10-set-cover-longest-cycle; count-recovery track: C10-set-cover-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `hitting-set` | `sat` | composed: C10-hitting-set-sat; count-recovery track: C10-hitting-set-sat | No separate variant recorded; bijection also preserves decision. |
 | `hitting-set` | `3sat` | composed: C10-hitting-set-3sat; count-recovery track: C10-hitting-set-3sat | No separate variant recorded; bijection also preserves decision. |
 | `hitting-set` | `directed-hamiltonian-cycle` | composed: C10-hitting-set-directed-hamiltonian-cycle; count-recovery track: C10-hitting-set-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -574,6 +607,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `hitting-set` | `directed-feedback-vertex-set` | composed: C10-hitting-set-directed-feedback-vertex-set; count-recovery track: C10-hitting-set-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `hitting-set` | `directed-feedback-arc-set` | composed: C10-hitting-set-directed-feedback-arc-set; count-recovery track: C10-hitting-set-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `hitting-set` | `odd-cycle-transversal` | composed: C10-hitting-set-odd-cycle-transversal; count-recovery track: C10-hitting-set-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `hitting-set` | `vertex-clique-partition` | composed: C10-hitting-set-vertex-clique-partition; count-recovery track: C10-hitting-set-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `hitting-set` | `longest-path` | composed: C10-hitting-set-longest-path; count-recovery track: C10-hitting-set-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `hitting-set` | `longest-cycle` | composed: C10-hitting-set-longest-cycle; count-recovery track: C10-hitting-set-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `graph-coloring` | `sat` | `K25-verifier-graph-coloring-sat` | No separate variant recorded; bijection also preserves decision. |
 | `graph-coloring` | `3sat` | `K25-verifier-graph-coloring-3sat` | No separate variant recorded; bijection also preserves decision. |
 | `graph-coloring` | `directed-hamiltonian-cycle` | composed: C10-graph-coloring-directed-hamiltonian-cycle; count-recovery track: C10-graph-coloring-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -621,6 +657,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `graph-coloring` | `directed-feedback-vertex-set` | composed: C10-graph-coloring-directed-feedback-vertex-set; count-recovery track: C10-graph-coloring-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `graph-coloring` | `directed-feedback-arc-set` | composed: C10-graph-coloring-directed-feedback-arc-set; count-recovery track: C10-graph-coloring-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `graph-coloring` | `odd-cycle-transversal` | composed: C10-graph-coloring-odd-cycle-transversal; count-recovery track: C10-graph-coloring-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `graph-coloring` | `vertex-clique-partition` | composed: C10-graph-coloring-vertex-clique-partition; count-recovery track: C10-graph-coloring-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `graph-coloring` | `longest-path` | composed: C10-graph-coloring-longest-path; count-recovery track: C10-graph-coloring-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `graph-coloring` | `longest-cycle` | composed: C10-graph-coloring-longest-cycle; count-recovery track: C10-graph-coloring-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `3-coloring` | `sat` | `K25-verifier-3-coloring-sat` | No separate variant recorded; bijection also preserves decision. |
 | `3-coloring` | `3sat` | `K25-verifier-3-coloring-3sat` | No separate variant recorded; bijection also preserves decision. |
 | `3-coloring` | `directed-hamiltonian-cycle` | composed: C10-3-coloring-directed-hamiltonian-cycle; count-recovery track: C10-3-coloring-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -668,6 +707,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `3-coloring` | `directed-feedback-vertex-set` | composed: C10-3-coloring-directed-feedback-vertex-set; count-recovery track: C10-3-coloring-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `3-coloring` | `directed-feedback-arc-set` | composed: C10-3-coloring-directed-feedback-arc-set; count-recovery track: C10-3-coloring-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `3-coloring` | `odd-cycle-transversal` | composed: C10-3-coloring-odd-cycle-transversal; count-recovery track: C10-3-coloring-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `3-coloring` | `vertex-clique-partition` | composed: C10-3-coloring-vertex-clique-partition; count-recovery track: C10-3-coloring-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `3-coloring` | `longest-path` | composed: C10-3-coloring-longest-path; count-recovery track: C10-3-coloring-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `3-coloring` | `longest-cycle` | composed: C10-3-coloring-longest-cycle; count-recovery track: C10-3-coloring-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `subset-sum` | `sat` | composed: C10-subset-sum-sat; count-recovery track: C10-subset-sum-sat | No separate variant recorded; bijection also preserves decision. |
 | `subset-sum` | `3sat` | composed: C10-subset-sum-3sat; count-recovery track: C10-subset-sum-3sat | No separate variant recorded; bijection also preserves decision. |
 | `subset-sum` | `directed-hamiltonian-cycle` | composed: C10-subset-sum-directed-hamiltonian-cycle; count-recovery track: C10-subset-sum-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -715,6 +757,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `subset-sum` | `directed-feedback-vertex-set` | composed: C10-subset-sum-directed-feedback-vertex-set; count-recovery track: C10-subset-sum-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `subset-sum` | `directed-feedback-arc-set` | composed: C10-subset-sum-directed-feedback-arc-set; count-recovery track: C10-subset-sum-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `subset-sum` | `odd-cycle-transversal` | composed: C10-subset-sum-odd-cycle-transversal; count-recovery track: C10-subset-sum-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `subset-sum` | `vertex-clique-partition` | composed: C10-subset-sum-vertex-clique-partition; count-recovery track: C10-subset-sum-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `subset-sum` | `longest-path` | composed: C10-subset-sum-longest-path; count-recovery track: C10-subset-sum-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `subset-sum` | `longest-cycle` | composed: C10-subset-sum-longest-cycle; count-recovery track: C10-subset-sum-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `knapsack` | `sat` | composed: C10-knapsack-sat; count-recovery track: C10-knapsack-sat | No separate variant recorded; bijection also preserves decision. |
 | `knapsack` | `3sat` | composed: C10-knapsack-3sat; count-recovery track: C10-knapsack-3sat | No separate variant recorded; bijection also preserves decision. |
 | `knapsack` | `directed-hamiltonian-cycle` | composed: C10-knapsack-directed-hamiltonian-cycle; count-recovery track: C10-knapsack-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -762,6 +807,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `knapsack` | `directed-feedback-vertex-set` | composed: C10-knapsack-directed-feedback-vertex-set; count-recovery track: C10-knapsack-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `knapsack` | `directed-feedback-arc-set` | composed: C10-knapsack-directed-feedback-arc-set; count-recovery track: C10-knapsack-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `knapsack` | `odd-cycle-transversal` | composed: C10-knapsack-odd-cycle-transversal; count-recovery track: C10-knapsack-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `knapsack` | `vertex-clique-partition` | composed: C10-knapsack-vertex-clique-partition; count-recovery track: C10-knapsack-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `knapsack` | `longest-path` | composed: C10-knapsack-longest-path; count-recovery track: C10-knapsack-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `knapsack` | `longest-cycle` | composed: C10-knapsack-longest-cycle; count-recovery track: C10-knapsack-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `partition` | `sat` | composed: C10-partition-sat; count-recovery track: C10-partition-sat | No separate variant recorded; bijection also preserves decision. |
 | `partition` | `3sat` | composed: C10-partition-3sat; count-recovery track: C10-partition-3sat | No separate variant recorded; bijection also preserves decision. |
 | `partition` | `directed-hamiltonian-cycle` | composed: C10-partition-directed-hamiltonian-cycle; count-recovery track: C10-partition-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -809,6 +857,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `partition` | `directed-feedback-vertex-set` | composed: C10-partition-directed-feedback-vertex-set; count-recovery track: C10-partition-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `partition` | `directed-feedback-arc-set` | composed: C10-partition-directed-feedback-arc-set; count-recovery track: C10-partition-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `partition` | `odd-cycle-transversal` | composed: C10-partition-odd-cycle-transversal; count-recovery track: C10-partition-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `partition` | `vertex-clique-partition` | composed: C10-partition-vertex-clique-partition; count-recovery track: C10-partition-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `partition` | `longest-path` | composed: C10-partition-longest-path; count-recovery track: C10-partition-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `partition` | `longest-cycle` | composed: C10-partition-longest-cycle; count-recovery track: C10-partition-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `max-cut` | `sat` | composed: C10-max-cut-sat; count-recovery track: C10-max-cut-sat | No separate variant recorded; bijection also preserves decision. |
 | `max-cut` | `3sat` | composed: C10-max-cut-3sat; count-recovery track: C10-max-cut-3sat | No separate variant recorded; bijection also preserves decision. |
 | `max-cut` | `directed-hamiltonian-cycle` | composed: C10-max-cut-directed-hamiltonian-cycle; count-recovery track: C10-max-cut-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -856,6 +907,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `max-cut` | `directed-feedback-vertex-set` | composed: C10-max-cut-directed-feedback-vertex-set; count-recovery track: C10-max-cut-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `max-cut` | `directed-feedback-arc-set` | composed: C10-max-cut-directed-feedback-arc-set; count-recovery track: C10-max-cut-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `max-cut` | `odd-cycle-transversal` | composed: C10-max-cut-odd-cycle-transversal; count-recovery track: C10-max-cut-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `max-cut` | `vertex-clique-partition` | composed: C10-max-cut-vertex-clique-partition; count-recovery track: C10-max-cut-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `max-cut` | `longest-path` | composed: C10-max-cut-longest-path; count-recovery track: C10-max-cut-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `max-cut` | `longest-cycle` | composed: C10-max-cut-longest-cycle; count-recovery track: C10-max-cut-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `maxsat` | `sat` | `K25-verifier-maxsat-sat` | No separate variant recorded; bijection also preserves decision. |
 | `maxsat` | `3sat` | `K25-verifier-maxsat-3sat` | No separate variant recorded; bijection also preserves decision. |
 | `maxsat` | `directed-hamiltonian-cycle` | composed: C10-maxsat-directed-hamiltonian-cycle; count-recovery track: C10-maxsat-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -903,6 +957,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `maxsat` | `directed-feedback-vertex-set` | composed: C10-maxsat-directed-feedback-vertex-set; count-recovery track: C10-maxsat-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `maxsat` | `directed-feedback-arc-set` | composed: C10-maxsat-directed-feedback-arc-set; count-recovery track: C10-maxsat-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `maxsat` | `odd-cycle-transversal` | composed: C10-maxsat-odd-cycle-transversal; count-recovery track: C10-maxsat-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `maxsat` | `vertex-clique-partition` | composed: C10-maxsat-vertex-clique-partition; count-recovery track: C10-maxsat-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `maxsat` | `longest-path` | composed: C10-maxsat-longest-path; count-recovery track: C10-maxsat-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `maxsat` | `longest-cycle` | composed: C10-maxsat-longest-cycle; count-recovery track: C10-maxsat-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `weighted-partial-maxsat` | `sat` | `K25-verifier-weighted-partial-maxsat-sat` | No separate variant recorded; bijection also preserves decision. |
 | `weighted-partial-maxsat` | `3sat` | `K25-verifier-weighted-partial-maxsat-3sat` | No separate variant recorded; bijection also preserves decision. |
 | `weighted-partial-maxsat` | `directed-hamiltonian-cycle` | composed: C10-weighted-partial-maxsat-directed-hamiltonian-cycle; count-recovery track: C10-weighted-partial-maxsat-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -950,6 +1007,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `weighted-partial-maxsat` | `directed-feedback-vertex-set` | composed: C10-weighted-partial-maxsat-directed-feedback-vertex-set; count-recovery track: C10-weighted-partial-maxsat-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `weighted-partial-maxsat` | `directed-feedback-arc-set` | composed: C10-weighted-partial-maxsat-directed-feedback-arc-set; count-recovery track: C10-weighted-partial-maxsat-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `weighted-partial-maxsat` | `odd-cycle-transversal` | composed: C10-weighted-partial-maxsat-odd-cycle-transversal; count-recovery track: C10-weighted-partial-maxsat-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `weighted-partial-maxsat` | `vertex-clique-partition` | composed: C10-weighted-partial-maxsat-vertex-clique-partition; count-recovery track: C10-weighted-partial-maxsat-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `weighted-partial-maxsat` | `longest-path` | composed: C10-weighted-partial-maxsat-longest-path; count-recovery track: C10-weighted-partial-maxsat-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `weighted-partial-maxsat` | `longest-cycle` | composed: C10-weighted-partial-maxsat-longest-cycle; count-recovery track: C10-weighted-partial-maxsat-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `directed-hamiltonian-path` | `sat` | `K25-verifier-directed-hamiltonian-path-sat` | No separate variant recorded; bijection also preserves decision. |
 | `directed-hamiltonian-path` | `3sat` | `K25-verifier-directed-hamiltonian-path-3sat` | No separate variant recorded; bijection also preserves decision. |
 | `directed-hamiltonian-path` | `directed-hamiltonian-cycle` | `RB01-dhp` | No separate variant recorded; bijection also preserves decision. |
@@ -997,6 +1057,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `directed-hamiltonian-path` | `directed-feedback-vertex-set` | composed: C10-directed-hamiltonian-path-directed-feedback-vertex-set; count-recovery track: C10-directed-hamiltonian-path-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `directed-hamiltonian-path` | `directed-feedback-arc-set` | composed: C10-directed-hamiltonian-path-directed-feedback-arc-set; count-recovery track: C10-directed-hamiltonian-path-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `directed-hamiltonian-path` | `odd-cycle-transversal` | composed: C10-directed-hamiltonian-path-odd-cycle-transversal; count-recovery track: C10-directed-hamiltonian-path-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `directed-hamiltonian-path` | `vertex-clique-partition` | composed: C10-directed-hamiltonian-path-vertex-clique-partition; count-recovery track: C10-directed-hamiltonian-path-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `directed-hamiltonian-path` | `longest-path` | composed: C10-directed-hamiltonian-path-longest-path; count-recovery track: C10-directed-hamiltonian-path-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `directed-hamiltonian-path` | `longest-cycle` | composed: C10-directed-hamiltonian-path-longest-cycle; count-recovery track: C10-directed-hamiltonian-path-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `undirected-hamiltonian-path` | `sat` | `K25-verifier-undirected-hamiltonian-path-sat` | No separate variant recorded; bijection also preserves decision. |
 | `undirected-hamiltonian-path` | `3sat` | `K25-verifier-undirected-hamiltonian-path-3sat` | No separate variant recorded; bijection also preserves decision. |
 | `undirected-hamiltonian-path` | `directed-hamiltonian-cycle` | composed: C10-undirected-hamiltonian-path-directed-hamiltonian-cycle; count-recovery track: C10-undirected-hamiltonian-path-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -1044,6 +1107,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `undirected-hamiltonian-path` | `directed-feedback-vertex-set` | composed: C10-undirected-hamiltonian-path-directed-feedback-vertex-set; count-recovery track: C10-undirected-hamiltonian-path-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `undirected-hamiltonian-path` | `directed-feedback-arc-set` | composed: C10-undirected-hamiltonian-path-directed-feedback-arc-set; count-recovery track: C10-undirected-hamiltonian-path-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `undirected-hamiltonian-path` | `odd-cycle-transversal` | composed: C10-undirected-hamiltonian-path-odd-cycle-transversal; count-recovery track: C10-undirected-hamiltonian-path-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `undirected-hamiltonian-path` | `vertex-clique-partition` | composed: C10-undirected-hamiltonian-path-vertex-clique-partition; count-recovery track: C10-undirected-hamiltonian-path-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `undirected-hamiltonian-path` | `longest-path` | `LW01-longest-path` | No separate variant recorded; bijection also preserves decision. |
+| `undirected-hamiltonian-path` | `longest-cycle` | composed: C10-undirected-hamiltonian-path-longest-cycle; count-recovery track: C10-undirected-hamiltonian-path-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `st-directed-hamiltonian-path` | `sat` | `K25-verifier-st-directed-hamiltonian-path-sat` | No separate variant recorded; bijection also preserves decision. |
 | `st-directed-hamiltonian-path` | `3sat` | `K25-verifier-st-directed-hamiltonian-path-3sat` | No separate variant recorded; bijection also preserves decision. |
 | `st-directed-hamiltonian-path` | `directed-hamiltonian-cycle` | `K25-st-dhc` | No separate variant recorded; bijection also preserves decision. |
@@ -1091,6 +1157,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `st-directed-hamiltonian-path` | `directed-feedback-vertex-set` | composed: C10-st-directed-hamiltonian-path-directed-feedback-vertex-set; count-recovery track: C10-st-directed-hamiltonian-path-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `st-directed-hamiltonian-path` | `directed-feedback-arc-set` | composed: C10-st-directed-hamiltonian-path-directed-feedback-arc-set; count-recovery track: C10-st-directed-hamiltonian-path-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `st-directed-hamiltonian-path` | `odd-cycle-transversal` | composed: C10-st-directed-hamiltonian-path-odd-cycle-transversal; count-recovery track: C10-st-directed-hamiltonian-path-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `st-directed-hamiltonian-path` | `vertex-clique-partition` | composed: C10-st-directed-hamiltonian-path-vertex-clique-partition; count-recovery track: C10-st-directed-hamiltonian-path-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `st-directed-hamiltonian-path` | `longest-path` | composed: C10-st-directed-hamiltonian-path-longest-path; count-recovery track: C10-st-directed-hamiltonian-path-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `st-directed-hamiltonian-path` | `longest-cycle` | composed: C10-st-directed-hamiltonian-path-longest-cycle; count-recovery track: C10-st-directed-hamiltonian-path-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `steiner-tree` | `sat` | `K25-verifier-steiner-tree-sat` | No separate variant recorded; bijection also preserves decision. |
 | `steiner-tree` | `3sat` | `K25-verifier-steiner-tree-3sat` | No separate variant recorded; bijection also preserves decision. |
 | `steiner-tree` | `directed-hamiltonian-cycle` | composed: C10-steiner-tree-directed-hamiltonian-cycle; count-recovery track: C10-steiner-tree-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -1138,6 +1207,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `steiner-tree` | `directed-feedback-vertex-set` | composed: C10-steiner-tree-directed-feedback-vertex-set; count-recovery track: C10-steiner-tree-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `steiner-tree` | `directed-feedback-arc-set` | composed: C10-steiner-tree-directed-feedback-arc-set; count-recovery track: C10-steiner-tree-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `steiner-tree` | `odd-cycle-transversal` | composed: C10-steiner-tree-odd-cycle-transversal; count-recovery track: C10-steiner-tree-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `steiner-tree` | `vertex-clique-partition` | composed: C10-steiner-tree-vertex-clique-partition; count-recovery track: C10-steiner-tree-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `steiner-tree` | `longest-path` | composed: C10-steiner-tree-longest-path; count-recovery track: C10-steiner-tree-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `steiner-tree` | `longest-cycle` | composed: C10-steiner-tree-longest-cycle; count-recovery track: C10-steiner-tree-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `dominating-set` | `sat` | composed: C10-dominating-set-sat; count-recovery track: C10-dominating-set-sat | No separate variant recorded; bijection also preserves decision. |
 | `dominating-set` | `3sat` | composed: C10-dominating-set-3sat; count-recovery track: C10-dominating-set-3sat | No separate variant recorded; bijection also preserves decision. |
 | `dominating-set` | `directed-hamiltonian-cycle` | composed: C10-dominating-set-directed-hamiltonian-cycle; count-recovery track: C10-dominating-set-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -1185,6 +1257,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `dominating-set` | `directed-feedback-vertex-set` | composed: C10-dominating-set-directed-feedback-vertex-set; count-recovery track: C10-dominating-set-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `dominating-set` | `directed-feedback-arc-set` | composed: C10-dominating-set-directed-feedback-arc-set; count-recovery track: C10-dominating-set-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `dominating-set` | `odd-cycle-transversal` | composed: C10-dominating-set-odd-cycle-transversal; count-recovery track: C10-dominating-set-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `dominating-set` | `vertex-clique-partition` | composed: C10-dominating-set-vertex-clique-partition; count-recovery track: C10-dominating-set-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `dominating-set` | `longest-path` | composed: C10-dominating-set-longest-path; count-recovery track: C10-dominating-set-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `dominating-set` | `longest-cycle` | composed: C10-dominating-set-longest-cycle; count-recovery track: C10-dominating-set-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `set-packing` | `sat` | composed: C10-set-packing-sat; count-recovery track: C10-set-packing-sat | No separate variant recorded; bijection also preserves decision. |
 | `set-packing` | `3sat` | composed: C10-set-packing-3sat; count-recovery track: C10-set-packing-3sat | No separate variant recorded; bijection also preserves decision. |
 | `set-packing` | `directed-hamiltonian-cycle` | composed: C10-set-packing-directed-hamiltonian-cycle; count-recovery track: C10-set-packing-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -1232,6 +1307,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `set-packing` | `directed-feedback-vertex-set` | composed: C10-set-packing-directed-feedback-vertex-set; count-recovery track: C10-set-packing-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `set-packing` | `directed-feedback-arc-set` | composed: C10-set-packing-directed-feedback-arc-set; count-recovery track: C10-set-packing-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `set-packing` | `odd-cycle-transversal` | composed: C10-set-packing-odd-cycle-transversal; count-recovery track: C10-set-packing-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `set-packing` | `vertex-clique-partition` | composed: C10-set-packing-vertex-clique-partition; count-recovery track: C10-set-packing-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `set-packing` | `longest-path` | composed: C10-set-packing-longest-path; count-recovery track: C10-set-packing-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `set-packing` | `longest-cycle` | composed: C10-set-packing-longest-cycle; count-recovery track: C10-set-packing-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `x3c` | `sat` | `SM04-sat-auto`, `SM04-sat-direct`, `SM04-sat-counter` | No separate variant recorded; bijection also preserves decision. |
 | `x3c` | `3sat` | `SM04-3sat-auto`, `SM04-3sat-direct`, `SM04-3sat-counter` | No separate variant recorded; bijection also preserves decision. |
 | `x3c` | `directed-hamiltonian-cycle` | composed: C10-x3c-directed-hamiltonian-cycle; count-recovery track: C10-x3c-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -1279,6 +1357,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `x3c` | `directed-feedback-vertex-set` | composed: C10-x3c-directed-feedback-vertex-set; count-recovery track: C10-x3c-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `x3c` | `directed-feedback-arc-set` | composed: C10-x3c-directed-feedback-arc-set; count-recovery track: C10-x3c-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `x3c` | `odd-cycle-transversal` | composed: C10-x3c-odd-cycle-transversal; count-recovery track: C10-x3c-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `x3c` | `vertex-clique-partition` | composed: C10-x3c-vertex-clique-partition; count-recovery track: C10-x3c-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `x3c` | `longest-path` | composed: C10-x3c-longest-path; count-recovery track: C10-x3c-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `x3c` | `longest-cycle` | composed: C10-x3c-longest-cycle; count-recovery track: C10-x3c-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `3-dimensional-matching` | `sat` | composed: C10-3-dimensional-matching-sat; count-recovery track: C10-3-dimensional-matching-sat | No separate variant recorded; bijection also preserves decision. |
 | `3-dimensional-matching` | `3sat` | composed: C10-3-dimensional-matching-3sat; count-recovery track: C10-3-dimensional-matching-3sat | No separate variant recorded; bijection also preserves decision. |
 | `3-dimensional-matching` | `directed-hamiltonian-cycle` | composed: C10-3-dimensional-matching-directed-hamiltonian-cycle; count-recovery track: C10-3-dimensional-matching-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -1326,6 +1407,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `3-dimensional-matching` | `directed-feedback-vertex-set` | composed: C10-3-dimensional-matching-directed-feedback-vertex-set; count-recovery track: C10-3-dimensional-matching-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `3-dimensional-matching` | `directed-feedback-arc-set` | composed: C10-3-dimensional-matching-directed-feedback-arc-set; count-recovery track: C10-3-dimensional-matching-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `3-dimensional-matching` | `odd-cycle-transversal` | composed: C10-3-dimensional-matching-odd-cycle-transversal; count-recovery track: C10-3-dimensional-matching-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `3-dimensional-matching` | `vertex-clique-partition` | composed: C10-3-dimensional-matching-vertex-clique-partition; count-recovery track: C10-3-dimensional-matching-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `3-dimensional-matching` | `longest-path` | composed: C10-3-dimensional-matching-longest-path; count-recovery track: C10-3-dimensional-matching-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `3-dimensional-matching` | `longest-cycle` | composed: C10-3-dimensional-matching-longest-cycle; count-recovery track: C10-3-dimensional-matching-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `perfect-3-dimensional-matching` | `sat` | composed: C10-perfect-3-dimensional-matching-sat; count-recovery track: C10-perfect-3-dimensional-matching-sat | No separate variant recorded; bijection also preserves decision. |
 | `perfect-3-dimensional-matching` | `3sat` | composed: C10-perfect-3-dimensional-matching-3sat; count-recovery track: C10-perfect-3-dimensional-matching-3sat | No separate variant recorded; bijection also preserves decision. |
 | `perfect-3-dimensional-matching` | `directed-hamiltonian-cycle` | composed: C10-perfect-3-dimensional-matching-directed-hamiltonian-cycle; count-recovery track: C10-perfect-3-dimensional-matching-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -1373,6 +1457,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `perfect-3-dimensional-matching` | `directed-feedback-vertex-set` | composed: C10-perfect-3-dimensional-matching-directed-feedback-vertex-set; count-recovery track: C10-perfect-3-dimensional-matching-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `perfect-3-dimensional-matching` | `directed-feedback-arc-set` | composed: C10-perfect-3-dimensional-matching-directed-feedback-arc-set; count-recovery track: C10-perfect-3-dimensional-matching-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `perfect-3-dimensional-matching` | `odd-cycle-transversal` | composed: C10-perfect-3-dimensional-matching-odd-cycle-transversal; count-recovery track: C10-perfect-3-dimensional-matching-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `perfect-3-dimensional-matching` | `vertex-clique-partition` | composed: C10-perfect-3-dimensional-matching-vertex-clique-partition; count-recovery track: C10-perfect-3-dimensional-matching-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `perfect-3-dimensional-matching` | `longest-path` | composed: C10-perfect-3-dimensional-matching-longest-path; count-recovery track: C10-perfect-3-dimensional-matching-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `perfect-3-dimensional-matching` | `longest-cycle` | composed: C10-perfect-3-dimensional-matching-longest-cycle; count-recovery track: C10-perfect-3-dimensional-matching-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `positive-1-in-3sat` | `sat` | `B01-positive-1-in-3sat-sat` | No separate variant recorded; bijection also preserves decision. |
 | `positive-1-in-3sat` | `3sat` | `B01-positive-1-in-3sat-3sat` | No separate variant recorded; bijection also preserves decision. |
 | `positive-1-in-3sat` | `directed-hamiltonian-cycle` | composed: C10-positive-1-in-3sat-directed-hamiltonian-cycle; count-recovery track: C10-positive-1-in-3sat-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -1420,6 +1507,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `positive-1-in-3sat` | `directed-feedback-vertex-set` | composed: C10-positive-1-in-3sat-directed-feedback-vertex-set; count-recovery track: C10-positive-1-in-3sat-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `positive-1-in-3sat` | `directed-feedback-arc-set` | composed: C10-positive-1-in-3sat-directed-feedback-arc-set; count-recovery track: C10-positive-1-in-3sat-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `positive-1-in-3sat` | `odd-cycle-transversal` | composed: C10-positive-1-in-3sat-odd-cycle-transversal; count-recovery track: C10-positive-1-in-3sat-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `positive-1-in-3sat` | `vertex-clique-partition` | composed: C10-positive-1-in-3sat-vertex-clique-partition; count-recovery track: C10-positive-1-in-3sat-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `positive-1-in-3sat` | `longest-path` | composed: C10-positive-1-in-3sat-longest-path; count-recovery track: C10-positive-1-in-3sat-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `positive-1-in-3sat` | `longest-cycle` | composed: C10-positive-1-in-3sat-longest-cycle; count-recovery track: C10-positive-1-in-3sat-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `1-in-3sat` | `sat` | `B01-1-in-3sat-sat` | No separate variant recorded; bijection also preserves decision. |
 | `1-in-3sat` | `3sat` | `B01-1-in-3sat-3sat` | No separate variant recorded; bijection also preserves decision. |
 | `1-in-3sat` | `directed-hamiltonian-cycle` | composed: C10-1-in-3sat-directed-hamiltonian-cycle; count-recovery track: C10-1-in-3sat-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -1467,6 +1557,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `1-in-3sat` | `directed-feedback-vertex-set` | composed: C10-1-in-3sat-directed-feedback-vertex-set; count-recovery track: C10-1-in-3sat-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `1-in-3sat` | `directed-feedback-arc-set` | composed: C10-1-in-3sat-directed-feedback-arc-set; count-recovery track: C10-1-in-3sat-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `1-in-3sat` | `odd-cycle-transversal` | composed: C10-1-in-3sat-odd-cycle-transversal; count-recovery track: C10-1-in-3sat-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `1-in-3sat` | `vertex-clique-partition` | composed: C10-1-in-3sat-vertex-clique-partition; count-recovery track: C10-1-in-3sat-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `1-in-3sat` | `longest-path` | composed: C10-1-in-3sat-longest-path; count-recovery track: C10-1-in-3sat-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `1-in-3sat` | `longest-cycle` | composed: C10-1-in-3sat-longest-cycle; count-recovery track: C10-1-in-3sat-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `nae-3sat` | `sat` | `B01-nae-3sat-sat` | No separate variant recorded; bijection also preserves decision. |
 | `nae-3sat` | `3sat` | `B01-nae-3sat-3sat` | No separate variant recorded; bijection also preserves decision. |
 | `nae-3sat` | `directed-hamiltonian-cycle` | composed: C10-nae-3sat-directed-hamiltonian-cycle; count-recovery track: C10-nae-3sat-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -1514,6 +1607,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `nae-3sat` | `directed-feedback-vertex-set` | composed: C10-nae-3sat-directed-feedback-vertex-set; count-recovery track: C10-nae-3sat-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `nae-3sat` | `directed-feedback-arc-set` | composed: C10-nae-3sat-directed-feedback-arc-set; count-recovery track: C10-nae-3sat-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `nae-3sat` | `odd-cycle-transversal` | composed: C10-nae-3sat-odd-cycle-transversal; count-recovery track: C10-nae-3sat-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `nae-3sat` | `vertex-clique-partition` | composed: C10-nae-3sat-vertex-clique-partition; count-recovery track: C10-nae-3sat-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `nae-3sat` | `longest-path` | composed: C10-nae-3sat-longest-path; count-recovery track: C10-nae-3sat-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `nae-3sat` | `longest-cycle` | composed: C10-nae-3sat-longest-cycle; count-recovery track: C10-nae-3sat-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `positive-nae-3sat` | `sat` | `B01-positive-nae-3sat-sat` | No separate variant recorded; bijection also preserves decision. |
 | `positive-nae-3sat` | `3sat` | `B01-positive-nae-3sat-3sat` | No separate variant recorded; bijection also preserves decision. |
 | `positive-nae-3sat` | `directed-hamiltonian-cycle` | composed: C10-positive-nae-3sat-directed-hamiltonian-cycle; count-recovery track: C10-positive-nae-3sat-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -1561,6 +1657,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `positive-nae-3sat` | `directed-feedback-vertex-set` | composed: C10-positive-nae-3sat-directed-feedback-vertex-set; count-recovery track: C10-positive-nae-3sat-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `positive-nae-3sat` | `directed-feedback-arc-set` | composed: C10-positive-nae-3sat-directed-feedback-arc-set; count-recovery track: C10-positive-nae-3sat-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `positive-nae-3sat` | `odd-cycle-transversal` | composed: C10-positive-nae-3sat-odd-cycle-transversal; count-recovery track: C10-positive-nae-3sat-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `positive-nae-3sat` | `vertex-clique-partition` | composed: C10-positive-nae-3sat-vertex-clique-partition; count-recovery track: C10-positive-nae-3sat-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `positive-nae-3sat` | `longest-path` | composed: C10-positive-nae-3sat-longest-path; count-recovery track: C10-positive-nae-3sat-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `positive-nae-3sat` | `longest-cycle` | composed: C10-positive-nae-3sat-longest-cycle; count-recovery track: C10-positive-nae-3sat-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `circuit-sat` | `sat` | `B07-sat` | No separate variant recorded; bijection also preserves decision. |
 | `circuit-sat` | `3sat` | `B07-3sat` | No separate variant recorded; bijection also preserves decision. |
 | `circuit-sat` | `directed-hamiltonian-cycle` | composed: C10-circuit-sat-directed-hamiltonian-cycle; count-recovery track: C10-circuit-sat-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -1608,6 +1707,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `circuit-sat` | `directed-feedback-vertex-set` | composed: C10-circuit-sat-directed-feedback-vertex-set; count-recovery track: C10-circuit-sat-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `circuit-sat` | `directed-feedback-arc-set` | composed: C10-circuit-sat-directed-feedback-arc-set; count-recovery track: C10-circuit-sat-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `circuit-sat` | `odd-cycle-transversal` | composed: C10-circuit-sat-odd-cycle-transversal; count-recovery track: C10-circuit-sat-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `circuit-sat` | `vertex-clique-partition` | composed: C10-circuit-sat-vertex-clique-partition; count-recovery track: C10-circuit-sat-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `circuit-sat` | `longest-path` | composed: C10-circuit-sat-longest-path; count-recovery track: C10-circuit-sat-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `circuit-sat` | `longest-cycle` | composed: C10-circuit-sat-longest-cycle; count-recovery track: C10-circuit-sat-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `pseudo-boolean-sat` | `sat` | composed: C10-pseudo-boolean-sat-sat; count-recovery track: C10-pseudo-boolean-sat-sat | No separate variant recorded; bijection also preserves decision. |
 | `pseudo-boolean-sat` | `3sat` | composed: C10-pseudo-boolean-sat-3sat; count-recovery track: C10-pseudo-boolean-sat-3sat | No separate variant recorded; bijection also preserves decision. |
 | `pseudo-boolean-sat` | `directed-hamiltonian-cycle` | composed: C10-pseudo-boolean-sat-directed-hamiltonian-cycle; count-recovery track: C10-pseudo-boolean-sat-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -1655,6 +1757,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `pseudo-boolean-sat` | `directed-feedback-vertex-set` | composed: C10-pseudo-boolean-sat-directed-feedback-vertex-set; count-recovery track: C10-pseudo-boolean-sat-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `pseudo-boolean-sat` | `directed-feedback-arc-set` | composed: C10-pseudo-boolean-sat-directed-feedback-arc-set; count-recovery track: C10-pseudo-boolean-sat-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `pseudo-boolean-sat` | `odd-cycle-transversal` | composed: C10-pseudo-boolean-sat-odd-cycle-transversal; count-recovery track: C10-pseudo-boolean-sat-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `pseudo-boolean-sat` | `vertex-clique-partition` | composed: C10-pseudo-boolean-sat-vertex-clique-partition; count-recovery track: C10-pseudo-boolean-sat-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `pseudo-boolean-sat` | `longest-path` | composed: C10-pseudo-boolean-sat-longest-path; count-recovery track: C10-pseudo-boolean-sat-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `pseudo-boolean-sat` | `longest-cycle` | composed: C10-pseudo-boolean-sat-longest-cycle; count-recovery track: C10-pseudo-boolean-sat-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `qubo-threshold` | `sat` | composed: C10-qubo-threshold-sat; count-recovery track: C10-qubo-threshold-sat | No separate variant recorded; bijection also preserves decision. |
 | `qubo-threshold` | `3sat` | composed: C10-qubo-threshold-3sat; count-recovery track: C10-qubo-threshold-3sat | No separate variant recorded; bijection also preserves decision. |
 | `qubo-threshold` | `directed-hamiltonian-cycle` | composed: C10-qubo-threshold-directed-hamiltonian-cycle; count-recovery track: C10-qubo-threshold-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -1702,6 +1807,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `qubo-threshold` | `directed-feedback-vertex-set` | composed: C10-qubo-threshold-directed-feedback-vertex-set; count-recovery track: C10-qubo-threshold-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `qubo-threshold` | `directed-feedback-arc-set` | composed: C10-qubo-threshold-directed-feedback-arc-set; count-recovery track: C10-qubo-threshold-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `qubo-threshold` | `odd-cycle-transversal` | composed: C10-qubo-threshold-odd-cycle-transversal; count-recovery track: C10-qubo-threshold-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `qubo-threshold` | `vertex-clique-partition` | composed: C10-qubo-threshold-vertex-clique-partition; count-recovery track: C10-qubo-threshold-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `qubo-threshold` | `longest-path` | composed: C10-qubo-threshold-longest-path; count-recovery track: C10-qubo-threshold-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `qubo-threshold` | `longest-cycle` | composed: C10-qubo-threshold-longest-cycle; count-recovery track: C10-qubo-threshold-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `finite-csp` | `sat` | `C09-finite-csp-sat` | No separate variant recorded; bijection also preserves decision. |
 | `finite-csp` | `3sat` | `C09-finite-csp-3sat` | No separate variant recorded; bijection also preserves decision. |
 | `finite-csp` | `directed-hamiltonian-cycle` | composed: C10-finite-csp-directed-hamiltonian-cycle; count-recovery track: C10-finite-csp-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -1749,6 +1857,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `finite-csp` | `directed-feedback-vertex-set` | composed: C10-finite-csp-directed-feedback-vertex-set; count-recovery track: C10-finite-csp-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `finite-csp` | `directed-feedback-arc-set` | composed: C10-finite-csp-directed-feedback-arc-set; count-recovery track: C10-finite-csp-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `finite-csp` | `odd-cycle-transversal` | composed: C10-finite-csp-odd-cycle-transversal; count-recovery track: C10-finite-csp-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `finite-csp` | `vertex-clique-partition` | composed: C10-finite-csp-vertex-clique-partition; count-recovery track: C10-finite-csp-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `finite-csp` | `longest-path` | composed: C10-finite-csp-longest-path; count-recovery track: C10-finite-csp-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `finite-csp` | `longest-cycle` | composed: C10-finite-csp-longest-cycle; count-recovery track: C10-finite-csp-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `binary-csp` | `sat` | `C09-binary-csp-sat` | No separate variant recorded; bijection also preserves decision. |
 | `binary-csp` | `3sat` | `C09-binary-csp-3sat` | No separate variant recorded; bijection also preserves decision. |
 | `binary-csp` | `directed-hamiltonian-cycle` | composed: C10-binary-csp-directed-hamiltonian-cycle; count-recovery track: C10-binary-csp-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -1796,6 +1907,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `binary-csp` | `directed-feedback-vertex-set` | composed: C10-binary-csp-directed-feedback-vertex-set; count-recovery track: C10-binary-csp-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `binary-csp` | `directed-feedback-arc-set` | composed: C10-binary-csp-directed-feedback-arc-set; count-recovery track: C10-binary-csp-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `binary-csp` | `odd-cycle-transversal` | composed: C10-binary-csp-odd-cycle-transversal; count-recovery track: C10-binary-csp-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `binary-csp` | `vertex-clique-partition` | composed: C10-binary-csp-vertex-clique-partition; count-recovery track: C10-binary-csp-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `binary-csp` | `longest-path` | composed: C10-binary-csp-longest-path; count-recovery track: C10-binary-csp-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `binary-csp` | `longest-cycle` | composed: C10-binary-csp-longest-cycle; count-recovery track: C10-binary-csp-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `list-3-coloring` | `sat` | composed: C10-list-3-coloring-sat; count-recovery track: C10-list-3-coloring-sat | No separate variant recorded; bijection also preserves decision. |
 | `list-3-coloring` | `3sat` | composed: C10-list-3-coloring-3sat; count-recovery track: C10-list-3-coloring-3sat | No separate variant recorded; bijection also preserves decision. |
 | `list-3-coloring` | `directed-hamiltonian-cycle` | composed: C10-list-3-coloring-directed-hamiltonian-cycle; count-recovery track: C10-list-3-coloring-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -1843,6 +1957,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `list-3-coloring` | `directed-feedback-vertex-set` | composed: C10-list-3-coloring-directed-feedback-vertex-set; count-recovery track: C10-list-3-coloring-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `list-3-coloring` | `directed-feedback-arc-set` | composed: C10-list-3-coloring-directed-feedback-arc-set; count-recovery track: C10-list-3-coloring-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `list-3-coloring` | `odd-cycle-transversal` | composed: C10-list-3-coloring-odd-cycle-transversal; count-recovery track: C10-list-3-coloring-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `list-3-coloring` | `vertex-clique-partition` | composed: C10-list-3-coloring-vertex-clique-partition; count-recovery track: C10-list-3-coloring-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `list-3-coloring` | `longest-path` | composed: C10-list-3-coloring-longest-path; count-recovery track: C10-list-3-coloring-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `list-3-coloring` | `longest-cycle` | composed: C10-list-3-coloring-longest-cycle; count-recovery track: C10-list-3-coloring-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `precoloring-extension-3` | `sat` | composed: C10-precoloring-extension-3-sat; count-recovery track: C10-precoloring-extension-3-sat | No separate variant recorded; bijection also preserves decision. |
 | `precoloring-extension-3` | `3sat` | composed: C10-precoloring-extension-3-3sat; count-recovery track: C10-precoloring-extension-3-3sat | No separate variant recorded; bijection also preserves decision. |
 | `precoloring-extension-3` | `directed-hamiltonian-cycle` | composed: C10-precoloring-extension-3-directed-hamiltonian-cycle; count-recovery track: C10-precoloring-extension-3-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -1890,6 +2007,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `precoloring-extension-3` | `directed-feedback-vertex-set` | composed: C10-precoloring-extension-3-directed-feedback-vertex-set; count-recovery track: C10-precoloring-extension-3-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `precoloring-extension-3` | `directed-feedback-arc-set` | composed: C10-precoloring-extension-3-directed-feedback-arc-set; count-recovery track: C10-precoloring-extension-3-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `precoloring-extension-3` | `odd-cycle-transversal` | composed: C10-precoloring-extension-3-odd-cycle-transversal; count-recovery track: C10-precoloring-extension-3-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `precoloring-extension-3` | `vertex-clique-partition` | composed: C10-precoloring-extension-3-vertex-clique-partition; count-recovery track: C10-precoloring-extension-3-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `precoloring-extension-3` | `longest-path` | composed: C10-precoloring-extension-3-longest-path; count-recovery track: C10-precoloring-extension-3-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `precoloring-extension-3` | `longest-cycle` | composed: C10-precoloring-extension-3-longest-cycle; count-recovery track: C10-precoloring-extension-3-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `graph-homomorphism` | `sat` | `GM07-graph-homomorphism-sat-direct-forbidden`, `GM07-graph-homomorphism-sat-direct-supports`, `GM07-graph-homomorphism-sat-compact-forbidden`, `GM07-graph-homomorphism-sat-compact-supports`, `GM07-graph-homomorphism-sat-binary-forbidden`, `GM07-graph-homomorphism-sat-binary-supports` | No separate variant recorded; bijection also preserves decision. |
 | `graph-homomorphism` | `3sat` | `GM07-graph-homomorphism-3sat-compact-forbidden`, `GM07-graph-homomorphism-3sat-compact-supports`, `GM07-graph-homomorphism-3sat-binary-forbidden`, `GM07-graph-homomorphism-3sat-binary-supports` | No separate variant recorded; bijection also preserves decision. |
 | `graph-homomorphism` | `directed-hamiltonian-cycle` | composed: C10-graph-homomorphism-directed-hamiltonian-cycle; count-recovery track: C10-graph-homomorphism-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -1937,6 +2057,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `graph-homomorphism` | `directed-feedback-vertex-set` | composed: C10-graph-homomorphism-directed-feedback-vertex-set; count-recovery track: C10-graph-homomorphism-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `graph-homomorphism` | `directed-feedback-arc-set` | composed: C10-graph-homomorphism-directed-feedback-arc-set; count-recovery track: C10-graph-homomorphism-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `graph-homomorphism` | `odd-cycle-transversal` | composed: C10-graph-homomorphism-odd-cycle-transversal; count-recovery track: C10-graph-homomorphism-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `graph-homomorphism` | `vertex-clique-partition` | composed: C10-graph-homomorphism-vertex-clique-partition; count-recovery track: C10-graph-homomorphism-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `graph-homomorphism` | `longest-path` | composed: C10-graph-homomorphism-longest-path; count-recovery track: C10-graph-homomorphism-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `graph-homomorphism` | `longest-cycle` | composed: C10-graph-homomorphism-longest-cycle; count-recovery track: C10-graph-homomorphism-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `subgraph-isomorphism` | `sat` | `GM07-subgraph-isomorphism-sat-direct-forbidden`, `GM07-subgraph-isomorphism-sat-direct-supports`, `GM07-subgraph-isomorphism-sat-compact-forbidden`, `GM07-subgraph-isomorphism-sat-compact-supports`, `GM07-subgraph-isomorphism-sat-binary-forbidden`, `GM07-subgraph-isomorphism-sat-binary-supports` | No separate variant recorded; bijection also preserves decision. |
 | `subgraph-isomorphism` | `3sat` | `GM07-subgraph-isomorphism-3sat-compact-forbidden`, `GM07-subgraph-isomorphism-3sat-compact-supports`, `GM07-subgraph-isomorphism-3sat-binary-forbidden`, `GM07-subgraph-isomorphism-3sat-binary-supports` | No separate variant recorded; bijection also preserves decision. |
 | `subgraph-isomorphism` | `directed-hamiltonian-cycle` | composed: C10-subgraph-isomorphism-directed-hamiltonian-cycle; count-recovery track: C10-subgraph-isomorphism-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -1984,6 +2107,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `subgraph-isomorphism` | `directed-feedback-vertex-set` | composed: C10-subgraph-isomorphism-directed-feedback-vertex-set; count-recovery track: C10-subgraph-isomorphism-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `subgraph-isomorphism` | `directed-feedback-arc-set` | composed: C10-subgraph-isomorphism-directed-feedback-arc-set; count-recovery track: C10-subgraph-isomorphism-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `subgraph-isomorphism` | `odd-cycle-transversal` | composed: C10-subgraph-isomorphism-odd-cycle-transversal; count-recovery track: C10-subgraph-isomorphism-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `subgraph-isomorphism` | `vertex-clique-partition` | composed: C10-subgraph-isomorphism-vertex-clique-partition; count-recovery track: C10-subgraph-isomorphism-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `subgraph-isomorphism` | `longest-path` | composed: C10-subgraph-isomorphism-longest-path; count-recovery track: C10-subgraph-isomorphism-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `subgraph-isomorphism` | `longest-cycle` | composed: C10-subgraph-isomorphism-longest-cycle; count-recovery track: C10-subgraph-isomorphism-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `induced-subgraph-isomorphism` | `sat` | `GM07-induced-subgraph-isomorphism-sat-direct-forbidden`, `GM07-induced-subgraph-isomorphism-sat-direct-supports`, `GM07-induced-subgraph-isomorphism-sat-compact-forbidden`, `GM07-induced-subgraph-isomorphism-sat-compact-supports`, `GM07-induced-subgraph-isomorphism-sat-binary-forbidden`, `GM07-induced-subgraph-isomorphism-sat-binary-supports` | No separate variant recorded; bijection also preserves decision. |
 | `induced-subgraph-isomorphism` | `3sat` | `GM07-induced-subgraph-isomorphism-3sat-compact-forbidden`, `GM07-induced-subgraph-isomorphism-3sat-compact-supports`, `GM07-induced-subgraph-isomorphism-3sat-binary-forbidden`, `GM07-induced-subgraph-isomorphism-3sat-binary-supports` | No separate variant recorded; bijection also preserves decision. |
 | `induced-subgraph-isomorphism` | `directed-hamiltonian-cycle` | composed: C10-induced-subgraph-isomorphism-directed-hamiltonian-cycle; count-recovery track: C10-induced-subgraph-isomorphism-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -2031,6 +2157,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `induced-subgraph-isomorphism` | `directed-feedback-vertex-set` | composed: C10-induced-subgraph-isomorphism-directed-feedback-vertex-set; count-recovery track: C10-induced-subgraph-isomorphism-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `induced-subgraph-isomorphism` | `directed-feedback-arc-set` | composed: C10-induced-subgraph-isomorphism-directed-feedback-arc-set; count-recovery track: C10-induced-subgraph-isomorphism-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `induced-subgraph-isomorphism` | `odd-cycle-transversal` | composed: C10-induced-subgraph-isomorphism-odd-cycle-transversal; count-recovery track: C10-induced-subgraph-isomorphism-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `induced-subgraph-isomorphism` | `vertex-clique-partition` | composed: C10-induced-subgraph-isomorphism-vertex-clique-partition; count-recovery track: C10-induced-subgraph-isomorphism-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `induced-subgraph-isomorphism` | `longest-path` | composed: C10-induced-subgraph-isomorphism-longest-path; count-recovery track: C10-induced-subgraph-isomorphism-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `induced-subgraph-isomorphism` | `longest-cycle` | composed: C10-induced-subgraph-isomorphism-longest-cycle; count-recovery track: C10-induced-subgraph-isomorphism-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `feedback-vertex-set` | `sat` | `GD03-feedback-vertex-set-sat-cycles-auto`, `GD03-feedback-vertex-set-sat-cycles-binary`, `GD03-feedback-vertex-set-sat-cycles-unary`, `GD03-feedback-vertex-set-sat-cycles-direct`, `GD03-feedback-vertex-set-sat-reachability-auto`, `GD03-feedback-vertex-set-sat-reachability-binary`, `GD03-feedback-vertex-set-sat-reachability-unary`, `GD03-feedback-vertex-set-sat-reachability-direct` | No separate variant recorded; bijection also preserves decision. |
 | `feedback-vertex-set` | `3sat` | `GD03-feedback-vertex-set-3sat-cycles-auto`, `GD03-feedback-vertex-set-3sat-cycles-binary`, `GD03-feedback-vertex-set-3sat-cycles-unary`, `GD03-feedback-vertex-set-3sat-cycles-direct`, `GD03-feedback-vertex-set-3sat-reachability-auto`, `GD03-feedback-vertex-set-3sat-reachability-binary`, `GD03-feedback-vertex-set-3sat-reachability-unary`, `GD03-feedback-vertex-set-3sat-reachability-direct` | No separate variant recorded; bijection also preserves decision. |
 | `feedback-vertex-set` | `directed-hamiltonian-cycle` | composed: C10-feedback-vertex-set-directed-hamiltonian-cycle; count-recovery track: C10-feedback-vertex-set-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -2078,6 +2207,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `feedback-vertex-set` | `directed-feedback-vertex-set` | composed: C10-feedback-vertex-set-directed-feedback-vertex-set; count-recovery track: C10-feedback-vertex-set-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `feedback-vertex-set` | `directed-feedback-arc-set` | composed: C10-feedback-vertex-set-directed-feedback-arc-set; count-recovery track: C10-feedback-vertex-set-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `feedback-vertex-set` | `odd-cycle-transversal` | composed: C10-feedback-vertex-set-odd-cycle-transversal; count-recovery track: C10-feedback-vertex-set-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `feedback-vertex-set` | `vertex-clique-partition` | composed: C10-feedback-vertex-set-vertex-clique-partition; count-recovery track: C10-feedback-vertex-set-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `feedback-vertex-set` | `longest-path` | composed: C10-feedback-vertex-set-longest-path; count-recovery track: C10-feedback-vertex-set-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `feedback-vertex-set` | `longest-cycle` | composed: C10-feedback-vertex-set-longest-cycle; count-recovery track: C10-feedback-vertex-set-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `directed-feedback-vertex-set` | `sat` | `GD03-directed-feedback-vertex-set-sat-cycles-auto`, `GD03-directed-feedback-vertex-set-sat-cycles-binary`, `GD03-directed-feedback-vertex-set-sat-cycles-unary`, `GD03-directed-feedback-vertex-set-sat-cycles-direct`, `GD03-directed-feedback-vertex-set-sat-reachability-auto`, `GD03-directed-feedback-vertex-set-sat-reachability-binary`, `GD03-directed-feedback-vertex-set-sat-reachability-unary`, `GD03-directed-feedback-vertex-set-sat-reachability-direct` | No separate variant recorded; bijection also preserves decision. |
 | `directed-feedback-vertex-set` | `3sat` | `GD03-directed-feedback-vertex-set-3sat-cycles-auto`, `GD03-directed-feedback-vertex-set-3sat-cycles-binary`, `GD03-directed-feedback-vertex-set-3sat-cycles-unary`, `GD03-directed-feedback-vertex-set-3sat-cycles-direct`, `GD03-directed-feedback-vertex-set-3sat-reachability-auto`, `GD03-directed-feedback-vertex-set-3sat-reachability-binary`, `GD03-directed-feedback-vertex-set-3sat-reachability-unary`, `GD03-directed-feedback-vertex-set-3sat-reachability-direct` | No separate variant recorded; bijection also preserves decision. |
 | `directed-feedback-vertex-set` | `directed-hamiltonian-cycle` | composed: C10-directed-feedback-vertex-set-directed-hamiltonian-cycle; count-recovery track: C10-directed-feedback-vertex-set-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -2125,6 +2257,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `directed-feedback-vertex-set` | `directed-feedback-vertex-set` | Checked zero-hop identity; every target parameter equals its source parameter. | No separate variant recorded; bijection also preserves decision. |
 | `directed-feedback-vertex-set` | `directed-feedback-arc-set` | composed: C10-directed-feedback-vertex-set-directed-feedback-arc-set; count-recovery track: C10-directed-feedback-vertex-set-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `directed-feedback-vertex-set` | `odd-cycle-transversal` | composed: C10-directed-feedback-vertex-set-odd-cycle-transversal; count-recovery track: C10-directed-feedback-vertex-set-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `directed-feedback-vertex-set` | `vertex-clique-partition` | composed: C10-directed-feedback-vertex-set-vertex-clique-partition; count-recovery track: C10-directed-feedback-vertex-set-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `directed-feedback-vertex-set` | `longest-path` | composed: C10-directed-feedback-vertex-set-longest-path; count-recovery track: C10-directed-feedback-vertex-set-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `directed-feedback-vertex-set` | `longest-cycle` | composed: C10-directed-feedback-vertex-set-longest-cycle; count-recovery track: C10-directed-feedback-vertex-set-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `directed-feedback-arc-set` | `sat` | `GD03-directed-feedback-arc-set-sat-cycles-auto`, `GD03-directed-feedback-arc-set-sat-cycles-binary`, `GD03-directed-feedback-arc-set-sat-cycles-unary`, `GD03-directed-feedback-arc-set-sat-cycles-direct`, `GD03-directed-feedback-arc-set-sat-reachability-auto`, `GD03-directed-feedback-arc-set-sat-reachability-binary`, `GD03-directed-feedback-arc-set-sat-reachability-unary`, `GD03-directed-feedback-arc-set-sat-reachability-direct` | No separate variant recorded; bijection also preserves decision. |
 | `directed-feedback-arc-set` | `3sat` | `GD03-directed-feedback-arc-set-3sat-cycles-auto`, `GD03-directed-feedback-arc-set-3sat-cycles-binary`, `GD03-directed-feedback-arc-set-3sat-cycles-unary`, `GD03-directed-feedback-arc-set-3sat-cycles-direct`, `GD03-directed-feedback-arc-set-3sat-reachability-auto`, `GD03-directed-feedback-arc-set-3sat-reachability-binary`, `GD03-directed-feedback-arc-set-3sat-reachability-unary`, `GD03-directed-feedback-arc-set-3sat-reachability-direct` | No separate variant recorded; bijection also preserves decision. |
 | `directed-feedback-arc-set` | `directed-hamiltonian-cycle` | composed: C10-directed-feedback-arc-set-directed-hamiltonian-cycle; count-recovery track: C10-directed-feedback-arc-set-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -2172,6 +2307,9 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `directed-feedback-arc-set` | `directed-feedback-vertex-set` | composed: C10-directed-feedback-arc-set-directed-feedback-vertex-set; count-recovery track: C10-directed-feedback-arc-set-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `directed-feedback-arc-set` | `directed-feedback-arc-set` | Checked zero-hop identity; every target parameter equals its source parameter. | No separate variant recorded; bijection also preserves decision. |
 | `directed-feedback-arc-set` | `odd-cycle-transversal` | composed: C10-directed-feedback-arc-set-odd-cycle-transversal; count-recovery track: C10-directed-feedback-arc-set-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `directed-feedback-arc-set` | `vertex-clique-partition` | composed: C10-directed-feedback-arc-set-vertex-clique-partition; count-recovery track: C10-directed-feedback-arc-set-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `directed-feedback-arc-set` | `longest-path` | composed: C10-directed-feedback-arc-set-longest-path; count-recovery track: C10-directed-feedback-arc-set-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `directed-feedback-arc-set` | `longest-cycle` | composed: C10-directed-feedback-arc-set-longest-cycle; count-recovery track: C10-directed-feedback-arc-set-longest-cycle | No separate variant recorded; bijection also preserves decision. |
 | `odd-cycle-transversal` | `sat` | `GD03-odd-cycle-transversal-sat-cycles-auto`, `GD03-odd-cycle-transversal-sat-cycles-binary`, `GD03-odd-cycle-transversal-sat-cycles-unary`, `GD03-odd-cycle-transversal-sat-cycles-direct`, `GD03-odd-cycle-transversal-sat-reachability-auto`, `GD03-odd-cycle-transversal-sat-reachability-binary`, `GD03-odd-cycle-transversal-sat-reachability-unary`, `GD03-odd-cycle-transversal-sat-reachability-direct` | No separate variant recorded; bijection also preserves decision. |
 | `odd-cycle-transversal` | `3sat` | `GD03-odd-cycle-transversal-3sat-cycles-auto`, `GD03-odd-cycle-transversal-3sat-cycles-binary`, `GD03-odd-cycle-transversal-3sat-cycles-unary`, `GD03-odd-cycle-transversal-3sat-cycles-direct`, `GD03-odd-cycle-transversal-3sat-reachability-auto`, `GD03-odd-cycle-transversal-3sat-reachability-binary`, `GD03-odd-cycle-transversal-3sat-reachability-unary`, `GD03-odd-cycle-transversal-3sat-reachability-direct` | No separate variant recorded; bijection also preserves decision. |
 | `odd-cycle-transversal` | `directed-hamiltonian-cycle` | composed: C10-odd-cycle-transversal-directed-hamiltonian-cycle; count-recovery track: C10-odd-cycle-transversal-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
@@ -2219,6 +2357,159 @@ Object counts, identifier widths, numeric payload, fixed conventions and constan
 | `odd-cycle-transversal` | `directed-feedback-vertex-set` | composed: C10-odd-cycle-transversal-directed-feedback-vertex-set; count-recovery track: C10-odd-cycle-transversal-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
 | `odd-cycle-transversal` | `directed-feedback-arc-set` | composed: C10-odd-cycle-transversal-directed-feedback-arc-set; count-recovery track: C10-odd-cycle-transversal-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
 | `odd-cycle-transversal` | `odd-cycle-transversal` | Checked zero-hop identity; every target parameter equals its source parameter. | No separate variant recorded; bijection also preserves decision. |
+| `odd-cycle-transversal` | `vertex-clique-partition` | composed: C10-odd-cycle-transversal-vertex-clique-partition; count-recovery track: C10-odd-cycle-transversal-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `odd-cycle-transversal` | `longest-path` | composed: C10-odd-cycle-transversal-longest-path; count-recovery track: C10-odd-cycle-transversal-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `odd-cycle-transversal` | `longest-cycle` | composed: C10-odd-cycle-transversal-longest-cycle; count-recovery track: C10-odd-cycle-transversal-longest-cycle | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `sat` | `CP04-sat-direct`, `CP04-sat-compact`, `CP04-sat-binary` | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `3sat` | `CP04-3sat-compact`, `CP04-3sat-binary` | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `directed-hamiltonian-cycle` | composed: C10-vertex-clique-partition-directed-hamiltonian-cycle; count-recovery track: C10-vertex-clique-partition-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `undirected-hamiltonian-cycle` | composed: C10-vertex-clique-partition-undirected-hamiltonian-cycle; count-recovery track: C10-vertex-clique-partition-undirected-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `tsp` | composed: C10-vertex-clique-partition-tsp; count-recovery track: C10-vertex-clique-partition-tsp | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `binary-ilp` | composed: C10-vertex-clique-partition-binary-ilp; count-recovery track: C10-vertex-clique-partition-binary-ilp | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `vertex-cover` | composed: C10-vertex-clique-partition-vertex-cover; count-recovery track: C10-vertex-clique-partition-vertex-cover | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `independent-set` | composed: C10-vertex-clique-partition-independent-set; count-recovery track: C10-vertex-clique-partition-independent-set | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `clique` | composed: C10-vertex-clique-partition-clique; count-recovery track: C10-vertex-clique-partition-clique | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `exact-cover` | composed: C10-vertex-clique-partition-exact-cover; count-recovery track: C10-vertex-clique-partition-exact-cover | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `set-cover` | composed: C10-vertex-clique-partition-set-cover; count-recovery track: C10-vertex-clique-partition-set-cover | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `hitting-set` | composed: C10-vertex-clique-partition-hitting-set; count-recovery track: C10-vertex-clique-partition-hitting-set | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `graph-coloring` | No ordinary raw bijection registered; count-recovery track: C25-factor-vertex-clique-partition-graph-coloring | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `3-coloring` | No ordinary raw bijection registered; count-recovery track: C25-factor-vertex-clique-partition-3-coloring | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `subset-sum` | composed: C10-vertex-clique-partition-subset-sum; count-recovery track: C10-vertex-clique-partition-subset-sum | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `knapsack` | composed: C10-vertex-clique-partition-knapsack; count-recovery track: C10-vertex-clique-partition-knapsack | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `partition` | composed: C10-vertex-clique-partition-partition; count-recovery track: C10-vertex-clique-partition-partition | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `max-cut` | composed: C10-vertex-clique-partition-max-cut; count-recovery track: C10-vertex-clique-partition-max-cut | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `maxsat` | composed: C10-vertex-clique-partition-maxsat; count-recovery track: C10-vertex-clique-partition-maxsat | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `weighted-partial-maxsat` | composed: C10-vertex-clique-partition-weighted-partial-maxsat; count-recovery track: C10-vertex-clique-partition-weighted-partial-maxsat | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `directed-hamiltonian-path` | composed: C10-vertex-clique-partition-directed-hamiltonian-path; count-recovery track: C10-vertex-clique-partition-directed-hamiltonian-path | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `undirected-hamiltonian-path` | composed: C10-vertex-clique-partition-undirected-hamiltonian-path; count-recovery track: C10-vertex-clique-partition-undirected-hamiltonian-path | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `st-directed-hamiltonian-path` | composed: C10-vertex-clique-partition-st-directed-hamiltonian-path; count-recovery track: C10-vertex-clique-partition-st-directed-hamiltonian-path | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `steiner-tree` | composed: C10-vertex-clique-partition-steiner-tree; count-recovery track: C10-vertex-clique-partition-steiner-tree | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `dominating-set` | composed: C10-vertex-clique-partition-dominating-set; count-recovery track: C10-vertex-clique-partition-dominating-set | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `set-packing` | composed: C10-vertex-clique-partition-set-packing; count-recovery track: C10-vertex-clique-partition-set-packing | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `x3c` | composed: C10-vertex-clique-partition-x3c; count-recovery track: C10-vertex-clique-partition-x3c | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `3-dimensional-matching` | composed: C10-vertex-clique-partition-3-dimensional-matching; count-recovery track: C10-vertex-clique-partition-3-dimensional-matching | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `perfect-3-dimensional-matching` | composed: C10-vertex-clique-partition-perfect-3-dimensional-matching; count-recovery track: C10-vertex-clique-partition-perfect-3-dimensional-matching | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `positive-1-in-3sat` | composed: C10-vertex-clique-partition-positive-1-in-3sat; count-recovery track: C10-vertex-clique-partition-positive-1-in-3sat | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `1-in-3sat` | composed: C10-vertex-clique-partition-1-in-3sat; count-recovery track: C10-vertex-clique-partition-1-in-3sat | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `nae-3sat` | No ordinary raw bijection registered; count-recovery track: C25-factor-vertex-clique-partition-nae-3sat | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `positive-nae-3sat` | No ordinary raw bijection registered; count-recovery track: C25-factor-vertex-clique-partition-positive-nae-3sat | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `circuit-sat` | composed: C10-vertex-clique-partition-circuit-sat; count-recovery track: C10-vertex-clique-partition-circuit-sat | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `pseudo-boolean-sat` | composed: C10-vertex-clique-partition-pseudo-boolean-sat; count-recovery track: C10-vertex-clique-partition-pseudo-boolean-sat | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `qubo-threshold` | composed: C10-vertex-clique-partition-qubo-threshold; count-recovery track: C10-vertex-clique-partition-qubo-threshold | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `finite-csp` | composed: C10-vertex-clique-partition-finite-csp; count-recovery track: C10-vertex-clique-partition-finite-csp | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `binary-csp` | composed: C10-vertex-clique-partition-binary-csp; count-recovery track: C10-vertex-clique-partition-binary-csp | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `list-3-coloring` | composed: C10-vertex-clique-partition-list-3-coloring; count-recovery track: C10-vertex-clique-partition-list-3-coloring | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `precoloring-extension-3` | composed: C10-vertex-clique-partition-precoloring-extension-3; count-recovery track: C10-vertex-clique-partition-precoloring-extension-3 | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `graph-homomorphism` | composed: C10-vertex-clique-partition-graph-homomorphism; count-recovery track: C10-vertex-clique-partition-graph-homomorphism | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `subgraph-isomorphism` | composed: C10-vertex-clique-partition-subgraph-isomorphism; count-recovery track: C10-vertex-clique-partition-subgraph-isomorphism | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `induced-subgraph-isomorphism` | composed: C10-vertex-clique-partition-induced-subgraph-isomorphism; count-recovery track: C10-vertex-clique-partition-induced-subgraph-isomorphism | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `feedback-vertex-set` | composed: C10-vertex-clique-partition-feedback-vertex-set; count-recovery track: C10-vertex-clique-partition-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `directed-feedback-vertex-set` | composed: C10-vertex-clique-partition-directed-feedback-vertex-set; count-recovery track: C10-vertex-clique-partition-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `directed-feedback-arc-set` | composed: C10-vertex-clique-partition-directed-feedback-arc-set; count-recovery track: C10-vertex-clique-partition-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `odd-cycle-transversal` | composed: C10-vertex-clique-partition-odd-cycle-transversal; count-recovery track: C10-vertex-clique-partition-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `vertex-clique-partition` | Checked zero-hop identity; every target parameter equals its source parameter. | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `longest-path` | composed: C10-vertex-clique-partition-longest-path; count-recovery track: C10-vertex-clique-partition-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `vertex-clique-partition` | `longest-cycle` | composed: C10-vertex-clique-partition-longest-cycle; count-recovery track: C10-vertex-clique-partition-longest-cycle | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `sat` | `LW02-longest-path-sat-direct`, `LW02-longest-path-sat-compact` | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `3sat` | `LW02-longest-path-3sat-compact` | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `directed-hamiltonian-cycle` | composed: C10-longest-path-directed-hamiltonian-cycle; count-recovery track: C10-longest-path-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `undirected-hamiltonian-cycle` | composed: C10-longest-path-undirected-hamiltonian-cycle; count-recovery track: C10-longest-path-undirected-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `tsp` | composed: C10-longest-path-tsp; count-recovery track: C10-longest-path-tsp | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `binary-ilp` | composed: C10-longest-path-binary-ilp; count-recovery track: C10-longest-path-binary-ilp | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `vertex-cover` | composed: C10-longest-path-vertex-cover; count-recovery track: C10-longest-path-vertex-cover | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `independent-set` | composed: C10-longest-path-independent-set; count-recovery track: C10-longest-path-independent-set | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `clique` | composed: C10-longest-path-clique; count-recovery track: C10-longest-path-clique | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `exact-cover` | composed: C10-longest-path-exact-cover; count-recovery track: C10-longest-path-exact-cover | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `set-cover` | composed: C10-longest-path-set-cover; count-recovery track: C10-longest-path-set-cover | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `hitting-set` | composed: C10-longest-path-hitting-set; count-recovery track: C10-longest-path-hitting-set | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `graph-coloring` | No ordinary raw bijection registered; count-recovery track: C25-factor-longest-path-graph-coloring | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `3-coloring` | No ordinary raw bijection registered; count-recovery track: C25-factor-longest-path-3-coloring | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `subset-sum` | composed: C10-longest-path-subset-sum; count-recovery track: C10-longest-path-subset-sum | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `knapsack` | composed: C10-longest-path-knapsack; count-recovery track: C10-longest-path-knapsack | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `partition` | composed: C10-longest-path-partition; count-recovery track: C10-longest-path-partition | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `max-cut` | composed: C10-longest-path-max-cut; count-recovery track: C10-longest-path-max-cut | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `maxsat` | composed: C10-longest-path-maxsat; count-recovery track: C10-longest-path-maxsat | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `weighted-partial-maxsat` | composed: C10-longest-path-weighted-partial-maxsat; count-recovery track: C10-longest-path-weighted-partial-maxsat | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `directed-hamiltonian-path` | composed: C10-longest-path-directed-hamiltonian-path; count-recovery track: C10-longest-path-directed-hamiltonian-path | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `undirected-hamiltonian-path` | composed: C10-longest-path-undirected-hamiltonian-path; count-recovery track: C10-longest-path-undirected-hamiltonian-path | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `st-directed-hamiltonian-path` | composed: C10-longest-path-st-directed-hamiltonian-path; count-recovery track: C10-longest-path-st-directed-hamiltonian-path | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `steiner-tree` | composed: C10-longest-path-steiner-tree; count-recovery track: C10-longest-path-steiner-tree | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `dominating-set` | composed: C10-longest-path-dominating-set; count-recovery track: C10-longest-path-dominating-set | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `set-packing` | composed: C10-longest-path-set-packing; count-recovery track: C10-longest-path-set-packing | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `x3c` | composed: C10-longest-path-x3c; count-recovery track: C10-longest-path-x3c | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `3-dimensional-matching` | composed: C10-longest-path-3-dimensional-matching; count-recovery track: C10-longest-path-3-dimensional-matching | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `perfect-3-dimensional-matching` | composed: C10-longest-path-perfect-3-dimensional-matching; count-recovery track: C10-longest-path-perfect-3-dimensional-matching | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `positive-1-in-3sat` | composed: C10-longest-path-positive-1-in-3sat; count-recovery track: C10-longest-path-positive-1-in-3sat | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `1-in-3sat` | composed: C10-longest-path-1-in-3sat; count-recovery track: C10-longest-path-1-in-3sat | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `nae-3sat` | No ordinary raw bijection registered; count-recovery track: C25-factor-longest-path-nae-3sat | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `positive-nae-3sat` | No ordinary raw bijection registered; count-recovery track: C25-factor-longest-path-positive-nae-3sat | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `circuit-sat` | composed: C10-longest-path-circuit-sat; count-recovery track: C10-longest-path-circuit-sat | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `pseudo-boolean-sat` | composed: C10-longest-path-pseudo-boolean-sat; count-recovery track: C10-longest-path-pseudo-boolean-sat | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `qubo-threshold` | composed: C10-longest-path-qubo-threshold; count-recovery track: C10-longest-path-qubo-threshold | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `finite-csp` | composed: C10-longest-path-finite-csp; count-recovery track: C10-longest-path-finite-csp | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `binary-csp` | composed: C10-longest-path-binary-csp; count-recovery track: C10-longest-path-binary-csp | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `list-3-coloring` | composed: C10-longest-path-list-3-coloring; count-recovery track: C10-longest-path-list-3-coloring | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `precoloring-extension-3` | composed: C10-longest-path-precoloring-extension-3; count-recovery track: C10-longest-path-precoloring-extension-3 | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `graph-homomorphism` | composed: C10-longest-path-graph-homomorphism; count-recovery track: C10-longest-path-graph-homomorphism | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `subgraph-isomorphism` | composed: C10-longest-path-subgraph-isomorphism; count-recovery track: C10-longest-path-subgraph-isomorphism | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `induced-subgraph-isomorphism` | composed: C10-longest-path-induced-subgraph-isomorphism; count-recovery track: C10-longest-path-induced-subgraph-isomorphism | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `feedback-vertex-set` | composed: C10-longest-path-feedback-vertex-set; count-recovery track: C10-longest-path-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `directed-feedback-vertex-set` | composed: C10-longest-path-directed-feedback-vertex-set; count-recovery track: C10-longest-path-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `directed-feedback-arc-set` | composed: C10-longest-path-directed-feedback-arc-set; count-recovery track: C10-longest-path-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `odd-cycle-transversal` | composed: C10-longest-path-odd-cycle-transversal; count-recovery track: C10-longest-path-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `vertex-clique-partition` | composed: C10-longest-path-vertex-clique-partition; count-recovery track: C10-longest-path-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `longest-path` | Checked zero-hop identity; every target parameter equals its source parameter. | No separate variant recorded; bijection also preserves decision. |
+| `longest-path` | `longest-cycle` | composed: C10-longest-path-longest-cycle; count-recovery track: C10-longest-path-longest-cycle | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `sat` | `LW02-longest-cycle-sat-direct`, `LW02-longest-cycle-sat-compact` | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `3sat` | `LW02-longest-cycle-3sat-compact` | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `directed-hamiltonian-cycle` | composed: C10-longest-cycle-directed-hamiltonian-cycle; count-recovery track: C10-longest-cycle-directed-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `undirected-hamiltonian-cycle` | composed: C10-longest-cycle-undirected-hamiltonian-cycle; count-recovery track: C10-longest-cycle-undirected-hamiltonian-cycle | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `tsp` | composed: C10-longest-cycle-tsp; count-recovery track: C10-longest-cycle-tsp | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `binary-ilp` | composed: C10-longest-cycle-binary-ilp; count-recovery track: C10-longest-cycle-binary-ilp | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `vertex-cover` | composed: C10-longest-cycle-vertex-cover; count-recovery track: C10-longest-cycle-vertex-cover | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `independent-set` | composed: C10-longest-cycle-independent-set; count-recovery track: C10-longest-cycle-independent-set | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `clique` | composed: C10-longest-cycle-clique; count-recovery track: C10-longest-cycle-clique | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `exact-cover` | composed: C10-longest-cycle-exact-cover; count-recovery track: C10-longest-cycle-exact-cover | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `set-cover` | composed: C10-longest-cycle-set-cover; count-recovery track: C10-longest-cycle-set-cover | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `hitting-set` | composed: C10-longest-cycle-hitting-set; count-recovery track: C10-longest-cycle-hitting-set | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `graph-coloring` | No ordinary raw bijection registered; count-recovery track: C25-factor-longest-cycle-graph-coloring | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `3-coloring` | No ordinary raw bijection registered; count-recovery track: C25-factor-longest-cycle-3-coloring | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `subset-sum` | composed: C10-longest-cycle-subset-sum; count-recovery track: C10-longest-cycle-subset-sum | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `knapsack` | composed: C10-longest-cycle-knapsack; count-recovery track: C10-longest-cycle-knapsack | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `partition` | composed: C10-longest-cycle-partition; count-recovery track: C10-longest-cycle-partition | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `max-cut` | composed: C10-longest-cycle-max-cut; count-recovery track: C10-longest-cycle-max-cut | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `maxsat` | composed: C10-longest-cycle-maxsat; count-recovery track: C10-longest-cycle-maxsat | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `weighted-partial-maxsat` | composed: C10-longest-cycle-weighted-partial-maxsat; count-recovery track: C10-longest-cycle-weighted-partial-maxsat | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `directed-hamiltonian-path` | composed: C10-longest-cycle-directed-hamiltonian-path; count-recovery track: C10-longest-cycle-directed-hamiltonian-path | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `undirected-hamiltonian-path` | composed: C10-longest-cycle-undirected-hamiltonian-path; count-recovery track: C10-longest-cycle-undirected-hamiltonian-path | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `st-directed-hamiltonian-path` | composed: C10-longest-cycle-st-directed-hamiltonian-path; count-recovery track: C10-longest-cycle-st-directed-hamiltonian-path | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `steiner-tree` | composed: C10-longest-cycle-steiner-tree; count-recovery track: C10-longest-cycle-steiner-tree | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `dominating-set` | composed: C10-longest-cycle-dominating-set; count-recovery track: C10-longest-cycle-dominating-set | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `set-packing` | composed: C10-longest-cycle-set-packing; count-recovery track: C10-longest-cycle-set-packing | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `x3c` | composed: C10-longest-cycle-x3c; count-recovery track: C10-longest-cycle-x3c | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `3-dimensional-matching` | composed: C10-longest-cycle-3-dimensional-matching; count-recovery track: C10-longest-cycle-3-dimensional-matching | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `perfect-3-dimensional-matching` | composed: C10-longest-cycle-perfect-3-dimensional-matching; count-recovery track: C10-longest-cycle-perfect-3-dimensional-matching | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `positive-1-in-3sat` | composed: C10-longest-cycle-positive-1-in-3sat; count-recovery track: C10-longest-cycle-positive-1-in-3sat | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `1-in-3sat` | composed: C10-longest-cycle-1-in-3sat; count-recovery track: C10-longest-cycle-1-in-3sat | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `nae-3sat` | No ordinary raw bijection registered; count-recovery track: C25-factor-longest-cycle-nae-3sat | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `positive-nae-3sat` | No ordinary raw bijection registered; count-recovery track: C25-factor-longest-cycle-positive-nae-3sat | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `circuit-sat` | composed: C10-longest-cycle-circuit-sat; count-recovery track: C10-longest-cycle-circuit-sat | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `pseudo-boolean-sat` | composed: C10-longest-cycle-pseudo-boolean-sat; count-recovery track: C10-longest-cycle-pseudo-boolean-sat | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `qubo-threshold` | composed: C10-longest-cycle-qubo-threshold; count-recovery track: C10-longest-cycle-qubo-threshold | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `finite-csp` | composed: C10-longest-cycle-finite-csp; count-recovery track: C10-longest-cycle-finite-csp | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `binary-csp` | composed: C10-longest-cycle-binary-csp; count-recovery track: C10-longest-cycle-binary-csp | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `list-3-coloring` | composed: C10-longest-cycle-list-3-coloring; count-recovery track: C10-longest-cycle-list-3-coloring | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `precoloring-extension-3` | composed: C10-longest-cycle-precoloring-extension-3; count-recovery track: C10-longest-cycle-precoloring-extension-3 | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `graph-homomorphism` | composed: C10-longest-cycle-graph-homomorphism; count-recovery track: C10-longest-cycle-graph-homomorphism | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `subgraph-isomorphism` | composed: C10-longest-cycle-subgraph-isomorphism; count-recovery track: C10-longest-cycle-subgraph-isomorphism | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `induced-subgraph-isomorphism` | composed: C10-longest-cycle-induced-subgraph-isomorphism; count-recovery track: C10-longest-cycle-induced-subgraph-isomorphism | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `feedback-vertex-set` | composed: C10-longest-cycle-feedback-vertex-set; count-recovery track: C10-longest-cycle-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `directed-feedback-vertex-set` | composed: C10-longest-cycle-directed-feedback-vertex-set; count-recovery track: C10-longest-cycle-directed-feedback-vertex-set | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `directed-feedback-arc-set` | composed: C10-longest-cycle-directed-feedback-arc-set; count-recovery track: C10-longest-cycle-directed-feedback-arc-set | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `odd-cycle-transversal` | composed: C10-longest-cycle-odd-cycle-transversal; count-recovery track: C10-longest-cycle-odd-cycle-transversal | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `vertex-clique-partition` | composed: C10-longest-cycle-vertex-clique-partition; count-recovery track: C10-longest-cycle-vertex-clique-partition | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `longest-path` | composed: C10-longest-cycle-longest-path; count-recovery track: C10-longest-cycle-longest-path | No separate variant recorded; bijection also preserves decision. |
+| `longest-cycle` | `longest-cycle` | Checked zero-hop identity; every target parameter equals its source parameter. | No separate variant recorded; bijection also preserves decision. |
 
 A larger count-changing identity control would be dominated by identity; none is invented merely to fill a column. Decision variants retain their exact fiber law. Counts and structural/rooting scenarios are part of the contract when comparing alternatives.
 
@@ -2925,22 +3216,22 @@ Status: `locally_derived_novelty_and_literature_optimality_not_claimed`.
 | v_s<3 or d_s<2 | `parallel_edges_t` | `False` |
 | v_s<3 or d_s<2 | `cycle_rotation_t` | `quotiented` |
 | v_s<3 or d_s<2 | `cycle_reversal_t` | `retained` |
-| v_s>=3 and d_s=2 | `n_v_t` | `v_s` |
-| v_s>=3 and d_s=2 | `m_a_t` | `2*e_s-2` |
-| v_s>=3 and d_s=2 | `directed_t` | `True` |
-| v_s>=3 and d_s=2 | `vertex_id_bits_t` | `max(1,bit_length(n_v_t-1))` |
-| v_s>=3 and d_s=2 | `loops_t` | `False` |
-| v_s>=3 and d_s=2 | `parallel_edges_t` | `False` |
-| v_s>=3 and d_s=2 | `cycle_rotation_t` | `quotiented` |
-| v_s>=3 and d_s=2 | `cycle_reversal_t` | `retained` |
-| d_s>=3 | `n_v_t` | `v_s+24*P-3` |
-| d_s>=3 | `m_a_t` | `2*(e_s-d_s)+51*P-6` |
-| d_s>=3 | `directed_t` | `True` |
-| d_s>=3 | `vertex_id_bits_t` | `max(1,bit_length(n_v_t-1))` |
-| d_s>=3 | `loops_t` | `False` |
-| d_s>=3 | `parallel_edges_t` | `False` |
-| d_s>=3 | `cycle_rotation_t` | `quotiented` |
-| d_s>=3 | `cycle_reversal_t` | `retained` |
+| v_s>=3 and 2<=d_s<=3 | `n_v_t` | `v_s` |
+| v_s>=3 and 2<=d_s<=3 | `m_a_t` | `2*e_s-2` |
+| v_s>=3 and 2<=d_s<=3 | `directed_t` | `True` |
+| v_s>=3 and 2<=d_s<=3 | `vertex_id_bits_t` | `max(1,bit_length(n_v_t-1))` |
+| v_s>=3 and 2<=d_s<=3 | `loops_t` | `False` |
+| v_s>=3 and 2<=d_s<=3 | `parallel_edges_t` | `False` |
+| v_s>=3 and 2<=d_s<=3 | `cycle_rotation_t` | `quotiented` |
+| v_s>=3 and 2<=d_s<=3 | `cycle_reversal_t` | `retained` |
+| d_s>=4 | `n_v_t` | `v_s+11*P` |
+| d_s>=4 | `m_a_t` | `2*(e_s-d_s)+24*P` |
+| d_s>=4 | `directed_t` | `True` |
+| d_s>=4 | `vertex_id_bits_t` | `max(1,bit_length(n_v_t-1))` |
+| d_s>=4 | `loops_t` | `False` |
+| d_s>=4 | `parallel_edges_t` | `False` |
+| d_s>=4 | `cycle_rotation_t` | `quotiented` |
+| d_s>=4 | `cycle_reversal_t` | `retained` |
 
 Status: `locally_derived_novelty_and_literature_optimality_not_claimed`.
 
@@ -3122,6 +3413,8 @@ Status: `locally_derived_novelty_and_literature_optimality_not_claimed`.
 
 `directed-hamiltonian-path` → `directed-hamiltonian-cycle`; **bijective**. Fiber per source witness: `1`.
 
+- `S` = number of zero-indegree vertices, or v_s if none.
+- `T` = number of zero-outdegree vertices, or v_s if none.
 
 | Applicable case | Destination parameter | Exact expression |
 |---|---|---|
@@ -3134,7 +3427,7 @@ Status: `locally_derived_novelty_and_literature_optimality_not_claimed`.
 | v_s=0 | `cycle_rotation_t` | `quotiented` |
 | v_s=0 | `cycle_reversal_t` | `retained` |
 | otherwise | `n_v_t` | `v_s+1` |
-| otherwise | `m_a_t` | `a_s+2*v_s` |
+| otherwise | `m_a_t` | `a_s+S+T` |
 | otherwise | `directed_t` | `True` |
 | otherwise | `vertex_id_bits_t` | `max(1,bit_length(n_v_t-1))` |
 | otherwise | `loops_t` | `False` |
@@ -3148,6 +3441,7 @@ Status: `published_gadget_with_explicit_tiny_case_counting_audit`.
 
 `undirected-hamiltonian-path` → `undirected-hamiltonian-cycle`; **bijective**. Fiber per source witness: `1`.
 
+- `D` = 2 if exactly two source vertices have degree one, otherwise v_s.
 
 | Applicable case | Destination parameter | Exact expression |
 |---|---|---|
@@ -3160,7 +3454,7 @@ Status: `published_gadget_with_explicit_tiny_case_counting_audit`.
 | v_s<2 | `cycle_rotation_t` | `quotiented` |
 | v_s<2 | `cycle_reversal_t` | `quotiented` |
 | otherwise | `n_v_t` | `v_s+1` |
-| otherwise | `m_e_t` | `e_s+v_s` |
+| otherwise | `m_e_t` | `e_s+D` |
 | otherwise | `directed_t` | `False` |
 | otherwise | `vertex_id_bits_t` | `max(1,bit_length(n_v_t-1))` |
 | otherwise | `loops_t` | `False` |
@@ -3284,24 +3578,52 @@ Status: `explicit_baseline_not_global_literature_optimum`.
 
 `set-cover` → `binary-ilp`; **bijective**. Fiber per source witness: `1`.
 
-- `N` = t_s for cover, u_s for hitting.
-- `q` = u_s for cover, t_s for hitting.
-- `M` = q+1.
-- `NZ` = I_s+N.
-- `BA` = 2 if N>0 else 1.
-- `BR` = minimal signed width of coverage RHS -1 (q times) and k_s.
+- `W` = t_s for cover, u_s for hitting.
+- `K` = k_s.
+- `F` = distinct inclusion-minimal obligation supports on the retained membership coordinates.
+- `Q` = |F|.
+- `J` = sum_{A in F} |A|.
+- `Dead` = K < 0, an empty obligation, or K = 0 with a nonempty list of obligations.
+- `BR` = signed width of K on the active-budget branch.
 
 | Applicable case | Destination parameter | Exact expression |
 |---|---|---|
-| all valid source instances | `n_t` | `N` |
-| all valid source instances | `m_t` | `M` |
-| all valid source instances | `nnz_t` | `NZ` |
-| all valid source instances | `b_A_t` | `BA` |
-| all valid source instances | `b_rhs_t` | `BR` |
-| all valid source instances | `integer_payload_bits_t` | `N*M*BA+M*BR` |
-| all valid source instances | `signed_t` | `True` |
-| all valid source instances | `representation_t` | `'dense'` |
-| all valid source instances | `witness_bits_t` | `N` |
+| Dead | `n_t` | `0` |
+| Dead | `m_t` | `1` |
+| Dead | `nnz_t` | `0` |
+| Dead | `b_A_t` | `1` |
+| Dead | `b_rhs_t` | `1` |
+| Dead | `integer_payload_bits_t` | `1` |
+| Dead | `witness_bits_t` | `0` |
+| Dead | `signed_t` | `True` |
+| Dead | `representation_t` | `'dense'` |
+| K = 0 | `n_t` | `0` |
+| K = 0 | `m_t` | `0` |
+| K = 0 | `nnz_t` | `0` |
+| K = 0 | `b_A_t` | `1` |
+| K = 0 | `b_rhs_t` | `1` |
+| K = 0 | `integer_payload_bits_t` | `0` |
+| K = 0 | `witness_bits_t` | `0` |
+| K = 0 | `signed_t` | `True` |
+| K = 0 | `representation_t` | `'dense'` |
+| K >= W | `n_t` | `W` |
+| K >= W | `m_t` | `Q` |
+| K >= W | `nnz_t` | `J` |
+| K >= W | `b_A_t` | `1` |
+| K >= W | `b_rhs_t` | `1` |
+| K >= W | `integer_payload_bits_t` | `(W+1)*Q` |
+| K >= W | `witness_bits_t` | `W` |
+| K >= W | `signed_t` | `True` |
+| K >= W | `representation_t` | `'dense'` |
+| 0 < K < W | `n_t` | `W` |
+| 0 < K < W | `m_t` | `Q+1` |
+| 0 < K < W | `nnz_t` | `J+W` |
+| 0 < K < W | `b_A_t` | `2` |
+| 0 < K < W | `b_rhs_t` | `BR` |
+| 0 < K < W | `integer_payload_bits_t` | `(2*W+BR)*(Q+1)` |
+| 0 < K < W | `witness_bits_t` | `W` |
+| 0 < K < W | `signed_t` | `True` |
+| 0 < K < W | `representation_t` | `'dense'` |
 
 Status: `explicit_baseline_not_global_literature_optimum`.
 
@@ -3373,24 +3695,52 @@ Status: `explicit_baseline_not_global_literature_optimum`.
 
 `hitting-set` → `binary-ilp`; **bijective**. Fiber per source witness: `1`.
 
-- `N` = t_s for cover, u_s for hitting.
-- `q` = u_s for cover, t_s for hitting.
-- `M` = q+1.
-- `NZ` = I_s+N.
-- `BA` = 2 if N>0 else 1.
-- `BR` = minimal signed width of coverage RHS -1 (q times) and k_s.
+- `W` = t_s for cover, u_s for hitting.
+- `K` = k_s.
+- `F` = distinct inclusion-minimal obligation supports on the retained membership coordinates.
+- `Q` = |F|.
+- `J` = sum_{A in F} |A|.
+- `Dead` = K < 0, an empty obligation, or K = 0 with a nonempty list of obligations.
+- `BR` = signed width of K on the active-budget branch.
 
 | Applicable case | Destination parameter | Exact expression |
 |---|---|---|
-| all valid source instances | `n_t` | `N` |
-| all valid source instances | `m_t` | `M` |
-| all valid source instances | `nnz_t` | `NZ` |
-| all valid source instances | `b_A_t` | `BA` |
-| all valid source instances | `b_rhs_t` | `BR` |
-| all valid source instances | `integer_payload_bits_t` | `N*M*BA+M*BR` |
-| all valid source instances | `signed_t` | `True` |
-| all valid source instances | `representation_t` | `'dense'` |
-| all valid source instances | `witness_bits_t` | `N` |
+| Dead | `n_t` | `0` |
+| Dead | `m_t` | `1` |
+| Dead | `nnz_t` | `0` |
+| Dead | `b_A_t` | `1` |
+| Dead | `b_rhs_t` | `1` |
+| Dead | `integer_payload_bits_t` | `1` |
+| Dead | `witness_bits_t` | `0` |
+| Dead | `signed_t` | `True` |
+| Dead | `representation_t` | `'dense'` |
+| K = 0 | `n_t` | `0` |
+| K = 0 | `m_t` | `0` |
+| K = 0 | `nnz_t` | `0` |
+| K = 0 | `b_A_t` | `1` |
+| K = 0 | `b_rhs_t` | `1` |
+| K = 0 | `integer_payload_bits_t` | `0` |
+| K = 0 | `witness_bits_t` | `0` |
+| K = 0 | `signed_t` | `True` |
+| K = 0 | `representation_t` | `'dense'` |
+| K >= W | `n_t` | `W` |
+| K >= W | `m_t` | `Q` |
+| K >= W | `nnz_t` | `J` |
+| K >= W | `b_A_t` | `1` |
+| K >= W | `b_rhs_t` | `1` |
+| K >= W | `integer_payload_bits_t` | `(W+1)*Q` |
+| K >= W | `witness_bits_t` | `W` |
+| K >= W | `signed_t` | `True` |
+| K >= W | `representation_t` | `'dense'` |
+| 0 < K < W | `n_t` | `W` |
+| 0 < K < W | `m_t` | `Q+1` |
+| 0 < K < W | `nnz_t` | `J+W` |
+| 0 < K < W | `b_A_t` | `2` |
+| 0 < K < W | `b_rhs_t` | `BR` |
+| 0 < K < W | `integer_payload_bits_t` | `(2*W+BR)*(Q+1)` |
+| 0 < K < W | `witness_bits_t` | `W` |
+| 0 < K < W | `signed_t` | `True` |
+| 0 < K < W | `representation_t` | `'dense'` |
 
 Status: `explicit_baseline_not_global_literature_optimum`.
 
@@ -10363,10 +10713,14 @@ Status: `explicit_baseline_and_cost_program_not_global_optimum`.
 
 `dominating-set` → `set-cover`; **bijective**. Fiber per source witness: `1`.
 
-- `u=t` = n_v_s.
-- `I` = n_v_s+2m_e_s.
-- `s_max=f_max` = 1+maximum degree, 0 for no vertices.
-- `map` = indexed closed neighborhoods, threshold retained.
+- `F` = distinct inclusion-minimal closed neighborhoods.
+- `u` = |F|.
+- `t` = n_v_s.
+- `I` = sum_{A in F} |A|.
+- `s_max` = maximum number of supports in F containing a given source vertex, default 0.
+- `f_max` = maximum support size in F, default 0.
+- `n_empty` = number of source vertices in no support in F.
+- `map` = ordered retained obligations, original indexed membership coordinates and threshold.
 
 | Applicable case | Destination parameter | Exact expression |
 |---|---|---|
@@ -10478,8 +10832,8 @@ Status: `explicit_baseline_and_cost_program_not_global_optimum`.
 
 `directed-hamiltonian-cycle` → `undirected-hamiltonian-path`; **bijective**. Fiber per source witness: `1`.
 
-- `case` = v<2: two isolated vertices; otherwise v_out=3v+2,e_out=2v+a+1.
-- `map` = in-mid-out paths, remove mandatory edge(0,1), append a leaf at each exposed endpoint.
+- `case` = v<2: two isolated vertices; otherwise v_out=3v+1,e_out=2v+a.
+- `map` = in-mid-out paths, cut mandatory edge(0,1), attach a leaf at 0; port 1 already has degree one.
 
 | Applicable case | Destination parameter | Exact expression |
 |---|---|---|
@@ -10540,7 +10894,7 @@ Status: `explicit_baseline_and_cost_program_not_global_optimum`.
 `undirected-hamiltonian-cycle` → `directed-hamiltonian-cycle`; **constant_factor**. Fiber per source witness: `2`.
 
 - `map` = v<3: empty false graph; otherwise v_out=v, a_out=2e; two orientations per unoriented tour.
-- `preferred_scenario` = minimum degree>=3: compare against H07; degree2 H07 is smaller and exact, degree<2 H07 is the smaller false instance.
+- `preferred_scenario` = minimum degree>=4: compare against H07. The exact H07 target is smaller at degrees two and three and uses the empty graph below degree two.
 
 | Applicable case | Destination parameter | Exact expression |
 |---|---|---|
@@ -10554,4 +10908,156 @@ Status: `explicit_baseline_and_cost_program_not_global_optimum`.
 | all valid source instances | `cycle_reversal_t` | `OUT_cycle_reversal` |
 
 Status: `explicit_baseline_and_cost_program_not_global_optimum`.
+
+## GD02F-directed-feedback-arc-set
+
+`3sat` → `directed-feedback-arc-set`; **constant_factor**. Fiber per source witness: `1 if z>0 else 2**A`.
+
+- `normalization` = Drop tautological clauses and duplicate clauses, deduplicate literals; retain all declared variables. u,b,t count normalized widths 1,2,3..
+- `contradiction` = Any normalized empty clause emits the zero-vertex target at bound -1..
+- `base` = N=2n+u+3b+7t, M=n+u+9b+42t, K=n+2b+6t. Every cover has size at least K by the local-tuple clique partition..
+- `unused` = A counts declared variables absent from every normalized clause. These are exactly the isolated variable-pair edges..
+- `DFVS` = n_v=N,m_a=2M,k=K.
+- `FVS/OCT` = n_v=N+M+A,m_e=3M+2A,k=K.
+- `FAS` = n_v=2N,m_a=N+2M,k=K.
+- `witness` = Each isolated variable pair contributes one independent binary cut tag..
+
+| Applicable case | Destination parameter | Exact expression |
+|---|---|---|
+| z>0 | `n_v_t` | `0` |
+| z>0 | `m_a_t` | `0` |
+| z>0 | `directed_t` | `True` |
+| z>0 | `loops_t` | `False` |
+| z>0 | `parallel_edges_t` | `False` |
+| z>0 | `vertex_id_bits_t` | `max(1,bit_length((0)-1))` |
+| z>0 | `k_t` | `-1` |
+| z>0 | `b_k_t` | `1` |
+| z>0 | `kind_t` | `'directed-feedback-arc-set'` |
+| z>0 | `deleted_unit_t` | `'arcs'` |
+| z>0 | `threshold_semantics_t` | `'at_most'` |
+| z>0 | `minimal_only_t` | `False` |
+| z>0 | `slot_id_bits_t` | `max(1,bit_length((0)-1))` |
+| z>0 | `graph_endpoint_payload_bits_t` | `2*(0)*(max(1,bit_length((0)-1)))` |
+| z>0 | `integer_payload_bits_t` | `1` |
+| z>0 | `witness_bits_t` | `0` |
+| z=0 | `n_v_t` | `2*N` |
+| z=0 | `m_a_t` | `N+2*M` |
+| z=0 | `directed_t` | `True` |
+| z=0 | `loops_t` | `False` |
+| z=0 | `parallel_edges_t` | `False` |
+| z=0 | `vertex_id_bits_t` | `max(1,bit_length((2*N)-1))` |
+| z=0 | `k_t` | `K` |
+| z=0 | `b_k_t` | `1+bit_length(K)` |
+| z=0 | `kind_t` | `'directed-feedback-arc-set'` |
+| z=0 | `deleted_unit_t` | `'arcs'` |
+| z=0 | `threshold_semantics_t` | `'at_most'` |
+| z=0 | `minimal_only_t` | `False` |
+| z=0 | `slot_id_bits_t` | `max(1,bit_length((N+2*M)-1))` |
+| z=0 | `graph_endpoint_payload_bits_t` | `2*(N+2*M)*(max(1,bit_length((2*N)-1)))` |
+| z=0 | `integer_payload_bits_t` | `1+bit_length(K)` |
+| z=0 | `witness_bits_t` | `N+2*M` |
+
+Status: `exact_scenario_maps_not_global_literature_optimality`.
+
+## GD02D-feedback-vertex-set
+
+`3sat` → `feedback-vertex-set`; **decision_only**. Fiber per source witness: `nonuniform in general`.
+
+- `normalization` = Drop tautological clauses and duplicate clauses, deduplicate literals; retain all declared variables. u,b,t count normalized widths 1,2,3..
+- `contradiction` = Any normalized empty clause emits the zero-vertex target at bound -1..
+- `base` = N=2n+u+3b+7t, M=n+u+9b+42t, K=n+2b+6t. Every cover has size at least K by the local-tuple clique partition..
+- `unused` = A counts declared variables absent from every normalized clause. These are exactly the isolated variable-pair edges..
+- `DFVS` = n_v=N,m_a=2M,k=K.
+- `FVS/OCT` = n_v=N+M,m_e=3M,k=K.
+- `FAS` = n_v=2N+2A,m_a=N+2M+4A,k=K.
+- `witness` = Repair an uncovered base edge by selecting its first endpoint. This is a left inverse of the ordinary core extension..
+- `total_count` = For z=0, #target * 2**A = #source * 3**A. The empty-clause branch has both counts zero..
+
+| Applicable case | Destination parameter | Exact expression |
+|---|---|---|
+| z>0 | `n_v_t` | `0` |
+| z>0 | `m_e_t` | `0` |
+| z>0 | `directed_t` | `False` |
+| z>0 | `loops_t` | `False` |
+| z>0 | `parallel_edges_t` | `False` |
+| z>0 | `vertex_id_bits_t` | `max(1,bit_length((0)-1))` |
+| z>0 | `k_t` | `-1` |
+| z>0 | `b_k_t` | `1` |
+| z>0 | `kind_t` | `'feedback-vertex-set'` |
+| z>0 | `deleted_unit_t` | `'vertices'` |
+| z>0 | `threshold_semantics_t` | `'at_most'` |
+| z>0 | `minimal_only_t` | `False` |
+| z>0 | `slot_id_bits_t` | `max(1,bit_length((0)-1))` |
+| z>0 | `graph_endpoint_payload_bits_t` | `2*(0)*(max(1,bit_length((0)-1)))` |
+| z>0 | `integer_payload_bits_t` | `1` |
+| z>0 | `witness_bits_t` | `0` |
+| z=0 | `n_v_t` | `N+M` |
+| z=0 | `m_e_t` | `3*M` |
+| z=0 | `directed_t` | `False` |
+| z=0 | `loops_t` | `False` |
+| z=0 | `parallel_edges_t` | `False` |
+| z=0 | `vertex_id_bits_t` | `max(1,bit_length((N+M)-1))` |
+| z=0 | `k_t` | `K` |
+| z=0 | `b_k_t` | `1+bit_length(K)` |
+| z=0 | `kind_t` | `'feedback-vertex-set'` |
+| z=0 | `deleted_unit_t` | `'vertices'` |
+| z=0 | `threshold_semantics_t` | `'at_most'` |
+| z=0 | `minimal_only_t` | `False` |
+| z=0 | `slot_id_bits_t` | `max(1,bit_length((N+M)-1))` |
+| z=0 | `graph_endpoint_payload_bits_t` | `2*(3*M)*(max(1,bit_length((N+M)-1)))` |
+| z=0 | `integer_payload_bits_t` | `1+bit_length(K)` |
+| z=0 | `witness_bits_t` | `N+M` |
+
+Status: `exact_scenario_maps_not_global_literature_optimality`.
+
+## GD02D-odd-cycle-transversal
+
+`3sat` → `odd-cycle-transversal`; **decision_only**. Fiber per source witness: `nonuniform in general`.
+
+- `normalization` = Drop tautological clauses and duplicate clauses, deduplicate literals; retain all declared variables. u,b,t count normalized widths 1,2,3..
+- `contradiction` = Any normalized empty clause emits the zero-vertex target at bound -1..
+- `base` = N=2n+u+3b+7t, M=n+u+9b+42t, K=n+2b+6t. Every cover has size at least K by the local-tuple clique partition..
+- `unused` = A counts declared variables absent from every normalized clause. These are exactly the isolated variable-pair edges..
+- `DFVS` = n_v=N,m_a=2M,k=K.
+- `FVS/OCT` = n_v=N+M,m_e=3M,k=K.
+- `FAS` = n_v=2N+2A,m_a=N+2M+4A,k=K.
+- `witness` = Repair an uncovered base edge by selecting its first endpoint. This is a left inverse of the ordinary core extension..
+- `total_count` = For z=0, #target * 2**A = #source * 3**A. The empty-clause branch has both counts zero..
+
+| Applicable case | Destination parameter | Exact expression |
+|---|---|---|
+| z>0 | `n_v_t` | `0` |
+| z>0 | `m_e_t` | `0` |
+| z>0 | `directed_t` | `False` |
+| z>0 | `loops_t` | `False` |
+| z>0 | `parallel_edges_t` | `False` |
+| z>0 | `vertex_id_bits_t` | `max(1,bit_length((0)-1))` |
+| z>0 | `k_t` | `-1` |
+| z>0 | `b_k_t` | `1` |
+| z>0 | `kind_t` | `'odd-cycle-transversal'` |
+| z>0 | `deleted_unit_t` | `'vertices'` |
+| z>0 | `threshold_semantics_t` | `'at_most'` |
+| z>0 | `minimal_only_t` | `False` |
+| z>0 | `slot_id_bits_t` | `max(1,bit_length((0)-1))` |
+| z>0 | `graph_endpoint_payload_bits_t` | `2*(0)*(max(1,bit_length((0)-1)))` |
+| z>0 | `integer_payload_bits_t` | `1` |
+| z>0 | `witness_bits_t` | `0` |
+| z=0 | `n_v_t` | `N+M` |
+| z=0 | `m_e_t` | `3*M` |
+| z=0 | `directed_t` | `False` |
+| z=0 | `loops_t` | `False` |
+| z=0 | `parallel_edges_t` | `False` |
+| z=0 | `vertex_id_bits_t` | `max(1,bit_length((N+M)-1))` |
+| z=0 | `k_t` | `K` |
+| z=0 | `b_k_t` | `1+bit_length(K)` |
+| z=0 | `kind_t` | `'odd-cycle-transversal'` |
+| z=0 | `deleted_unit_t` | `'vertices'` |
+| z=0 | `threshold_semantics_t` | `'at_most'` |
+| z=0 | `minimal_only_t` | `False` |
+| z=0 | `slot_id_bits_t` | `max(1,bit_length((N+M)-1))` |
+| z=0 | `graph_endpoint_payload_bits_t` | `2*(3*M)*(max(1,bit_length((N+M)-1)))` |
+| z=0 | `integer_payload_bits_t` | `1+bit_length(K)` |
+| z=0 | `witness_bits_t` | `N+M` |
+
+Status: `exact_scenario_maps_not_global_literature_optimality`.
 

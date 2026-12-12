@@ -258,6 +258,24 @@ def describeFanCounts (p : CNF) (doubled : List Nat) : List (List (List Nat)) :=
 '''
 
 
+ONE_COPY_DECISION = FAN.replace('import DeletionFan', 'import DeletionSatFanDecision\nimport Lean.Data.Json') + r'''
+
+open NPFormal
+
+def describeFanDecision (p : CNF) (masks : List (List Nat)) : List (List (List Nat)) :=
+  let target := DeletionSatDecision.output p
+  let g := target.graph
+  let dead := target.budget < 0
+  let count := if dead then 0 else DeletionSatIsolation.unusedCount p
+  let repairs := masks.map fun raw =>
+    let core := fun (i : Fin target.n) => raw[i.val]?.getD 0 == 1
+    (List.finRange target.n).map fun i => (TightCoverBudget.repair g.edges core i).toNat
+  [[[(emittedVertices g).length,target.budget.toNat, if dead then 1 else 0,count]],
+    g.edges.map (fun (a,b) => [a.val,b.val]),
+    (emittedEdges g).map (fun (a,b) => [label g a,label g b]),repairs]
+'''
+
+
 def layouts(kind):
     edge = Graph(2, ((0, 1),), False)
     triangle = Graph(3, ((0, 1), (0, 2), (1, 2)), False)
@@ -617,8 +635,52 @@ def replay_fan_counts(lean, work):
             'source_multipliers_and_divisors': ratios}
 
 
+def replay_fan_decision(lean, work):
+    from np.lab import oracle_models
+
+    sources = (CNF(0, ()), CNF(1, ()), CNF(2, ()), CNF(3, ((2,),)),
+               CNF(2, ((1, -2),)), CNF(2, ((1,), (-1,))),
+               CNF(2, ((1, -1), (2, 2), (2,))), CNF(1, ((),)))
+    cases = []
+    for source, kind in product(sources, ('feedback-vertex-set', 'odd-cycle-transversal')):
+        reduction = threecnf_to_deletion(source, target_id=kind, fan_decision=True)
+        cases.append((source, reduction, sorted(oracle_models(reduction.target))))
+    fixture = work / 'FanDecisionFixtures.lean'
+    fixture.write_text(ONE_COPY_DECISION + '\ndef main : IO Unit := do\n' + ''.join(
+        f'  IO.println (Lean.toJson (describeFanDecision {source_case(p)} '
+        f'{[list(map(int, mask)) for mask in masks]})).compress\n'
+        for p, _, masks in cases), encoding='utf-8')
+    rows = (json.loads(row) for row in lean('--run', fixture.name).splitlines())
+    sections = decoded_total = strict = 0
+    for (p, reduction, masks), (header, base, edges, repairs) in zip(cases, rows, strict=True):
+        target = reduction.target
+        [[vertices, bound, dead, unused]] = header
+        assert (vertices, bound, dead) == (target.slots, max(target.threshold, 0), int(target.threshold < 0))
+        assert sorted(tuple(e) for e in edges) == list(target.graph.edges)
+        layout = tuple_layout(p)
+        assert base == [list(e) for e in layout.graph.edges]
+        expected = set(oracle_models(p))
+        decoded = set()
+        for mask, repair in zip(masks, repairs, strict=True):
+            assert len(repair) == layout.graph.nvertices
+            source = layout.decode(tuple(not bit for bit in repair))
+            assert reduction.decode(mask) == source
+            decoded.add(source)
+        assert decoded == expected
+        for source in expected:
+            mask = reduction.encode(source)
+            assert mask in masks and reduction.decode(mask) == source
+        assert len(masks) * 2**unused == len(expected) * 3**unused
+        sections += len(expected)
+        decoded_total += len(masks)
+        strict += len(masks) > len(expected)
+    return dict(complete_inventories=len(cases), forward_sections=sections,
+                lean_core_repairs=decoded_total, strict_cases=strict)
+
+
 def replay_division(lean, work, *, mixed=False):
     from np.families.deletions import oracle_work
+    from np.reductions import count_factor, decode_with_tag, encode_with_tag
     from .check_tight_cover import target_census
 
     if mixed:
@@ -644,6 +706,11 @@ def replay_division(lean, work, *, mixed=False):
         layout = tuple_layout(source)
         result = from_local_tuples_with_arc_division(layout, doubled=(layout.graph.edges[i] for i in doubled))
         target = result.layout.target
+        production = None if mixed else threecnf_to_deletion(
+            source, target_id='directed-feedback-arc-set', arc_division=True
+        )
+        if production is not None:
+            assert production.target == target and count_factor(production) == result.factor
         assert header == [[result.factor, target.graph.nvertices, max(0, target.threshold), int(target.threshold < 0)]]
         positions = {tuple(edge): i for i, edge in enumerate(edges)}
         assert len(positions) == len(edges) and sorted(positions) == list(target.graph.edges)
@@ -657,6 +724,9 @@ def replay_division(lean, work, *, mixed=False):
             word = tuple(bool(mask[i]) for i in order)
             assert target.accepts(word) and result.encode(core, tag) == word
             assert result.decode(word) == (core, tag)
+            if production is not None:
+                assert encode_with_tag(production, bits, tag) == word
+                assert decode_with_tag(production, word) == (bits, tag)
             accepted.add(word)
             observed.add((source_id,tag))
         source_words = {i for i in range(1 << source.nvars)
@@ -688,6 +758,52 @@ def replay_division(lean, work, *, mixed=False):
             'strict_positive_cases': strict, 'tagged_round_trips': words, 'factors': factors}
 
 
+def local_proof_closure(modules, source_roots):
+    """Topologically order project modules without reading a shared build directory."""
+    ordered = {}
+    visiting = set()
+
+    def visit(module):
+        if module in ordered:
+            return
+        if module in visiting:
+            raise ValueError(f'cyclic Lean import: {module}')
+        relative = Path(*module.split('.')).with_suffix('.lean')
+        for root in source_roots:
+            source = root / relative
+            if source.is_file():
+                break
+        else:
+            if module.split('.')[0] not in ('Init', 'Lean', 'Std', 'Lake'):
+                raise FileNotFoundError(f'Lean proof source not found: {module}')
+            return
+        visiting.add(module)
+        text = source.read_text(encoding='utf-8-sig')
+        for imports in re.findall(r'^(?:public )?import\s+([^\n]+)', text, re.M):
+            for dependency in imports.split('--', 1)[0].split():
+                visit(dependency)
+        visiting.remove(module)
+        ordered[module] = (root, source)
+
+    for module in modules:
+        visit(module)
+    return tuple(ordered.values())
+
+
+def compile_proof_closure(executable, work, closure):
+    """Build from the pinned standard library and the explicit source closure."""
+    environment = dict(os.environ, LEAN_PATH=str(work))
+    for root, source in closure:
+        relative = source.relative_to(root)
+        output = work / relative.with_suffix('.olean')
+        output.parent.mkdir(parents=True, exist_ok=True)
+        result = subprocess.run([str(executable), '-j', '1', '-s', '8192', '-o',
+                                 str(output), str(relative)], cwd=root, env=environment,
+                                capture_output=True, encoding='utf-8', timeout=120)
+        if result.returncode:
+            raise RuntimeError(result.stdout + result.stderr)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     mode = cli.add_mutually_exclusive_group()
@@ -698,9 +814,10 @@ def main():
     mode.add_argument('--port-optimum', action='store_true', help='audit exact size lower bounds with mixed port widths')
     mode.add_argument('--fan-optimum', action='store_true', help='audit exact size lower bounds with mixed fan widths')
     mode.add_argument('--fan-counts', action='store_true', help='audit rational count recovery for mixed fan widths')
+    mode.add_argument('--fan-decision', action='store_true', help='audit the one-copy production fan codecs')
     cli.add_argument('--memory-mb', type=int, help='override the process-tree cap in decimal MB')
     args = cli.parse_args()
-    fans = args.fan_optimum or args.fan_counts
+    fans = args.fan_optimum or args.fan_counts or args.fan_decision
     tagged = args.division or args.port_optimum or fans
     uses_formal = args.cliques or args.sat_source or tagged
     default_cap = 1500 if args.sat_source else 1240 if tagged else 1140 if args.cliques else 700
@@ -732,23 +849,33 @@ def main():
                 fan_modules = ('DeletionFanSingle', 'DeletionFanLayout', 'DeletionFanInventory', 'DeletionSatFanOptimum')
                 modules += fan_modules
                 selected = fan_modules
-            if args.fan_counts:
+            if args.fan_counts or args.fan_decision:
                 counted_fans = ('DeletionFanCells', 'DeletionFanCutTransport', 'DeletionFanState', 'DeletionFanProduct',
                                 'DeletionSatFanCounts')
                 modules += counted_fans
                 selected = counted_fans
+            if args.fan_decision:
+                modules += ('DeletionSatFanDecision',)
+                selected = ('DeletionSatDecision', 'DeletionSatFanCounts', 'DeletionSatFanDecision')
         else:
             selected = ('DeletionCliqueBudget', 'DeletionCliqueAdapters')
     elif args.ports:
         selected = ('DeletionPorts', 'DeletionArcTag')
         modules += selected
     proofs = [here / f'{module}.lean' for module in modules]
+    isolated = args.fan_decision
+    formal_root = root / 'formal'
+    closure = local_proof_closure(modules, (here, formal_root, formal_root / 'vendor/palomar')) if isolated else ()
     inputs = [*proofs, pin, Path(__file__).resolve(), here / 'tight_cover.py',
               root / 'encodings/deletion_layout.py', root / 'transforms/deletions.py',
               root / 'encodings/local_tuples.py', root / 'families/deletions.py',
               root / 'graphs.py', root / 'classic.py', root / 'model.py']
     if uses_formal:
         inputs.extend((here / 'check_tight_cover.py', root / 'tests/test_deletion_native.py'))
+    if isolated:
+        inputs.extend(source for _, source in closure)
+        inputs.append(root / 'encodings/deletion_sizes.py')
+    elif uses_formal:
         canonical = root / 'formal/verification.json'
         inputs.append(canonical)
         formal_receipt = json.loads(canonical.read_text(encoding='utf-8'))
@@ -768,11 +895,15 @@ def main():
     forbidden = re.compile(r'\b(sorry|admit|sorryAx|native_decide)\b|\bdecide\s+\+native|^\s*(axiom|unsafe|partial)\b', re.M)
     audited = []
     typed_routes = []
-    with TemporaryDirectory(prefix='deletion-fan-lean-', dir=root / 'tmp') as temporary:
+    scratch = root / 'tmp'
+    scratch.mkdir(exist_ok=True)
+    with TemporaryDirectory(prefix='deletion-fan-lean-', dir=scratch) as temporary:
         work = Path(temporary)
+        if isolated:
+            compile_proof_closure(executable, work, closure)
 
         def lean(*arguments):
-            paths = (work, root / 'formal/.lake/build/lib/lean') if uses_formal else (work,)
+            paths = (work, formal_root / '.lake/build/lib/lean') if uses_formal and not isolated else (work,)
             run = subprocess.run([str(executable), '-j', '1', '-s', '8192', *arguments], cwd=work,
                                  env=dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, paths))), capture_output=True,
                                  encoding='utf-8', timeout=120)
@@ -783,8 +914,9 @@ def main():
         for source in proofs:
             text = source.read_text(encoding='utf-8')
             assert not forbidden.search(text), source.name
-            (work / source.name).write_text(text, encoding='utf-8')
-            lean('-o', f'{source.stem}.olean', source.name)
+            if not isolated:
+                (work / source.name).write_text(text, encoding='utf-8')
+                lean('-o', f'{source.stem}.olean', source.name)
             if source.stem in selected:
                 namespace = re.search(r'^namespace (\S+)', text, re.M)[1]
                 declarations = re.findall(r'^(?:structure|inductive|abbrev|def|theorem) ([^\s{:]+)', text, re.M)
@@ -813,6 +945,8 @@ def main():
         if args.sat_source:
             comparison = replay_sat_source(lean, work)
             comparison['typed_routes'] = len(typed_routes)
+        elif args.fan_decision:
+            comparison = replay_fan_decision(lean, work)
         elif args.fan_counts:
             comparison = replay_fan_counts(lean, work)
         elif args.fan_optimum:
@@ -830,7 +964,8 @@ def main():
               'sha256': before, 'memory': memory, 'peak_job_commit_bytes': peak_memory()}
     if typed_routes:
         result['typed_route_ids'] = typed_routes
-    kind = ('sat-source' if args.sat_source else 'fan-counts' if args.fan_counts else 'fan-optimum' if args.fan_optimum else
+    kind = ('sat-source' if args.sat_source else 'fan-decision' if args.fan_decision else
+            'fan-counts' if args.fan_counts else 'fan-optimum' if args.fan_optimum else
             'port-optimum' if args.port_optimum else 'division' if args.division else
             'cliques' if args.cliques else 'ports' if args.ports else 'fan')
     ledger = root / f'results/graph-deletion-{kind}-lean.json'

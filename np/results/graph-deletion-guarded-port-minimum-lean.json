@@ -1,0 +1,192 @@
+{
+  "successful": true,
+  "audited_declarations": {
+    "NPFormal.DeletionGuardedPortMinimum.positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionGuardedPortMinimum.cheapest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionGuardedPortMinimum.cheapest_width": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionGuardedPortMinimum.cheapest_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionGuardedPortMinimum.cheapest_passes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionGuardedPortMinimum.direction_width": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionGuardedPortMinimum.directionArcs": [],
+    "NPFormal.DeletionGuardedPortMinimum.direction_minima": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionGuardedPortMinimum.cheapest_direction_arcs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionGuardedPortMinimum.flatMap_lengths": [
+      "propext"
+    ],
+    "NPFormal.DeletionGuardedPortMinimum.pair_lengths": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionGuardedPortMinimum.direction_arc_length": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionGuardedPortMinimum.sizes": [],
+    "NPFormal.DeletionGuardedPortMinimum.vertex_length": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionGuardedPortMinimum.arc_length": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionGuardedPortMinimum.sum_le_pointwise": [],
+    "NPFormal.DeletionGuardedPortMinimum.sizes_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionGuardedPortMinimum.emitted_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionGuardedPortMinimum.direction_sum": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionGuardedPortMinimum.cheapest_sizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionGuardedPortMinimum.label_cardinality": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionGuardedPortMinimum.labeled_sizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionGuardedPortMinimum.labeled_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionGuardedPortMinimum.cheapest_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionGuardedPortMinimum.tight_typed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionGuardedPortMinimum.tight_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "replay": {
+    "layouts": 4928,
+    "guard_cases": 24624,
+    "accepted": 1985,
+    "attained_size_vectors": 46,
+    "raw_inventories": 2,
+    "raw_tight_witnesses": 3
+  },
+  "sha256": {
+    "research/graph_deletion/TightCoverBudget.lean": "97cb8fa54071219a510af7a9a056a18400cae43dcb5cbec907f883f4526805ba",
+    "formal/NPFormal/Witness.lean": "fdc6283432d55a391e29dbdf5499eecfac57ae3695959599f51f288a5e0e9fbe",
+    "formal/NPFormal/Counting.lean": "e6cf73b918175940af34e58b27a3b0bdc13114fc75b3f669cc9a97f27c990cac",
+    "formal/NPFormal/CountContracts.lean": "5ea9824974fe2dbc7e014390081e21f4b48b7168b2e757c95188e70ac67535d6",
+    "formal/NPFormal/Composition.lean": "243136ecd298e0c0a09669d48d2665d46d1bd9f1dcf2ff75af97dd84f015e97c",
+    "formal/NPFormal/BooleanGadgets.lean": "b7e7cb4ae333bc9551a4047ee05813d3c84ddeac90b6c70022856fe044d6b3ed",
+    "formal/NPFormal/GadgetSubstitution.lean": "131056bc03e3ba312893ecdf85528cea777d395f81eaf1b87f6a943f9e55c223",
+    "formal/NPFormal/PermutationMatrix.lean": "9ce61bfb6c3124b49dfcc3f38a181d04a10f2dfc8f26dad1a2843c5e8864bf46",
+    "formal/NPFormal/HamiltonianMatrix.lean": "186211bab0ecf52124a87d83419bcbf3111ab321999e7a3979c15a4f243b2f7a",
+    "formal/NPFormal/Prefix.lean": "9e525019a416252e4a9e8f9f2d03d5598140d644d2dd0c3bc8cbb6f88696de49",
+    "formal/NPFormal/Sat3.lean": "b01b78be40745d96184e2fec7b73396359ccf1d615fe3cf95fa4110c3430cea9",
+    "formal/vendor/palomar/Complexity/SAT.lean": "56edf8fccc9aa9186b8f9ac1f5cec071e05be0c5999d22a1352d41e0851f890c",
+    "formal/NPFormal/PalomarBridge.lean": "81406d3122e96aa1ea2ea6f554988c66d0d2f933b0da58b0a280cd546e338be9",
+    "formal/NPFormal/Emitted.lean": "553c6483d5444e09694ea4742054724eed9a6b30622e664066da0f1d2ab62bd2",
+    "formal/NPFormal/FlatCompiler.lean": "0c6627b36f5fe9462e42b8dd7fd980b1e048497c044078517201036dcfbe656b",
+    "formal/NPFormal/CompilerBounds.lean": "4bb6d71478996ae05abbfd188f165a7834bfa2fc13f9a92668d98d6ca531fdc9",
+    "formal/NPFormal/CanonicalColumns.lean": "6a4da5bc5894ada585b86466e944f455240a10eb5a1dc3aa58e3e769efba28c1",
+    "formal/NPFormal/EncodingBounds.lean": "c625ab9c8303baa84ada4bb038b0c5a62c321defc451ca59c2403c45f7a633a6",
+    "formal/NPFormal/FiniteModels.lean": "4f7e0720b4d0efb87ad5fdf77888314eb8f24a19603d1dfd3eab552ac1e51d0b",
+    "formal/NPFormal/FiniteCNF.lean": "a8141a725567723d07a8c292ec4974482f12cb99c254ce3018824b230ae47574",
+    "formal/NPFormal/HamiltonianEncoding.lean": "505192790a32da4d89c424cf2ce231f726b10111af033aaffda9c085d1c8edf9",
+    "formal/NPFormal/SymmetricGraphs.lean": "60876b1efe9935f0e293a68efb19d62c294d85b7fab74a81281f2bfdbf347a74",
+    "formal/NPFormal/PrivateBlocks.lean": "370f853bb0cc3b16ddced97fa449ab40b6b975b0ef524d083d41a33e3ad84ecc",
+    "formal/NPFormal/PrivateLayout.lean": "e6ba44524ef6dccf69167a1520b9e5cf5ad5981614a15d20c1bb24386d652157",
+    "formal/NPFormal/FinitePairCounts.lean": "fe90f6911a730559fb5b20599932872d2e02ee040d622258766264a36ab0fbaa",
+    "formal/NPFormal/ClauseCosts.lean": "49b60bb5d4d000a6fcb7d5cea1ac30b938bed3eaef3859241f765b3a97ab2cba",
+    "formal/NPFormal/HamiltonianBounds.lean": "6a1da89d73e95cd95aefede8a19cea512c05345eaa053396e13f000154ba5e34",
+    "formal/NPFormal/InvolutionNormalization.lean": "2a8139d3eed9a3007bd10d4cb710c97eeaccd5d0acf692f974a8cba3e992a1ad",
+    "formal/NPFormal/FiniteGraphCounts.lean": "4b87803afa35fd957d2148d521f471e423dfffb433c17055664b48d98fff1c04",
+    "formal/NPFormal/CountCubes.lean": "fb7dad305b5896be6c449ca30179e3577a1d22f0f13e5616a1970b85fb8bcb1f",
+    "formal/NPFormal/FiniteRegions.lean": "14c0badb0fa0682cdc338d7cd82fe05771d457bef9be95755cdac13c3de5f525",
+    "formal/NPFormal/GraphComplements.lean": "e1b527af2334d79d09fc2faf8a18d9c3a50cca45797afe538bb650da7825e516",
+    "formal/NPFormal/VertexSubsets.lean": "3966fdf6a8b0d495be678334596fc550cca081b9144c8a7b295a05564d39edb3",
+    "formal/NPFormal/GraphSubset/BlockTransversals.lean": "36e1154f36d4a6219f0aafacdcbf34229008d20be12363d5e548b1a1080196e8",
+    "research/graph_deletion/DeletionCliqueBudget.lean": "e10c7d62ae7cce7d1505d103c69ff16972fdea2ca5b49674ea43cc7788acc1fd",
+    "research/graph_deletion/DeletionGreedyCliques.lean": "c79712df3ffc7347a4db140bfb2697d080138560be7a4461bf2167c5677752a2",
+    "research/graph_deletion/DeletionBitmapCliques.lean": "ea0ebb72c17968f879415ff45631101c0a1f4f1585092f1ead4b134db145a0ab",
+    "research/graph_deletion/DeletionBitmapCheck.lean": "44bf5e137d0a1f2c08115d831a65c44c699c3c605530d95d4f8ee84e62e35645",
+    "research/graph_deletion/DeletionBitmapProtection.lean": "4aa04258e02ee587e83bf59c10dd4ac5fbc47ac1ed1ae9a289819dba1a1985dd",
+    "research/graph_deletion/DeletionFan.lean": "a8fe8554cc10b6f89c6c91d249dd49f5b5d0978d3ee7436f08f8cc5263056d99",
+    "research/graph_deletion/DeletionPorts.lean": "3d529d270f6fab3d2cad2f312fcbdb79589f1c2b05e71f6e1ed6121e018a72b2",
+    "research/graph_deletion/DeletionCliqueAdapters.lean": "a45afe42ba8db754ba17e0b266b6ef03079657cd1405b73386445e4647dfd357",
+    "research/graph_deletion/DeletionCoverGuard.lean": "9a3e6b9b903ab86afa0afc38a23699c2c9b5430a6c2ba635eb28d898035c5ec4",
+    "research/graph_deletion/DeletionBitmapCoverGuard.lean": "7f05245e360316d59052df61f2eeae99de364320b87a4593ecc9c211a21f3802",
+    "research/graph_deletion/DeletionCoverWidthMinimum.lean": "2e9a8f17b274eeaf6f89a0161b0fd631f68bdcbb778fb71af99dd5c4ff8c7563",
+    "research/graph_deletion/DeletionAsymmetricPorts.lean": "cdbf5edada82ff0e128bb48e384a4f895c9b51eb5f2871f6232358bc79bb46a3",
+    "research/graph_deletion/DeletionFiniteLabels.lean": "3eaeab8d3b2bdae23e26ed0671bfa008444de2449fe4ed67b164b1903a1eea6b",
+    "research/graph_deletion/DeletionPortRaw.lean": "3333820c8eebdad16e46025ecf80ff390626daff742e55f5a8ebde59ca907554",
+    "research/graph_deletion/DeletionGuardedPortMinimum.lean": "091b8f4a50546fc25630350ebd7b63f9b7eb993865ccfaf4181b86176afe21f9",
+    "formal/verification.json": "ee4b41ada2c9c3275fa89965a90a6a9d9ba3b6a8c3652066d3cd6ef957866d3e",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "research/graph_deletion/lean_replay.py": "0229cab919cf7ac063e0d491e68bb9910a4da52420f58675555cf703394b405f",
+    "research/graph_deletion/verify_fan.py": "548c42a725ad19dcd2151c16687d832dc9ed7b0a7816f6154a615a3ca1927d1e",
+    "optimality/memory.py": "7b6e2379566e9dce19063bbb9a7e48e5203dd50707c1c573b333cf5033fb09de",
+    "research/graph_deletion/verify_guarded_port_minimum.py": "aba53c008b5cb0963221eb215b7aa864f2a561039678026fc4358ce81b046bb9",
+    "research/graph_deletion/verify_bitmap_cover_guard.py": "3f8829b46028c8e7fabd354adf708b09fc45a28694d7df0152a2e27caaf6a0f8",
+    "families/deletion_views.py": "82f52b1da9e9a6bbe51cf77ab21897091965e11ff09ea5ae7c449513e82db702",
+    "families/independent_sets.py": "a1552ae1d587f9e086bfdf299c9039bafe17c8c4bc5d5f58c48afd66aa3438f9",
+    "families/deletions.py": "32a92c29b7134579c2c01453d804b72fdc166e8cc2594ffc753b999e56d0bf2a",
+    "encodings/deletion_layout.py": "f869e5b28aff9500ae252a7a9136778fb74b0eb03fd12d085588e04f06c18829",
+    "graphs.py": "a7f7c58d90fc79f593c0b955821f1b6ecdccfcf3901dc57b4d1b9755ff6bccf6"
+  },
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1140000000
+  },
+  "peak_job_commit_bytes": 916037632
+}

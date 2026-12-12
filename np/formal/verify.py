@@ -119,7 +119,7 @@ def main():
     with TemporaryDirectory(prefix='subset-cnf-replay-', dir=ROOT.parent/'tmp') as scratch:
         subset_input=subset_fixture_file(Path(scratch)/'inputs.json')
         subset_cnf=check_subset_cnf(run('env','lean','--run','SubsetCNFFixtures.lean',str(subset_input),timeout=210))
-    from check_subset_destinations import (check_bridges as check_packing, check_routes as check_destinations,
+    from check_subset_destinations import (check_bridges as check_packing, replay_routes as replay_destinations,
                                            check_generation as check_generated_destinations, fixture_file as packing_input)
     from generate_subset_destinations import INCOMING_STEPS
     from np.research.local_clause_graphs.verify_lean import replay as replay_sat_independent
@@ -133,7 +133,7 @@ def main():
         sat_independent['source_worlds']=sum(1 << s.nvars for s in sat_independent_cases())
         set_packing=check_packing(run('env','lean','--run','SetPackingBridgeFixtures.lean',
                                      str(packing_input(work/'packing.json')),timeout=260))
-    subset_destinations=check_destinations(run('env','lean','-j','1','--run','SubsetDestinationFixtures.lean',timeout=1200))
+        subset_destinations=replay_destinations(lean_run,ROOT,work)
     from check_indexed_cover import check_fixtures as check_cover, write_fixtures as cover_input
     from check_exact_cover_cnf import replay as check_cover_cnf, write_fixtures as cover_cnf_input
     from check_compact_cover_ilp import replay as check_cover_ilp, write_fixtures as cover_ilp_input
@@ -757,8 +757,10 @@ def main():
     symmetry_output = run('env','lean','--run','SymmetryFixtures.lean')
     symmetry = check_symmetry(symmetry_output)
     rejected_symmetry = symmetry_guards(symmetry_output)
-    from check_hamiltonian_variants import check_fixtures as check_variants, check_guard_rejections as variant_guards
-    variant_output = run('env','lean','--run','HamiltonianVariantFixtures.lean')
+    from check_hamiltonian_variants import (check_fixtures as check_variants,
+                                           check_guard_rejections as variant_guards,
+                                           replay_fixtures as replay_variants)
+    variant_output = replay_variants(run)
     variants = check_variants(variant_output)
     rejected_variants = variant_guards(variant_output)
     from check_split import check_fixtures as check_split, check_guard_rejections as split_guards

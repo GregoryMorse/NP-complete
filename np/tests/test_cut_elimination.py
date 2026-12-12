@@ -7,6 +7,7 @@ from np.families.cuts import MaxCut
 from np.graphs import Graph
 from np.lab import models, count, oracle_models
 from np.model import CNF
+from np.research.cuts.compact_sat_cut import compact_sat_to_cut
 from np.transforms.cuts import sat_to_cut
 from np.verify import audit_witnesses
 
@@ -56,6 +57,28 @@ class CutEliminationTests(unittest.TestCase):
             result = audit_witnesses(r, oracle_models(p), models(r.target))
             self.assertEqual(count(r.target), result.source_count)
         self.assertEqual(count(MaxCut(Graph(100, (), False), 0)), 1 << 99)
+
+    def test_two_paths_preserve_counts_and_shrink_general_cut_instances(self):
+        profiles = (
+            (CNF(0, ()), 1, (1, 0), (1, 0)),
+            (CNF(0, ((),)), 0, (0, 0), (0, 0)),
+            (CNF(2, ((1,), (-1,))), 0, (0, 0), (0, 0)),
+            (CNF(2, ((-1,), (-1,))), 2, (4, 2), (4, 2)),
+            (CNF(2, ((1, 2),)), 3, (206, 323), (46, 63)),
+            (CNF(3, ((1, 2, 3),)), 7, (515, 797), (73, 100)),
+            (CNF(3, ((-1, 2, -3),)), 7, (439, 721), (65, 92)),
+        )
+        for p, expected, old_shape, new_shape in profiles:
+            with self.subTest(p=p):
+                original_models = tuple(oracle_models(p))
+                self.assertEqual(len(original_models), expected)
+                for compiler, shape in ((sat_to_cut,old_shape), (compact_sat_to_cut,new_shape)):
+                    reduction = compiler(p)
+                    target = reduction.target
+                    self.assertEqual((target.graph.nvertices,len(target.graph.edges)), shape)
+                    result = audit_witnesses(reduction, original_models, models(target))
+                    self.assertEqual(result.source_count, expected)
+                    self.assertEqual(count(target), expected)
 
 
 if __name__ == "__main__":

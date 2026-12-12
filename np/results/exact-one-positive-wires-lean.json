@@ -1,0 +1,53 @@
+{
+  "audited_declarations": {
+    "NPFormal.ExactOnePositiveWires.emitted_size": [
+      "propext"
+    ],
+    "NPFormal.ExactOnePositiveWires.encode_forces": [],
+    "NPFormal.ExactOnePositiveWires.literal_values": [
+      "propext"
+    ],
+    "NPFormal.ExactOnePositiveWires.no_wires_is_positive": [],
+    "NPFormal.ExactOnePositiveWires.recover_word": [
+      "Quot.sound"
+    ],
+    "NPFormal.ExactOnePositiveWires.tape_positive": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ExactOnePositiveWires.tape_semantics": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ExactOnePositiveWires.tape_width": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ExactOnePositiveWires.witnessed": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "memory": {
+    "hard_bytes": 1450000000,
+    "kind": "Windows Job Object commit limit"
+  },
+  "peak_job_commit_bytes": 912326656,
+  "registered_allocator_refined": false,
+  "scope": "Complement-wire tape with an abstract complete slot allocation.",
+  "sha256": {
+    "formal/NPFormal/BooleanGadgets.lean": "b7e7cb4ae333bc9551a4047ee05813d3c84ddeac90b6c70022856fe044d6b3ed",
+    "formal/NPFormal/CountContracts.lean": "5ea9824974fe2dbc7e014390081e21f4b48b7168b2e757c95188e70ac67535d6",
+    "formal/NPFormal/Counting.lean": "e6cf73b918175940af34e58b27a3b0bdc13114fc75b3f669cc9a97f27c990cac",
+    "formal/NPFormal/GadgetSubstitution.lean": "131056bc03e3ba312893ecdf85528cea777d395f81eaf1b87f6a943f9e55c223",
+    "formal/NPFormal/MinimalCores.lean": "77443065de9fcf4144bc8fd5b16671661c647e57fdbaa9c8f836347a4ad4e1c6",
+    "formal/NPFormal/Witness.lean": "fdc6283432d55a391e29dbdf5499eecfac57ae3695959599f51f288a5e0e9fbe",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "research/exact_one_reverse/ExactOnePositiveWires.lean": "1cccbc0762341f09e2eb8f91258e28807bedb9f898ca3777a4e46539b438d7e6",
+    "research/exact_one_reverse/ExactOneTerminals.lean": "76a4c9499ebef266b3dcc79464aa5d59145c6e761c790099db1ffd0792b919d4",
+    "research/exact_one_reverse/verify_positive_wires.py": "cf555d40c3686a1326492531f8d3557e023f392e3d91422eb83ed8f24c874384",
+    "research/lean_checked_replay.py": "732ca98b2891287e0f997e645351ec0a7a16bb3abefbadf17376bae7f50057d7"
+  },
+  "successful": true,
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

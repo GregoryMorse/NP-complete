@@ -145,7 +145,7 @@ class K25Tests(unittest.TestCase):
                             self.audit(
                                 cut_to_ilp(p)
                                 if isinstance(p, MaxCut)
-                                else dominating_to_cover(p)
+                                else dominating_to_cover(p,compact=True)
                             )
                 if n <= 3:
                     for k in range(4):
@@ -364,13 +364,14 @@ class K25Tests(unittest.TestCase):
             options = undirected_cycle_options(g)
             self.assertEqual(
                 [r.counting for r in options],
-                ["bijective"] if n == 3 else ["bijective", "constant_factor"],
+                ["bijective"] if n <= 4 else ["bijective", "constant_factor"],
             )
             factor = undirected_to_directed_counted(g)
             exact = undirected_to_directed_bijective(g)
             self.audit(factor)
-            if n == 3:
-                self.assertGreater(factor.target.size.edges, exact.target.size.edges)
+            if n <= 4:
+                self.assertEqual(factor.target.size.vertices, exact.target.size.vertices)
+                self.assertEqual(factor.target.size.edges, exact.target.size.edges + 2)
             else:
                 self.assertLess(factor.target.size.vertices, exact.target.size.vertices)
                 self.assertLess(factor.target.size.edges, exact.target.size.edges)

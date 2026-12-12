@@ -22,7 +22,7 @@ def candidateTypes (p : Instance) :
       ((GraphVertexCodec.castTypes (GraphVertexCodec.capacities_type p w.1)).encode_decode w.2)
 
 def candidateIds (p : Instance) : WitnessEquiv (Candidate p) (Fin (targetSize p)) :=
-  (candidateTypes p).trans (BlockRanks.blocks (order p) (GraphVertexCodec.capacities p))
+  (candidateTypes p).trans (BlockRanks.orderedBlocks (order p) (GraphVertexCodec.capacities p))
 
 def graph (p : Instance) : GraphMapRelations.Pair :=
   ⟨order p,targetSize p,(·≠·),fun a b =>

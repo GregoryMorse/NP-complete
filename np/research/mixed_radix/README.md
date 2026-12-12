@@ -1,9 +1,13 @@
 # Candidate exact mixed-radix SAT encoding
 
-This Python prototype uses the same variable choices and clause equalities
-as the current positional encoder. It chooses the slack width and radix
-separately for each raw clause length. Canonical proof and production
-integration are pending. Literature priority is unestablished.
+The encoder uses the same variable choices and clause equalities as the
+registered positional map. It chooses the slack width and radix separately
+for each raw clause length. Lean verifies the ordered tape, both witness
+maps, count recovery and size comparison. The executable selector compares
+the two positional suffixes after a fixed exact CNF prefix. The research
+selector and the registered default have separate entry points. Literature
+priority is unestablished. [Lean compiler](SatMixedSum.lean) · [Selector](numeric_routes.py) ·
+[Audit](../../results/sat-mixed-radix-lean.json).
 
 For clause $j$ of length $k_j$, let $q_j$ be the least number of bits
 with $k_j\le 2^{q_j}$ and let $C_j=2^{q_j}$. Set the clause radix to
@@ -39,8 +43,15 @@ $2T-S=\sum_j(C_j+1-k_j)P_j>0$. The forward Partition map therefore
 uses its positive high anchor, of weight $2T-S$. Both the differences
 $C_j+1-k_j$ and the places are bounded by the corresponding old
 values, so its weight also does not increase. The normalized map is exact.
-Raw witnesses have two opposing orientations, so division by two
-recovers the original source count.
+Raw witnesses have two opposing orientations on every nonempty target, so
+division by two recovers the original source count. The empty target has
+divisor one. When the CNF has no clauses, the two Subset Sum item multisets
+and target integers coincide. When it has no variables and at least one
+clause, both routes produce the constant false Partition target. These
+branches complete the Partition size comparison for arbitrary declared
+CNF tapes. Knapsack preserves the Subset Sum comparison by copying each
+weight and target field. [Partition inequalities](SatMixedPartition.lean) ·
+[Boundary cases](SatMixedPartitionBoundaries.lean) · [Suffix transport](SatMixedPrefix.lean).
 
 ## Optimal digit order and common field widths
 
@@ -94,3 +105,13 @@ Larger cases check emitted coefficients and bit boundaries. The ordering
 check exhausts clause permutations for the eligible small profiles and
 checks both strict width controls. See the
 [verification receipt](verification.json) for exact coverage and hashes.
+
+The Lean replay runs with `python -Bum np.research.mixed_radix.verify_lean`.
+It compares the ordered integer tapes and both ordinary and tagged witness
+maps. Source enumeration covers up to six variables, and complete target
+witness sets cover up to nine item bits. Larger outputs have independent
+counts up to 24 item bits and tape checks above that bound. The audit includes
+empty formulas and clauses, the eight-clause 3-SAT contradiction, repeated
+and opposite literals, unused variables, and widths around binary boundaries.
+The kernel-checked witness maps quantify over all valid tapes. Python
+correspondence is checked on these replay cases. [Lean audit](../../results/sat-mixed-radix-lean.json).

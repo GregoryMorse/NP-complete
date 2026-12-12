@@ -1,0 +1,977 @@
+{
+  "audited_declarations": {
+    "NPFormal.AnchorArcMask.filtered_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorArcMask.masked_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorArcMask.permission": [],
+    "NPFormal.AnchorArcMask.restriction": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorArcMask.reverse_at": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorArcMask.reverse_next": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorArcMask.reverse_previous": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorArcMask.reverse_restriction": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairContracts.Decision": [],
+    "NPFormal.AnchorPairContracts.Exact": [],
+    "NPFormal.AnchorPairContracts.Mask": [],
+    "NPFormal.AnchorPairContracts.Strict": [],
+    "NPFormal.AnchorPairContracts.both": [],
+    "NPFormal.AnchorPairContracts.decision_at_most_two_deletions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairContracts.decision_has_direction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairContracts.exact_at_most_one_both": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairContracts.exact_degree_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairContracts.missingIn": [],
+    "NPFormal.AnchorPairContracts.missingOut": [],
+    "NPFormal.AnchorPairContracts.occupied_partition": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairContracts.orientations": [],
+    "NPFormal.AnchorPairContracts.other_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairContracts.strict_full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairCounts.CountCorrect": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairCounts.decision_arc_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairCounts.decision_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairCounts.exact_arc_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairCounts.exact_codec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairCounts.exact_degree_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairCounts.extremeMask": [],
+    "NPFormal.AnchorPairCounts.extreme_decision": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairCounts.extreme_exact_three": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairCounts.extreme_representation": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairCounts.passes": [],
+    "NPFormal.AnchorPairCounts.single_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairCounts.strict_arc_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairCounts.strict_bidirected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairCounts.transfer_count_contract": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairCounts.walk_pair": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairProbes.at_anchor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairProbes.extend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairProbes.loopless": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairProbes.ring_for_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairProbes.ring_neighbors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairProbes.same_tours": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairProbes.symmetric": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairSizes.arc_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairSizes.decision_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.AnchorPairSizes.permission": [],
+    "NPFormal.AnchorPairSizes.permission_false": [
+      "propext"
+    ],
+    "NPFormal.AnchorPairSizes.strict_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DegreeThreeHamiltonian.Neighbors": [],
+    "NPFormal.DegreeThreeHamiltonian.dropped_arcs": [
+      "propext"
+    ],
+    "NPFormal.DegreeThreeHamiltonian.one_orientation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DegreeThreeHamiltonian.ordered_orientations": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DegreeThreeHamiltonian.pair_order": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DegreeThreeHamiltonian.parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DegreeThreeHamiltonian.permission": [],
+    "NPFormal.DegreeThreeHamiltonian.witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DegreeTwoHamiltonian.Neighbors": [],
+    "NPFormal.DegreeTwoHamiltonian.dropped_pair": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DegreeTwoHamiltonian.one_orientation": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DegreeTwoHamiltonian.parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DegreeTwoHamiltonian.permission": [],
+    "NPFormal.DegreeTwoHamiltonian.restriction": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DegreeTwoHamiltonian.reverse_endpoints": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DegreeTwoHamiltonian.witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DegreeTwoMinimum.arc_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DegreeTwoMinimum.strict_factor_and_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.FiniteCardinality.length_le_of_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.FiniteCardinality.onto_of_injective_of_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Frontend.Instance": [],
+    "NPFormal.H07Frontend.Output": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Frontend.SourceSolutions": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Frontend.TargetSolutions": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Frontend.anchor": [],
+    "NPFormal.H07Frontend.anchor_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Frontend.assemble": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Frontend.compact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Frontend.compactThree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Frontend.compact_matches_extremes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Frontend.compact_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Frontend.compact_three_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Frontend.compile": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Frontend.degree_three_certificate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Frontend.degree_two_certificate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Frontend.emptyOutput": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Frontend.emptyTarget": [],
+    "NPFormal.H07Frontend.insufficient_degree": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Frontend.is_neighbor": [
+      "propext"
+    ],
+    "NPFormal.H07Frontend.key": [],
+    "NPFormal.H07Frontend.key_order": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.H07Frontend.neighbors": [],
+    "NPFormal.H07Frontend.witness_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianPrefix.complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianPrefix.complete_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianPrefix.complete_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianPrefix.complete_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianPrefix.next_index": [
+      "propext"
+    ],
+    "NPFormal.HamiltonianPrefix.order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianPrefix.order_consecutive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianPrefix.order_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianRing.Backward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianRing.Forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianRing.adjacent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianRing.all_from_zero": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianRing.edges": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianRing.loopless": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianRing.orientation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianRing.position": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianRing.position_at": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianRing.position_val": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianRing.reverse_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianRing.reverse_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianRing.rooted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianRing.rooted_acceptance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianRing.rooted_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianRing.rooted_forward_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianRing.rooted_orientations": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianRing.rooted_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianRing.rotate_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianRing.symmetric": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianRing.walks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianTriple.Member": [],
+    "NPFormal.HamiltonianTriple.avoids": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianTriple.hits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianTriple.outside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.IntersectingArcs.Shape": [],
+    "NPFormal.IntersectingArcs.Shape.arc": [],
+    "NPFormal.IntersectingArcs.System": [],
+    "NPFormal.IntersectingArcs.chain_distinct": [],
+    "NPFormal.IntersectingArcs.classify": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.IntersectingArcs.on_chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.OrbitSelection.between": [
+      "propext"
+    ],
+    "NPFormal.OrbitSelection.choose": [],
+    "NPFormal.OrbitSelection.choose_flip": [
+      "propext"
+    ],
+    "NPFormal.OrbitSelection.choose_here": [
+      "propext"
+    ],
+    "NPFormal.OrbitSelection.choose_marked": [
+      "propext"
+    ],
+    "NPFormal.OrbitSelection.choose_there": [
+      "propext"
+    ],
+    "NPFormal.PairLocalBidirection.PairLocal": [],
+    "NPFormal.PairLocalBidirection.completeAdj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalBidirection.complete_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalBidirection.forced_off_diagonal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalBidirection.pair_local_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalDecision.Correct": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalDecision.CoversPairs": [],
+    "NPFormal.PairLocalDecision.Orients": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalDecision.Single": [],
+    "NPFormal.PairLocalDecision.compiler_is_mask": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalDecision.correct_geometry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalDecision.correct_iff_orients": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalDecision.correct_shapes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalDecision.mask_traversal": [
+      "propext"
+    ],
+    "NPFormal.PairLocalDecision.masked": [],
+    "NPFormal.PairLocalDecision.orients_of_system": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalDecision.system": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalExact.Correct": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalExact.UniqueOrientation": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalExact.canonicalRingUnique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalExact.correct_iff_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalExact.decision_of_exact": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalExact.exactOnSource": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalExact.exactWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalExact.maskedWitnesses": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalExact.unique_of_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalSizes.arc_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalSizes.arcs_as_pairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalSizes.cut": [],
+    "NPFormal.PairLocalSizes.cut_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalSizes.decision_size_covered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalSizes.exact_size_covered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalSizes.masked_arc_list": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalSizes.triangle_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalTriangle.Direction": [],
+    "NPFormal.PairLocalTriangle.correct_iff_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalTriangle.decision": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalTriangle.decision_triangle_dominates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalTriangle.exact_orders": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalTriangle.no_exact_large": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalTriangle.permission": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalTriangle.permission_covers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalTriangle.permission_false": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalTriangle.shape_in_triangle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalTriangle.single_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairLocalTriangle.system": [
+      "propext"
+    ],
+    "NPFormal.PairLocalTriangle.unique_small": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SupportedArcs.Adj": [],
+    "NPFormal.SupportedArcs.Subgraph": [],
+    "NPFormal.SupportedArcs.factor_two_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SupportedArcs.h04d_arc_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SupportedArcs.h04d_strict_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SupportedArcs.includeCycle": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SupportedArcs.include_injective": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SupportedArcs.retained_arc_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SupportedArcs.same_count_forces_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SupportedArcs.support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SupportedArcs.supportCodec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SupportedArcs.support_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SupportedArcs.support_iff_same_cycles": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SupportedArcs.support_loopless": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SupportedArcs.support_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SupportedArcs.support_subgraph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SupportedArcs.support_symmetric": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SupportedArcs.traverses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SupportedArcs.traverses_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "bounded_pair_local_census": [
+    [
+      3,
+      27,
+      15,
+      14,
+      1,
+      3,
+      3,
+      6
+    ],
+    [
+      4,
+      729,
+      45,
+      32,
+      1,
+      9,
+      9,
+      12
+    ],
+    [
+      5,
+      59049,
+      101,
+      20,
+      1,
+      17,
+      17,
+      20
+    ],
+    [
+      6,
+      14348907,
+      191,
+      0,
+      1,
+      27,
+      null,
+      30
+    ]
+  ],
+  "memory": {
+    "hard_bytes": 1140000000,
+    "kind": "Windows Job Object commit limit"
+  },
+  "peak_job_commit_bytes": 920002560,
+  "replay": {
+    "candidate_prunings": 15750,
+    "count_preserving_prunings": 4707,
+    "degree_three_compact": 28,
+    "degree_three_nonzero_anchor": 10,
+    "degree_three_pair_masks": 1792,
+    "degree_three_positive": 27,
+    "degree_three_round_trips": 141,
+    "factor_two_positive": 229,
+    "low_degree_compact": 266,
+    "low_degree_dense_deferred": 1,
+    "low_degree_empty": 836,
+    "low_degree_incident_candidates": 5600,
+    "low_degree_nonzero_anchor": 132,
+    "low_degree_positive": 230,
+    "low_degree_reversed_choices": 161,
+    "low_degree_round_trips": 404,
+    "positive_support_savings": 156,
+    "single_pair_graphs": 35,
+    "single_pair_target_masks": 13952,
+    "small_empty_targets": 4,
+    "source_graphs": 1100,
+    "strictly_smaller_support": 1020,
+    "tagged_round_trips": 794,
+    "triangle_exact_graphs": 1096,
+    "triangle_exact_round_trips": 397,
+    "triangle_order_six_control": 1,
+    "triangle_reversed_choices": 164
+  },
+  "sha256": {
+    "counting_contracts.py": "59c3b823726204d9940c31fcf8c2e08ad3a5b214d7e80a140a831e072329d7d3",
+    "formal/NPFormal/BidirectedHamiltonian.lean": "0dc3759ed9e1e74bd4e94a3f993a0a60113cb9b89bea6030ff7717e0d0c5a207",
+    "formal/NPFormal/BooleanGadgets.lean": "b7e7cb4ae333bc9551a4047ee05813d3c84ddeac90b6c70022856fe044d6b3ed",
+    "formal/NPFormal/CanonicalColumns.lean": "6a4da5bc5894ada585b86466e944f455240a10eb5a1dc3aa58e3e769efba28c1",
+    "formal/NPFormal/ClauseCosts.lean": "49b60bb5d4d000a6fcb7d5cea1ac30b938bed3eaef3859241f765b3a97ab2cba",
+    "formal/NPFormal/CompilerBounds.lean": "4bb6d71478996ae05abbfd188f165a7834bfa2fc13f9a92668d98d6ca531fdc9",
+    "formal/NPFormal/Composition.lean": "243136ecd298e0c0a09669d48d2665d46d1bd9f1dcf2ff75af97dd84f015e97c",
+    "formal/NPFormal/CountContracts.lean": "5ea9824974fe2dbc7e014390081e21f4b48b7168b2e757c95188e70ac67535d6",
+    "formal/NPFormal/Counting.lean": "e6cf73b918175940af34e58b27a3b0bdc13114fc75b3f669cc9a97f27c990cac",
+    "formal/NPFormal/CyclicPositions.lean": "b8ee4f9fa67518197885893ed74dbc2fa90c295d5f08d191ff2d1e68e8754e1d",
+    "formal/NPFormal/Emitted.lean": "553c6483d5444e09694ea4742054724eed9a6b30622e664066da0f1d2ab62bd2",
+    "formal/NPFormal/EncodingBounds.lean": "c625ab9c8303baa84ada4bb038b0c5a62c321defc451ca59c2403c45f7a633a6",
+    "formal/NPFormal/FiniteCNF.lean": "a8141a725567723d07a8c292ec4974482f12cb99c254ce3018824b230ae47574",
+    "formal/NPFormal/FiniteGraphCounts.lean": "4b87803afa35fd957d2148d521f471e423dfffb433c17055664b48d98fff1c04",
+    "formal/NPFormal/FiniteModels.lean": "4f7e0720b4d0efb87ad5fdf77888314eb8f24a19603d1dfd3eab552ac1e51d0b",
+    "formal/NPFormal/FinitePairCounts.lean": "fe90f6911a730559fb5b20599932872d2e02ee040d622258766264a36ab0fbaa",
+    "formal/NPFormal/FlatCompiler.lean": "0c6627b36f5fe9462e42b8dd7fd980b1e048497c044078517201036dcfbe656b",
+    "formal/NPFormal/GadgetSubstitution.lean": "131056bc03e3ba312893ecdf85528cea777d395f81eaf1b87f6a943f9e55c223",
+    "formal/NPFormal/HamiltonianBounds.lean": "6a1da89d73e95cd95aefede8a19cea512c05345eaa053396e13f000154ba5e34",
+    "formal/NPFormal/HamiltonianEncoding.lean": "505192790a32da4d89c424cf2ce231f726b10111af033aaffda9c085d1c8edf9",
+    "formal/NPFormal/HamiltonianMatrix.lean": "186211bab0ecf52124a87d83419bcbf3111ab321999e7a3979c15a4f243b2f7a",
+    "formal/NPFormal/InvolutionNormalization.lean": "2a8139d3eed9a3007bd10d4cb710c97eeaccd5d0acf692f974a8cba3e992a1ad",
+    "formal/NPFormal/PalomarBridge.lean": "81406d3122e96aa1ea2ea6f554988c66d0d2f933b0da58b0a280cd546e338be9",
+    "formal/NPFormal/PermutationMatrix.lean": "9ce61bfb6c3124b49dfcc3f38a181d04a10f2dfc8f26dad1a2843c5e8864bf46",
+    "formal/NPFormal/Prefix.lean": "9e525019a416252e4a9e8f9f2d03d5598140d644d2dd0c3bc8cbb6f88696de49",
+    "formal/NPFormal/PrivateBlocks.lean": "370f853bb0cc3b16ddced97fa449ab40b6b975b0ef524d083d41a33e3ad84ecc",
+    "formal/NPFormal/PrivateLayout.lean": "e6ba44524ef6dccf69167a1520b9e5cf5ad5981614a15d20c1bb24386d652157",
+    "formal/NPFormal/Sat3.lean": "b01b78be40745d96184e2fec7b73396359ccf1d615fe3cf95fa4110c3430cea9",
+    "formal/NPFormal/SymmetricGraphs.lean": "60876b1efe9935f0e293a68efb19d62c294d85b7fab74a81281f2bfdbf347a74",
+    "formal/NPFormal/TraversalNeighbors.lean": "5c28253b071a4df949b4f7d9ed2554f0581a608d2f879de305ab52cd2a612dd2",
+    "formal/NPFormal/TraversalSymmetry.lean": "4258bdcd3b93a3f1c548c7ac62d5c1e39c644934fdfdd860d6f962776b98ce36",
+    "formal/NPFormal/Witness.lean": "fdc6283432d55a391e29dbdf5499eecfac57ae3695959599f51f288a5e0e9fbe",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "formal/vendor/palomar/Complexity/SAT.lean": "56edf8fccc9aa9186b8f9ac1f5cec071e05be0c5999d22a1352d41e0851f890c",
+    "formulas.py": "4aded3b267596655f74346639d6bfa966f53a0406ff6c5f7194760673386cbf8",
+    "graphs.py": "a7f7c58d90fc79f593c0b955821f1b6ecdccfcf3901dc57b4d1b9755ff6bccf6",
+    "hamiltonian.py": "7719cecc9771ae05d729bfffb1b9660c4decb544e82f5215417791995e14e2de",
+    "optimality/memory.py": "7b6e2379566e9dce19063bbb9a7e48e5203dd50707c1c573b333cf5033fb09de",
+    "reductions.json": "f37b718d0f0f2cbdc6b355737bd53ec98f5bb9c87fa05dc777817ae3c2fb6aeb",
+    "reductions.py": "ebaf184eaaa8930e160989c1369acab943d795a73f9e853a6d3c358c539f96e4",
+    "registry.py": "b393592ea81ecab4a8f72a706522a9d1f628d4558ce2bcc3ee8a528f6a784710",
+    "research/graph_deletion/lean_replay.py": "0229cab919cf7ac063e0d491e68bb9910a4da52420f58675555cf703394b405f",
+    "research/graph_deletion/verify_fan.py": "548c42a725ad19dcd2151c16687d832dc9ed7b0a7816f6154a615a3ca1927d1e",
+    "research/hamiltonian_edge_support/AnchorArcMask.lean": "693c36e04a6f269ce395eeab0ddd406fd726a27aadb81eb52f938bddc3d3325d",
+    "research/hamiltonian_edge_support/AnchorPairContracts.lean": "1c59b58e2aa58d2904ce39d50f479a123fc798602134a8b489ff3fdbb83ec31d",
+    "research/hamiltonian_edge_support/AnchorPairCounts.lean": "3635ac3421e156a23149983e82665a705d19605b846a86570249871f1964e598",
+    "research/hamiltonian_edge_support/AnchorPairProbes.lean": "831d48f0d2dba463f23c4ff5a061170552622ae82d066d14fd8f67afa9ba5a94",
+    "research/hamiltonian_edge_support/AnchorPairSizes.lean": "41385feb128bc439bc202a5c0c565705f7698df0c17f4b25562ff65ac57feaba",
+    "research/hamiltonian_edge_support/DegreeThreeHamiltonian.lean": "52c5cf8e57a44e9a0e32a342389b8b19f86607d1e053d7be39fe418acf208e95",
+    "research/hamiltonian_edge_support/DegreeTwoHamiltonian.lean": "ae3c7f12618f7af34f8f9e1dc556bae927cafbc223ef657e4ce91a5041b56c3d",
+    "research/hamiltonian_edge_support/DegreeTwoMinimum.lean": "7062819fe61085e68dd0499404efbe41cc2724acb0451aa5c5015ba22a424aec",
+    "research/hamiltonian_edge_support/FiniteCardinality.lean": "f17490195c75fb740c0ee239deccc423d3d1377ec4b2990886b312b2540c8e62",
+    "research/hamiltonian_edge_support/H07Frontend.lean": "ef7c60d3a193b57bc588d25d934adc2984a6f21026e1f0f25c31fd53fc09a0df",
+    "research/hamiltonian_edge_support/HamiltonianPrefix.lean": "92b6e72601c95dc5094610c6ae648e52e4fe212103acbd0e7aa2300ce0ac149a",
+    "research/hamiltonian_edge_support/HamiltonianRing.lean": "dbbcd8756bbba4729c28c1168543eb6bc0ab340027d7c9938063469bf89ee1ef",
+    "research/hamiltonian_edge_support/HamiltonianTriple.lean": "f4a3f7c6ea9f64eed9b9d6d0949e7315982e7e2b46ac27625a59fd772659ad12",
+    "research/hamiltonian_edge_support/IntersectingArcs.lean": "a3d796d4c8371c81dca2a19268af880a5bbce069ab4dce35055bbe0a84cf2631",
+    "research/hamiltonian_edge_support/OrbitSelection.lean": "6114dd6a5855e2fa55ce205a59f3245c668cbbf0a546941cc7f9e419525ddbfe",
+    "research/hamiltonian_edge_support/PairLocalBidirection.lean": "b3dfcb1af6dfcf7b87e215e401dee31e9f2e4c5ba72978b44b89649e6ff19723",
+    "research/hamiltonian_edge_support/PairLocalDecision.lean": "4af88c2da7d06ffbaa930e00bc555650876c63a0ae0849fa729b3b0c3fd345d5",
+    "research/hamiltonian_edge_support/PairLocalExact.lean": "d946cf980d3e0e43726e0693b6ce1cd070a2166079a1e80e8536791d83cb714a",
+    "research/hamiltonian_edge_support/PairLocalSizes.lean": "b29a0f734a5461c2b92f34de5724a3c091a1bedbef3135ac8b233bef23db9bca",
+    "research/hamiltonian_edge_support/PairLocalTriangle.lean": "07a97d7b266b0d4394b2e833c2d1dd19fce9ad0e8462027197b2f28cd9cf1406",
+    "research/hamiltonian_edge_support/SupportFixtures.lean": "8e087625be208118ddf15b7083069fe2c705a4bd6b6706dbf0ea72e8d04dd46b",
+    "research/hamiltonian_edge_support/SupportedArcs.lean": "5a264a9fc83dd484ec0344313b0411549d4ed37d5d49d27f95ff9b9dd977cb25",
+    "research/hamiltonian_edge_support/classify_pair_local.py": "dd1d1b5ac602a682b87e272dd206b50b6f79c61367578402b21d42e9da130057",
+    "research/hamiltonian_edge_support/verify.py": "9507cbfdafbc49189ddbfe4eeec46d0fa9e98784b848542be4a7c438ec582fa2"
+  },
+  "successful": true,
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

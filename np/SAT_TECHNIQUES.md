@@ -6,6 +6,8 @@ See [LOCAL_SOURCES.md](LOCAL_SOURCES.md) for verified files and page conventions
 
 [JSON](sat_techniques.json) · [CSV](sat_techniques.csv)
 
+The [decision solver coverage table](COMPETITIVE_SAT.md#technique-coverage) tracks the techniques available through CaDiCaL and the repo's arithmetic pass.
+
 ## Counting-effect key
 
 - **E**: same full model set when implemented under its stated entailment preconditions.

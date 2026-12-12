@@ -47,7 +47,7 @@ canonical cycle. At the minimum directed dimensions a digon has one
 canonical witness. At the minimum undirected dimensions a triangle has
 one. Strict expansion would require a larger target in these cases.
 
-The production replay checks 5,266 source graphs and both witness inverses.
+The universal reference replay checks 5,266 source graphs and both witness inverses.
 The independent mask replay checks 4,236 graph-and-mask profiles and
 includes 744 positive strict decreases. It tests every mask through three
 source vertices and confirms that only the full masks preserve decision
@@ -63,8 +63,8 @@ receipt. [Implementation](../rubin.py) · [Tests](../tests/test_rubin.py) ·
 
 For an input-dependent start mask \(S\) and end mask \(E\), Lean counts
 the directed arcs as \(m+|S|+|E|\). With a common undirected neighbor mask,
-the count is \(m+|S|\). The endpoint-sensitive candidate preserves every
-path and has the same vertex count as the registered construction.
+the count is \(m+|S|\). The registered endpoint-sensitive construction preserves every
+path and has the same vertex count as the universal reference.
 It never adds more edges. Its tiny targets are the same digon and triangle.
 
 On a positive directed source where both endpoint tests detect a vertex,
@@ -75,4 +75,4 @@ minimum. These claims compare one-root masks on that source graph.
 Replay matches all 90 graph profiles in each layout and finds smaller
 targets in 57 profiles, including 37 with a source path.
 [Selected sizes and dominance](../formal/NPFormal/Hamiltonian/PathCycleSelector.lean) ·
-[Python candidate](path_masks.py).
+[Registered constructor](../rubin.py).

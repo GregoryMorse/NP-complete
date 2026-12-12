@@ -3,6 +3,7 @@
 from np.classic import signed_bits
 from np.families.models import SubsetSum, width
 from np.formulas import _graph
+from np.set_sizes import minimal_coverage_profile
 
 FUNCTIONS = (
     "domain_to_cnf",
@@ -156,14 +157,25 @@ def predict(entry, p):
         n = p.graph.nvertices
         e = len(p.graph.edges)
         d = max(map(len, p.graph.adjacency), default=-1) + 1
+        if op.get("compact"):
+            profile = minimal_coverage_profile(
+                ((vertex,) + adjacent for vertex,adjacent in enumerate(p.graph.adjacency)), n
+            )
+            universe = profile["obligations"]
+            incidences = profile["incidences"]
+            row_max = profile["max_frequency"]
+            frequency_max = profile["max_support"]
+            empty = profile["unused_coordinates"]
+        else:
+            universe,incidences,row_max,frequency_max,empty = n,n+2*e,d,d,0
         return dict(
-            u=n,
+            u=universe,
             t=n,
-            I=n + 2 * e,
-            s_max=d,
-            f_max=d,
-            n_empty=0,
-            element_id_bits=max(1, (n - 1).bit_length()),
+            I=incidences,
+            s_max=row_max,
+            f_max=frequency_max,
+            n_empty=empty,
+            element_id_bits=max(1, (universe - 1).bit_length()),
             set_id_bits=max(1, (n - 1).bit_length()),
             indexed_sets=True,
             k=p.threshold,
@@ -221,7 +233,7 @@ def predict(entry, p):
             return (
                 path_vector(2, 0, False)
                 if n < 2
-                else path_vector(3 * n + 2, 2 * n + e + 1, False)
+                else path_vector(3 * n + 1, 2 * n + e, False)
             )
         nout = 2 if n < 2 else n + 1
         eout = 0 if n < 2 else e
@@ -231,16 +243,16 @@ def predict(entry, p):
             else path_vector(nout, eout, True)
         )
     if fn == "st_path_to_cycle":
-        n = p.graph.nvertices
-        return (
-            _graph(0, 0, True)
-            if n > 1 and p.start == p.end
-            else _graph(
-                n + 1,
-                sum(a != p.end and b != p.start for a, b in p.graph.edges) + 2,
-                True,
-            )
-        )
+        graph = p.graph
+        n = graph.nvertices
+        start, finish = p.start, p.end
+        if n > 1 and start == finish:
+            return _graph(0, 0, True)
+        outgoing = sum(u == finish for u, _ in graph.edges)
+        incoming = sum(v == start for _, v in graph.edges)
+        overlap = (finish, start) in graph.edges
+        direct = n > 2 and (start, finish) in graph.edges
+        return _graph(n + 1, len(graph.edges) - outgoing - incoming + overlap - direct + 2, True)
     if fn == "sat_to_coloring":
         if any(not c for c in p.clauses):
             n, e = 4, 6
@@ -300,7 +312,7 @@ def predict(entry, p):
 DEFINITIONS = {
     "undirected_to_directed_counted": {
         "map": "v<3: empty false graph; otherwise v_out=v, a_out=2e; two orientations per unoriented tour",
-        "preferred_scenario": "minimum degree>=3: compare against H07; degree2 H07 is smaller and exact, degree<2 H07 is the smaller false instance",
+        "preferred_scenario": "minimum degree>=4: compare against H07. The exact H07 target is smaller at degrees two and three and uses the empty graph below degree two",
     },
     "domain_to_cnf": {
         "recipe": "verifier25.plan is a straight-line source-dependent Boolean circuit; no solution search or target construction in the arithmetic evaluator",
@@ -388,8 +400,8 @@ DEFINITIONS = {
         "case": "s=t and v>1: empty false graph; otherwise v+1 vertices, a-filtered+2 arcs; mandatory t-new-s return"
     },
     "directed_cycle_to_undirected_path": {
-        "case": "v<2: two isolated vertices; otherwise v_out=3v+2,e_out=2v+a+1",
-        "map": "in-mid-out paths, remove mandatory edge(0,1), append a leaf at each exposed endpoint",
+        "case": "v<2: two isolated vertices; otherwise v_out=3v+1,e_out=2v+a",
+        "map": "in-mid-out paths, cut mandatory edge(0,1), attach a leaf at 0; port 1 already has degree one",
     },
     "sat_to_coloring": {
         "G": "sum max(width-1,0)",
@@ -536,12 +548,24 @@ def fields_for(target):
 def spec(entry):
     target = entry["target"]
     fields = fields_for(target)
+    definitions = DEFINITIONS[entry["function"]]
+    if entry["function"] == "dominating_to_cover" and entry.get("options", {}).get("compact"):
+        definitions = {
+            "F": "distinct inclusion-minimal closed neighborhoods",
+            "u": "|F|",
+            "t": "n_v_s",
+            "I": "sum_{A in F} |A|",
+            "s_max": "maximum number of supports in F containing a given source vertex, default 0",
+            "f_max": "maximum support size in F, default 0",
+            "n_empty": "number of source vertices in no support in F",
+            "map": "ordered retained obligations, original indexed membership coordinates and threshold",
+        }
     return dict(
         id=entry["id"],
         source=entry["source"],
         target=target,
         counting=entry["counting"],
-        definitions=DEFINITIONS[entry["function"]],
+        definitions=definitions,
         cases=[
             dict(
                 condition="all valid source instances",

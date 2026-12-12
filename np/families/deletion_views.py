@@ -67,6 +67,36 @@ def bidirected(p):
     )
 
 
+def _matches_shape(graph, vertices, edges):
+    """Check the labeled emitter's full vertex and edge inventory."""
+    if len(vertices) != graph.nvertices or set(vertices) != set(range(graph.nvertices)):
+        return False
+    emitted = {(a, b) if graph.directed or a < b else (b, a) for a, b in edges}
+    return len(emitted) == len(edges) and emitted == set(graph.edges)
+
+
+def _checked_clique_blocks(conflicts, partition):
+    """Validate the heuristic partition before using its cover lower bound."""
+    full = (1 << len(conflicts)) - 1
+    seen = 0
+    blocks = [0] * len(conflicts)
+    for block in partition:
+        if block <= 0 or block & ~full or block & seen:
+            return None
+        for vertex in independent_sets.indices(block):
+            if block & ~(conflicts[vertex] | (1 << vertex)):
+                return None
+            blocks[vertex] = block
+        seen |= block
+    return blocks if seen == full else None
+
+
+def checked_clique_partition(conflicts):
+    partition = independent_sets.clique_partition(conflicts, (1 << len(conflicts)) - 1)
+    blocks = _checked_clique_blocks(conflicts, partition)
+    return None if blocks is None else (partition, blocks)
+
+
 def _protected_cover(p, original, bundles):
     width = min(bundles.values())
     if width == 0:
@@ -76,17 +106,16 @@ def _protected_cover(p, original, bundles):
         return view
     n = len(original)
     conflicts = view.conflicts
-    partition = independent_sets.clique_partition(conflicts, (1 << n) - 1)
+    checked = checked_clique_partition(conflicts)
+    if checked is None:
+        return None
+    partition, blocks = checked
     lower = n - len(partition)
     if lower < p.threshold:
         return None
     if lower > p.threshold or width >= 2:
         return view
 
-    blocks = [0] * n
-    for block in partition:
-        for vertex in independent_sets.indices(block):
-            blocks[vertex] = block
     # In the equality case every clique keeps one or two vertices and
     # all cross-clique edges are covered. Check every weak internal pair.
     for (a, b), copies in bundles.items():
@@ -122,19 +151,27 @@ def fan(p):
         return None
     indices = {v: i for i, v in enumerate(original)}
     base = tuple((a, b) for a, b in p.graph.edges if a in indices and b in indices)
-    counts = {edge: 0 for edge in base}
+    satellites = {edge: [] for edge in base}
     for v, row in enumerate(adj):
         if v in indices:
             continue
         if len(row) != 2 or any(a not in indices for a in row):
             return None
         edge = tuple(sorted(row))
-        if edge not in counts:
+        if edge not in satellites:
             return None
-        counts[edge] += 1
-    if not counts:
+        satellites[edge].append(v)
+    if not satellites:
         return None
-    bundles = {(indices[a], indices[b]): counts[a, b] for a, b in base}
+    vertices = list(original)
+    emitted = list(base)
+    for (a, b), group in satellites.items():
+        vertices.extend(group)
+        for v in group:
+            emitted.extend(((a, v), (b, v)))
+    if not _matches_shape(p.graph, vertices, emitted):
+        return None
+    bundles = {(indices[a], indices[b]): len(satellites[a, b]) for a, b in base}
     return _protected_cover(p, original, bundles)
 
 
@@ -181,6 +218,8 @@ def ports(p):
     pairs.sort()
     ins = {a: i for i, (a, b) in enumerate(pairs)}
     outs = {b: i for i, (a, b) in enumerate(pairs)}
+    vertices = [v for pair in pairs for v in pair]
+    emitted = list(pairs)
     counts = {}
     for v in range(n):
         if v in used:
@@ -192,6 +231,8 @@ def ports(p):
             return None
         key = (outs[a], ins[b])
         counts[key] = counts.get(key, 0) + 1
+        vertices.append(v)
+        emitted.extend(((a, v), (v, b)))
     for i, (_, b) in enumerate(pairs):
         for other in outgoing[b]:
             if other not in used:
@@ -201,7 +242,10 @@ def ports(p):
                 return None
             key = (i, j)
             counts[key] = counts.get(key, 0) + 1
+            emitted.append((b, other))
     if not counts or any((b, a) not in counts for a, b in counts):
+        return None
+    if not _matches_shape(p.graph, vertices, emitted):
         return None
     bundles = {(a, b): min(counts[a, b], counts[b, a]) for a, b in sorted(counts) if a < b}
     return _protected_cover(p, tuple(lookup[pair] for pair in pairs), bundles)

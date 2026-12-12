@@ -1,7 +1,7 @@
 """Indexed set cover / hitting set with full bounded-subset witnesses."""
 from dataclasses import dataclass
 from functools import lru_cache
-from itertools import combinations,product
+from itertools import combinations,groupby,product
 from math import comb
 
 from .classic import ExactCover,VertexSubset,_bits,_ilp,signed_bits,_reduction
@@ -49,6 +49,30 @@ def obligations(p):
     return tuple(sum(1<<i for i in r) for r in p.sets)
 
 
+def minimal_obligations(supports):
+    """Keep distinct inclusion-minimal supports in source obligation order."""
+    distinct = dict.fromkeys(map(frozenset, supports))
+    minimal = []
+    for _, level in groupby(sorted(distinct, key=len), key=len):
+        survivors = [row for row in level if not any(smaller.issubset(row) for smaller in minimal)]
+        minimal.extend(survivors)
+    retained = set(minimal)
+    return tuple(row for row in distinct if row in retained)
+
+
+def _coverage_supports(p):
+    if p.kind == 'hitting-set':
+        return p.sets
+    columns = {}
+    for coordinate, row in enumerate(p.sets):
+        for element in row:
+            columns.setdefault(element, []).append(coordinate)
+    if len(columns) < p.universe:
+        # An absent element is an empty obligation. It subsumes every other one.
+        return ((),)
+    return tuple(columns[element] for element in sorted(columns))
+
+
 def models(p):
     n=p.parameters['witness_bits'];rows=obligations(p)
     def visit(available,uncovered,budget,selected):
@@ -93,12 +117,37 @@ def set_duality(p):
     return _reduction('set_duality',p,target,p.kind,kind,tuple,tuple)
 
 
-def set_to_ilp(p):
-    n=p.parameters['witness_bits'];rows=obligations(p)
-    matrix=[tuple(-int(bool(mask & (1<<i))) for i in range(n)) for mask in rows]
-    matrix.append((1,)*n)
-    target=_ilp(n,matrix,(-1,)*len(rows)+(p.threshold,))
-    return _reduction('set_to_ilp',p,target,p.kind,'binary-ilp',tuple,tuple)
+def set_to_ilp(p, *, compact=False):
+    n = len(p.sets) if p.kind == 'set-cover' else p.universe
+    encode = decode = tuple
+    if compact:
+        required = p.universe if p.kind == 'set-cover' else len(p.sets)
+        if p.threshold < 0 or (p.threshold == 0 and required):
+            target = _ilp(0, ((),), (-1,))
+        elif p.threshold == 0:
+            target = _ilp(0, (), ())
+            def encode(_):
+                return ()
+            def decode(_):
+                return (False,)*n
+        else:
+            supports = _coverage_supports(p)
+            if not all(supports):
+                target = _ilp(0, ((),), (-1,))
+            else:
+                supports = minimal_obligations(supports)
+                matrix = [tuple(-int(i in support) for i in range(n)) for support in supports]
+                rhs = (-1,)*len(matrix)
+                if p.threshold < n:
+                    matrix.append((1,)*n)
+                    rhs += (p.threshold,)
+                target = _ilp(n, matrix, rhs)
+    else:
+        matrix = [tuple(-int(bool(mask & (1<<i))) for i in range(n)) for mask in obligations(p)]
+        rhs = (-1,)*len(matrix) + (p.threshold,)
+        matrix.append((1,)*n)
+        target = _ilp(n, matrix, rhs)
+    return _reduction('set_to_ilp',p,target,p.kind,'binary-ilp',encode,decode,compact=compact)
 
 
 def vertex_cover_to_set(p,*,target_id):

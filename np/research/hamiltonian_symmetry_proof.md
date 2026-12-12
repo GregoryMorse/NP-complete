@@ -47,7 +47,19 @@ Compared with canonical H01 on the same source, omitting a directed root saves o
 
 [BidirectedHamiltonian](../formal/NPFormal/BidirectedHamiltonian.lean) proves H04D's ordinary cycle/tag bijection and division by two. For n>=3 the target keeps n vertices and replaces m edges by 2m arcs. Every canonical undirected source cycle has exactly two rooted directed orientations. For n<3 the target is the empty directed graph, excluding the spurious two-cycle obtained by blindly bidirecting a single edge. The declared factor is two throughout, including zero-count branches.
 
-`vertex_optimum` attains the lower bound n in the class with an explicit injective retention map for all source vertices. This is vertex-coordinate optimality only. It supplies no edge-coordinate bound, no impossibility of an n-vertex exact construction, and no lower bound on unrestricted recodings or algorithms. The exact H07 alternative remains separate.
+The vertex bound is attained in the class with explicit injective source-vertex retention.
+
+### Minimum arc support for strict same-label recovery
+
+Fix the source labels and allow a candidate to delete arcs from the bidirected graph. Let $m_H$ count the source edges used by at least one Hamiltonian cycle. Every rooted candidate cycle is already a rooted cycle in the bidirected graph, whose count is twice the original count. For a positive source, strict integer recovery therefore forces divisor two. Equality of the finite counts forces equality of the rooted cycle inventories, so every retained candidate needs both directions of all $m_H$ usable edges.
+
+The union of those arcs has exactly the original directed cycles. The identity on vertex orders is a witness bijection in both directions. This attains $2m_H$ arcs from a complete cycle inventory. Extracting the support can take exponential time. In the four-cycle with one diagonal, the support has eight arcs and the full bidirected graph has ten. Both have two rooted directed witnesses for the one canonical undirected witness.
+
+In the more restrictive pair-local class, the output at an ordered pair depends only on the source adjacency bit at that pair. Each ordered pair of distinct vertices lies on a rooted Hamiltonian cycle of the complete graph, by placing the pair consecutively in a permutation and rotating it to the root. Count correctness on the complete graph then forces the local rule to keep every arc whenever its source bit is true. This gives the attained $(n,2m)$ vector for source-faithful, same-label pair-local maps. [Arc support](hamiltonian_edge_support/SupportedArcs.lean) / [Pair-local minimum](hamiltonian_edge_support/PairLocalBidirection.lean)
+
+The audit checked 26 Lean declarations and all 1,100 simple undirected graphs through order five against the registered H04D map. It tested all 15,750 arc subsets at orders three and four, with 4,707 count-preserving cases, and checked 794 tagged witness round trips. Among the positive source graphs, 156 admit a smaller arc support. [Focused audit](../results/hamiltonian-arc-support-lean.json) / [Replay](hamiltonian_edge_support/verify.py)
+
+The [decision and exact proofs](hamiltonian_edge_support/PAIR_LOCAL_CONTRACTS.md) use the same pair-local comparison class. Lean verifies the mask representation, both count contracts, the exact cutoff at order six and the minimum arc vector over the triangle menu. The Python census covers all candidate orientation masks through six vertices.
 
 ## Validation and boundaries
 

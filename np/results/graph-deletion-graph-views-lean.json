@@ -149,84 +149,6 @@
       "Quot.sound",
       "propext"
     ],
-    "NPFormal.DeletionFanParser.neighbors": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "NPFormal.DeletionFanParser.coreVertex": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "NPFormal.DeletionFanParser.coreLabels": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "NPFormal.DeletionFanParser.base": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "NPFormal.DeletionFanParser.group": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "NPFormal.DeletionFanParser.proposedFan": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "NPFormal.DeletionFanParser.names": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "NPFormal.DeletionFanParser.checked": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "NPFormal.DeletionFanParser.certificates": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "NPFormal.DeletionFanParser.accepted_iff": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "NPFormal.DeletionFanParser.witnesses": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "NPFormal.DeletionBidirectedView.Walk": [],
-    "NPFormal.DeletionBidirectedView.Acyclic": [],
-    "NPFormal.DeletionBidirectedView.base": [],
-    "NPFormal.DeletionBidirectedView.checked": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "NPFormal.DeletionBidirectedView.checked_iff": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "NPFormal.DeletionBidirectedView.acyclic_iff": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "NPFormal.DeletionBidirectedView.witnesses": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
     "NPFormal.DeletionAsymmetricPorts.Layout": [],
     "NPFormal.DeletionAsymmetricPorts.width": [],
     "NPFormal.DeletionAsymmetricPorts.costs": [],
@@ -393,6 +315,114 @@
       "propext"
     ],
     "NPFormal.DeletionPortRaw.tightWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionProductionViews.fanCheck": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionProductionViews.fanCertificates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionProductionViews.fanAccepts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionProductionViews.portCheck": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionProductionViews.portCertificates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionProductionViews.portWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanParser.neighbors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanParser.coreVertex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanParser.coreLabels": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanParser.base": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanParser.group": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanParser.proposedFan": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanParser.names": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanParser.checked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanParser.certificates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanParser.accepted_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionFanParser.witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBidirectedView.Walk": [],
+    "NPFormal.DeletionBidirectedView.Acyclic": [],
+    "NPFormal.DeletionBidirectedView.base": [],
+    "NPFormal.DeletionBidirectedView.checked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBidirectedView.checked_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBidirectedView.acyclic_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionBidirectedView.witnesses": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -697,35 +727,69 @@
   },
   "sha256": {
     "research/graph_deletion/TightCoverBudget.lean": "97cb8fa54071219a510af7a9a056a18400cae43dcb5cbec907f883f4526805ba",
+    "formal/NPFormal/Witness.lean": "fdc6283432d55a391e29dbdf5499eecfac57ae3695959599f51f288a5e0e9fbe",
+    "formal/NPFormal/Counting.lean": "e6cf73b918175940af34e58b27a3b0bdc13114fc75b3f669cc9a97f27c990cac",
+    "formal/NPFormal/CountContracts.lean": "5ea9824974fe2dbc7e014390081e21f4b48b7168b2e757c95188e70ac67535d6",
+    "formal/NPFormal/Composition.lean": "243136ecd298e0c0a09669d48d2665d46d1bd9f1dcf2ff75af97dd84f015e97c",
+    "formal/NPFormal/BooleanGadgets.lean": "b7e7cb4ae333bc9551a4047ee05813d3c84ddeac90b6c70022856fe044d6b3ed",
+    "formal/NPFormal/GadgetSubstitution.lean": "131056bc03e3ba312893ecdf85528cea777d395f81eaf1b87f6a943f9e55c223",
+    "formal/NPFormal/PermutationMatrix.lean": "9ce61bfb6c3124b49dfcc3f38a181d04a10f2dfc8f26dad1a2843c5e8864bf46",
+    "formal/NPFormal/HamiltonianMatrix.lean": "186211bab0ecf52124a87d83419bcbf3111ab321999e7a3979c15a4f243b2f7a",
+    "formal/NPFormal/Prefix.lean": "9e525019a416252e4a9e8f9f2d03d5598140d644d2dd0c3bc8cbb6f88696de49",
+    "formal/NPFormal/Sat3.lean": "b01b78be40745d96184e2fec7b73396359ccf1d615fe3cf95fa4110c3430cea9",
+    "formal/vendor/palomar/Complexity/SAT.lean": "56edf8fccc9aa9186b8f9ac1f5cec071e05be0c5999d22a1352d41e0851f890c",
+    "formal/NPFormal/PalomarBridge.lean": "81406d3122e96aa1ea2ea6f554988c66d0d2f933b0da58b0a280cd546e338be9",
+    "formal/NPFormal/Emitted.lean": "553c6483d5444e09694ea4742054724eed9a6b30622e664066da0f1d2ab62bd2",
+    "formal/NPFormal/FlatCompiler.lean": "0c6627b36f5fe9462e42b8dd7fd980b1e048497c044078517201036dcfbe656b",
+    "formal/NPFormal/CompilerBounds.lean": "4bb6d71478996ae05abbfd188f165a7834bfa2fc13f9a92668d98d6ca531fdc9",
+    "formal/NPFormal/CanonicalColumns.lean": "6a4da5bc5894ada585b86466e944f455240a10eb5a1dc3aa58e3e769efba28c1",
+    "formal/NPFormal/EncodingBounds.lean": "c625ab9c8303baa84ada4bb038b0c5a62c321defc451ca59c2403c45f7a633a6",
+    "formal/NPFormal/FiniteModels.lean": "4f7e0720b4d0efb87ad5fdf77888314eb8f24a19603d1dfd3eab552ac1e51d0b",
+    "formal/NPFormal/FiniteCNF.lean": "a8141a725567723d07a8c292ec4974482f12cb99c254ce3018824b230ae47574",
+    "formal/NPFormal/HamiltonianEncoding.lean": "505192790a32da4d89c424cf2ce231f726b10111af033aaffda9c085d1c8edf9",
+    "formal/NPFormal/SymmetricGraphs.lean": "60876b1efe9935f0e293a68efb19d62c294d85b7fab74a81281f2bfdbf347a74",
+    "formal/NPFormal/PrivateBlocks.lean": "370f853bb0cc3b16ddced97fa449ab40b6b975b0ef524d083d41a33e3ad84ecc",
+    "formal/NPFormal/PrivateLayout.lean": "e6ba44524ef6dccf69167a1520b9e5cf5ad5981614a15d20c1bb24386d652157",
+    "formal/NPFormal/FinitePairCounts.lean": "fe90f6911a730559fb5b20599932872d2e02ee040d622258766264a36ab0fbaa",
+    "formal/NPFormal/ClauseCosts.lean": "49b60bb5d4d000a6fcb7d5cea1ac30b938bed3eaef3859241f765b3a97ab2cba",
+    "formal/NPFormal/HamiltonianBounds.lean": "6a1da89d73e95cd95aefede8a19cea512c05345eaa053396e13f000154ba5e34",
+    "formal/NPFormal/InvolutionNormalization.lean": "2a8139d3eed9a3007bd10d4cb710c97eeaccd5d0acf692f974a8cba3e992a1ad",
+    "formal/NPFormal/FiniteGraphCounts.lean": "4b87803afa35fd957d2148d521f471e423dfffb433c17055664b48d98fff1c04",
+    "formal/NPFormal/CountCubes.lean": "fb7dad305b5896be6c449ca30179e3577a1d22f0f13e5616a1970b85fb8bcb1f",
+    "formal/NPFormal/FiniteRegions.lean": "14c0badb0fa0682cdc338d7cd82fe05771d457bef9be95755cdac13c3de5f525",
+    "formal/NPFormal/GraphComplements.lean": "e1b527af2334d79d09fc2faf8a18d9c3a50cca45797afe538bb650da7825e516",
+    "formal/NPFormal/VertexSubsets.lean": "3966fdf6a8b0d495be678334596fc550cca081b9144c8a7b295a05564d39edb3",
+    "formal/NPFormal/GraphSubset/BlockTransversals.lean": "36e1154f36d4a6219f0aafacdcbf34229008d20be12363d5e548b1a1080196e8",
+    "research/graph_deletion/DeletionCliqueBudget.lean": "e10c7d62ae7cce7d1505d103c69ff16972fdea2ca5b49674ea43cc7788acc1fd",
     "research/graph_deletion/DeletionFan.lean": "a8fe8554cc10b6f89c6c91d249dd49f5b5d0978d3ee7436f08f8cc5263056d99",
     "research/graph_deletion/DeletionPorts.lean": "3d529d270f6fab3d2cad2f312fcbdb79589f1c2b05e71f6e1ed6121e018a72b2",
-    "research/graph_deletion/DeletionCliqueBudget.lean": "e10c7d62ae7cce7d1505d103c69ff16972fdea2ca5b49674ea43cc7788acc1fd",
     "research/graph_deletion/DeletionCliqueAdapters.lean": "a45afe42ba8db754ba17e0b266b6ef03079657cd1405b73386445e4647dfd357",
-    "research/graph_deletion/DeletionArcTag.lean": "cb30ce4579db767a43f8c16e863352f8b775dd22057216c4996c96fb69a83194",
+    "research/graph_deletion/DeletionCoverGuard.lean": "9a3e6b9b903ab86afa0afc38a23699c2c9b5430a6c2ba635eb28d898035c5ec4",
+    "research/graph_deletion/DeletionGraphRelabel.lean": "e7c8db6544f01fec58c419625bbfe555ea847ab197e2f92117967de4b2f047f6",
+    "research/graph_deletion/DeletionFiniteLabels.lean": "3eaeab8d3b2bdae23e26ed0671bfa008444de2449fe4ed67b164b1903a1eea6b",
     "research/graph_deletion/DeletionPortInventory.lean": "dab8209bfbc92b456398f0179eeee01782a9c4ed6b364e140b34460880770489",
     "research/graph_deletion/DeletionPortSwitches.lean": "c35b2c26e0acc841bd362ee08d4fdb1067634827455cb2624a1c144db7793f08",
+    "research/graph_deletion/DeletionArcTag.lean": "cb30ce4579db767a43f8c16e863352f8b775dd22057216c4996c96fb69a83194",
     "research/graph_deletion/DeletionPortProduct.lean": "99fc992929b6a38c4ec8f5a80e454a6fa089639e4c15687449e60965a6f1f80b",
     "research/graph_deletion/DeletionFanInventory.lean": "7d41c89ea3861ed1f8e3bb1dad294fadef9d9f4678315f34ec310a9d503a7b43",
     "research/graph_deletion/DeletionFanCells.lean": "fd5ff700ee0b55da74096fb9afbb1987c71dc166e327cca4366a23b3d8529b2e",
     "research/graph_deletion/DeletionFanCutTransport.lean": "6dc934875c618408b0765a7e8e547137697396e018ddf3ca89ad091b524f9cd6",
-    "research/graph_deletion/DeletionCoverGuard.lean": "9a3e6b9b903ab86afa0afc38a23699c2c9b5430a6c2ba635eb28d898035c5ec4",
-    "research/graph_deletion/DeletionGraphRelabel.lean": "e7c8db6544f01fec58c419625bbfe555ea847ab197e2f92117967de4b2f047f6",
-    "research/graph_deletion/DeletionFiniteLabels.lean": "3eaeab8d3b2bdae23e26ed0671bfa008444de2449fe4ed67b164b1903a1eea6b",
     "research/graph_deletion/DeletionFanRaw.lean": "dbb2ea9559304f555a9ddd4bb2f7e6955759392a9f26b32b9cf073ae1578d0d0",
-    "research/graph_deletion/DeletionFanParser.lean": "51ccedef70decbe5e54bfc70624f0acfabb164b4f169c9226c4b7fe7aedfd8b2",
-    "research/graph_deletion/DeletionBidirectedView.lean": "b9fad14589ca002d306e09f17cb899badaadd48e5ce79989c01eadf9cdc00460",
     "research/graph_deletion/DeletionAsymmetricPorts.lean": "cdbf5edada82ff0e128bb48e384a4f895c9b51eb5f2871f6232358bc79bb46a3",
     "research/graph_deletion/DeletionPortRaw.lean": "3333820c8eebdad16e46025ecf80ff390626daff742e55f5a8ebde59ca907554",
-    "research/graph_deletion/DeletionPortParser.lean": "0db9948b624943b0556bf0d25823c9fb76a1af4dbca499e851acc711da9854e2",
-    "formal/verification.json": "66404e7224bce3359faeea9e53dce61c0ad83ee52e883d9a215dbb19e337a308",
+    "research/graph_deletion/DeletionProductionViews.lean": "a761ef702430936fcfe27faf23e70cccfa9d38633c1d56bc9e94abb4ddb9cfef",
+    "research/graph_deletion/DeletionFanParser.lean": "5204a8214f5100fe542f71391054feed5bce2911e890741c01fd55039d84f97d",
+    "research/graph_deletion/DeletionBidirectedView.lean": "b9fad14589ca002d306e09f17cb899badaadd48e5ce79989c01eadf9cdc00460",
+    "research/graph_deletion/DeletionPortParser.lean": "311d115528e2d0722488a423c4fd28ca51768bee4764b31e56905baf71eb3e91",
     "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "research/graph_deletion/verify_graph_views.py": "22d6b3c97837dc19205b026cfe5195733e7e89aaee255030a125e327b33e73d0",
+    "research/graph_deletion/verify_graph_views.py": "b28ad90a9dc1c5c17848347f8e826126d6dff49ff0d7ac48f592846bd941312b",
+    "research/graph_deletion/verify_fan.py": "548c42a725ad19dcd2151c16687d832dc9ed7b0a7816f6154a615a3ca1927d1e",
     "research/graph_deletion/check_tight_cover.py": "bb5e12831a6828209aa4c4c1de8e294fa68e76adb73597b40cd4cc39953489c4",
-    "families/deletion_views.py": "b1e5b55a9a741201a641bf585e538a89ef073028d0618efcb9ced65312e43823",
+    "families/deletion_views.py": "82f52b1da9e9a6bbe51cf77ab21897091965e11ff09ea5ae7c449513e82db702",
     "families/independent_sets.py": "a1552ae1d587f9e086bfdf299c9039bafe17c8c4bc5d5f58c48afd66aa3438f9",
     "families/deletions.py": "32a92c29b7134579c2c01453d804b72fdc166e8cc2594ffc753b999e56d0bf2a",
     "graphs.py": "a7f7c58d90fc79f593c0b955821f1b6ecdccfcf3901dc57b4d1b9755ff6bccf6",
-    "encodings/deletion_layout.py": "b848c9c426d470ac6bf1db5b29cbbd0a19bd79c8628456fa6f18abafc33b83a6",
+    "encodings/deletion_layout.py": "f869e5b28aff9500ae252a7a9136778fb74b0eb03fd12d085588e04f06c18829",
     "tests/test_deletion_native.py": "0a6280aeccca2c86727cdae9c26ac93b5c1a2d76267fc60703aabe88bd88b16a",
     "optimality/memory.py": "7b6e2379566e9dce19063bbb9a7e48e5203dd50707c1c573b333cf5033fb09de"
   },
@@ -733,5 +797,5 @@
     "kind": "Windows Job Object commit limit",
     "hard_bytes": 1140000000
   },
-  "peak_job_commit_bytes": 919687168
+  "peak_job_commit_bytes": 915804160
 }

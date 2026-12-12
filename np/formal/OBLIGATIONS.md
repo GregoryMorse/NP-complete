@@ -51,6 +51,7 @@ Snapshot: 2026-11-14. [Reproducible build and audit](verification.json), [module
 | Hamiltonian exact parameters | Closed: `FinitePairCounts.pairs_length`, `HamiltonianBounds.descending_length`, `forbidden_arcs`, `large_parameters`, `prefix_helpers`, `rows_width` and `three_parameters`. With P=n(n-1)/2, Q=n(n-1)-A, orientation O and prefix E, N=n^2+E, M=2n+2nP+nQ+1+O+3E and L=2n^2+4nP+2nQ+1+2O+6E. Small graphs have (0,1,0). These are construction sizes, not Hamiltonian size lower bounds. |
 | Rotation/reversal/dihedral products | Closed: `CyclicPositions.shift`/`opposite`, `InvolutionNormalization.witnesses`, and `TraversalSymmetry.rotation`/`reversal`/`dihedral`. Exact tags are k, a reversal bit, and phase*n+k. Both inverse laws are proved, with explicit n>=2/n>=3 and symmetric-adjacency premises. Fixed points and asymmetric reversal are retained counterexamples. |
 | Noncanonical Hamiltonian matrices | Closed typed laws: `HamiltonianVariants.reduction`, `threeReduction`, `three_factor`, `large_parameters`, `prefix_helpers`, `three_parameters`, `recover_count`. Large directed rooted/unrooted factors 1/n and undirected rooted/unrooted factors 2/2n; the small false branch has factor one. Python registry factor programs and explicit source/tag codecs are admitted; both directions are cross-checked against these typed laws. |
+| Undirected-to-directed H07 | The typed dispatcher checks exact counts and both public witness inverses for all branches. For normalized simple edge lists it selects the minimum-degree, least-labeled anchor, and the high-degree arc count uses the standard graph adjacency. The scoped replays compare the emitted targets, anchors and cycle normalization with Python. [Low-degree scope and minima](../research/hamiltonian_edge_support/H07_LOW_DEGREE.md) · [Complete typed dispatcher](../research/hamiltonian_guarded_ports/README.md#registered-dispatch-and-public-witnesses) |
 | Native bidirected Hamiltonian cycles | Closed typed laws: `FiniteGraphCounts.arcWitnesses`/`doubled`, `BidirectedHamiltonian.reduction`, `parameters`, `recover_count`. Every source cycle has two target orientations, n'=n and m'=2m at n>=3; smaller graphs map to the empty directed graph. `vertex_optimum` proves only the n-vertex coordinate minimum under injective source-vertex retention. Python registry factor-two/tag admission is closed. Edge/unrestricted optimality remains open; H02 semantics and its uniform-template vertex bound are closed below. |
 | One shared phase | Closed algebra: `PrivateBlocks.sharedPhase`, `shared_phase_count`; combine private factor q with one explicit global Bool to get q*2, not a phase per block. A concrete raw/normalized phase equivalence is required. |
 | Additive layout bounds | Closed: `LayoutCosts.aggregate_lower`, `attained`, `constant_blocks`; explicit shared overhead and a proved layout decomposition are prerequisites. Nonadditive statistics and whole-route optimality are separate. |
@@ -291,7 +292,7 @@ actual traversal tags. The report records those compositions separately
 from the registered exact route IDs.
 [Proof and coverage](../NUMERIC_ROUTES.md).
 
-The endpoint-sensitive Path-to-Cycle candidate has count equality
+The registered endpoint-sensitive Path-to-Cycle construction has count equality
 on its declared simple graph domain, exact piecewise graph sizes and a
 size comparison with universal attachments. Two root incidences are
 minimal in the detected-endpoint cases among masks admitting a source
@@ -407,3 +408,17 @@ allocator remains a prototype. Independent block minima and these layout
 comparisons leave whole-instance and route optimality open.
 [Focused promotion audit](../results/exact-cover-sparse-focused.json).
 [Proof scopes, layouts and test cases](../research/exact_cover_columns/README.md).
+
+## Directed feedback arc set count recovery
+
+The registered GD02F layout consumes DeletionSatDivision.reduction, witnesses, count_law, recover_count, live_dimensions and strict_saving. Lean checks the typed witness product, the divisor-one false branch and the smaller live dimensions. DeletionSatPortOptimum.minimum provides the fixed-base symmetric-connector comparison. The focused production replay checks both codecs against complete small inventories. The unrestricted layout minimum and remaining composed routes stay open. [Focused replay](../results/graph-deletion-arc-division-production.json).
+
+The reverse graph-only cover branch uses checked shape and guard certificates for triangle fans and directed ports, and a reciprocity check for bidirected graphs. Lean proves the accepted certificate witness equivalences, retaining the full labeled deletion inventory. Universal refinement of the Python candidate inference and verification of all CNF emission branches remain open. [Graph view audit](../results/graph-deletion-graph-views-lean.json).
+
+The typed SAT composition proves both witness directions and evaluates the divisor on the actual output of the exact 3-CNF prefix. [Composition proof](../research/graph_deletion/DeletionSatDivisionRoute.lean).
+
+## One-copy undirected deletion decisions
+
+DeletionSatFanDecision supplies the actual repair, signed witness maps, decode-encode section, signed aggregate count identity, empty-clause counts and live dimensions for both GD02D fan variants. DeletionSatDecision.positive_bundle_minimum supplies the two-coordinate decision minimum for the fixed base with positive private fan widths. The rational identity recovers the source count from raw target witnesses while individual source fibers can be unequal. Graph-only parser refinement and broader layout minima remain open. [Typed codec and count law](../research/graph_deletion/DeletionSatFanDecision.lean).
+
+The isolated replay compares 16 complete small target inventories and 56 Lean core repairs. The Python encoder and decoder round-trip all 32 source witnesses. [Focused replay](../results/graph-deletion-fan-decision-lean.json).

@@ -19,6 +19,7 @@ from np.transforms.deletions import (
     deletion_cnf_frontier,
 )
 from np.lab import models, count, oracle_models
+from np.reductions import count_factor, encode_with_tag, recover_count
 from np.verify import audit_witnesses
 from np.tests.test_deletion_native import graphs, fan, ports
 
@@ -40,6 +41,101 @@ class DeletionEncodingTests(unittest.TestCase):
             oracle_models(r.source) if expected is None else expected,
             models(r.target),
         )
+
+    def test_compact_arc_deletion_counts_and_exact_reference(self):
+        kind = "directed-feedback-arc-set"
+        cases = (
+            (CNF(0, ()), 1),
+            (CNF(1, ()), 2),
+            (CNF(2, ()), 4),
+            (CNF(3, ()), 8),
+            (CNF(3, ((2,),)), 4),
+            (CNF(2, ((1, -2),)), 1),
+            (CNF(2, ((1,), (-1,))), 2),
+            (CNF(2, ((1, -1), (2, 2), (2,))), 2),
+            (CNF(1, ((),)), 1),
+        )
+        for source, factor in cases:
+            with self.subTest(source=source):
+                exact = threecnf_to_deletion(source, target_id=kind)
+                compact = threecnf_to_deletion(source, target_id=kind, arc_division=True)
+                original_words = tuple(oracle_models(source))
+                exact_words = tuple(oracle_models(exact.target))
+                compact_words = tuple(oracle_models(compact.target))
+                audit_witnesses(exact, original_words, exact_words)
+                audit_witnesses(compact, original_words, compact_words)
+                self.assertEqual(set(compact_words), set(models(compact.target)))
+                self.assertEqual(count_factor(compact), factor)
+                self.assertEqual(recover_count(compact, len(compact_words)), len(exact_words))
+                if factor > 1:
+                    self.assertLess(compact.target.graph.nvertices, exact.target.graph.nvertices)
+                    self.assertLess(compact.target.slots, exact.target.slots)
+                    if original_words:
+                        self.assertGreater(len(compact_words), len(exact_words))
+                else:
+                    self.assertEqual(compact.target, exact.target)
+        compact = threecnf_to_deletion(CNF(1, ()), target_id=kind, arc_division=True)
+        for bad_tag in (-1, 2, True):
+            with self.assertRaises(ValueError):
+                encode_with_tag(compact, (False,), bad_tag)
+        with self.assertRaises(ValueError):
+            recover_count(compact, 3)
+
+    def test_compact_arc_deletion_in_counted_composition(self):
+        from np.counting_contracts import evaluated_route_factor, factor_fields
+        from np.formulas import entry_for_reduction
+        from np.reductions import cnf_to_3cnf
+        from np.routing import compose_reductions
+
+        source = CNF(2, ((1,),))
+        first = cnf_to_3cnf(source)
+        compact = threecnf_to_deletion(
+            first.target, target_id="directed-feedback-arc-set", arc_division=True
+        )
+        route = compose_reductions((first, compact))
+        factor = factor_fields((entry_for_reduction(first), entry_for_reduction(compact)))
+        self.assertEqual(evaluated_route_factor(factor, route.metadata["parameter_snapshots"]), 2)
+        self.assertEqual(count_factor(route), 2)
+        self.audit(route)
+
+    def test_one_copy_fan_decision_repairs_and_rational_counts(self):
+        profiles = (
+            (CNF(0, ()), 0),
+            (CNF(1, ()), 1),
+            (CNF(2, ()), 2),
+            (CNF(3, ((2,),)), 2),
+            (CNF(2, ((1, -2),)), 0),
+            (CNF(2, ((1,), (-1,))), 1),
+            (CNF(2, ((1, -1), (2, 2), (2,))), 1),
+            (CNF(1, ((),)), 0),
+        )
+        kinds = ("feedback-vertex-set", "odd-cycle-transversal")
+        for (source, unused), kind in product(profiles, kinds):
+            with self.subTest(source=source, kind=kind):
+                ref = threecnf_to_deletion(source, target_id=kind)
+                compact = threecnf_to_deletion(source, target_id=kind, fan_decision=True)
+                inputs = tuple(oracle_models(source))
+                reference = tuple(oracle_models(ref.target))
+                actual = tuple(oracle_models(compact.target))
+                self.assertEqual(compact.counting, "decision_only")
+                self.assertEqual(len(reference), len(inputs))
+                self.assertEqual(len(actual) * 2**unused, len(inputs) * 3**unused)
+                self.assertEqual(set(actual), set(models(compact.target)))
+                result = audit_witnesses(compact, inputs, actual)
+                for w in inputs:
+                    x = compact.encode(w)
+                    self.assertIn(x, actual)
+                    self.assertEqual(compact.decode(x), w)
+                self.assertEqual(ref.target.graph.nvertices - compact.target.graph.nvertices, unused)
+                self.assertEqual(len(ref.target.graph.edges) - len(compact.target.graph.edges), 2 * unused)
+                if inputs and unused:
+                    self.assertGreater(len(actual), len(reference))
+                    self.assertNotEqual(len(actual) % len(inputs), 0)
+                    self.assertLess(result.minimum_fiber, result.maximum_fiber)
+                if not unused:
+                    self.assertEqual(compact.target, ref.target)
+        with self.assertRaises(ValueError):
+            threecnf_to_deletion(CNF(1, ()), target_id="directed-feedback-arc-set", fan_decision=True)
 
     def test_cardinality_all_small_bounds_modes_sizes_and_full_fibers(self):
         total = 0
@@ -172,6 +268,22 @@ class DeletionEncodingTests(unittest.TestCase):
             self.assertEqual(
                 first.decode(second.decode(second.encode(first.encode(zero)))), zero
             )
+
+    def test_invalid_clique_certificate_preserves_exact_cover_fallback(self):
+        cycle = Graph(4, ((0, 1), (0, 3), (1, 2), (2, 3)), False)
+        arcs = tuple(arc for a, b in cycle.edges for arc in ((a, b), (b, a)))
+        cases = (
+            GraphDeletion(Graph(4, arcs, True), 2, 'directed-feedback-vertex-set'),
+            GraphDeletion(fan(cycle, 2), 2, 'feedback-vertex-set'),
+        )
+        invalid = (0b0101, 0b1010)  # Neither pair of opposite vertices is a clique.
+        for source in cases:
+            expected = tuple(tuple(i in cover for i in range(source.slots)) for cover in ((0, 2), (1, 3)))
+            for width_three in (False, True):
+                with self.subTest(kind=source.kind, width_three=width_three):
+                    with patch('np.families.deletion_views.independent_sets.clique_partition', return_value=invalid):
+                        reduction = deletion_to_cnf(source, width_three=width_three, graph_encoding='cycles')
+                        self.audit(reduction, expected)
 
     def test_registered_mixed_bundles_keep_exact_sizes_and_raw_counts(self):
         cases = (

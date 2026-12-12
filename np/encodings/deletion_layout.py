@@ -21,17 +21,72 @@ class DeletionLayout:
         return tuple(deletion[slot] for slot in self.core_slots)
 
 
+@dataclass(frozen=True)
+class TaggedArcLayout:
+    layout: DeletionLayout
+    switches: tuple[tuple[int, int, int, int], ...]
+
+    @property
+    def factor(self):
+        return 1 << len(self.switches)
+
+    def encode(self, cover, tag):
+        if type(tag) is not int or not 0 <= tag < self.factor:
+            raise ValueError('tag outside fiber range')
+        word = list(self.layout.extend(cover))
+        for i, (a, b, outward_a, outward_b) in enumerate(self.switches):
+            if tag & (1 << i):
+                word[outward_a], word[outward_b] = word[a], word[b]
+                word[a] = word[b] = False
+        return tuple(word)
+
+    def decode(self, deletion):
+        word = list(deletion)
+        tag = 0
+        for i, (a, b, outward_a, outward_b) in enumerate(self.switches):
+            if word[outward_a] or word[outward_b]:
+                word[a], word[b] = word[outward_a], word[outward_b]
+                tag |= 1 << i
+        return self.layout.restrict(word), tag
+
+
 def isolated_pairs(graph):
     adjacency = graph.adjacency
     return tuple((a, b) for a, b in graph.edges if len(adjacency[a]) == len(adjacency[b]) == 1)
 
 
-def from_local_tuple_layout(layout, kind):
-    """Use a second copy only on the isolated unused-variable pairs."""
+def from_local_tuple_layout(layout, kind, *, double_isolated=True):
+    """Emit positive cover bundles, doubling isolated pairs for exact counting."""
     graph = layout.graph
     budget = graph.nvertices - layout.independent_bound
-    doubled = set(isolated_pairs(graph)) if budget >= 0 and kind != 'directed-feedback-vertex-set' else ()
+    doubled = (
+        set(isolated_pairs(graph))
+        if double_isolated and budget >= 0 and kind != 'directed-feedback-vertex-set'
+        else ()
+    )
     return emit_cover_layout(graph, budget, kind, doubled)
+
+
+def repair_cover(graph, selected):
+    """Select the first endpoint of every edge uncovered by the original mask."""
+    additional = {a for a, b in graph.edges if not (selected[a] or selected[b])}
+    return tuple(bit or v in additional for v, bit in enumerate(selected))
+
+
+def from_local_tuples_with_arc_division(layout, *, doubled=()):
+    """Use one tag per thin isolated pair in the tight local tuple layout."""
+    graph = layout.graph
+    budget = graph.nvertices - layout.independent_bound
+    doubled = frozenset(doubled)
+    emitted = emit_cover_layout(graph, budget, 'directed-feedback-arc-set', doubled)
+    if budget < 0:
+        return TaggedArcLayout(emitted, ())
+    slots = {arc: i for i, arc in enumerate(emitted.target.graph.edges)}
+    switches = tuple(
+        (emitted.core_slots[a], emitted.core_slots[b], slots[2 * a + 1, 2 * b], slots[2 * b + 1, 2 * a])
+        for a, b in isolated_pairs(graph) if (a, b) not in doubled
+    )
+    return TaggedArcLayout(emitted, switches)
 
 
 def emit_cover_layout(graph, budget, kind, doubled):

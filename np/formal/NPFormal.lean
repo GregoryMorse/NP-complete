@@ -272,6 +272,7 @@ import NPFormal.GraphMap.GraphMapCompactCNF
 import NPFormal.GraphMap.BinaryPlanSizes
 import NPFormal.GraphMap.GraphMapOneHotSupportSizes
 import NPFormal.GraphMap.MatchingPairCNF
+import NPFormal.GraphMap.AffineTransport
 import NPFormal.ExactCover.TableExactCover
 import NPFormal.ExactCover.PrivateColumnBounds
 import NPFormal.ExactCover.PrivateILPBounds

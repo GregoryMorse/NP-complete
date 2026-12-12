@@ -79,15 +79,33 @@ class FourthSquareTests(unittest.TestCase):
         reduction = undirected_to_directed_bijective(graph)
         result = audit_witnesses(reduction,brute_cycles(graph),cycles(reduction.target))
         self.assertEqual(result.target_count,0)
+        self.assertEqual((reduction.target.nvertices, len(reduction.target.edges)), (10, 28))
         # Unique degree-two anchor is not vertex zero.
         graph = Graph(5, ((0,1),(0,2),(0,3),(0,4),(1,2),(1,3),(1,4),(2,3)), False)
         reduction = undirected_to_directed_bijective(graph)
         self.assertEqual(reduction.metadata["anchor"], 4)
         audit_witnesses(reduction, brute_cycles(graph), cycles(reduction.target))
+        # Unique degree-three anchor is also independent of the witness root.
+        removed = {(1, 2), (1, 3)}
+        graph = Graph(6, tuple(edge for edge in it.combinations(range(6), 2) if edge not in removed), False)
+        reduction = undirected_to_directed_bijective(graph)
+        self.assertEqual(reduction.metadata["anchor"], 1)
+        self.assertEqual((reduction.target.nvertices, len(reduction.target.edges)), (6, 24))
+        audit_witnesses(reduction, brute_cycles(graph), cycles(reduction.target))
         for perm in it.permutations(range(4)):
             graph = Graph(4, tuple((perm[u],perm[v]) for u in range(4) for v in range(u+1,4)), False)
             reduction = undirected_to_directed_bijective(graph)
             audit_witnesses(reduction, brute_cycles(graph), cycles(reduction.target))
+
+        # Two K5 blocks share a cut vertex. The guarded branch also needs a false control.
+        blocks = (range(5), range(4, 9))
+        edges = tuple(edge for block in blocks for edge in it.combinations(block, 2))
+        graph = Graph(9, edges, False)
+        reduction = undirected_to_directed_bijective(graph)
+        self.assertEqual(reduction.metadata["degree"], 4)
+        self.assertEqual((reduction.target.nvertices, len(reduction.target.edges)), (75, 176))
+        result = audit_witnesses(reduction, brute_cycles(graph), cycles(reduction.target))
+        self.assertEqual(result.target_count, 0)
 
     def test_new_constructors_do_not_call_public_reductions_or_solvers(self):
         def forbidden(*args, **kwargs):

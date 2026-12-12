@@ -1,0 +1,66 @@
+{
+  "certificate": {
+    "schema_version": 1,
+    "kind": "nae_reference_infeasibility_v1",
+    "rule": "global_complement_pair",
+    "basis": {
+      "schema_version": 1,
+      "kind": "boolean_constraint_infeasible_v1",
+      "specification": {
+        "boundary": 3,
+        "auxiliary": 1,
+        "width": 3,
+        "relation": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "contract": "decision",
+        "factor": 1,
+        "family": "nae",
+        "reference_mode": "anchored"
+      },
+      "specification_sha256": "60034939651d89e2a9e46d77ecad404386a02394c4f65c5471b9c9e10dd55900",
+      "independently_proven": true,
+      "global_reduction_optimality": false,
+      "argument": "Empty CNF fails; every individual clause destroys a required positive fiber. Adding more clauses cannot repair it.",
+      "lower_bound": {
+        "status": "infeasible_entire_template",
+        "complete_through": 0,
+        "nodes": 1,
+        "elapsed_seconds": 0.0019977000047219917,
+        "admissible_clauses": 0,
+        "total_clauses": 120
+      }
+    },
+    "basis_sha256": "30f5f04f252a9028bf3f6b2220b2984ac13e4afe715f03cedb0223e55be3ef84",
+    "specification": {
+      "boundary": 3,
+      "auxiliary": 1,
+      "width": 3,
+      "relation": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "contract": "decision",
+      "factor": 1,
+      "family": "nae",
+      "reference_mode": "free"
+    },
+    "specification_sha256": "0c234e9c14c47a3158256585235bfe148b3213b7ab098bee6a80cd6af791d66e",
+    "independently_proven": true,
+    "global_reduction_optimality": false,
+    "scope": "Whole frozen template; paired reference phases preserve (in)feasibility."
+  }
+}

@@ -29,7 +29,9 @@ def entry_for_reduction(reduction):
     elif key in ("H05","H05Z"):
         fn,options = "hamiltonian_to_tsp",{"zero_one":key == "H05Z"}
     elif key == "H07": fn = "undirected_to_directed_bijective"
-    elif key == "RB01": fn = "path_to_cycle"
+    elif key == "RB01":
+        fn = "path_to_cycle"
+        options = {"endpoint_sensitive": bool((reduction.metadata or {}).get("endpoint_sensitive"))}
     elif key == "T01": fn,options = "tsp_to_cnf",reduction.metadata["options"]
     else: return None
     return {"id":key,"source":reduction.source_id,"target":reduction.target_id,
@@ -66,6 +68,17 @@ def _expression(text, environment):
             if node.func.id in functions: return functions[node.func.id](*(visit(a) for a in node.args))
         raise ValueError("unsupported formula expression")
     return visit(ast.parse(text,mode="eval").body)
+
+
+def _path_root_incidences(graph):
+    """Count eligible fresh-root attachments from source graph statistics."""
+    n = graph.nvertices
+    if graph.directed:
+        heads = {v for _, v in graph.edges}
+        tails = {u for u, _ in graph.edges}
+        return {"S": n - len(heads) or n, "T": n - len(tails) or n}
+    leaves = sum(len(neighbors) == 1 for neighbors in graph.adjacency)
+    return {"D": 2 if leaves == 2 else n}
 
 
 def evaluate_formula(spec, entry, source):
@@ -130,6 +143,8 @@ def evaluate_formula(spec, entry, source):
                        r=int(options.get("root",True)),
                        h=(v-1)*(v-2)//2 if not source.directed and options.get("canonical_orientation",True) else 0,
                        S=2*v*max(v-3,0) if options.get("width_three",False) else 0)
+        elif fn == "path_to_cycle" and options.get("endpoint_sensitive"):
+            env.update(_path_root_incidences(graph))
         elif fn == "undirected_to_directed_bijective":
             env["P"] = env["d_s"]*(env["d_s"]-1)//2
     for case in spec["cases"]:
@@ -193,7 +208,9 @@ def predict_parameters(entry, source):
         v,e,directed = graph.nvertices,len(graph.edges),graph.directed
         if v < (1 if directed else 2):
             return _graph(2,2,True) if directed else _graph(3,3,False)
-        return _graph(v+1,e+(2*v if directed else v),directed)
+        incidences = (sum(_path_root_incidences(graph).values())
+                      if options.get("endpoint_sensitive") else (2*v if directed else v))
+        return _graph(v+1,e+incidences,directed)
     if fn in ("identity", "threecnf_to_cnf", "graph_identity"):
         return source.parameters.copy()
     if fn == "cnf_to_3cnf":
@@ -239,10 +256,10 @@ def predict_parameters(entry, source):
         d = min(map(len,source.adjacency), default=0)
         if v < 3 or d < 2:
             return _graph(0,0,True)
-        if d == 2:
+        if d <= 3:
             return _graph(v,2*e-2,True)
         p = d*(d-1)//2
-        return _graph(v+24*p-3,2*(e-d)+51*p-6,True)
+        return _graph(v+11*p,2*(e-d)+24*p,True)
     if fn == "hamiltonian_to_tsp":
         v = source.nvertices
         if options.get('zero_one',True):
@@ -313,7 +330,16 @@ def formula_spec(entry):
     elif fn == "path_to_cycle":
         directed = entry["source"] == "directed-hamiltonian-path"
         case("v_s=0" if directed else "v_s<2",_graph_spec("2" if directed else "3","2" if directed else "3",directed))
-        case("otherwise",_graph_spec("v_s+1","a_s+2*v_s" if directed else "e_s+v_s",directed))
+        arcs_or_edges = "a_s+2*v_s" if directed else "e_s+v_s"
+        if options.get("endpoint_sensitive"):
+            if directed:
+                definitions = {"S": "number of zero-indegree vertices, or v_s if none",
+                               "T": "number of zero-outdegree vertices, or v_s if none"}
+                arcs_or_edges = "a_s+S+T"
+            else:
+                definitions = {"D": "2 if exactly two source vertices have degree one, otherwise v_s"}
+                arcs_or_edges = "e_s+D"
+        case("otherwise",_graph_spec("v_s+1",arcs_or_edges,directed))
     elif fn == "graph_identity":
         directed = entry["source"] == "directed-hamiltonian-cycle"
         case("all valid source instances",_graph_spec("v_s","a_s" if directed else "e_s",directed))
@@ -365,8 +391,8 @@ def formula_spec(entry):
         definitions = {"d_s":"minimum source vertex degree; 0 for empty graph",
                        "P":"d_s*(d_s-1)/2", "anchor":"lowest-ID vertex of degree d_s"}
         case("v_s<3 or d_s<2",_graph_spec("0","0",True))
-        case("v_s>=3 and d_s=2",_graph_spec("v_s","2*e_s-2",True))
-        case("d_s>=3",_graph_spec("v_s+24*P-3","2*(e_s-d_s)+51*P-6",True))
+        case("v_s>=3 and 2<=d_s<=3",_graph_spec("v_s","2*e_s-2",True))
+        case("d_s>=4",_graph_spec("v_s+11*P","2*(e_s-d_s)+24*P",True))
     elif fn == "hamiltonian_to_tsp":
         if options.get('zero_one',True):
             case("all valid source instances",{"n_v":"v_s","m_e":"v_s*(v_s-1)/2","b_w":"1","B":"0",

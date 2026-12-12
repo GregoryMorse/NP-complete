@@ -1,0 +1,261 @@
+{
+  "audited_declarations": {
+    "NPFormal.Count21CNFBinary.clauses_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFBinary.compatible": [],
+    "NPFormal.Count21CNFBinary.literals_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFBinary.readLiterals": [],
+    "NPFormal.Count21CNFBinary.strip_units": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFBinary.tape": [
+      "propext"
+    ],
+    "NPFormal.Count21CNFBinary.tape_count_exclusion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFBinary.tape_truth": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFBinary.threePairs": [
+      "propext"
+    ],
+    "NPFormal.Count21CNFBinary.three_pairs_collision": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFBinary.three_pairs_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFBinary.width_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFBounds.PositiveMultiple": [],
+    "NPFormal.Count21CNFBounds.active_variables_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFBounds.cancel_free": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFBounds.compressed_multiple": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFBounds.count_empty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFBounds.literals_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFBounds.not_power_two": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFBounds.occurs_nonempty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFBounds.positive_multiple_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFBounds.rows_nonempty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFBounds.singleton_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFBounds.singleton_evaluation": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFBounds.singleton_models_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFBounds.singleton_support_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFBounds.strict_variables_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFBounds.variables_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFDensity.binary_variables_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFDensity.five_binary_excludes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFFrontier.Footprint": [],
+    "NPFormal.Count21CNFFrontier.binary": [
+      "propext"
+    ],
+    "NPFormal.Count21CNFFrontier.binary_models": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFFrontier.binary_size": [
+      "propext"
+    ],
+    "NPFormal.Count21CNFFrontier.compact": [
+      "propext"
+    ],
+    "NPFormal.Count21CNFFrontier.compact_models": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFFrontier.compact_size": [
+      "propext"
+    ],
+    "NPFormal.Count21CNFFrontier.division": [
+      "propext"
+    ],
+    "NPFormal.Count21CNFFrontier.division_models": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFFrontier.division_size": [
+      "propext"
+    ],
+    "NPFormal.Count21CNFFrontier.exact_frontier": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFFrontier.footprint": [],
+    "NPFormal.Count21CNFFrontier.maxWidth": [],
+    "NPFormal.Count21CNFFrontier.noLarger": [],
+    "NPFormal.Count21CNFFrontier.pairwise_incomparable": [
+      "propext"
+    ],
+    "NPFormal.Count21CNFFrontier.recovery_frontier": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFFrontier.row_le_width": [
+      "propext"
+    ],
+    "NPFormal.Count21CNFFrontier.width_three_recovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFWitnesses.binaryCodec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFWitnesses.compactCodec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFWitnesses.divisionCodec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.Count21CNFWitnesses.targetRank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "frontier": [
+    {
+      "divisor": 1,
+      "models": 21,
+      "size": [
+        5,
+        2,
+        5,
+        3
+      ],
+      "worlds": 32
+    },
+    {
+      "divisor": 1,
+      "models": 21,
+      "size": [
+        6,
+        4,
+        8,
+        2
+      ],
+      "worlds": 64
+    },
+    {
+      "divisor": 3,
+      "models": 63,
+      "size": [
+        6,
+        1,
+        6,
+        6
+      ],
+      "worlds": 64
+    }
+  ],
+  "peak_job_commit_bytes": 973254656,
+  "sha256": {
+    "encodings/rank_encodings.py": "ec258ddafae118ea0c2a176dc35bcd8470870a781ad996c848f5112d91ca3109",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "research/exact_cover_columns/formal/Count21CNFBinary.lean": "69dc39e1ae045023855dd4198738ceff2201b00e4b74f0ad69dd4d02d511bf89",
+    "research/exact_cover_columns/formal/Count21CNFBounds.lean": "1f58e67436e3ef47d702566cce87c9baf7aec9d1b273b73f80a20e908fddfbbc",
+    "research/exact_cover_columns/formal/Count21CNFDensity.lean": "f8fc182f07e8d09f0d8542d7958e0296901e80941c5ba985580a333202ad7908",
+    "research/exact_cover_columns/formal/Count21CNFFixtures.lean": "2824406854826cf90d5ac92246a799884995dd652f81f0c90b4a62dacb287d44",
+    "research/exact_cover_columns/formal/Count21CNFFrontier.lean": "16f918152fd16035072b4c9bb19e3fa8f1c9093857093bdbbef0b67c730d7797",
+    "research/exact_cover_columns/formal/Count21CNFWitnesses.lean": "2dc1fb92aa12e0ee2009d012de592969e8ec3adf4e876d737c571a10047b3d3a",
+    "research/exact_cover_columns/laminar_rank.py": "76f6a53efa8ffed4d3a363fba6103352cc79c18cd8ae35507f79568717a37f83",
+    "research/exact_cover_columns/verify_count21_cnf.py": "386404a6c529feebca1827d2ddf3c9afedd27f847df4db431da21951e3acec73"
+  },
+  "successful": true,
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

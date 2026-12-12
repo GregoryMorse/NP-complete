@@ -66,7 +66,11 @@ def predict(entry, p):
     if kind == "directed-feedback-vertex-set":
         return parameters(n, 2 * m, k, kind)
     if kind == "directed-feedback-arc-set":
+        if options.get("arc_division"):
+            return parameters(2 * n, n + 2 * m, k, kind)
         return parameters(2 * n + 2 * a, n + 2 * m + 4 * a, k, kind)
+    if options.get("fan_decision"):
+        return parameters(n + m, 3 * m, k, kind)
     return parameters(n + m + a, 3 * m + 2 * a, k, kind)
 
 
@@ -133,6 +137,9 @@ def environment(entry, p):
 
 
 def spec(entry):
+    options = entry.get("options", {})
+    arc_division = options.get("arc_division", False)
+    fan_decision = options.get("fan_decision", False)
     keys = (
         ("n", "m", "L", "k", "k_bound", "variable_id_bits", "witness_bits")
         if entry["target"] in ("sat", "3sat")
@@ -174,9 +181,9 @@ def spec(entry):
             if kind == "directed-feedback-vertex-set":
                 nv, ne = "N", "2*M"
             elif kind == "directed-feedback-arc-set":
-                nv, ne = "2*N+2*A", "N+2*M+4*A"
+                nv, ne = ("2*N", "N+2*M") if arc_division else ("2*N+2*A", "N+2*M+4*A")
             else:
-                nv, ne = "N+M+A", "3*M+2*A"
+                nv, ne = ("N+M", "3*M") if fan_decision else ("N+M+A", "3*M+2*A")
             cases = [
                 dict(condition="z>0", destination=vector("0", "0", "-1", "1")),
                 dict(
@@ -192,12 +199,26 @@ def spec(entry):
             variable_id_bits="max(1,bit_length(" + total + "))",
             witness_bits=total,
         )
+    definitions = DEFINITIONS[entry["function"]]
+    if arc_division:
+        definitions = dict(
+            definitions,
+            FAS="n_v=2N,m_a=N+2M,k=K",
+            witness="Each isolated variable pair contributes one independent binary cut tag.",
+        )
+    if fan_decision:
+        definitions = dict(
+            definitions,
+            **{"FVS/OCT": "n_v=N+M,m_e=3M,k=K"},
+            witness="Repair an uncovered base edge by selecting its first endpoint. This is a left inverse of the ordinary core extension.",
+            total_count="For z=0, #target * 2**A = #source * 3**A. The empty-clause branch has both counts zero.",
+        )
     return dict(
         id=entry["id"],
         source=entry["source"],
         target=entry["target"],
-        counting="bijective",
-        definitions=DEFINITIONS[entry["function"]],
+        counting=entry.get("counting", "bijective"),
+        definitions=definitions,
         cases=cases
         or [
             dict(
@@ -205,7 +226,8 @@ def spec(entry):
                 destination=destination,
             )
         ],
-        fiber_per_source_witness="1",
+        fiber_per_source_witness=("nonuniform in general" if fan_decision else
+                                  "1 if z>0 else 2**A" if arc_division else "1"),
         optimality_status="exact_scenario_maps_not_global_literature_optimality",
         predictor="np.encodings.deletion_sizes.predict",
         evidence="GRAPH_DELETION.md; tests/test_deletion_native.py; tests/test_deletion_encodings.py",

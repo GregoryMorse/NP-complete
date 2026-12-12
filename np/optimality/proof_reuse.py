@@ -9,9 +9,3064 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
 
+
+def current_focused_receipt(receipt_path, declarations):
+    path = ROOT / receipt_path
+    if not path.is_file():
+        return None
+    receipt = json.loads(path.read_text(encoding='utf-8'))
+    hashes = receipt.get('sha256', {})
+    checked = receipt.get('audited_declarations', {})
+    if not receipt.get('successful') or not hashes or not set(declarations) <= checked.keys():
+        return None
+    if all((ROOT / name).is_file() and hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest
+           for name, digest in hashes.items()):
+        return receipt
+    return None
+
+
+def hamiltonian_arc_components(data):
+    rows = [r for r in data['implementations']
+            if (r.get('id'),r.get('function')) in (('H04D','undirected_to_directed'),
+                                                 ('H04F','undirected_to_directed_counted'))
+            and r.get('status') == 'tested' and r.get('counting') == 'constant_factor']
+    proof_path = 'results/hamiltonian-arc-support-lean.json'
+    proofs = ('NPFormal.SupportedArcs.supportCodec', 'NPFormal.SupportedArcs.support_minimum',
+              'NPFormal.SupportedArcs.support_symmetric', 'NPFormal.SupportedArcs.h04d_strict_factor',
+              'NPFormal.SupportedArcs.h04d_arc_minimum',
+              'NPFormal.PairLocalBidirection.pair_local_minimum')
+    receipt = current_focused_receipt(proof_path, proofs)
+    if not rows or receipt is None:
+        return []
+    components = [dict(
+        id='bidirected-hamiltonian-arc-support', evidence='kernel_checked_component',
+        verification=proof_path, theorems=list(proofs), primitive_consumers=[row['id'] for row in rows],
+        applicable_contracts=['strict_division'], strict_factor=2,
+        lower_bounds={'same_label_subgraph': {'arcs': '2*m_H'}, 'pair_local_subgraph': {'arcs': '2*m'}},
+        scope='Same-label arc-deletion targets of the bidirected source. On positive instances, strict integer '
+              'recovery forces factor two and retains both arcs of each of the m_H edges on a Hamiltonian cycle. '
+              'The union of these arcs attains the bound given a complete witness inventory. A pair-local '
+              'rule correct on the complete input must retain all source arcs, giving the scoped 2*m minimum.',
+        full_primitive_optimality=False, full_route_optimality=False,
+        strict_division_helper_minimum_proved=False,
+    )]
+
+    triangle_proofs = (
+        'NPFormal.PairLocalDecision.compiler_is_mask', 'NPFormal.PairLocalTriangle.correct_iff_shape',
+        'NPFormal.PairLocalExact.correct_iff_unique', 'NPFormal.PairLocalExact.exactWitnesses',
+        'NPFormal.PairLocalTriangle.exact_orders', 'NPFormal.PairLocalSizes.triangle_size',
+        'NPFormal.PairLocalSizes.decision_size_covered', 'NPFormal.PairLocalSizes.exact_size_covered',
+    )
+    if set(triangle_proofs) <= receipt['audited_declarations'].keys():
+        components.append(dict(
+            id='pair-local-hamiltonian-triangle-frontier', evidence='kernel_checked_component',
+            verification=proof_path, theorems=list(triangle_proofs), primitive_consumers=[],
+            applicable_contracts=['decision', 'exact'],
+            semantic_verification=True, exact_parameters_verified=True,
+            lower_bounds={'decision_arcs': '2*m-max_T e(G[T])',
+                          'exact_arcs_for_3_le_n_le_5': '2*m-max_T e(G[T])',
+                          'exact_for_n_ge_6': 'infeasible'},
+            scope='Simple undirected sources with n at least three. Keep source labels and delete arcs using '
+                  'a rule local to each source adjacency bit. T ranges over labeled vertex triples. '
+                  'A directed triangle attains the decision frontier and does so with exact parsimony '
+                  'at orders three through five. Arbitrary same-label and relabeled reductions have separate scopes.',
+            full_primitive_optimality=False, full_route_optimality=False,
+            strict_division_helper_minimum_proved=False,
+        ))
+    degree_two_proofs = (
+        'NPFormal.PairLocalExact.exactOnSource',
+        'NPFormal.DegreeTwoHamiltonian.one_orientation',
+        'NPFormal.DegreeTwoHamiltonian.parameters',
+        'NPFormal.H07Frontend.anchor_minimum',
+        'NPFormal.H07Frontend.key_order',
+        'NPFormal.H07Frontend.compile',
+        'NPFormal.H07Frontend.compact_size',
+        'NPFormal.H07Frontend.compact_matches_extremes',
+        'NPFormal.H07Frontend.witness_count',
+        'NPFormal.DegreeTwoMinimum.arc_minimum',
+        'NPFormal.DegreeTwoMinimum.strict_factor_and_size',
+    )
+    exact_rows = [
+        row['id'] for row in data['implementations']
+        if row.get('id') == 'H07' and row.get('function') == 'undirected_to_directed_bijective'
+        and row.get('status') == 'tested' and row.get('counting') == 'bijective'
+    ]
+    if exact_rows and set(degree_two_proofs) <= receipt['audited_declarations'].keys():
+        components.append(dict(
+            id='hamiltonian-degree-two-anchor', evidence='kernel_checked_component',
+            verification=proof_path, theorems=list(degree_two_proofs), primitive_consumers=exact_rows,
+            applicable_contracts=['decision', 'exact', 'strict_division'],
+            verified_branches={'n_lt_3_or_min_degree_lt_2': [0, 0],
+                               'n_ge_3_and_min_degree_eq_2': ['n', '2*m-2']},
+            lower_bounds={'positive_anchor_only_decision_arcs': '2*m-2',
+                          'positive_anchor_only_exact_arcs': '2*m-2',
+                          'positive_anchor_only_strict_division_arcs': '2*m'},
+            strict_factor=2,
+            scope='Simple undirected sources. H07 chooses the minimum-degree vertex, breaking ties by label. '
+                  'The typed zero and degree-two branches preserve exact counts. Size minima at degree two '
+                  'require a positive source, fixed labels, source-faithful targets and arc changes confined '
+                  'to the chosen anchor. H07 attains the decision and exact minima. H04D attains strict recovery. '
+                  'The high-degree selector uses a separate receipt.',
+            full_primitive_optimality=False, full_route_optimality=False,
+        ))
+    fixed_neighborhood_proofs = (
+        'NPFormal.DegreeThreeHamiltonian.ordered_orientations',
+        'NPFormal.DegreeThreeHamiltonian.one_orientation',
+        'NPFormal.DegreeThreeHamiltonian.witnesses',
+        'NPFormal.H07Frontend.compile', 'NPFormal.H07Frontend.compact_three_size',
+        'NPFormal.AnchorPairCounts.single_pair', 'NPFormal.AnchorPairCounts.transfer_count_contract',
+        'NPFormal.AnchorPairCounts.decision_arc_minimum', 'NPFormal.AnchorPairCounts.exact_arc_minimum',
+        'NPFormal.AnchorPairCounts.exact_degree_limit', 'NPFormal.AnchorPairCounts.strict_arc_minimum',
+        'NPFormal.AnchorPairCounts.strict_bidirected', 'NPFormal.AnchorPairCounts.exact_codec',
+        'NPFormal.AnchorPairCounts.extreme_representation', 'NPFormal.AnchorPairCounts.extreme_decision',
+        'NPFormal.AnchorPairCounts.extreme_exact_three',
+    )
+    if exact_rows and set(fixed_neighborhood_proofs) <= receipt['audited_declarations'].keys():
+        components.append(dict(
+            id='hamiltonian-fixed-anchor-neighborhood', evidence='kernel_checked_component',
+            verification=proof_path, theorems=list(fixed_neighborhood_proofs),
+            primitive_consumers=exact_rows, applicable_contracts=['decision', 'exact', 'strict_division'],
+            verified_branches={'n_ge_3_and_min_degree_eq_3': ['n', '2*m-2']},
+            lower_bounds={'fixed_neighborhood_decision_arcs': '2*m-2',
+                          'fixed_neighborhood_exact_arcs_for_degree_2_or_3': '2*m-2',
+                          'fixed_neighborhood_exact_for_degree_ge_4': 'infeasible',
+                          'fixed_neighborhood_strict_division_arcs': '2*m'},
+            strict_factor=2,
+            scope='Simple undirected sources, fixed vertex labels and a fixed anchor neighborhood of size d>=2. '
+                  'An incident mask is held fixed across all graphs with that neighborhood. Every nonincident '
+                  'edge is bidirected. Single-pair probes transfer ordinary count contracts to the two orientations '
+                  'of each possible pair. H07 attains the exact size at degree three. Its guarded-port branch '
+                  'at degree four and above uses a separate receipt.',
+            full_primitive_optimality=False, full_route_optimality=False,
+        ))
+    selector_path = 'results/hamiltonian-guarded-row-lean.json'
+    selector_proofs = (
+        'NPFormal.SelectorRoster.pairTable_size',
+        'NPFormal.SelectorRoster.emitFromSource_size',
+        'NPFormal.SelectorRoster.rosterWitnesses',
+        'NPFormal.SelectorBijection.targetWitnesses',
+        'NPFormal.SelectorBijection.cycle_count',
+        'NPFormal.SelectorSizes.emitter_size',
+        'NPFormal.SelectorSizes.least_degree_minimum',
+        'NPFormal.SelectorSizes.smaller_division',
+        'NPFormal.CycleRooting.canonicalAtWitnesses',
+        'NPFormal.H07Complete.target',
+        'NPFormal.H07Complete.witnesses',
+        'NPFormal.H07Complete.exact_count',
+        'NPFormal.H07Selection.chosen_key',
+        'NPFormal.H07Selection.selected_sizes',
+        'NPFormal.H07Selection.selected_minimum',
+    )
+    if exact_rows and current_focused_receipt(selector_path, selector_proofs) is not None:
+        components.append(dict(
+            id='hamiltonian-guarded-selector-exact', evidence='kernel_checked_component',
+            verification=selector_path, theorems=list(selector_proofs), primitive_consumers=exact_rows,
+            applicable_contracts=['exact'],
+            verified_branches={'n_ge_3_and_min_degree_ge_4': ['n+11*p', '2*(m-d)+24*p']},
+            lower_bounds={'fixed_selector_over_anchors': ['n+11*p', '2*(m-d)+24*p']},
+            scope='The typed H07 dispatcher emits the public rooted directed target from the source edge list. '
+                  'Exact counts use the ordinary canonical undirected cycle relation, including the empty and '
+                  'low-degree branches. For normalized simple source edges, the typed anchor minimizes degree '
+                  'and breaks ties by label. The selected compact layout attains both size minima over anchors '
+                  'of that fixed layout. Factor-two bidirection is strictly smaller in both dimensions on '
+                  'the high-degree branch. Finite replay compares the selected anchor and complete graph '
+                  'with Python, along with both directions of public witness normalization.',
+            full_primitive_optimality=False, full_route_optimality=False,
+        ))
+    return components
+
+
+def directed_hamiltonian_path_components(data):
+    proof_path = 'results/hamiltonian-directed-paths-lean.json'
+    proofs = (
+        'NPFormal.DirectedCyclePaths.forced_endpoints',
+        'NPFormal.DirectedCyclePaths.pathWitnesses',
+        'NPFormal.FixedCyclePaths.witnesses',
+        'NPFormal.SplitArcTape.graph_from_tape',
+        'NPFormal.SplitArcTape.tape_length',
+        'NPFormal.CycleSplitMask.output_unchanged',
+        'NPFormal.H07DirectedPaths.exact_count',
+        'NPFormal.H07DirectedPaths.high_size',
+        'NPFormal.H07DirectedPaths.high_anchor_minimum',
+    )
+    receipt = current_focused_receipt(proof_path, proofs)
+    suffixes = {'K25-dhc-dhp', 'K25-dhc-st'}
+    admitted = {r['id'] for r in data['implementations']
+                if r['id'] in suffixes and r.get('status') == 'tested' and r.get('counting') == 'bijective'}
+    if receipt is None or admitted != suffixes:
+        return []
+    return [dict(
+        id='hamiltonian-directed-split-paths', evidence='kernel_checked_component',
+        verification=proof_path, theorems=list(proofs), primitive_consumers=sorted(admitted),
+        exact_route_consumers=receipt['routes'], applicable_contracts=['decision', 'exact'],
+        verified_branches={'directed_cycle_order_lt_2': [2, 0],
+                           'directed_cycle_order_ge_2': ['n+1', 'm'],
+                           'compact_h07_high_degree_prefix': ['n+11*p+1', '2*(m-d)+24*p']},
+        lower_bounds={'fixed_label_uniform_masks': ['n+1', 'm'],
+                      'compact_h07_selector_over_anchors_with_fixed_suffix': ['n+11*p+1', '2*(m-d)+24*p']},
+        scope='Both path codecs have ordinary witness inverses, and the two H07 routes compose the same suffix. '
+              'The suffix arc lower bound applies at each order to fixed split labels and one mask shared by '
+              'all loopless directed inputs. Every feasible mask leaves the exact split adjacency. '
+              'The high-degree route minimum ranges over anchor choices in the compact selector with this suffix.',
+        full_primitive_optimality=False, full_route_optimality=False,
+    )]
+
+def hamiltonian_path_components(data):
+    components = directed_hamiltonian_path_components(data)
+    proof_path = 'results/hamiltonian-undirected-paths-lean.json'
+    proofs = (
+        'NPFormal.OneLeafCyclePath.witnesses',
+        'NPFormal.DirectedUndirectedPaths.reduction',
+        'NPFormal.DirectedUndirectedPaths.vertices',
+        'NPFormal.OneLeafEdgeCounts.target_edges',
+        'NPFormal.OneLeafEdgeCounts.small_size',
+        'NPFormal.SpanningLongestPath.witnesses',
+        'NPFormal.SpanningThresholdMinimum.threshold_forced',
+        'NPFormal.H07UndirectedPaths.exact_count',
+        'NPFormal.H07UndirectedPaths.high_size',
+        'NPFormal.H07UndirectedPaths.high_anchor_minimum',
+        'NPFormal.UniformLeafMinimum.positive_budget',
+    )
+    receipt = current_focused_receipt(proof_path, proofs)
+    suffixes = [row['id'] for row in data['implementations']
+                if row['id'] == 'K25-dhc-uhp' and row.get('status') == 'tested'
+                and row.get('counting') == 'bijective']
+    if receipt is not None and suffixes:
+        components.append(dict(
+            id='hamiltonian-undirected-one-leaf-paths', evidence='kernel_checked_component',
+            verification=proof_path, theorems=list(proofs), primitive_consumers=suffixes,
+            exact_route_consumers=receipt['routes'], applicable_contracts=['decision', 'exact'],
+            verified_branches={'directed_cycle_order_lt_2': [2, 0],
+                               'directed_cycle_order_ge_2': ['3*n+1', '2*n+m'],
+                               'compact_h07_high_degree_prefix': ['3*n+33*p+1', '2*n+2*(m-d)+46*p'],
+                               'longest_path_threshold': 'target_path_order'},
+            lower_bounds={'uniform_root_seam_deletion': 'one designated pendant vertex and its edge',
+                          'compact_h07_selector_over_anchors_with_one_leaf': [
+                              '3*n+33*p+1', '2*n+2*(m-d)+46*p'],
+                          'unchanged_graph_order_only_longest_path_threshold': 'target_path_order'},
+            scope='The one-leaf suffix and both H07 compositions have ordinary witness inverses. '
+                  'The intermediate graph sizes are proved and the graph and threshold are compared with '
+                  'Python. The leaf lower bound ranges over fixed pendant-vertex budgets for the uniform '
+                  'split-root seam template. The compact prefix and one-leaf suffix minimize both size '
+                  'coordinates over the same compact layout with a different anchor. At order at least two the spanning threshold '
+                  'is forced among order-only thresholds on the unchanged graph over all undirected inputs.',
+            full_primitive_optimality=False, full_route_optimality=False,
+        ))
+    return components
+
+def native_hamiltonian_path_components(data):
+    proof_path = 'results/native-hamiltonian-paths-lean.json'
+    proofs = (
+        'NPFormal.RegisteredLongestPath.witnesses',
+        'NPFormal.RegisteredLongestPath.parameters',
+        'NPFormal.RegisteredLongestPath.positive_target_vertices',
+        'NPFormal.RegisteredLongestPath.threshold_forced',
+        'NPFormal.NativePathPrefix.witnesses',
+        'NPFormal.NativePathPrefix.mask_factor_after_suffix',
+        'NPFormal.NativePathRoutes.directedLongestWitnesses',
+        'NPFormal.NativePathRoutes.undirectedPathWitnesses',
+        'NPFormal.NativePathRoutes.fixedPathWitnesses',
+        'NPFormal.NativePathRoutes.longestPathWitnesses',
+        'NPFormal.NativePathRoutes.tspWitnesses',
+        'NPFormal.NativePathRoutes.longestCycleWitnesses',
+        'NPFormal.NativePathRouteSizes.directed_prefix',
+        'NPFormal.NativePathRouteSizes.undirected_prefix',
+        'NPFormal.NativePathRouteSizes.fixed_path_arcs',
+        'NPFormal.NativePathRouteSizes.directed_outputs_dominance',
+        'NPFormal.NativePathRouteSizes.undirected_outputs_dominance',
+        'NPFormal.NativePathRouteSizes.tsp_format_minimum',
+        'NPFormal.NativePathEndpointFrontier.equal_count_iff_admits_all',
+        'NPFormal.NativePathEndpointFrontier.directedWitnesses',
+        'NPFormal.NativePathEndpointFrontier.undirectedWitnesses',
+        'NPFormal.NativePathEndpointFrontier.directed_minimum',
+        'NPFormal.NativePathEndpointFrontier.undirected_minimum',
+    )
+    receipt = current_focused_receipt(proof_path, proofs)
+    if receipt is None or receipt['replay'].get('registered_attachment') != 'endpoint_sensitive':
+        return []
+    consumers = {'LW01-longest-path': 'hamiltonian_to_longest_walk',
+                 'RB01-dhp': 'path_to_cycle', 'RB01-uhp': 'path_to_cycle'}
+    primitive = [row['id'] for row in data['implementations']
+                 if consumers.get(row['id']) == row['function']
+                 and row['status'] == 'tested' and row['counting'] == 'bijective'
+                 and (row['function'] != 'path_to_cycle' or row.get('options', {}).get('endpoint_sensitive'))]
+    if set(primitive) != consumers.keys():
+        return []
+    return [dict(
+        id='native-hamiltonian-paths', evidence='kernel_checked_component',
+        verification=proof_path, theorems=list(proofs), primitive_consumers=primitive,
+        exact_route_consumers=receipt['routes'], applicable_contracts=['decision', 'exact'],
+        verified_branches={
+            'empty_undirected_path': [1, 0, 1],
+            'nonempty_undirected_path': ['n', 'm', 'n'],
+            'fixed_endpoint_split': ['N+1', 'M', 0, 'N'],
+        },
+        lower_bounds={
+            'positive_longest_path_target_vertices': 1,
+            'unchanged_graph_order_only_threshold_order_ge_2': 'n',
+            'unsigned_complete_tsp_with_retained_cycle_labels': ['N', 'P', 1, 1, 'P+1'],
+            'fixed_graph_one_root_directed_exact': 'm+|support(start)|+|support(end)|',
+            'fixed_graph_one_root_undirected_exact': 'm+|support(start) union support(end)|',
+        },
+        strict_division_excluded_for_attachment_masks_with_exact_suffix=True,
+        scope='The six listed native routes preserve exact counts with the registered endpoint-sensitive '
+              'attachment. The universal reference preserves the same counts. The endpoint selector preserves the order '
+              'and propagates savings through the fixed graph suffixes. The longest-path threshold bound '
+              'keeps the graph unchanged and requires correctness on every graph of the given order. '
+              'The TSP format bound retains the prefix vertices and assumes complete unsigned fields. '
+              'The per-instance root-mask optimum is attained from a supplied complete source witness enumeration.',
+        full_primitive_optimality=False, full_route_optimality=False,
+    )]
+
+
+def hamiltonian_cycle_destination_components(data):
+    proof_path = 'results/hamiltonian-cycle-destinations-lean.json'
+    proofs = (
+        'NPFormal.SpanningLongestCycle.around_iff',
+        'NPFormal.SpanningLongestCycle.witnesses',
+        'NPFormal.CycleThresholdMinimum.threshold_forced',
+        'NPFormal.SplitCycleDestinations.tsp_count',
+        'NPFormal.SplitCycleDestinations.longest_count',
+        'NPFormal.SplitCycleDestinations.zero_one_parameters',
+        'NPFormal.SplitCycleDestinations.metric_parameters',
+        'NPFormal.SplitCycleDestinations.longest_order',
+        'NPFormal.SplitCycleDestinations.longest_edges',
+        'NPFormal.SplitCycleDestinations.zero_one_minimum',
+        'NPFormal.SplitCycleDestinations.metric_minimum',
+        'NPFormal.SplitCycleDestinations.longest_minimum',
+    )
+    receipt = current_focused_receipt(proof_path, proofs)
+    if receipt is None:
+        return []
+    primitive = [row['id'] for row in data['implementations']
+                 if row['id'] == 'LW01-longest-cycle' and row.get('status') == 'tested'
+                 and row.get('counting') == 'bijective']
+    if not primitive:
+        return []
+    return [dict(
+        id='hamiltonian-cycle-destinations', evidence='kernel_checked_component',
+        verification=proof_path, theorems=list(proofs), primitive_consumers=primitive,
+        exact_route_consumers=receipt['routes'], applicable_contracts=['decision', 'exact'],
+        verified_branches={
+            'longest_cycle_order_lt_2': [0,0,0],
+            'split_to_longest_cycle_order_ge_2': ['3*n','2*n+m','3*n'],
+            'split_to_zero_one_tsp': ['N','P',1,0,1,'P+1'],
+            'split_to_positive_metric_tsp': ['N','P',2,'N','b','2*P+b'],
+        },
+        lower_bounds={
+            'uniform_split_then_spanning_longest_cycle': ['3*n','2*n+m','3*n'],
+            'same_graph_order_only_cycle_threshold_order_ge_4': 'order',
+            'uniform_split_then_unsigned_complete_tsp': ['N','P',1,1,'P+1'],
+            'uniform_split_then_positive_two_cost_tsp': ['N','P',2,'b','2*P+b'],
+        },
+        scope='The H02 routes to both TSP cost formats and to longest cycle preserve exact counts. '
+              'Split size minima compare uniform two-port templates with the same crossing wiring. '
+              'The TSP minima also require split-vertex retention and complete positive-width unsigned '
+              'fields. The positive metric comparison adds a nominal bad cost of at least two and a '
+              'budget at least the target order. At orders at least four, preserving feasibility on '
+              'all undirected graphs forces the order-only threshold for an unchanged graph.',
+        full_primitive_optimality=False, full_route_optimality=False,
+    )]
+
+
+def fixed_hamiltonian_path_cycle_components(data):
+    proof_path = 'results/fixed-hamiltonian-path-cycle-lean.json'
+    proofs = (
+        'NPFormal.FixedPathCycle.count_eq',
+        'NPFormal.FixedPathCycle.vertices',
+        'NPFormal.FixedPathArcFrontier.arc_count',
+        'NPFormal.FixedPathArcFrontier.arc_minimum',
+        'NPFormal.FixedPathArcMinimum.retained_forced',
+        'NPFormal.FixedPathRoutes.cycleWitnesses',
+        'NPFormal.FixedPathRoutes.tspWitnesses',
+        'NPFormal.FixedPathRoutes.directedPathWitnesses',
+        'NPFormal.FixedPathRoutes.undirectedPathWitnesses',
+        'NPFormal.FixedPathRoutes.longestPathWitnesses',
+        'NPFormal.FixedPathRoutes.longestCycleWitnesses',
+    )
+    receipt = current_focused_receipt(proof_path, proofs)
+    if receipt is None or not receipt['replay']['registered_drops_direct']:
+        return []
+    primitive = [row['id'] for row in data['implementations']
+                 if row['id'] == 'K25-st-dhc' and row.get('function') == 'st_path_to_cycle'
+                 and row.get('status') == 'tested' and row.get('counting') == 'bijective']
+    if not primitive:
+        return []
+    return [dict(
+        id='fixed-hamiltonian-path-cycle', evidence='kernel_checked_component',
+        verification=proof_path, theorems=list(proofs), primitive_consumers=primitive,
+        exact_route_consumers=receipt['routes'], applicable_contracts=['decision', 'exact'],
+        verified_branches={
+            'equal_endpoints_order_gt_1': [0, 0],
+            'singleton': [2, 2],
+            'distinct_endpoints': ['n+1', 'm-outdegree(t)-indegree(s)+[t->s]-[n>2 and s->t]+2'],
+        },
+        lower_bounds={'uniform_fixed_label_arc_mask': ['n+1', '2+number_of_retained_old_arcs']},
+        scope='Fix the original labels and the two attachments of the fresh vertex. Over all simple '
+              'digraphs of a given order and fixed distinct endpoints, even decision completeness '
+              'forces a uniform old-arc mask to keep every arc that the registered construction keeps. '
+              'This lower bound also applies to known positive-factor count recovery in the same class. '
+              'The six listed compositions have exact witness equivalences.',
+        full_primitive_optimality=False, full_route_optimality=False,
+    )]
+
+
+def graph_deletion_components(data):
+    from np.research.graph_deletion import verify_mixed_numeric as mixed_numeric
+
+    """Admit focused graph-deletion proofs independently of the canonical receipt."""
+    cnf_rows = [
+        row for row in data['implementations']
+        if row.get('function') == 'deletion_to_cnf' and row.get('status') == 'tested'
+    ]
+    cnf_consumers = tuple(sorted(row['id'] for row in cnf_rows))
+    fan_sources = {'feedback-vertex-set', 'odd-cycle-transversal'}
+    guarded_sources = fan_sources | {'directed-feedback-arc-set'}
+    guarded_consumers = tuple(sorted(row['id'] for row in cnf_rows if row['source'] in guarded_sources))
+    guarded_fan_consumers = tuple(sorted(row['id'] for row in cnf_rows if row['source'] in fan_sources))
+    guarded_port_consumers = tuple(sorted(
+        row['id'] for row in cnf_rows if row['source'] == 'directed-feedback-arc-set'
+    ))
+    auto_budget_consumers = tuple(sorted(
+        row['id'] for row in cnf_rows
+        if row.get('options', {}).get('cardinality_encoding', 'auto') in ('auto', 'direct')
+    ))
+    auto_graph_consumers = tuple(sorted(
+        row['id'] for row in cnf_rows
+        if row.get('options', {}).get('graph_encoding', 'auto') == 'auto'
+    ))
+    narrow_consumers = tuple(sorted(row['id'] for row in cnf_rows if row['target'] == '3sat'))
+    specifications = (
+        (
+            'one-copy-fan-decision',
+            'results/graph-deletion-fan-decision-lean.json',
+            ('NPFormal.DeletionSatFanDecision.decode_encode',
+             'NPFormal.DeletionSatFanDecision.signed_count_law',
+             'NPFormal.DeletionSatDecision.positive_bundle_minimum'),
+            ('GD02D-feedback-vertex-set', 'GD02D-odd-cycle-transversal'),
+            ('decision',),
+            'Simultaneous vertex and edge minima on the fixed base with positive fan widths. '
+            'The signed witness section and rational count law are checked for both predicates.',
+        ),
+        (
+            'directed-arc-deletion-connectors',
+            'results/graph-deletion-arc-division-production.json',
+            ('NPFormal.DeletionSatDivision.count_law',
+             'NPFormal.DeletionSatDivisionRoute.recover_count',
+             'NPFormal.DeletionSatPortOptimum.minimum'),
+            ('GD02-directed-feedback-arc-set', 'GD02F-directed-feedback-arc-set'),
+            ('exact', 'strict_division'),
+            'Fixed base and positive symmetric connector widths. The exact layout minimizes vertices '
+            'and arcs for satisfiable sources. The one-copy layout has a checked tagged count and size law.',
+        ),
+        (
+            'graph-only-cover-view-transport',
+            'results/graph-deletion-graph-views-lean.json',
+            ('NPFormal.DeletionProductionViews.fanAccepts',
+             'NPFormal.DeletionProductionViews.portWitnesses',
+             'NPFormal.DeletionBidirectedView.witnesses'),
+            cnf_consumers,
+            ('exact',),
+            'Accepted bidirected, triangle-fan and port certificates preserve the full raw witness '
+            'inventory, including slack choices. Applies to the graph-only cover view before CNF emission.',
+        ),
+        (
+            'tight-cover-cnf-dispatch',
+            'results/graph-deletion-cover-dispatch-lean.json',
+            ('NPFormal.DeletionCoverDispatch.parsedFan',
+             'NPFormal.DeletionCoverDispatch.parsedPorts',
+             'NPFormal.DeletionCoverDispatch.certifiedPorts',
+             'NPFormal.DeletionCoverDispatch.bidirected',
+             'NPFormal.DeletionCoverDispatch.flat_count',
+             'NPFormal.DeletionCoverDispatch.narrow_count'),
+            cnf_consumers,
+            ('exact',),
+            'At a checked positive tight clique budget, table recognition chooses between the '
+            'compact table and ordinary block layouts. Both emitted widths have exact raw witness codecs.',
+        ),
+        (
+            'tight-cover-table-variable-minima',
+            'results/graph-deletion-cover-dispatch-lean.json',
+            ('NPFormal.DeletionTableOptimum.exact_dense_variables',
+             'NPFormal.DeletionTableOptimum.strict_dense_variables',
+             'NPFormal.DeletionTableOptimum.complete_output',
+             'NPFormal.DeletionTableOptimum.doubleTag',
+             'NPFormal.DeletionTableOptimum.constant_decision'),
+            cnf_consumers,
+            ('decision', 'exact', 'strict_division'),
+            'A P-bit table output with more than 2^(P-1) models attains the exact variable minimum. '
+            'Every strict uniform competitor needs at least P+1 bits. For complete tables the '
+            'exact, factor-two and decision forms attain all four size coordinates.',
+        ),
+        (
+            'slack-cover-cnf-dispatch',
+            'results/graph-deletion-slack-cnf-lean.json',
+            ('NPFormal.DeletionSlackCNF.compile',
+             'NPFormal.DeletionSlackCNF.parsedFan',
+             'NPFormal.DeletionSlackCNF.certifiedPorts',
+             'NPFormal.DeletionSlackCNF.bidirected',
+             'NPFormal.DeletionSlackCNF.narrowLayout'),
+            cnf_consumers,
+            ('exact',),
+            'Checked slack cover views retain every raw mask slot and use exact direct, unary or '
+            'binary budget codecs for both widths. Replay supplies the effective Python recipe.',
+        ),
+        (
+            'vacuous-cover-fixed-mask-minima',
+            'results/graph-deletion-slack-cnf-lean.json',
+            ('NPFormal.DeletionSlackOptimum.vacuous_output',
+             'NPFormal.DeletionSlackOptimum.vacuous_lengths',
+             'NPFormal.DeletionSlackOptimum.fixed_mask_minimum'),
+            cnf_consumers,
+            ('exact',),
+            'When the budget admits every raw mask, distinct ordered base edges with injective slot '
+            'labels give simultaneous clause, literal and width minima over CNFs on the same '
+            'mask coordinates with pointwise identical acceptance.',
+        ),
+        (
+            'constant-deletion-cnf-minima',
+            'results/graph-deletion-constant-cnf-lean.json',
+            ('NPFormal.DeletionConstantCNF.negative',
+             'NPFormal.DeletionConstantCNF.emptySlots',
+             'NPFormal.DeletionConstantCNF.zero',
+             'NPFormal.DeletionConstantCNF.parsedFan',
+             'NPFormal.DeletionConstantCNF.certifiedPorts',
+             'NPFormal.DeletionConstantCNF.reciprocal',
+             'NPFormal.DeletionConstantCNF.accepted_size',
+             'NPFormal.DeletionConstantCNF.rejected_size',
+             'NPFormal.DeletionConstantCNF.rejected_rows_minimum'),
+            cnf_consumers,
+            ('decision', 'exact'),
+            'Zero-variable SAT and 3SAT outputs attain (0,0,0,0) for the unique empty-cut '
+            'witness and (0,1,0,0) for infeasibility. Covers signed negative budgets, '
+            'feasible empty slots, zero budgets with a reflected graph verdict, and positive '
+            'budgets below a checked clique floor. The Python graph verdict is replayed.',
+        ),
+        (
+            'deletion-fallback-dispatch',
+            'results/graph-deletion-fallback-cnf-lean.json',
+            ('NPFormal.DeletionFallbackCNF.compile',
+             'NPFormal.DeletionFallbackCNF.reach_valid',
+             'NPFormal.DeletionFallbackCNF.no_cut_iff',
+             'NPFormal.DeletionFallbackCNF.cycleCandidate',
+             'NPFormal.DeletionFallbackCNF.reach_small',
+             'NPFormal.DeletionFallbackCNF.cycles_small',
+             'NPFormal.DeletionFallbackSelector.graph_exhausted'),
+            cnf_consumers,
+            ('exact',),
+            'Typed SAT and 3SAT outputs after the constant and cover preflight. Normalized graphs '
+            'use the reflected no-cut verdict, a complete bounded cycle tape, or reachability. '
+            'Both recipes share the raw deletion witness inventory.',
+        ),
+        (
+            'deletion-signed-dispatch',
+            'results/graph-deletion-signed-dispatch-lean.json',
+            ('NPFormal.DeletionSignedCNF.compile',
+             'NPFormal.DeletionSignedCNF.naturalize',
+             'NPFormal.DeletionSignedCNF.empty_hits',
+             'NPFormal.DeletionSignedCNF.coverDispatch',
+             'NPFormal.DeletionSignedCNF.reciprocal_recognizes',
+             'NPFormal.DeletionCoverSlots.tight',
+             'NPFormal.DeletionCoverSlots.restore_saturated',
+             'NPFormal.DeletionSignedCoverInputs.ports',
+             'NPFormal.DeletionSignedCoverInputs.oddFan',
+             'NPFormal.DeletionSignedForestInput.forestFan'),
+            cnf_consumers,
+            ('exact',),
+            'One typed signed-budget dispatcher for normalized graphs and both SAT widths. Constant, '
+            'checked-cover and fallback branches preserve ordinary witness counts. Accepted certificates '
+            'supply reciprocal, fan and port cover views. At a tight floor, a saturated injection '
+            'restores every omitted raw slot to false. Python output and witness maps are replayed.',
+        ),
+        (
+            'deletion-raw-cover-discovery',
+            'results/graph-deletion-discovered-views-lean.json',
+            ('NPFormal.DeletionGreedyCliques.fits_by_mask',
+             'NPFormal.DeletionGreedyCliques.first_compatible',
+             'NPFormal.DeletionGreedyCliques.partition_perm',
+             'NPFormal.DeletionGreedyCliques.owner_cliques',
+             'NPFormal.DeletionDiscoveredViews.checked_first_fit',
+             'NPFormal.DeletionDiscoveredViews.reciprocal_recognizes',
+             'NPFormal.DeletionDiscoveredViews.forest_recognizes',
+             'NPFormal.DeletionDiscoveredViews.odd_recognizes',
+             'NPFormal.DeletionDiscoveredViews.ports_recognizes',
+             'NPFormal.DeletionDiscoveredViews.compile'),
+            cnf_consumers,
+            ('exact',),
+            'The Lean compiler computes its own raw graph cover view and first-fit clique '
+            'partition for all four deletion problems and both SAT widths. The Boolean '
+            'membership test agrees with the bitmask subset test. Every returned view '
+            'has a checked raw witness bijection. Python discovery and the resulting '
+            'CNF are compared on the replay cases.',
+        ),
+        (
+            'deletion-bitmap-clique-refinement',
+            'results/graph-deletion-bitmap-cliques-lean.json',
+            ('NPFormal.DeletionBitmapCliques.insert_agrees',
+             'NPFormal.DeletionBitmapCliques.scan_agrees',
+             'NPFormal.DeletionBitmapCliques.partition_agrees',
+             'NPFormal.DeletionBitmapCliques.containing_agrees',
+             'NPFormal.DeletionBitmapCheck.checker_iff',
+             'NPFormal.DeletionBitmapCheck.partition_valid',
+             'NPFormal.DeletionBitmapCheck.checked_agrees'),
+            cnf_consumers,
+            ('exact',),
+            'The nonnegative bitmask first-fit scan yields the same ordered blocks as '
+            'the certified list partition. The executable guard is equivalent to exact '
+            'coverage by disjoint nonempty clique blocks with no high bits. A generated '
+            'partition always passes, and its per-vertex words agree with the typed '
+            'block owners. The replay compares both outputs with Python.',
+        ),
+        (
+            'deletion-packed-protection-guard',
+            'results/graph-deletion-bitmap-cover-guard-lean.json',
+            ('NPFormal.DeletionBitmapProtection.group_bit',
+             'NPFormal.DeletionBitmapProtection.protected_check_iff',
+             'NPFormal.DeletionBitmapCoverGuard.minimum_bound',
+             'NPFormal.DeletionBitmapCoverGuard.check_agrees',
+             'NPFormal.DeletionBitmapCoverGuard.certifies',
+             'NPFormal.DeletionCoverWidthMinimum.least_widths'),
+            guarded_consumers,
+            ('exact',),
+            'On a fixed nonempty base, the packed neighbor tests and minimum-width '
+            'branches agree with the typed cover guard. With the first-fit partition '
+            'fixed, guard acceptance is exactly the componentwise lower bound on '
+            'bundle widths. The replay checks Python guard decisions and attained widths.',
+        ),
+        (
+            'deletion-guard-fan-size-minimum',
+            'results/graph-deletion-bitmap-cover-guard-lean.json',
+            ('NPFormal.DeletionCoverWidthMinimum.cheapest_passes',
+             'NPFormal.DeletionCoverWidthMinimum.minimum_copies',
+             'NPFormal.DeletionCoverWidthMinimum.emitted_minimum',
+             'NPFormal.DeletionCoverWidthMinimum.cheapest_exact'),
+            guarded_fan_consumers,
+            ('exact',),
+            'The least widths attain simultaneous emitted vertex and edge minima '
+            'over undirected fan layouts with the same base and first-fit partition '
+            'that pass the protected-cover guard at this budget. The minimized '
+            'layout inherits the exact core and optional-deletion witness condition.',
+        ),
+        (
+            'deletion-guarded-port-size-minimum',
+            'results/graph-deletion-guarded-port-minimum-lean.json',
+            ('NPFormal.DeletionGuardedPortMinimum.direction_minima',
+             'NPFormal.DeletionGuardedPortMinimum.cheapest_passes',
+             'NPFormal.DeletionGuardedPortMinimum.cheapest_sizes',
+             'NPFormal.DeletionGuardedPortMinimum.emitted_minimum',
+             'NPFormal.DeletionGuardedPortMinimum.labeled_minimum',
+             'NPFormal.DeletionGuardedPortMinimum.cheapest_witnesses',
+             'NPFormal.DeletionGuardedPortMinimum.tight_witnesses'),
+            guarded_port_consumers,
+            ('exact',),
+            'With a fixed nonempty labeled base and first-fit partition, the direct arc '
+            'and least required private detours in each direction minimize both emitted '
+            'sizes among port layouts passing the guard. Checked raw realizations have '
+            'the same minima. The exact codec retains optional cuts at general budgets '
+            'and restricts to minimum core covers at the clique floor.',
+        ),
+        (
+            'deletion-guarded-port-emission',
+            'results/graph-deletion-port-emission-lean.json',
+            ('NPFormal.DeletionPortEmission.shape',
+             'NPFormal.DeletionPortEmission.raw_simple',
+             'NPFormal.DeletionPortEmission.raw_loopless',
+             'NPFormal.DeletionPortEmission.minimizer_sizes',
+             'NPFormal.DeletionPortEmission.minimizer_attained',
+             'NPFormal.DeletionPortEmission.tight_witnesses'),
+            guarded_port_consumers,
+            ('exact',),
+            'The finite port inventories construct their own certified labels and raw arc '
+            'tape. On an ordered simple base the tape gives a simple loopless graph. '
+            'The emitted minimum is attained at the previously proved size vector '
+            'and has exact tight-budget witness inverses. The Python comparison '
+            'accounts for normalization of arc order.',
+        ),
+        (
+            'deletion-normalized-port-cnf',
+            'results/graph-deletion-normalized-port-cnf-lean.json',
+            ('NPFormal.DeletionPortNormalization.canonical',
+             'NPFormal.DeletionPortNormalization.shape',
+             'NPFormal.DeletionPortNormalization.witnesses',
+             'NPFormal.DeletionPortNormalization.witness_slot',
+             'NPFormal.DeletionNormalizedPortCNF.emitted_size',
+             'NPFormal.DeletionNormalizedPortCNF.compile',
+             'NPFormal.DeletionNormalizedPortCNF.tightWitnesses'),
+            guarded_port_consumers,
+            ('exact',),
+            'Lexicographic arc normalization preserves the size and exactly reindexes '
+            'the raw deletion witnesses. The producer can supply the normalized '
+            'guarded view to the signed port compiler at either SAT width. At '
+            'the clique floor the composed codec starts with minimum core covers. '
+            'The replay compares sorted slots and both signed CNF widths with Python.',
+        ),
+        (
+            'deletion-port-recognition',
+            'results/graph-deletion-port-recognition-lean.json',
+            ('NPFormal.DeletionPortSeeds.distinct_ports',
+             'NPFormal.DeletionPortSeeds.seed_scan',
+             'NPFormal.DeletionPortSeeds.pairs_from_seeds',
+             'NPFormal.DeletionPortSeeds.pairs_perm',
+             'NPFormal.DeletionPortRecognition.base_iff',
+             'NPFormal.DeletionPortRecognition.check_shape_iff',
+             'NPFormal.DeletionPortRecognition.arc_name_found',
+             'NPFormal.DeletionPortRecognition.guard_iff',
+             'NPFormal.DeletionPortRecognition.recognizes_iff'),
+            guarded_port_consumers,
+            ('exact',),
+            'On raw directed graphs the seed scan is equivalent to a simultaneous '
+            'exit test and recovered pairs are invariant under arc permutations. '
+            'Discovery accepts precisely when its reconstructed candidate has a '
+            'live positive budget, certified vertex and arc labels, and directional '
+            'widths satisfying the first-fit guard. Accepted arc names resolve to '
+            'their raw positions. Python discovery is compared on replay fixtures.',
+        ),
+        (
+            'deletion-port-scan-conditions',
+            'results/graph-deletion-port-scan-conditions-lean.json',
+            ('NPFormal.DeletionPortShapeInventory.parser_matches_iff',
+             'NPFormal.DeletionPortShapeInventory.link_iff',
+             'NPFormal.DeletionPortScanConditions.unique_ports',
+             'NPFormal.DeletionPortScanConditions.unused_path',
+             'NPFormal.DeletionPortScanConditions.direct_to_entry',
+             'NPFormal.DeletionPortScanConditions.detour_tape',
+             'NPFormal.DeletionPortScanConditions.width_count',
+             'NPFormal.DeletionPortScanConditions.widths_reciprocal',
+             'NPFormal.DeletionPortScanConditions.local_checks'),
+            guarded_port_consumers,
+            ('exact',),
+            'For a simple raw directed tape, the parser shape certificate is equivalent '
+            'to the directed inventory test on the same candidate. Certified labels '
+            'force the singleton-neighbor and endpoint-role tests. The vertex-order '
+            'scan gives the exact detour list and directional count, and admitted '
+            'widths force a reverse connector. Whole scan output is compared with '
+            'the Python reconstruction on replay inputs.',
+        ),
+        (
+            'deletion-port-whole-scan',
+            'results/graph-deletion-port-whole-scan-lean.json',
+            ('NPFormal.DeletionPortWholeScan.scan_vertices',
+             'NPFormal.DeletionPortWholeScan.scan_arcs',
+             'NPFormal.DeletionPortWholeScan.scan_inventories',
+             'NPFormal.DeletionPortWholeScanConverse.shape_from_scan',
+             'NPFormal.DeletionPortWholeScanConverse.shape_iff_scan',
+             'NPFormal.DeletionPortWholeScanConverse.recognizes_iff_scan',
+             'NPFormal.DeletionPortWholeScanCheck.role_check_iff',
+             'NPFormal.DeletionPortWholeScanCheck.inventory_check_iff',
+             'NPFormal.DeletionPortWholeScanCheck.scan_check_agrees'),
+            guarded_port_consumers,
+            ('exact',),
+            'The ordered directed scan model emits the complete vertex and arc '
+            'inventories without duplicates on a certified simple tape. Conversely '
+            'valid scan roles and a complete inventory reconstruct the typed slot '
+            'certificate. The Boolean shape checks agree for any nonempty simple '
+            'raw tape. The ordered output is compared with Python in replay.',
+        ),
+        (
+            'deletion-port-returned-view',
+            'results/graph-deletion-port-returned-view-lean.json',
+            ('NPFormal.DeletionPortEvents.index_iff',
+             'NPFormal.DeletionPortEvents.observed_count',
+             'NPFormal.DeletionPortEvents.width_agrees',
+             'NPFormal.DeletionPortBundles.observed_edges_eq',
+             'NPFormal.DeletionPortBundles.observed_bundles_eq',
+             'NPFormal.DeletionPortBundles.guard_agrees',
+             'NPFormal.DeletionPortBundles.returned_fields',
+             'NPFormal.DeletionPortReturnedView.result_check_iff',
+             'NPFormal.DeletionPortReturnedView.observed_view_agrees'),
+            guarded_port_consumers,
+            ('exact',),
+            'A detour or direct arc contributes one count event to its ordered key. '
+            'The event counts agree with the typed widths, and reciprocal counts '
+            'give the same sorted bundles and guard input. On clean raw directed '
+            'graphs the model agrees with discovery on both rejection and exact '
+            'returned coordinates. Replay captures the actual Python guard arguments '
+            'and exhaustively checks the raw witnesses of the returned fixture views.',
+        ),
+        (
+            'deletion-fan-scan-inventory',
+            'results/graph-deletion-fan-scan-lean.json',
+            ('NPFormal.DeletionFanScan.assigned_iff',
+             'NPFormal.DeletionFanScanShape.names_injective',
+             'NPFormal.DeletionFanScanShape.shape_iff',
+             'NPFormal.DeletionFanScanShape.scan_check_iff',
+             'NPFormal.DeletionFanScanInventory.inventories_iff',
+             'NPFormal.DeletionFanScanInventory.raw_sizes',
+             'NPFormal.DeletionFanScanGuard.result_check_agrees',
+             'NPFormal.DeletionFanScanGuard.scanWitnesses'),
+            guarded_fan_consumers,
+            ('exact',),
+            'On loopless undirected tapes, the two-neighbor assignment test '
+            'is equivalent to the typed shape check. On normalized simple '
+            'tapes, canonical emission accounts for every vertex and edge '
+            'exactly once and gives the raw size identities. The scan and '
+            'bitmap guard produce the existing witness equivalence on all '
+            'raw slots. Replay compares the ordered Python inventories, '
+            'guard arguments, returned view fields and raw witnesses.',
+        ),
+        (
+            'deletion-ordered-fan-dispatch',
+            'results/graph-deletion-ordered-fan-dispatch-lean.json',
+            ('NPFormal.DeletionFanScanOrder.observed_base_eq',
+             'NPFormal.DeletionFanScanOrder.core_rank',
+             'NPFormal.DeletionFanScanOrder.observed_group_eq',
+             'NPFormal.DeletionFanScanOrder.observed_bundles_eq',
+             'NPFormal.DeletionFanOrderedTapes.observed_satellites_eq',
+             'NPFormal.DeletionFanOrderedTapes.observed_vertex_tape_eq',
+             'NPFormal.DeletionFanOrderedTapes.observed_edge_tape_eq',
+             'NPFormal.DeletionFanScanDispatch.observed_view_agrees',
+             'NPFormal.DeletionFanScanDispatch.compile_agrees'),
+            guarded_fan_consumers,
+            ('exact',),
+            'On sorted and endpoint-normalized undirected tapes, the raw '
+            'base filter, vertex-order groups and ranked width list recover '
+            'the same ordered tapes and optional view as the typed layout. '
+            'Substituting the scan preserves the full signed compiler selection '
+            'and both witness maps for every request and SAT width. Replay '
+            'checks the actual Python guard arguments and emitted CNF.',
+        ),
+        (
+            'deletion-mask-cover-no-cut',
+            'results/graph-deletion-mask-cover-dispatch-lean.json',
+            ('NPFormal.DeletionMaskCoverDispatch.mask_relation',
+             'NPFormal.DeletionMaskCoverDispatch.no_cut_eq_empty',
+             'NPFormal.DeletionMaskCoverDispatch.compile_known_eq',
+             'NPFormal.DeletionMaskCoverDispatch.compile_agrees',
+             'NPFormal.DeletionDiscoveredMaskCover.keeps_masks',
+             'NPFormal.DeletionDiscoveredMaskCover.verdict_from_view',
+             'NPFormal.DeletionDiscoveredMaskCover.compile_agrees'),
+            cnf_consumers,
+            ('exact',),
+            'Every discovered cover in the four deletion modes preserves '
+            'the raw mask. With a certified view the no-cut verdict is '
+            'the emptiness of its base-edge list. The executable shortcut '
+            'preserves the full signed compiler selection for every request '
+            'and SAT width, with exact clauses and both witness maps.',
+        ),
+        (
+            'deletion-direct-no-cut',
+            'results/graph-deletion-direct-no-cut-lean.json',
+            ('NPFormal.DeletionNoCutBits.seed_iff',
+             'NPFormal.DeletionNoCutBits.pivot_iff',
+             'NPFormal.DeletionNoCutReach.directed_iff',
+             'NPFormal.DeletionNoCutReach.odd_iff',
+             'NPFormal.DeletionNoCutForest.forest_iff',
+             'NPFormal.DeletionDirectNoCut.check_iff',
+             'NPFormal.DeletionDirectNoCut.check_eq',
+             'NPFormal.DeletionDirectNoCut.selection_eq'),
+            cnf_consumers,
+            ('exact',),
+            'Graph checks for the empty mask give the same no-cut verdict '
+            'as the reachability circuit on clean tapes in all four deletion '
+            'modes. Replacing the preflight preserves the complete signed '
+            'selection, including clauses and both witness maps, for every '
+            'recipe request and output width.',
+        ),
+        (
+            'deletion-measured-recipe-selection',
+            'results/graph-deletion-measured-fallback-lean.json',
+            (
+                'NPFormal.DeletionProgramScore.block_widths',
+                'NPFormal.DeletionProgramScore.script_score',
+                'NPFormal.DeletionProgramScore.choose_budget_eq',
+                'NPFormal.DeletionBareCycleScore.prefix_score',
+                'NPFormal.DeletionBareCycleScore.budget_rows_eq',
+                'NPFormal.DeletionBareCycleScore.bare_measure_eq',
+                'NPFormal.DeletionMeasuredChoice.select_agrees',
+                'NPFormal.DeletionMeasuredChoice.minimum',
+                'NPFormal.DeletionMeasuredFallback.compile_agrees',
+                'NPFormal.DeletionMeasuredSigned.compile_agrees',
+            ),
+            cnf_consumers,
+            ('exact',),
+            'Exact scores for guarded programs and fresh-prefix cycle rows '
+            'give the same literal-first minimum within the automatic '
+            'recipe menu. The signed Lean compiler preserves the selected '
+            'branch, ordered clauses and both witness maps on every clean input.',
+        ),
+        (
+            'deletion-budget-score-minimum',
+            'results/graph-deletion-fallback-cnf-lean.json',
+            ('NPFormal.DeletionBudgetSelection.binomial_entry',
+             'NPFormal.DeletionBudgetSelection.direct_allowed_iff',
+             'NPFormal.DeletionBudgetSelection.automatic_minimum'),
+            auto_budget_consumers,
+            ('exact',),
+            'Lexicographic (L,n,m,k) minimum over standalone exact budget tapes with one reserved '
+            'false bit at the chosen width. Direct subset rows enter the comparison only when '
+            'their binomial count meets the cutoff. Forced direct requests use the same '
+            'comparison when the cutoff excludes direct enumeration.',
+        ),
+        (
+            'deletion-graph-score-minimum',
+            'results/graph-deletion-fallback-cnf-lean.json',
+            ('NPFormal.DeletionFallbackSelector.graph_auto_minimum',
+             'NPFormal.DeletionFallbackSelector.graph_auto_tie'),
+            auto_graph_consumers,
+            ('exact',),
+            'The public automatic graph setting attains the lexicographic (L,n,m,k) minimum '
+            'over the completed-cycle and reachability CNFs at the fixed effective budget '
+            'recipe and width. A tie selects cycles.',
+        ),
+        (
+            'deletion-numeric-route-frontier',
+            ('results/graph-deletion-numeric-routes-lean.json',
+             'results/graph-deletion-numeric-route-proofs.json'),
+            ('NPFormal.FiniteRouteFrontier.after_nondominated',
+             'NPFormal.FiniteRouteFrontier.after_covers',
+             'NPFormal.DeletionFallbackRoutes.extend',
+             'NPFormal.DeletionFallbackRoutes.best_nondominated',
+             'NPFormal.DeletionFallbackRoutes.best_covers',
+             'NPFormal.DeletionFallbackRoutes.memoized_sum_eq',
+             'NPFormal.MemoizedPartition.output_eq',
+             'NPFormal.DeletionFallbackRoutes.subsetSum',
+             'NPFormal.DeletionFallbackRoutes.knapsack',
+             'NPFormal.DeletionFallbackRoutes.partition'),
+            narrow_consumers,
+            ('exact',),
+            'After the constant and cover preflight, compare all eight budget/graph request pairs '
+            'through the typed 3SAT stage and the fixed exact suffix for Subset Sum, Knapsack or '
+            'Partition. The frontier retains every nondominated final item-count and declared '
+            'field-width vector, including ties. Each omitted candidate has a surviving '
+            'componentwise bound. Both Lean witness maps compose on the typed intermediate '
+            'instances.',
+        ),
+        (
+            'deletion-signed-numeric-frontier',
+            'results/graph-deletion-signed-routes-lean.json',
+            ('NPFormal.DeletionSignedRoutes.evaluate',
+             'NPFormal.DeletionSignedRoutes.request_count',
+             'NPFormal.DeletionSignedRoutes.request_member',
+             'NPFormal.DeletionSignedRoutes.best_nondominated',
+             'NPFormal.DeletionSignedRoutes.best_covers',
+             'NPFormal.DeletionSignedRoutes.subsetSum',
+             'NPFormal.DeletionSignedRoutes.knapsack',
+             'NPFormal.DeletionSignedRoutes.partition'),
+            cnf_consumers,
+            ('exact',),
+            'Complete Pareto frontier after each fixed exact numeric suffix over 48 requests. '
+            'Includes both SAT widths, every budget and graph request, and the options to use '
+            'or bypass a supplied checked cover. All candidate witness codecs compose on '
+            'the signed source. Comparisons use final declared size vectors.',
+        ),
+        (
+            'deletion-signed-mixed-numeric-portfolio',
+            mixed_numeric.RECEIPT,
+            mixed_numeric.DECLARATIONS,
+            cnf_consumers,
+            ('decision', 'exact', 'conditional_raw_division'),
+            'All 48 signed CNF requests paired with both positional suffixes, compared on '
+            'each completed Subset Sum, Knapsack and Partition size vector. The mixed-only '
+            'menu retains the same nondominated vectors. Checked-cover use is optional and '
+            'raw Partition admits filtering by the actual orientation divisor.',
+        ),
+    )
+    tested = {r['id'] for r in data['implementations'] if r.get('status') == 'tested'}
+    components = []
+    for identifier, receipt_paths, declarations, consumers, contracts, scope in specifications:
+        if not tested.issuperset(consumers):
+            continue
+        sources = (receipt_paths,) if isinstance(receipt_paths, str) else receipt_paths
+        for receipt_path in sources:
+            receipt = current_focused_receipt(receipt_path, declarations)
+            if receipt is not None:
+                break
+        else:
+            continue
+        if identifier == 'deletion-numeric-route-frontier':
+            if receipt['replay'].get('cross_language_numeric_replay'):
+                scope += ' Replay compares the complete numeric instances, size vectors, frontiers and witness data.'
+            else:
+                scope += ' Python routes have independent finite checks. Executable Lean-to-Python comparison remains open.'
+        components.append(dict(
+            id=identifier, evidence='kernel_checked_component', verification=receipt_path,
+            theorems=list(declarations), primitive_consumers=list(consumers),
+            applicable_contracts=list(contracts), scope=scope,
+            full_primitive_optimality=False, full_route_optimality=False,
+            strict_division_helper_minimum_proved=False,
+        ))
+        if identifier in ('deletion-signed-numeric-frontier', 'deletion-signed-mixed-numeric-portfolio'):
+            components[-1]['scoped_route_cells'] = [
+                dict(source=source,target=target)
+                for source in sorted({row['source'] for row in cnf_rows})
+                for target in ('subset-sum','knapsack','partition')
+            ]
+    receipt_path = 'results/graph-deletion-sat-source-lean.json'
+    primitive_theorems = ('NPFormal.DeletionSatSource.fanReduction',
+                          'NPFormal.DeletionSatSource.portReduction')
+    receipt = current_focused_receipt(receipt_path, primitive_theorems)
+    if receipt is not None:
+        from np.research.graph_deletion.typed_routes import TARGETS, compile_routes
+        from np.routing import route_registry
+        _, route_theorems, exact_routes = compile_routes(data, route_registry())
+        if (exact_routes == receipt.get('typed_route_ids')
+                and set(route_theorems) <= receipt['audited_declarations'].keys()):
+            components.append(dict(
+                id='deletion-sat-source-routes', evidence='kernel_checked_component',
+                verification=receipt_path, theorems=[*primitive_theorems, *route_theorems],
+                primitive_consumers=['GD02-' + target for target in TARGETS],
+                exact_route_consumers=exact_routes, applicable_contracts=['exact'],
+                scope='Lean composes the typed mixed-bundle SAT-to-deletion adapters with the '
+                      'registered typed prefixes. Each route has both ordinary witness inverses '
+                      'and a factor-one count law. Python adapter correspondence is checked '
+                      'on finite labeled inventories.',
+                full_primitive_optimality=False, full_route_optimality=False,
+            ))
+    return components
+
+
+def checked_generated_routes(receipt, data, select, generate, namespace):
+    from np.routing import route_registry
+
+    routes = route_registry()
+    _, _, names, ids = generate(data, routes)
+    theorems = [f'NPFormal.{namespace}.{name}{suffix}' for name in names
+                for suffix in ('', '_factor', '_witnesses')]
+    if (ids != receipt.get('routes') or receipt.get('route_steps') !=
+            {r['id']: r['steps'] for r in select(routes)}
+            or not set(theorems) <= receipt['audited_declarations'].keys()):
+        return None
+    return ids, theorems
+
+
+def set_cover_components(data):
+    from np.research.set_cover_ilp.routes import NAMESPACE, PRIMITIVE_THEOREMS, STEPS, generate, selected
+
+    receipt_path = 'results/set-cover-ilp-lean.json'
+    closed_sizes = ('NPFormal.SetCoverILP.transpose_incidences', 'NPFormal.SetCoverILP.hitting_nonzeros',
+                    'NPFormal.SetCoverILP.graph_incidences', 'NPFormal.SetCoverILP.payload_formula')
+    minimum = ('NPFormal.MinimalCoverage.ilp_minimum', 'NPFormal.MinimalCoverage.emitted_minimum',
+               'NPFormal.MinimalCoverage.empty_frontier', 'NPFormal.SetCoverILP.fixed_budget_minimum')
+    guarded = ('NPFormal.GuardedCoverage.parameters', 'NPFormal.GuardedCoverage.constant_minimum',
+               'NPFormal.GuardedCoverage.dominates_fixed', 'NPFormal.GuardedCoverage.zero_only')
+    from np.research.set_cover_ilp.verify_sparse import EXTREME_THEOREMS, RESOLVED_THEOREMS, THEOREMS as sparse_theorems
+    sparse_path = 'results/set-cover-sparse-count-lean.json'
+    sparse = []
+    if current_focused_receipt(sparse_path, sparse_theorems) is not None:
+        sparse.append(dict(
+            id='sparse-hitting-set-dense-count-capacity', evidence='kernel_checked_component',
+            verification=sparse_path, theorems=list(sparse_theorems), primitive_consumers=['SC02-hitting-set'],
+            applicable_contracts=['decision', 'exact', 'strict_division'],
+            scope='For a binary-declared universe of size n, no indexed sets and budget n-1, '
+                  'the count is 2^n-1. Every dense Boolean ILP with a positive uniform count '
+                  'factor has payload at least n+1 for n at least two. The complemented '
+                  'one-row codec attains the exact minimum. A free tag attains the n+2 bit '
+                  'minimum for strict division, with factor two. '
+                  'Decision alone attains zero payload on this family.',
+            full_primitive_optimality=False, full_route_optimality=False,
+        ))
+    if current_focused_receipt(sparse_path, RESOLVED_THEOREMS) is not None:
+        sparse.append(dict(
+            id='resolved-set-cover-ilp-bounds', evidence='kernel_checked_component',
+            verification=sparse_path, theorems=list(RESOLVED_THEOREMS),
+            applicable_contracts=['decision', 'exact', 'strict_division'],
+            scope='For a vacuous budget, the reference keeps the selection coordinates, omits '
+                  'the budget row and attains all dense size minima among equivalent positive '
+                   'coverage systems with independently equivalent inequalities. This is an exact '
+                  'witness codec. For a negative budget or an empty obligation, every equivalent '
+                  'decision or positive-factor target has zero witnesses, and the zero-coordinate '
+                   'contradiction attains the unrestricted false-format minimum. These are '
+                   'the branch proofs underlying the registered guarded dispatcher.',
+            full_primitive_optimality=False, full_route_optimality=False,
+        ))
+    if current_focused_receipt(sparse_path, EXTREME_THEOREMS) is not None:
+        sparse.append(dict(
+            id='bounded-set-constant-count-contracts', evidence='kernel_checked_component',
+            verification=sparse_path, theorems=list(EXTREME_THEOREMS),
+            applicable_contracts=['decision', 'exact', 'strict_division'],
+            scope='Every rejected input has an empty witness product for any positive divisor. '
+                  'A zero budget with no obligations has exactly one source witness. The free-bit '
+                  'target has two witnesses and attains the dense format minimum over all strict '
+                  'uniform count factors. The exact zero-variable true target dominates it, so '
+                  'the strict alternative is a proof reference.',
+            full_primitive_optimality=False, full_route_optimality=False,
+        ))
+    receipt = current_focused_receipt(receipt_path, PRIMITIVE_THEOREMS + closed_sizes + minimum + guarded)
+    if receipt is None:
+        return sparse
+    matched = checked_generated_routes(receipt, data, selected, generate, NAMESPACE)
+    if matched is None:
+        return sparse
+    ids, route_theorems = matched
+    return [
+        dict(id='bounded-set-incidence-reductions', evidence='kernel_checked_component',
+             verification=receipt_path, theorems=[*PRIMITIVE_THEOREMS, *closed_sizes, *route_theorems],
+             primitive_consumers=list(STEPS), exact_route_consumers=ids, applicable_contracts=['exact'],
+             scope='Indexed transpose in both directions, the two vertex-cover incidence adapters '
+                   'and the two dense ILP adapters share ordinary witness inverses and exact composed '
+                   'counts. Finite replay checks the labeled Python targets and both witness maps.',
+             full_primitive_optimality=False, full_route_optimality=False),
+        dict(id='bounded-set-fixed-budget-ilp-minimum', evidence='kernel_checked_component',
+             verification=receipt_path, theorems=list(minimum),
+             primitive_consumers=['SC02-set-cover', 'SC02-hitting-set'], applicable_contracts=['exact'],
+             scope='On the live active-budget branch, retain all selection coordinates and the budget inequality. Allow '
+                   'any equivalent positive obligation system and one equivalent inequality per support. '
+                   'The distinct minimal supports force the row bound. The emitter simultaneously '
+                   'minimizes rows, nonzeros, both signed field widths and dense bit payload in this class.',
+             full_primitive_optimality=False, full_route_optimality=False),
+        dict(id='bounded-set-guarded-ilp', evidence='kernel_checked_component',
+             verification=receipt_path, theorems=list(guarded),
+             primitive_consumers=['SC02-set-cover', 'SC02-hitting-set'],
+             applicable_contracts=['decision', 'exact'],
+             scope='The registered dispatcher has a bijection on each branch and all six exact '
+                   'dense size coordinates. It dominates the fixed-budget compiler. Its '
+                   'constant branches attain the format minima and its vacuous-budget branch '
+                   'uses the minimum positive support system on the retained coordinates.',
+             full_primitive_optimality=False, full_route_optimality=False),
+        *sparse,
+    ]
+
+
+def registered_deletion_components(data):
+    from np.research.graph_deletion.registered_routes import DFVS, NAMESPACE, declarations, generate, selected, selected_counted
+    from np.research.graph_deletion.verify_registered_routes import BOUNDS, BRIDGES
+    from np.routing import route_registry
+
+    path = 'results/graph-deletion-registered-routes-lean.json'
+    receipt = current_focused_receipt(path, BOUNDS + BRIDGES)
+    if receipt is None:
+        return []
+    matched = checked_generated_routes(receipt, data, lambda catalogue: selected(data, catalogue), generate, NAMESPACE)
+    if matched is None:
+        return []
+    exact_routes, theorems = matched
+    counted = selected_counted(data, route_registry())
+    if (receipt.get('counted_routes') != [r['id'] for r in counted] or
+            receipt.get('counted_steps') != {r['id']: r['steps'] for r in counted}):
+        return []
+    common = dict(
+        evidence='kernel_checked_component', verification=path,
+        full_primitive_optimality=False, full_route_optimality=False,
+    )
+    return [
+        dict(id='registered-deletion-compiler-routes', theorems=[*BRIDGES,*theorems],
+             primitive_consumers=[*declarations(data),DFVS], exact_route_consumers=exact_routes,
+             uniform_count_route_consumers=[r['id'] for r in counted],
+             applicable_contracts=['exact','strict_division'], strict_factor=2,
+             scope='The four graph-deletion predicates share a signed-budget adapter. '
+                   'All registered CNF recipes and the bidirected tuple-graph compiler '
+                   'have typed witness inverses. The raw NAE suffix supplies one global '
+                   'factor-two tag to the counted compositions.',
+             **common),
+        dict(id='deletion-reciprocal-arc-minimum', theorems=list(BOUNDS[:3]), primitive_consumers=[DFVS],
+             applicable_contracts=['decision','exact'], lower_bounds={'arcs':'2m'},
+             upper_bounds={'arcs':'2m'},
+             scope='For a fixed simple undirected base with m edges, same-label loopless '
+                   'directed graphs whose feasible deletion masks equal all base cover '
+                   'masks need both arcs of each base edge. The registered bidirected '
+                   'construction attains the arc bound.',
+             **common),
+    ]
+
+
+def registered_matching_components(data):
+    from np.research.set_matching.registered_routes import NAMESPACE, STEPS, generate, selected
+    from np.research.set_matching.verify_registered_routes import BOUNDS, BRIDGES
+    from np.routing import route_registry
+
+    path = 'results/matching-registered-routes-lean.json'
+    receipt = current_focused_receipt(path, BOUNDS + BRIDGES)
+    if receipt is None:
+        return []
+    matched = checked_generated_routes(receipt, data, lambda catalogue: selected(data, catalogue), generate, NAMESPACE)
+    if matched is None:
+        return []
+    exact_routes, theorems = matched
+    counted = selected(data, route_registry(), counted=True)
+    if (receipt.get('counted_routes') != [r['id'] for r in counted] or
+            receipt.get('counted_steps') != {r['id']: r['steps'] for r in counted}):
+        return []
+    common = dict(evidence='kernel_checked_component', verification=path,
+                  full_primitive_optimality=False, full_route_optimality=False)
+    return [
+        dict(id='registered-matching-routes', theorems=[*BRIDGES,*theorems], primitive_consumers=list(STEPS),
+             exact_route_consumers=exact_routes, uniform_count_route_consumers=[r['id'] for r in counted],
+             applicable_contracts=['exact','strict_division'], strict_factor=2,
+             scope='Raw distinct matching rows use the same membership bits through threshold matching, '
+                   'X3C and packing. The X3C compiler uses checked exact-cover recipes. '
+                   'A raw NAE suffix supplies one global factor-two tag.', **common),
+        dict(id='matching-private-binary-minimum', theorems=list(BOUNDS[:5]),
+             primitive_consumers=['SM10-1-in-3sat','SM10-positive-1-in-3sat'], applicable_contracts=['exact'],
+             lower_bounds={'part_size':2, 'triples':4}, upper_bounds={'part_size':2, 'triples':4},
+             scope='An isolated balanced gadget with distinct triples that independently encodes one '
+                   'free bit needs at least two elements in each part and four triples. The four-row '
+                   'unused-variable component has exactly two matchings.', **common),
+        dict(id='matching-distinct-port-minimum', theorems=[BOUNDS[5]], primitive_consumers=['SM05'],
+             applicable_contracts=['exact'], lower_bounds={'universe':'3q'}, upper_bounds={'universe':'3q'},
+             scope='An X3C incidence translation with an injective label for each element of the '
+                   'three size-q parts needs 3q labels. The offset encoding attains the universe and '
+                   'identifier-width bounds in this class.', **common),
+        dict(id='matching-identity-threshold-minimum', theorems=list(BOUNDS[6:]), primitive_consumers=['SM06'],
+             applicable_contracts=['exact'], lower_bounds={'threshold_bits':'signed_width(q)'},
+             upper_bounds={'threshold_bits':'signed_width(q)'},
+             scope='With the same parts, triples and membership word, a satisfiable positive-size '
+                   'perfect matching input requires threshold q. At q=0 the bound 0 attains the '
+                   'minimum signed width. These claims apply to inputs with a perfect matching.', **common),
+    ]
+
+
+def matching_ilp_components(data):
+    from np.research.set_matching import registered_matching_ilp as recipes
+    from np.research.set_matching.verify_matching_ilp import BOUNDS, BRIDGES, RECEIPT, SIZES
+
+    receipt = current_focused_receipt(RECEIPT, BRIDGES+SIZES+BOUNDS)
+    if receipt is None:
+        return []
+    matched = checked_generated_routes(receipt,data,lambda catalogue: recipes.selected(data,catalogue),
+                                       recipes.generate,recipes.NAMESPACE)
+    if matched is None:
+        return []
+    routes,theorems = matched
+    common = dict(evidence='kernel_checked_component',verification=RECEIPT,
+                  full_primitive_optimality=False,full_route_optimality=False)
+    return [
+        dict(id='matching-incidence-ilp-exact',theorems=[*BRIDGES,*SIZES,*theorems],
+             primitive_consumers=list(recipes.STEPS),exact_route_consumers=routes,
+             applicable_contracts=['exact'],
+             scope='Set packing, threshold matching, X3C and perfect matching preserve their '
+                   'indexed selection words. Identical sorted incidence supports share their '
+                   'constraints. Singleton capacity rows are omitted. Missing coverage and '
+                   'thresholds above the selection width use the fixed false instance. '
+                   'Lean checks the live dense field, row and payload formulas.', **common),
+        dict(id='matching-ilp-full-cube-and-rejection-minima',theorems=list(BOUNDS),
+             primitive_consumers=['SM09-set-packing','SM09-3-dimensional-matching'],
+             applicable_contracts=['decision','exact','strict_division'],
+             scope='For a nonpositive threshold with no active overlap support, all t selection '
+                   'bits are free. The dense Boolean ILP minima use zero rows and t variables '
+                   'for exact counting, t+1 for strict positive uniform division, and zero '
+                   'for decision. A free extra bit attains factor two. A threshold above t '
+                   'attains the fixed false format minimum for every positive count factor '
+                   'and for decision. These bounds apply to those input regimes.', **common),
+    ]
+
+
+def clique_partition_components(data):
+    from np.research.clique_partitions import registered_routes as recipes
+    from np.research.clique_partitions.verify import BOUNDS, BRIDGES, DOMAIN_BOUNDS, RECEIPT
+
+    receipt = current_focused_receipt(RECEIPT, BRIDGES+BOUNDS+DOMAIN_BOUNDS)
+    if receipt is None or receipt['direct_variants'] != [*recipes.STEPS,*recipes.COMPLEMENTS]:
+        return []
+    matched = checked_generated_routes(receipt,data,lambda catalogue: recipes.selected(data,catalogue),
+                                       recipes.generate,recipes.NAMESPACE)
+    if matched is None:
+        return []
+    routes,theorems = matched
+    common = dict(evidence='kernel_checked_component',verification=RECEIPT,
+                  full_primitive_optimality=False,full_route_optimality=False)
+    return [
+        dict(id='clique-partition-witness-maps',theorems=[*BRIDGES,*theorems],
+             primitive_consumers=[*recipes.STEPS,*recipes.COMPLEMENTS],
+             exact_route_consumers=routes,applicable_contracts=['exact'],
+             scope='Canonical unordered partitions correspond to normalized coloring words on '
+                   'the complement. Signed bounds, the empty graph and the rejected input '
+                   'are included. The SAT compiler preserves all declared variables through '
+                   'normalization and the palette or matching branch.', **common),
+        dict(id='clique-partition-free-cube-minima',theorems=list(BOUNDS),
+             primitive_consumers=['CP01-sat-matching','CP01-3sat-matching'],
+             applicable_contracts=['decision','exact','strict_division'],
+             scope='For n free Boolean bits, every clique partition target with the exact '
+                   'count has at least n edges, and every strict positive uniform target '
+                   'has at least n+1 edges. Matchings attain both bounds, with factor two '
+                   'in the strict case. Vertex minima also hold for degree-at-most-one '
+                   'targets. The empty true target attains the decision size minima.', **common),
+        dict(id='clique-partition-binary-label-minimum',theorems=list(DOMAIN_BOUNDS),
+             primitive_consumers=['CP04-sat-binary','CP04-3sat-binary'],
+             applicable_contracts=['exact'],
+             scope='On the complete graph every triangular label domain is realized. Each '
+                   'row with a standalone decoder needs at least the bit length of the '
+                   'largest label. The bit codec attains it and uses zero bits for a '
+                   'singleton. This bounds the raw label fields before circuit emission.', **common),
+    ]
+
+
+def clique_partition_cnf_components(data):
+    from np.research.clique_partitions import partition_cnf_routes as recipes
+    from np.research.clique_partitions.verify_partition_cnf import BRIDGES, MINIMA, RECEIPT
+    from np.research.clique_partitions import verify_partition_one_hot as one_hot
+    from np.research.clique_partitions import verify_one_hot_comparison as comparison
+    from np.research.clique_partitions import verify_numeric_frontier as numeric
+    from np.research.clique_partitions import verify_four_payload as four
+    from np.research.clique_partitions import verify_mixed_numeric as mixed_numeric
+
+    one_hot_components = []
+    receipt = current_focused_receipt(one_hot.RECEIPT,one_hot.DECLARATIONS)
+    if receipt is not None and set(receipt['direct_variants']) == set(one_hot.MODES):
+        one_hot_components.append(dict(
+            id='clique-partition-one-hot-cnf-exact', evidence='kernel_checked_component',
+            verification=one_hot.RECEIPT, theorems=list(one_hot.DECLARATIONS),
+            primitive_consumers=receipt['direct_variants'], applicable_contracts=['exact'],
+            semantic_verification=True, exact_parameters_verified=True,
+            scope='The triangular one-hot domains use either explicit pair conflicts or '
+                  'functional prefix counters. Positive labels require their immediate '
+                  'predecessor on an earlier vertex. Nonedges forbid equal labels. Lean '
+                  'verifies both ordinary witness inverses and width and size accounting.',
+            full_primitive_optimality=False,full_route_optimality=False,
+        ))
+    if current_focused_receipt(comparison.RECEIPT,comparison.DECLARATIONS) is not None:
+        one_hot_components.append(dict(
+            id='clique-partition-two-block-layout-comparison', evidence='kernel_checked_component',
+            verification=comparison.RECEIPT, theorems=list(comparison.DECLARATIONS),
+            primitive_consumers=[*recipes.STEPS,*one_hot.MODES], applicable_contracts=['decision','exact'],
+            scope='On complete graphs with effective block bound two, the binary cube '
+                  'strictly improves the clause coordinate of either one-hot layout '
+                  'and weakly improves variables, occurrences and width. The cube '
+                  'attains the exact variable and zero-row lower bounds in this scenario.',
+            full_primitive_optimality=False,full_route_optimality=False,
+        ))
+
+    numeric_receipt = current_focused_receipt(numeric.RECEIPT,numeric.DECLARATIONS)
+    if numeric_receipt is not None and numeric_receipt['registered_routes'] == numeric.current_routes():
+        by_destination = numeric_receipt['registered_routes']
+        one_hot_components.extend((
+            dict(id='clique-partition-numeric-route-frontier', evidence='kernel_checked_component',
+                 verification=numeric.RECEIPT,
+                 theorems=[name for name in numeric.DECLARATIONS if '.PartitionNumericFrontier.' in name],
+                 exact_route_consumers=[route for routes in by_destination.values() for route in routes],
+                 scoped_route_cells=[dict(source=numeric.plans.SOURCE,target=q) for q in sorted(by_destination)],
+                 applicable_contracts=['decision','exact','conditional_raw_division'],
+                 scope='Eight positional compositions per endpoint, using the five CP04 prefixes and '
+                       'each exact SAT-to-3SAT detour. The complete finite frontier retains every '
+                       'nondominated final item, width and payload vector. Both exact witness inverses '
+                       'compose. Raw Partition orientation has factor one on empty tapes and two '
+                       'otherwise, on the same numeric instances as the exact quotient.',
+                 full_primitive_optimality=False,full_route_optimality=False),
+            dict(id='clique-partition-numeric-cube-minima', evidence='kernel_checked_component',
+                 verification=numeric.RECEIPT,
+                 theorems=[name for name in numeric.DECLARATIONS if '.PartitionNumericCube.' in name],
+                 scoped_route_cells=[dict(source=numeric.plans.SOURCE,target=q) for q in ('subset-sum','knapsack')],
+                 applicable_contracts=['decision','exact','strict_division'],
+                 scope='For complete graphs with effective block bound two, the zero-integer '
+                       'references attain every declared field and payload minimum over all targets '
+                       'of the corresponding numeric relation. Exact counting uses n-1 items. '
+                       'Strict uniform recovery needs n items and attains that bound with divisor two. '
+                       'Decision needs zero items. The exact reference strictly improves the item '
+                       'coordinate of every compared positional route.',
+                 full_primitive_optimality=False,full_route_optimality=False),
+        ))
+
+    if current_focused_receipt(four.RECEIPT,four.DECLARATIONS) is not None:
+        one_hot_components.append(dict(
+            id='clique-partition-four-vertex-partition-payload', evidence='kernel_checked_component',
+            verification=four.RECEIPT, theorems=list(four.DECLARATIONS),
+            scoped_route_cells=[dict(source=numeric.plans.SOURCE,target='partition')],
+            applicable_contracts=['decision','exact','strict_division'],
+            scope='On the complete four-vertex graph with effective block bound two, direct codecs '
+                  'attain the minimum dense positive-weight Partition payload. Normalized exact and '
+                  'strict division take 14 and 16 bits. Raw exact and strict division take 10 and 14 '
+                  'bits. Decision takes zero bits. Both strict minima are attained with divisor two. '
+                  'The theorem minimizes payload within each witness convention.',
+            full_primitive_optimality=False,full_route_optimality=False,
+        ))
+
+    mixed_receipt = current_focused_receipt(mixed_numeric.RECEIPT, mixed_numeric.DECLARATIONS)
+    if mixed_receipt is not None and mixed_receipt['registered_routes'] == numeric.current_routes():
+        one_hot_components.append(dict(
+            id='clique-partition-mixed-route-frontier', evidence='kernel_checked_component',
+            verification=mixed_numeric.RECEIPT, theorems=list(mixed_numeric.DECLARATIONS),
+            scoped_route_cells=[dict(source=numeric.plans.SOURCE,target=q) for q in sorted(numeric.plans.TAILS)],
+            applicable_contracts=['decision','exact','conditional_raw_division'],
+            scope='Eight exact CP04 prefix routes each paired with both positional suffixes. '
+                  'The mixed-only menu retains exactly the nondominated final size vectors, '
+                  'including within each raw Partition divisor class. The exact direct cube '
+                  'strictly improves every positional choice for the complete two-block Subset Sum '
+                  'and Knapsack instances.',
+            full_primitive_optimality=False,full_route_optimality=False,
+        ))
+
+    receipt = current_focused_receipt(RECEIPT, BRIDGES+MINIMA)
+    if receipt is None or receipt['direct_variants'] != list(recipes.STEPS):
+        return one_hot_components
+    matched = checked_generated_routes(receipt,data,lambda catalogue: recipes.selected(data,catalogue),
+                                       recipes.generate,recipes.NAMESPACE)
+    if matched is None:
+        return one_hot_components
+    routes,theorems = matched
+    common = dict(evidence='kernel_checked_component',verification=RECEIPT,
+                  full_primitive_optimality=False,full_route_optimality=False)
+    return one_hot_components + [
+        dict(id='clique-partition-binary-cnf-exact',theorems=[*BRIDGES,*theorems],
+             primitive_consumers=list(recipes.STEPS),exact_route_consumers=routes,
+             applicable_contracts=['exact'],
+             scope='The actual binary compiler packs triangular domains, tracks a prefix maximum, '
+                   'and forbids equal words on nonedges. Total shared gates and private clause '
+                   'prefixes give both ordinary witness inverses. The signed constant branches, '
+                   'width-three layout and complete two-block shortcut are included.', **common),
+        dict(id='clique-partition-cnf-cube-minima',theorems=list(MINIMA),
+             primitive_consumers=list(recipes.STEPS),applicable_contracts=['decision','exact','strict_division'],
+             scope='A complete n-vertex graph with effective bound two has a free cube of n-1 '
+                   'bits. Over all CNF outputs, exact counting requires at least n-1 variables '
+                   'and strict positive uniform recovery needs at least n. Clause-free targets '
+                   'attain these minima, with a factor-two comparison for strict recovery. '
+                   'The zero-dimensional true target attains the decision bound. On a certified '
+                   'rejection branch the empty clause attains the one-clause lower bound.', **common),
+    ]
+
+
+def raw_coloring_cnf_components(data):
+    from np.research.color_tables import raw_coloring_routes as recipes
+    from np.research.color_tables.verify_raw_coloring import BRIDGES, MINIMA, RECEIPT
+    from np.research.color_tables import verify_normalized_layout as normalized
+    from np.research.color_tables import verify_normalized_cnf as normalized_cnf
+
+    layouts = []
+    receipt = current_focused_receipt(normalized.RECEIPT,normalized.DECLARATIONS)
+    selected = [r['id'] for r in normalized.selected(data)]
+    if receipt is not None and receipt['direct_variants'] == selected:
+        layouts.append(dict(
+            id='normalized-coloring-label-width', evidence='kernel_checked_component',
+            verification=normalized.RECEIPT, theorems=list(normalized.DECLARATIONS),
+            primitive_consumers=selected, applicable_contracts=['exact'],
+            lower_bounds={'uniform_positive_field_width':'max(1,bit_length(min(n,k)-1))'},
+            upper_bounds={'uniform_positive_field_width':'max(1,bit_length(min(n,k)-1))'},
+            scope='On edgeless graphs of positive order each label below min(n,k) is '
+                  'realized in the final row. A positive uniform field width and '
+                  'standalone row decoder therefore need the emitted width. The '
+                  'palette cap and normalization predicate are checked.',
+            full_primitive_optimality=False,full_route_optimality=False,
+        ))
+    receipt = current_focused_receipt(normalized_cnf.RECEIPT,normalized_cnf.DECLARATIONS)
+    if receipt is not None and receipt['direct_variants'] == selected:
+        layouts.append(dict(
+            id='normalized-coloring-cnf-exact', evidence='kernel_checked_component',
+            verification=normalized_cnf.RECEIPT, theorems=list(normalized_cnf.DECLARATIONS),
+            primitive_consumers=selected, applicable_contracts=['exact'],semantic_verification=True,
+            scope='The normalized-coloring compiler checks consecutive label introduction '
+                  'using stored ripple increments and equality comparisons. The proof covers '
+                  'both SAT widths, both source palettes, both witness inverses, and all '
+                  'constant cases. Replay checks clause order and the full closed size vector.',
+            full_primitive_optimality=False,full_route_optimality=False,
+        ))
+
+    receipt = current_focused_receipt(RECEIPT, BRIDGES+MINIMA)
+    if receipt is None or receipt['direct_variants'] != list(recipes.STEPS):
+        return layouts
+    matched = checked_generated_routes(receipt,data,lambda catalogue: recipes.selected(data,catalogue),
+                                       recipes.generate,recipes.NAMESPACE)
+    if matched is None:
+        return layouts
+    routes,theorems = matched
+    common = dict(evidence='kernel_checked_component',verification=RECEIPT,
+                  full_primitive_optimality=False,full_route_optimality=False)
+    return layouts + [
+        dict(id='raw-three-color-inclusion',theorems=['NPFormal.RawColorWords.includeThree'],
+             primitive_consumers=[r['id'] for r in data['implementations'] if r['function']=='color_inclusion'
+                                  and r['source']=='3-coloring' and r['target']=='graph-coloring'],
+             applicable_contracts=['exact'],semantic_verification=True,
+             scope='Retain the complete input graph and the labeled coloring word. The graph '
+                   'coloring instance carries palette size three explicitly.', **common),
+        dict(id='raw-coloring-cnf-exact',theorems=[*BRIDGES,*theorems],primitive_consumers=list(recipes.STEPS),
+             applicable_contracts=['exact'],exact_route_consumers=routes,
+             scope='The raw labeled graph-coloring and 3-coloring frontends use the same binary '
+                   'fields, prefix comparisons and asserted disjunctions of edge parities. The '
+                   'checked constant cases include an empty graph, an empty palette and a '
+                   'complete graph exceeding its palette. The proof preserves variable IDs '
+                   'and allocation order and checks the width-three bound and size equations.', **common),
+        dict(id='raw-coloring-edgeless-variable-minima',theorems=list(MINIMA),primitive_consumers=list(recipes.STEPS),
+             applicable_contracts=['exact','strict_division'],
+             scope='For an edgeless n-vertex graph with positive palette size k, a positional '
+                   'rank and an interval CNF attain the unrestricted exact variable minimum '
+                   'ceil(log2(k^n)). Strict positive uniform recovery needs one additional '
+                   'variable, and a factor-two interval attains the bound. A power-of-two '
+                   'count gives clause-free attainments in either width mode. This is a '
+                   'reference for the edgeless class. The registered frontend uses its '
+                   'ordinary per-vertex layout.', **common),
+    ]
+
+
+def hamiltonian_path_verifier_components(data):
+    from np.research.native_hamiltonian_paths import path_verifier_routes as recipes
+    from np.research.native_hamiltonian_paths.verify_path_verifier import BRIDGES, COMPARISONS, RECEIPT
+
+    receipt = current_focused_receipt(RECEIPT, BRIDGES+COMPARISONS)
+    if receipt is None or receipt['direct_variants'] != list(recipes.STEPS):
+        return []
+    matched = checked_generated_routes(receipt,data,lambda catalogue: recipes.selected(data,catalogue),
+                                       recipes.generate,recipes.NAMESPACE)
+    if matched is None:
+        return []
+    routes,theorems = matched
+    common = dict(evidence='kernel_checked_component',verification=RECEIPT,
+                  full_primitive_optimality=False,full_route_optimality=False)
+    return [
+        dict(id='hamiltonian-path-verifier-exact',theorems=[*BRIDGES,*theorems],
+             primitive_consumers=list(recipes.STEPS),applicable_contracts=['exact'],exact_route_consumers=routes,
+             scope='The three path frontends share a position-major permutation matrix with '
+                   'nonedge exclusions, undirected endpoint normalization and optional endpoint pins. '
+                   'The proof includes constant outputs, exact prefix narrowing and live size formulas.', **common),
+        dict(id='hamiltonian-path-verifier-comparisons',theorems=list(COMPARISONS),
+             primitive_consumers=list(recipes.STEPS),applicable_contracts=['exact','strict_division'],
+             scope='A compact exact reference omits diagonal transition clauses and, for undirected paths, '
+                   'equal-endpoint orientation exclusions already implied by the permutation matrix. '
+                   'The strict variant applies to undirected inputs of order at least two. It saves '
+                   'the remaining orientation clauses and recovers the raw count with a reversal tag of factor two. '
+                   'These comparisons cover the registered layout and the reference layouts in their stated regimes.', **common),
+    ]
+
+
+def long_walk_cnf_components(data):
+    from np.research.long_walks.verify_walk_live import BRIDGES, MINIMA, RECEIPT, entries
+
+    receipt = current_focused_receipt(RECEIPT, BRIDGES+MINIMA)
+    if receipt is None:
+        return []
+    variants = [row['id'] for row in entries(data)]
+    if receipt['direct_variants'] != variants:
+        return []
+    common = dict(evidence='kernel_checked_component',verification=RECEIPT,applicable_contracts=['exact'],
+                  full_primitive_optimality=False,full_route_optimality=False)
+    return [
+        dict(id='long-walk-cnf-live',theorems=list(BRIDGES),primitive_consumers=variants,
+             scope='The live LW02 path and cycle encodings share a typed sentinel codec, position '
+                   'row layout, terminal checks and fully defined one-hot counters. The path singleton '
+                   'layout is separately exact on edgeless graphs. These proofs cover those branches.', **common),
+        dict(id='long-walk-cnf-row-frontier',theorems=list(MINIMA),primitive_consumers=variants,
+             scope='The scoped comparison varies only the two registered one-hot layouts of a row '
+                   'under a fixed width cap. Edgeless positive singleton counts attain the unrestricted '
+                   'variable minimum in ordinary CNF. A width-three restriction can add prefix variables.', **common),
+    ]
+
+
+def registered_walk_components(data):
+    from np.research.long_walks import registered_walk_routes as recipes
+    from np.research.long_walks import verify_narrow_frontier as narrow
+    from np.research.long_walks import verify_complete_rank as ranked
+    from np.research.long_walks import verify_knapsack_factor as counted
+    from np.research.long_walks import verify_knapsack_payload as payload
+    from np.research.long_walks import verify_fifteen_frontier as fifteen
+    from np.research.long_walks.verify_registered_walk_routes import BRIDGES, MINIMA, RECEIPT
+
+    receipt = current_focused_receipt(RECEIPT, BRIDGES+MINIMA)
+    if receipt is None or receipt['direct_variants'] != list(recipes.steps(data)):
+        return []
+    matched = checked_generated_routes(receipt,data,lambda catalogue: recipes.selected(data,catalogue),
+                                       recipes.generate,recipes.NAMESPACE)
+    if matched is None:
+        return []
+    routes,theorems = matched
+    common = dict(evidence='kernel_checked_component',verification=RECEIPT,
+                  full_primitive_optimality=False,full_route_optimality=False)
+    frontier = []
+    if current_focused_receipt(narrow.RECEIPT,narrow.DECLARATIONS) is not None:
+        frontier.append(dict(
+            id='long-walk-narrow-prefix-frontier', evidence='kernel_checked_component',
+            verification=narrow.RECEIPT, theorems=list(narrow.DECLARATIONS),
+            primitive_consumers=[f'LW02-{source}-{suffix}' for source in recipes.VIEWS
+                                 for suffix in ('sat-direct','3sat-compact')],
+            scoped_route_cells=[dict(source=s,target='3sat') for s in recipes.VIEWS],
+            applicable_contracts=['decision','exact','strict_division'],
+            scope='On the live LW02 branch, compare native compact, the pair-guarded short chain '
+                  'and the full exact chain. All three are bijective, and the complete vectors '
+                  'give a coordinatewise minimum with the native compact layout. The same '
+                  'comparison holds among their independent one-bit division references. '
+                  'Typed dispatch uses the native fallback for the guarded route on other branches.',
+            strict_factor=2, full_primitive_optimality=False, full_route_optimality=False,
+        ))
+    if current_focused_receipt(ranked.RECEIPT,ranked.DECLARATIONS) is not None:
+        common_rank = dict(evidence='kernel_checked_component',verification=ranked.RECEIPT,
+                           theorems=list(ranked.DECLARATIONS),primitive_consumers=[],
+                           applicable_contracts=['decision','exact','strict_division'],
+                           strict_factor=2,full_primitive_optimality=False,full_route_optimality=False)
+        frontier.extend((
+            dict(id='complete-walk-ranked-cnf', **common_rank,
+                 scoped_route_cells=[dict(source=s,target=t) for s in recipes.VIEWS for t in ('sat','3sat')],
+                 scope='Complete undirected spanning paths and cycles have polynomial ordinal '
+                       'witness bijections. The raw rank interval attains the arbitrary-target '
+                       'variable minimum for exact and strict count recovery, and minimizes the '
+                       'other raw coordinates under its fixed binary decoder. The width-three '
+                       'routes attain the variable bounds on the auxiliary-free branch. '
+                       'The positive decision class has the empty true target.'),
+            dict(id='complete-walk-ranked-knapsack', **common_rank,
+                 scoped_route_cells=[dict(source=s,target='knapsack') for s in recipes.VIEWS],
+                 scope='Complete undirected spanning paths and cycles rank into a capacity-only '
+                       'threshold on indexed items. Exact and factor-two routes attain the '
+                       'arbitrary-target item lower bounds. The threshold weights and capacity '
+                       'are minimal for the fixed binary rank decoder with the goal zero, '
+                       'including the independent orientation tag. The decision target has no items.'),
+        ))
+    if current_focused_receipt(counted.RECEIPT,counted.DECLARATIONS) is not None:
+        frontier.append(dict(
+            id='complete-walk-knapsack-factor-minimum', evidence='kernel_checked_component',
+            verification=counted.RECEIPT, theorems=list(counted.DECLARATIONS),
+            primitive_consumers=[], scoped_route_cells=[dict(source=s,target='knapsack') for s in recipes.VIEWS],
+            applicable_contracts=['strict_division'], strict_factor=13,
+            scope='For 2520 complete spanning walk witnesses, the fixed minimum-width binary '
+                  'rank decoder using capacity alone has minimum strict payload 35 at factor 13. '
+                  'The theorem compares every integer factor greater than one. The 79-bit exact '
+                  'interval uses three fewer items.',
+            full_primitive_optimality=False, full_route_optimality=False,
+        ))
+    if current_focused_receipt(payload.RECEIPT,payload.DECLARATIONS) is not None:
+        frontier.append(dict(
+            id='complete-walk-knapsack-payload-minima', evidence='kernel_checked_component',
+            verification=payload.RECEIPT, theorems=list(payload.DECLARATIONS),
+            primitive_consumers=[], scoped_route_cells=[dict(source=s,target='knapsack') for s in recipes.VIEWS],
+            applicable_contracts=['decision','exact','strict_division'], strict_factor=2,
+            scope='On the 2520-witness complete spanning path and cycle inputs, decision needs '
+                  'two bits. All exact and strictly uniform Knapsack targets require at least '
+                  '27 and 29 integer payload bits respectively. The strict lower bound covers '
+                  'every integer factor greater than one. The independent weight and profit '
+                  'blocks attain both bounds. With all fields one bit wide, thirteen exact '
+                  'and fourteen strict items are minimal and attained.',
+            full_primitive_optimality=False, full_route_optimality=False,
+        ))
+    verified = current_focused_receipt(fifteen.RECEIPT,fifteen.DECLARATIONS)
+    if verified is not None and verified['source_ids'] == list(fifteen.SOURCE_IDS):
+        frontier.append(dict(
+            id='ranked-fifteen-cnf-frontier', evidence='kernel_checked_component',
+            verification=fifteen.RECEIPT, theorems=list(fifteen.DECLARATIONS), primitive_consumers=[],
+            scoped_route_cells=[dict(source=s,target=t) for s in fifteen.SOURCE_IDS for t in ('sat','3sat')],
+            applicable_contracts=['decision','exact','strict_division'], strict_factor=2,
+            scope='For count 15*2^b, the width-four single-clause and width-two three-clause '
+                  'tapes attain the entire raw CNF size frontier. The latter attains all '
+                  '3SAT coordinates. Strict bounds quantify over every divisor greater than '
+                  'one, with factor two attaining them. The 60-witness rank is verified for '
+                  'complete spanning paths and cycles, complete undirected Hamiltonian paths '
+                  'and cycles, and six-vertex TSP with budget at least six times the largest weight.',
+            full_primitive_optimality=False, full_route_optimality=False,
+        ))
+    return [
+        dict(id='long-walk-cnf-registered',theorems=[*BRIDGES,*theorems],
+             primitive_consumers=list(recipes.steps(data)),applicable_contracts=['exact'],exact_route_consumers=routes,
+             scope='The executable Lean preflight constructs connected-component and rooted-forest '
+                   'certificates on simple undirected graphs. Typed witness maps cover all LW02 '
+                   'branches and the registered exact compositions. Python bitmap discovery and '
+                   'emission are compared by bounded replay.', **common),
+        dict(id='long-walk-edgeless-cube-minima',theorems=list(MINIMA),
+             primitive_consumers=['LW02-longest-path-sat-direct','LW02-longest-path-sat-compact',
+                                  'LW02-longest-path-3sat-compact'],
+             applicable_contracts=['decision','exact','strict_division'],
+             scope='For an edgeless order-2^b path graph with a qualifying singleton, the '
+                   'zero-variable true CNF attains the decision minimum. The registered index '
+                   'attains the exact variable minimum b and zero clauses, occurrences and '
+                   'width in both target modes. Strict uniform recovery needs at least b+1 '
+                   'variables and a full cube of that width attains the bound with divisor '
+                   'two. The same strict variable lower bound of ceil(log2(n))+1 holds '
+                   'at arbitrary positive edgeless orders.', **common),
+    ] + frontier
+
+
+def cover_to_directed_components(data):
+    from np.research.graph_deletion import verify_cover_to_directed as audit
+
+    receipt = current_focused_receipt(audit.RECEIPT,audit.BRIDGES)
+    if receipt is None:
+        return []
+    matched = checked_generated_routes(receipt,data,audit.selected,audit.generate,audit.NAMESPACE)
+    if matched is None:
+        return []
+    routes,theorems = matched
+    return [dict(
+        id='cover-to-directed-deletion',theorems=[*audit.BRIDGES,*theorems],primitive_consumers=['GD01'],
+        evidence='kernel_checked_component',verification=audit.RECEIPT,exact_route_consumers=routes,
+        applicable_contracts=['exact'],full_primitive_optimality=False,full_route_optimality=False,
+        scope='Bidirecting every edge preserves each cover mask and the signed bound. A loopless '
+              'target on the same labels that agrees on acyclicity for every deletion mask must '
+              'use both arcs of each input edge. The constructed target attains the 2m arc bound '
+              'in this class.',
+    )]
+
+
+def registered_sm10_components(data):
+    from np.research.set_matching.registered_sm10 import NAMESPACE, STEPS, generate, selected
+    from np.research.set_matching.verify_registered_sm10 import PROOFS
+
+    path = 'results/matching-sm10-lean.json'
+    receipt = current_focused_receipt(path, PROOFS)
+    if receipt is None:
+        return []
+    matched = checked_generated_routes(receipt, data, lambda catalogue: selected(data, catalogue), generate, NAMESPACE)
+    if matched is None:
+        return []
+    routes, theorems = matched
+    return [dict(
+        id='exact-one-matching-witnesses', theorems=[*PROOFS,*theorems], primitive_consumers=list(STEPS),
+        evidence='kernel_checked_component', verification=path, exact_route_consumers=routes,
+        applicable_contracts=['exact'], full_primitive_optimality=False, full_route_optimality=False,
+        scope='The signed and positive exact-one compilers share one typed theory of the actual '
+              'numbered triples. The occurrence cycles, clause and filler incidence, and independent '
+              'unused-variable components give inverse maps on full ordinary membership words.',
+    )]
+
+
+def registered_circuit_components(data):
+    from np.research.circuits import registered_sat_circuit, registered_circuit_cnf
+    from np.research.circuits import verify_registered_sat_circuit, verify_registered_circuit_cnf
+    from np.research.circuits.verify_gate_minimum import DECLARATIONS
+    from np.routing import route_registry
+
+    recipes = (
+        (registered_sat_circuit, verify_registered_sat_circuit, 'results/sat-circuit-lean.json',
+         'sat-circuit-witnesses', 'sat-circuit-inversion-minimum', ['g','wires'],
+         'Typed clauses emit the ordered negative-literal and OR banks and an optional final AND. '
+         'Both witness directions preserve every original input bit on the live and true branches.',
+         'Within a direct inversion bank that provides a named inversion for each negatively '
+         'used input, one row and one wire per distinct negative input are necessary and attained.'),
+        (registered_circuit_cnf, verify_registered_circuit_cnf, 'results/circuit-cnf-lean.json',
+         'circuit-cnf-witnesses', 'circuit-cnf-reachable-gate-minimum', ['n','m','L'],
+         'An ordered reachable-gate compiler preserves the exact signed clause tape and unique '
+         'extensions with a shared constant, aliases, a left AND fold and optional OR-prefix lowering.',
+         'The backward output slice is the least dependency-closed selection of raw nodes. '
+         'Its gate count is minimum within dependency-closed selections of the original circuit.'),
+    )
+    components = []
+    for recipe, audit, path, exact_id, bound_id, fields, exact_scope, bound_scope in recipes:
+        receipt = current_focused_receipt(path, audit.BRIDGES + audit.BOUNDS)
+        if receipt is None:
+            continue
+        matched = checked_generated_routes(receipt, data, lambda catalogue: recipe.selected(data, catalogue),
+                                           recipe.generate, recipe.NAMESPACE)
+        if matched is None:
+            continue
+        routes, theorems = matched
+        common = dict(evidence='kernel_checked_component', verification=path, primitive_consumers=list(recipe.STEPS),
+                      applicable_contracts=['exact'], full_primitive_optimality=False, full_route_optimality=False)
+        counted = {}
+        if recipe is registered_circuit_cnf:
+            selected = recipe.selected(data, route_registry(), counted=True)
+            ids = [row['id'] for row in selected]
+            if (receipt.get('counted_routes') != ids or
+                    receipt.get('counted_steps') != {row['id']:row['steps'] for row in selected}):
+                continue
+            counted = dict(uniform_count_route_consumers=ids, strict_factor=2,
+                           applicable_contracts=['exact','strict_division'])
+        components.extend((
+            dict(id=exact_id, theorems=[*audit.BRIDGES,*theorems], exact_route_consumers=routes,
+                 verified_parameters=fields, scope=exact_scope, **(common | counted)),
+            dict(id=bound_id, theorems=list(audit.BOUNDS), scope=bound_scope, **common),
+        ))
+    path = 'results/circuit-gate-minimum-lean.json'
+    if current_focused_receipt(path, DECLARATIONS) is not None:
+        common = dict(evidence='kernel_checked_component', verification=path, applicable_contracts=['exact'],
+                      full_primitive_optimality=False, full_route_optimality=False)
+        components.extend((
+            dict(id='circuit-and-layout-frontier', theorems=list(DECLARATIONS[:4]),
+                 primitive_consumers=['B07-sat','B07-3sat'],
+                 scope='For AND fan-in above two, signed single-gate De Morgan lowering strictly improves '
+                       'variables, clauses and occurrences in unrestricted CNF. With binary prefix splitting '
+                       'to width three, the fold uses the same variables and strictly fewer clauses and '
+                       'occurrences. Both alternatives uniquely extend every input assignment.', **common),
+            dict(id='circuit-helper-free-or-minimum', theorems=list(DECLARATIONS[4:]),
+                 primitive_consumers=['B07-sat'],
+                 lower_bounds={'clauses':'d+1','literal_occurrences':'3d+1','width':'d+1'},
+                 scope='For d positive-arity distinct input pins and one output pin, define the full '
+                       'OR table using CNF over exactly these pins. The direct full definition '
+                       'simultaneously attains the three bounds.', **common),
+        ))
+    return components
+
+
+def coverage_deletion_components(data):
+    from np.research.set_cover_ilp.deletion_routes import NAMESPACE, generate, selected
+
+    receipt_path = 'results/coverage-deletion-routes-lean.json'
+    receipt = current_focused_receipt(receipt_path, ())
+    if receipt is None:
+        return []
+    matched = checked_generated_routes(receipt, data, selected, generate, NAMESPACE)
+    if matched is None:
+        return []
+    routes, theorems = matched
+    return [dict(
+        id='bounded-set-to-graph-deletion', evidence='kernel_checked_component',
+        verification=receipt_path, theorems=theorems, exact_route_consumers=routes,
+        applicable_contracts=['exact'],
+        scope='The actual guarded Set Cover and Hitting Set ILP maps compose with the typed '
+              '3SAT encoder and the three exact graph-deletion adapters. Dominating Set '
+              'also uses the checked compressed incidence prefix. Lean proves both inverse '
+              'laws and a factor-one count for each registered chain. Labeled outputs and '
+              'both witness maps are compared with Python on finite inputs.',
+        full_primitive_optimality=False, full_route_optimality=False,
+    )]
+
+
+def pseudo_boolean_components(data):
+    from np.research.pseudo_boolean.routes import NAMESPACE, STEPS, generate, selected
+    from np.research.pseudo_boolean.verify import PUBLIC_PROOFS
+    from np.research.pseudo_boolean.verify_cardinality_one import THEOREMS
+
+    route_path = 'results/pseudo-boolean-routes-lean.json'
+    declarations = tuple(f'NPFormal.{name}' for name in PUBLIC_PROOFS)
+    receipt = current_focused_receipt(route_path, declarations)
+    components = []
+    if receipt is not None:
+        matched = checked_generated_routes(receipt, data, selected, generate, NAMESPACE)
+        if matched is not None:
+            routes, theorems = matched
+            components.append(dict(
+                id='pseudo-boolean-registered-exact-routes', evidence='kernel_checked_component',
+                verification=route_path, theorems=[*declarations,*theorems],
+                primitive_consumers=list(STEPS), exact_route_consumers=routes,
+                applicable_contracts=['exact'],
+                scope='Lean proves the witnessed clause-to-row map, mixed signed-row expansion and '
+                      'reverse ILP view. Generated chains prove both inverse laws and factor one. '
+                      'Finite replay checks the Python labels, emitted parameters and witness maps.',
+                full_primitive_optimality=False, full_route_optimality=False,
+            ))
+    minimum_path = 'results/pseudo-boolean-cardinality-one-lean.json'
+    if current_focused_receipt(minimum_path, THEOREMS) is not None:
+        components.append(dict(
+            id='exactly-one-dense-ilp-fixed-coordinates', evidence='kernel_checked_component',
+            verification=minimum_path, theorems=list(THEOREMS),
+            primitive_consumers=['C02', 'K25-ilp-subset-sum'], applicable_contracts=['exact'],
+            scope='For an isolated exactly-one equality on n>=2 Boolean coordinates, '
+                  'the target preserves the complete Boolean predicate on those labels. '
+                  'Arbitrary signed dense inequalities in this class require at least '
+                  'two rows, 2n nonzeros, two bits in each signed field and 4n+4 payload bits. '
+                  'The actual two opposite inequalities attain all bounds jointly.',
+            full_primitive_optimality=False, full_route_optimality=False,
+        ))
+    return components
+
+
+def quadratic_components(data):
+    from np.research.quadratic.routes import NAMESPACE, PRIMITIVE, generate, selected
+    from np.research.quadratic.verify import BRIDGE_PROOFS, SCOPE_PROOFS
+
+    receipt_path = 'results/quadratic-routes-lean.json'
+    receipt = current_focused_receipt(receipt_path, BRIDGE_PROOFS+SCOPE_PROOFS)
+    if receipt is None:
+        return []
+    matched = checked_generated_routes(receipt, data, selected, generate, NAMESPACE)
+    if matched is None:
+        return []
+    routes, theorems = matched
+    return [
+        dict(id='quadratic-registered-exact-routes', evidence='kernel_checked_component',
+             verification=receipt_path, theorems=[*BRIDGE_PROOFS,*theorems],
+             primitive_consumers=[PRIMITIVE], exact_route_consumers=routes,
+             applicable_contracts=['exact'],
+             scope='Normalized QUBO threshold witnesses biject with all feasible Boolean ILP words. '
+                   'Lean checks the registered three-row bridge, its full size vector, and the '
+                   'factor-one composed witness maps. Finite replay checks Python correspondence.',
+             full_primitive_optimality=False, full_route_optimality=False),
+        dict(id='quadratic-independent-product-layout', evidence='kernel_checked_component',
+             verification=receipt_path, theorems=[*SCOPE_PROOFS,BRIDGE_PROOFS[-1]],
+             primitive_consumers=[PRIMITIVE], applicable_contracts=['exact'],
+             scope='Arbitrary signed conjunction rows on each fixed pair of inputs and their '
+                   'labeled output, one common field per signed data stream, and a fixed '
+                   'objective row. The two attained layouts dominate all independent '
+                   'block layouts in this class, including mixtures.',
+             full_primitive_optimality=False, full_route_optimality=False),
+    ]
+
+
+def sat_ilp_components(data):
+    from np.research.pseudo_boolean.sat_ilp_routes import NAMESPACE, STEPS, generate, selected
+    from np.research.pseudo_boolean.verify_sat_ilp_routes import PROOFS
+
+    path = 'results/sat-ilp-routes-lean.json'
+    receipt = current_focused_receipt(path, PROOFS)
+    if receipt is None:
+        return []
+    matched = checked_generated_routes(receipt,data,lambda catalogue: selected(data,catalogue),generate,NAMESPACE)
+    if matched is None:
+        return []
+    routes,theorems = matched
+    scope = dict(evidence='kernel_checked_component',verification=path,primitive_consumers=list(STEPS),
+                 applicable_contracts=['exact'],full_primitive_optimality=False,full_route_optimality=False)
+    return [
+        dict(id='sat-ilp-registered-exact-routes',theorems=[*PROOFS[:-1],*theorems],
+             exact_route_consumers=routes,verified_parameters=['n','m','nnz','b_A','b_rhs','integer_payload_bits','witness_bits'],
+             scope='Aggregate the signed literal multiplicities on each declared coordinate, with the original '
+                   'Boolean word as its unique feasible ILP word. Exact typed compositions share this adapter. '
+                   'Finite replay checks both directions and the emitted matrix against Python.', **scope),
+        dict(id='sat-ilp-fixed-row-fields',theorems=[PROOFS[-1]],
+             scope='Simultaneous signed coefficient, RHS, and dense payload minima for storage retaining the '
+                   'emitted signed rows and declared Boolean coordinates. The class fixes both integer data '
+                   'streams, using one common signed width per stream.', **scope),
+    ]
+
+
+def hamiltonian_port_components(data):
+    from np.research.hamiltonian_ports.verify import PRIMITIVES, PROOFS, RECEIPT
+
+    if current_focused_receipt(RECEIPT, PROOFS) is None:
+        return []
+    available = {row['id'] for row in data['implementations']}
+    common = dict(evidence='kernel_checked_component',verification=RECEIPT,
+                  full_primitive_optimality=False,full_route_optimality=False)
+    return [
+        dict(id='hamiltonian-guarded-row-traversal',theorems=list(PROOFS[:-3]),
+             primitive_consumers=[key for key in PRIMITIVES if key in available],
+             applicable_contracts=['decision','exact'],
+             scope='Guarded rows and clause neighborhoods imply soundness and exact tour uniqueness. An '
+                   'ordering certificate supplies both inverses in the exact mode. The natural labels form '
+                   'disjoint consecutive ranges with a closed vertex formula. Finite replay checks the '
+                   'Python labels and cycle assembly. General adjacency and skeleton correspondence remain open.', **common),
+        dict(id='hamiltonian-signed-slot-arcs',theorems=list(PROOFS[-3:]),
+             primitive_consumers=[key for key in PRIMITIVES if key in available],
+             applicable_contracts=['decision','exact'],lower_bounds={'mandatory_arcs':7,'optional_arcs':8},
+             scope='Fixed five role labels and prescribed backward and paired-detour paths. The optional '
+                   'signature also prescribes the forward bypass. The audited support attains both minima. '
+                   'This cost class fixes path signatures, with connectors, alternate traversals and '
+                   'whole-graph layout outside its scope.', **common),
+    ]
+
+
+def sat_hamiltonian_components(data):
+    from np.research.hamiltonian_ports import registered_sat_ports as routes
+    from np.research.hamiltonian_ports import registered_sat_suffixes as suffixes
+    from np.research.hamiltonian_ports import verify_port_sizes as sizes
+    from np.research.hamiltonian_ports import verify_sat_ports as direct
+    from np.research.hamiltonian_ports import verify_registered_sat_suffixes as suffix_audit
+    from np.research.hamiltonian_ports.verify_registered_sat_ports import RECEIPT as ROUTE_RECEIPT
+
+    receipt = current_focused_receipt(direct.RECEIPT,direct.PROOFS)
+    if receipt is None:
+        return []
+    exact = receipt['replay']['exact_primitives']
+    decision = receipt['replay']['decision_primitives']
+    if not set(exact+decision) <= {row['id'] for row in data['implementations']}:
+        return []
+    common = dict(evidence='kernel_checked_component',full_primitive_optimality=False,full_route_optimality=False)
+    results = [
+        dict(id='sat-hamiltonian-numbered-exact',verification=direct.RECEIPT,theorems=list(direct.PROOFS),
+             primitive_consumers=exact,applicable_contracts=['exact'],
+             scope='Compile the exact-one tape and place the two pins first where required. The numbered '
+                   'row, clause, and connector graph has both ordinary witness inverses. Small true and '
+                   'false branches and canonical undirected path contraction are included. Finite replay '
+                   'compares the registered Python graph and selected ordinary inverse maps.', **common),
+        dict(id='sat-hamiltonian-numbered-decision',verification=direct.RECEIPT,
+             theorems=['NPFormal.PortTape.clauses_decision','NPFormal.PortGraphs.decision','NPFormal.SatPorts.decision'],
+             primitive_consumers=decision,applicable_contracts=['decision'],
+             scope='Decision equivalence holds for optional signed detours, including empty inputs and '
+                   'both graph directions. Per-assignment multiplicities are cross-checked by complete '
+                   'Python enumeration. They can differ within one instance.', **common),
+    ]
+    if current_focused_receipt(sizes.RECEIPT,sizes.PROOFS) is not None:
+        results.append(
+            dict(id='sat-hamiltonian-numbered-port-size',verification=sizes.RECEIPT,theorems=list(sizes.PROOFS),
+                 primitive_consumers=exact+decision,applicable_contracts=['decision','exact'],
+                 scope='The duplicate-free directed emission has closed vertex and arc counts from '
+                       'source variables, clauses, and occurrences, including the pin and binary-gate '
+                       'contributions to the exact-one tape. The undirected split has a separate '
+                       'verified size law.', **common))
+    composed = current_focused_receipt(ROUTE_RECEIPT,())
+    if composed is not None:
+        matched = checked_generated_routes(composed,data,lambda catalogue: routes.selected(data,catalogue),
+                                           routes.generate,routes.NAMESPACE)
+        if matched is not None:
+            ids,theorems = matched
+            results.append(
+                dict(id='sat-hamiltonian-registered-exact-routes',verification=ROUTE_RECEIPT,theorems=theorems,
+                     exact_route_consumers=ids,primitive_consumers=list(routes.STEPS),applicable_contracts=['exact'],
+                     scope='Registered typed prefixes compose with the exact numbered directed or undirected '
+                           'SAT-to-cycle constructor. Lean verifies exact counts. Python and Lean compare '
+                           'the prefix CNF and every emitted arc or edge on the fixtures. Witness replay is '
+                           'exhaustive within the recorded target order cap.', **common))
+    comparison = [f'NPFormal.SatCycleSuffixes.{name}' for name in suffix_audit.COMPARISON]
+    size_theorems = [f'NPFormal.SatCycleSuffixSizes.{name}' for name in suffix_audit.SIZES]
+    suffix_receipt = current_focused_receipt(suffix_audit.RECEIPT, comparison+size_theorems)
+    if suffix_receipt is not None:
+        matched = checked_generated_routes(suffix_receipt,data,lambda catalogue: suffixes.selected(data,catalogue),
+                                           suffixes.generate,suffixes.NAMESPACE)
+        if matched is not None:
+            ids,theorems = matched
+            results.extend((
+                dict(id='sat-cycle-registered-exact-suffixes',verification=suffix_audit.RECEIPT,
+                     theorems=theorems+size_theorems,exact_route_consumers=ids,
+                     primitive_consumers=list(routes.STEPS)+list(suffixes.SUFFIXES),applicable_contracts=['exact'],
+                     scope='Exact numbered cycle prefixes compose with the registered rooted split, '
+                           'path, specified-end path, spanning threshold and weighted tour adapters. '
+                           'The undirected source carries symmetry and both TSP weight modes are included. '
+                           'Closed sizes are proved at the clausal boundary and through the graph suffixes. '
+                           'Full target inventories and executable inverse checks use the recorded caps.', **common),
+                dict(id='sat-undirected-direct-split-dominance',verification=suffix_audit.RECEIPT,
+                     theorems=comparison,primitive_consumers=['H03-sat','H06-sat','H02'],
+                     applicable_contracts=['exact'],
+                     scope='Among the direct H06 layout and H03 followed by H02 on the same CNF, '
+                           'H06 weakly improves both vertex and edge counts. The graphs coincide on live '
+                           'and false branches. For the empty true formula H06 emits three vertices '
+                           'and three edges, while the split reference emits six of each.', **common),
+            ))
+    return results
+
+
+def sat_qubo_components(data):
+    from np.research.quadratic.registered_sat_qubo import NAMESPACE, STEPS, generate, selected
+    from np.research.quadratic.verify_canonical_qubo import CANONICAL, DEPENDENCIES, FIELDS
+    from np.research.quadratic.verify_registered_sat_qubo import BOUNDS, BRIDGES
+
+    common = dict(evidence='kernel_checked_component', primitive_consumers=list(STEPS),
+                  applicable_contracts=['exact'], full_primitive_optimality=False, full_route_optimality=False)
+    result = []
+    path = 'results/sat-qubo-lean.json'
+    receipt = current_focused_receipt(path, BRIDGES+BOUNDS)
+    if receipt is not None:
+        matched = checked_generated_routes(receipt,data,lambda catalogue: selected(data,catalogue),generate,NAMESPACE)
+        if matched is not None:
+            routes,theorems = matched
+            result.extend((
+                dict(id='sat-qubo-normalized-witnesses', verification=path, theorems=[*BRIDGES,*theorems],
+                     exact_route_consumers=routes, verified_parameters=['n','B','witness_bits'],
+                     scope='The signed clause tape and its ordered normalized QUBO have the same energy. '
+                           'Zero-budget witnesses are exactly the uniquely extended SAT witnesses, '
+                           'with projection to the original input bits. Finite replay checks coefficients '
+                           'and witness maps against Python.', **common),
+                dict(id='sat-qubo-fixed-or-penalty-minimum', verification=path, theorems=list(BOUNDS),
+                     lower_bounds={'nonconstant_monomials':6,'absolute_coefficient_sum':8,
+                                   'max_absolute_coefficient':2},
+                     scope='One nonnegative integer quadratic penalty over three distinct, '
+                           'fixed-polarity input/output pins for the full binary OR relation. '
+                           'The registered OR penalty attains all three minima in this class.', **common),
+            ))
+    path = 'results/sat-qubo-normalization-lean.json'
+    if current_focused_receipt(path,CANONICAL+FIELDS+DEPENDENCIES) is not None:
+        result.extend((
+            dict(id='qubo-fixed-energy-storage-minimum', verification=path, theorems=[*CANONICAL,*FIELDS],
+                 scope='For the same energy function on a fixed Boolean universe, the reduced square-free '
+                       'coefficient vector is unique. Its nonzero support and quadratic row count are minimum. '
+                       'The declared field widths and both payload sizes are minimum in the fixed normalized '
+                       'representation with common signed coefficient width and separate constant, budget '
+                       'and coordinate widths.', **common),
+            dict(id='sat-qubo-binary-prefix-helper-minimum', verification=path, theorems=list(DEPENDENCIES),
+                 lower_bounds={'helpers':'max(d-2,0)'},
+                 scope='Ordered total gates of fan-in two whose output observation reads at most two '
+                       'terminals. If the observation depends essentially on d distinct inputs, at '
+                       'least max(d-2,0) gates are needed. The registered prefix attains this for '
+                       'a clause with d distinct literal coordinates.', **common),
+        ))
+    return result
+
+
+def sat_cut_components(data):
+    from np.research.cuts.registered_sat_cut import NAMESPACE, STEPS, generate, selected
+    from np.research.cuts.verify_registered_sat_cut import BOUNDS, BRIDGES
+    from np.research.cuts.verify_sat_cut_simple import PROOFS as SIMPLE
+
+    path = 'results/sat-cut-lean.json'
+    receipt = current_focused_receipt(path, BRIDGES+BOUNDS)
+    if receipt is None:
+        return []
+    matched = checked_generated_routes(receipt,data,lambda catalogue: selected(data,catalogue),generate,NAMESPACE)
+    if matched is None:
+        return []
+    routes,theorems = matched
+    common = dict(evidence='kernel_checked_component', verification=path, applicable_contracts=['exact'],
+                  full_primitive_optimality=False, full_route_optimality=False)
+    result = [
+        dict(id='sat-cut-registered-witnesses', theorems=[*BRIDGES,*theorems],
+             primitive_consumers=list(STEPS), exact_route_consumers=routes,
+             scope='Unique extensions along the signed OR tape, normalized anchored weighted cut, '
+                   'and ordered unweighted layout. Lean checks the witness maps and size formulas. '
+                   'Finite replay compares Python simple graphs and labeled witnesses.', **common),
+        dict(id='signed-cut-common-division', theorems=[BRIDGES[5],BRIDGES[6],BOUNDS[0]],
+             primitive_consumers=list(STEPS),
+             scope='The registered gcd is the largest positive common divisor of the signed edge '
+                   'coefficients and threshold when at least one coefficient is active. Dividing '
+                   'those integers preserves each anchored witness and gives count factor one.', **common),
+        dict(id='cut-independent-clone-paths', theorems=list(BOUNDS[1:]), primitive_consumers=[],
+             lower_bounds={'hard_paths_per_clone':2},
+             scope='Two hard paths per replicated signed unit suffice for a uniform unique extension '
+                   'in the fixed independent clone-path layout. One path can tie with a wrong clone '
+                   'for either sign. The separate two-path implementation strictly decreases '
+                   'vertices and edges whenever the registered layout uses more than two paths '
+                   'and contains a cloned unit.', **common),
+    ]
+    simple = 'results/sat-cut-simple-lean.json'
+    if current_focused_receipt(simple,SIMPLE) is not None:
+        result.append(dict(common | {'verification':simple},id='sat-cut-simple-graphs',
+                           theorems=list(SIMPLE),primitive_consumers=list(STEPS),
+                           scope='All branch outputs have strictly ordered endpoints and distinct '
+                                 'edge pairs for both path layouts. A zero-weight precursor emits '
+                                 'the same isolated vertices and threshold for any supported path count.'))
+    return result
+
+
+def cut_components(data):
+    from np.research.cuts.division_routes import generate as generate_guarded
+    from np.research.cuts.routes import NAMESPACE, PRIMITIVE, generate, selected
+    from np.research.cuts.verify import BOUND_PROOFS, BRIDGE_PROOFS
+    from np.research.cuts.verify_division import PROOFS as division_proofs
+
+    division_path = 'results/cut-odd-clique-lean.json'
+    size_recovery = []
+    if current_focused_receipt(division_path, division_proofs) is not None:
+        size_recovery.append(dict(
+            id='cut-odd-clique-strict-division', evidence='kernel_checked_component',
+            verification=division_path, theorems=list(division_proofs), primitive_consumers=[],
+            applicable_contracts=['strict_division'],
+            scope='The guarded research adapter recognizes an odd clique and isolated vertices at '
+                  'one below its maximum cut. A uniform tagged bijection recovers the source '
+                  'count by dividing by r*(r+1)+1. The target attains the dense size minima '
+                  'within the independent one-sided edge-block class. The atlas tracks it as '
+                  'stand-alone research evidence.',
+            full_primitive_optimality=False, full_route_optimality=False,
+        ))
+    guarded_path = 'results/cut-guarded-routes-lean.json'
+    guarded = current_focused_receipt(guarded_path, ())
+    if guarded is not None:
+        from np.routing import route_registry
+
+        _, _, declarations, alternatives = generate_guarded(data,route_registry())
+        expected = [r | {'steps':list(r['steps'])} for r in alternatives]
+        if (expected==guarded.get('conditional_routes') and
+                set(declarations)<=guarded['audited_declarations'].keys()):
+            size_recovery.append(dict(
+                id='cut-odd-clique-guarded-routes', evidence='kernel_checked_component',
+                verification=guarded_path, theorems=declarations, primitive_consumers=[],
+                applicable_contracts=['strict_division'], conditional_count_routes=expected,
+                scope='The odd-clique guard supplies the counted prefix. Each named continuation '
+                      'uses the matching registered exact ILP suffix and preserves the single '
+                      'prefix divisor. Finite replay checks the labeled target and both tag maps.',
+                full_primitive_optimality=False, full_route_optimality=False,
+            ))
+    receipt_path = 'results/cut-routes-lean.json'
+    receipt = current_focused_receipt(receipt_path, BRIDGE_PROOFS+BOUND_PROOFS)
+    if receipt is None:
+        return size_recovery
+    matched = checked_generated_routes(receipt, data, selected, generate, NAMESPACE)
+    if matched is None:
+        return size_recovery
+    routes, theorems = matched
+    return [
+        dict(id='cut-registered-exact-routes', evidence='kernel_checked_component',
+             verification=receipt_path, theorems=[*BRIDGE_PROOFS,*theorems],
+             primitive_consumers=[PRIMITIVE], exact_route_consumers=routes,
+             applicable_contracts=['exact'],
+             scope='The four-row registered Max-Cut bridge preserves anchored cuts by projection '
+                   'and appending their unique edge flags. Lean checks the size formulas and '
+                   'the registered route compositions. Finite replay checks Python correspondence.',
+             full_primitive_optimality=False, full_route_optimality=False),
+        dict(id='cut-independent-edge-layout', evidence='kernel_checked_component',
+             verification=receipt_path, theorems=[*BOUND_PROOFS,BRIDGE_PROOFS[-1]],
+             primitive_consumers=[PRIMITIVE], applicable_contracts=['decision','exact'],
+             scope='Fixed side labels, one distinct edge flag per edge, fixed pin and threshold rows, '
+                   'and arbitrary signed rows on each three-coordinate edge block. The four-row '
+                   'exact and two-row one-sided decision encodings attain the size minima in '
+                   'their respective classes. The decision encoding can have nonuniform fibers.',
+             full_primitive_optimality=False, full_route_optimality=False),
+        *size_recovery,
+    ]
+
+
+def maxsat_components(data):
+    from np.research.maxsat.routes import NAMESPACE, STEPS, generate, selected
+    from np.research.maxsat.verify import BOUNDS, BRIDGES
+
+    receipt_path = 'results/maxsat-routes-lean.json'
+    receipt = current_focused_receipt(receipt_path, BRIDGES+BOUNDS)
+    if receipt is None:
+        return []
+    matched = checked_generated_routes(receipt, data, selected, generate, NAMESPACE)
+    if matched is None:
+        return []
+    routes, theorems = matched
+    return [
+        dict(id='maxsat-registered-exact-routes', evidence='kernel_checked_component',
+             verification=receipt_path, theorems=[*BRIDGES,*theorems],
+             primitive_consumers=list(STEPS), exact_route_consumers=routes,
+             applicable_contracts=['exact'],
+             scope='SAT and 3SAT to MaxSAT and weighted partial MaxSAT retain the full clause tape '
+                   'and all declared Boolean coordinates. Lean verifies the threshold or '
+                   'all-hard semantics, new numeric fields, and registered route compositions. '
+                   'Finite replay checks Python correspondence.',
+             full_primitive_optimality=False, full_route_optimality=False),
+        dict(id='maxsat-fixed-clause-tape', evidence='kernel_checked_component',
+             verification=receipt_path, theorems=[*BOUNDS,*BRIDGES[-2:]],
+             primitive_consumers=list(STEPS), applicable_contracts=['exact'],
+             scope='For a fixed clause tape and assignment decoder, the two positive unsigned '
+                   'field minimum and the weighted metadata payload minimum are attained. '
+                   'A word missing exactly one raw clause certifies the registered threshold '
+                   'width minimum. The multiplicity cutoff is exact, weakly reduces the field '
+                   'width, and is minimum when a word misses exactly that many copies.',
+             full_primitive_optimality=False, full_route_optimality=False),
+    ]
+
+
+def maxsat_outgoing_components(data):
+    from np.research.maxsat import outgoing_routes as recipes
+    from np.research.maxsat.verify_outgoing import BRIDGES, MINIMA, RECEIPT
+
+    receipt = current_focused_receipt(RECEIPT, BRIDGES+MINIMA)
+    if receipt is None or receipt['direct_variants'] != list(recipes.STEPS):
+        return []
+    matched = checked_generated_routes(receipt,data,lambda catalogue: recipes.selected(data,catalogue),
+                                       recipes.generate,recipes.NAMESPACE)
+    if matched is None:
+        return []
+    routes,theorems = matched
+    common = dict(evidence='kernel_checked_component',verification=RECEIPT,
+                  full_primitive_optimality=False,full_route_optimality=False)
+    return [
+        dict(id='maxsat-outgoing-exact',theorems=[*BRIDGES,*theorems],
+             primitive_consumers=list(recipes.STEPS),exact_route_consumers=routes,applicable_contracts=['exact'],
+             scope='The four registered MaxSAT compilers share functional ordered row emission '
+                   'and weighted accumulation. The typed proof includes constant and inactive '
+                   'branches, ordinary witness inverses, size sums and the 3-CNF width bound. '
+                   'Python clause order and witness maps are checked by finite replay.', **common),
+        dict(id='maxsat-free-cube-minima',theorems=list(MINIMA[:-1]),
+             primitive_consumers=['K25-verifier-maxsat-sat','K25-verifier-maxsat-3sat'],
+             applicable_contracts=['decision','exact','strict_division'],
+             scope='A nonpositive MaxSAT threshold leaves a full Boolean cube. The registered '
+                   'target attains the exact variable minimum n with no clauses. A decision-only '
+                   'target can use zero variables. Strict uniform recovery requires at least n+1 '
+                   'variables and the clause-free factor-two reference attains that bound. '
+                   'On rejected instances the zero-variable empty-clause target attains the '
+                   'one-clause lower bound.', **common),
+        dict(id='maxsat-accumulator-precision',theorems=[MINIMA[-1]],primitive_consumers=list(recipes.STEPS),
+             applicable_contracts=['exact'],
+             scope='For an unsigned accumulator over terms whose full mass is simultaneously '
+                   'realizable, representing the sum on every assignment requires the bit width '
+                   'used by this accumulator. The result also applies to an independent term '
+                   'interface permitting every term to be selected. Correlated terms can have '
+                   'a smaller reachable maximum.', **common),
+    ]
+
+
+def tsp_outgoing_components(data):
+    from np.research.tsp.verify_sorted_tour import DECLARATIONS, RECEIPT
+    from np.research.tsp import registered_routes, verify_cycle_frontier, verify_degree_rows, verify_registered_routes
+    from np.research.tsp import verify_compact_tour, verify_exact_two_minima, verify_tour_arithmetic, verify_tour_decoder
+
+    receipt = current_focused_receipt(RECEIPT,DECLARATIONS)
+    if receipt is None:
+        return []
+    consumers = [row['id'] for row in data['implementations'] if row['function']=='tsp_to_cnf']
+    common = dict(evidence='kernel_checked_component',verification=RECEIPT,primitive_consumers=consumers,
+                  applicable_contracts=['exact'],full_primitive_optimality=False,full_route_optimality=False)
+    result = [
+        dict(id='tsp-sorted-tour-mask',theorems=list(DECLARATIONS[:7]),
+             scope='Canonical rooted tours produce distinct, sorted unordered edge masks. The '
+                   'mask determines the canonical tour uniquely and its selected coefficients '
+                   'sum to the cyclic traversal cost.', **common),
+        dict(id='tsp-degree-two-weight-precision',theorems=list(DECLARATIONS[7:]),
+             scope='Every simple symmetric degree-two mask on n vertices has n selected edges. '
+                   'For positive weight width b and n at least three, the complete family of '
+                   'unsigned weight tables and canonical tours attains sum n*(2^b-1). This '
+                   'gives an attained lower bound for the unsigned accumulator word width.',
+             lower_bounds={'unsigned_accumulator_bits':'bit_length(n*(2^b-1))'},
+             upper_bounds={'unsigned_accumulator_bits':'bit_length(n*(2^b-1))'}, **common),
+    ]
+    base = {key:value for key,value in common.items() if key!='verification'}
+    if current_focused_receipt(verify_tour_decoder.RECEIPT,verify_tour_decoder.DECLARATIONS) is not None:
+        result.extend([
+            dict(id='tsp-connected-mask-witnesses', theorems=list(verify_tour_decoder.WITNESSES),
+                 verification=verify_tour_decoder.RECEIPT,
+                 scope='Canonical budget-feasible tours and connected degree-two masks over the '
+                       'lexicographic edge prefix have executable inverse maps preserving cost.', **base),
+            dict(id='tsp-bounded-frontier-semantics', theorems=list(verify_tour_decoder.REACHABILITY),
+                 verification=verify_tour_decoder.RECEIPT,
+                 scope='On symmetric masks the synchronous frontier computes reachability in '
+                       'n-1 rounds. Simple degree-two masks at orders three through five are connected.', **base),
+        ])
+    if current_focused_receipt(verify_tour_arithmetic.RECEIPT,verify_tour_arithmetic.DECLARATIONS) is not None:
+        result.append(dict(
+            id='tsp-guarded-arithmetic-suffix', theorems=list(verify_tour_arithmetic.DECLARATIONS),
+            verification=verify_tour_arithmetic.RECEIPT,
+            scope='A valid degree-two prefix supplies the range premise for the modular word '
+                  'compiler. The exact ordered cost suffix and its dimensions are checked, '
+                  'including omission when the budget admits every tour.', **base))
+    if current_focused_receipt(verify_degree_rows.RECEIPT,verify_degree_rows.DECLARATIONS) is not None:
+        result.append(dict(
+            id='tsp-exact-degree-prefix', theorems=list(verify_degree_rows.DECLARATIONS),
+            verification=verify_degree_rows.RECEIPT,
+            scope='The direct rows and functional counters enforce degree two on the same '
+                  'lexicographic edge bits. Replay covers both CNF widths and the automatic '
+                  'switch between the two layouts.', **base))
+    if current_focused_receipt(verify_exact_two_minima.RECEIPT,verify_exact_two_minima.DECLARATIONS) is not None:
+        result.append(dict(
+            id='tsp-exact-two-retained-port-minima', theorems=list(verify_exact_two_minima.DECLARATIONS),
+            verification=verify_exact_two_minima.RECEIPT,
+            scope='An isolated exactly-two raw CNF on d named inputs with no auxiliary variables. '
+                  'The direct incidence row simultaneously minimizes clauses, literal occurrences and '
+                  'width. Exact and decision coincide in this class and no strict multiplier '
+                  'is possible on the nonempty advertised relation.',
+            lower_bounds={'clauses':'d+binom(d,3)','occurrences':'d*(d-1)+3*binom(d,3)',
+                          'width':'1 if d=2 else max(d-1,3)'}, **(base | {'applicable_contracts':['decision','exact']})))
+    if current_focused_receipt(verify_cycle_frontier.RECEIPT,verify_cycle_frontier.DECLARATIONS) is not None:
+        result.append(dict(
+            id='tsp-synchronous-degree-two-round-minimum', theorems=list(verify_cycle_frontier.DECLARATIONS),
+            verification=verify_cycle_frontier.RECEIPT,
+            scope='For an already constrained simple degree-two mask, keep the same root, '
+                  'synchronous update and final all-reachable assertion. Connected inputs need '
+                  'exactly floor(n/2) rounds. Disconnected inputs fail at every round. The '
+                  'registered encoders currently use n-1 rounds above the small-order cutoff.',
+            lower_bounds={'synchronous_frontier_rounds':'floor(n/2)'},
+            upper_bounds={'synchronous_frontier_rounds':'floor(n/2)'}, **base))
+    if current_focused_receipt(verify_compact_tour.RECEIPT,verify_compact_tour.DECLARATIONS) is not None:
+        result.append(dict(
+            id='tsp-compact-cnf-reference', theorems=list(verify_compact_tour.DECLARATIONS),
+            verification=verify_compact_tour.RECEIPT,
+            scope='The Lean reference compiler uses the sharp synchronous depth and minimum '
+                  'unsigned accumulator precision jointly. Both CNF widths are exact. '
+                  'The replay compares all size coordinates against the registered variants.',
+            **(base | {'primitive_consumers': []})))
+    verification = verify_registered_routes.RECEIPT
+    receipt = current_focused_receipt(verification,verify_registered_routes.BRIDGES)
+    if receipt is not None:
+        matched = checked_generated_routes(receipt,data,lambda catalogue: registered_routes.selected(data,catalogue),
+                                           registered_routes.generate,registered_routes.NAMESPACE)
+        if matched is not None:
+            routes, theorems = matched
+            result.append(dict(
+                id='tsp-registered-exact-routes', theorems=[*verify_registered_routes.BRIDGES,*theorems],
+                verification=verification, exact_route_consumers=routes,
+                scope='T01 composes the degree, connectivity and integer cost checks with '
+                      'the canonical tour codec. Both registered CNF widths and their typed '
+                      'compositions preserve witnesses. Direct replay checks literal order, '
+                      'the emitted parameters and Python witness maps.', **base))
+    return result
+
+
+def ranked_counted_components(data):
+    from np.research import ranked_counted_routes as recipes
+    from np.research.verify_ranked_counted_routes import RECEIPT
+    from np.routing import route_registry
+
+    receipt = current_focused_receipt(RECEIPT,())
+    if receipt is None:
+        return []
+    matched = checked_generated_routes(receipt,data,lambda catalogue: recipes.selected(data,catalogue),
+                                       recipes.generate,recipes.NAMESPACE)
+    if matched is None:
+        return []
+    ids, theorems = matched
+    rows = recipes.selected(data,route_registry())
+    if receipt.get('factors') != {r['id']:r['count_factor'] for r in rows}:
+        return []
+    return [dict(
+        id='ranked-registered-strict-count-routes', evidence='kernel_checked_component',
+        verification=RECEIPT, theorems=theorems, uniform_count_route_consumers=ids,
+        primitive_consumers=sorted({step for r in rows for step in r['steps']}),
+        applicable_contracts=['strict_division'],
+        scope='Exact prefixes are composed with the six-label palette orbit or the two-label '
+              'NAE orbit. Each registered route has a typed uniform witness product and a '
+              'constant factor trace. The replay exercises both witness directions on accepted '
+              'examples and checks rejection and count recovery separately.',
+        full_primitive_optimality=False,full_route_optimality=False,
+    )]
+
+
+def x3c_packing_components(data):
+    from np.research.set_matching.verify_x3c_packing import DECLARATIONS, RECEIPT
+
+    rows = [r for r in data['implementations'] if r['id']=='SM08' and r['source']=='x3c'
+            and r['target']=='set-packing' and r['function']=='x3c_to_packing' and r['counting']=='bijective']
+    if not rows or current_focused_receipt(RECEIPT,DECLARATIONS) is None:
+        return []
+    return [dict(
+        id='x3c-packing-saturation', evidence='kernel_checked_component', verification=RECEIPT,
+        theorems=list(DECLARATIONS), primitive_consumers=[r['id'] for r in rows],
+        applicable_contracts=['exact'], exact_parameters_verified=True, semantic_verification=True,
+        lower_bounds={'signed_threshold_bits':'signed_width(u/3)'},
+        upper_bounds={'signed_threshold_bits':'signed_width(u/3)'},
+        scope='Three elements per row and a universe size u divisible by three. Saturated '
+              'disjoint rows have the same valid witness masks as exact covers. The signed '
+              'threshold width is minimal on satisfiable inputs among copies of the fixed '
+              'incidence tape that preserve the validity of every original mask.',
+        full_primitive_optimality=False,full_route_optimality=False,
+    )]
+
+
+def shape_adapter_components(data):
+    from np.research.verify_shape_adapters import DECLARATIONS, RECEIPT, SPECS
+
+    entries = {row['id']:row for row in data['implementations']}
+    if current_focused_receipt(RECEIPT,DECLARATIONS) is None:
+        return []
+    for identifier,(source,target,function,_) in SPECS.items():
+        row = entries.get(identifier,{})
+        if (row.get('source'),row.get('target'),row.get('function'),row.get('counting')) != (
+                source,target,function,'bijective'):
+            return []
+    return [dict(
+        id='shape-preserving-identities-and-inclusions', evidence='kernel_checked_component',
+        verification=RECEIPT, theorems=list(DECLARATIONS), primitive_consumers=list(SPECS),
+        applicable_contracts=['exact'],semantic_verification=True,
+        scope='SAT and Hamiltonian identity maps keep the exact input tape and witness. Triple '
+              'inclusions relax input syntax while preserving the relation and normalization '
+              'pin. Normalized three-color inclusion keeps the graph, three-color palette '
+              'and first-use-normalized color word.',
+        full_primitive_optimality=False,full_route_optimality=False,
+    )]
+
+
+def list_precolor_components(data):
+    from np.research.color_tables.verify_list_precolor import DECLARATIONS, RECEIPT
+
+    entries = [r for r in data['implementations'] if r['id']=='GM03' and r['source']=='list-3-coloring'
+               and r['target']=='precoloring-extension-3' and r['function']=='lists_to_precoloring'
+               and r['counting']=='bijective']
+    if not entries or current_focused_receipt(RECEIPT,DECLARATIONS) is None:
+        return []
+    return [dict(
+        id='list-coloring-precoloring-anchors', evidence='kernel_checked_component',
+        verification=RECEIPT, theorems=list(DECLARATIONS), primitive_consumers=[r['id'] for r in entries],
+        applicable_contracts=['exact'],semantic_verification=True,
+        lower_bounds={'fresh_vertices':'number of demanded forbidden colors absent from the source pins'},
+        upper_bounds={'fresh_vertices':'number of demanded forbidden colors absent from the source pins'},
+        scope='Keep original vertices and edges, pin singleton lists, and enforce every two-color '
+              'list by an edge to a pin of the excluded color. One fresh pin per missing '
+              'demanded color attains the vertex bound in this class. An empty list triggers '
+              'the contradictory two-vertex precoloring.',
+        full_primitive_optimality=False,full_route_optimality=False,
+    )]
+
+
+def steiner_components(data):
+    from np.research.steiner.routes import NAMESPACE, PRIMITIVE, generate, selected
+    from np.research.steiner.verify import BOUNDS, BRIDGES
+    from np.research.steiner.verify_division import THEOREMS as DIVISION
+    from np.research.steiner import outgoing_routes, verify_outgoing, verify_path_frontier
+
+    receipt_path = 'results/steiner-routes-lean.json'
+    receipt = current_focused_receipt(receipt_path, BRIDGES + BOUNDS)
+    if receipt is None:
+        return []
+    matched = checked_generated_routes(receipt, data, selected, generate, NAMESPACE)
+    if matched is None:
+        return []
+    routes, theorems = matched
+    common = dict(
+        evidence='kernel_checked_component', verification=receipt_path,
+        primitive_consumers=[PRIMITIVE], applicable_contracts=['exact'],
+        full_primitive_optimality=False, full_route_optimality=False,
+    )
+    result = [
+        dict(id='steiner-registered-exact-routes', theorems=[*BRIDGES, *theorems],
+             exact_route_consumers=routes,
+             scope='Indexed Exact Cover uses the original root and incidence edge tape. The '
+                   'witness map selects the complete star for each chosen row, including optional '
+                   'zero-cost hooks for empty rows. The kernel checks the inverses and the typed '
+                   'compositions. The cross-language replay checks the Python edge order and fields.',
+             **common),
+        dict(id='steiner-uniform-penalty-minimum', theorems=list(BOUNDS),
+             scope='Keep the root and incidence graph, row-size root costs, budget u(c+1), '
+                   'and the original edge-set witness codec. Penalty c=u suffices for every '
+                   'indexed instance on a universe of size u. Every c<u permits an extra '
+                   'tree on the singleton-plus-universe family. The compact choice minimizes '
+                   'the unsigned weight and budget widths in this universal exact class.',
+             **common),
+    ]
+    division_path = 'results/steiner-division-lean.json'
+    if current_focused_receipt(division_path, DIVISION) is not None:
+        result.append(dict(
+            id='steiner-single-element-count-recovery', theorems=list(DIVISION),
+            scope='For a single-element universe and d indexed singleton rows, zero incidence '
+                  'cost and budget one give a uniform factor of 2^max(0,d-1). The selected '
+                  'singleton incidence is forced. The other singleton incidences carry '
+                  'free tags in row order. Both unsigned fields attain the one-bit minimum. '
+                  'The budget is minimal on satisfiable inputs with the original root costs.',
+            **(common | {'verification': division_path, 'primitive_consumers': [],
+                         'applicable_contracts': ['decision', 'exact', 'strict_division']}),
+        ))
+    outgoing = dict(evidence='kernel_checked_component', primitive_consumers=list(outgoing_routes.STEPS),
+                    applicable_contracts=['exact'],full_primitive_optimality=False,full_route_optimality=False)
+    if current_focused_receipt(verify_path_frontier.RECEIPT,verify_path_frontier.DECLARATIONS) is not None:
+        result.append(dict(
+            id='steiner-synchronous-frontier-round-minimum', theorems=list(verify_path_frontier.DECLARATIONS),
+            verification=verify_path_frontier.RECEIPT,
+            scope='For the registered sparse synchronous frontier with the least active vertex as root, '
+                  'valid path instances force n-1 rounds at order n. At this depth every reachable vertex '
+                  'has been reached. This is a uniform depth bound for the fixed layout.',
+            lower_bounds={'uniform_synchronous_frontier_rounds':'n-1'},
+            upper_bounds={'uniform_synchronous_frontier_rounds':'n-1'}, **outgoing))
+    out_receipt = current_focused_receipt(verify_outgoing.RECEIPT,verify_outgoing.BRIDGES)
+    if out_receipt is not None:
+        matched = checked_generated_routes(out_receipt,data,lambda catalogue: outgoing_routes.selected(data,catalogue),
+                                           outgoing_routes.generate,outgoing_routes.NAMESPACE)
+        if matched is not None:
+            ids, declarations = matched
+            result.append(dict(
+                id='steiner-outgoing-exact-routes', theorems=[*verify_outgoing.BRIDGES,*declarations],
+                verification=verify_outgoing.RECEIPT,exact_route_consumers=ids,
+                scope='The actual edge-selection input order, least active root, sparse frontier, tree '
+                      'census and weighted budget check share a unique extension proof. Both raw Steiner '
+                      'CNF widths and their typed compositions preserve the edge-set witness count.',
+                **outgoing))
+    return result
+
+
+def color_table_components(data):
+    from np.research.color_tables.routes import NAMESPACE, STEPS, generate, selected
+    from np.research.color_tables.verify import BOUNDS, BRIDGES
+
+    receipt_path = 'results/color-table-routes-lean.json'
+    receipt = current_focused_receipt(receipt_path, BOUNDS + BRIDGES)
+    if receipt is None:
+        return []
+    matched = checked_generated_routes(receipt, data, selected, generate, NAMESPACE)
+    if matched is None:
+        return []
+    routes, theorems = matched
+    common = dict(
+        evidence='kernel_checked_component', verification=receipt_path,
+        primitive_consumers=list(STEPS), applicable_contracts=['exact'],
+        full_primitive_optimality=False, full_route_optimality=False,
+    )
+    return [
+        dict(id='color-table-registered-exact-routes', theorems=[*BRIDGES, *theorems],
+             exact_route_consumers=routes,
+             scope='List 3-Coloring and Precoloring Extension retain all labels and emit one '
+                   'binary disequality table per graph edge. The typed witness map is the '
+                   'identity, including empty palettes and fixed labels. The route proofs '
+                   'reuse the checked binary CSP continuations.',
+             **common),
+        dict(id='color-table-local-minimum', theorems=list(BOUNDS),
+             scope='Keep both palette declarations and preserve each edge predicate on its '
+                   'own endpoint label product. Allow zero, unary, and binary scopes and '
+                   'intersections of positive tables. Omit vacuous edges, encode conflicting '
+                   'singletons with an empty nullary table, use one unary table for a single '
+                   'fixed endpoint, and otherwise use one binary table. The construction '
+                   'simultaneously minimizes table count, scope entries, tuple count, tuple '
+                   'entries and payload in this class.',
+             **common),
+    ]
+
+
+def sat_palette_components(data):
+    from np.research.color_tables.registered_sat_palette import NAMESPACE, STEPS, generate, selected
+    from np.research.color_tables.verify_palette_layout import LAYOUT, PHASE, EXACT_IDS, RAW_IDS
+    from np.research.color_tables.verify_registered_sat_palette import BOUNDS, BRIDGES
+
+    path = 'results/sat-palette-lean.json'
+    receipt = current_focused_receipt(path, BRIDGES+BOUNDS)
+    if receipt is None:
+        return []
+    matched = checked_generated_routes(receipt,data,lambda catalogue: selected(data,catalogue),generate,NAMESPACE)
+    if matched is None:
+        return []
+    routes,theorems = matched
+    common = dict(evidence='kernel_checked_component', verification=path,
+                  full_primitive_optimality=False, full_route_optimality=False)
+    result = [
+        dict(id='sat-palette-registered-routes', theorems=[*BRIDGES,*theorems],
+             primitive_consumers=list(STEPS), applicable_contracts=['exact'], exact_route_consumers=routes,
+             scope='The SAT and 3SAT palette compilers give functional extensions through '
+                   'the shared negative vertices and signed OR prefixes. Deleting unused '
+                   'fixed labels preserves the witness bijection. The registered list '
+                   'continuation replaces fixed labels with singleton color lists.', **common),
+        dict(id='sat-palette-or-fixed-word-minimum', theorems=list(BOUNDS),
+             primitive_consumers=[key for key in STEPS if key != 'GM02'],
+             applicable_contracts=['decision','exact'], lower_bounds={'relation_edges':9},
+             scope='An isolated OR relation on the fixed palette, three Boolean ports, '
+                   'and the registered three helper labels and colors. Palette colors '
+                   'and Boolean port domains are supplied externally. All nine available '
+                   'disequality edges are forced even for decision with these fixed words.', **common),
+    ]
+    layout = 'results/sat-palette-layout-lean.json'
+    evidence = current_focused_receipt(layout,LAYOUT+PHASE)
+    if evidence is not None:
+        result.append(dict(common | {'verification':layout},id='sat-palette-output-rail-and-trim',
+                           theorems=list(LAYOUT),primitive_consumers=['GM01-sat','GM01-3sat'],
+                           applicable_contracts=['decision','exact'],lower_bounds={'relation_and_output_edges':10},
+                           scope='The fixed three-helper coloring block also forces ten edges when its '
+                                 'output Boolean domain is part of the block. The trim keeps all '
+                                 'nonpalette labels and edge endpoints in the fixed emitted graph. '
+                                 'Lean checks the resulting vertex formula and the edge inventory.'))
+    if (evidence is not None and evidence['exact_primitives']==list(EXACT_IDS)
+            and evidence['raw_primitives']==list(RAW_IDS)):
+        result.append(dict(common | {'verification':layout},id='sat-palette-color-permutations',
+                           theorems=list(PHASE),primitive_consumers=[*EXACT_IDS,*RAW_IDS],
+                           applicable_contracts=['exact','strict_division'], uniform_factor=6,
+                           scope='The palette triangle forces a bijection between labeled colorings and '
+                                 'normalized colorings paired with a permutation of the three colors. '
+                                 'The raw registry variants use one common factor six.'))
+    return result + sat_palette_color_routes(data,PHASE)
+
+
+def sat_palette_color_routes(data, phase):
+    from np.research.color_tables.palette_count_routes import EXACT, RAW, NAMESPACE, generate, selected
+    from np.routing import route_registry
+
+    path = 'results/sat-palette-count-routes-lean.json'
+    receipt = current_focused_receipt(path,phase)
+    if receipt is None:
+        return []
+    catalogue = route_registry()
+    module,runner,names,count_names,ids = generate(data,catalogue)
+    matched = checked_generated_routes(receipt,data,lambda catalogue: selected(data,catalogue),
+                                      lambda *_: (module,runner,names,ids),NAMESPACE)
+    counted = selected(data,catalogue,counted=True)
+    count_declarations = [f'NPFormal.{NAMESPACE}.{name}{suffix}' for name in count_names
+                          for suffix in ('','_factor','_witnesses')]
+    if (matched is None or receipt['counted_routes'] != [r['id'] for r in counted]
+            or receipt['counted_steps'] != {r['id']:r['steps'] for r in counted}
+            or not set(count_declarations) <= receipt['audited_declarations'].keys()):
+        return []
+    exact,theorems = matched
+    common = dict(evidence='kernel_checked_component',verification=path,
+                  full_primitive_optimality=False,full_route_optimality=False)
+    return [
+        dict(id='sat-palette-normalized-color-routes', theorems=[*phase,*theorems],
+             primitive_consumers=list(EXACT), exact_route_consumers=exact, applicable_contracts=['exact'],
+             scope='Registered exact paths end in normalized three-color outputs. The shared '
+                   'palette proof fixes the first three labels, providing the canonical witness '
+                   'word with both inverse maps.', **common),
+        dict(id='sat-palette-labeled-color-routes', theorems=[*phase,*count_declarations],
+             primitive_consumers=list(RAW), uniform_count_route_consumers=[r['id'] for r in counted],
+             applicable_contracts=['strict_division'], uniform_factor=6,
+             scope='Registered labeled three-color outputs use all six palette permutations. '
+                   'The exact prefixes retain the source witness and the composed factor is six.', **common),
+    ]
+
+
+def triple_components(data):
+    from np.research.triples.routes import NAMESPACE, STEPS, generate, selected
+    from np.research.triples.verify import BOUNDS, BRIDGES
+    from np.research.triples.verify_compact import THEOREMS as COMPACT
+    from np.research.triples.verify_width import THEOREMS as WIDTH
+
+    receipt_path = 'results/triple-routes-lean.json'
+    receipt = current_focused_receipt(receipt_path, BOUNDS + BRIDGES)
+    if receipt is None:
+        return []
+    matched = checked_generated_routes(receipt, data, selected, generate, NAMESPACE)
+    if matched is None:
+        return []
+    routes, theorems = matched
+    common = dict(
+        evidence='kernel_checked_component', verification=receipt_path,
+        primitive_consumers=list(STEPS), applicable_contracts=['exact'],
+        full_primitive_optimality=False, full_route_optimality=False,
+    )
+    result = [
+        dict(id='triple-registered-exact-routes', theorems=[*BRIDGES, *theorems],
+             exact_route_consumers=routes,
+             scope='Six signed, positive and normalized exact-one or NAE source relations '
+                   'use twelve direct SAT and 3SAT adapters. The typed proof includes both '
+                   'zero certificates, the normalization pin, the raw emission dimensions, '
+                   'the original label codec and the registered compositions.',
+             **common),
+        dict(id='triple-independent-no-aux-minimum', theorems=list(BOUNDS),
+             scope='An isolated independent triple over three retained labels and without '
+                   'auxiliaries requires four clauses and nine occurrences for exact-one, '
+                   'and two clauses and six occurrences for NAE. Both require width three. '
+                   'The proof permits repeated literals and arbitrary clause widths. The '
+                   'registered empty-clause branch attains the false CNF minimum.',
+             **common),
+    ]
+    path = 'results/triple-width-lean.json'
+    if current_focused_receipt(path, WIDTH) is not None:
+        result.append(dict(
+            id='triple-projected-width-minimum', theorems=list(WIDTH),
+            scope='A CNF must have a width-three or wider clause to realize either relation on '
+                  'the three retained labels. Arbitrary existential auxiliaries and all positive '
+                  'uniform count factors are allowed. The standard size-three clauses attain the width.',
+            **(common | {'verification': path, 'applicable_contracts': ['decision','exact','strict_division']}),
+        ))
+    path = 'results/triple-compact-lean.json'
+    if current_focused_receipt(path, COMPACT) is not None:
+        result.append(dict(
+            id='triple-aliased-compact-emission', theorems=list(COMPACT),
+            scope='Retain the complete witness word and use fewer clauses or literal occurrences '
+                  'where signed literal ports alias. Lean checks the clause and occurrence '
+                  'formulas, the width-three bound and both witness maps for the compact variant.',
+            **(common | {'verification': path}),
+        ))
+    return result
+
+
+def nae_reverse_components(data):
+    from np.research.nae_reverse.routes import EXACT, NAMESPACE, RAW, generate, selected, selected_counted
+    from np.research.nae_reverse.verify import BOUNDS, BRIDGES
+    from np.research.nae_reverse.verify_terminal import THEOREMS as TERMINAL_THEOREMS
+    from np.routing import route_registry
+
+    components = []
+    terminal_path = 'results/nae-terminal-lean.json'
+    if current_focused_receipt(terminal_path, TERMINAL_THEOREMS) is not None:
+        components.append(dict(
+            id='nae-retained-or-minimum', evidence='kernel_checked_component', verification=terminal_path,
+            theorems=list(TERMINAL_THEOREMS), primitive_consumers=[*EXACT,*RAW],
+            applicable_contracts=['decision','exact','strict_division'],
+            lower_bounds={'decision_triples':'k-1', 'decision_occurrences':'3*(k-1)',
+                          'helpers_at_decision_minimum':'k-2', 'uniform_triples_for_k_at_least_three':'k'},
+            scope='Isolated OR on k distinct retained labels with a pinned reference, k at least two. '
+                  'The split chain attains the decision bound. At that bound each used helper occurs '
+                  'twice. For k at least three, a leaf with two private-to-the-row input labels '
+                  'excludes every positive uniform multiplicity at the decision bound. The separate '
+                  'ternary exact theorem uses one helper.',
+            full_primitive_optimality=False, full_route_optimality=False,
+        ))
+    receipt_path = 'results/nae-reverse-routes-lean.json'
+    receipt = current_focused_receipt(receipt_path, BOUNDS + BRIDGES)
+    if receipt is None:
+        return components
+    matched = checked_generated_routes(receipt, data, selected, generate, NAMESPACE)
+    if matched is None:
+        return components
+    routes, theorems = matched
+    counted = selected_counted(route_registry())
+    if (receipt.get('counted_routes') != [r['id'] for r in counted] or
+            receipt.get('counted_steps') != {r['id']: r['steps'] for r in counted}):
+        return components
+    common = dict(
+        evidence='kernel_checked_component', verification=receipt_path,
+        primitive_consumers=[*EXACT,*RAW],
+        full_primitive_optimality=False, full_route_optimality=False,
+    )
+    return components + [
+        dict(id='nae-reverse-registered-routes', theorems=[*BRIDGES,*theorems],
+             exact_route_consumers=routes, uniform_count_route_consumers=[r['id'] for r in counted],
+             applicable_contracts=['exact','strict_division'], strict_factor=2,
+             scope='SAT and 3SAT have normalized exact and raw factor-two NAE adapters. '
+                   'Lean checks both witness inverses and the complete tagged factor on '
+                   'the registered compositions. One shared reference bit supplies the '
+                   'raw tag, independent of the number of OR gadgets.',
+             **common),
+        dict(id='nae-short-terminal-emission', theorems=[*BOUNDS,*BRIDGES],
+             applicable_contracts=['exact','strict_division'], strict_factor=2,
+             scope='Assert the last binary disjunction directly. With no empty source clause, '
+                   'the adapter saves one gate variable and three NAE triples for each '
+                   'source clause with at least two occurrences. Both witness contracts '
+                   'use the same compact tape. The isolated ternary terminal certificates '
+                   'have their own limit on private slots.',
+             **common),
+    ]
+
+
+def positive_nae_components(data):
+    from np.research.nae_reverse.positive_routes import NAMESPACE, STEPS, generate, selected, selected_counted
+    from np.research.nae_reverse.verify_anchor_minimum import THEOREMS
+    from np.research.nae_reverse.verify_positive import BOUNDS, BRIDGES
+    from np.routing import route_registry
+
+    common = dict(evidence='kernel_checked_component', primitive_consumers=list(STEPS),
+                  full_primitive_optimality=False, full_route_optimality=False)
+    components = []
+    bounds = 'results/nae-positive-anchor-lean.json'
+    if current_focused_receipt(bounds, THEOREMS) is not None:
+        components.append(dict(
+            id='positive-nae-unique-phase-anchor', verification=bounds, theorems=list(THEOREMS),
+            applicable_contracts=['exact'],
+            lower_bounds={'labels':5, 'triples_in_registered_five_label_library':9, 'triples_per_label':1},
+            upper_bounds={'labels':5, 'triples':9},
+            scope='Simple positive triples force the five-label minimum for an opposite pair. '
+                  'Lean checks the nine-row minimum in the fixed phase library and at least one row '
+                  'per declared label for arbitrary unique-phase layouts with at least two labels. '
+                  'The proof and exact replay for the additional small-label cases are separate.',
+            **common,
+        ))
+    path = 'results/nae-positive-routes-lean.json'
+    receipt = current_focused_receipt(path, BOUNDS + BRIDGES)
+    matched = None if receipt is None else checked_generated_routes(receipt, data, selected, generate, NAMESPACE)
+    if matched is None:
+        return components
+    counted = selected_counted(route_registry())
+    if (receipt.get('counted_routes') != [r['id'] for r in counted] or
+            receipt.get('counted_steps') != {r['id']: r['steps'] for r in counted}):
+        return components
+    exact_routes, theorems = matched
+    return components + [dict(
+        id='positive-nae-registered-routes', verification=path, theorems=[*BRIDGES,*BOUNDS,*theorems],
+        exact_route_consumers=exact_routes, uniform_count_route_consumers=[r['id'] for r in counted],
+        applicable_contracts=['exact','strict_division'], strict_factor=2,
+        scope='Signed NAE cleanup, contradiction, copy and dense phase-wire branches have ordinary '
+              'witness inverses. The normalized composition remains exact. The raw compositions '
+              'have precisely two lifts tagged by the retained first bit.',
+        **common,
+    )]
+
+
+def exact_one_reverse_components(data):
+    from np.research.exact_one_reverse.routes import NAMESPACE, STEPS, generate, selected
+    from np.research.exact_one_reverse.verify import BOUNDS, BRIDGES
+
+    components = []
+    terminal_path = 'results/exact-one-terminals-lean.json'
+    terminal_theorems = ('NPFormal.ExactOneBinaryMinimum.no_private_helpers',
+                         'NPFormal.ExactOneBinaryMinimum.at_least_one_triple',
+                         'NPFormal.ExactOneTerminals.binary_terminal')
+    if current_focused_receipt(terminal_path, terminal_theorems) is not None:
+        components.append(dict(
+            id='exact-one-binary-terminal-minimum', evidence='kernel_checked_component', verification=terminal_path,
+            theorems=list(terminal_theorems), primitive_consumers=list(STEPS),
+            applicable_contracts=['decision','exact'], lower_bounds={'triples':1,'helpers':1},
+            scope='Isolated OR on two distinct retained labels in signed exact-one, with constants excluded '
+                  'and repeated literals allowed. A single residual triple with one private helper attains '
+                  'the decision lower bounds and gives a unique positive lift.',
+            full_primitive_optimality=False, full_route_optimality=False,
+        ))
+    receipt_path = 'results/exact-one-reverse-routes-lean.json'
+    receipt = current_focused_receipt(receipt_path, BOUNDS + BRIDGES)
+    if receipt is None:
+        return components
+    matched = checked_generated_routes(receipt, data, selected, generate, NAMESPACE)
+    if matched is None:
+        return components
+    routes, theorems = matched
+    common = dict(
+        evidence='kernel_checked_component', verification=receipt_path,
+        primitive_consumers=list(STEPS), applicable_contracts=['exact'],
+        full_primitive_optimality=False, full_route_optimality=False,
+    )
+    return components + [
+        dict(id='exact-one-reverse-registered-routes', theorems=[*BRIDGES,*theorems],
+             exact_route_consumers=routes,
+             scope='Registered SAT and 3SAT to signed exact-one use the same anchored compiler. '
+                   'Both witness inverse laws and literal-tape sizes are checked, including '
+                   'empty clauses, empty formulas and unused labels.',
+             **common),
+        dict(id='exact-one-short-terminal-emission', theorems=[*BOUNDS,*BRIDGES],
+             scope='The compact signed compiler asserts units directly and emits one counted '
+                   'triple for the residual binary OR. A nonempty live tape saves a shared '
+                   'two-variable header and three variables and triples per nonunit source clause. '
+                   'The counted compiler and the comparison are scoped to signed output.',
+             **common),
+    ]
+
+
+def positive_exact_one_components(data):
+    from np.research.exact_one_reverse.positive_routes import NAMESPACE, STEPS, generate, selected
+    from np.research.exact_one_reverse.verify_positive_index import THEOREMS as indexing
+    from np.research.exact_one_reverse.verify_positive_minimum import THEOREMS as minima
+
+    common = dict(evidence='kernel_checked_component', primitive_consumers=list(STEPS),
+                  full_primitive_optimality=False, full_route_optimality=False)
+    components = []
+    bounds = 'results/exact-one-positive-minimum-lean.json'
+    if current_focused_receipt(bounds, minima) is not None:
+        components.append(dict(
+            id='positive-exact-one-complement-bank-minimum', verification=bounds, theorems=list(minima),
+            applicable_contracts=['decision','exact','positive_uniform'],
+            lower_bounds={'reference_wires':2, 'guard_triples':'r+1'},
+            upper_bounds={'reference_wires':2, 'guard_triples':'r+1'},
+            scope='Independent positive guard tape for r>0 designated complement wires, retained inputs '
+                  'and references whose canonical values are fixed across all input words. The guards '
+                  'admit every input with its intended complements and enforce the complement relation.',
+            **common,
+        ))
+    direct = 'results/exact-one-positive-index-lean.json'
+    if current_focused_receipt(direct, indexing) is not None:
+        components.append(dict(
+            id='positive-exact-one-dense-layout', verification=direct, theorems=list(indexing),
+            applicable_contracts=['exact'],
+            scope='Dense indexed positive exact-one layout with an identity branch at zero negative labels. '
+                  'The typed target, count bijection and exact piecewise variable and triple counts are checked.',
+            **common,
+        ))
+    path = 'results/exact-one-positive-routes-lean.json'
+    receipt = current_focused_receipt(path, indexing)
+    matched = None if receipt is None else checked_generated_routes(receipt, data, selected, generate, NAMESPACE)
+    if matched is not None:
+        routes, theorems = matched
+        components.append(dict(
+            id='positive-exact-one-registered-routes', verification=path, theorems=[*indexing,*theorems],
+            exact_route_consumers=routes, applicable_contracts=['exact'],
+            scope='Count-preserving compositions of checked prefixes with the signed-to-positive exact-one '
+                  'allocator. Witness words and destination tapes replay against the registered Python routes.',
+            **common,
+        ))
+    return components
+
+
+def domination_components(data):
+    from np.research.dominating_set.routes import NAMESPACE, STEPS, generate, route_rows
+
+    receipt_path = 'results/dominating-set-lean.json'
+    adapters = ('NPFormal.SatDomination.reduction', 'NPFormal.SatDomination.three',
+                'NPFormal.SatDomination.edge_count', 'NPFormal.DominatingCover.compact',
+                'NPFormal.DominatingCover.incidences', 'NPFormal.DominatingCover.frequencies',
+                'NPFormal.DominatingCover.profile')
+    block = ('NPFormal.DominationBlock.order_minimum', 'NPFormal.DominationBlock.edge_minimum',
+             'NPFormal.DominationBlock.diamond_size')
+    receipt = current_focused_receipt(receipt_path, adapters + block)
+    if receipt is None:
+        return []
+    matched = checked_generated_routes(receipt, data, route_rows, generate, NAMESPACE)
+    if matched is None:
+        return []
+    routes, theorems = matched
+    scope = dict(evidence='kernel_checked_component', verification=receipt_path,
+                 applicable_contracts=['exact'], full_primitive_optimality=False, full_route_optimality=False)
+    result = [
+        dict(id='domination-registered-exact-routes', theorems=[*adapters, *theorems],
+             primitive_consumers=list(STEPS), exact_route_consumers=routes,
+             scope='Ordinary SAT/3SAT witnesses map to one truth vertex per variable block. '
+                   'The reverse map excludes clause vertices and all private slots. '
+                   'Dominating Set to Set Cover keeps the membership word and the distinct minimal '
+                   'closed neighborhoods. '
+                   'Lean checks the emitted size formulas and composes the exact witness maps.', **scope),
+        dict(id='domination-private-block-minimum', theorems=list(block),
+             primitive_consumers=['K25-dom-sat', 'K25-dom-3sat'],
+             scope='The symmetric variable block has two designated truth slots and at least one '
+                   'private vertex. Only the two truth slots dominate the clause-free block alone. '
+                   'Four vertices and five internal edges are simultaneous minima in this class.', **scope),
+    ]
+    compression = ('NPFormal.MinimalCoverage.reduction', 'NPFormal.MinimalCoverage.emitted_minimum')
+    compression_path = 'results/set-cover-ilp-lean.json'
+    if current_focused_receipt(compression_path, compression) is not None:
+        result.append(dict(
+            id='domination-positive-coverage-minimum', theorems=list(compression),
+            primitive_consumers=['K25-dom-cover'],
+            scope='Preserve the complete closed-neighborhood coverage predicate on the original '
+                  'selection labels. Keeping the distinct inclusion-minimal supports gives '
+                  'minimum universe size and incidence count in this class.',
+            **(scope | {'verification': compression_path}),
+        ))
+    return result
+
+
+def mixed_radix_components(data):
+    from np.research.mixed_radix import verify_lean
+    from np.routing import route_registry
+
+    receipt = current_focused_receipt(verify_lean.RECEIPT, verify_lean.DECLARATIONS)
+    if receipt is None:
+        return []
+    routes = list(verify_lean.routes.registered_consumers(data, route_registry()))
+    if routes != receipt.get('registered_consumers'):
+        return []
+    positional = [e for e in data['implementations'] if e['id'] in ('K25-sum-sat', 'K25-sum-3sat')]
+    cells = {(r['source'], r['target']) for r in routes + positional}
+    return [dict(
+        id='sat-mixed-radix-suffix', evidence='kernel_checked_component', verification=verify_lean.RECEIPT,
+        theorems=list(verify_lean.DECLARATIONS), primitive_consumers=[e['id'] for e in positional],
+        registered_suffix_consumers=[r['id'] for r in routes],
+        scoped_route_cells=[dict(source=s,target=t) for s,t in sorted(cells)],
+        applicable_contracts=['decision','exact','conditional_raw_division'],
+        scope='Fix the exact CNF prefix, clause order and variable choice format. Compare the '
+              'registered uniform suffix with one radix and binary slack width per clause. Lean '
+              'proves the carry-free radix minimum in the fixed digit format, both witness maps, '
+              'polynomial payload and componentwise dominance at Subset Sum, Knapsack and positive-weight '
+              'Partition for every input tape. The two-suffix frontier retains ties. Raw Partition '
+              'uses the same tape and recovers the count with divisor one for empty tapes and two '
+              'otherwise. The prefix comparison is conditional on retaining that exact prefix.',
+        semantic_verification=True, exact_parameters_verified=True, relative_reference_dominance=True,
+        full_primitive_optimality=False,full_route_optimality=False,
+    )]
+
+
+def ranked_choice_components():
+    from np.research.ranked_choices import (
+        verify_clique_frontier, verify_color_orbits, verify_coloring, verify_fifteen as audit, verify_numeric,
+        verify_subset_frontier, verify_subsets,
+    )
+
+    receipt = current_focused_receipt(audit.RECEIPT,audit.DECLARATIONS)
+    if receipt is None or receipt['choice_ids'] != list(audit.CHOICE_IDS) or receipt['walk_ids'] != list(audit.WALK_IDS):
+        return []
+    common = dict(evidence='kernel_checked_component',verification=audit.RECEIPT,
+                  theorems=list(audit.DECLARATIONS),primitive_consumers=[],
+                  applicable_contracts=['decision','exact','strict_division'],
+                  full_primitive_optimality=False,full_route_optimality=False)
+    result = [
+        dict(id='ranked-choice-fifteen-cnf', **common, strict_factor=2,
+             scoped_route_cells=[dict(source=s,target=t) for s in audit.CHOICE_IDS for t in ('sat','3sat')],
+             scope='On tight cluster threshold sources and feasible laminar Exact Cover with '
+                   'count 15*2^b, direct ordinal ranks attain both SAT frontier points and all '
+                   '3SAT size minima. Strict bounds cover every integer divisor greater than one.'),
+        dict(id='ranked-choice-fifteen-ilp', **common, strict_factor=2,
+             scoped_route_cells=[dict(source=s,target='binary-ilp') for s in (*audit.CHOICE_IDS,*audit.WALK_IDS)],
+             scope='A one-row, four-nonzero signed binary ILP attains all six size minima at '
+                   'count 15*2^b and for strict count recovery. A one-bit free tag attains '
+                   'the strict bound, which quantifies over every positive integer divisor '
+                   'greater than one. The rank sources include the tight cluster and laminar '
+                   'cover cases and the guarded count-60 walks, Hamiltonian paths/cycles and TSP.'),
+    ]
+    numeric = current_focused_receipt(verify_numeric.RECEIPT, verify_numeric.DECLARATIONS)
+    if numeric is not None and (numeric['choice_ids'], numeric['walk_ids'], numeric['destinations']) == (
+        list(audit.CHOICE_IDS), list(audit.WALK_IDS), list(verify_numeric.DESTINATIONS)
+    ):
+        result.append(dict(common, id='ranked-choice-fifteen-numeric', strict_factor=2,
+                           verification=verify_numeric.RECEIPT, theorems=list(verify_numeric.DECLARATIONS),
+                           scoped_route_cells=[dict(source=s,target=t) for s in (*audit.CHOICE_IDS,*audit.WALK_IDS)
+                                               for t in verify_numeric.DESTINATIONS],
+                           scope='For count 15*2^b on the guarded source profiles, Knapsack attains '
+                                 'all item, field and payload minima. Subset Sum attains both size frontier '
+                                 'points, with target field width one or two. The strict comparison '
+                                 'allows every integer divisor greater than one.'))
+    coloring = current_focused_receipt(verify_coloring.RECEIPT, verify_coloring.DECLARATIONS)
+    if coloring is not None and (coloring['choice_ids'], coloring['walk_ids']) == (
+        list(audit.CHOICE_IDS), list(audit.WALK_IDS)
+    ):
+        result.append(dict(common, id='ranked-choice-fifteen-coloring',
+                           verification=verify_coloring.RECEIPT, theorems=list(verify_coloring.DECLARATIONS),
+                           strict_factors=[2,3],
+                           scoped_route_cells=[dict(source=s,target='3-coloring') for s in (*audit.CHOICE_IDS,*audit.WALK_IDS)],
+                           scope='Labeled 3-coloring on guarded count-15*2^b sources. The empty '
+                                 'graph is a minimum decision target. Exact targets are impossible at '
+                                 'b=0 and have simultaneous vertex and edge minima for b>0. Strict '
+                                 'minima quantify over every divisor greater than one, with attainment '
+                                 'at factor two for b=0 and factor three for b>0.'))
+    normalized = current_focused_receipt(verify_color_orbits.RECEIPT, verify_color_orbits.DECLARATIONS)
+    if normalized is not None:
+        result.append(dict(common, id='ranked-choice-fifteen-normalized-coloring',
+                           verification=verify_color_orbits.RECEIPT, theorems=list(verify_color_orbits.DECLARATIONS),
+                           strict_factor=3, scoped_route_cells=[],
+                           scope='Normalized 3-coloring is a separate endpoint outside the selected grid. '
+                                 'The palette orbit and edgeless count proofs give the exact and strict '
+                                 'vertex and edge minima for count 15*2^b.'))
+    subsets = current_focused_receipt(verify_subsets.RECEIPT, verify_subsets.DECLARATIONS)
+    if subsets is not None and (subsets['choice_ids'], subsets['walk_ids'], subsets['destinations']) == (
+        list(audit.CHOICE_IDS), list(audit.WALK_IDS), list(verify_subsets.DESTINATIONS)
+    ):
+        result.append(dict(common, id='ranked-choice-fifteen-subsets', strict_factor=2,
+                           verification=verify_subsets.RECEIPT, theorems=list(verify_subsets.DECLARATIONS),
+                           scoped_route_cells=[dict(source=s,target=t) for s in (*audit.CHOICE_IDS,*audit.WALK_IDS)
+                                               for t in verify_subsets.DESTINATIONS],
+                           scope='Guarded count-15*2^b sources into Clique, Independent Set and Vertex Cover. '
+                                 'The order construction attains the vertex minimum over all signed '
+                                 'target thresholds, including every strict divisor. The inactive layout '
+                                 'attains the vertex and conflict-count minima with inactive thresholds. '
+                                 'Clique conflicts are missing edges. The sparse spectrum isolates '
+                                 'candidate improvements in conflict count with active thresholds.'))
+    frontier = current_focused_receipt(verify_subset_frontier.RECEIPT, verify_subset_frontier.DECLARATIONS)
+    if frontier is not None and (frontier['choice_ids'], frontier['walk_ids'], frontier['destinations']) == (
+        list(audit.CHOICE_IDS), list(audit.WALK_IDS), list(verify_subset_frontier.DESTINATIONS)
+    ):
+        result.append(dict(common, id='ranked-choice-fifteen-subset-edge-frontier',
+                           verification=verify_subset_frontier.RECEIPT,
+                           theorems=list(verify_subset_frontier.DECLARATIONS),
+                           applicable_contracts=['exact','strict_division'],
+                           scoped_route_cells=[dict(source=s,target=t) for s in (*audit.CHOICE_IDS,*audit.WALK_IDS)
+                                               for t in verify_subset_frontier.DESTINATIONS],
+                           scope='For guarded count 15*2^b sources into Independent Set and Vertex Cover, '
+                                 'the portfolio attains every vertex/physical-edge Pareto point through '
+                                 'the specified vertex budget. Each emitted point is nondominated over '
+                                 'all target graphs, signed thresholds and admissible divisors. The '
+                                 'vertex budget controls output size and the time to find additional points.'))
+    clique = current_focused_receipt(verify_clique_frontier.RECEIPT, verify_clique_frontier.DECLARATIONS)
+    if clique is not None and (clique['choice_ids'], clique['walk_ids'], clique['destinations']) == (
+        list(audit.CHOICE_IDS), list(audit.WALK_IDS), ['clique']
+    ):
+        result.append(dict(common, id='ranked-choice-fifteen-clique-edge-frontier',
+                           verification=verify_clique_frontier.RECEIPT,
+                           theorems=list(verify_clique_frontier.DECLARATIONS),
+                           applicable_contracts=['exact','strict_division'],
+                           scoped_route_cells=[dict(source=s,target='clique') for s in (*audit.CHOICE_IDS,*audit.WALK_IDS)],
+                           scope='For guarded count 15*2^b sources into Clique, physical-edge comparisons '
+                                 'reduce to edge-endpoint cores, minimum padding at thresholds zero and one '
+                                 'and the minimum-order reference. The Lean proof quantifies over all '
+                                 'signed thresholds and strict divisors and verifies both counted maps. '
+                                 'The colex capacity gives exact analytic pruning and attainment. Lean '
+                                 'closes the exact and strict count-15 and count-30 frontiers and the '
+                                 'exact count-60 frontier. The two count-60 contracts share all '
+                                 'eighteen size points and each strict witness has a binary tag. The remaining census '
+                                 'returns the size frontier within the stated vertex and edge budgets.'))
+    return result
+
+
 def formal_components(data):
     path=ROOT/'formal/verification.json'
-    if not path.is_file():return dict(current=False,reason='No compiled Lean evidence',components=[])
+    if not path.is_file():
+        return dict(current=False, reason='No canonical Lean receipt',
+                    components=graph_deletion_components(data) + hamiltonian_arc_components(data)
+                    + hamiltonian_path_components(data) + hamiltonian_cycle_destination_components(data)
+                    + fixed_hamiltonian_path_cycle_components(data) + native_hamiltonian_path_components(data)
+                    + set_cover_components(data) + domination_components(data)
+                    + coverage_deletion_components(data) + registered_deletion_components(data)
+                    + cover_to_directed_components(data)
+                    + registered_matching_components(data) + matching_ilp_components(data) + x3c_packing_components(data)
+                    + clique_partition_components(data) + clique_partition_cnf_components(data)
+                    + mixed_radix_components(data)
+                    + raw_coloring_cnf_components(data) + hamiltonian_path_verifier_components(data)
+                    + long_walk_cnf_components(data) + registered_walk_components(data) + ranked_choice_components()
+                    + registered_sm10_components(data)
+                    + registered_circuit_components(data)
+                    + pseudo_boolean_components(data) + sat_ilp_components(data) + hamiltonian_port_components(data)
+                    + sat_hamiltonian_components(data)
+                    + quadratic_components(data) + sat_qubo_components(data) + sat_cut_components(data)
+                    + cut_components(data) + maxsat_components(data) + maxsat_outgoing_components(data)
+                    + tsp_outgoing_components(data) + ranked_counted_components(data) + shape_adapter_components(data)
+                    + steiner_components(data) + color_table_components(data) + sat_palette_components(data)
+                    + list_precolor_components(data)
+                    + triple_components(data)
+                      + nae_reverse_components(data) + positive_nae_components(data) + exact_one_reverse_components(data)
+                      + positive_exact_one_components(data))
     report=json.loads(path.read_text(encoding='utf-8'))
     current=report.get('successful',False) and bool(report.get('sha256')) and all((ROOT/p).is_file() and hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==digest
         for p,digest in report.get('sha256',{}).items())
@@ -1046,7 +4101,8 @@ def formal_components(data):
     components.append(dict(id='hamiltonian-path-fixed-attachments',
         evidence='kernel_checked_component' if current and set(path_proofs)<=audited else 'evidence_needs_refresh',
         lean_theorems=path_proofs,
-        primitive_consumers=[e['id'] for e in data['implementations'] if e['function']=='path_to_cycle'],
+        primitive_consumers=[e['id'] for e in data['implementations'] if e['function']=='path_to_cycle'
+                             and not e.get('options', {}).get('endpoint_sensitive')],
         applicable_contracts=['decision','exact','positive_uniform'],
         lower_bounds=path_vectors,upper_bounds=path_vectors,
         small_parameters={'directed':[2,2],'undirected':[3,3]},
@@ -1059,11 +4115,14 @@ def formal_components(data):
         'NPFormal.PathCycleSemantics.undirected_detected_minimum']
     components.append(dict(id='hamiltonian-path-detected-attachments',
         evidence='kernel_checked_component' if current and set(selected_proofs)<=audited else 'evidence_needs_refresh',
-        lean_theorems=selected_proofs,primitive_consumers=[],applicable_contracts=['decision','exact'],
+        lean_theorems=selected_proofs,
+        primitive_consumers=[e['id'] for e in data['implementations'] if e['function']=='path_to_cycle'
+                             and e.get('options', {}).get('endpoint_sensitive')],
+        applicable_contracts=['decision','exact'],
         lower_bounds={'both_directed_endpoints_detected':2,'undirected_two_leaves':2},
         upper_bounds={'directed':['n+1','m+|S|+|E|'],'undirected':['n+1','m+|S|']},
         parameter_definitions={'S':'selected start neighbors','E':'selected end neighbors'},
-        scope='Endpoint-sensitive research candidate. On a positive source with detected start and end, or two undirected leaves, two incidences attain the one-root minimum among masks admitting a source path. The count-preserving selector weakly improves the universal attachment size for every instance. Other input-dependent masks and graph formats have separate optimality obligations.',
+        scope='Registered endpoint-sensitive construction. On a positive source with detected start and end, or two undirected leaves, two incidences attain the one-root minimum among masks admitting a source path. The count-preserving selector weakly improves the universal attachment size for every instance. Other input-dependent masks and graph formats have separate optimality obligations.',
         semantic_verification=True,exact_parameters_verified=True,
         full_primitive_optimality=False,full_route_optimality=False,
         strict_division_helper_minimum_proved=False))
@@ -1435,4 +4494,50 @@ def formal_components(data):
         for path in sorted((ROOT/'formal/NPFormal/ExactCover').glob('*.lean'))]
     result['reusable_modules'] += ['CSP.VariableOneHot','CSP.OneHotProduct','CSP.OneHotProductRows',
         'CSP.OneHotProductCNF','CSP.OneHotProductThreshold']
+    result['components'].extend(graph_deletion_components(data))
+    result['components'].extend(hamiltonian_arc_components(data))
+    result['components'].extend(hamiltonian_path_components(data))
+    result['components'].extend(hamiltonian_cycle_destination_components(data))
+    result['components'].extend(fixed_hamiltonian_path_cycle_components(data))
+    result['components'].extend(native_hamiltonian_path_components(data))
+    result['components'].extend(set_cover_components(data))
+    result['components'].extend(domination_components(data))
+    result['components'].extend(coverage_deletion_components(data))
+    result['components'].extend(registered_deletion_components(data))
+    result['components'].extend(cover_to_directed_components(data))
+    result['components'].extend(registered_matching_components(data))
+    result['components'].extend(matching_ilp_components(data))
+    result['components'].extend(clique_partition_components(data))
+    result['components'].extend(clique_partition_cnf_components(data))
+    result['components'].extend(mixed_radix_components(data))
+    result['components'].extend(raw_coloring_cnf_components(data))
+    result['components'].extend(hamiltonian_path_verifier_components(data))
+    result['components'].extend(long_walk_cnf_components(data))
+    result['components'].extend(registered_walk_components(data))
+    result['components'].extend(ranked_choice_components())
+    result['components'].extend(registered_sm10_components(data))
+    result['components'].extend(registered_circuit_components(data))
+    result['components'].extend(pseudo_boolean_components(data))
+    result['components'].extend(sat_ilp_components(data))
+    result['components'].extend(hamiltonian_port_components(data))
+    result['components'].extend(sat_hamiltonian_components(data))
+    result['components'].extend(quadratic_components(data))
+    result['components'].extend(sat_qubo_components(data))
+    result['components'].extend(sat_cut_components(data))
+    result['components'].extend(cut_components(data))
+    result['components'].extend(maxsat_components(data))
+    result['components'].extend(maxsat_outgoing_components(data))
+    result['components'].extend(tsp_outgoing_components(data))
+    result['components'].extend(ranked_counted_components(data))
+    result['components'].extend(x3c_packing_components(data))
+    result['components'].extend(shape_adapter_components(data))
+    result['components'].extend(steiner_components(data))
+    result['components'].extend(color_table_components(data))
+    result['components'].extend(list_precolor_components(data))
+    result['components'].extend(sat_palette_components(data))
+    result['components'].extend(triple_components(data))
+    result['components'].extend(nae_reverse_components(data))
+    result['components'].extend(positive_nae_components(data))
+    result['components'].extend(exact_one_reverse_components(data))
+    result['components'].extend(positive_exact_one_components(data))
     return result

@@ -338,6 +338,8 @@ def replay_ports(lean, work):
 
 
 def main():
+    from .verify_fan import compile_proof_closure, local_proof_closure
+
     memory = limit_memory(1140)
     here = Path(__file__).resolve().parent
     root = here.parents[1]
@@ -345,20 +347,13 @@ def main():
     release = pin.read_text(encoding='utf-8').strip().replace('/', '--').replace(':', '---')
     elan = Path(os.environ.get('ELAN_HOME', Path.home() / '.elan'))
     executable = elan / 'toolchains' / release / 'bin' / ('lean.exe' if os.name == 'nt' else 'lean')
-    modules = ('TightCoverBudget', 'DeletionFan', 'DeletionPorts', 'DeletionCliqueBudget', 'DeletionCliqueAdapters',
-               'DeletionArcTag', 'DeletionPortInventory', 'DeletionPortSwitches', 'DeletionPortProduct',
-               'DeletionFanInventory', 'DeletionFanCells', 'DeletionFanCutTransport')
     selected = ('DeletionCoverGuard', 'DeletionGraphRelabel', 'DeletionFiniteLabels', 'DeletionFanRaw',
                 'DeletionFanParser', 'DeletionBidirectedView', 'DeletionAsymmetricPorts',
-                'DeletionPortRaw', 'DeletionPortParser')
-    proofs = [here / f'{name}.lean' for name in (*modules, *selected)]
-    formal = root / 'formal/verification.json'
-    canonical = json.loads(formal.read_text(encoding='utf-8'))
-    assert canonical['successful']
-    for name, value in canonical['sha256'].items():
-        if name.startswith('formal/') and name.endswith('.lean'):
-            assert hashlib.sha256((root / name).read_bytes()).hexdigest() == value, name
-    inputs = [*proofs, formal, pin, Path(__file__).resolve(), here / 'check_tight_cover.py',
+                'DeletionPortRaw', 'DeletionPortParser', 'DeletionProductionViews')
+    formal = root / 'formal'
+    closure = local_proof_closure(selected, (here, formal, formal / 'vendor/palomar'))
+    inputs = [*(source for _, source in closure), pin, Path(__file__).resolve(),
+              here / 'verify_fan.py', here / 'check_tight_cover.py',
               root / 'families/deletion_views.py', root / 'families/independent_sets.py',
               root / 'families/deletions.py', root / 'graphs.py', root / 'encodings/deletion_layout.py',
               root / 'tests/test_deletion_native.py', root / 'optimality/memory.py']
@@ -369,26 +364,28 @@ def main():
     before = hashes()
     audited = []
     forbidden = re.compile(r'\b(sorry|admit|sorryAx|native_decide)\b|\bdecide\s+\+native|^\s*(axiom|unsafe|partial)\b', re.M)
-    with TemporaryDirectory(prefix='deletion-fan-parser-', dir=root / 'tmp') as temporary:
+    scratch = root / 'tmp'
+    scratch.mkdir(exist_ok=True)
+    with TemporaryDirectory(prefix='deletion-fan-parser-', dir=scratch) as temporary:
         work = Path(temporary)
-        paths = (work, root / 'formal/.lake/build/lib/lean')
 
         def lean(*args):
             run = subprocess.run([str(executable), '-j', '1', *args], cwd=work,
-                                 env=dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, paths))), capture_output=True,
+                                 env=dict(os.environ, LEAN_PATH=str(work)), capture_output=True,
                                  text=True, encoding='utf-8', timeout=120)
             if run.returncode:
                 raise RuntimeError(run.stdout + run.stderr)
             return run.stdout
 
-        for proof in proofs:
+        for _, proof in closure:
+            if proof.parent != here:
+                continue
             text = proof.read_text(encoding='utf-8')
             assert not forbidden.search(text), proof.name
-            (work / proof.name).write_text(text, encoding='utf-8')
-            lean('-o', f'{proof.stem}.olean', proof.name)
             if proof.stem in selected:
                 declarations = re.findall(r'^(?:structure|inductive|abbrev|def|theorem) ([^\s{:]+)', text, re.M)
                 audited.extend(f'NPFormal.{proof.stem}.{name}' for name in declarations)
+        compile_proof_closure(executable, work, closure)
         probe = work / 'ParserAudit.lean'
         probe.write_text('import DeletionFanParser\nimport DeletionBidirectedView\nimport DeletionPortParser\n' +
                          ''.join(f'#print axioms {name}\n' for name in audited),

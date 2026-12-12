@@ -47,6 +47,7 @@ The original 899-record census is extended by one reviewed standard problem: [un
 - [Parameters and bit encodings](PARAMETERS.md): all 100 ranked entries, including CNF width and TSP weight/budget widths.
 - [Papers and sources](PAPERS.md): reading priorities, primary links, access/verification status, and questions to extract.
 - [Examples and benchmarks](BENCHMARKS.md): textbooks, competitions, local canonical cases, exhaustive generators, and data provenance.
+- [SAT solver targets](SOLVER_TARGETS.md) covers the competition baseline, everyday evaluation, and public challenge milestones.
 - [Solver program](SOLVERS.md): native algorithms and experiments transferring ideas across domains.
 - [Contracts and verification](DESIGN.md): witness semantics, Pareto comparisons, the growing square, tests, and future Lean boundaries.
 - [Work ledger](STATUS.md): what is researched, derived, implemented, verified, or still open.

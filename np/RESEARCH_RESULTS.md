@@ -8,14 +8,14 @@ The active scope remains the selected 50-family square. Its 2,500 raw count-reco
 
 | ID | Result or hypothesis | Present status | Evidence and outstanding gate |
 |---|---|---|---|
-| RR001 | Eliminate signed exact-one terminal anchors, while retaining sign-aware downstream alternatives | Locally derived construction; novelty unestablished | Written full count/size argument and comparison fixture; whole compiler implementation/formal adapter and primary-literature equivalence search pending |
+| RR001 | Eliminate signed exact-one terminal anchors, while retaining sign-aware downstream alternatives | Locally derived construction; novelty unestablished | Full compiler implemented and Lean checked in RR059. Primary-literature comparison remains open. |
 | RR002 | Certified Boolean gadget minima under decision, exact and uniform-factor interfaces | Proved scoped mathematics and executable proof artifacts; novelty unestablished | Four all-helper constraint bounds, finite helper exclusions and matching gadgets; nearest gadget/constraint-implementation literature must be compared |
 | RR003 | Isolated OR4 recoding with simultaneous exact (5,3,6) and strict-division (6,3,6) size minima | Full arbitrary-target size theorem and matching typed witness maps Lean checked; novelty unestablished | Raw clauses, all positive factors and unused bits included; guarded compiler refinement and prescribed-count prior-art comparison remain open |
 | RR004 | Guarded isolated-component recoding inside the exact CNF compiler | Implemented experimental transformation; novelty unestablished | Full witness reconstruction, exact formulas and complete finite counts; complete formal layout/registry admission and prior-art comparison pending |
 | RR005 | Signed-gadget syntax changes downstream positive-target frontiers | Reproducible cost-model finding; likely established principle | Concrete counterexample and checked signed variants; no general new lower-bound claim |
 | RR006 | Reusable, independently replayed, three-contract optimality and reduction proof library | Candidate engineering contribution | Python certificates, Lean checkers, witnesses, composition and count/size contracts; full-grid optimality coverage and comparison with existing frameworks pending |
 | RR007 | Cross-domain solver deductions with checked explanations | Implemented correctness mechanisms and research hypotheses; no novelty/performance claim | Existing transfer ledger and finite tests; each proposed new technique needs prior-art mapping and held-out ablation |
-| RR008 | Direct orientation-selected undirected-to-directed Hamiltonian cycle bijection | Implemented locally derived construction; novelty unestablished | H07 exact size/witness/count tests; graph optimality proof and directed/undirected counting-reduction literature audit pending |
+| RR008 | Direct orientation-selected undirected-to-directed Hamiltonian cycle bijection | Implemented locally derived construction; novelty unestablished | H07 exact size/witness/count tests. Lean verifies the compact branches through degree three and the fixed-neighborhood minima. The guarded branch and prior-art review remain open. |
 | RR009 | Isolated OR5 recoding and three-contract size minima | Full arbitrary-target size theorem and matching typed witness maps Lean checked; novelty unestablished | Exact (6,4,9), strict division (7,4,9); symbolic closure in RR015; guarded compiler refinement and prior-art comparison remain open |
 | RR010 | General OR-k count/size lower bounds and an even-arity mixed-radix family | Lean-checked general lower bounds and arithmetic witness induction; concrete recursive layouts tested; novelty unestablished | N>=k+1, strict N>=k+2, used support/L>=k+1 and 3M>=k+1; arbitrary-k optimal attainment remains open |
 | RR011 | Isolated OR6 simultaneous exact and strict-division minima | Full arbitrary-target size theorem and matching constructions Lean checked; novelty unestablished | Exact (7,3,7), strict (8,3,7); canonical count-factor proof and explicit codec; prior-art comparison pending |
@@ -28,7 +28,7 @@ The active scope remains the selected 50-family square. Its 2,500 raw count-reco
 
 ## RR001: signed terminal forcing without global anchors
 
-[Derivation and downstream counterexample](research/anchor_free_exact_one.md). In signed exact-one semantics, `R(a,-a,-a)` forces a true, so independent OR chains need no shared false/true pair. For nonempty clauses, G=sum(max(width-1,0)) gives N=n+4G, M=m+3G, L=3m+9G; false/empty branches require the separately stated handling. This improves the existing anchored signed construction by two variables, one constraint and three occurrences. It can worsen the positive-only target after sign elimination. The registered constructor remains unchanged; do not cite this as a formally verified whole compiler or a universal Pareto improvement.
+In signed exact-one semantics, `R(a,-a,-a)` forces a true, so independent OR chains need no shared false/true pair. For nonempty clauses, $G=\sum_c\max(|c|-1,0)$ gives $N=n+4G$, $M=m+3G$ and $L=3m+9G$. False and empty branches have separate formulas. This improves the anchored signed construction by two variables, one constraint and three occurrences. Sign elimination can favor the anchored layout. RR059 verifies the later compiler, which also removes the last gate per nonunit clause. [Derivation and downstream counterexample](research/anchor_free_exact_one.md).
 
 Potential contribution: a specifically counted construction/frontier comparison. Standard exact-one identities, constant elimination and signed substitutions are not claimed new. Next review: counting-CSP implementations, parsimonious SAT-to-exact-one encodings and earlier constant-free constructions.
 
@@ -76,9 +76,45 @@ P93 already synthesizes reductions with checkable artifacts. P97 already provide
 
 [Mechanism ledger](TRANSFER_LEDGER.md), [donor priorities](TRANSFER_PRIORITIES.md), [structural SAT experiments](STRUCTURAL_SAT.md). Record a proposed new transfer only with: its source rule and primary citation; extraction/recognition assumptions; mapped target deduction and sound explanation; reconstruction/count impact; checking cost; and held-out benchmarks with ablation. A supplied pattern map is not general pattern recognition. Soundness is not evidence of improved solving speed. Existing matching/circuit/linear deductions must be compared with global constraints, lazy clause generation, pseudo-Boolean reasoning and SAT preprocessing before describing them as new techniques. No competition-level performance result is established.
 
+The graph-isomorphism pass uses common-neighbor color signatures to recognize binary permutation groups in residual classes and uses XOR elimination to close those branches with exact counts. Separating signature rows also close cases with growing uncolored classes, with a checked uniqueness lemma and exact count comparisons. The study compares uncolored and colored instances against individualization and refinement. The CFI construction and polynomial bounded-color algorithms have established prior art. [Method, proof and benchmark](GRAPH_MAPS.md#graph-isomorphism-with-affine-finishes) The connected switch fixture proves an exponential bound for the current smallest-class search and for its extensions with fixed-support swap certificates. Checked involutions remove the short-arm instance's independent choices. [Lower-bound proof and benchmarks](GRAPH_MAPS.md#an-exponential-family-for-the-affine-search) Reversible matching components give an exact polynomial terminal for uniform intercomponent blocks. A twin expansion with matched layers reduces general GI to size-two matching components and gives a bounded-anchor obstruction. [Matching terminal and reduction](GRAPH_MAPS.md#polynomial-counting-through-reversible-matching-components) Conditional tree messages extend exact counting to forest couplings. A linear-size incidence construction shows that bipartite, 2-degenerate couplings with size-two matching components already capture general GI. [Forest theorem and sparse reduction](GRAPH_MAPS.md#polynomial-counting-on-forests-of-coupled-matching-components) The direct polynomial-bound audit records an exact small-anchor terminal and exponential point and single-field representation barriers. [Algebraic proof audit](research/gi_polynomial_bound.md) A chief-series recursion gives polynomial implicit transport for bounded occupied affine rank or nullity and an exact sparse affine quotient shortcut. A clean row family forces a superpolynomial transversal in the solvable-quotient enumeration and expresses binary code permutation equivalence with an explicit lift count. [Occupied-block proofs](research/gi_occupied_blocks.md)
+
+The affine dimension recursion gives a candidate improvement to Theorem A.20 of Hajiaghayi and JafariRaviz. It returns the full implicit multicoset transporter in deterministic polynomial time for a solvable quotient with an explicit permutation cover and listed occurrences. It combines Luks and Miyazaki's module decomposition with exact projection transport and Miller's explicit hyperedge joins. The working proof removes the occupied rank and nullity bounds and is available for independent review. Exact row shortcuts cover bounded component rank or nullity in the affine family and small joint stabilizers in the nonsolvable row terminal. Small coordinate carriers also give a polynomial shortcut for balanced Johnson products. The general row terminal and joint inherited-phase budget remain open. [Solvable terminal proof](research/gi_solvable_transport.md) ? [Affine and product scopes](research/gi_support_components.md)
+
 ## RR008: direct UHC-to-DHC orientation selector
 
-[H07 construction, formulas and tests](K4.md#h07-uhc-directly-to-dhc-without-a-factor-of-two). This avoids the two orientations produced by ordinary edge bidirection and supplies an exact alternative beside H04D's smaller factor-two construction. Locally derived does not mean unpublished. Rubin's supplied paper is separately audited and is not the source of H07. Next gate: inspect classical counting-Hamiltonian reductions and canonical-orientation gadgets; derive lower bounds for a clearly specified graph interface before calling it optimal. No general graph-size optimum is claimed.
+[H07 construction, formulas and tests](K4.md#h07-uhc-directly-to-dhc-without-a-factor-of-two). H07 selects one orientation of each source tour. For minimum degree at least four, its guarded-port branch trades a larger target for exact parsimony. Literature review of counting-Hamiltonian reductions and orientation gadgets is pending. Rubin's supplied paper has a separate audit.
+
+The [Lean low-degree proof](research/hamiltonian_edge_support/H07_LOW_DEGREE.md) covers the minimum-degree anchor, both ordinary inverse laws and the exact vertex and arc formulas. Degree three saves 69 vertices and 143 arcs against the former selector. One-tour probes give the `2m-2` decision and exact minima for the fixed-neighborhood comparison wherever the respective masks exist. The probes exclude exact masks at degree four and above. Strict recovery requires full bidirection and divisor two.
+
+The former prefix selector admitted an 18-arc deletion from its forced-false
+row. Contracting that prefix then saved 16 vertices and 34 arcs over the
+former implementation. Both constructions remain in the comparison audit.
+[Argument and replay](research/hamiltonian_guarded_ports/README.md)
+
+The terminal can enforce selection directly. Each selected pair needs the
+terminal as predecessor of its private entry port, and the terminal can
+have only one successor. This removes every prefix row and base clause.
+The promoted layout emits `n+11p` vertices and `2(m-d)+24p` arcs for
+`p=d(d-1)/2`, saving `13p-3` vertices and `27p-6` arcs over the former
+production map. Lean checks the graph emitted by the selected minimum-degree
+anchor and both inverse laws in the public cycle convention. Within the fixed
+emitter, the same anchor minimizes vertices and arcs together.
+Complete graphs support every
+selector arc for the degree-uniform deletion-mask comparison. Publication
+priority and optimality across other selector templates remain open.
+[Proof scope and production replay](research/hamiltonian_guarded_ports/README.md#registered-dispatch-and-public-witnesses)
+
+The registered directed-cycle to undirected-path construction uses one leaf
+and emits `3n+1` vertices and `2n+m` edges. Cutting the root's internal
+triple edge already makes its middle vertex an endpoint. Lean proves the
+canonical witness bijection and the necessity of a leaf in the fixed
+split-root seam template with uniform attachment. It also checks both H07
+compositions ending in undirected Hamiltonian path and longest path. The
+construction saves one vertex and one edge compared with the earlier
+two-leaf implementation. A second lower bound forces the spanning
+threshold in graph-preserving, order-only longest-path reductions for
+graphs with at least two vertices. Literature priority remains open.
+[Argument and scope](research/hamiltonian_cycle_paths/README.md#one-leaf-undirected-path)
 
 ## RR009: isolated OR5 recoding and size minima
 
@@ -276,6 +312,10 @@ The position matrix, pairwise exactly-one encoding, root/orientation convention 
 
 Independent evidence includes 4,331 generic profiles/17,066 worlds, 872 cyclic permutations through six vertices, 76 native graph profiles, 176 matrix profiles and 300 fully reconstructed source/tag products. Twenty-four positive strict matrix cases beat their same-source canonical comparator in clause/occurrence count. Fixed-point/aggregate-count and asymmetric-adjacency counterexamples guard essential premises. These are established symmetry/bidirection/injection facts and formal closure, with no mathematical novelty or graph-size breakthrough claimed. The engineering contribution remains under RR006, subject to comparison with existing libraries. The seven registry/runtime factor contracts are now admitted, with whitelisted source-dependent programs, explicit integer tags, both runtime inverses and mixed-radix composition. The fixture checkers compare these maps directly with Lean. The H02 follow-up below closes splitting/counts and a scoped vertex optimum. General edge accounting and port-gadget proofs remain open; no whole-grid optimum follows.
 
+
+The H04D support proof identifies the unique minimum off-diagonal arc set within same-label arc deletions that retain strict integer count recovery. If the source has witnesses, divisor two is forced. For pair-local maps, the complete-graph test forces the full bidirected arc vector on every input. The replay checks 15,750 finite prunings and finds 156 positive graphs whose support is smaller than the full bidirected graph. [Proof and scope](research/hamiltonian_symmetry_proof.md#minimum-arc-support-for-strict-same-label-recovery)
+
+Lean characterizes pair-local decision rules by the empty set, one edge, a directed two-edge path, or a directed triangle of singly directed pairs. The directed triangle attains the decision arc frontier and gives an exact witness bijection at orders three through five. From order six onward an avoiding ring excludes every exact pair-local rule. The census checks all 14,348,907 oriented masks at order six. [Proofs and census](research/hamiltonian_edge_support/PAIR_LOCAL_CONTRACTS.md)
 
 ## RR006 direct cycle splitting and template vertex bound (2026-11-04)
 
@@ -725,9 +765,10 @@ declares padded fields.
 
 ## RR029: per-clause radix and slack with downstream Partition savings
 
-**Status:** Python prototype with a written layout comparison and independent
-small-world replay. Lean and production integration are pending. Priority is
-**unestablished**. [Derivation and replay](research/mixed_radix/README.md).
+**Status:** Lean-checked witness maps, complete fixed-order size comparison
+and independent replay. The mixed-radix encoder is available through the
+research selector. Publication priority is unestablished.
+[Derivation and replay](research/mixed_radix/README.md).
 
 The candidate sets $q_j$ from the raw length of each clause, then assigns
 radix $\max(2^{q_j}+1,k_j+2^{q_j})$ to its digit and radix three to variable
@@ -745,6 +786,14 @@ high-anchor conditions save Partition payload. For 483 complete Partition
 profiles, replay checks 63,432 target worlds. Raw orientation strictly
 doubles the count in all 424 satisfiable profiles and preserves zero
 in the other 59. [Hashed evidence](research/mixed_radix/verification.json).
+
+The Lean extension checks the carry-free minimum on the actual emitted
+digit sums and proves dominance at all three numeric endpoints. Empty
+clauses and empty variable domains retain the appropriate true and false
+branches. A single suffix theorem transports the comparison through a fixed
+exact CNF prefix. The atlas identifies 141 registered compositions and two
+direct cells using this class. [Lean replay](results/sat-mixed-radix-lean.json) ·
+[Suffix theorem](research/mixed_radix/SatMixedPrefix.lean).
 
 ## RR030: item and width Pareto frontiers for three-free-bit Partition
 
@@ -852,6 +901,16 @@ root and attains the minimum root degree on positive cases with
 both endpoints forced. Replay covers 5,266 graphs. The output
 is strictly smaller on 1,664 positive directed sources and 135
 positive undirected sources.
+
+**Fixed-graph exact frontier.** Lean proves that an exact one-root mask must
+include each vertex that occurs in its corresponding endpoint position in
+some source witness. The separate supports minimize the directed arc count.
+Their union minimizes the undirected edge count. A complete source witness
+enumeration attains both bounds. The fixture check found 33 positive sources
+where this exact minimum is smaller than the registered degree-based mask.
+Computing the minimum for all eligible instances would decide Hamiltonian
+Path by comparing it with the unchanged source edge or arc count.
+[Proof and validation scope](research/native_hamiltonian_paths/README.md#size-comparisons).
 
 ## RR035. First-true OR stars minimize labels and tuples
 
@@ -1020,9 +1079,20 @@ ILP coordinate frontier. It proves pairwise incomparability of the five
 exact points and dominance for every strict target by the factor-three
 point or an exact point with smaller payload. The comparison checks the
 six target matrices and 105 ordinary target words, including all 63
-tagged words. The CNF frontier's Lean proof and publication priority
-remain open. [Frontier audit](results/exact-cover-laminar-frontier-lean.json).
+tagged words. [ILP audit](results/exact-cover-laminar-frontier-lean.json).
+
+Lean also proves the full CNF frontier for exact and division-recovery counts at 21. The binary occurrence bound reduces the unit-free case to a six-position census, with an injection from the original satisfying assignments. The comparison checks the three raw signed targets, all 160 Boolean words and all 105 ordinary witness ranks and tags. Publication priority remains open. [CNF audit](results/exact-cover-laminar-cnf-frontier-lean.json).
 [Bounds, formulas, constructors and replay](LAMINAR_RANK.md).
+
+The source-side Lean proof now computes its own laminar analysis and ranks ordinary sparse Exact Cover witnesses. The verified preflight restores the original sparse universe convention. The minimum-support scan, slot factorization and mixed-radix laws give the count product and both inverses. The executable comparison covers 5,061 source profiles, including the large omitted-universe and free-bit cases. [Source audit](results/exact-cover-laminar-source-lean.json).
+
+The single-interval CNF proof extends the checked count codec to arbitrary counts. Lean verifies the emitted clause lengths, the exact variable minimum and the strict variable minimum attained by factor two. The laminar source composition carries ordinary witnesses through both inverse maps and composes supplied tags. The variable argument is the usual Boolean capacity bound. A reusable Lean comparison shows that incomparable negative supports force distinct competitor clauses containing every required negative literal. Applied to the interval clauses, it gives simultaneous clause, occurrence and width minima under pointwise agreement on the rank bits. The product compiler inherits those minima for a fixed digit layout because supports from different nonempty fields are incomparable. [Interval proof and audit](LAMINAR_RANK.md#lean-verification-of-the-single-interval-cnf-compiler) · [Product proof and audit](LAMINAR_RANK.md#lean-verification-of-the-product-cnf-compiler)
+
+The laminar CNF selector composes the existing Pareto proof with the interval, digit and count-21 constructors. A bounded rolling-residue proof certifies the first admitted exponent and the strict multiplicity. Each selected target carries its ordinary source witness codec. [Selector proof and audit](LAMINAR_RANK.md#lean-verification-of-cnf-portfolio-selection)
+
+The signed binary ILP interval proof covers arbitrary positive counts and the zero case. Its exact-core lower bound uses the count of the active columns and the odd divisor. The complete dense vector is minimal when the emitted coefficient field uses one bit. [Signed interval proof and audit](LAMINAR_RANK.md#lean-verification-of-signed-binary-ilp-intervals)
+
+The verified product compiler extends the same construction to ordered radices, with a least-significant-first codec and an exact dense size vector. The typed selector retains the implemented exact Pareto frontier and certifies integer recovery for a useful strict candidate. For count 21, the replay checks the previously proved five-vector exact frontier and the 7-bit target with 63 models and divisor 3. [ILP product and selector](LAMINAR_RANK.md#lean-verification-of-binary-ilp-products-and-portfolio-selection)
 
 ## RR044. Constant-size exact bundles for tight graph deletion
 
@@ -1143,3 +1213,1024 @@ the mask intact. Both count recovery by `T × 2^B / 3^B` and the
 nonexistence of an integer fiber divisor on positive thin instances are
 proved. The replay checks all 156 tagged pairs over 16 complete mixed
 inventories. [Proof](research/graph_deletion/DeletionSatFanCounts.lean) · [Replay](results/graph-deletion-fan-counts-lean.json).
+
+## RR045. Least widths admitted by the protected-cover guard
+
+For a fixed nonempty labeled base and its first-fit partition, Lean proves a componentwise least bundle width vector. Above the clique floor every width is at least the budget plus one. At a positive tie, precisely the internal edges without a protecting block need a second copy. At smaller budgets and at zero, one copy suffices. An arbitrary vector passes the guard exactly when it dominates this vector, and the least vector passes. These are simultaneous emitted vertex and edge minima among fan layouts in this guard class. [Proof and scope](GRAPH_DELETION.md#protected-cover-guard-and-least-fan-widths)
+
+The four-vertex path at budget two gives `(2,1,2)` copies and a `(9,13)` vertex and edge vector. The uniform two-copy comparison gives `(10,15)`. Both graph layouts have the same three tight core covers as their complete deletion inventories in forest and odd-cycle deletion. The audit checks 24,917 graph-and-budget cases and eight attained least vectors. [Lean and Python audit](results/graph-deletion-bitmap-cover-guard-lean.json)
+
+## RR046. Simultaneous size minima for guarded directed ports
+
+The least protected-cover widths require at least `t_i` connectors in each direction of edge `i`. A direct arc and `t_i−1` private detours attain both coordinate minima in that direction. Summing the directional bounds gives order `2n+2D` and arc count `n+2m+4D`, where `D = Σ_i(t_i−1)`. Lean proves the minima for a fixed labeled base, first-fit partition and budget, including asymmetric ports and detour-only choices. Certified relabelings preserve the bounds. [Formal proof](research/graph_deletion/DeletionGuardedPortMinimum.lean)
+
+Every admitted layout at the clique floor has an exact bijection with minimum-size core covers. The general-budget codec retains optional cuts. On the path at budget two, the attained layout saves two vertices and four arcs relative to uniform width two, and each layout has three raw witnesses. Publication priority and minima over other gadget classes remain open. [Replay](results/graph-deletion-guarded-port-minimum-lean.json)
+
+The attainment proof now supplies the raw arc tape itself. The rank maps assign distinct labels to each vertex and arc, and the endpoint certificate is derived from the emitted tape. On a simple base with each edge in increasing order, Lean proves that the directed graph has no parallel arcs or loops. The emitted minimizer inherits the exact tight-budget witness codec. [Constructor and proof](research/graph_deletion/DeletionPortEmission.lean) · [Cross-language replay](results/graph-deletion-port-emission-lean.json)
+
+## RR047. Two-exception row transport and inherited product-refinement costs
+
+For rows that are constant outside at most two positions, the exact transitive row terminal reduces to polynomially many string-isomorphism calls on at most the row width. Transitivity makes the ordered-pair type carrier have at most $b-1$ positions. The abelian label action splits into two point transporter computations on at most $b$ positions, and the even-row constraint is a final index-two check when types are distinct. The quotient can be nonsolvable. The result covers the two-point binary linear-code row family without its solvable-subgroup transversal. [Row proof](research/gi_row_phase.md#the-row-terminal-with-at-most-two-exceptions-per-row)
+
+For product refinement, the small-order cutoff forces a polynomial outer index at each surviving split. The cumulative product-only phase bound has exponent $O(1+\log^*\log n)$, and an abstract refinement hierarchy matches this charge up to constants. Bounded arity gives a polynomial bound. Reachability of the hierarchy from graph input, arbitrary row support and the combined phase budget remain open. Publication priority for the new arguments has not been established. [Phase proof](research/gi_row_phase.md#account-for-inherited-product-refinements) · [Finite replay](research/check_gi_row_phase.py)
+
+## RR048. Row type stabilizers and affine quotient transport
+
+A single occupied type whose residual stabilizer has a polynomial-index solvable radical gives a polynomial terminal for arbitrary row strings after the degree-$b$ table calls. Matching that type restricts the common residual action before the solvable transport, sum label and orientation tests. A hyperplane family shows that the condition can fail even with a trivial completed type stabilizer. [Row proof](research/gi_row_affine.md#start-the-row-terminal-with-one-occupied-type)
+
+On $B=2^d$ affine positions, complete Fourier classes can provide a spanning set of $O(\log B)$ frequencies. Coloring all subsets of that set with signed Fourier vectors and dependency flags reduces exact transport to simply exponential hypergraph isomorphism on $O(\log B)$ vertices. The same proof handles polynomial-index affine subgroups. The replay checks 6,048 row quotient decisions and 322 complete affine map sets. [Affine proof and replay](research/gi_row_affine.md)
+
+One polynomial phase weight covers mixtures of product splits with coordinate group order at most exponential in the arity, polynomial-order primitive quotients, and the affine branch with independent blocks. The product case includes solvable coordinate groups of unbounded arity. Unrestricted primitive quotient steps, inherited certificate and cap costs, and the general row terminal remain open. Publication priority of these combinations is unverified. [Mixed phase bound](research/gi_row_phase.md#a-polynomial-bound-for-mixed-quotient-phases-with-small-coordinate-groups)
+
+## RR049. Minimum uniform arc mask for fixed-endpoint Hamiltonian paths
+
+The fresh-return reduction from fixed-endpoint directed Hamiltonian path to directed Hamiltonian cycle now discards the direct start-to-finish arc on inputs of order greater than two. The same canonical witness bijection works for both masks. The tighter mask saves exactly one arc whenever that arc is present and the endpoints are distinct. A spanning-chain probe forces every remaining usable arc in any uniform mask with the same labels and fresh-vertex attachments. This proves an attained arc minimum for decision and exact counting in that class. It also bounds any positive-factor count recovery in the same class. Publication priority remains open. [Proof and scope](research/fixed_path_cycle/README.md) · [Lean and Python replay](results/fixed-hamiltonian-path-cycle-lean.json)
+
+## RR050. Signed size frontier for independent binary product linearization
+
+The two Fortet inequalities attain two rows and six nonzeros with three signed coefficient bits. The three-row form attains three rows and seven nonzeros with two coefficient bits. Both use two RHS bits. Lean derives the complete frontier from three rejected words. Rejecting $(1,1,0)$ requires a row with a negative output coefficient and both input coefficients positive. Rejecting $(0,1,1)$ and $(1,0,1)$ takes either two more rows, each with at least two nonzeros, or one shared row with all three coefficients present and an output coefficient of at least two.
+
+The lower bounds compose with a fixed objective row and common signed fields. One of the two attained encodings dominates every system of independent exact product blocks, including mixed or redundant row layouts. Both encodings have a factor-one witness map and closed formulas. The formulations have prior art. The scoped, machine-checked joint lower bound and the dense payload crossover are the contributions recorded here. Publication priority for those results remains open. [Prior art](https://link.springer.com/article/10.1007/s10288-020-00460-z) · [Scope and formulas](CONSTRAINT_FAMILY.md#qubo-to-binary-ilp) · [Lean and Python audit](results/quadratic-routes-lean.json)
+
+## RR051. Independent signed edge-flag minima for Max-Cut
+
+For a fixed triple of Boolean side and edge-flag labels, the four exact exclusions and the two one-sided decision exclusions each force separate rows with three nonzeros. Exact parsimony gives four rows and twelve nonzeros per block. A sound decision block has two rows and six nonzeros at its minimum. Both bounds also require a two-bit signed coefficient field and a three-bit RHS field. With the anchor and threshold rows fixed, the bounds compose over all edge blocks and are attained by the two constructions.
+
+The two-row decision model is established. The scoped Lean minima and exact-size and count comparison are recorded here with publication priority open. For a graph with one edge and threshold zero, the exact encoding counts two and the decision encoding counts three, ruling out integer count recovery for that reference on this instance. [Prior art](https://www.gams.com/latest/gamslib_ml/libhtml/gamslib_maxcut.html) · [Scope and formulas](K25.md#sat-to-unweighted-maxcut-and-maxcut-to-ilp) · [Lean and Python audit](results/cut-routes-lean.json)
+
+If all qualifying cuts have the same size, the one-sided layout has a uniform binomial fiber count. For an odd clique of order $2r+1$ and threshold $r(r+1)-1$, the only qualifying cuts have size $r(r+1)$. Lean proves the graph guard for normalized, distinct edges, the score gap, and a uniform witness bijection based on the ordered crossing edges. With arbitrary isolated vertices, each flag word omits either no crossing edge or exactly one. The two-row layout has divisor $r(r+1)+1$ and saves $2e$ rows and $6e$ nonzeros. It attains the size minima for strict count recovery in the independent one-sided edge-block class. The Python research adapter and Lean agree on 463 guard profiles and 3,792 tagged witness pairs. [Fiber formula](K25.md#sat-to-unweighted-maxcut-and-maxcut-to-ilp) · [Lean tagged proof](research/cuts/CutDivision.lean) · [Cross-language audit](results/cut-odd-clique-lean.json)
+
+The uniform prefix now composes with the 22 exact suffixes used by the registered Max-Cut-to-ILP routes. Lean proves that each composition retains the same divisor. In the 44 finite profiles the conditional routes use fewer destination witness bits in 38 and the same number in six. These comparisons measure the tested targets and leave general destination-size dominance open. [Conditional routes and replay](results/cut-guarded-routes-lean.json)
+
+## RR052. Fixed-tape MaxSAT metadata minima and multiplicity cutoff
+
+Lean verifies the registered SAT and 3SAT adapters to MaxSAT and weighted partial MaxSAT. In the fixed-tape class, the all-hard weighted construction attains the $2m+1$-bit metadata minimum. For unweighted MaxSAT, a word missing exactly one raw clause forces the registered cutoff's width. More generally, the minimum raw row multiplicity $\delta$ gives an exact cutoff $m-\delta+1$ on a nonempty tape and attains the width minimum when that violation count occurs. This cutoff is computed from the clause tape and preserves the assignment codec. The replay finds a signed-field saving in 77 of 1,042 small profiles. Publication priority for the scoped results is open. [Scope and formulas](K25.md#sat-and-3sat-to-maxsat) · [Lean and Python audit](results/maxsat-routes-lean.json)
+
+## RR053. Minimum uniform incidence penalty for indexed Exact Cover to Steiner Tree
+
+The fixed root/row/element graph, row-size root costs and budget rule $u(c+1)$ admit a raw witness bijection for uniform incidence cost $c=u$. Any tree reaching an element buys a positive-cost root edge. That unit lower bound rules out every extra incidence at cost $u$. For each smaller penalty the singleton-plus-universe instance admits an additional tree with only the singleton root edge and all incidence edges. Combined with the canonical injection, this gives a strict count gap for every smaller uniform penalty on some input. The compact adapter minimizes both unsigned fields in this class and lowers the numeric payload on 166 of 177 exhaustive small profiles. Publication priority for the penalty bound remains open. [Scope and formulas](K25.md#exact-cover-to-weighted-steiner-tree) · [Lean and Python audit](results/steiner-routes-lean.json)
+
+For one element, the zero-penalty graph attains both one-bit field minima with budget one. The uniform divisor is $2^{\max(0,d-1)}$, where $d$ counts singleton rows with their original indices. The optional incidences admit a direct binary tag codec. Lean proves both inverse maps and the positive divisor. Replay checks 1,593 tagged witnesses across 63 profiles, including 42 with strict count growth and six zero-count profiles. The variant saves one bit relative to the compact universal exact format. [Tagged Lean and Python audit](results/steiner-division-lean.json)
+
+## RR054. Minimum positive tables for an independent coloring edge
+
+Fix the two endpoint palettes. Among all conjunctive positive-table encodings preserving the local disequality predicate on the original labels, an overlapping color forces a rejecting table. With two varying palettes both unary projections are full, so that table must be binary. With one fixed label it needs only the varying column. Equal singleton palettes attain the bound with a single empty nullary table. Disjoint palettes need no table. Lean proves a common lower bound for table count, scope entries, tuples, tuple entries and explicit payload. The same compact construction attains every bound, preserves raw labeled counts and saves table payload on 3,439 of 4,782 exhaustive small profiles. Publication priority for the scoped theorem is open. [Proof scope and formulas](COLOR_TABLES.md) · [Lean and Python audit](results/color-table-routes-lean.json)
+
+## RR055. Simultaneous fixed-label CNF bounds for exact-one and NAE
+
+On three independent retained labels without auxiliary variables, exact-one requires four clauses and nine literal occurrences, while NAE requires two clauses and six. Both require width three. Critical excluded assignments charge distinct clauses, and their accepted one-bit neighbors force individual literal occurrences. These constructions are standard. The repository records the scoped simultaneous Lean bounds and verification of 136 compositions, including both signed-triple contradiction guards. The majority-closure argument also proves the width minimum for arbitrary existential auxiliaries with the same projected relation and for every positive uniform count factor. A compact research adapter handles aliased literal ports and reduces occurrences on 718 of 958 small profiles. Publication priority for the audited bounds remains open. [Proof scope and formulas](TRIPLE_CNF.md) · [Route audit](results/triple-routes-lean.json) · [Width audit](results/triple-width-lean.json)
+
+## RR056. Short terminal NAE compiler and isolated ternary minima
+
+A width-at-least-two SAT clause can use its last literal directly in the terminal NAE triple. Lean verifies the resulting savings of one fresh variable and three triples per such clause on the live branch, together with the normalized bijection and the raw phase tag. The four-triple ternary construction has published precedent in Lemma 3 of Liśkiewicz, Ogihara and Toda (P130). For an isolated ternary clause with retained labels and an explicit reference, this block attains four triples and twelve occurrences for exact anchored counting and raw factor-two counting. The exact lower bound follows from eliminating forced helpers, a volume bound and the remaining three-row case. The finite support replay also excludes every positive uniform multiplicity below four triples, with arbitrary finite helpers. Lean checks the exact lower bound with one helper and the two-triple decision lower bound with arbitrary finite helpers. The standard decision gadget has nonuniform witness fibers. Publication priority for the exact and uniform-fiber lower bounds remains open. [Proof and formulas](SAT_NAE.md) · [Witness audit](results/nae-reverse-routes-lean.json) · [Uniform-factor replay](results/nae-terminal-uniform.json)
+
+## RR057. All-width decision optimum and counting gap for isolated OR in NAE
+
+For $k\ge 2$ distinct retained inputs and a pinned reference, the NAE split chain attains the decision minima of $k-1$ triples and $3(k-1)$ occurrences. At that triple count, exactly $k-2$ private helpers occur and each appears twice. A minimal unsatisfiable core under the all-false input costs at least two helper incidences per row beyond the first. For $k\ge 3$ the tight incidence budget forces a row containing one helper and two original inputs that each occur only there. The two forced-helper fibers add when the inputs disagree in literal value. Lean verifies the arbitrary-width bounds, the chain and the exclusion of every positive uniform divisor at the decision minimum. This gives a lower bound of $k$ triples for counting in the isolated class. RR056 strengthens it to four triples at $k=3$. Publication priority for the lower bounds remains open. [All-width proof](SAT_NAE.md#decision-optimum-for-isolated-or-of-any-width) · [Lean audit](results/nae-terminal-lean.json).
+
+## RR058. Counting gap for isolated OR in signed exact-one
+
+With retained distinct inputs and arbitrary finite private helpers, any signed exact-one encoding of isolated $\operatorname{OR}_k$ with $k\ge 4$ needs at least $k+1$ triples and $k+3$ helpers even for decision. The helper bound uses the dimension of the parity relaxation and the affine sets rejected by individual rows. At $k=3$ every decision layout attaining three triples has the same signed path structure up to symmetries and has nonuniform fibers. Four helpers leave room only for that same decision layout with duplicate rows. Adding one constraint and one helper selects a unique completion in each positive fiber. Decision attains the simultaneous minima of three triples and four helpers. Exact counting attains four triples and five helpers, and every positive uniform divisor has those same lower bounds. The structural and affine proofs are written out, and both constructions were counted on every boundary input. Lean verification and publication priority for the bounds remain open. [Proof and boundary counts](research/anchor_free_exact_one.md#retained-input-or-lower-bounds-for-signed-exact-one).
+
+## RR059. Compact exact-one SAT compiler and counted binary terminal
+
+Signed exact-one admits a single-triple exact assertion of a binary OR, with one forced helper. Using it at the root of each nonunit clause and an anchor-free assertion for units removes the registered header and the last materialized OR gate. Lean checks both full compilers, both witness inverses and exact destination sizes. The signed layout attains the independent binary gate minima with distinct formal ports. The old layout can still produce smaller positive images because the downstream conversion pays for distinct negative labels. The route audit covers 28 registered compositions into signed exact-one. Publication priority for the compiler construction remains open. [Formulas, scope and positive examples](research/anchor_free_exact_one.md#compact-sat-and-3sat-compiler).
+
+## RR060. Independent positive complement-wire bank minimum
+
+For $r>0$ designated complements, the positive exact-one bank with
+fixed reference values needs two reference wires and $r+1$ guard
+triples. Lean proves simultaneous attainment and the lower bounds
+for every guard tape that accepts the canonical lift of every input
+and whose models all respect the complements. A single bank uses
+$r$ complement bindings and a repeated false reference in one row
+that also forces the true reference. The registered allocator has
+typed witness and size proofs. The scoped minimum is a novelty
+candidate pending comparison with prior work. [Class, formulas and audit](research/anchor_free_exact_one.md#positive-complement-wire-minimum).
+
+## RR061. Minimum independent unique-phase anchor for positive NAE
+
+The nine-row phase anchor simultaneously minimizes declared labels
+and rows among simple positive triple tapes with exactly two
+complementary models that force an opposite pair. Every vertex
+needs a different row in which it is the minority color. For fewer
+than nine vertices the remaining cases reduce to a monotone binary
+pair condition or exact covers of small swap grids. Lean verifies
+the five-label bound, the one-row-per-label bound, and the witness
+description and fixed-library minimum of the attained header.
+The remaining all-label row bound has a written proof and independent
+finite replay. Publication priority for the bound remains open.
+[Proof and validation](research/nae_reverse/POSITIVE_ANCHOR.md).
+
+## RR062. Same-label arc minimum for reciprocal cover masks
+
+The reciprocal orientation of a loopless undirected conflict graph
+is a standard gadget. Its arc lower bound applies to every loopless
+directed graph on the same labels that realizes the cover predicate
+for each deletion mask. Retaining exactly the two endpoints of an
+edge forces a two-cycle, so each such edge requires both arcs.
+The registered 3SAT-to-DFVS route attains the bound of \(2m\) on
+its conflict graph and has exact witness inverses. Publication
+priority for the scoped lower bound remains open.
+[Lean proof](research/graph_deletion/DeletionReciprocalCompiler.lean) · [Bonsma and Lokshtanov, Feedback Vertex Set in Mixed Graphs](https://sites.cs.ucsb.edu/~daniello/papers/paramMixedFvs.pdf#page=1).
+
+## RR063. Minimum isolated binary choice in perfect 3DM
+
+Two distinct perfect matchings on three parts of size \(q\), with
+distinct allowed triples, must differ by at least two triples in each
+direction. Replacing just one triple would leave one uncovered element
+per part, which forces the same triple. Lean gives the resulting bounds
+\(q\geq2\) and \(t\geq q+2\) on any instance with two different raw
+perfect matchings. The isolated unused-variable gadget in SM10 attains
+\((q,t)=(2,4)\) and has exactly two matchings. The bound applies to each
+independent free-bit component. Publication priority remains open.
+[Lean proof](research/set_matching/MatchingBinaryMinimum.lean).
+
+## RR064. Pairing unused variables in the SM10 layout
+
+The eight triples on three two-element parts have exactly four raw
+perfect matchings. The triple using the first element of the first part
+determines the matching by coordinatewise complementation. Two free
+Boolean variables therefore share one block with two labels per part
+and eight triples. Every balanced block with exactly four matchings
+needs at least two elements per part. At that size the four matchings
+are row-disjoint and require all eight triples. Lean checks the codec
+and both scoped bounds. Under the declared coordinate-width convention,
+the 24-bit coordinate payload is also minimal across balanced blocks
+with exactly four matchings. Three or more elements per part require
+at least two bits per coordinate and at least five triples.
+
+Pairing \(z\) unused variables replaces \(4m+2z\) with
+\(4m+2\lceil z/2\rceil\) labels per part and retains \(9m+4z\) triples
+and the exact source count. The prototype replays the substitution in
+30 signed and positive compiler cases. Publication priority for the
+use of this block in the SM10 layout remains open.
+[Lean gadget proof](research/set_matching/MatchingPairedFree.lean) · [Prototype](research/set_matching/paired_free.py) · [Validation receipt](results/matching-paired-free-lean.json).
+
+## RR065. Helper polarity in the negative ternary QUBO
+
+For the isolated clause \(\neg x\lor\neg y\lor\neg z\), write \(h=x\land y\).
+The polynomial \(xy-2xh-2yh+3h+zh\) has one zero-energy extension for
+each satisfying assignment. The signed helper change keeps the same
+four coordinates and four quadratic pairs. It reduces the constant field
+from three bits to one and leaves one nonzero linear coefficient. The
+integer payload is 26 bits, compared with 28 for the ordinary C04 helper.
+Lean proves that both payload minima are attained within the respective
+fixed helper polarities, allowing all positive integer weights on the
+binary OR penalty and all positive integer terminal scales. The claim
+covers one isolated ternary clause. Publication priority for the
+payload comparison remains open.
+[Lean proof](research/quadratic/NegativeTernaryQubo.lean) ·
+[Independent replay](results/negative-ternary-qubo-lean.json).
+
+## RR066. Two hard paths suffice in the signed Max-Cut expansion
+
+The registered signed-to-unweighted cut layout copies a vertex for each
+replicated edge unit and links it to the old vertex with private hard
+paths. Lean proves that two paths per clone enforce a unique optimum
+extension for each assignment of the old vertices. A wrong clone loses
+two hard cut edges and can gain at most one soft cut edge. One path
+admits ties for both positive and negative units, making two the minimum
+uniform path count for this layout. The exact SAT count is preserved.
+The two-path layout strictly decreases both vertices and edges whenever
+the original layout uses more than two paths and contains a clone.
+One path gives the correct local decision score and has one, three or
+four maximal extensions depending on the old colors and sign. Its
+local counts therefore cannot be recovered by a single uniform divisor.
+Publication priority for this scoped improvement remains open.
+[Local path proof](research/cuts/HardPathCuts.lean) ·
+[Size formulas](research/cuts/WeightedCutSizes.lean) ·
+[One-path count proof](research/cuts/OnePathCutCounts.lean) ·
+[Replay receipt](results/sat-cut-lean.json).
+
+## RR067. Fixed-word edge minima for the palette OR gadget
+
+For the registered three-color OR gadget, fix the colors on each of
+its four canonical extension words. Every comparison edge preserving
+those words is either supplied by the fixed palette and input domains
+or occurs in the registered construction. Lean checks a wrong-output
+witness for removing each of the nine relation edges. The tenth edge
+pins the output to the Boolean domain. With the nine relation edges
+alone, the input pair \((1,0)\) can take output color two. These bounds
+give local decision and exact-count minima in the fixed-word class.
+Publication priority for the scoped lower bounds remains open.
+[Nine-edge proof](research/color_tables/PaletteOR.lean) ·
+[Ten-edge proof](research/color_tables/PaletteFullCell.lean) ·
+[Verification](results/sat-palette-layout-lean.json).
+
+The three-helper bound covers all choices of comparison edges and
+helper colors in the same fixed-palette Boolean interface. For each of
+729 choices of extensions on three correct Boolean boundaries, the
+maximal set of edges preserving those extensions still admits an
+incorrect output with two helper slots. Lean and an independent search
+check the exclusion. The registered three-helper cell attains the bound.
+[Helper proof](research/color_tables/PaletteHelperBound.lean) ·
+[Census](results/sat-palette-helper-bound-lean.json).
+
+## RR068. Final guard contraction in SAT-to-Hamiltonian rows
+
+The last interior guard of every row with an occurrence can be merged into
+its right endpoint. Let `a` denote the preceding port, `g` the guard and
+`r` the endpoint. The original tour has one of the oriented segments
+`a → g → r → after` or `before → r → g → a`. Removing `g` gives the
+corresponding segment in the compact graph. Its endpoint rule forces
+exactly one of those two orientations, so it determines where to restore
+`g`. Each merge concerns a different row. Deletion and insertion are inverse
+on rooted tours for mandatory and optional detours.
+
+For `p` occupied rows this saves `p` vertices and `2p` arcs. Splitting
+the compact directed labels into undirected in–middle–out paths saves
+`3p` vertices and `4p` edges. Zero-occurrence rows retain both endpoint
+directions. The bijection preserves the exact count of the mandatory
+layout and the original per-assignment multiplicities of the optional
+layout. This improves the repo's registered layout. Literature priority
+and whole-graph optimality remain open.
+
+Lean checks the local segment rules and size differences. The prototype
+matched complete tour inventories and both inverse maps in 620 profiles,
+with a strict size improvement in 588. A direct numbered emitter and a
+whole-graph Lean refinement remain open.
+[Prototype](research/hamiltonian_ports/compact.py) ·
+[Segment proofs](research/hamiltonian_ports/PortEndContraction.lean) ·
+[Replay](results/hamiltonian-final-guard-contraction-lean.json).
+
+## RR069. Attained edge minima for free cubes in clique partition
+
+Edge agreement bits determine each unordered clique partition. A graph
+with `M` edges therefore admits at most `2^M` bounded partitions. On an
+`n`-bit free input this gives an exact edge minimum of `n`, and a minimum
+of `n+1` under strict uniform division when the divisor is selectable.
+Lean verifies both matching constructions, including a factor-two codec
+for the latter. For targets of maximum degree one the same constructions
+also minimize vertices. The decision construction has no vertices or
+edges. The result concerns free inputs and these size coordinates.
+Publication priority remains open.
+[Proof](research/clique_partitions/CliquePartitionCosts.lean) ·
+[Verification](results/clique-partitions-lean.json).
+
+For the reverse binary encoder on a complete graph, each triangular row
+has exactly `min(i+1,K)` possible labels across valid partitions. A
+standalone decoder for that row therefore needs its full binary field.
+Lean checks the attained width, including zero bits for a singleton.
+This lower bound covers the separate raw fields. Circuit and CNF sizes
+have additional obligations.
+[Row proof](research/clique_partitions/PartitionDomains.lean).
+
+## RR070. Clause-free encoding for complete two-block partitions
+
+On a complete graph with effective block bound two, every bit word on
+the vertices after vertex zero specifies one canonical partition. That
+removes the binary comparison circuit and its fixed rail. On the
+16-vertex complete graph, the production width-three encoding drops from
+178 variables and 528 clauses to 15 variables and zero clauses. Lean
+proves that (n-1) variables are necessary for the exact count and (n)
+for any strict uniform divisor. The factor-two construction attains the
+strict bound, and zero variables suffice for decision. The minima hold
+over all ordinary CNF targets for this input regime. Publication priority
+for the shortcut and scoped bounds remains open.
+[Proof and witness codec](research/clique_partitions/PartitionBinaryMinima.lean) ·
+[Verification](results/clique-partition-binary-cnf-lean.json).
+
+The binary shortcut also strictly dominates both registered one-hot layouts
+on this complete two-block family. Every exact target needs at least `n-1`
+variables, and each one-hot emission contains the unit row fixing the first
+vertex. The binary cube has zero clauses, occurrences and width at both SAT
+widths. [Direct comparison proof](research/clique_partitions/PartitionOneHotCompare.lean) ·
+[Verification](results/clique-partition-layout-comparison-lean.json).
+
+## RR071. Minimum CNF variable counts for edgeless raw coloring
+
+An edgeless graph on `n` vertices with a positive palette of size `k` has
+`k^n` labeled witnesses. The rank `sum(c_i*k^i)` maps each raw color vector
+to a distinct integer below `k^n`. Filtering the binary rank to that range
+attains the exact variable minimum `ceil(log2(k^n))` over ordinary CNF
+targets. Replacing rank `r` by `r*q+t`, with `0 <= t < q`, encodes a known
+factor `q`. Every strict uniform divisor requires at least one additional
+variable, and `q=2` attains that bound. The proof includes count-one inputs.
+
+When `k^n` is a power of two, the exact and factor-two layouts are both
+clause-free. They simultaneously minimize variables, clauses, occurrences
+and actual width in that regime. Other rank filters can use clauses wider
+than three. The reference is executable and its registry admission and
+publication priority remain open.
+[Typed witness maps and bounds](research/color_tables/RawColorRank.lean) ·
+[Reference implementation](research/color_tables/edgeless_rank.py) ·
+[Independent replay](results/raw-coloring-cnf-lean.json).
+
+## RR072. Removing redundant Hamiltonian path clauses with exact or factor-two recovery
+
+The registered one-hot path compiler includes clauses that forbid the same
+vertex at consecutive positions. Its permutation matrix already prohibits
+these placements. Removing them saves `n*(n-1)` binary rows with the same
+ordinary witnesses. For undirected paths, the same reasoning saves `n`
+more equal-endpoint orientation rows. Both savings carry through exact
+prefix narrowing, including the original variable order.
+
+On undirected inputs of order at least two, reversal gives a free
+two-element fiber over each canonical path. Dropping every remaining
+orientation row saves another `n*(n-1)/2` clauses with exact count recovery
+by division. The codec reconstructs both the canonical path and its
+orientation tag. The novelty record concerns the measured layout comparison
+and checked construction. Publication priority and optimality across other
+encodings remain open. [Exact comparison](research/native_hamiltonian_paths/PathVerifierSizes.lean) ·
+[Factor-two codec](research/native_hamiltonian_paths/PathVerifierDivision.lean) ·
+[Replay](results/hamiltonian-path-verifier-lean.json).
+
+## RR073. Width-constrained frontier for the LW02 one-hot rows
+
+Fix a row arity `d` and compare the two registered layouts under a fixed
+width cap. When both fit, raw attains the minimum number of variables,
+clauses and occurrences at arities four through six. The two clause and
+occurrence counts tie at six. Starting at seven, compact reduces both
+counts and raw uses fewer variables, so both remain Pareto points.
+Allowing width as a separate objective preserves the compact option at
+smaller arities where it can reduce width.
+
+The proof uses the raw pair count recurrence and the ordinary signed-row
+costs of the compact compiler. The comparison is scoped to the two
+registered row layouts. The live walk encodings share the same witness
+and parameter proof at both widths. Publication priority for this scoped
+frontier remains open. [Row comparison](research/long_walks/WalkOneHotCost.lean) ·
+[Walk audit](results/long-walk-cnf-live-lean.json).
+
+## RR074. Exact round minimum for the degree-two TSP frontier
+
+The registered TSP encoder takes `v-1` synchronous rounds to check root
+reachability. On a connected degree-two mask, Lean proves that a vertex at
+position `i` of the decoded cycle is reached in exactly `min(i,v-i)` rounds.
+The same frontier and final test therefore need exactly `floor(v/2)` rounds.
+Disconnected degree-two masks fail at every depth.
+
+The result certifies a smaller layout in the class obtained by changing the
+round count alone. The target dimension savings for both CNF widths are
+recorded alongside the registered formulas. Replay checks 43 depth
+profiles, including one round below and at the bound. The graph distance
+fact is classical. This entry records its formal application to T01.
+[T01 layout comparison](TSP_SAT.md#sharp-round-bound-for-the-synchronous-layout) ·
+[Lean proof](research/tsp/CycleFrontier.lean) · [Replay](results/tsp-cycle-frontier-lean.json).
+
+The compact reference combines this depth bound with the minimum unsigned
+accumulator width for the original weight domain. Lean verifies exact
+count preservation at both CNF widths. The replay measures the resulting
+size savings from both changes together on 22 profiles. [Combined compiler](research/tsp/CompactTourCNF.lean) ·
+[Dimension and witness replay](results/tsp-compact-cnf-lean.json).
+
+## RR075. Retained exactly-two CNF minima and a sharp Steiner depth bound
+
+Lean proves simultaneous clause, occurrence and width minima for an
+isolated exact-two row with fixed incident-edge inputs. The direct raw row
+attains all three minima. Its fixed-port class has one full assignment for
+each accepted boundary assignment. The proof covers arbitrary signs,
+repeated literals and tautologies in competing rows. [Bound and audit](results/tsp-exact-two-minima-lean.json)
+
+For the registered Steiner sparse frontier, the least active vertex can be
+an endpoint of a valid path. Its opposite endpoint requires `n-1` rounds.
+This attains the uniform round bound of the fixed layout. The application
+to the registered circuits uses classical graph counting and distance
+facts. [Steiner depth proof and replay](results/steiner-path-frontier-lean.json)
+
+## RR076. Sharp numeric targets for complete two-block clique partitions
+
+For complete `n`-vertex graphs with effective block bound two, the canonical
+partition labels after the first vertex yield `n-1` independent bits.
+Encoding those bits as indexed zero items attains the complete Subset Sum and
+Knapsack size vectors simultaneously. Exact targets use `n-1` items, strict
+uniform recovery uses `n` items with divisor two, and decision uses zero
+items. All fields are one bit. Lean derives the lower bounds from Boolean
+assignment capacity and verifies both directions of the rank and tagged maps.
+The exact construction strictly improves the item count of every compared
+positional route. The argument uses classical cube capacity applied to these
+two numeric destinations. Publication priority is unassessed.
+[Statement and proof](CLIQUE_PARTITIONS.md#sharp-two-block-subset-sum-and-knapsack-targets) · [Replay](results/clique-partition-numeric-frontier-lean.json).
+
+For the complete four-vertex source, the same rank codec transports the
+eight-witness dense Partition payload minima. A direct three-zero-item
+Subset Sum instance triggers the registered 14-bit normalized Partition
+construction. The positional CP04 route takes 32 bits on this source.
+Lean checks the normalized exact and strict minima of 14 and 16 bits and the
+raw exact and strict minima of 10 and 14 bits. Both strict targets have sixteen
+witnesses and divisor two. [Proof and scope](CLIQUE_PARTITIONS.md#four-vertex-partition-payload-minima) · [Replay](results/clique-partition-four-payload-lean.json).
+
+## RR077. Mixed-radix suffix changes the clique-partition frontier
+
+For the satisfiable five-vertex example with six canonical partitions, the
+direct SAT and native compact 3-SAT prefixes have uniform Partition vectors
+`(124,163,20212)` and `(123,169,20787)` in items, width and payload bits.
+Neither improves both item count and width. The direct mixed-radix route
+attains `(66,91,6006)` and strictly improves the native compact mixed route
+`(89,123,10947)`. The full sixteen-route comparison preserves the tie with
+the compact unrestricted SAT prefix. Lean proves the reusable menu-reduction
+rule and its compatibility with raw Partition divisor filtering. The
+frontier change is a candidate research observation with publication
+priority unassessed. [Example and scope](CLIQUE_PARTITIONS.md#comparing-the-uniform-and-mixed-suffixes-together) · [Replay](results/clique-partition-mixed-portfolio-lean.json).
+
+## RR078. The short 3SAT chain is exact on pair-guarded position rows
+
+The short chain omits two implications per auxiliary. When a wide source
+clause has at most one true occurrence on every model, its position forces
+each auxiliary, so the omitted implications follow. Lean proves the guarded
+bijection, including a syntactic checker for explicit pair exclusions. The
+unguarded four-literal OR still has the count pair `15,24`.
+
+On live LW02 inputs, Lean proves that the native compact layout saves
+`binom(max(d-3,0),2)` clauses and twice as many literal occurrences per
+arity-`d` position row compared with the guarded chain, at equal variable
+count and width. A five-vertex path at threshold five has one canonical
+witness. The full, guarded, and native routes emit respectively
+`(35,193,401,3)`, `(35,173,361,3)`, and `(35,168,351,3)`.
+The shared guard and concrete size comparison are recorded as candidate
+results with publication priority unassessed.
+[Proof and size formulas](LONG_WALKS.md#width-three-route-minima-for-the-live-layout) · [Replay](results/long-walk-narrow-frontier-lean.json).
+
+## RR079. Minimal capacity weights for a fixed binary rank cutoff
+
+An unsigned rank initial segment can be enforced by one capacity constraint.
+Read the cutoff from low bit to high bit. A zero bit adds `C+1` to the
+weights and keeps capacity `C`. A one bit adds the current slack `S-C`
+and changes the capacity to the previous total weight `S`. Lean proves
+componentwise minimality of the weights, capacity and slack over all
+nonnegative integer representations of the same cutoff on those rank bits.
+An independent zero item preserves each weight width and recovers the
+source count with divisor two.
+
+On complete spanning walks, the factorial rank gives exact SAT and
+Knapsack targets attaining the raw CNF variable and Knapsack item lower
+bounds. At order five, the path's 60 witnesses give a six-item Knapsack
+instance with capacity three and 15 payload bits. The fixed-decoder minimum
+and the complete-walk application are recorded as candidate results with
+publication priority unassessed.
+[Proof and scope](LONG_WALKS.md#direct-ranks-on-complete-spanning-inputs) · [Replay](results/complete-walk-rank-lean.json).
+
+## RR080. Divisor 13 minimizes the fixed-rank Knapsack payload at count 2520
+
+A spanning path on the complete graph of order seven and a spanning
+cycle on the complete graph of order eight each have 2,520 canonical
+witnesses. The exact ordinal tape uses 12 items and 79 payload bits.
+Pairing each rank with a tag in `0..12` gives 32,760 accepted subsets
+on 15 items and a 35-bit payload. The three lowest items have weight
+zero, the other twelve have weight one, and capacity is eleven. Decode
+with quotient and remainder by 13, and recover the original count by
+the same division.
+
+Lean proves 35 bits is the minimum over **every** divisor greater than
+one for the fixed minimum-width binary rank decoder using capacity alone.
+It checks the finite factors 2 through 26 in the kernel. At 27 and above,
+17 or more items require at least 36 payload bits regardless of field
+compression. The exact and strict vectors offer different item and
+payload tradeoffs. The proof gives a candidate result with publication
+priority unassessed.
+[Proof](research/long_walks/RankKnapsackFactor.lean) · [Replay](results/complete-walk-knapsack-factor-lean.json).
+
+## RR081. Using both Knapsack inequalities gives sharp 27- and 29-bit targets
+
+For the same 2,520-witness source class, use six weight-only items with
+capacity three, four profit-only items with goal one, and two free items.
+All item coefficients are Boolean. The three groups have `42`, `15`,
+and `4` choices, yielding `42*15*4=2520` accepted subsets on 12 items.
+An extra free item gives exactly 5,040 subsets on 13 items. The two
+targets use 27 and 29 integer payload bits, respectively. Split the
+canonical walk rank into mixed-radix digits of sizes 42, 15, and 4.
+Index the 42 subsets of the six weight items with at most three selected,
+index the 15 nonempty masks of the profit items, and use two free bits
+for the last digit. Each index can be recovered directly. The strict
+target carries the independent free-item tag and uses divisor two.
+
+The following lower bound covers arbitrary Knapsack target layouts and
+integer divisors under the repository's positive field-width convention.
+An exact target needs at least 12 items and a strict target at least 13.
+A payload below 27 for exact or 29 for strict therefore forces 12 or 13
+items, respectively, and one bit for each of the four fields. In such
+a target, let `h` be the number of weight-one items. Capacity zero
+with `h>=1` admits at most half the masks. Capacity one with `h>=3`
+also admits at most half, since `h+1<=2^(h-1)`. Both desired counts
+exceed half the corresponding cube.
+
+With the capacity constraint vacuous, the profit constraint removes
+either zero masks or a power of two. At 12 items, reaching 2,520
+requires removing 1,576 masks. At 13 items, only 5,040 and 7,560 are
+eligible strict counts, requiring losses of 3,152 and 632 respectively.
+None is a power of two. The remaining case has capacity one and two
+weight-one items. Capacity admits three quarters of the masks. A
+positive profit goal removes the capacity-feasible masks with every
+profit-one item fixed false. At most two weight-one items remain
+unfixed, so the loss is a power of two times 1, 2, or 3. Reaching 2,520
+requires a loss of 552. At 13 items, the capacity count is already below
+7,560, while reaching 5,040 requires a loss of 1,104. Both losses have
+odd part 69. This rules out the respective 26- and 28-bit payloads.
+
+Lean proves the two lower bounds using an exhaustive kernel check of
+the four item-type counts. For any one-bit capacity and profit
+fields, the model count follows from the count of all capacity
+feasible words and the count with each profit-bearing item fixed false.
+The same exclusion gives the minimum item count when all fields are
+one bit wide. It is attained at 13 items for exact counting and 14 for
+strict factor two, using four weight-only items with capacity one,
+six profit-only items with goal one, and three or four free items.
+
+The two layouts have typed Lean maps in both directions. Independent
+Python checks enumerate eight complete target inventories and confirm
+all 4,060 one-bit target profiles up to permutations of items. The
+scope is indexed in the k=50 atlas for the two complete walk classes.
+Publication priority is unassessed.
+[Complete formal bounds](research/long_walks/WalkKnapsackPayload.lean) · [Replay](results/complete-walk-knapsack-payload-lean.json).
+
+## RR082. Simultaneous width-three CNF minima at count 60
+
+The order-five complete spanning path has 60 canonical witnesses.
+Split each rank into digits of sizes six and ten. In seven variables,
+the clauses `(-3,-2)`, `(-7,-6)`, and `(-7,-5)` impose those two
+independent digit ranges. Enumerating each small block in a fixed order
+gives both witness inverses. A free eighth variable provides two tags.
+The exact and strict vectors in variables, clauses, literal occurrences
+and width are `(7,3,6,2)` and `(8,3,6,2)`, respectively.
+
+The following lower bounds cover all width-at-most-three CNF targets
+with 60 models or any strict integer multiple. Six variables leave
+64 assignments. A nontautological width-three clause excludes at
+least eight, which rules out 60. With seven variables the only
+possible strict count is 120, and a nontautological clause excludes
+at least sixteen. The full cubes have 64 and 128 models respectively.
+Thus the exact and strict variable bounds are seven and eight.
+
+At most two clauses use at most six variables after removing
+tautologies and repeated literals. Extend that support to six bits.
+Adding or removing free bits preserves divisibility of a positive
+count by 15. For two normalized clauses of arities `a,b<=3` the
+six-bit count is `64-2^(6-a)-2^(6-b)+I`. The intersection `I` of
+their falsifier cubes is zero if their shared bits disagree, and
+`2^(6-u)` if their union has `u` labels and the shared bits agree.
+This yields the spectrum
+`{0,16,24,28,32,36,40,42,44,48,49,50,52,56}`.
+Single clauses and the empty formula also have zero models or
+counts outside the positive multiples of 15. Every counted target
+in this class therefore needs at least three clauses. Repeatedly
+propagating unit clauses preserves the model count and only removes
+literal occurrences. The resulting formula still needs at least
+three clauses, each of size at least two, giving the six-occurrence
+bound. A satisfiable CNF of width at most one has a power-of-two
+count, giving the width bound of two.
+
+Lean reuses the OR4 two-clause exclusion and unit-elimination proofs.
+The variable bound generalizes to `15*2^b`, with width-three minima
+of `(b+5,3,6,2)` for exact and `(b+6,3,6,2)` for strict recovery.
+The independent digit compiler attains both. The wider one-clause
+tapes give the other raw SAT points `(b+4,1,4,4)` and
+`(b+5,1,4,4)`, and the two points in each case exhaust the raw
+size frontier. Typed source witness maps cover five graph and
+tour families at count 60. The TSP source uses a budget of at least
+six times its largest edge cost.
+
+An independent Boolean-table census checks all 233 normalized rows
+and 27,261 unordered row pairs with repetitions. The replay checks
+24 complete source target inventories across both widths, both counts
+and the six source fixtures. The generalized frontier and its source
+adapters have publication priority unassessed.
+[Complete formal bounds](research/long_walks/RankedFifteenFrontier.lean) · [Replay](results/ranked-fifteen-frontier-lean.json).
+
+## RR083. One-bit signed ILP minima for count (15) times a power of two
+
+At count `15*2^b`, a row with four coefficients equal to minus one
+and RHS minus one retains all active four-bit words except zero. It
+has `b` free prefix variables and dense payload `b+5`. Strict factor
+two adds one free variable and gives payload `b+6`. Lean proves
+simultaneous minima in variables, rows, nonzeros, both signed field
+widths and dense payload. The strict theorem quantifies over every
+integer divisor greater than one. Its nonzero bound uses the fact
+that a factor of 15 survives projection of all unused columns.
+
+Tight conflict-clique components and feasible laminar supports
+supply the ordinary ranks directly. The resulting SAT, 3SAT and
+ILP proofs cover 23 additional scoped cells. The same rank supplies
+an explicit tag in the larger counted target. Publication priority
+for this combined bound and the guarded adapters is unassessed.
+[Proof and scope](research/ranked_choices/README.md) · [Replay](results/ranked-choice-fifteen-lean.json).
+
+## RR084. A single profit constraint attains the Knapsack information bound
+
+For count `15*2^b`, use `b+4` items, all weights zero, capacity
+zero, and goal one. The first four items have profit one and the
+other items have profit zero. The active mask can be any nonempty
+four-bit word, so the count is exactly `15*2^b`. The rank codec
+adds one to the digit in `0..14` to obtain the active mask. Its
+remaining `b` bits fill the free suffix. Strict factor two prepends
+one free item carrying the tag and has exactly `30*2^b` models.
+
+The minimum exact item count is `b+4` by Boolean assignment
+capacity. Every strict integer divisor requires at least `b+5`
+items. All four positive field widths have lower bound one.
+The layouts attain both item bounds and all field minima
+simultaneously, giving minimum payloads `2b+10` and `2b+12`.
+Lean constructs both witness equivalences and proves all six size
+minima against any target with the specified count. The comparison
+for strict recovery includes every integer divisor greater than one.
+The rank-based Python adapters share the existing choice, walk and tour
+guards. Publication priority is unassessed.
+[Proof](research/ranked_choices/RankedFifteenKnapsack.lean) · [Replay](results/ranked-choice-fifteen-numeric-lean.json).
+
+## RR085. The two Subset Sum frontier points for counts `15*2^b`
+
+In the order (items, item bits, target bits, integer payload), the
+exact frontier is `(b+6,1,2,b+8)` and `(b+15,1,1,b+16)`. These
+vectors use respectively six unit items with target two and fifteen
+unit items with target one. Each adds `b` zero-weight items and
+has 15 active masks. A free tag bit adds one item and one payload
+bit to each vector and doubles the model count. For either layout
+the decision construction on the guarded source uses zero items
+and target zero.
+
+Removing zero weights divides the model count by a power of two,
+so a positive multiple of 15 retains its odd factor. At least
+three positive items therefore remain. Proper containment on any
+three positive coordinates strictly increases the sum. The eight
+masks partition into chains `(0,1,3,7)`, `(2,6)`, and `(4,5)`.
+For each assignment to the other coordinates, the solution set meets
+each chain at most once. Restoring the zero weights preserves the
+density bound `3*2^(n-3)`, which forces at least `b+6` items for
+exact counting and `b+7` for every integer divisor greater than one.
+
+With one target bit, target zero gives a power-of-two count. For
+target one each solution on the positive coordinates selects one
+unit item. If there are `z` zero weights, the remaining count is
+a positive multiple of 15. When `z<=b`, it is at least
+`15*2^(b-z)` for the exact contract and `30*2^(b-z)` for strict
+recovery. Together these bounds force at least `b+15` or
+`b+16` items respectively. Positive item widths give the payload
+bounds. Lean checks the chain partition, both attainable points,
+the exact and tagged ranks, and domination of every admissible
+target vector by one of the two incomparable points. Publication
+priority is unassessed.
+[Density proof](research/ranked_choices/SubsetDensity.lean) · [Frontier proof](research/ranked_choices/RankedFifteenSum.lean) · [Replay](results/ranked-choice-fifteen-numeric-lean.json).
+
+## RR086. A factor-three raw 3-coloring target minimizes edges under strict recovery
+
+For count `q=15*2^b` with `b>=1`, a five-cycle with `b-1` leaves
+attached to one vertex has `q` labeled 3-colorings. Its size vector
+in vertices and edges is `(b+4,b+4)`. Adding an isolated vertex
+gives factor three and vector `(b+5,b+4)`. Its color is the tag.
+Adding a leaf gives factor two and vector `(b+5,b+5)` because a
+leaf has two choices once its parent color is fixed. For `b=0`,
+exact counting is impossible under labeled colors. The five-cycle
+alone attains the strict optimum `(5,5)` with factor two.
+
+To see the lower bounds, write the labeled count as `3^c r` for
+`c` nonempty connected components. Rotating the palette makes
+each root color equally frequent, so `r` counts solutions with
+every component root fixed to color zero. Record each nonroot
+vertex's choice between the two remaining colors relative to its
+parent in a spanning forest. This is an injection into `n-c`
+bits, giving `r<=2^(n-c)`. Since `q` divides the full count,
+`5*2^b` divides `r`, forcing `n-c>=b+3`. A forest has
+`r=2^(n-c)`, so a matching target needs an extra edge and
+`m>=b+4`.
+
+The case `n=b+4` forces `c=1`, with labeled count at most
+`3*2^(b+3)<2q`. This forces `n>=b+5` for strict recovery.
+If `b>=1`, the joint optimum has `n=b+5` and `m=b+4`.
+The edge bound then gives `n-c=b+3`, forcing `c=2` and
+`r=5*2^b`. Thus factor three is the only divisor at the joint
+optimum. At `b=0` some component must contain an edge. With
+its root color fixed, swapping the other two colors pairs
+all solutions, so `r` must be even. Then `10` divides
+`r`, giving `n-c>=4` and `m>=5` for strict recovery.
+Any exact target would have an even labeled count because it
+has an edge, contradicting `q=15`.
+
+The normalized convention gives a second pair of bounds. A graph
+with an edge has six labeled colorings per normalized coloring.
+An edgeless graph on `n>=1` vertices instead has
+`(3^(n-1)+1)/2` normalized colorings, because the single
+monochromatic orbit has size three and every other orbit has size
+six. This count is never a multiple of 15, and the empty graph has
+one coloring. Thus a normalized target with count a multiple of
+`q` has an edge and its labeled count is a multiple of `6q`.
+Now `10*2^b` divides `r`, giving `n-c>=b+4` and `m>=b+5`.
+For `n<=b+5` the forest bound gives at most `48*2^b<6q`
+labeled colorings. For `n<=b+6` there are at most two components,
+giving at most `144*2^b<12q` labeled colorings. Hence the
+normalized exact vector is at least `(b+6,b+5)` and the strict
+vector is at least `(b+7,b+5)`. A five-cycle with `b` leaves
+and one isolate attains the exact point. A second isolate
+attains the strict point with factor three.
+
+An independent census of all 33,868 simple graphs of order at
+most six agrees with the raw bounds. Enumeration also checks
+both conventions on 12 cycle, leaf and isolate profiles. Lean
+verifies the raw minima, the impossibility at count 15, and
+uniqueness of factor three at the joint strict minimum for
+`b>0`. The two typed constructors share the existing source
+ranks and the verified leaf and isolate witness maps. The normalized
+proof uses the least vertex of a second color to recover a palette
+permutation. Lean verifies the six-element orbit on every graph
+with an edge and the exceptional monochromatic orbit on edgeless
+graphs. This closes the normalized minima for every exponent and
+every strict integer divisor. Publication priority is unassessed.
+[Proof and scope](research/ranked_choices/README.md#labeled-and-normalized-3-coloring) · [Labeled replay](results/ranked-choice-fifteen-coloring-lean.json) · [Normalized replay](results/ranked-choice-fifteen-normalized-lean.json).
+
+## RR087. Minimum-order graph-subset targets with active thresholds
+
+For count `q=15*2^b`, a three-vertex path and a disjoint edge have
+five and three independent subsets respectively. Adding `b`
+isolates gives the exact count on `b+5` vertices. The same edge
+set gives Vertex Cover by negating the subset, and complementing
+the graph gives Clique. In the inactive threshold class these
+attain both the vertex and conflict-count minima. The proof
+reuses the three-clause width-two lower bound because each
+conflict is one two-literal row. A further isolate attains the
+strict minima at divisor two.
+
+An arbitrary threshold can improve the order. The Boolean cube
+bound forces at least `b+4` vertices for exact counting and
+`b+5` for strict recovery. One conflict at either boundary
+rejects a quarter of the entire cube. Any target attaining a
+boundary order must therefore have no conflicts, and its count
+must be a binomial tail. The strict boundary can realize only
+divisor two. Checking the relevant tail at the boundary, with
+the three-conflict layout as fallback, gives the minimum order
+for every exponent. At `b=0`, four conflict-free vertices
+and threshold one give the 15 nonempty subsets. At `b=3`,
+seven vertices and threshold two give `128-1-7=120`.
+
+The proof separates the remaining edge comparison into small
+spectra. Write `T(n,k)` for the number of subsets of at least
+`k` vertices. With one conflict the exact count is
+`T(n,k)-T(n-2,k-2)`. With two conflicts it is
+`T(n,k)-2T(n-2,k-2)+T(n-s,k-s)`, where `s` is three if the
+edges meet and four if they are disjoint. Threshold subtraction
+truncates at zero. Lean proves these formulas by counting
+threshold words with pinned bits and applying inclusion-exclusion.
+Every target that improves on the three-conflict layout in
+either order or conflict count must have at most two conflicts.
+This proof does not give a complete Pareto frontier in actual
+edge count for Clique. Publication priority is unassessed.
+[Proof and scope](research/ranked_choices/README.md#independent-set-vertex-cover-and-clique) · [Replay](results/ranked-choice-fifteen-subsets-lean.json).
+
+## RR088. Strict edge-free graph-subset frontiers at 15 and 30
+
+The strict Pareto frontier in vertices and edges for Independent
+Set and Vertex Cover at source count 15 consists of `(6,3)`
+at divisor two and `(7,0)` at divisor eight. At source count
+30 the frontier consists of `(7,0)`, attained at divisor four.
+These comparisons include all signed target thresholds and
+every strict integer divisor. They use the actual edge count.
+
+The six-vertex point uses the three-conflict layout. The
+edge-free points use the 120 subsets of size at least two on
+seven vertices, or the complementary subsets of size at most
+five. The count 120 factors as `15*8` or `30*4`. Rank the
+target threshold subsets and separate the ordinal into the
+source rank and a tag by quotient and remainder. This directly
+recovers both the witness and the original count.
+
+For count 15, every strict target has at least six vertices.
+At six vertices the sparse-spectrum formulas exclude all
+strict multiples of 15 with zero, one or two edges. The
+remaining targets have at least seven vertices or already
+require three edges. For count 30, the stricter order lower
+bound gives seven vertices, so the edgeless witness layout
+minimizes both coordinates. Publication priority is unassessed.
+[Proof](research/ranked_choices/SmallSubsetFrontier.lean) · [Python encoder](research/ranked_choices/fifteen_subset_small.py) · [Replay](results/ranked-choice-fifteen-subset-small-lean.json).
+
+## RR089. Five-layout vertex–edge frontier for Independent Set and Vertex Cover
+
+For a guarded source with `q=15*2^b` witnesses, the complete
+vertex–edge frontier through any specified vertex budget comes
+from five layouts. One is the inactive three-edge construction,
+at exponent `b` for exact counting or `b+1` for strict recovery.
+The other four have zero edges, one edge, a two-edge path, or two
+disjoint edges, with isolated vertices appended. Inclusion–exclusion
+gives each shape's exact count at every threshold. All four
+counts can be ranked directly by selecting a constant-size core
+mask and ranking the remaining threshold bits.
+
+The comparison covers arbitrary simple target graphs and signed
+thresholds, together with every strict integer divisor. A
+competitor with at least three edges has at least as many vertices
+as the inactive layout. A competitor with fewer edges has the
+same count as one of the four sparse layouts at its order and
+normalized threshold. Lean proves both directions of the
+frontier statement and the witness equivalences. The complete
+unbounded frontier fits within `q-1` vertices for exact counting
+and `2*q-1` for strict recovery. At that order the edgeless graph
+with threshold one below its order supplies the required count
+and dominates every graph of larger order. The cutoff can be
+exponential, while the implementation scans in time polynomial
+in the chosen vertex budget.
+
+| Source count | Contract | Vertex–edge pair | Independent Set threshold | Divisor |
+| ---: | --- | --- | ---: | ---: |
+| 60 | Exact | (7, 3) | 0 | 1 |
+| 60 | Exact | (17, 2) | 14 | 1 |
+| 60 | Exact | (59, 0) | 58 | 1 |
+| 120 | Strict | (9, 3) | 0 | 2 |
+| 120 | Strict | (15, 1) | 7 | 131 |
+| 120 | Strict | (23, 0) | 4 | 69888 |
+
+Vertex Cover uses the complementary threshold `n-k` and the
+same physical edges. The edge coordinate for Clique has a
+different comparison, with the original result applying to
+missing edges. Publication priority is unassessed.
+[Proof](research/ranked_choices/SubsetEdgeFrontier.lean) · [Layouts and formulas](research/ranked_choices/SparseSubsetLayouts.lean) · [Python portfolio](research/ranked_choices/fifteen_subset_frontier.py) · [Replay](results/ranked-choice-fifteen-subset-frontier-lean.json).
+
+## RR090. Edge-endpoint cores and isolate padding for Clique
+
+Every Clique target with `m` physical edges has a core of at most
+`2*m` vertices. Removing the other vertices is a bijection on cliques
+of size at least two. The count at threshold `k` is the core count
+at threshold `max(k,2)`, plus one singleton per declared vertex when
+`k<=1` and one empty clique when `k<=0`. Lean proves that the core
+keeps every physical edge, and supplies inverse maps for both core
+compaction and padding.
+
+At thresholds zero and one, put `c=C(H,2)+1-k` for the compact
+graph `H`. An exact reduction needs order `q-c`. A strict reduction
+uses the least admissible divisor
+`d=max(2,ceil((|V(H)|+c)/q))` and order `d*q-c`. At higher thresholds
+all isolates can be removed. Together with the minimum-order and
+zero-edge references, these facts prove a finite comparison envelope
+over every graph, signed threshold and strict divisor. Enumerating
+cores can take exponential time. The Python search takes explicit
+vertex and edge budgets and returns one representative per
+nondominated size point.
+
+The full exact frontier for `q=15` is
+`(4,6), (7,5), (9,4), (10,3), (12,2), (13,1), (14,0)` in
+vertices and physical edges. The first point is the complete
+four-vertex graph at threshold one. The other points use threshold
+zero. Their cores are a diamond, a triangle and a separate edge,
+a triangle, two disjoint edges, one edge, and the empty graph.
+Adding isolates supplies the stated orders and count 15.
+
+An independent bound for this example is obtained by deleting a
+vertex of minimum positive degree after removing isolates. At
+one or two edges this degree is one. At three through five edges
+it is at most two, since minimum degree three would require at
+least four vertices and six edges. Deleting a degree-`d` vertex
+removes at most `2^d-1` cliques of size at least two. Induction
+therefore bounds those clique counts by `0,1,2,4,5,7` for zero
+through five edges. At those edge counts, reaching 15 witnesses
+requires threshold at most one and at least `14-C(H,2)` vertices.
+At six or more edges the four-vertex reference dominates. The
+exact example uses the full mathematical cutoff. Publication
+priority is unassessed.
+[Comparison proof](research/ranked_choices/CliqueCoreFrontier.lean) · [Counted witness maps](research/ranked_choices/CliqueIndexed.lean) · [Compiler](research/ranked_choices/fifteen_clique_frontier.py) · [Replay](results/ranked-choice-fifteen-clique-frontier-lean.json).
+
+## RR091. Complete strict Clique frontier at count 15
+
+The strict frontier has thirteen points, one at each edge count
+from zero through twelve. Each displayed graph has exactly 30
+witnesses at threshold zero and an explicit factor-two codec.
+
+| Edges | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Minimum frontier order | 29 | 28 | 27 | 25 | 24 | 22 | 18 | 17 | 15 | 11 | 10 | 8 | 6 |
+
+Let `U(0)=0` and take `U(m)` to be the maximum of
+`U(m-d)+2^d-1` over positive `d` with `d(d+1)<=2*m`. Remove
+isolates and choose a vertex of minimum degree `d`. Its graph
+has at least `d+1` vertices, and the degree sum is `2*m`, so
+this choice satisfies the recurrence. The cliques of size at
+least two lost by deleting the vertex each contain a nonempty
+subset of its `d` neighbors. This proves `U(m)` is an upper
+bound by induction. Through nine edges its values are
+`0,1,2,4,5,7,11,12,14,18`. An initial complete graph, plus one
+vertex adjacent to as many of its vertices as the edge budget
+allows, attains these values. The count formula then forces
+at least `29-U(m)` vertices and attains that order by padding.
+Higher thresholds give fewer than 30 witnesses at these edge counts.
+
+At ten edges, a graph without a five-clique has at most 19
+cliques of size at least two. After removing isolates the minimum
+degree is at most three. Minimum degree four would force five
+vertices and the complete graph. The three deletion bounds are
+`U(9)+1=19`, `U(8)+3=17`, and `U(7)+7=19`. At eleven edges
+the same argument applies, with upper bounds `19+1=20`,
+`U(9)+3=21`, and `U(8)+7=21`. Adding a disjoint edge to the
+nine-edge core attains 19. Adding a vertex adjacent to two of
+the original four-clique vertices instead attains 21. Their
+orders after isolate padding are ten and eight.
+
+With a five-clique the ten- and eleven-edge cores have 26 and
+27 cliques of size at least two, respectively. Higher thresholds
+give fewer than 30 witnesses. At low thresholds and orders from
+six through nine for ten edges, or six through seven for eleven
+edges, the admitted count lies strictly between 30 and 45.
+These cases allow no strict divisor. Lean's minimum-order bound
+requires at least six vertices. Its six-vertex, twelve-edge
+reference attains the bound, so it dominates all higher edge
+counts. The decreasing orders across the table make all the
+listed points nondominated.
+
+The same thirteen size points form the exact frontier at count 30.
+Every exact count-30 target qualifies in the strict count-15
+comparison, and all thirteen attaining targets have exactly 30
+witnesses.
+
+Lean checks the degree-recurrence lower bounds, the counted maps
+and emitted parameters for all thirteen points. The larger counted
+census uses explicit vertex and edge budgets when the closed bound
+leaves a comparison open. Publication priority is unassessed.
+[Strict compiler](research/ranked_choices/fifteen_clique_frontier.py) · [Core and minimum-order comparison](research/ranked_choices/CliqueCoreFrontier.lean) · [Replay](results/ranked-choice-fifteen-clique-frontier-lean.json).
+
+## RR092. Seventeen physical edges at the minimum Clique order for count 60
+
+A six-clique and one extra vertex with two neighbors have seven
+vertices and seventeen edges. Threshold two gives 57 cliques
+inside the six-clique and three containing the extra vertex.
+The 60 witnesses serve exact count 60 or strict count 30 with
+divisor two. The existing minimum-order theorem gives seven
+vertices for both contracts.
+
+At order seven and at most fourteen edges, the degree recurrence
+from RR091 bounds the number of nonsingleton cliques by 41.
+Adding the seven singletons and empty clique still gives at most
+49. At fifteen or sixteen edges, a graph with a six-clique has
+57 or 58 nonsingleton cliques. Low thresholds then give 64 through
+66 witnesses. Higher thresholds give at most 58. These counts
+allow neither exact count 60 nor a strict multiple of 30.
+
+Without a six-clique, a graph with fifteen or sixteen edges has
+minimum positive degree at most four after isolated vertices are
+removed. Degree five would force six vertices and a complete
+graph since there are at most 32 degree incidences. At fifteen
+edges, the recurrence bounds nonsingleton cliques by the maximum
+of `U(14)+1`, `U(13)+3`, `U(12)+7` and `U(11)+15`, which is
+42. At sixteen edges, the analogues are `42+1`, `U(14)+3`,
+`U(13)+7` and `U(12)+15`, whose maximum is 44. Even at threshold
+zero these cases give at most 52 witnesses. Thus neither contract
+can attain its minimum order with fewer than seventeen edges.
+
+An independent vectorized census of all 2,097,152 labeled graphs
+at order seven confirmed both edge minima. Lean verifies the
+degree-recurrence comparisons, minimum order, construction and
+counts for both contracts. Publication priority is unassessed.
+[Minimum-order theorem](research/ranked_choices/RankedSubsetOrder.lean) · [Edge bounds](research/ranked_choices/CliqueSmallOptima.lean) · [Physical-edge compiler](research/ranked_choices/fifteen_clique_frontier.py).
+
+## RR093. Lean-verified Clique capacity and direct padding
+
+For `m=a*(a-1)/2+r` with `0<=r<a`, Lean proves that an
+`m`-edge graph has at most `2^a+2^r-a-2` cliques of size at
+least two. The proof isolates a vertex of minimum positive degree
+`d`, counts `d` removed edges, and injects the lost nonsingleton
+cliques into the nonempty subsets of its neighbors. The inductive
+bound follows in the two cases `d<=r` and `d>r`. The extremal
+formula and degree argument correspond to Wood's known fixed-edge
+clique bound. [Wood, Theorem 3.1](https://arxiv.org/abs/math/0602191)
+
+The colex core attains the bound `C`. Any target with at least
+`R` witnesses needs at least `R-C-1` vertices because only the
+singletons and empty clique can contribute beyond `C`. If this
+order fits the core, padding gives exactly `R` witnesses at
+threshold zero and minimizes order over all graphs with that edge
+count. If the bound exceeds the vertex budget, the compiler can
+discard the edge count. This applies with `R=q` for exact
+counting and `R=2*q` for strict recovery, including comparison
+against larger divisors.
+
+The compiler uses these rules before any bounded census. The
+Lean specializations also close the exact and strict count-15
+frontiers and the exact count-30 frontier. The exact count-60
+and strict count-30 cases use the 17-edge construction at the
+minimum order of seven. Other comparisons where the capacity
+attaining core would be too large use the remaining census.
+[Capacity proof](research/ranked_choices/CliqueCapacity.lean) · [Attainment](research/ranked_choices/CliqueColex.lean) · [Small frontiers](research/ranked_choices/CliqueVerifiedLayouts.lean) · [Replay](results/ranked-choice-fifteen-clique-frontier-lean.json).
+
+## RR094. Complete physical-edge frontier at Clique target count 60
+
+The exact count-60 frontier and strict count-30 frontier have the
+same eighteen size points. All attaining targets have exactly
+60 witnesses. Strict recovery divides by two. This extends the
+minimum-order point in RR092.
+
+| Edges | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Vertices | 59 | 58 | 57 | 55 | 54 | 52 | 48 | 47 | 45 | 41 | 33 | 32 | 30 | 26 | 18 | 17 | 15 | 7 |
+
+Through fourteen edges, the colex capacity from RR093 gives the
+order lower bound and attains it by padding at threshold zero.
+With fifteen edges and no six-clique, the nonsingleton count is
+at most 42. With sixteen edges and no six-clique, it is at most
+44. Those bounds force orders 17 and 15, respectively. A
+fourteen-edge colex graph has 41 nonsingleton cliques. Adding a
+disjoint edge gives count 42. Adding a vertex adjacent to two
+of the five complete-graph vertices gives count 44 instead.
+Padding to the two stated orders gives 60 total witnesses
+at threshold zero.
+
+If a fifteen- or sixteen-edge graph contains a six-clique, it
+has 57 or 58 nonsingleton cliques, so a threshold of at least two
+leaves fewer than 60. A threshold of zero or one at a potentially
+improving order gives between 64 and 75 witnesses. The lower
+endpoint uses the seven-vertex floor. The upper endpoint uses
+order at most sixteen and at most 58 nonsingletons. No exact
+count or valid strict multiple occurs in this interval. At
+seventeen edges the seven-vertex construction uses threshold two
+and dominates all higher edge counts. The displayed orders
+decrease strictly as the edge count grows.
+
+Lean checks all eighteen targets, their counts, coverage of every
+eligible target, and Pareto optimality over vertices and physical edges.
+The compiler emits the eligible points directly under both size budgets.
+The replay checks 2,440 budget combinations, all named layout sizes,
+and both directions of the counted witness maps. Publication priority
+for this frontier is unassessed.
+[Complete frontier proof](research/ranked_choices/CliqueSixtyFrontier.lean) · [Capacity](research/ranked_choices/CliqueCapacity.lean) · [Replay](results/ranked-choice-fifteen-clique-frontier-lean.json).

@@ -1,5 +1,7 @@
 # Native solver program and transfer experiments
 
+The [proof-producing decision solver](COMPETITIVE_SAT.md) runs CaDiCaL on DIMACS and provides optional, certified circuit reasoning recovered directly from CNF.
+
 The goal is readable Python implementations of strong algorithmic ideas with measurable efficiency. Current deterministic baselines are DPLL/counting, directed predecessor/successor propagation, undirected edge include/exclude search with degree-two forced paths, proper-subtour cuts, a separate path DFS, and bit-bounded TSP cost-pruned DFS. They are not claimed state-of-the-art. Competitive comparisons must name the task, solver version, resource budget, benchmark distribution and metric.
 
 The user-provided [full handbook and Knuth references](LOCAL_SOURCES.md) now anchor a [91-entry deterministic technique inventory](SAT_TECHNIQUES.md). It explicitly includes general/pure/matching/linear/balanced autarkies, lean kernels, look-ahead autarky clauses, advanced probing, elimination, structural reasoning, CDCL, and exact-counting architectures. This is a sourced review backlog, not implemented functionality. Fixed tie rules and schedules are the priority; randomized search/approximation remains separate.

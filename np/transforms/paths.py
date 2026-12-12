@@ -31,14 +31,16 @@ def cycle_to_st_path(p):
 def st_path_to_cycle(p):
     g = p.graph
     n = g.nvertices
-    if n > 1 and p.start == p.end:
+    start, finish = p.start, p.end
+    if n > 1 and start == finish:
         out = Graph(0, ())
     else:
-        out = Graph(
-            n + 1,
-            tuple((a, b) for a, b in g.edges if a != p.end and b != p.start)
-            + ((p.end, n), (n, p.start)),
+        # A spanning path with an internal vertex cannot go straight to its finish.
+        kept = tuple(
+            (u, v) for u, v in g.edges
+            if u != finish and v != start and (n <= 2 or (u, v) != (start, finish))
         )
+        out = Graph(n + 1, kept + ((finish, n), (n, start)))
 
     def decode(w):
         j = w.index(n)
@@ -78,6 +80,7 @@ def cycle_to_directed_path(p):
 
 
 def directed_cycle_to_undirected_path(p):
+    """Split vertices into triples, cut the root seam, and pin the in-port."""
     n = p.nvertices
     if not p.directed:
         raise ValueError("directed HC required")
@@ -91,16 +94,16 @@ def directed_cycle_to_undirected_path(p):
             if edge != (0, 1)
         ]
         edges.extend((3 * a + 2, 3 * b) for a, b in p.edges)
-        edges.extend(((3 * n, 0), (3 * n + 1, 1)))
-        out = HamiltonianPath(Graph(3 * n + 2, tuple(edges), False))
+        # Port 1 already has degree one after the seam is cut.
+        edges.append((0, 3 * n))
+        out = HamiltonianPath(Graph(3 * n + 1, tuple(edges), False))
 
     def encode(w):
         expanded = tuple(node for v in w for node in (3 * v, 3 * v + 1, 3 * v + 2))
-        return (3 * n, 0) + tuple(reversed(expanded[1:])) + (3 * n + 1,)
+        return expanded[1:] + (0, 3 * n)
 
     def decode(w):
-        inside = w[1:-1]
-        expanded = (0,) + tuple(reversed(inside[1:]))
+        expanded = (0,) + w[:-2]
         return tuple(expanded[j] // 3 for j in range(0, len(expanded), 3))
 
     return _reduction(
@@ -171,4 +174,4 @@ def undirected_cycle_options(p):
 
     exact = undirected_to_directed_bijective(p)
     degree = min(map(len, p.adjacency), default=0)
-    return (exact, undirected_to_directed_counted(p)) if degree >= 3 else (exact,)
+    return (exact, undirected_to_directed_counted(p)) if degree >= 4 else (exact,)

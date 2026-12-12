@@ -1,0 +1,158 @@
+{
+  "audited_declarations": {
+    "NPFormal.CutDivision.count_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CutDivision.decode_encode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CutDivision.encode_decode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CutDivision.exact_savings": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CutDivision.parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CutDivision.recover_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CutDivision.reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CutDivision.strict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CutDivision.strict_layout_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.FlagMargin.clear_omission": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.FlagMargin.rankEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.OddCliqueGap.accepted_score": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.OddCliqueGuard.cut_score": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.OddCliqueGuard.guard_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.OddCliqueGuard.qualifying_score": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "memory": {
+    "hard_bytes": 1450000000,
+    "kind": "Windows Job Object commit limit"
+  },
+  "peak_job_commit_bytes": 913108992,
+  "replay": {
+    "admitted": 12,
+    "complete_targets": 7,
+    "complete_witnesses": 187,
+    "divisors": [
+      3,
+      7,
+      13
+    ],
+    "profiles": 463,
+    "rejected": 451,
+    "source_witnesses": 354,
+    "tagged_witnesses": 3792
+  },
+  "sha256": {
+    "classic.py": "17ee6726d6cbc22a3c3728fbc7368ab1152f45abbd3354cdc01bfc0704318f8e",
+    "families/common.py": "69989200325dc03e0915583b636da0a9d6dc0f124a2cc68ffce843ba77a7f1bc",
+    "families/cuts.py": "40c240764b792c6d96127b58ff588cebeec7d97b7a288bd906bee39060a1240d",
+    "formal/NPFormal/BinaryILP.lean": "6aa04c2c3a41fbe66129659407c7f297782396f81e02cde4c72b9dea3bcd3663",
+    "formal/NPFormal/BinaryWidths.lean": "444ea824438b197bf88a4265255555d1eaf0869af10f3591846665f9669a56d6",
+    "formal/NPFormal/BitCodes.lean": "ac4e744fb2c908ece481c40e9ce42e90da60c73ce17faf65efa84dd9a85ce19e",
+    "formal/NPFormal/BooleanGadgets.lean": "b7e7cb4ae333bc9551a4047ee05813d3c84ddeac90b6c70022856fe044d6b3ed",
+    "formal/NPFormal/CNFDensity.lean": "e32b471fb983b199ff003dd487216bcdd494b678bdc96810f1ab6ed83de128ed",
+    "formal/NPFormal/CanonicalColumns.lean": "6a4da5bc5894ada585b86466e944f455240a10eb5a1dc3aa58e3e769efba28c1",
+    "formal/NPFormal/CompilerBounds.lean": "4bb6d71478996ae05abbfd188f165a7834bfa2fc13f9a92668d98d6ca531fdc9",
+    "formal/NPFormal/Composition.lean": "243136ecd298e0c0a09669d48d2665d46d1bd9f1dcf2ff75af97dd84f015e97c",
+    "formal/NPFormal/CountContracts.lean": "5ea9824974fe2dbc7e014390081e21f4b48b7168b2e757c95188e70ac67535d6",
+    "formal/NPFormal/CountCubes.lean": "fb7dad305b5896be6c449ca30179e3577a1d22f0f13e5616a1970b85fb8bcb1f",
+    "formal/NPFormal/Counting.lean": "e6cf73b918175940af34e58b27a3b0bdc13114fc75b3f669cc9a97f27c990cac",
+    "formal/NPFormal/CoverChecker.lean": "b3b5deee35392ced762939bb3abf4d5ef7c7bbe4d876dbbb671e62de176e8540",
+    "formal/NPFormal/Emitted.lean": "553c6483d5444e09694ea4742054724eed9a6b30622e664066da0f1d2ab62bd2",
+    "formal/NPFormal/EncodingBounds.lean": "c625ab9c8303baa84ada4bb038b0c5a62c321defc451ca59c2403c45f7a633a6",
+    "formal/NPFormal/FiniteModels.lean": "4f7e0720b4d0efb87ad5fdf77888314eb8f24a19603d1dfd3eab552ac1e51d0b",
+    "formal/NPFormal/FiniteResolution.lean": "812ca25b2611c9431a7887b09dc943695e6df966ce210bc170de68423d132ba4",
+    "formal/NPFormal/FlatCompiler.lean": "0c6627b36f5fe9462e42b8dd7fd980b1e048497c044078517201036dcfbe656b",
+    "formal/NPFormal/GadgetSubstitution.lean": "131056bc03e3ba312893ecdf85528cea777d395f81eaf1b87f6a943f9e55c223",
+    "formal/NPFormal/IntegerSums.lean": "33dc0a3a3f1f7e80b4563eae3d4a182cf9b7c48da194583c8107e3f00cb9a7ab",
+    "formal/NPFormal/ORFamily.lean": "1126d67ac8704c1920268e5dbd623abc41f199b04ef4d3e0b6808780f63e389c",
+    "formal/NPFormal/ORFamilyBounds.lean": "4dfc771c30e31d0db06cbf30892b49bf00e2467c9e04356eb8b56cb9a7f322c9",
+    "formal/NPFormal/ORRecurrence.lean": "383ba6365368a462e8d327680d4bbbdad03c0b1c68c409e9ec22f16056f41a93",
+    "formal/NPFormal/PalomarBridge.lean": "81406d3122e96aa1ea2ea6f554988c66d0d2f933b0da58b0a280cd546e338be9",
+    "formal/NPFormal/Prefix.lean": "9e525019a416252e4a9e8f9f2d03d5598140d644d2dd0c3bc8cbb6f88696de49",
+    "formal/NPFormal/Sat3.lean": "b01b78be40745d96184e2fec7b73396359ccf1d615fe3cf95fa4110c3430cea9",
+    "formal/NPFormal/SignedFields.lean": "5867de330be2feb53fa322dda6b36cc62387c64fda1014b9060e719927d67893",
+    "formal/NPFormal/SignedWidths.lean": "73e4107ab55b0653341f9b98d6226530a10dbd97ee62721265ac71a7339e4638",
+    "formal/NPFormal/TemplateBridge.lean": "17d21fbf43ae9e7f3e88ac28b9beba319c9dbcba0adefbb45fc9eb92e73a7281",
+    "formal/NPFormal/Witness.lean": "fdc6283432d55a391e29dbdf5499eecfac57ae3695959599f51f288a5e0e9fbe",
+    "formal/check_csp_routes.py": "7e751636088e3949920a2f7b7e33903131206659a87a7bb4d673f80fe3029c04",
+    "formal/check_numeric_ilp.py": "2ed734eac53d28398c201c0d3a9fd8b1855d9c155b0cb5bc4992476768c59f68",
+    "formal/check_numeric_routes.py": "e1f2ae4f1dcfa8572fa4d1f5ef9dbf624aee6ef21bd8a29d83b6a639e8b6681d",
+    "formal/check_sat_subset_sum.py": "777b70ebe75df93e84116ac7590e9f3ebb27a2a309d874f8e54ef306d4f383da",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "formal/vendor/palomar/Complexity/SAT.lean": "56edf8fccc9aa9186b8f9ac1f5cec071e05be0c5999d22a1352d41e0851f890c",
+    "graphs.py": "a7f7c58d90fc79f593c0b955821f1b6ecdccfcf3901dc57b4d1b9755ff6bccf6",
+    "optimality/memory.py": "7b6e2379566e9dce19063bbb9a7e48e5203dd50707c1c573b333cf5033fb09de",
+    "reductions.py": "ebaf184eaaa8930e160989c1369acab943d795a73f9e853a6d3c358c539f96e4",
+    "research/cuts/CutBridge.lean": "de54c0c10588ca5c923d6763f5c1ab1d411643211f453e3538cae2098a56b2f7",
+    "research/cuts/CutDivision.lean": "04af6ccdbf2450314c9d169cd757ec103066658e5d39385fa8927702a56bab9a",
+    "research/cuts/CutRows.lean": "9b8261f595afaff1f006b2bdfcfe677f184a40508019bd6d64fefcf84946f226",
+    "research/cuts/CutSizes.lean": "5d751e1946950e959258c4ac9aa5a04e8132a2d0c3105998c37477b70c848a03",
+    "research/cuts/FlagMargin.lean": "ddaef3fd97169714b0f17e3eaa9b69f23189b7107378e85dac5d9a4ed95e6b06",
+    "research/cuts/IndependentCut.lean": "5a6d8a4b4beba7992b40ad1b4c73fe01bd304c4ce0db8537280b324727062703",
+    "research/cuts/OddCliqueFixtures.lean": "4a08531682f1c74211dae1919a7590c80fe52d21cc734b7615fdd48aebff4de1",
+    "research/cuts/OddCliqueGap.lean": "fa03918ba45c31fa8c79808238c7f13474f12215fe8dc28cacf1e8734cfe752c",
+    "research/cuts/OddCliqueGuard.lean": "b070de9d144c2043bf62c910cbbcd345f6a5b3bafe5f81f6394580a6e983353a",
+    "research/cuts/decision.py": "37d000a16ac86d1908d0e8af7a8f89eb280e449a3f18057294870f9faa6afa76",
+    "research/cuts/division.py": "152118288a498249d19fa00c56053fb1cf43547924faa46319afcaef46d10759",
+    "research/cuts/verify_division.py": "27ba804154b4501bc4ebfc05e11417d4adc64f690ac9bbd21df8dffe14587cb9",
+    "research/graph_deletion/lean_replay.py": "0229cab919cf7ac063e0d491e68bb9910a4da52420f58675555cf703394b405f",
+    "research/graph_deletion/verify_fan.py": "548c42a725ad19dcd2151c16687d832dc9ed7b0a7816f6154a615a3ca1927d1e",
+    "research/lean_route_build.py": "548909cc996e1c0e2f949b77210f728554461d2133429d9783d39bef700d5876",
+    "research/quadratic/ProductRows.lean": "13ba50c6578b2aef12fb5d82f444fc78424a0745b531b75b244c69f057cde65b",
+    "research/quadratic/QuadraticBridge.lean": "1b97307b34b98aa652df534d47b70cb25510ab4c48bf791f617586f95e55444c"
+  },
+  "successful": true,
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

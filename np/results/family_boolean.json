@@ -4,7 +4,7 @@
   "tests_run": 7,
   "failures": 0,
   "errors": 0,
-  "elapsed_seconds": 7.597743399965111,
+  "elapsed_seconds": 8.066691900006845,
   "sha256": {
     "families/boolean.py": "5060379ce6a6b2de0246ae2b30120ff1d6fd1e771d6031eb019100cf69f21d4e",
     "families/boolean_gadgets.py": "10d4689859b05ad42e013334c4e389cbab8efa7457178a0a7b5bf29af4e10026",
@@ -17,7 +17,7 @@
     "circuits.py": "bed3d1003320e59c5be20038c641386bdae5080e7e80873a9a52c72d480b443b",
     "model.py": "22a1bf4f8749270ecd1e7ffa60c4f3c3143f3b035d186043485dbe1c5af506c1",
     "reductions.py": "ebaf184eaaa8930e160989c1369acab943d795a73f9e853a6d3c358c539f96e4",
-    "formulas.py": "5ba36617c9fba0d7f51e8420af79146bae90a635e58404a7f1d4e2adab0a353a",
+    "formulas.py": "4aded3b267596655f74346639d6bfa966f53a0406ff6c5f7194760673386cbf8",
     "lab.py": "4c217a0b69e822a63800db0be8362599ae4649053bd6442cf956380651a28a96",
     "families/dispatch.py": "7c8debba52754ee7d4594ea4634cd2bb4179762c610136a8bbd7922151ae7b99",
     "tests/test_boolean_family.py": "863573a0ee0f338f06cde3a6d7c7190f3efe6ed03fb3d5a000b6613f1de482eb",
@@ -28,7 +28,7 @@
     "encodings/recipe_sizes.py": "9eccdede7b72c58f062826f65ed78fc32d3f0293a733223c39b3793a22cac103",
     "transforms/__init__.py": "de550503d2915193c4efe01dfd53042df25f7fae2ce17a0bcbbaa5614684c253",
     "verify.py": "642fac38b05a29e17dff6568b3cfa515d8c1a7022beb52289e721cdd1f8aac2e",
-    "counting_contracts.py": "22836e8382b6416ff45cdbe3a14801fc6d9355a3d6bca317eeb35cd0aa1562ea",
+    "counting_contracts.py": "59c3b823726204d9940c31fcf8c2e08ad3a5b214d7e80a140a831e072329d7d3",
     "families/independent_sets.py": "a1552ae1d587f9e086bfdf299c9039bafe17c8c4bc5d5f58c48afd66aa3438f9",
     "families/exact_cover.py": "58a2421e6452e3ce380d214ca5d0993aaf2e3a8f390a2b953d1e0e89deb3e43b",
     "encodings/exact_one.py": "0c07647e6f3b2072919998dbde3ca649ab7a5bf4c4812f4c7f3ed1ddd69b3dc8",
@@ -47,5 +47,5 @@
     "transforms/ilp_cnf.py": "cdc73cac514dd6670555cc34151ef30f14f25c5d8a671b3ecebac99c6d3c3a1f",
     "tools/verify_family.py": "9030cbb09350c22812ccd5b974f2e6b5052f6d4dc949c6daa7e8798924939281"
   },
-  "test_log": "test_all_522_small_cnf_clause_subsets_into_exact_one_nae_and_circuit (test_boolean_family.BooleanFamilyTests.test_all_522_small_cnf_clause_subsets_into_exact_one_nae_and_circuit) ... ok\ntest_circuit_all_gate_truths_unused_nodes_and_seeded_dags (test_boolean_family.BooleanFamilyTests.test_circuit_all_gate_truths_unused_nodes_and_seeded_dags) ... ok\ntest_exact_one_and_nae_or_gadgets_all_local_extensions (test_boolean_family.BooleanFamilyTests.test_exact_one_and_nae_or_gadgets_all_local_extensions) ... ok\ntest_malformed_variants_literals_topology_and_pins_are_rejected (test_boolean_family.BooleanFamilyTests.test_malformed_variants_literals_topology_and_pins_are_rejected) ... ok\ntest_native_triple_support_tables_all_raw_single_clauses (test_boolean_family.BooleanFamilyTests.test_native_triple_support_tables_all_raw_single_clauses) ... ok\ntest_positive_nae_unique_anchor_and_no_hidden_phase_factor (test_boolean_family.BooleanFamilyTests.test_positive_nae_unique_anchor_and_no_hidden_phase_factor) ... ok\ntest_signed_and_positive_compositions_on_same_source (test_boolean_family.BooleanFamilyTests.test_signed_and_positive_compositions_on_same_source) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 7.597s\n\nOK\n"
+  "test_log": "test_all_522_small_cnf_clause_subsets_into_exact_one_nae_and_circuit (np.tests.test_boolean_family.BooleanFamilyTests.test_all_522_small_cnf_clause_subsets_into_exact_one_nae_and_circuit) ... ok\ntest_circuit_all_gate_truths_unused_nodes_and_seeded_dags (np.tests.test_boolean_family.BooleanFamilyTests.test_circuit_all_gate_truths_unused_nodes_and_seeded_dags) ... ok\ntest_exact_one_and_nae_or_gadgets_all_local_extensions (np.tests.test_boolean_family.BooleanFamilyTests.test_exact_one_and_nae_or_gadgets_all_local_extensions) ... ok\ntest_malformed_variants_literals_topology_and_pins_are_rejected (np.tests.test_boolean_family.BooleanFamilyTests.test_malformed_variants_literals_topology_and_pins_are_rejected) ... ok\ntest_native_triple_support_tables_all_raw_single_clauses (np.tests.test_boolean_family.BooleanFamilyTests.test_native_triple_support_tables_all_raw_single_clauses) ... ok\ntest_positive_nae_unique_anchor_and_no_hidden_phase_factor (np.tests.test_boolean_family.BooleanFamilyTests.test_positive_nae_unique_anchor_and_no_hidden_phase_factor) ... ok\ntest_signed_and_positive_compositions_on_same_source (np.tests.test_boolean_family.BooleanFamilyTests.test_signed_and_positive_compositions_on_same_source) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 7.932s\n\nOK\n"
 }

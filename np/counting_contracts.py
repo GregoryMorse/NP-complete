@@ -39,6 +39,17 @@ def factor_contract(entry):
         and "count_factor" not in entry
     ):
         return dict(kind="factorial_clique_order", expression="factorial(k_clique)")
+    if (
+        entry.get("function") == "threecnf_to_deletion"
+        and entry.get("source") == "3sat"
+        and entry.get("target") == "directed-feedback-arc-set"
+        and entry.get("options") == dict(target_id="directed-feedback-arc-set", arc_division=True)
+        and entry.get("options", {}).get("arc_division") is True
+        and entry.get("count_factor_kind") == "arc_deletion_unused_variables"
+        and entry.get("count_factor_formula") == "1 if z>0 else 2**A"
+        and "count_factor" not in entry
+    ):
+        return dict(kind="arc_deletion_unused_variables")
     if "count_factor_kind" in entry:
         return None
     value = entry.get("count_factor")
@@ -60,6 +71,10 @@ def evaluate_contract(contract, parameters):
         k = parameters.get("k_clique")
         if type(k) is int and k >= 0:
             return factorial(k)
+    if contract == dict(kind="arc_deletion_unused_variables"):
+        unused, empty = parameters.get("A"), parameters.get("z")
+        if type(unused) is int and unused >= 0 and type(empty) is int and empty in (0, 1):
+            return 1 if empty else 1 << unused
     if (contract.get("kind") == "hamiltonian_orbit"
             and set(contract) == {"kind", "directed", "rooted"}
             and type(contract["directed"]) is bool and type(contract["rooted"]) is bool):
@@ -92,6 +107,13 @@ def registry_factor(entry, source):
             for scope, rows in source.tables
         )
         parameters = {"k_clique": 1 if false else len(source.domains) + active}
+    if contract is not None and contract["kind"] == "arc_deletion_unused_variables":
+        from .encodings.deletion_sizes import incoming_statistics
+        from .model import CNF
+
+        if not isinstance(source, CNF) or not source.is_3cnf:
+            raise ValueError("arc deletion fiber requires a width-three CNF source")
+        parameters = incoming_statistics(source)
     return evaluate_contract(contract, parameters)
 
 
@@ -142,5 +164,7 @@ def evaluated_route_factor(record, snapshots):
             and row["contract"]["kind"] == "factorial_clique_order"
         ):
             parameters = {"k_clique": stage["target_parameters"]["n_G"]}
+        elif row["contract"] == dict(kind="arc_deletion_unused_variables"):
+            parameters = stage["source_shape_statistics"]
         result *= evaluate_contract(row["contract"], parameters)
     return result

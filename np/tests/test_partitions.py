@@ -169,6 +169,15 @@ class PartitionTests(unittest.TestCase):
             total += 1
         self.assertEqual(total, 1119)
 
+    def test_complete_two_block_inputs_use_a_clause_free_binary_word(self):
+        for n in range(2, 7):
+            p = CliquePartition(Graph(n, tuple(combinations(range(n), 2)), False), 2)
+            for narrow in (False, True):
+                r = clique_partition_to_cnf(p, domain_encoding="binary", width_three=narrow)
+                self.assertEqual(r.target, CNF(n - 1, ()))
+                self.assertEqual(count(r.target), 2 ** (n - 1))
+                self.audit(r)
+
     def test_free_matching_tradeoff_normalization_and_dense_binary_scenario(self):
         from np.encodings.partition_cnf import plan
         from np.encodings.recipe_sizes import Recipe
