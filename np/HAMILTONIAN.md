@@ -63,6 +63,61 @@ The numbered emitter discharges the guarded-row and ordering certificates for ar
 
 The focused replay compares the exact gate tape, row order and complete labeled graph with Python on 156 registered profiles. It includes empty and unused rows, repeated literals, every signed ternary-clause pattern, the conjunction of all eight signed ternary clauses, and 42 profiles where the optional layout yields more cycles than source assignments. The Python oracle enumerates every cycle in these profiles. Lean executes both exact witness maps on the recorded profiles up to 100 target vertices. Its sparse emitter has no duplicate arcs and gives the exact live directed vertex and arc formulas above. The undirected size uses the existing split-path edge theorem. The per-assignment product of true-occurrence counts is checked by replay. A single uniform integer divisor cannot recover the optional counts on all inputs. For `x1 OR x2`, three source witnesses yield four target cycles with fibers 1, 1 and 2. [Lean proofs](research/hamiltonian_ports/) · [Direct replay](results/sat-hamiltonian-lean.json) · [Size audit](results/hamiltonian-port-size-lean.json) · [Composed routes](results/sat-hamiltonian-routes-lean.json).
 
+### Short exact-one terminals and optional detours
+
+The [alternative compiler](research/hamiltonian_ports/terminal.py)
+keeps the existing guarded row geometry and removes the last full OR
+gate in each nonunit clause. It first deletes tautologies, duplicate
+literals, duplicate clauses and subsumed clauses. It preserves all
+declared variables. For a signed literal `a`, the triple
+`R(a,¬a,¬a)` requires `a`. For two residual inputs `a,b`, the triple
+`R(¬a,¬b,w)` requires their disjunction and uniquely determines
+`w=a AND b`. A clause of width `d≥2` needs only `d-2` full OR gates.
+Neither shared pin is needed. The mandatory graph traverses these
+triples in natural variable order. Decision mode instead uses the
+optional detours of H03D on the minimized CNF. Signed 1-in-3SAT uses
+the mandatory triples in both decision and exact modes.
+
+For a live CNF with no empty clause, let `m,L` count the remaining
+clauses and occurrences, `u` count clauses of width at least two,
+and `G=L-m-u`. Use `n` declared variables in exact or decision mode
+and add one to `n` in strict mode. The strict bit is free, even if
+the CNF has no clauses. It is the only bit discarded by the tag decoder.
+
+| Output | First coordinate | Second coordinate |
+|---|---:|---:|
+| Signed exact-one tape | `t=n+4G+u` variables | `c=m+3G` triples |
+| Mandatory directed cycle | `N=3t+10c+1` vertices | `A=6t+21c+1` arcs |
+| Optional directed cycle | `N=3n+3L+m+1` vertices | `A=6n+8L+1` arcs |
+| Undirected cycle | `3N` vertices | `2N+A` edges |
+
+Use the cycle suffix table below with the new `N,A`. An empty
+clause gives the impossible triple `R(x,x,x)` or the zero-vertex
+cycle graph. The true zero-bit input uses the directed 2-cycle or
+the undirected triangle. The strict tag takes this case to the
+one-bit live branch. The raw registered reductions remain available
+for reproducibility.
+
+```python
+from np.model import CNF
+from np.research.hamiltonian_ports.terminal import DHC, build, through_prefix
+from np.reductions import encode_with_tag, recover_count
+
+p = CNF(3, ((1, 2, 3),))
+exact = build(p, DHC)
+strict = build(p, DHC, contract="strict_division")
+tour = encode_with_tag(strict, (True, False, False), 1)
+assert strict.target.accepts(tour) and recover_count(strict, 14) == 7
+```
+
+For an existing bijective SAT or 3SAT prefix use
+`through_prefix(prefix, endpoint, contract="exact")`. TSP defaults
+to zero-one costs. Pass `metric=True` for positive metric costs.
+The [size comparison](RESEARCH_RESULTS.md#rr097-short-terminals-for-guarded-hamiltonian-routes)
+fixes that prefix and the guarded geometry. Endpoint guard contraction,
+shared gates and arbitrary new layout families lie outside the proof.
+[Lean maps](research/hamiltonian_ports/TerminalPort.lean) · [Graph sizes](research/hamiltonian_ports/TerminalSizes.lean) · [Bound](research/hamiltonian_ports/TerminalBounds.lean) · [Endpoint proof](research/hamiltonian_ports/TerminalRoutes.lean) · [Replay](results/terminal-hamiltonian-lean.json).
+
 ### Exact cycle suffixes
 
 The clausal prefix and numbered cycle compiler share proofs across the path, longest walk and weighted tour routes. Each registered step has its own typed map and a multiplicity of one. The undirected compiler carries symmetry as part of the TSP source, even on the empty graph. Directed and undirected words retain their existing reversal conventions. [Typed adapters](research/hamiltonian_ports/SatCycleSuffixes.lean) · [Size proofs](research/hamiltonian_ports/SatCycleSuffixSizes.lean) · [Replay](results/sat-hamiltonian-suffixes-lean.json).

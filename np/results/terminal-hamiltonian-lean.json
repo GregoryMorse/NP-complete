@@ -1,0 +1,5656 @@
+{
+  "audited_declarations": {
+    "NPFormal.ClauseFrontier.attained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ClauseFrontier.unate_critical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ExactOneSizes.compact_saves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.ExactOneWitnesses.exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianCosts.metric_parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianCosts.reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.HamiltonianCosts.zero_one_parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SatCycleSuffixSizes.fixed_positions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SatCycleSuffixSizes.longest_cycle_sizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SatCycleSuffixSizes.longest_path_sizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SatCycleSuffixSizes.path_sizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SatCycleSuffixes.directedPath": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SatCycleSuffixes.fixedPath": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SatCycleSuffixes.longestCycle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SatCycleSuffixes.longestPath": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SatCycleSuffixes.undirectedPath": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.comparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.core_optimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.counted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.critical_empty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.cycle_optimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.decisionVia": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.directed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.directed_sizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.exactVia": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.fixed_decision": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.fixed_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.inputWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.local_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.optimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.optionalSymmetric": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.optional_le": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.optional_sym": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.path_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.pinned_sym": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.raw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.raw_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.semantic_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.shape_reduced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.sizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.strictVia": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.symmetric": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.symmetric_sizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.tape_sizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.terminal_saves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.terminal_sym": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.tour_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.TerminalPort.triple_optimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "memory": {
+    "hard_bytes": 1450000000,
+    "kind": "Windows Job Object commit limit"
+  },
+  "peak_job_commit_bytes": 999735296,
+  "registered_consumers": [
+    {
+      "id": "H03-sat",
+      "prefix": [],
+      "source": "sat",
+      "suffix": [
+        "H03-sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "H03-3sat",
+      "prefix": [],
+      "source": "3sat",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "H06-sat",
+      "prefix": [],
+      "source": "sat",
+      "suffix": [
+        "H06-sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "H06-3sat",
+      "prefix": [],
+      "source": "3sat",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "B02-sat",
+      "prefix": [],
+      "source": "sat",
+      "suffix": [
+        "B02-sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "B02-3sat",
+      "prefix": [],
+      "source": "3sat",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C01-sat-tsp",
+      "prefix": [],
+      "source": "sat",
+      "suffix": [
+        "H06-sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "CREF-metric-sat-tsp",
+      "prefix": [],
+      "source": "sat",
+      "suffix": [
+        "H06-sat",
+        "H05"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C02-3sat-tsp",
+      "prefix": [],
+      "source": "3sat",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "CREF-metric-3sat-tsp",
+      "prefix": [],
+      "source": "3sat",
+      "suffix": [
+        "H06-3sat",
+        "H05"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C04-tsp-dhc",
+      "prefix": [
+        "T01-sat"
+      ],
+      "source": "tsp",
+      "suffix": [
+        "H03-sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C05-tsp-uhc",
+      "prefix": [
+        "T01-sat"
+      ],
+      "source": "tsp",
+      "suffix": [
+        "H06-sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-sat-directed-hamiltonian-path",
+      "prefix": [],
+      "source": "sat",
+      "suffix": [
+        "H03-sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-sat-undirected-hamiltonian-path",
+      "prefix": [],
+      "source": "sat",
+      "suffix": [
+        "H03-sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-sat-st-directed-hamiltonian-path",
+      "prefix": [],
+      "source": "sat",
+      "suffix": [
+        "H03-sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-sat-longest-path",
+      "prefix": [],
+      "source": "sat",
+      "suffix": [
+        "H03-sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-sat-longest-cycle",
+      "prefix": [],
+      "source": "sat",
+      "suffix": [
+        "H06-sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-3sat-directed-hamiltonian-path",
+      "prefix": [],
+      "source": "3sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-3sat-undirected-hamiltonian-path",
+      "prefix": [],
+      "source": "3sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-3sat-st-directed-hamiltonian-path",
+      "prefix": [],
+      "source": "3sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-3sat-longest-path",
+      "prefix": [],
+      "source": "3sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-3sat-longest-cycle",
+      "prefix": [],
+      "source": "3sat",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-directed-hamiltonian-cycle-1-in-3sat",
+      "prefix": [
+        "H01-dhc-3sat"
+      ],
+      "source": "directed-hamiltonian-cycle",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-undirected-hamiltonian-cycle-1-in-3sat",
+      "prefix": [
+        "H01-uhc-3sat"
+      ],
+      "source": "undirected-hamiltonian-cycle",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-tsp-directed-hamiltonian-path",
+      "prefix": [
+        "T01-3sat"
+      ],
+      "source": "tsp",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-tsp-undirected-hamiltonian-path",
+      "prefix": [
+        "T01-3sat"
+      ],
+      "source": "tsp",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-tsp-st-directed-hamiltonian-path",
+      "prefix": [
+        "T01-3sat"
+      ],
+      "source": "tsp",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-tsp-1-in-3sat",
+      "prefix": [
+        "T01-3sat"
+      ],
+      "source": "tsp",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-tsp-longest-path",
+      "prefix": [
+        "T01-3sat"
+      ],
+      "source": "tsp",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-tsp-longest-cycle",
+      "prefix": [
+        "T01-3sat"
+      ],
+      "source": "tsp",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-binary-ilp-directed-hamiltonian-cycle",
+      "prefix": [
+        "L02-3sat"
+      ],
+      "source": "binary-ilp",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-binary-ilp-undirected-hamiltonian-cycle",
+      "prefix": [
+        "L02-3sat"
+      ],
+      "source": "binary-ilp",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-binary-ilp-tsp",
+      "prefix": [
+        "L02-3sat"
+      ],
+      "source": "binary-ilp",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-binary-ilp-directed-hamiltonian-path",
+      "prefix": [
+        "L02-3sat"
+      ],
+      "source": "binary-ilp",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-binary-ilp-undirected-hamiltonian-path",
+      "prefix": [
+        "L02-3sat"
+      ],
+      "source": "binary-ilp",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-binary-ilp-st-directed-hamiltonian-path",
+      "prefix": [
+        "L02-3sat"
+      ],
+      "source": "binary-ilp",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-binary-ilp-1-in-3sat",
+      "prefix": [
+        "L02-3sat"
+      ],
+      "source": "binary-ilp",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-binary-ilp-longest-path",
+      "prefix": [
+        "L02-3sat"
+      ],
+      "source": "binary-ilp",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-binary-ilp-longest-cycle",
+      "prefix": [
+        "L02-3sat"
+      ],
+      "source": "binary-ilp",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-vertex-cover-directed-hamiltonian-cycle",
+      "prefix": [
+        "V02-vertex-cover-3sat"
+      ],
+      "source": "vertex-cover",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-vertex-cover-undirected-hamiltonian-cycle",
+      "prefix": [
+        "V02-vertex-cover-3sat"
+      ],
+      "source": "vertex-cover",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-vertex-cover-tsp",
+      "prefix": [
+        "V02-vertex-cover-3sat"
+      ],
+      "source": "vertex-cover",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-vertex-cover-directed-hamiltonian-path",
+      "prefix": [
+        "V02-vertex-cover-3sat"
+      ],
+      "source": "vertex-cover",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-vertex-cover-undirected-hamiltonian-path",
+      "prefix": [
+        "V02-vertex-cover-3sat"
+      ],
+      "source": "vertex-cover",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-vertex-cover-st-directed-hamiltonian-path",
+      "prefix": [
+        "V02-vertex-cover-3sat"
+      ],
+      "source": "vertex-cover",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-vertex-cover-1-in-3sat",
+      "prefix": [
+        "V02-vertex-cover-3sat"
+      ],
+      "source": "vertex-cover",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-vertex-cover-longest-path",
+      "prefix": [
+        "V02-vertex-cover-3sat"
+      ],
+      "source": "vertex-cover",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-vertex-cover-longest-cycle",
+      "prefix": [
+        "V02-vertex-cover-3sat"
+      ],
+      "source": "vertex-cover",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-independent-set-directed-hamiltonian-cycle",
+      "prefix": [
+        "V02-independent-set-3sat"
+      ],
+      "source": "independent-set",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-independent-set-undirected-hamiltonian-cycle",
+      "prefix": [
+        "V02-independent-set-3sat"
+      ],
+      "source": "independent-set",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-independent-set-tsp",
+      "prefix": [
+        "V02-independent-set-3sat"
+      ],
+      "source": "independent-set",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-independent-set-directed-hamiltonian-path",
+      "prefix": [
+        "V02-independent-set-3sat"
+      ],
+      "source": "independent-set",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-independent-set-undirected-hamiltonian-path",
+      "prefix": [
+        "V02-independent-set-3sat"
+      ],
+      "source": "independent-set",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-independent-set-st-directed-hamiltonian-path",
+      "prefix": [
+        "V02-independent-set-3sat"
+      ],
+      "source": "independent-set",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-independent-set-1-in-3sat",
+      "prefix": [
+        "V02-independent-set-3sat"
+      ],
+      "source": "independent-set",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-independent-set-longest-path",
+      "prefix": [
+        "V02-independent-set-3sat"
+      ],
+      "source": "independent-set",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-independent-set-longest-cycle",
+      "prefix": [
+        "V02-independent-set-3sat"
+      ],
+      "source": "independent-set",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-clique-directed-hamiltonian-cycle",
+      "prefix": [
+        "V02-clique-3sat"
+      ],
+      "source": "clique",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-clique-undirected-hamiltonian-cycle",
+      "prefix": [
+        "V02-clique-3sat"
+      ],
+      "source": "clique",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-clique-tsp",
+      "prefix": [
+        "V02-clique-3sat"
+      ],
+      "source": "clique",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-clique-directed-hamiltonian-path",
+      "prefix": [
+        "V02-clique-3sat"
+      ],
+      "source": "clique",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-clique-undirected-hamiltonian-path",
+      "prefix": [
+        "V02-clique-3sat"
+      ],
+      "source": "clique",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-clique-st-directed-hamiltonian-path",
+      "prefix": [
+        "V02-clique-3sat"
+      ],
+      "source": "clique",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-clique-1-in-3sat",
+      "prefix": [
+        "V02-clique-3sat"
+      ],
+      "source": "clique",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-clique-longest-path",
+      "prefix": [
+        "V02-clique-3sat"
+      ],
+      "source": "clique",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-clique-longest-cycle",
+      "prefix": [
+        "V02-clique-3sat"
+      ],
+      "source": "clique",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-exact-cover-directed-hamiltonian-cycle",
+      "prefix": [
+        "X02-3sat"
+      ],
+      "source": "exact-cover",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-exact-cover-undirected-hamiltonian-cycle",
+      "prefix": [
+        "X02-3sat"
+      ],
+      "source": "exact-cover",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-exact-cover-tsp",
+      "prefix": [
+        "X02-3sat"
+      ],
+      "source": "exact-cover",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-exact-cover-directed-hamiltonian-path",
+      "prefix": [
+        "X02-3sat"
+      ],
+      "source": "exact-cover",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-exact-cover-undirected-hamiltonian-path",
+      "prefix": [
+        "X02-3sat"
+      ],
+      "source": "exact-cover",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-exact-cover-st-directed-hamiltonian-path",
+      "prefix": [
+        "X02-3sat"
+      ],
+      "source": "exact-cover",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-exact-cover-1-in-3sat",
+      "prefix": [
+        "X02-3sat"
+      ],
+      "source": "exact-cover",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-exact-cover-longest-path",
+      "prefix": [
+        "X02-3sat"
+      ],
+      "source": "exact-cover",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-exact-cover-longest-cycle",
+      "prefix": [
+        "X02-3sat"
+      ],
+      "source": "exact-cover",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-set-cover-directed-hamiltonian-cycle",
+      "prefix": [
+        "SC02-set-cover",
+        "L02-3sat"
+      ],
+      "source": "set-cover",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-set-cover-undirected-hamiltonian-cycle",
+      "prefix": [
+        "SC02-set-cover",
+        "L02-3sat"
+      ],
+      "source": "set-cover",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-set-cover-tsp",
+      "prefix": [
+        "SC02-set-cover",
+        "L02-3sat"
+      ],
+      "source": "set-cover",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-set-cover-directed-hamiltonian-path",
+      "prefix": [
+        "SC02-set-cover",
+        "L02-3sat"
+      ],
+      "source": "set-cover",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-set-cover-undirected-hamiltonian-path",
+      "prefix": [
+        "SC02-set-cover",
+        "L02-3sat"
+      ],
+      "source": "set-cover",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-set-cover-st-directed-hamiltonian-path",
+      "prefix": [
+        "SC02-set-cover",
+        "L02-3sat"
+      ],
+      "source": "set-cover",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-set-cover-1-in-3sat",
+      "prefix": [
+        "SC02-set-cover",
+        "L02-3sat"
+      ],
+      "source": "set-cover",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-set-cover-longest-path",
+      "prefix": [
+        "SC02-set-cover",
+        "L02-3sat"
+      ],
+      "source": "set-cover",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-set-cover-longest-cycle",
+      "prefix": [
+        "SC02-set-cover",
+        "L02-3sat"
+      ],
+      "source": "set-cover",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-hitting-set-directed-hamiltonian-cycle",
+      "prefix": [
+        "SC02-hitting-set",
+        "L02-3sat"
+      ],
+      "source": "hitting-set",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-hitting-set-undirected-hamiltonian-cycle",
+      "prefix": [
+        "SC02-hitting-set",
+        "L02-3sat"
+      ],
+      "source": "hitting-set",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-hitting-set-tsp",
+      "prefix": [
+        "SC02-hitting-set",
+        "L02-3sat"
+      ],
+      "source": "hitting-set",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-hitting-set-directed-hamiltonian-path",
+      "prefix": [
+        "SC02-hitting-set",
+        "L02-3sat"
+      ],
+      "source": "hitting-set",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-hitting-set-undirected-hamiltonian-path",
+      "prefix": [
+        "SC02-hitting-set",
+        "L02-3sat"
+      ],
+      "source": "hitting-set",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-hitting-set-st-directed-hamiltonian-path",
+      "prefix": [
+        "SC02-hitting-set",
+        "L02-3sat"
+      ],
+      "source": "hitting-set",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-hitting-set-1-in-3sat",
+      "prefix": [
+        "SC02-hitting-set",
+        "L02-3sat"
+      ],
+      "source": "hitting-set",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-hitting-set-longest-path",
+      "prefix": [
+        "SC02-hitting-set",
+        "L02-3sat"
+      ],
+      "source": "hitting-set",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-hitting-set-longest-cycle",
+      "prefix": [
+        "SC02-hitting-set",
+        "L02-3sat"
+      ],
+      "source": "hitting-set",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-graph-coloring-directed-hamiltonian-cycle",
+      "prefix": [
+        "K25-verifier-graph-coloring-3sat"
+      ],
+      "source": "graph-coloring",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-graph-coloring-undirected-hamiltonian-cycle",
+      "prefix": [
+        "K25-verifier-graph-coloring-3sat"
+      ],
+      "source": "graph-coloring",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-graph-coloring-tsp",
+      "prefix": [
+        "K25-verifier-graph-coloring-3sat"
+      ],
+      "source": "graph-coloring",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-graph-coloring-directed-hamiltonian-path",
+      "prefix": [
+        "K25-verifier-graph-coloring-3sat"
+      ],
+      "source": "graph-coloring",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-graph-coloring-undirected-hamiltonian-path",
+      "prefix": [
+        "K25-verifier-graph-coloring-3sat"
+      ],
+      "source": "graph-coloring",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-graph-coloring-st-directed-hamiltonian-path",
+      "prefix": [
+        "K25-verifier-graph-coloring-3sat"
+      ],
+      "source": "graph-coloring",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-graph-coloring-1-in-3sat",
+      "prefix": [
+        "K25-verifier-graph-coloring-3sat"
+      ],
+      "source": "graph-coloring",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-graph-coloring-longest-path",
+      "prefix": [
+        "K25-verifier-graph-coloring-3sat"
+      ],
+      "source": "graph-coloring",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-graph-coloring-longest-cycle",
+      "prefix": [
+        "K25-verifier-graph-coloring-3sat"
+      ],
+      "source": "graph-coloring",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-3-coloring-directed-hamiltonian-cycle",
+      "prefix": [
+        "K25-verifier-3-coloring-3sat"
+      ],
+      "source": "3-coloring",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-3-coloring-undirected-hamiltonian-cycle",
+      "prefix": [
+        "K25-verifier-3-coloring-3sat"
+      ],
+      "source": "3-coloring",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-3-coloring-tsp",
+      "prefix": [
+        "K25-verifier-3-coloring-3sat"
+      ],
+      "source": "3-coloring",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-3-coloring-directed-hamiltonian-path",
+      "prefix": [
+        "K25-verifier-3-coloring-3sat"
+      ],
+      "source": "3-coloring",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-3-coloring-undirected-hamiltonian-path",
+      "prefix": [
+        "K25-verifier-3-coloring-3sat"
+      ],
+      "source": "3-coloring",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-3-coloring-st-directed-hamiltonian-path",
+      "prefix": [
+        "K25-verifier-3-coloring-3sat"
+      ],
+      "source": "3-coloring",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-3-coloring-1-in-3sat",
+      "prefix": [
+        "K25-verifier-3-coloring-3sat"
+      ],
+      "source": "3-coloring",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-3-coloring-longest-path",
+      "prefix": [
+        "K25-verifier-3-coloring-3sat"
+      ],
+      "source": "3-coloring",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-3-coloring-longest-cycle",
+      "prefix": [
+        "K25-verifier-3-coloring-3sat"
+      ],
+      "source": "3-coloring",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-subset-sum-directed-hamiltonian-cycle",
+      "prefix": [
+        "K25-ilp-subset-sum",
+        "L02-3sat"
+      ],
+      "source": "subset-sum",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-subset-sum-undirected-hamiltonian-cycle",
+      "prefix": [
+        "K25-ilp-subset-sum",
+        "L02-3sat"
+      ],
+      "source": "subset-sum",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-subset-sum-tsp",
+      "prefix": [
+        "K25-ilp-subset-sum",
+        "L02-3sat"
+      ],
+      "source": "subset-sum",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-subset-sum-directed-hamiltonian-path",
+      "prefix": [
+        "K25-ilp-subset-sum",
+        "L02-3sat"
+      ],
+      "source": "subset-sum",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-subset-sum-undirected-hamiltonian-path",
+      "prefix": [
+        "K25-ilp-subset-sum",
+        "L02-3sat"
+      ],
+      "source": "subset-sum",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-subset-sum-st-directed-hamiltonian-path",
+      "prefix": [
+        "K25-ilp-subset-sum",
+        "L02-3sat"
+      ],
+      "source": "subset-sum",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-subset-sum-1-in-3sat",
+      "prefix": [
+        "K25-ilp-subset-sum",
+        "L02-3sat"
+      ],
+      "source": "subset-sum",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-subset-sum-longest-path",
+      "prefix": [
+        "K25-ilp-subset-sum",
+        "L02-3sat"
+      ],
+      "source": "subset-sum",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-subset-sum-longest-cycle",
+      "prefix": [
+        "K25-ilp-subset-sum",
+        "L02-3sat"
+      ],
+      "source": "subset-sum",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-knapsack-directed-hamiltonian-cycle",
+      "prefix": [
+        "K25-ilp-knapsack",
+        "L02-3sat"
+      ],
+      "source": "knapsack",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-knapsack-undirected-hamiltonian-cycle",
+      "prefix": [
+        "K25-ilp-knapsack",
+        "L02-3sat"
+      ],
+      "source": "knapsack",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-knapsack-tsp",
+      "prefix": [
+        "K25-ilp-knapsack",
+        "L02-3sat"
+      ],
+      "source": "knapsack",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-knapsack-directed-hamiltonian-path",
+      "prefix": [
+        "K25-ilp-knapsack",
+        "L02-3sat"
+      ],
+      "source": "knapsack",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-knapsack-undirected-hamiltonian-path",
+      "prefix": [
+        "K25-ilp-knapsack",
+        "L02-3sat"
+      ],
+      "source": "knapsack",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-knapsack-st-directed-hamiltonian-path",
+      "prefix": [
+        "K25-ilp-knapsack",
+        "L02-3sat"
+      ],
+      "source": "knapsack",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-knapsack-1-in-3sat",
+      "prefix": [
+        "K25-ilp-knapsack",
+        "L02-3sat"
+      ],
+      "source": "knapsack",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-knapsack-longest-path",
+      "prefix": [
+        "K25-ilp-knapsack",
+        "L02-3sat"
+      ],
+      "source": "knapsack",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-knapsack-longest-cycle",
+      "prefix": [
+        "K25-ilp-knapsack",
+        "L02-3sat"
+      ],
+      "source": "knapsack",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-partition-directed-hamiltonian-cycle",
+      "prefix": [
+        "K25-partition-sum",
+        "K25-ilp-subset-sum",
+        "L02-3sat"
+      ],
+      "source": "partition",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-partition-undirected-hamiltonian-cycle",
+      "prefix": [
+        "K25-partition-sum",
+        "K25-ilp-subset-sum",
+        "L02-3sat"
+      ],
+      "source": "partition",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-partition-tsp",
+      "prefix": [
+        "K25-partition-sum",
+        "K25-ilp-subset-sum",
+        "L02-3sat"
+      ],
+      "source": "partition",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-partition-directed-hamiltonian-path",
+      "prefix": [
+        "K25-partition-sum",
+        "K25-ilp-subset-sum",
+        "L02-3sat"
+      ],
+      "source": "partition",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-partition-undirected-hamiltonian-path",
+      "prefix": [
+        "K25-partition-sum",
+        "K25-ilp-subset-sum",
+        "L02-3sat"
+      ],
+      "source": "partition",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-partition-st-directed-hamiltonian-path",
+      "prefix": [
+        "K25-partition-sum",
+        "K25-ilp-subset-sum",
+        "L02-3sat"
+      ],
+      "source": "partition",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-partition-1-in-3sat",
+      "prefix": [
+        "K25-partition-sum",
+        "K25-ilp-subset-sum",
+        "L02-3sat"
+      ],
+      "source": "partition",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-partition-longest-path",
+      "prefix": [
+        "K25-partition-sum",
+        "K25-ilp-subset-sum",
+        "L02-3sat"
+      ],
+      "source": "partition",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-partition-longest-cycle",
+      "prefix": [
+        "K25-partition-sum",
+        "K25-ilp-subset-sum",
+        "L02-3sat"
+      ],
+      "source": "partition",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-max-cut-directed-hamiltonian-cycle",
+      "prefix": [
+        "K25-cut-ilp",
+        "L02-3sat"
+      ],
+      "source": "max-cut",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-max-cut-undirected-hamiltonian-cycle",
+      "prefix": [
+        "K25-cut-ilp",
+        "L02-3sat"
+      ],
+      "source": "max-cut",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-max-cut-tsp",
+      "prefix": [
+        "K25-cut-ilp",
+        "L02-3sat"
+      ],
+      "source": "max-cut",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-max-cut-directed-hamiltonian-path",
+      "prefix": [
+        "K25-cut-ilp",
+        "L02-3sat"
+      ],
+      "source": "max-cut",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-max-cut-undirected-hamiltonian-path",
+      "prefix": [
+        "K25-cut-ilp",
+        "L02-3sat"
+      ],
+      "source": "max-cut",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-max-cut-st-directed-hamiltonian-path",
+      "prefix": [
+        "K25-cut-ilp",
+        "L02-3sat"
+      ],
+      "source": "max-cut",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-max-cut-1-in-3sat",
+      "prefix": [
+        "K25-cut-ilp",
+        "L02-3sat"
+      ],
+      "source": "max-cut",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-max-cut-longest-path",
+      "prefix": [
+        "K25-cut-ilp",
+        "L02-3sat"
+      ],
+      "source": "max-cut",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-max-cut-longest-cycle",
+      "prefix": [
+        "K25-cut-ilp",
+        "L02-3sat"
+      ],
+      "source": "max-cut",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-maxsat-directed-hamiltonian-cycle",
+      "prefix": [
+        "K25-verifier-maxsat-3sat"
+      ],
+      "source": "maxsat",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-maxsat-undirected-hamiltonian-cycle",
+      "prefix": [
+        "K25-verifier-maxsat-3sat"
+      ],
+      "source": "maxsat",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-maxsat-tsp",
+      "prefix": [
+        "K25-verifier-maxsat-3sat"
+      ],
+      "source": "maxsat",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-maxsat-directed-hamiltonian-path",
+      "prefix": [
+        "K25-verifier-maxsat-3sat"
+      ],
+      "source": "maxsat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-maxsat-undirected-hamiltonian-path",
+      "prefix": [
+        "K25-verifier-maxsat-3sat"
+      ],
+      "source": "maxsat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-maxsat-st-directed-hamiltonian-path",
+      "prefix": [
+        "K25-verifier-maxsat-3sat"
+      ],
+      "source": "maxsat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-maxsat-1-in-3sat",
+      "prefix": [
+        "K25-verifier-maxsat-3sat"
+      ],
+      "source": "maxsat",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-maxsat-longest-path",
+      "prefix": [
+        "K25-verifier-maxsat-3sat"
+      ],
+      "source": "maxsat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-maxsat-longest-cycle",
+      "prefix": [
+        "K25-verifier-maxsat-3sat"
+      ],
+      "source": "maxsat",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-weighted-partial-maxsat-directed-hamiltonian-cycle",
+      "prefix": [
+        "K25-verifier-weighted-partial-maxsat-3sat"
+      ],
+      "source": "weighted-partial-maxsat",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-weighted-partial-maxsat-undirected-hamiltonian-cycle",
+      "prefix": [
+        "K25-verifier-weighted-partial-maxsat-3sat"
+      ],
+      "source": "weighted-partial-maxsat",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-weighted-partial-maxsat-tsp",
+      "prefix": [
+        "K25-verifier-weighted-partial-maxsat-3sat"
+      ],
+      "source": "weighted-partial-maxsat",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-weighted-partial-maxsat-directed-hamiltonian-path",
+      "prefix": [
+        "K25-verifier-weighted-partial-maxsat-3sat"
+      ],
+      "source": "weighted-partial-maxsat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-weighted-partial-maxsat-undirected-hamiltonian-path",
+      "prefix": [
+        "K25-verifier-weighted-partial-maxsat-3sat"
+      ],
+      "source": "weighted-partial-maxsat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-weighted-partial-maxsat-st-directed-hamiltonian-path",
+      "prefix": [
+        "K25-verifier-weighted-partial-maxsat-3sat"
+      ],
+      "source": "weighted-partial-maxsat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-weighted-partial-maxsat-1-in-3sat",
+      "prefix": [
+        "K25-verifier-weighted-partial-maxsat-3sat"
+      ],
+      "source": "weighted-partial-maxsat",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-weighted-partial-maxsat-longest-path",
+      "prefix": [
+        "K25-verifier-weighted-partial-maxsat-3sat"
+      ],
+      "source": "weighted-partial-maxsat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-weighted-partial-maxsat-longest-cycle",
+      "prefix": [
+        "K25-verifier-weighted-partial-maxsat-3sat"
+      ],
+      "source": "weighted-partial-maxsat",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-directed-hamiltonian-path-undirected-hamiltonian-cycle",
+      "prefix": [
+        "K25-verifier-directed-hamiltonian-path-3sat"
+      ],
+      "source": "directed-hamiltonian-path",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-directed-hamiltonian-path-tsp",
+      "prefix": [
+        "K25-verifier-directed-hamiltonian-path-3sat"
+      ],
+      "source": "directed-hamiltonian-path",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-directed-hamiltonian-path-1-in-3sat",
+      "prefix": [
+        "K25-verifier-directed-hamiltonian-path-3sat"
+      ],
+      "source": "directed-hamiltonian-path",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-directed-hamiltonian-path-longest-cycle",
+      "prefix": [
+        "K25-verifier-directed-hamiltonian-path-3sat"
+      ],
+      "source": "directed-hamiltonian-path",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-undirected-hamiltonian-path-directed-hamiltonian-cycle",
+      "prefix": [
+        "K25-verifier-undirected-hamiltonian-path-3sat"
+      ],
+      "source": "undirected-hamiltonian-path",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-undirected-hamiltonian-path-directed-hamiltonian-path",
+      "prefix": [
+        "K25-verifier-undirected-hamiltonian-path-3sat"
+      ],
+      "source": "undirected-hamiltonian-path",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-undirected-hamiltonian-path-st-directed-hamiltonian-path",
+      "prefix": [
+        "K25-verifier-undirected-hamiltonian-path-3sat"
+      ],
+      "source": "undirected-hamiltonian-path",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-undirected-hamiltonian-path-1-in-3sat",
+      "prefix": [
+        "K25-verifier-undirected-hamiltonian-path-3sat"
+      ],
+      "source": "undirected-hamiltonian-path",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-st-directed-hamiltonian-path-1-in-3sat",
+      "prefix": [
+        "K25-verifier-st-directed-hamiltonian-path-3sat"
+      ],
+      "source": "st-directed-hamiltonian-path",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-steiner-tree-directed-hamiltonian-cycle",
+      "prefix": [
+        "K25-verifier-steiner-tree-3sat"
+      ],
+      "source": "steiner-tree",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-steiner-tree-undirected-hamiltonian-cycle",
+      "prefix": [
+        "K25-verifier-steiner-tree-3sat"
+      ],
+      "source": "steiner-tree",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-steiner-tree-tsp",
+      "prefix": [
+        "K25-verifier-steiner-tree-3sat"
+      ],
+      "source": "steiner-tree",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-steiner-tree-directed-hamiltonian-path",
+      "prefix": [
+        "K25-verifier-steiner-tree-3sat"
+      ],
+      "source": "steiner-tree",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-steiner-tree-undirected-hamiltonian-path",
+      "prefix": [
+        "K25-verifier-steiner-tree-3sat"
+      ],
+      "source": "steiner-tree",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-steiner-tree-st-directed-hamiltonian-path",
+      "prefix": [
+        "K25-verifier-steiner-tree-3sat"
+      ],
+      "source": "steiner-tree",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-steiner-tree-1-in-3sat",
+      "prefix": [
+        "K25-verifier-steiner-tree-3sat"
+      ],
+      "source": "steiner-tree",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-steiner-tree-longest-path",
+      "prefix": [
+        "K25-verifier-steiner-tree-3sat"
+      ],
+      "source": "steiner-tree",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-steiner-tree-longest-cycle",
+      "prefix": [
+        "K25-verifier-steiner-tree-3sat"
+      ],
+      "source": "steiner-tree",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-dominating-set-directed-hamiltonian-cycle",
+      "prefix": [
+        "K25-dom-cover",
+        "SC02-set-cover",
+        "L02-3sat"
+      ],
+      "source": "dominating-set",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-dominating-set-undirected-hamiltonian-cycle",
+      "prefix": [
+        "K25-dom-cover",
+        "SC02-set-cover",
+        "L02-3sat"
+      ],
+      "source": "dominating-set",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-dominating-set-tsp",
+      "prefix": [
+        "K25-dom-cover",
+        "SC02-set-cover",
+        "L02-3sat"
+      ],
+      "source": "dominating-set",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-dominating-set-directed-hamiltonian-path",
+      "prefix": [
+        "K25-dom-cover",
+        "SC02-set-cover",
+        "L02-3sat"
+      ],
+      "source": "dominating-set",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-dominating-set-undirected-hamiltonian-path",
+      "prefix": [
+        "K25-dom-cover",
+        "SC02-set-cover",
+        "L02-3sat"
+      ],
+      "source": "dominating-set",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-dominating-set-st-directed-hamiltonian-path",
+      "prefix": [
+        "K25-dom-cover",
+        "SC02-set-cover",
+        "L02-3sat"
+      ],
+      "source": "dominating-set",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-dominating-set-1-in-3sat",
+      "prefix": [
+        "K25-dom-cover",
+        "SC02-set-cover",
+        "L02-3sat"
+      ],
+      "source": "dominating-set",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-dominating-set-longest-path",
+      "prefix": [
+        "K25-dom-cover",
+        "SC02-set-cover",
+        "L02-3sat"
+      ],
+      "source": "dominating-set",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-dominating-set-longest-cycle",
+      "prefix": [
+        "K25-dom-cover",
+        "SC02-set-cover",
+        "L02-3sat"
+      ],
+      "source": "dominating-set",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-set-packing-directed-hamiltonian-cycle",
+      "prefix": [
+        "SM01",
+        "V02-independent-set-3sat"
+      ],
+      "source": "set-packing",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-set-packing-undirected-hamiltonian-cycle",
+      "prefix": [
+        "SM01",
+        "V02-independent-set-3sat"
+      ],
+      "source": "set-packing",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-set-packing-tsp",
+      "prefix": [
+        "SM01",
+        "V02-independent-set-3sat"
+      ],
+      "source": "set-packing",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-set-packing-directed-hamiltonian-path",
+      "prefix": [
+        "SM01",
+        "V02-independent-set-3sat"
+      ],
+      "source": "set-packing",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-set-packing-undirected-hamiltonian-path",
+      "prefix": [
+        "SM01",
+        "V02-independent-set-3sat"
+      ],
+      "source": "set-packing",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-set-packing-st-directed-hamiltonian-path",
+      "prefix": [
+        "SM01",
+        "V02-independent-set-3sat"
+      ],
+      "source": "set-packing",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-set-packing-1-in-3sat",
+      "prefix": [
+        "SM01",
+        "V02-independent-set-3sat"
+      ],
+      "source": "set-packing",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-set-packing-longest-path",
+      "prefix": [
+        "SM01",
+        "V02-independent-set-3sat"
+      ],
+      "source": "set-packing",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-set-packing-longest-cycle",
+      "prefix": [
+        "SM01",
+        "V02-independent-set-3sat"
+      ],
+      "source": "set-packing",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-x3c-directed-hamiltonian-cycle",
+      "prefix": [
+        "SM04-3sat-auto"
+      ],
+      "source": "x3c",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-x3c-undirected-hamiltonian-cycle",
+      "prefix": [
+        "SM04-3sat-auto"
+      ],
+      "source": "x3c",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-x3c-tsp",
+      "prefix": [
+        "SM04-3sat-auto"
+      ],
+      "source": "x3c",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-x3c-directed-hamiltonian-path",
+      "prefix": [
+        "SM04-3sat-auto"
+      ],
+      "source": "x3c",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-x3c-undirected-hamiltonian-path",
+      "prefix": [
+        "SM04-3sat-auto"
+      ],
+      "source": "x3c",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-x3c-st-directed-hamiltonian-path",
+      "prefix": [
+        "SM04-3sat-auto"
+      ],
+      "source": "x3c",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-x3c-1-in-3sat",
+      "prefix": [
+        "SM04-3sat-auto"
+      ],
+      "source": "x3c",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-x3c-longest-path",
+      "prefix": [
+        "SM04-3sat-auto"
+      ],
+      "source": "x3c",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-x3c-longest-cycle",
+      "prefix": [
+        "SM04-3sat-auto"
+      ],
+      "source": "x3c",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-3-dimensional-matching-directed-hamiltonian-cycle",
+      "prefix": [
+        "SM09-3-dimensional-matching",
+        "L02-3sat"
+      ],
+      "source": "3-dimensional-matching",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-3-dimensional-matching-undirected-hamiltonian-cycle",
+      "prefix": [
+        "SM09-3-dimensional-matching",
+        "L02-3sat"
+      ],
+      "source": "3-dimensional-matching",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-3-dimensional-matching-tsp",
+      "prefix": [
+        "SM09-3-dimensional-matching",
+        "L02-3sat"
+      ],
+      "source": "3-dimensional-matching",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-3-dimensional-matching-directed-hamiltonian-path",
+      "prefix": [
+        "SM09-3-dimensional-matching",
+        "L02-3sat"
+      ],
+      "source": "3-dimensional-matching",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-3-dimensional-matching-undirected-hamiltonian-path",
+      "prefix": [
+        "SM09-3-dimensional-matching",
+        "L02-3sat"
+      ],
+      "source": "3-dimensional-matching",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-3-dimensional-matching-st-directed-hamiltonian-path",
+      "prefix": [
+        "SM09-3-dimensional-matching",
+        "L02-3sat"
+      ],
+      "source": "3-dimensional-matching",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-3-dimensional-matching-1-in-3sat",
+      "prefix": [
+        "SM09-3-dimensional-matching",
+        "L02-3sat"
+      ],
+      "source": "3-dimensional-matching",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-3-dimensional-matching-longest-path",
+      "prefix": [
+        "SM09-3-dimensional-matching",
+        "L02-3sat"
+      ],
+      "source": "3-dimensional-matching",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-3-dimensional-matching-longest-cycle",
+      "prefix": [
+        "SM09-3-dimensional-matching",
+        "L02-3sat"
+      ],
+      "source": "3-dimensional-matching",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-perfect-3-dimensional-matching-directed-hamiltonian-cycle",
+      "prefix": [
+        "SM05",
+        "SM04-3sat-auto"
+      ],
+      "source": "perfect-3-dimensional-matching",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-perfect-3-dimensional-matching-undirected-hamiltonian-cycle",
+      "prefix": [
+        "SM05",
+        "SM04-3sat-auto"
+      ],
+      "source": "perfect-3-dimensional-matching",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-perfect-3-dimensional-matching-tsp",
+      "prefix": [
+        "SM05",
+        "SM04-3sat-auto"
+      ],
+      "source": "perfect-3-dimensional-matching",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-perfect-3-dimensional-matching-directed-hamiltonian-path",
+      "prefix": [
+        "SM05",
+        "SM04-3sat-auto"
+      ],
+      "source": "perfect-3-dimensional-matching",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-perfect-3-dimensional-matching-undirected-hamiltonian-path",
+      "prefix": [
+        "SM05",
+        "SM04-3sat-auto"
+      ],
+      "source": "perfect-3-dimensional-matching",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-perfect-3-dimensional-matching-st-directed-hamiltonian-path",
+      "prefix": [
+        "SM05",
+        "SM04-3sat-auto"
+      ],
+      "source": "perfect-3-dimensional-matching",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-perfect-3-dimensional-matching-1-in-3sat",
+      "prefix": [
+        "SM05",
+        "SM04-3sat-auto"
+      ],
+      "source": "perfect-3-dimensional-matching",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-perfect-3-dimensional-matching-longest-path",
+      "prefix": [
+        "SM05",
+        "SM04-3sat-auto"
+      ],
+      "source": "perfect-3-dimensional-matching",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-perfect-3-dimensional-matching-longest-cycle",
+      "prefix": [
+        "SM05",
+        "SM04-3sat-auto"
+      ],
+      "source": "perfect-3-dimensional-matching",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-positive-1-in-3sat-directed-hamiltonian-cycle",
+      "prefix": [
+        "B01-positive-1-in-3sat-3sat"
+      ],
+      "source": "positive-1-in-3sat",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-positive-1-in-3sat-undirected-hamiltonian-cycle",
+      "prefix": [
+        "B01-positive-1-in-3sat-3sat"
+      ],
+      "source": "positive-1-in-3sat",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-positive-1-in-3sat-tsp",
+      "prefix": [
+        "B01-positive-1-in-3sat-3sat"
+      ],
+      "source": "positive-1-in-3sat",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-positive-1-in-3sat-directed-hamiltonian-path",
+      "prefix": [
+        "B01-positive-1-in-3sat-3sat"
+      ],
+      "source": "positive-1-in-3sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-positive-1-in-3sat-undirected-hamiltonian-path",
+      "prefix": [
+        "B01-positive-1-in-3sat-3sat"
+      ],
+      "source": "positive-1-in-3sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-positive-1-in-3sat-st-directed-hamiltonian-path",
+      "prefix": [
+        "B01-positive-1-in-3sat-3sat"
+      ],
+      "source": "positive-1-in-3sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-positive-1-in-3sat-longest-path",
+      "prefix": [
+        "B01-positive-1-in-3sat-3sat"
+      ],
+      "source": "positive-1-in-3sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-positive-1-in-3sat-longest-cycle",
+      "prefix": [
+        "B01-positive-1-in-3sat-3sat"
+      ],
+      "source": "positive-1-in-3sat",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-1-in-3sat-directed-hamiltonian-cycle",
+      "prefix": [
+        "B01-1-in-3sat-3sat"
+      ],
+      "source": "1-in-3sat",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-1-in-3sat-undirected-hamiltonian-cycle",
+      "prefix": [
+        "B01-1-in-3sat-3sat"
+      ],
+      "source": "1-in-3sat",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-1-in-3sat-tsp",
+      "prefix": [
+        "B01-1-in-3sat-3sat"
+      ],
+      "source": "1-in-3sat",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-1-in-3sat-directed-hamiltonian-path",
+      "prefix": [
+        "B01-1-in-3sat-3sat"
+      ],
+      "source": "1-in-3sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-1-in-3sat-undirected-hamiltonian-path",
+      "prefix": [
+        "B01-1-in-3sat-3sat"
+      ],
+      "source": "1-in-3sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-1-in-3sat-st-directed-hamiltonian-path",
+      "prefix": [
+        "B01-1-in-3sat-3sat"
+      ],
+      "source": "1-in-3sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-1-in-3sat-longest-path",
+      "prefix": [
+        "B01-1-in-3sat-3sat"
+      ],
+      "source": "1-in-3sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-1-in-3sat-longest-cycle",
+      "prefix": [
+        "B01-1-in-3sat-3sat"
+      ],
+      "source": "1-in-3sat",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-nae-3sat-directed-hamiltonian-cycle",
+      "prefix": [
+        "B01-nae-3sat-3sat"
+      ],
+      "source": "nae-3sat",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-nae-3sat-undirected-hamiltonian-cycle",
+      "prefix": [
+        "B01-nae-3sat-3sat"
+      ],
+      "source": "nae-3sat",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-nae-3sat-tsp",
+      "prefix": [
+        "B01-nae-3sat-3sat"
+      ],
+      "source": "nae-3sat",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-nae-3sat-directed-hamiltonian-path",
+      "prefix": [
+        "B01-nae-3sat-3sat"
+      ],
+      "source": "nae-3sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-nae-3sat-undirected-hamiltonian-path",
+      "prefix": [
+        "B01-nae-3sat-3sat"
+      ],
+      "source": "nae-3sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-nae-3sat-st-directed-hamiltonian-path",
+      "prefix": [
+        "B01-nae-3sat-3sat"
+      ],
+      "source": "nae-3sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-nae-3sat-1-in-3sat",
+      "prefix": [
+        "B01-nae-3sat-3sat"
+      ],
+      "source": "nae-3sat",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-nae-3sat-longest-path",
+      "prefix": [
+        "B01-nae-3sat-3sat"
+      ],
+      "source": "nae-3sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-nae-3sat-longest-cycle",
+      "prefix": [
+        "B01-nae-3sat-3sat"
+      ],
+      "source": "nae-3sat",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-positive-nae-3sat-directed-hamiltonian-cycle",
+      "prefix": [
+        "B01-positive-nae-3sat-3sat"
+      ],
+      "source": "positive-nae-3sat",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-positive-nae-3sat-undirected-hamiltonian-cycle",
+      "prefix": [
+        "B01-positive-nae-3sat-3sat"
+      ],
+      "source": "positive-nae-3sat",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-positive-nae-3sat-tsp",
+      "prefix": [
+        "B01-positive-nae-3sat-3sat"
+      ],
+      "source": "positive-nae-3sat",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-positive-nae-3sat-directed-hamiltonian-path",
+      "prefix": [
+        "B01-positive-nae-3sat-3sat"
+      ],
+      "source": "positive-nae-3sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-positive-nae-3sat-undirected-hamiltonian-path",
+      "prefix": [
+        "B01-positive-nae-3sat-3sat"
+      ],
+      "source": "positive-nae-3sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-positive-nae-3sat-st-directed-hamiltonian-path",
+      "prefix": [
+        "B01-positive-nae-3sat-3sat"
+      ],
+      "source": "positive-nae-3sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-positive-nae-3sat-1-in-3sat",
+      "prefix": [
+        "B01-positive-nae-3sat-3sat"
+      ],
+      "source": "positive-nae-3sat",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-positive-nae-3sat-longest-path",
+      "prefix": [
+        "B01-positive-nae-3sat-3sat"
+      ],
+      "source": "positive-nae-3sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-positive-nae-3sat-longest-cycle",
+      "prefix": [
+        "B01-positive-nae-3sat-3sat"
+      ],
+      "source": "positive-nae-3sat",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-circuit-sat-directed-hamiltonian-cycle",
+      "prefix": [
+        "B07-3sat"
+      ],
+      "source": "circuit-sat",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-circuit-sat-undirected-hamiltonian-cycle",
+      "prefix": [
+        "B07-3sat"
+      ],
+      "source": "circuit-sat",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-circuit-sat-tsp",
+      "prefix": [
+        "B07-3sat"
+      ],
+      "source": "circuit-sat",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-circuit-sat-directed-hamiltonian-path",
+      "prefix": [
+        "B07-3sat"
+      ],
+      "source": "circuit-sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-circuit-sat-undirected-hamiltonian-path",
+      "prefix": [
+        "B07-3sat"
+      ],
+      "source": "circuit-sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-circuit-sat-st-directed-hamiltonian-path",
+      "prefix": [
+        "B07-3sat"
+      ],
+      "source": "circuit-sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-circuit-sat-1-in-3sat",
+      "prefix": [
+        "B07-3sat"
+      ],
+      "source": "circuit-sat",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-circuit-sat-longest-path",
+      "prefix": [
+        "B07-3sat"
+      ],
+      "source": "circuit-sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-circuit-sat-longest-cycle",
+      "prefix": [
+        "B07-3sat"
+      ],
+      "source": "circuit-sat",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-pseudo-boolean-sat-directed-hamiltonian-cycle",
+      "prefix": [
+        "C02",
+        "L02-3sat"
+      ],
+      "source": "pseudo-boolean-sat",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-pseudo-boolean-sat-undirected-hamiltonian-cycle",
+      "prefix": [
+        "C02",
+        "L02-3sat"
+      ],
+      "source": "pseudo-boolean-sat",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-pseudo-boolean-sat-tsp",
+      "prefix": [
+        "C02",
+        "L02-3sat"
+      ],
+      "source": "pseudo-boolean-sat",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-pseudo-boolean-sat-directed-hamiltonian-path",
+      "prefix": [
+        "C02",
+        "L02-3sat"
+      ],
+      "source": "pseudo-boolean-sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-pseudo-boolean-sat-undirected-hamiltonian-path",
+      "prefix": [
+        "C02",
+        "L02-3sat"
+      ],
+      "source": "pseudo-boolean-sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-pseudo-boolean-sat-st-directed-hamiltonian-path",
+      "prefix": [
+        "C02",
+        "L02-3sat"
+      ],
+      "source": "pseudo-boolean-sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-pseudo-boolean-sat-1-in-3sat",
+      "prefix": [
+        "C02",
+        "L02-3sat"
+      ],
+      "source": "pseudo-boolean-sat",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-pseudo-boolean-sat-longest-path",
+      "prefix": [
+        "C02",
+        "L02-3sat"
+      ],
+      "source": "pseudo-boolean-sat",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-pseudo-boolean-sat-longest-cycle",
+      "prefix": [
+        "C02",
+        "L02-3sat"
+      ],
+      "source": "pseudo-boolean-sat",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-qubo-threshold-directed-hamiltonian-cycle",
+      "prefix": [
+        "C05",
+        "L02-3sat"
+      ],
+      "source": "qubo-threshold",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-qubo-threshold-undirected-hamiltonian-cycle",
+      "prefix": [
+        "C05",
+        "L02-3sat"
+      ],
+      "source": "qubo-threshold",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-qubo-threshold-tsp",
+      "prefix": [
+        "C05",
+        "L02-3sat"
+      ],
+      "source": "qubo-threshold",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-qubo-threshold-directed-hamiltonian-path",
+      "prefix": [
+        "C05",
+        "L02-3sat"
+      ],
+      "source": "qubo-threshold",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-qubo-threshold-undirected-hamiltonian-path",
+      "prefix": [
+        "C05",
+        "L02-3sat"
+      ],
+      "source": "qubo-threshold",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-qubo-threshold-st-directed-hamiltonian-path",
+      "prefix": [
+        "C05",
+        "L02-3sat"
+      ],
+      "source": "qubo-threshold",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-qubo-threshold-1-in-3sat",
+      "prefix": [
+        "C05",
+        "L02-3sat"
+      ],
+      "source": "qubo-threshold",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-qubo-threshold-longest-path",
+      "prefix": [
+        "C05",
+        "L02-3sat"
+      ],
+      "source": "qubo-threshold",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-qubo-threshold-longest-cycle",
+      "prefix": [
+        "C05",
+        "L02-3sat"
+      ],
+      "source": "qubo-threshold",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-finite-csp-directed-hamiltonian-cycle",
+      "prefix": [
+        "C09-finite-csp-3sat"
+      ],
+      "source": "finite-csp",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-finite-csp-undirected-hamiltonian-cycle",
+      "prefix": [
+        "C09-finite-csp-3sat"
+      ],
+      "source": "finite-csp",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-finite-csp-tsp",
+      "prefix": [
+        "C09-finite-csp-3sat"
+      ],
+      "source": "finite-csp",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-finite-csp-directed-hamiltonian-path",
+      "prefix": [
+        "C09-finite-csp-3sat"
+      ],
+      "source": "finite-csp",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-finite-csp-undirected-hamiltonian-path",
+      "prefix": [
+        "C09-finite-csp-3sat"
+      ],
+      "source": "finite-csp",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-finite-csp-st-directed-hamiltonian-path",
+      "prefix": [
+        "C09-finite-csp-3sat"
+      ],
+      "source": "finite-csp",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-finite-csp-1-in-3sat",
+      "prefix": [
+        "C09-finite-csp-3sat"
+      ],
+      "source": "finite-csp",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-finite-csp-longest-path",
+      "prefix": [
+        "C09-finite-csp-3sat"
+      ],
+      "source": "finite-csp",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-finite-csp-longest-cycle",
+      "prefix": [
+        "C09-finite-csp-3sat"
+      ],
+      "source": "finite-csp",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-binary-csp-directed-hamiltonian-cycle",
+      "prefix": [
+        "C09-binary-csp-3sat"
+      ],
+      "source": "binary-csp",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-binary-csp-undirected-hamiltonian-cycle",
+      "prefix": [
+        "C09-binary-csp-3sat"
+      ],
+      "source": "binary-csp",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-binary-csp-tsp",
+      "prefix": [
+        "C09-binary-csp-3sat"
+      ],
+      "source": "binary-csp",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-binary-csp-directed-hamiltonian-path",
+      "prefix": [
+        "C09-binary-csp-3sat"
+      ],
+      "source": "binary-csp",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-binary-csp-undirected-hamiltonian-path",
+      "prefix": [
+        "C09-binary-csp-3sat"
+      ],
+      "source": "binary-csp",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-binary-csp-st-directed-hamiltonian-path",
+      "prefix": [
+        "C09-binary-csp-3sat"
+      ],
+      "source": "binary-csp",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-binary-csp-1-in-3sat",
+      "prefix": [
+        "C09-binary-csp-3sat"
+      ],
+      "source": "binary-csp",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-binary-csp-longest-path",
+      "prefix": [
+        "C09-binary-csp-3sat"
+      ],
+      "source": "binary-csp",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-binary-csp-longest-cycle",
+      "prefix": [
+        "C09-binary-csp-3sat"
+      ],
+      "source": "binary-csp",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-list-3-coloring-directed-hamiltonian-cycle",
+      "prefix": [
+        "GM04-list-3-coloring",
+        "C09-binary-csp-3sat"
+      ],
+      "source": "list-3-coloring",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-list-3-coloring-undirected-hamiltonian-cycle",
+      "prefix": [
+        "GM04-list-3-coloring",
+        "C09-binary-csp-3sat"
+      ],
+      "source": "list-3-coloring",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-list-3-coloring-tsp",
+      "prefix": [
+        "GM04-list-3-coloring",
+        "C09-binary-csp-3sat"
+      ],
+      "source": "list-3-coloring",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-list-3-coloring-directed-hamiltonian-path",
+      "prefix": [
+        "GM04-list-3-coloring",
+        "C09-binary-csp-3sat"
+      ],
+      "source": "list-3-coloring",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-list-3-coloring-undirected-hamiltonian-path",
+      "prefix": [
+        "GM04-list-3-coloring",
+        "C09-binary-csp-3sat"
+      ],
+      "source": "list-3-coloring",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-list-3-coloring-st-directed-hamiltonian-path",
+      "prefix": [
+        "GM04-list-3-coloring",
+        "C09-binary-csp-3sat"
+      ],
+      "source": "list-3-coloring",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-list-3-coloring-1-in-3sat",
+      "prefix": [
+        "GM04-list-3-coloring",
+        "C09-binary-csp-3sat"
+      ],
+      "source": "list-3-coloring",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-list-3-coloring-longest-path",
+      "prefix": [
+        "GM04-list-3-coloring",
+        "C09-binary-csp-3sat"
+      ],
+      "source": "list-3-coloring",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-list-3-coloring-longest-cycle",
+      "prefix": [
+        "GM04-list-3-coloring",
+        "C09-binary-csp-3sat"
+      ],
+      "source": "list-3-coloring",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-precoloring-extension-3-directed-hamiltonian-cycle",
+      "prefix": [
+        "GM04-precoloring-extension-3",
+        "C09-binary-csp-3sat"
+      ],
+      "source": "precoloring-extension-3",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-precoloring-extension-3-undirected-hamiltonian-cycle",
+      "prefix": [
+        "GM04-precoloring-extension-3",
+        "C09-binary-csp-3sat"
+      ],
+      "source": "precoloring-extension-3",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-precoloring-extension-3-tsp",
+      "prefix": [
+        "GM04-precoloring-extension-3",
+        "C09-binary-csp-3sat"
+      ],
+      "source": "precoloring-extension-3",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-precoloring-extension-3-directed-hamiltonian-path",
+      "prefix": [
+        "GM04-precoloring-extension-3",
+        "C09-binary-csp-3sat"
+      ],
+      "source": "precoloring-extension-3",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-precoloring-extension-3-undirected-hamiltonian-path",
+      "prefix": [
+        "GM04-precoloring-extension-3",
+        "C09-binary-csp-3sat"
+      ],
+      "source": "precoloring-extension-3",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-precoloring-extension-3-st-directed-hamiltonian-path",
+      "prefix": [
+        "GM04-precoloring-extension-3",
+        "C09-binary-csp-3sat"
+      ],
+      "source": "precoloring-extension-3",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-precoloring-extension-3-1-in-3sat",
+      "prefix": [
+        "GM04-precoloring-extension-3",
+        "C09-binary-csp-3sat"
+      ],
+      "source": "precoloring-extension-3",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-precoloring-extension-3-longest-path",
+      "prefix": [
+        "GM04-precoloring-extension-3",
+        "C09-binary-csp-3sat"
+      ],
+      "source": "precoloring-extension-3",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-precoloring-extension-3-longest-cycle",
+      "prefix": [
+        "GM04-precoloring-extension-3",
+        "C09-binary-csp-3sat"
+      ],
+      "source": "precoloring-extension-3",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-graph-homomorphism-directed-hamiltonian-cycle",
+      "prefix": [
+        "GM07-graph-homomorphism-3sat-binary-forbidden"
+      ],
+      "source": "graph-homomorphism",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-graph-homomorphism-undirected-hamiltonian-cycle",
+      "prefix": [
+        "GM07-graph-homomorphism-3sat-binary-forbidden"
+      ],
+      "source": "graph-homomorphism",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-graph-homomorphism-tsp",
+      "prefix": [
+        "GM07-graph-homomorphism-3sat-binary-forbidden"
+      ],
+      "source": "graph-homomorphism",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-graph-homomorphism-directed-hamiltonian-path",
+      "prefix": [
+        "GM07-graph-homomorphism-3sat-binary-forbidden"
+      ],
+      "source": "graph-homomorphism",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-graph-homomorphism-undirected-hamiltonian-path",
+      "prefix": [
+        "GM07-graph-homomorphism-3sat-binary-forbidden"
+      ],
+      "source": "graph-homomorphism",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-graph-homomorphism-st-directed-hamiltonian-path",
+      "prefix": [
+        "GM07-graph-homomorphism-3sat-binary-forbidden"
+      ],
+      "source": "graph-homomorphism",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-graph-homomorphism-1-in-3sat",
+      "prefix": [
+        "GM07-graph-homomorphism-3sat-binary-forbidden"
+      ],
+      "source": "graph-homomorphism",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-graph-homomorphism-longest-path",
+      "prefix": [
+        "GM07-graph-homomorphism-3sat-binary-forbidden"
+      ],
+      "source": "graph-homomorphism",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-graph-homomorphism-longest-cycle",
+      "prefix": [
+        "GM07-graph-homomorphism-3sat-binary-forbidden"
+      ],
+      "source": "graph-homomorphism",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-subgraph-isomorphism-directed-hamiltonian-cycle",
+      "prefix": [
+        "GM07-subgraph-isomorphism-3sat-binary-forbidden"
+      ],
+      "source": "subgraph-isomorphism",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-subgraph-isomorphism-undirected-hamiltonian-cycle",
+      "prefix": [
+        "GM07-subgraph-isomorphism-3sat-binary-forbidden"
+      ],
+      "source": "subgraph-isomorphism",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-subgraph-isomorphism-tsp",
+      "prefix": [
+        "GM07-subgraph-isomorphism-3sat-binary-forbidden"
+      ],
+      "source": "subgraph-isomorphism",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-subgraph-isomorphism-directed-hamiltonian-path",
+      "prefix": [
+        "GM07-subgraph-isomorphism-3sat-binary-forbidden"
+      ],
+      "source": "subgraph-isomorphism",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-subgraph-isomorphism-undirected-hamiltonian-path",
+      "prefix": [
+        "GM07-subgraph-isomorphism-3sat-binary-forbidden"
+      ],
+      "source": "subgraph-isomorphism",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-subgraph-isomorphism-st-directed-hamiltonian-path",
+      "prefix": [
+        "GM07-subgraph-isomorphism-3sat-binary-forbidden"
+      ],
+      "source": "subgraph-isomorphism",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-subgraph-isomorphism-1-in-3sat",
+      "prefix": [
+        "GM07-subgraph-isomorphism-3sat-binary-forbidden"
+      ],
+      "source": "subgraph-isomorphism",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-subgraph-isomorphism-longest-path",
+      "prefix": [
+        "GM07-subgraph-isomorphism-3sat-binary-forbidden"
+      ],
+      "source": "subgraph-isomorphism",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-subgraph-isomorphism-longest-cycle",
+      "prefix": [
+        "GM07-subgraph-isomorphism-3sat-binary-forbidden"
+      ],
+      "source": "subgraph-isomorphism",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-induced-subgraph-isomorphism-directed-hamiltonian-cycle",
+      "prefix": [
+        "GM07-induced-subgraph-isomorphism-3sat-binary-forbidden"
+      ],
+      "source": "induced-subgraph-isomorphism",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-induced-subgraph-isomorphism-undirected-hamiltonian-cycle",
+      "prefix": [
+        "GM07-induced-subgraph-isomorphism-3sat-binary-forbidden"
+      ],
+      "source": "induced-subgraph-isomorphism",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-induced-subgraph-isomorphism-tsp",
+      "prefix": [
+        "GM07-induced-subgraph-isomorphism-3sat-binary-forbidden"
+      ],
+      "source": "induced-subgraph-isomorphism",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-induced-subgraph-isomorphism-directed-hamiltonian-path",
+      "prefix": [
+        "GM07-induced-subgraph-isomorphism-3sat-binary-forbidden"
+      ],
+      "source": "induced-subgraph-isomorphism",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-induced-subgraph-isomorphism-undirected-hamiltonian-path",
+      "prefix": [
+        "GM07-induced-subgraph-isomorphism-3sat-binary-forbidden"
+      ],
+      "source": "induced-subgraph-isomorphism",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-induced-subgraph-isomorphism-st-directed-hamiltonian-path",
+      "prefix": [
+        "GM07-induced-subgraph-isomorphism-3sat-binary-forbidden"
+      ],
+      "source": "induced-subgraph-isomorphism",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-induced-subgraph-isomorphism-1-in-3sat",
+      "prefix": [
+        "GM07-induced-subgraph-isomorphism-3sat-binary-forbidden"
+      ],
+      "source": "induced-subgraph-isomorphism",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-induced-subgraph-isomorphism-longest-path",
+      "prefix": [
+        "GM07-induced-subgraph-isomorphism-3sat-binary-forbidden"
+      ],
+      "source": "induced-subgraph-isomorphism",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-induced-subgraph-isomorphism-longest-cycle",
+      "prefix": [
+        "GM07-induced-subgraph-isomorphism-3sat-binary-forbidden"
+      ],
+      "source": "induced-subgraph-isomorphism",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-feedback-vertex-set-directed-hamiltonian-cycle",
+      "prefix": [
+        "GD03-feedback-vertex-set-3sat-cycles-auto"
+      ],
+      "source": "feedback-vertex-set",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-feedback-vertex-set-undirected-hamiltonian-cycle",
+      "prefix": [
+        "GD03-feedback-vertex-set-3sat-cycles-auto"
+      ],
+      "source": "feedback-vertex-set",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-feedback-vertex-set-tsp",
+      "prefix": [
+        "GD03-feedback-vertex-set-3sat-cycles-auto"
+      ],
+      "source": "feedback-vertex-set",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-feedback-vertex-set-directed-hamiltonian-path",
+      "prefix": [
+        "GD03-feedback-vertex-set-3sat-cycles-auto"
+      ],
+      "source": "feedback-vertex-set",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-feedback-vertex-set-undirected-hamiltonian-path",
+      "prefix": [
+        "GD03-feedback-vertex-set-3sat-cycles-auto"
+      ],
+      "source": "feedback-vertex-set",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-feedback-vertex-set-st-directed-hamiltonian-path",
+      "prefix": [
+        "GD03-feedback-vertex-set-3sat-cycles-auto"
+      ],
+      "source": "feedback-vertex-set",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-feedback-vertex-set-1-in-3sat",
+      "prefix": [
+        "GD03-feedback-vertex-set-3sat-cycles-auto"
+      ],
+      "source": "feedback-vertex-set",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-feedback-vertex-set-longest-path",
+      "prefix": [
+        "GD03-feedback-vertex-set-3sat-cycles-auto"
+      ],
+      "source": "feedback-vertex-set",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-feedback-vertex-set-longest-cycle",
+      "prefix": [
+        "GD03-feedback-vertex-set-3sat-cycles-auto"
+      ],
+      "source": "feedback-vertex-set",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-directed-feedback-vertex-set-directed-hamiltonian-cycle",
+      "prefix": [
+        "GD03-directed-feedback-vertex-set-3sat-cycles-auto"
+      ],
+      "source": "directed-feedback-vertex-set",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-directed-feedback-vertex-set-undirected-hamiltonian-cycle",
+      "prefix": [
+        "GD03-directed-feedback-vertex-set-3sat-cycles-auto"
+      ],
+      "source": "directed-feedback-vertex-set",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-directed-feedback-vertex-set-tsp",
+      "prefix": [
+        "GD03-directed-feedback-vertex-set-3sat-cycles-auto"
+      ],
+      "source": "directed-feedback-vertex-set",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-directed-feedback-vertex-set-directed-hamiltonian-path",
+      "prefix": [
+        "GD03-directed-feedback-vertex-set-3sat-cycles-auto"
+      ],
+      "source": "directed-feedback-vertex-set",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-directed-feedback-vertex-set-undirected-hamiltonian-path",
+      "prefix": [
+        "GD03-directed-feedback-vertex-set-3sat-cycles-auto"
+      ],
+      "source": "directed-feedback-vertex-set",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-directed-feedback-vertex-set-st-directed-hamiltonian-path",
+      "prefix": [
+        "GD03-directed-feedback-vertex-set-3sat-cycles-auto"
+      ],
+      "source": "directed-feedback-vertex-set",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-directed-feedback-vertex-set-1-in-3sat",
+      "prefix": [
+        "GD03-directed-feedback-vertex-set-3sat-cycles-auto"
+      ],
+      "source": "directed-feedback-vertex-set",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-directed-feedback-vertex-set-longest-path",
+      "prefix": [
+        "GD03-directed-feedback-vertex-set-3sat-cycles-auto"
+      ],
+      "source": "directed-feedback-vertex-set",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-directed-feedback-vertex-set-longest-cycle",
+      "prefix": [
+        "GD03-directed-feedback-vertex-set-3sat-cycles-auto"
+      ],
+      "source": "directed-feedback-vertex-set",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-directed-feedback-arc-set-directed-hamiltonian-cycle",
+      "prefix": [
+        "GD03-directed-feedback-arc-set-3sat-cycles-auto"
+      ],
+      "source": "directed-feedback-arc-set",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-directed-feedback-arc-set-undirected-hamiltonian-cycle",
+      "prefix": [
+        "GD03-directed-feedback-arc-set-3sat-cycles-auto"
+      ],
+      "source": "directed-feedback-arc-set",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-directed-feedback-arc-set-tsp",
+      "prefix": [
+        "GD03-directed-feedback-arc-set-3sat-cycles-auto"
+      ],
+      "source": "directed-feedback-arc-set",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-directed-feedback-arc-set-directed-hamiltonian-path",
+      "prefix": [
+        "GD03-directed-feedback-arc-set-3sat-cycles-auto"
+      ],
+      "source": "directed-feedback-arc-set",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-directed-feedback-arc-set-undirected-hamiltonian-path",
+      "prefix": [
+        "GD03-directed-feedback-arc-set-3sat-cycles-auto"
+      ],
+      "source": "directed-feedback-arc-set",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-directed-feedback-arc-set-st-directed-hamiltonian-path",
+      "prefix": [
+        "GD03-directed-feedback-arc-set-3sat-cycles-auto"
+      ],
+      "source": "directed-feedback-arc-set",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-directed-feedback-arc-set-1-in-3sat",
+      "prefix": [
+        "GD03-directed-feedback-arc-set-3sat-cycles-auto"
+      ],
+      "source": "directed-feedback-arc-set",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-directed-feedback-arc-set-longest-path",
+      "prefix": [
+        "GD03-directed-feedback-arc-set-3sat-cycles-auto"
+      ],
+      "source": "directed-feedback-arc-set",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-directed-feedback-arc-set-longest-cycle",
+      "prefix": [
+        "GD03-directed-feedback-arc-set-3sat-cycles-auto"
+      ],
+      "source": "directed-feedback-arc-set",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-odd-cycle-transversal-directed-hamiltonian-cycle",
+      "prefix": [
+        "GD03-odd-cycle-transversal-3sat-cycles-auto"
+      ],
+      "source": "odd-cycle-transversal",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-odd-cycle-transversal-undirected-hamiltonian-cycle",
+      "prefix": [
+        "GD03-odd-cycle-transversal-3sat-cycles-auto"
+      ],
+      "source": "odd-cycle-transversal",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-odd-cycle-transversal-tsp",
+      "prefix": [
+        "GD03-odd-cycle-transversal-3sat-cycles-auto"
+      ],
+      "source": "odd-cycle-transversal",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-odd-cycle-transversal-directed-hamiltonian-path",
+      "prefix": [
+        "GD03-odd-cycle-transversal-3sat-cycles-auto"
+      ],
+      "source": "odd-cycle-transversal",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-odd-cycle-transversal-undirected-hamiltonian-path",
+      "prefix": [
+        "GD03-odd-cycle-transversal-3sat-cycles-auto"
+      ],
+      "source": "odd-cycle-transversal",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-odd-cycle-transversal-st-directed-hamiltonian-path",
+      "prefix": [
+        "GD03-odd-cycle-transversal-3sat-cycles-auto"
+      ],
+      "source": "odd-cycle-transversal",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-odd-cycle-transversal-1-in-3sat",
+      "prefix": [
+        "GD03-odd-cycle-transversal-3sat-cycles-auto"
+      ],
+      "source": "odd-cycle-transversal",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-odd-cycle-transversal-longest-path",
+      "prefix": [
+        "GD03-odd-cycle-transversal-3sat-cycles-auto"
+      ],
+      "source": "odd-cycle-transversal",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-odd-cycle-transversal-longest-cycle",
+      "prefix": [
+        "GD03-odd-cycle-transversal-3sat-cycles-auto"
+      ],
+      "source": "odd-cycle-transversal",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-vertex-clique-partition-directed-hamiltonian-cycle",
+      "prefix": [
+        "CP04-3sat-binary"
+      ],
+      "source": "vertex-clique-partition",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-vertex-clique-partition-undirected-hamiltonian-cycle",
+      "prefix": [
+        "CP04-3sat-binary"
+      ],
+      "source": "vertex-clique-partition",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-vertex-clique-partition-tsp",
+      "prefix": [
+        "CP04-3sat-binary"
+      ],
+      "source": "vertex-clique-partition",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-vertex-clique-partition-directed-hamiltonian-path",
+      "prefix": [
+        "CP04-3sat-binary"
+      ],
+      "source": "vertex-clique-partition",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-vertex-clique-partition-undirected-hamiltonian-path",
+      "prefix": [
+        "CP04-3sat-binary"
+      ],
+      "source": "vertex-clique-partition",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-vertex-clique-partition-st-directed-hamiltonian-path",
+      "prefix": [
+        "CP04-3sat-binary"
+      ],
+      "source": "vertex-clique-partition",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-vertex-clique-partition-1-in-3sat",
+      "prefix": [
+        "CP04-3sat-binary"
+      ],
+      "source": "vertex-clique-partition",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-vertex-clique-partition-longest-path",
+      "prefix": [
+        "CP04-3sat-binary"
+      ],
+      "source": "vertex-clique-partition",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    },
+    {
+      "id": "C10-vertex-clique-partition-longest-cycle",
+      "prefix": [
+        "CP04-3sat-binary"
+      ],
+      "source": "vertex-clique-partition",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-longest-path-directed-hamiltonian-cycle",
+      "prefix": [
+        "LW02-longest-path-3sat-compact"
+      ],
+      "source": "longest-path",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-longest-path-undirected-hamiltonian-cycle",
+      "prefix": [
+        "LW02-longest-path-3sat-compact"
+      ],
+      "source": "longest-path",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-longest-path-tsp",
+      "prefix": [
+        "LW02-longest-path-3sat-compact"
+      ],
+      "source": "longest-path",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-longest-path-directed-hamiltonian-path",
+      "prefix": [
+        "LW02-longest-path-3sat-compact"
+      ],
+      "source": "longest-path",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-longest-path-undirected-hamiltonian-path",
+      "prefix": [
+        "LW02-longest-path-3sat-compact"
+      ],
+      "source": "longest-path",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-longest-path-st-directed-hamiltonian-path",
+      "prefix": [
+        "LW02-longest-path-3sat-compact"
+      ],
+      "source": "longest-path",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-longest-path-1-in-3sat",
+      "prefix": [
+        "LW02-longest-path-3sat-compact"
+      ],
+      "source": "longest-path",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-longest-path-longest-cycle",
+      "prefix": [
+        "LW02-longest-path-3sat-compact"
+      ],
+      "source": "longest-path",
+      "suffix": [
+        "H06-3sat",
+        "LW01-longest-cycle"
+      ],
+      "target": "longest-cycle"
+    },
+    {
+      "id": "C10-longest-cycle-directed-hamiltonian-cycle",
+      "prefix": [
+        "LW02-longest-cycle-3sat-compact"
+      ],
+      "source": "longest-cycle",
+      "suffix": [
+        "H03-3sat"
+      ],
+      "target": "directed-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-longest-cycle-undirected-hamiltonian-cycle",
+      "prefix": [
+        "LW02-longest-cycle-3sat-compact"
+      ],
+      "source": "longest-cycle",
+      "suffix": [
+        "H06-3sat"
+      ],
+      "target": "undirected-hamiltonian-cycle"
+    },
+    {
+      "id": "C10-longest-cycle-tsp",
+      "prefix": [
+        "LW02-longest-cycle-3sat-compact"
+      ],
+      "source": "longest-cycle",
+      "suffix": [
+        "H06-3sat",
+        "H05Z"
+      ],
+      "target": "tsp"
+    },
+    {
+      "id": "C10-longest-cycle-directed-hamiltonian-path",
+      "prefix": [
+        "LW02-longest-cycle-3sat-compact"
+      ],
+      "source": "longest-cycle",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-dhp"
+      ],
+      "target": "directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-longest-cycle-undirected-hamiltonian-path",
+      "prefix": [
+        "LW02-longest-cycle-3sat-compact"
+      ],
+      "source": "longest-cycle",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp"
+      ],
+      "target": "undirected-hamiltonian-path"
+    },
+    {
+      "id": "C10-longest-cycle-st-directed-hamiltonian-path",
+      "prefix": [
+        "LW02-longest-cycle-3sat-compact"
+      ],
+      "source": "longest-cycle",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-st"
+      ],
+      "target": "st-directed-hamiltonian-path"
+    },
+    {
+      "id": "C10-longest-cycle-1-in-3sat",
+      "prefix": [
+        "LW02-longest-cycle-3sat-compact"
+      ],
+      "source": "longest-cycle",
+      "suffix": [
+        "B02-3sat"
+      ],
+      "target": "1-in-3sat"
+    },
+    {
+      "id": "C10-longest-cycle-longest-path",
+      "prefix": [
+        "LW02-longest-cycle-3sat-compact"
+      ],
+      "source": "longest-cycle",
+      "suffix": [
+        "H03-3sat",
+        "K25-dhc-uhp",
+        "LW01-longest-path"
+      ],
+      "target": "longest-path"
+    }
+  ],
+  "replay": {
+    "beyond_inventory_cap": 579,
+    "complete_no": 1270,
+    "complete_yes": 1577,
+    "decision_excess": 268,
+    "direct_profiles": 180,
+    "lean_graphs": 62,
+    "lean_pairs": 102,
+    "measured_endpoints": 63,
+    "prefix_profiles": 2478,
+    "python_pairs": 4638,
+    "strict_positive": 435,
+    "strict_savings": 104,
+    "ternary_profiles": 768
+  },
+  "scope": "Fixed bijective CNF prefix. Compare mutual subsumption, or equivalent tapes with critical words, using the specified guarded port layouts, independent tags, and registered graph suffixes. Python correspondence is finite. Inventory caps are 12 bits for triples, 25 vertices for paths and 100 for cycles and TSP.",
+  "sha256": {
+    "classic.py": "17ee6726d6cbc22a3c3728fbc7368ab1152f45abbd3354cdc01bfc0704318f8e",
+    "classic_sizes.py": "c106cf4ae8ff09c9a3e16c835986667c651bc7bf6e7116638cea12c40a8dfab5",
+    "encodings/__init__.py": "c0cf189db562c7b8a67b397ad7d8c12300e1ceb0f9c9bd5d758211f87ac3c529",
+    "encodings/binary_domains.py": "06998583c8cecba1512bea76a4d81417c1cf5e62974ff4f0632a6489893c9cbb",
+    "encodings/boolean_sizes.py": "6ba524edd5052e5f259841721bbd96f7f4529adccd850e56032425744f973fb1",
+    "encodings/cardinality.py": "c6cd076869620297dd50921ad1e5809c4a04972c49a3a93186fa65e3779927d9",
+    "encodings/cell_inputs.py": "272152eb8ff2b876535962a9318ee972f4c656c60eb063ee69126fa779fc1a79",
+    "encodings/cnf_slices.py": "b46828f1b2296325b368ecfbf6b0fc659b978e6273488935147cf060697be2a9",
+    "encodings/constraint_sizes.py": "1f6da1687ee11181aef352b85903f42f7c24960c75a606dd5f95b823bd4b4f0b",
+    "encodings/cover_ilp.py": "0d6283efc08d4e3a00b14840a160d7e2feac1110e81767366ad32a7660cf5991",
+    "encodings/cover_incidence.py": "dd3ec5fdec6e6fe11ba4cbd9414da7207c989765b2c50600d81d5a0c9fb08cc9",
+    "encodings/deletion_cnf.py": "deee7ef5e8cbf408023963ccf0c0d0cc0b2868fa3197b5eab81bbfc487bff02e",
+    "encodings/deletion_layout.py": "f869e5b28aff9500ae252a7a9136778fb74b0eb03fd12d085588e04f06c18829",
+    "encodings/deletion_sizes.py": "6a40fcf42d40429dd2ac8211d8c5044b8706b56729f6b335a31c8ad86a39a365",
+    "encodings/division.py": "bb62df98b4ef191c43ed369523b920816b91bd0459d00f9f5352e054c4a25f25",
+    "encodings/exact_one.py": "0c07647e6f3b2072919998dbde3ca649ab7a5bf4c4812f4c7f3ed1ddd69b3dc8",
+    "encodings/factorization.py": "7b249aa8d933bcbe9e8315cbbf35885d20739b85f80d1e24e45ccd92b883bc8d",
+    "encodings/full_adder.py": "5355b5f603396bd03ed96c9fac2760fbb19d67727f20f6d77e583e27d37aad58",
+    "encodings/functional.py": "b999141c66be5d2a14883e9f4a1d9570c4e9af226399fff4455a52173a48bb8b",
+    "encodings/graph_anchors.py": "96340594a4e58bd8b94d75887d41d9f1e3790e0214bb731a18feaf65d01d1277",
+    "encodings/graph_map_cnf.py": "51c59d9d8e55d787d17c57dba513f5b44b3f84a02c00f7a09a10bc4c6ef826cd",
+    "encodings/graph_map_sizes.py": "597874a687ca98bc726eaa43fc2f9a10dd4fe96a888c59f02b4af6260048e83e",
+    "encodings/half_adder.py": "1724846f66a87c97b67d9f45af5329e759cb3ad4e7ecb540b5bd9034a9d2a1a0",
+    "encodings/ilp_polarity.py": "0bc18f7358cf802babd780e9358692d72a90399eadb847df0d0ce9cc6eab3ac9",
+    "encodings/linear_equality.py": "207bc285d8fe0e3ce3dcd45e5a8271cbe5ea7c02334af284ecdc29c81a6b1129",
+    "encodings/local_tuples.py": "85fa8bb017a0046ba87aedf63faff7a6b9dad933c1eccb1aefc81d1dff30a9c7",
+    "encodings/logic.py": "ca5528b2614c7cdc8dfb25f8188d44f56505e0353cc138158241e33dbe0a2d03",
+    "encodings/modular_words.py": "ff280658a404360355a0fe7471cb2f54b94b7706d4d54ebf2f3ef7948bcfa3c1",
+    "encodings/multiplication.py": "ca02bc432cda7634fe8727c943b20c712baa92c23f22f2cc56da96dbc763ed0b",
+    "encodings/normalization.py": "fa4c938e070e3c014b46607948f569899becbbf917b4e9106ad15caf3735c204",
+    "encodings/ntt.py": "f25136ed0d635b958c228e2d7bdc090737637332644ea23da1abf3530f7f9954",
+    "encodings/partition_cnf.py": "187b2c953a9f095d5bd647bb3af3d525184910e9c7e3f04128e65ddc00ec2788",
+    "encodings/partition_forward.py": "6b32db5849378db34d63c288bece13a0ba6540b56acf9efc12911cbaea201021",
+    "encodings/partition_sizes.py": "b0d5ea64000a957bf512e56795691cd93d3dde78b33d94f661d3b50b91d1c91b",
+    "encodings/rank_encodings.py": "ec258ddafae118ea0c2a176dc35bcd8470870a781ad996c848f5112d91ca3109",
+    "encodings/recipe_sizes.py": "9eccdede7b72c58f062826f65ed78fc32d3f0293a733223c39b3793a22cac103",
+    "encodings/set_cnf.py": "cd269519e11a462b1c376ac0144f31afcfdd1ea09319b6d77586263bbfe509da",
+    "encodings/set_matching_sizes.py": "6e6fe4651f330936343c7bcfa49ba6e2ae9494482c474b771c0de2f464eaf638",
+    "encodings/size_maps.py": "669027ef5fbf096aecdc235876995c732ec91fec14970ef0ab90628cf016b685",
+    "encodings/subset_masks.py": "57e6b31deece3e426b2c0a3876efef4949e03c6e751b1e9196aedbe21599cbb7",
+    "encodings/subset_policy.py": "64160c8efa21555de26020db918eb9f355e4315538b30309e72625d889e61cd5",
+    "encodings/subset_sum.py": "933dab95e0c1dd2025589d93858588262556f64ab475b1346e798797d7ef26cd",
+    "encodings/sum_bit.py": "b2e4d29454bf01ba50eb249ed8ff68c5c6d87327eb03e5c56a6ce94da915991a",
+    "encodings/value_precedence.py": "0b4499b271469097818c4cfa6c96c7f7fb2cf7a8671b3f910457f8f558ff1331",
+    "encodings/walk_cnf.py": "82d0abcfacdba55aac9c54aca88673861f0419a5e6e07f38f792f04ada3a82fb",
+    "encodings/walk_sizes.py": "0396f66ed0b1d0f760e16f6dfcf11807e13a6ce89fc4940b45768bc163618cf7",
+    "encodings/weighted_rows.py": "6002ef3a1180bb26b2eaabaca93d9b19ae272796a4d7e30f7f08d283f45bd96d",
+    "encodings/weighted_words.py": "183c5f5160947ed7bd0de996e2f3d1b6929452f61ac7ac21308c2bb6ae008805",
+    "families/__init__.py": "13fa73b587e2927844de1cbb9f910c6a39ea19baae7e5813b10396d46fc2e6f6",
+    "families/all_different.py": "654fd50c4b3e9b50e817b8ac2de439a79b5f64c0172b283f8360039c2358555e",
+    "families/boolean.py": "5060379ce6a6b2de0246ae2b30120ff1d6fd1e771d6031eb019100cf69f21d4e",
+    "families/boolean_gadgets.py": "10d4689859b05ad42e013334c4e389cbab8efa7457178a0a7b5bf29af4e10026",
+    "families/clique_counts.py": "d5bce69776df3bbefd577c3051fa07857adaeb57e31e5eab0868aa9bff83a4f5",
+    "families/color_lists.py": "9d51fb9d8088cf564d29f034510accf0efef1697c7e624cea34780230b48a5eb",
+    "families/coloring.py": "ef0a7bf59886bb14f0fb97c4e062fb3b8a57f4525c863d2ab5b6ba28ac4cb3c0",
+    "families/common.py": "69989200325dc03e0915583b636da0a9d6dc0f124a2cc68ffce843ba77a7f1bc",
+    "families/cover_tables.py": "d071e2bb38d03884fc6d9c0452cbd8f4c7ad9b9129071fbf3677d18d4f22d79b",
+    "families/csp.py": "51ae559eeaad6c416bdcd13e13d3b93d66203d6c68f5b3c1161fdc229ef6b58c",
+    "families/cut_elimination.py": "bdf01323fd712e4454f65e35a360396aefc487709eeb7a0cb6f3af3908ecb4ed",
+    "families/cut_paths.py": "0982f1a0578960994ebad8cd8dcd54208e9917e002add1dd0b8b62b47134f917",
+    "families/cuts.py": "40c240764b792c6d96127b58ff588cebeec7d97b7a288bd906bee39060a1240d",
+    "families/cycle_maps.py": "d10d55162b5982e3a2f223747f8f0f46e655c9c23d2d9fd30e4a29cfb25810e2",
+    "families/deletion_search.py": "fa8cc18e1f9a44a0463fecede273f771b118951184b5e75513fa4238bc152416",
+    "families/deletion_views.py": "82f52b1da9e9a6bbe51cf77ab21897091965e11ff09ea5ae7c449513e82db702",
+    "families/deletions.py": "32a92c29b7134579c2c01453d804b72fdc166e8cc2594ffc753b999e56d0bf2a",
+    "families/dispatch.py": "7c8debba52754ee7d4594ea4634cd2bb4179762c610136a8bbd7922151ae7b99",
+    "families/domination.py": "2b9ac7e111f936dd4d4940b4a64075d536aa35cfe158fa23d119b0ce2275c294",
+    "families/exact_cover.py": "58a2421e6452e3ce380d214ca5d0993aaf2e3a8f390a2b953d1e0e89deb3e43b",
+    "families/factor_engine.py": "9df267cc2cfb7b0322ca1b41105fc6f6a6ad9af8ac8f77b6c28b0e5c8c4d729c",
+    "families/graph_maps.py": "fd43527f12ce0852c3915072401dd3c31e922158af2ba4b4ac7086d7a627ad24",
+    "families/independent_sets.py": "a1552ae1d587f9e086bfdf299c9039bafe17c8c4bc5d5f58c48afd66aa3438f9",
+    "families/linear.py": "ae5ca20e3e11a138789e307a783c35679cd7bd8d5ca168e238ff64ee9a312dd6",
+    "families/maxsat.py": "4372ffb773d78d68ae5e9fe7d026174c2a51c6274d39bcfa3bcd15ba124abfdf",
+    "families/models.py": "e165170c77ebeff6a075c0e36d93bc215d4c3f70905a85fdc88083357dfdeb9f",
+    "families/numeric.py": "08d4c8be1355907b00880d1323e4ea3d9f9e519c7d3194955e00490b3ef4429f",
+    "families/obstructions.py": "17f2b2be8ee8a61e9f1eb3cf7dc4c3d58f409b7e3d4eb684508e7201439c458b",
+    "families/partitions.py": "9cf00d2caf08c408ab9287f07644130113c5edd1e9627883e781bc402ad8a2b6",
+    "families/paths.py": "28f7c7109d339e0529da2db9ce43c207e84c724e67f52f06978b947abcaca43f",
+    "families/quadratic.py": "f60b9eebe9d9d1dabcc68666c8927feed2978eed8e205db4d9a0044385915a6a",
+    "families/set_matching.py": "96ba539a034d71894639254c55f85aed2d7a6dc369f4aacdbe8ba7f04a8dc82d",
+    "families/steiner.py": "7f32eb11b74dd5d1597634b41264886f3123679622c9290884a6c17a316f8002",
+    "families/table_engine.py": "951d26bdc06a408281ab56277ead02dcf354b75dc17f5ada2dbdf699b8c771cd",
+    "families/walks.py": "d6b12a9c601c5b8ce92eb605af44a6eaafa0363905953b36296cdbb0b1a14020",
+    "fixtures/boolean.json": "16a1794ad752335a913c27d7dd75d6db0648bd66ecff45107c4cd75e02e9589c",
+    "fixtures/constraints.json": "ed21a6dbf137e356eb938f5197047a90a1e65da8582fbd70b013e9681a1115aa",
+    "fixtures/deletions.json": "c5f1514a0591c1980ed1d4bff59d30b4addaf6ee831179a27f72dec739ea4ec8",
+    "fixtures/graph_maps.json": "7c8e191eced7ace988db1a922dcf3a470f383362c9d65e694a27cb3da36c3735",
+    "fixtures/graph_structure.json": "5e723151b0836b1c0cbe53d68fd3c7ea0578a50417f785c48ddd2d09e52fda02",
+    "fixtures/graphs.json": "23964b553aa98a6b19590548e4f6320b3079fad1ae81e334781162060589b633",
+    "fixtures/ilp_polarity.json": "884dd2ded5a6a5496744e81fa7e7f441cb7ddf7ac67a7513cc22481a9b955120",
+    "fixtures/linear.json": "53f70cbd20db2a6464b43413298bd8b6f892ed58a56e59fc5ca43de5f1b32115",
+    "fixtures/numeric.json": "03cf583dc83b0307ed5b247a1dc5d306f96e4936b71ea3523320e91087ced119",
+    "fixtures/set_matching.json": "0fee2bc057ef242df50d8efc8cc3cf727ae4282483e2dcbb147e5c3ea651e393",
+    "fixtures/sets.json": "6b5c8eb3cfa4c97e1b4f17dff1e3a272ac376f8b5a42d69ce03389534d1d8695",
+    "fixtures/weighted_rows.json": "705c88d7c211896f57943bb82bebdcbdb868b1225042d82a9ecfc7c5ea8d2495",
+    "formal/NPFormal/AccumulatorRows.lean": "66b044abe3771107f0ab4c1653cb5e4589037f267c731d1c14442d9be6ee3d26",
+    "formal/NPFormal/ArithmeticDomain.lean": "08cb6558b917b10402696eaa9eec16d25d75429d72060bbb729812f26d8e7970",
+    "formal/NPFormal/ArithmeticRow.lean": "b6ec021723a809e50490b81934192398218044e54174e830d44134d978b0beab",
+    "formal/NPFormal/BinaryILP.lean": "6aa04c2c3a41fbe66129659407c7f297782396f81e02cde4c72b9dea3bcd3663",
+    "formal/NPFormal/BinaryWidths.lean": "444ea824438b197bf88a4265255555d1eaf0869af10f3591846665f9669a56d6",
+    "formal/NPFormal/BitCodes.lean": "ac4e744fb2c908ece481c40e9ce42e90da60c73ce17faf65efa84dd9a85ce19e",
+    "formal/NPFormal/BooleanCells.lean": "abc81387254566cc9a47630c9bf15a64ea7e5c95a933a051249d6eb5484571d1",
+    "formal/NPFormal/BooleanGadgets.lean": "b7e7cb4ae333bc9551a4047ee05813d3c84ddeac90b6c70022856fe044d6b3ed",
+    "formal/NPFormal/BooleanSwitch.lean": "abd568f08ee80a3b63b247874e4368fb6b02cdb0fdf06c48752925c44ab0e734",
+    "formal/NPFormal/CNFDensity.lean": "e32b471fb983b199ff003dd487216bcdd494b678bdc96810f1ab6ed83de128ed",
+    "formal/NPFormal/CNFFreeBit.lean": "58642b09d84c5fee65e547e3dc5e9f3bc11b474644a2d34f1253e5a38157e685",
+    "formal/NPFormal/CNFSlices.lean": "fc1add0ae70ec3aa8f06e42efe959e8ed5763a6dc1eaf4f93190d16776ed4426",
+    "formal/NPFormal/CSP/BooleanTables.lean": "eee9fa4216c7bb25317149ca871dab80a0a6c58decb65f4c57ae9f920bc8e16e",
+    "formal/NPFormal/CSP/CSPCNF.lean": "a643027fbff9e5e4cf6e879b80d7cc09e457222fb8bc3a38b6555f43960dc5c0",
+    "formal/NPFormal/CSP/CSPPrefix.lean": "8022f0912ea58e6a5717a80e8113b6b422ea6ee3573bcee00f060675e60ceb89",
+    "formal/NPFormal/CSP/CSPPrefixNormal.lean": "9cf4a217706e2cc6385bcebef4a753b651dd2e9310cbaa0e4acb3f1a859d570e",
+    "formal/NPFormal/CSP/CSPPrefixTables.lean": "dc0143dc7e6c71e8b7205bf5d2070b7d3da9d2b55b53f23265d17d04fa7b96a5",
+    "formal/NPFormal/CSP/FiniteDomainTables.lean": "c7b1f85e756b4097ede3dcf0fd813c99dc7ca1f34c755fdc44e50f46c5022595",
+    "formal/NPFormal/CSP/HiddenTableCodec.lean": "d3d0f7a423792974cbf1c7fcf7eb7c2cc19d9f7fef7d41263a7b22f51c5eee81",
+    "formal/NPFormal/CSP/HiddenTableLayout.lean": "c3bff3ad976926eccfb3ccda88ad0a331c0cc9f3dfceb4aacede45706359c406",
+    "formal/NPFormal/CSP/OneHotPrograms.lean": "27529c0015843f8813ff92eec73227865014060d21900f49b4289e240ebf65e5",
+    "formal/NPFormal/CSP/OneHotTables.lean": "02411a2d0d631b7709cfc80853a3fb59950da2ce11a461c814c3aad9b564fd83",
+    "formal/NPFormal/CSP/OrderedHidden.lean": "0c5ae60173d34798b4551ac37df9da8208bf10e9cc8256e493d018f8dd0b583a",
+    "formal/NPFormal/CSP/ScopedTables.lean": "8b7a03376c14148ab5ecb55995358a1e1f3a33757f01444605661eabf4fa134a",
+    "formal/NPFormal/CSP/SequentialSlots.lean": "0cfe0b50e7639598a2c60ed4ed608e651f93f473a60c187e28138e37b5606817",
+    "formal/NPFormal/CSP/TableEndpoints.lean": "4ee49e904f18de96fb6ea64a049d00894637ad95051e2ed818656b75b8050b1a",
+    "formal/NPFormal/CSP/TableLabels.lean": "b24da313e47ea5e602810c688e6935231986ee40e95948095b015fc62af26550",
+    "formal/NPFormal/CSP/TableScript.lean": "1694c6c7c809e0fb6dbe500cc1787e05a739c4dfe22caff6f0e2568538c0c834",
+    "formal/NPFormal/CSP/TableSupports.lean": "317b38180098e42c841fe1d47cf5fbd96a1446165f647e82c3748d385f3ed9f2",
+    "formal/NPFormal/CSP/TableTyping.lean": "fa9c60f417a634f4af07afb679c8f04fc7c027e25248087a20a9d6983609a20a",
+    "formal/NPFormal/CSP/TerminalOneHot.lean": "3d799ad70d0485bef802598e303304e52e573778edf31bbe96f03725a3152484",
+    "formal/NPFormal/CSP/VariableOneHot.lean": "c5e4522ef7124af0f69ae77fa1eb633a55bfbe8a3b3a5c9dcfe7b33ce2df3740",
+    "formal/NPFormal/CanonicalColumns.lean": "6a4da5bc5894ada585b86466e944f455240a10eb5a1dc3aa58e3e769efba28c1",
+    "formal/NPFormal/CardinalityPolarity.lean": "f940b353e5476497d7ea5536c033ca3442d115a935669ff46757c782e507838e",
+    "formal/NPFormal/CatalogueBridge.lean": "d38e4faf6635d236ae0467476e74341284c756758f9bada639bedd0d6659ee1a",
+    "formal/NPFormal/ClausalFrontend.lean": "87536e3d09e31b0298c9e7ddec7f69711f04e8b08346efaef7e828d2eaba3ac7",
+    "formal/NPFormal/ClauseCosts.lean": "49b60bb5d4d000a6fcb7d5cea1ac30b938bed3eaef3859241f765b3a97ab2cba",
+    "formal/NPFormal/ClausePrograms.lean": "127e2a9b7def92644f5838a43513d09840dd62080daf13c8a481771c79e28e9e",
+    "formal/NPFormal/CompilerBounds.lean": "4bb6d71478996ae05abbfd188f165a7834bfa2fc13f9a92668d98d6ca531fdc9",
+    "formal/NPFormal/Composition.lean": "243136ecd298e0c0a09669d48d2665d46d1bd9f1dcf2ff75af97dd84f015e97c",
+    "formal/NPFormal/ConstantComparison.lean": "03643421c637635ab3d4d2aee1ddfcf8597788ea3d1ade6f6241fc840f529b15",
+    "formal/NPFormal/CountContracts.lean": "5ea9824974fe2dbc7e014390081e21f4b48b7168b2e757c95188e70ac67535d6",
+    "formal/NPFormal/CountCubes.lean": "fb7dad305b5896be6c449ca30179e3577a1d22f0f13e5616a1970b85fb8bcb1f",
+    "formal/NPFormal/CountedFibers.lean": "125ed9f813ec1e417cd983ab26a435ffd2ce32125d2c34293e9667840eb080a1",
+    "formal/NPFormal/Counting.lean": "e6cf73b918175940af34e58b27a3b0bdc13114fc75b3f669cc9a97f27c990cac",
+    "formal/NPFormal/CoverChecker.lean": "b3b5deee35392ced762939bb3abf4d5ef7c7bbe4d876dbbb671e62de176e8540",
+    "formal/NPFormal/CyclicPositions.lean": "b8ee4f9fa67518197885893ed74dbc2fa90c295d5f08d191ff2d1e68e8754e1d",
+    "formal/NPFormal/DecisionPrefix.lean": "43780be04331a1edb32a1cf1676f8c0cfee1d4ac193ce278db0c2904209341d4",
+    "formal/NPFormal/DirectedSplit.lean": "ec1c9a725603ac7debc6fb626788e938a073ccb325a414bfb774ceea2d48f8cb",
+    "formal/NPFormal/Emitted.lean": "553c6483d5444e09694ea4742054724eed9a6b30622e664066da0f1d2ab62bd2",
+    "formal/NPFormal/EncodingBounds.lean": "c625ab9c8303baa84ada4bb038b0c5a62c321defc451ca59c2403c45f7a633a6",
+    "formal/NPFormal/FiniteBooleanCounts.lean": "1084cacbe08448ea1f1afa6f28ecd72bcac44b560dfb127235955f8ef2a6cfc1",
+    "formal/NPFormal/FiniteCNF.lean": "a8141a725567723d07a8c292ec4974482f12cb99c254ce3018824b230ae47574",
+    "formal/NPFormal/FiniteCNFSlices.lean": "ee2768a374c5faf87ffb043df00bab9d3c259081e0ffb0b26f9cd13803218036",
+    "formal/NPFormal/FiniteEdgeCodes.lean": "036d23ad34cfa6a10eee56fe203ba9ce9c4475d25de2544177b36be5e9b2a08f",
+    "formal/NPFormal/FiniteGraphCounts.lean": "4b87803afa35fd957d2148d521f471e423dfffb433c17055664b48d98fff1c04",
+    "formal/NPFormal/FiniteModels.lean": "4f7e0720b4d0efb87ad5fdf77888314eb8f24a19603d1dfd3eab552ac1e51d0b",
+    "formal/NPFormal/FinitePairCounts.lean": "fe90f6911a730559fb5b20599932872d2e02ee040d622258766264a36ab0fbaa",
+    "formal/NPFormal/FiniteRegions.lean": "14c0badb0fa0682cdc338d7cd82fe05771d457bef9be95755cdac13c3de5f525",
+    "formal/NPFormal/FiniteResolution.lean": "812ca25b2611c9431a7887b09dc943695e6df966ce210bc170de68423d132ba4",
+    "formal/NPFormal/FiniteSelections.lean": "d63d2e18226e609647394ec0fe79b9a7b37c4563a9745962d651448dbc0bedf5",
+    "formal/NPFormal/FlatCompiler.lean": "0c6627b36f5fe9462e42b8dd7fd980b1e048497c044078517201036dcfbe656b",
+    "formal/NPFormal/FullAdderCell.lean": "7277164bef31ea79130c61072177cadb89a47005bb376ea4c82091c1dc70961f",
+    "formal/NPFormal/FunctionalBlocks.lean": "eb0c5d5eaa753254da7d4412f82a41ae70e85a8d733049f7a49fde0316fe0109",
+    "formal/NPFormal/GadgetSubstitution.lean": "131056bc03e3ba312893ecdf85528cea777d395f81eaf1b87f6a943f9e55c223",
+    "formal/NPFormal/GraphComplements.lean": "e1b527af2334d79d09fc2faf8a18d9c3a50cca45797afe538bb650da7825e516",
+    "formal/NPFormal/GraphMap/CompactMapWitnesses.lean": "250da1e571b27fff8873637d8d6d3e4b9ec3f5fa15e6e2bb2d6997322a4841e4",
+    "formal/NPFormal/GraphMap/TypedIncidence.lean": "837618e913cc22fbfc3ff33d08e3965f10b1a5f8780163a989cb293b913cd2fb",
+    "formal/NPFormal/GraphMap/TypedSpine.lean": "a981f5ce56555d269dd6683fde7c3266a89439a546cb819ca8bc227e62b293d7",
+    "formal/NPFormal/GraphSubset/LocalTupleClauses.lean": "2d0d9ecc985f6e5a07544bdf99ed763dd8935e04ee4ea5c92efd5d6c2921ad73",
+    "formal/NPFormal/GuardedPrograms.lean": "d1998cdba9542ff7d1a07abce94d9681292c1accc60c47fea0d95e1d8cb7a6a1",
+    "formal/NPFormal/HalfAdderCell.lean": "3f4cdebf032dd866e8168d8c59a2a58bb68fca8e0ed1bb2e1926a283bce917f9",
+    "formal/NPFormal/Hamiltonian/PathCycleConstants.lean": "94ba26723127bf5c86e57585834e53215924dc93e4a96081bbe7cab89329183b",
+    "formal/NPFormal/Hamiltonian/PathCycleSemantics.lean": "4d6b9fab4e9cbe35d7688ec606ca60a0630badee53accca845061641bdedc430",
+    "formal/NPFormal/Hamiltonian/RootedPermutation.lean": "015f3deef1c3bc66ad6fe422c6c6ba6bbdf74b5a6abbdb69ee450597aed0cefb",
+    "formal/NPFormal/Hamiltonian/TypedGraphRoutes.lean": "373d178cb2ad33612b78c98809bfbaa09d5b0568f237ca490e86a805ec0d5dcf",
+    "formal/NPFormal/HamiltonianBounds.lean": "6a1da89d73e95cd95aefede8a19cea512c05345eaa053396e13f000154ba5e34",
+    "formal/NPFormal/HamiltonianCosts.lean": "5f72304f0607b799bb314be74c603ca1c53d23d682b1695e906f85aacbab54f5",
+    "formal/NPFormal/HamiltonianEncoding.lean": "505192790a32da4d89c424cf2ce231f726b10111af033aaffda9c085d1c8edf9",
+    "formal/NPFormal/HamiltonianMatrix.lean": "186211bab0ecf52124a87d83419bcbf3111ab321999e7a3979c15a4f243b2f7a",
+    "formal/NPFormal/HamiltonianVariants.lean": "eb452b5e8f000d39222d799a4694fa402817eac00e43bf567e2cfa867fdc1609",
+    "formal/NPFormal/HybridBackend.lean": "a9ca3f6ddb9d390ff827333630a209ce09de67f7afd1749fac335d55bdc34b24",
+    "formal/NPFormal/HybridCompiler.lean": "9d5c4dbd0a08d462dfe6d6ba48991146e611d2480157b5ed218080436ff98577",
+    "formal/NPFormal/HybridCore.lean": "07d9d3374d19a2fc2feca998f5fcc77eeee1d234f8d23faa722b57eab4936644",
+    "formal/NPFormal/ILPBackend.lean": "f8284547a1fe85c79cd8358713b5f6c85cab4216c5dd6eecc2e2eb3957847bdd",
+    "formal/NPFormal/ILPCore.lean": "ad9c83d8164fcad62d3a72ecfcc522d5f7f54d41c45e916d2b28610bcc96da35",
+    "formal/NPFormal/ILPCosts.lean": "31a6a706b8658dde828c922cf8e805ef9a59cf2f9d2232cc3a71db135f2f56f7",
+    "formal/NPFormal/ILPCountBounds.lean": "b4618d99c40a94c079f4b42286287ec86620c77f163bee14afedc12562876259",
+    "formal/NPFormal/ILPFrontend.lean": "7d7df1c21325d1f489a61b52e977d5538e7a2ec5ddad41ffcc0426dadba786cd",
+    "formal/NPFormal/ILPSizeBounds.lean": "4bedc75f13d82746f443458bf6feba6db3a4fea5afce133bb1eb89b8b53758e8",
+    "formal/NPFormal/IntegerSums.lean": "33dc0a3a3f1f7e80b4563eae3d4a182cf9b7c48da194583c8107e3f00cb9a7ab",
+    "formal/NPFormal/InvolutionNormalization.lean": "2a8139d3eed9a3007bd10d4cb710c97eeaccd5d0acf692f974a8cba3e992a1ad",
+    "formal/NPFormal/LayoutCosts.lean": "e03156161b69500afb78a2aaa442c9994bd4ef708a2fc9925ca657b21b742319",
+    "formal/NPFormal/LinearPairs.lean": "5c4e47d4fb550f6384dad7b068a5d14c2ce460a4cfa4308ab71d3b6e13d5cac8",
+    "formal/NPFormal/MajorityClosure.lean": "230e4011a344183bd5146e65086421d9cc1ad4012fe458a39c2288b4c6f5c30a",
+    "formal/NPFormal/MemoizedPrograms.lean": "cdf56e59d8ef5055b016ea459fb8b4fbcd3f9698904f6a33ee50dcbed81e8ac9",
+    "formal/NPFormal/MinimalCores.lean": "77443065de9fcf4144bc8fd5b16671661c647e57fdbaa9c8f836347a4ad4e1c6",
+    "formal/NPFormal/MixedBackend.lean": "2c22d591c298f5448cdd15a6053c8109d0ff1008bc52a22b78445c6d7623a78b",
+    "formal/NPFormal/MixedBlocks.lean": "c997fb54a01e1170cb515c98c417f76233bfdd64bcf799ae33c04ac0398beac2",
+    "formal/NPFormal/MixedCore.lean": "be1149632c77cf0cd53416f0e81563a04c99283a6320fd7d4b1190aece92f866",
+    "formal/NPFormal/ModelSuccessor.lean": "fec013a5cf46dc8892937400b5635697119c6ab8484485afaa3223495d20f6bf",
+    "formal/NPFormal/ModularILP.lean": "5e5aaff9204ba89c841ea8e8606b2ad65946dec63b32de7670a0cb6e86f7b8f1",
+    "formal/NPFormal/ModularWords.lean": "d9258937ebb70f45ed093d20b0752a440ed35d563a1b6c8eaeaf3f81c24e2153",
+    "formal/NPFormal/Numeric/AnchorCore.lean": "ef22690da21323031f745e785878322f1ed37943677bc2290d9d00b1e4c5b35b",
+    "formal/NPFormal/Numeric/AnchorPartition.lean": "5d789d6e61512b3401aa31b8635334262815d4e4d6734be7eb5e14d4324f8a42",
+    "formal/NPFormal/Numeric/ArithmeticScale.lean": "d4fceffcc197864b6d6bde4804002a96b2ebe0b84e05cd45a0112fb41102d067",
+    "formal/NPFormal/Numeric/BalancedMarkers.lean": "956ac904e4fa8b76ec8aebb19f36a33dd7edd8109434bc60312ba7a4115c1845",
+    "formal/NPFormal/Numeric/BooleanBranches.lean": "2b8976f36f237dfe25a55982ca8d7a9383926f38702b9472f4acdb4ab8d836f8",
+    "formal/NPFormal/Numeric/CachedNumeric.lean": "0a3ea6b9860c4fc8d014e4e7b011c2f9da604a708ddf9015c6d659cf838731cd",
+    "formal/NPFormal/Numeric/ForwardCosts.lean": "ad067b3913af65347cfd9076f39ea483356f9ed2310555955465bdae4307690e",
+    "formal/NPFormal/Numeric/FreeCodes.lean": "acd3d3c19950e3db1d68ececfb1396c40156a80b481219591cff1369ceae4d74",
+    "formal/NPFormal/Numeric/FreeThree.lean": "6095ca6983c6ca61f070a1ba3569e1b738197ab9505a5f47e91c5f3d0fabc0b1",
+    "formal/NPFormal/Numeric/FreeThreePartition.lean": "aa17a2c1874d75b26fb98cd5eb1c1424cc8f9fdae78aaded8792cd693790ffa0",
+    "formal/NPFormal/Numeric/FreeThreePartitionCore.lean": "80e353ebdcb2b12a7f6bbedd822b08870b91a3a5506b4cffb67768d0878a0edb",
+    "formal/NPFormal/Numeric/MarkerFrame.lean": "ec8315edb059bde9d3c28cfdda64f70e9ee886a2e94dd46e5d95bde48fe4671c",
+    "formal/NPFormal/Numeric/MaskColumns.lean": "21d39f097cbc1d7c051c49a2a0daa51292aff93ef2e72bce6524a46168db5420",
+    "formal/NPFormal/Numeric/NumericRoutes.lean": "05ad6cc091b744da2feb556b84f40417a105bb3607fa3b6d6d0df643ca338170",
+    "formal/NPFormal/Numeric/NumericTable.lean": "aeeeee3220f0a8628272ccc68cf98d0f25df73f68fc0dc163ad0608da611bab8",
+    "formal/NPFormal/Numeric/PartitionForward.lean": "1e296ee17a42d7dbe88516a474ef28e5c584ce0758abf37865089d7f7b19b592",
+    "formal/NPFormal/Numeric/PartitionOrientation.lean": "d57e2b38efdc5d39e93b0a884533a5909c4e2947b223e4522a694bbd642541cd",
+    "formal/NPFormal/Numeric/PartitionPayloadAttainment.lean": "e947f717dfe05f80a4c720ada062c0b74088ee7c61b6e41a5f82995fc6041226",
+    "formal/NPFormal/Numeric/PartitionPayloadBounds.lean": "aa6d5c82d20203902a1a2ec248f2f98813233b8e2ff1f906934f6c9fa27fa08a",
+    "formal/NPFormal/Numeric/PartitionPayloadSpectrum.lean": "efe1076b4fbdaf4ec48d81323554b6a014c3c5863c3af81d395d95c183230f77",
+    "formal/NPFormal/Numeric/PartitionPolicy.lean": "f50774d4b82a7c4a07776acbc007daa983198eec0407daf52f92029f92695f6e",
+    "formal/NPFormal/Numeric/PartitionVectors.lean": "8f2a7035991c391f9de41d0e6a4fd3a497fc54debbddbc58d0f3d18b275bdb84",
+    "formal/NPFormal/Numeric/PositionalDigits.lean": "abf4939be0b44b39fd09e125085181a7902efbc45c40800c8f144108eacd7197",
+    "formal/NPFormal/Numeric/PositivePartitionCodec.lean": "4d839f5248ce19480e9682b98bda956a8b25515521c65d2f9b00fac48f6cb323",
+    "formal/NPFormal/Numeric/PositiveSubsetOrder.lean": "73a4beab904f07d8b5c3fc449af545050593ac92bc2edfd70797cd8612d9fb3e",
+    "formal/NPFormal/Numeric/ReductionChoice.lean": "f949f0da08ec284b10177b8bae3d80f4de638efb79f694ab0ca134fbd23d72b9",
+    "formal/NPFormal/Numeric/SatDigitWitnesses.lean": "7d1e4468351090c732622dc91a53d7b631992ef0d66d9cbc89473a8f1fc8431b",
+    "formal/NPFormal/Numeric/SatSubsetCosts.lean": "7cb0b316f32b65e642e3da8482f25a2ae74d5f6273fa09dabda88bb132f3057f",
+    "formal/NPFormal/Numeric/SatSubsetSum.lean": "9dba55c09f7f388428f9f66b458f3fe39370eda8cbd01f1544f20f34cdaa799e",
+    "formal/NPFormal/Numeric/SelectedSums.lean": "6805cf2e419eee0e6ae39ee2e3e6c3d236257c9b2b1e0b19a7afe61f6a8f80cb",
+    "formal/NPFormal/Numeric/SingleAnchor.lean": "a11ddd46fd0e6d242f91d23865aa3750d93b7e51b4deb2eec5b67d2c43975aa4",
+    "formal/NPFormal/Numeric/SmallOnes.lean": "4c6d27b13451cf06d0f3a4b6a8f9ca63f8989d9bcd4080f445b6573de9d14eae",
+    "formal/NPFormal/Numeric/SpernerFour.lean": "faf6c63b0218269b32889de73374aa595a4ae62ff6907da8fa1b8957cc5537a7",
+    "formal/NPFormal/Numeric/SubsetCoefficients.lean": "4cbf06533d637d0ec59290015da3919a6dac0793296d2650aa6ee6e0511567ee",
+    "formal/NPFormal/Numeric/SumFields.lean": "e1b761a8ff408ab7621d5b58359c98b0a56e0c19e6bb6af9569dc33ffbe88e62",
+    "formal/NPFormal/Numeric/Superincreasing.lean": "7a9e49b9f01ac7606d8626a90e8d78ab032bee23c20bac44aa32218f0794e1be",
+    "formal/NPFormal/Numeric/UnsignedRadix.lean": "f7d4e775d21fe65d61d3ba91dc3f2ebb4d4bf664980e3d55a49c728ee8c42be8",
+    "formal/NPFormal/Numeric/ZeroBounds.lean": "aa5afba67d471a205fea0a1721f40bc4e21873cdcade375962a5a374776ba231",
+    "formal/NPFormal/Numeric/ZeroLayout.lean": "55b472f7cd73bd44661c23f99deafb176a6ebe3e674b16801e7590463660616b",
+    "formal/NPFormal/Numeric/ZeroSound.lean": "473c9d74f3f3d9ea4b6ae581f4c6df1bbda27ac84405b8ef0124f5e404ebc1b3",
+    "formal/NPFormal/Numeric/ZeroStats.lean": "0eb42f94ba108d1d971d71da59f25cdbf938a64d6cb2fed4d070098757f36487",
+    "formal/NPFormal/Numeric/ZeroSum.lean": "3428d5b33c6285c9616ef56f6c230df788a3db42789450d0dad3e2f61a8e92fb",
+    "formal/NPFormal/Numeric/ZeroWeights.lean": "25e2d0e4adb2f873259e04ee411bc1e86c5c9f48bc7c620035a89658cc26111c",
+    "formal/NPFormal/NumericILP.lean": "9e06e17f1bdd72faf74c6143c99872aa8a82f69daf8054f7865a8835e017bdf2",
+    "formal/NPFormal/ORFamily.lean": "1126d67ac8704c1920268e5dbd623abc41f199b04ef4d3e0b6808780f63e389c",
+    "formal/NPFormal/ORFamilyBounds.lean": "4dfc771c30e31d0db06cbf30892b49bf00e2467c9e04356eb8b56cb9a7f322c9",
+    "formal/NPFormal/ORRecurrence.lean": "383ba6365368a462e8d327680d4bbbdad03c0b1c68c409e9ec22f16056f41a93",
+    "formal/NPFormal/OrdinaryCNF.lean": "cf20c8327f137cd03993ce426a42e8291a1887039824f31b153463624c2f1e93",
+    "formal/NPFormal/OrdinaryPadding.lean": "05688d86dce7252b6776995f2ea81ede24d539c50fb45794770b3e36d6eaa2fd",
+    "formal/NPFormal/PalomarBridge.lean": "81406d3122e96aa1ea2ea6f554988c66d0d2f933b0da58b0a280cd546e338be9",
+    "formal/NPFormal/PartitionCore.lean": "68f14b9fdd7bcb3bd5a812d8b98dfedbf2d615379e96a1e93be574387ba710bd",
+    "formal/NPFormal/PartitionPacked.lean": "bfb72af45c88dabb4cf05fb86364864ce7114fcc0e3fb7644c31466271ca91a7",
+    "formal/NPFormal/PartitionSum.lean": "a1a539dc26d7b7c38ff629d3b57c9ed2bb2efdf03a2541a5831bd78f9ed6d0c8",
+    "formal/NPFormal/PermutationMatrix.lean": "9ce61bfb6c3124b49dfcc3f38a181d04a10f2dfc8f26dad1a2843c5e8864bf46",
+    "formal/NPFormal/Prefix.lean": "9e525019a416252e4a9e8f9f2d03d5598140d644d2dd0c3bc8cbb6f88696de49",
+    "formal/NPFormal/PrefixClauses.lean": "a484b71654b004a0f806ffc5adb4add1f747e11cb50c17ac94986901e716ca5f",
+    "formal/NPFormal/PrivateBlocks.lean": "370f853bb0cc3b16ddced97fa449ab40b6b975b0ef524d083d41a33e3ad84ecc",
+    "formal/NPFormal/PrivateLayout.lean": "e6ba44524ef6dccf69167a1520b9e5cf5ad5981614a15d20c1bb24386d652157",
+    "formal/NPFormal/ReductionRoute.lean": "dbbd54816f866598cc1b3590452974bc1cae5a36a2c662b2f79584c89b3a783e",
+    "formal/NPFormal/RepresentationChecker.lean": "62830bbbd6cfd92b3f172193583752b3f3a7da0d600cf8fdeaf6fb60fcbf15a8",
+    "formal/NPFormal/RowBackends.lean": "c9d971b08996848cd3564ef0b8971a4d0d857da6581eb120fffb66e726c4ace9",
+    "formal/NPFormal/RowClauseBridge.lean": "eb3ef4031bcf71d03327ef783e1b1bfa2d9bbe25da3712d85be9947a0b94a4f7",
+    "formal/NPFormal/RowNormalization.lean": "2f673261b20a427b4bc2bb7acb097396d3060952fc14ad716014a53966d81ac2",
+    "formal/NPFormal/Sat3.lean": "b01b78be40745d96184e2fec7b73396359ccf1d615fe3cf95fa4110c3430cea9",
+    "formal/NPFormal/SeededRows.lean": "d9f316eca160b2bcf2a3bfdb9a39357f68bad56a5a20a84481654e2700869161",
+    "formal/NPFormal/SeededWords.lean": "025df37113d4dc66ed11751b55a6b7e61a5cc37449de4a09552d94943503e5eb",
+    "formal/NPFormal/SignedFields.lean": "5867de330be2feb53fa322dda6b36cc62387c64fda1014b9060e719927d67893",
+    "formal/NPFormal/SignedWidths.lean": "73e4107ab55b0653341f9b98d6226530a10dbd97ee62721265ac71a7339e4638",
+    "formal/NPFormal/SplitPathContraction.lean": "65f5a6343d33d4e25f79330843741be36cd29447c6c3d2afd216bb32ac12383f",
+    "formal/NPFormal/SplitPathGraph.lean": "714a7f53ff102daf973e5eafb76da895aba822d5dfff9f9d4a5e006b15f1f531",
+    "formal/NPFormal/SubsetDuality.lean": "8f418e69d7564849996c1d5999002cebc757a1fb6616c4f67ca7e0c665071e47",
+    "formal/NPFormal/SubsetFieldWidths.lean": "377d92c41727917ce68285cc5c13dffa178f77299fd70783507396495e126c65",
+    "formal/NPFormal/SubsetILP.lean": "4c8714213e4948a4df312b756645eef94e5036990271ea6b4ebdeee428c3b2d7",
+    "formal/NPFormal/SubsetILPBounds.lean": "4714d49d36d4f354bf52ea95a55ce3d8162f889eb51b3dc72eba7098e0c4fda0",
+    "formal/NPFormal/SubsetKernels.lean": "6d83ddaaed7464bc2e978b0590d697f1a6c93882bbed307c3039d000d34241db",
+    "formal/NPFormal/SubsetPolarity.lean": "f222f7eeea352fc9883af285bb3892c971b7879e5da23d0cb4fa3596770a1de5",
+    "formal/NPFormal/SubsetPolarityBounds.lean": "37cabe973c294cb5fda72f090412e46ed6d2779113b9f0ba521e2eb6d9774318",
+    "formal/NPFormal/SubsetPolaritySelection.lean": "44841ad8632ed50a788bf2f9bfbac7205c33f9e4e3aa5887932fe91bc7014bf9",
+    "formal/NPFormal/SubsetRowBounds.lean": "71e6f81cc3063f74e52da37cfb6353634a0ef8a88ef264d55b97664d48e78a1a",
+    "formal/NPFormal/SubsetRows.lean": "99e3c546ef46e62fdf6d7d7fc29d5993c38833b75f0224799afce4c37c60202d",
+    "formal/NPFormal/SubsetSwitch.lean": "dadb9e5c5e9275588244b71657ccaf2ca5e5c2264741d7d894267af11780166b",
+    "formal/NPFormal/SumBit.lean": "ecf730fc319b8e818f6713efe3e9f1f65f1da393ad0bb7f92d1f5a92eb0899fe",
+    "formal/NPFormal/SumNormalize.lean": "8275bb30cf9d8bf8ab98a83990e3997698636e5fd7daee066e9d2dc32a1d4fe5",
+    "formal/NPFormal/SumResolve.lean": "e106e0e23fd0e1a19ced900c0145fbad1a5e8024ad6cbdcd5a64af4db9800a81",
+    "formal/NPFormal/SymmetricGraphs.lean": "60876b1efe9935f0e293a68efb19d62c294d85b7fab74a81281f2bfdbf347a74",
+    "formal/NPFormal/TemplateBridge.lean": "17d21fbf43ae9e7f3e88ac28b9beba319c9dbcba0adefbb45fc9eb92e73a7281",
+    "formal/NPFormal/TemplateCostBounds.lean": "c9428cb9f18582a5da6346218a6d6f2357110260162f75e00efd6fa37deb06a1",
+    "formal/NPFormal/TemplateEdgeCounts.lean": "754f7d8609013cfed932bccab0a62f429320f49e735dd5e7dd43663af011fc15",
+    "formal/NPFormal/Testing/GraphCases.lean": "8009a8eb2eb6c4b87e56176c0a707734b983c5c9ddc44ee53dbea26c25100fbb",
+    "formal/NPFormal/Testing/NumericRouteProbes.lean": "9c267e57482979f9fe502ef2d175e9cae4596f678dcff56566acd5176ec5b4c5",
+    "formal/NPFormal/TraversalNeighbors.lean": "5c28253b071a4df949b4f7d9ed2554f0581a608d2f879de305ab52cd2a612dd2",
+    "formal/NPFormal/TraversalSymmetry.lean": "4258bdcd3b93a3f1c548c7ac62d5c1e39c644934fdfdd860d6f962776b98ce36",
+    "formal/NPFormal/TwoPortObstruction.lean": "670155dd29517b6eda7856dc3f367dda04473a78a671719ad24909e789507b37",
+    "formal/NPFormal/TypedCNF.lean": "52081199b43e38470c5e5b7892dd701026385e61b11a679002e85a2ef14b0cec",
+    "formal/NPFormal/UniformCycleTemplate.lean": "ce20c23f10ff648c1291bcbb0523962df495b66ec21d6a26bee93f8e769216be",
+    "formal/NPFormal/UnorderedConstraints.lean": "1b9bb5c23fbff9a15b0fd8035a1b66b96d130b0aa5a6008031d181afa53c5699",
+    "formal/NPFormal/UnsignedFields.lean": "2a039b30a5c240cd0b7c757da104deae9e31ae581aff2da2c4241fbb6c2e5642",
+    "formal/NPFormal/VertexSubsets.lean": "3966fdf6a8b0d495be678334596fc550cca081b9144c8a7b295a05564d39edb3",
+    "formal/NPFormal/WeightedAccumulator.lean": "9361f6eb7b89622ff3422dd6027e143e7aae630e47fe485e427dc6ccd8d8b89a",
+    "formal/NPFormal/WeightedClause.lean": "81ddbc21fb726cdb3fa5362490d3fdaf9bfae061cf0c437f6f992c4a77c7c208",
+    "formal/NPFormal/WeightedCosts.lean": "25e92083b428293bdecf3b65cc8eedd82482fecdf0854819fbbd0b8035d103de",
+    "formal/NPFormal/WeightedRowCosts.lean": "e04ea9420856d636f5d605f864e033038af2288cb9f770d802403324119bbdc4",
+    "formal/NPFormal/WeightedRows.lean": "a913c43b9ab93b66e4cf797636895a71ccf1f058fbd9c30bf230e96a9608fd2c",
+    "formal/NPFormal/WeightedTours.lean": "792110ab5d78e04ee4cc121c72701d055158431c455e829cb87ad87df314c9e5",
+    "formal/NPFormal/WeightedWords.lean": "2573e39c9db1cbee79a25f52fb3137d6e173626bbc185ae5a89493753a945d84",
+    "formal/NPFormal/Witness.lean": "fdc6283432d55a391e29dbdf5499eecfac57ae3695959599f51f288a5e0e9fbe",
+    "formal/NPFormal/WordBackends.lean": "1b0639586c08dcdfa0a5d74081c84086af79d469c254ed666acf3ed17e2f9412",
+    "formal/NPFormal/WordCircuits.lean": "a41b3f9816b520d842380104b8610a5d198d4331573824866e9b44d094a7be50",
+    "formal/check_sat_subset_sum.py": "777b70ebe75df93e84116ac7590e9f3ebb27a2a309d874f8e54ef306d4f383da",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "formal/vendor/palomar/Complexity/SAT.lean": "56edf8fccc9aa9186b8f9ac1f5cec071e05be0c5999d22a1352d41e0851f890c",
+    "formulas.py": "4aded3b267596655f74346639d6bfa966f53a0406ff6c5f7194760673386cbf8",
+    "graphs.py": "a7f7c58d90fc79f593c0b955821f1b6ecdccfcf3901dc57b4d1b9755ff6bccf6",
+    "hamiltonian.py": "7719cecc9771ae05d729bfffb1b9660c4decb544e82f5215417791995e14e2de",
+    "lab.py": "4c217a0b69e822a63800db0be8362599ae4649053bd6442cf956380651a28a96",
+    "model.py": "22a1bf4f8749270ecd1e7ffa60c4f3c3143f3b035d186043485dbe1c5af506c1",
+    "reduction_formulas.json": "5df90beedd16d9408442571edbe6ea14d90078e9d84a5eb0ad298fbea2953aa2",
+    "reductions.json": "f37b718d0f0f2cbdc6b355737bd53ec98f5bb9c87fa05dc777817ae3c2fb6aeb",
+    "reductions.py": "ebaf184eaaa8930e160989c1369acab943d795a73f9e853a6d3c358c539f96e4",
+    "registry.py": "b393592ea81ecab4a8f72a706522a9d1f628d4558ce2bcc3ee8a528f6a784710",
+    "research/circuits/registered_sat_circuit.py": "1cf1c320ca7e21244ee08173aa39bdff89a480492210144fade1b72fde45ea8b",
+    "research/exact_one_reverse/ExactOneEmission.lean": "23b011eb456f9efa8e34f1deddb40404c582caa06d48e5c721c2faa247d3ac9a",
+    "research/exact_one_reverse/ExactOneSizes.lean": "f6a087a44c8e60608051810b86fdba03fbcb00a3ac56ee268d12cf48224b034b",
+    "research/exact_one_reverse/ExactOneTape.lean": "604b0c9ef443d7212af83f30b5c016ee40bf62172dede473b3cd2a38e6de49bf",
+    "research/exact_one_reverse/ExactOneTerminals.lean": "76a4c9499ebef266b3dcc79464aa5d59145c6e761c790099db1ffd0792b919d4",
+    "research/exact_one_reverse/ExactOneWitnesses.lean": "8bbe967b0b5e54f47ec8a8e1a0dcf36034ef6897a3aaddcb7cf68a06a05c189d",
+    "research/exact_one_reverse/compact.py": "58ef95231d57c2211ea169cb4dba91b8c5e4c4e6e6798d540b78e8a5e2111262",
+    "research/hamiltonian_cycle_destinations/SpanningLongestCycle.lean": "e45cec147e9bc0da8b892773a4d1006200cca30cec7671a721b8542edcbd8a10",
+    "research/hamiltonian_cycle_destinations/SplitCycleDestinations.lean": "1b087ea438cfca37dc936386d5d9fde05082326be0cbcea5bfa0050d0fea7b75",
+    "research/hamiltonian_cycle_paths/DirectedCyclePaths.lean": "c5efe34f74bf5a0c7b4342f6c71ed21392864e6b0566216aad8ab1a7189718e5",
+    "research/hamiltonian_cycle_paths/DirectedUndirectedPaths.lean": "6dab51dc4e1e1a9ee6eccb9a14ccc4d595b347b687bde3d54db2231d1522fe98",
+    "research/hamiltonian_cycle_paths/FixedCyclePaths.lean": "4c882c580ce7d50ab0460d977889ea60281dc112c4c92b8c6da9f7a386fba473",
+    "research/hamiltonian_cycle_paths/LastPermutation.lean": "bb99f431bfc87b15deef6bb049e42053cd6d68e1f6dafb37885ac6414e8e0f9a",
+    "research/hamiltonian_cycle_paths/OneLeafCyclePath.lean": "8455e1c5a799d45c6922599195880865f9209e6d485028bb60a520be309eb843",
+    "research/hamiltonian_cycle_paths/OneLeafEdgeCounts.lean": "ebac2ece915cf1b788df63b5949b38ab366e5e4c854e4d047e4d1b5d1fa7a042",
+    "research/hamiltonian_cycle_paths/SeamRotation.lean": "97ede8782c34c325248d8bb0134eff269a9287df5ebcb109f978d237d30c0649",
+    "research/hamiltonian_cycle_paths/SpanningLongestPath.lean": "c7a85bf88c56bf112103645807bfb30ac4bb3e4cf97942db41dfeee7a9ab1551",
+    "research/hamiltonian_cycle_paths/SpanningThresholdMinimum.lean": "96d0a76f7783ed636c5009ec742471032bb198b1b545e87ade68358baa11cd32",
+    "research/hamiltonian_cycle_paths/SplitArcTape.lean": "5b3e4368c6d580d23c58b53322ce3dbebb4d633334f2019e5f1dedfa06e1da07",
+    "research/hamiltonian_cycle_paths/UndirectedPathEndpoints.lean": "f8fee6d37f00bb5b97937dba25dd780c1a41601e9d39f74caae9c9a61cf41186",
+    "research/hamiltonian_guarded_ports/CycleRooting.lean": "9ee97b9364911b3c529a4efe44bd8101df184a6655c6ca5208ea320b330d94b4",
+    "research/hamiltonian_guarded_ports/SelectorWalk.lean": "45b5d30383e3ff7dc1af40fe6bad5eaa7dcfcbbe86ea07cbbf0487628ae2a387",
+    "research/hamiltonian_ports/GuardedClauses.lean": "1dc3330ddf07c69733347428daa12075098b81d2434490aeb21ee912b613f014",
+    "research/hamiltonian_ports/GuardedRows.lean": "cf27d1d6a52a2cc43f8bfac78ca77e88c10aedf55aac8cda5ecda14f8efe85e3",
+    "research/hamiltonian_ports/GuardedUniqueness.lean": "971e4269ba37fac35c887cf24ee5e6792612b316f5c7a2a1d09b4a5f234da606",
+    "research/hamiltonian_ports/PortArcCounts.lean": "ce735891e08c2d5076f3539001ff64ae791f697c91cf4da8515d85d6d073eaeb",
+    "research/hamiltonian_ports/PortArcEmission.lean": "4fd8a185491bbca9e4661df9577310d10244c5346277b87d7454af6773b27d31",
+    "research/hamiltonian_ports/PortBaseWord.lean": "239bf190a69c74e958eeee4cbe27f7cdab3c11921a6bd00cf07a7298113a01cc",
+    "research/hamiltonian_ports/PortChain.lean": "d0c302815bd97e3ad3349ddb20a64a2e50929424b7f4d2eb5e917956f8c171cd",
+    "research/hamiltonian_ports/PortChoice.lean": "ffba3e32d5a98cfa3367414a41eb482c2cac3144067ad0a99c4f8eed8de04945",
+    "research/hamiltonian_ports/PortCodec.lean": "356044dad81a019140ee0a8d56ee4f6a9dfd3cded4c1bf0a7999072d5b36f8d8",
+    "research/hamiltonian_ports/PortEndpoints.lean": "b9c83d0cde6c212a94f04aacc4b0ad394acadf11aaf198f679114d3d51c6b1b0",
+    "research/hamiltonian_ports/PortEntrance.lean": "a0e2970737e8da15592d2803446ee6ebded8c4aed9b07b4a70eb77913d0d9bfb",
+    "research/hamiltonian_ports/PortGraph.lean": "af58a9ccfb11414a9107996a365f1b588dc802630a17fcd90df3074dd478c1b3",
+    "research/hamiltonian_ports/PortGraphIncidence.lean": "beeee4cd3fac2323d015ecb28469c386b6b76cb9fbf093eed2622da82faf6d74",
+    "research/hamiltonian_ports/PortGraphLayout.lean": "4559ef66d857fc538acb6556ceacab6920a714763f97d1a45301f3e4bc2066bd",
+    "research/hamiltonian_ports/PortGraphSlots.lean": "86d66369f6a6a029c3f20087bc21105bfc739520679fe4b2f951f751d67a6b97",
+    "research/hamiltonian_ports/PortGraphs.lean": "7eade80b035ac0b9d8d2bab6ad15373402cdee64e832a0cfe82c011628c16180",
+    "research/hamiltonian_ports/PortLabels.lean": "1ef142bb645eebcfb0c291634d229bbbfb2147f10e660551ad85fe3457f4761b",
+    "research/hamiltonian_ports/PortNumberedCodec.lean": "d3a5bbe02e08cc1d2b43bd2bef84fa1f6f4d5531eed4f3a05fb0f78aa3d55fbe",
+    "research/hamiltonian_ports/PortNumbering.lean": "0fe0354f78ecfa14e3e95907e50ebde8aea699eb502498cfd1af825380bf0d93",
+    "research/hamiltonian_ports/PortRowWord.lean": "baaa10163b72be9e123e083fb90fc0b4f6e431ec25835182d70e7efaf36ed869",
+    "research/hamiltonian_ports/PortSplice.lean": "33d5a9e6d34cd6860dfa363b6a3a4e678d3d10e728d851256ae00bc441a07943",
+    "research/hamiltonian_ports/PortTape.lean": "fa1a9bc208604b14bbc5516eb802ebf5accc8d0b8cdc9354ec961315db3e155d",
+    "research/hamiltonian_ports/PortTraversal.lean": "1e90bfa5da70ba1aed6abec4a4cde3d3bdca1782e40ad639a3fcef81e58ffaf6",
+    "research/hamiltonian_ports/SatCycleSuffixSizes.lean": "c7ae968b54c61fc48d913cc60d117f291d489022e80ecffcb5ca286da6cf18bd",
+    "research/hamiltonian_ports/SatCycleSuffixes.lean": "696c82fcddaac8b7480ba82b4e45d5e4769d8a8e366803432828b1c45ee9b651",
+    "research/hamiltonian_ports/SatPortClauses.lean": "e185d37d32b14d4f792ef594a9b9e78c9f3c3e4a1ec5c8783358e455c0fbe6f0",
+    "research/hamiltonian_ports/SatPortProbes.lean": "03906309ec48d45e91ceabb83a753442c148a066e5984232e26434d54c27a2e1",
+    "research/hamiltonian_ports/SatPortSizes.lean": "3f5b4a511569c3947db5691a579779735d932a333e5c4c3120ea64ac97be959b",
+    "research/hamiltonian_ports/SatPorts.lean": "8907c0d3bec01b8b4f87c7ee5d90a7165169b3488747cdaff5ee67f2314cd202",
+    "research/hamiltonian_ports/TerminalBounds.lean": "106fef654d6c09e4e54b1f547694e4fa1ef65fc0472af2bd95e754f0d516865d",
+    "research/hamiltonian_ports/TerminalPort.lean": "b90f7523cc378c303b78badb1ddd688a94fa960476423f8f4e0f961d924dee25",
+    "research/hamiltonian_ports/TerminalProbes.lean": "65dca8b5546e57d239d696c83dcbad88c2b6b92b1fc16ae1e0760ad03cc82b79",
+    "research/hamiltonian_ports/TerminalRoutes.lean": "03ed264092457ea5dd655636482aa0613ed41ae5980cb319c082db9a78d5c4a2",
+    "research/hamiltonian_ports/TerminalSizes.lean": "fb390c615b96b8b438aa5606907b6b263af03b6e6cd9cf9bb73eab2ae66a7482",
+    "research/hamiltonian_ports/registered_sat_ports.py": "e4b950d92da721a11c73126961f93ed160a0b160e9842e57333b15eb227daf84",
+    "research/hamiltonian_ports/registered_sat_suffixes.py": "cbba5ea471fda72d61b4c289c924f272ca342b7038e9a6d23a4e214a0116c674",
+    "research/hamiltonian_ports/terminal.py": "e5d930bc7a3e2ba770e0f75d990df2412c03001e4bf4fed65343bd866ae8b233",
+    "research/hamiltonian_ports/verify_registered_sat_suffixes.py": "16bac32e5c100fb2297d4c8951bb026cbdd25caae1ce6dafd6d9b4fe1817893e",
+    "research/hamiltonian_ports/verify_terminal.py": "dd00e7af03129a2eb0c943028e880141549a6b091c995519ef1f7ba279117599",
+    "research/lean_checked_replay.py": "732ca98b2891287e0f997e645351ec0a7a16bb3abefbadf17376bae7f50057d7",
+    "research/lean_route_build.py": "548909cc996e1c0e2f949b77210f728554461d2133429d9783d39bef700d5876",
+    "research/long_walks/WalkOneHotCost.lean": "af6c9ed9cdc5886353899a184d6fc7974d42c41765a88c0f4f163121c4a07e3e",
+    "research/maxsat/ClauseFrontier.lean": "1a8ba10725138a4fcd32c4cb1b391ac15d5c564f3d2d0b923e0cd0e9ace95d64",
+    "research/maxsat/ClauseMaxSat.lean": "3cbf68971405fc98034266e11e070d1170732b823cc970f0afcd016d271b3988",
+    "research/maxsat/MaxSatBridge.lean": "322ca901150df55f119c0a6d5b5e533b29cba9371e1307ed8c0e49597ce3ce08",
+    "research/maxsat/clause_frontier.py": "61aa2116b1045278ecc55bb8d6f06fbde56d0618f6c515b8c4d74b6aff284eef",
+    "research/maxsat/routes.py": "147c14ae1791405f57176f5d2db53e6a9b2c00e28135d4f7f9acda143582d3fc",
+    "research/maxsat/verify_clause_frontier.py": "99365faf43ce9cdebfc52d4b5e7ce2f76fcf7caf8a32faaa8be680e71b4f5869",
+    "research/mixed_radix/CNFIndependentTag.lean": "5a43ef1b32d560f4f0d98a4b66657001a7868d7407423c8fbf1951c6b67fd748",
+    "research/mixed_radix/GuardedDecisionPrefix.lean": "808c26d88d142015f9cb7a1d9ebf3d9b8a801097be5beee3d11b343512096e72",
+    "research/mixed_radix/OneHotNarrowComparison.lean": "de0cc375e28f84ea53f0a40f1c2042e0973d245714b2d02ad48e797f38723aa8",
+    "research/mixed_radix/OneHotPrefixCosts.lean": "4fb886daa71490e5cd4a4ec5f1897418d5bce31722249af69da1a8bc834145e8",
+    "research/mixed_radix/OneHotPrefixGuards.lean": "9589f6cc613b7567b406215b992a8fe4d099dcc970b4abdfa36246a49111621f",
+    "research/mixed_radix/verify_lean.py": "c7643cc9dc521b46100ef5528f470389f40169f91ccfed5b7edd7d9688d92ebe",
+    "research/nae_reverse/NaeEmission.lean": "1e93ad224510e0159dbb30e8d31975a66640973f59bafeac485d37c1525e7110",
+    "research/nae_reverse/NaeTape.lean": "f0206769dad459eef2e4037d8cffcaacb92cd5d0cbe5c9ad4f982bc8205c06fd",
+    "research/native_hamiltonian_paths/RegisteredLongestPath.lean": "5317e8357949e0a5287d3fbd4761a9ef2c428d63a00e166405c04dc76940fedd",
+    "research/native_hamiltonian_paths/SplitArcCardinality.lean": "fcbe361754b548b333c2c6b3624cdf59816a0ac1b7d9b1c49767b734b21ea48d",
+    "research/triples/TripleBridge.lean": "ef44d468d73b352fb17b7d0bd32d632f379a74218ad140a6647d8f0169d33e77",
+    "results/maxsat-clause-frontier-lean.json": "fde64e821167e3629513e5566ac524f961e907508a6f4f2156900abc013a1642",
+    "routes.json": "89e34e235ca505308efcbab9c84d7b4b6090f319297f0f0942290e4f4166965d",
+    "routing.py": "383828f6efe265e70d6f48c1c0599c2ac7ea4efad8073443246f09812862284f",
+    "rubin.py": "edd1f6fd9a12fcfa6df7369b4d423283e322fcffe26615f648f21fa96f740984",
+    "testing/fixtures.py": "8056129fb6e721fed33dad6f9682d94540e5495f25c6b9a47c2f134482ef06ec",
+    "transforms/__init__.py": "de550503d2915193c4efe01dfd53042df25f7fae2ce17a0bcbbaa5614684c253",
+    "transforms/boolean.py": "f87e2fa6d7db4a3ab5830ad52bc93b8cc20602c14e7c80e258c3e7ab62082faa",
+    "transforms/coloring.py": "e45109a54228cbb252f3631c4a0e25e5492b9725152daa9dda07cf4dcb7a7765",
+    "transforms/constraints.py": "fed164a3f8f6fdf8da0b9168d4ddb6542bbcea07d141fb9466b61414560de073",
+    "transforms/cuts.py": "85fdb753919a727bc997804e8948f6c371693eade4cd5e0f4abe0e01f01d0330",
+    "transforms/deletions.py": "7c97fcbe22ce59485352364bb824e350c9501c9ac91887a9d907dc802b70e902",
+    "transforms/domination.py": "9ff56268130cb91a7e4b2af4b1fd424c12d71342011127a57d588d3068abdc9e",
+    "transforms/graph_maps.py": "40ea8da28808a47d261f9d5eadecbb351efcfc781fb7be2d8f7d5588b6633061",
+    "transforms/ilp_cnf.py": "cdc73cac514dd6670555cc34151ef30f14f25c5d8a671b3ecebac99c6d3c3a1f",
+    "transforms/maxsat.py": "aa282ef5b2e52d03a7a0674d19cecd4ed6c595f7bd55191ea182c879e90b2077",
+    "transforms/numeric.py": "c480da2db3fc626442b1f15d8e8b51b3ebc1b89e96d7bca9ea2ecafae143bc9d",
+    "transforms/partitions.py": "dcb2baf3667138dd0caa0df9e4bb2bda894f932320ed3de71f6a637b871aca55",
+    "transforms/paths.py": "de0fcb45c1f269c126b0ed128b7de3a0ace37c6cb07f8c919837ee67b7ebc9c4",
+    "transforms/set_matching.py": "80c47459b3c1c2ada586a22caae53e56e3c86dbbfffe82831e155a6d06e91ab2",
+    "transforms/steiner.py": "b5c1a4314538d704e17460f3e5fef104826b23557b39d30c9d02570a7e312d77",
+    "transforms/subset_ilp.py": "151af090a1f83113881b9aaab6f975f31e9b6260405201ab9301877aa0da4f89",
+    "transforms/walks.py": "03de2ef77a8738b0bc9f0c16ed854b4469bb8811a949309e2d2dcfc51c8a6275",
+    "tsp.py": "1279c479085009f33ada1f7c882afd7a253cdab5faec8dc4279ba036032fa906"
+  },
+  "successful": true,
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

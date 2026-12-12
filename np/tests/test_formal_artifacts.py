@@ -1432,12 +1432,12 @@ class FormalArtifactTests(unittest.TestCase):
         self.assertEqual(portfolio_report['tradeoff']['direct/mixed'],[66,91,6006])
         self.assertGreater(portfolio_report['replay']['strict_positive'],0)
         scoped={cell['target']: cell['lean_scoped_route_components'] for cell in atlas['cells']
-                if cell['source']==numeric_frontier.plans.SOURCE and 'lean_scoped_route_components' in cell}
+                if cell['source']==numeric_frontier.plans.SOURCE and cell['target'] in numeric_frontier.plans.TAILS}
         self.assertEqual(scoped,{
             endpoint: [route_frontier['id'],numeric_cube['id'] if endpoint!='partition' else four['id'],
                        mixed_portfolio['id'],'sat-mixed-radix-suffix']
             for endpoint in numeric_frontier.plans.TAILS
-        } | {t: ['maxsat-required-clause-frontier'] for t in ('maxsat', 'weighted-partial-maxsat')})
+        })
         deletion_scopes={(cell['source'],cell['target']) for cell in atlas['cells']
                          if 'deletion-signed-numeric-frontier' in cell.get('lean_scoped_route_components',[])}
         self.assertEqual(deletion_scopes,{
@@ -1582,8 +1582,32 @@ class FormalArtifactTests(unittest.TestCase):
                           if required['id'] in c.get('lean_scoped_route_components', ())}
         self.assertEqual(required_cells, {(s,t) for s in atlas['selected_problems']
                                           for t in ('maxsat','weighted-partial-maxsat') if s != t})
+        from np.research.hamiltonian_ports import verify_terminal
+        terminals = current_focused_receipt(verify_terminal.RECEIPT, verify_terminal.DECLARATIONS)
+        self.assertIsNotNone(terminals)
+        self.assertEqual(len(terminals['registered_consumers']), 413)
+        self.assertEqual(terminals['replay']['prefix_profiles'], 413 * 2 * 3)
+        self.assertEqual(terminals['replay']['ternary_profiles'], 256 * 3)
+        for field in ('strict_savings', 'decision_excess', 'strict_positive', 'lean_pairs',
+                      'complete_yes', 'complete_no', 'measured_endpoints'):
+            self.assertGreater(terminals['replay'][field], 0)
+        terminal_cells = set()
+        for key, target_set, expected in (
+                ('terminal-hamiltonian-ports', set(verify_terminal.ENDS), 363),
+                ('terminal-exact-one-clauses', {verify_terminal.ONE}, 48)):
+            part = components[key]
+            self.assertFalse(part['full_primitive_optimality'] or part['full_route_optimality'])
+            self.assertEqual(part['applicable_contracts'], ['decision','exact','strict_division'])
+            rows = [r for r in terminals['registered_consumers'] if r['target'] in target_set]
+            self.assertEqual(part['registered_suffix_consumers'], [r['id'] for r in rows])
+            actual = {(c['source'],c['target']) for c in atlas['cells']
+                      if key in c.get('lean_scoped_route_components', ())}
+            self.assertEqual(len(actual), expected)
+            self.assertEqual(actual, {(r['source'],r['target']) for r in rows})
+            terminal_cells.update(actual)
         self.assertEqual(atlas['scoped_route_optimality_cells'],
-                         len(required_cells | mixed_cells | deletion_scopes | walk_cells | rank_cells | fifteen_cells | choice_cells | color_cells |
+                         len(terminal_cells | required_cells | mixed_cells | deletion_scopes | walk_cells | rank_cells |
+                             fifteen_cells | choice_cells | color_cells |
                              subset_targets | {(numeric_frontier.plans.SOURCE,q) for q in scoped}))
         self.assertFalse(mixed['full_primitive_optimality'] or mixed['full_route_optimality'])
         for component in (route_frontier,numeric_cube,four,mixed_portfolio,deletion_portfolio):
@@ -1992,6 +2016,42 @@ class FormalArtifactTests(unittest.TestCase):
                 front = route_frontier(source, endpoint)
                 self.assertEqual(set(front), {'direct','compact','compactThree','directChain','compactChain'})
                 self.assertEqual({size_vector(endpoint, r.target) for r in front.values()}, expected)
+
+    def test_terminal_hamiltonian_contracts(self):
+        from np.graphs import GraphSize, cycles
+        from np.hamiltonian import cnf_to_directed_cycle
+        from np.model import CNF
+        from np.reductions import decode_with_tag, encode_with_tag, recover_count
+        from np.research.hamiltonian_ports.terminal import build, through_prefix, DHC, UHC, TSP, ONE
+
+        p = CNF(3, ((1, 2, 3),))
+        self.assertEqual(cnf_to_directed_cycle(p).target.size, GraphSize(120, 247))
+        for mode, expected, size in (
+                ('decision', 12, GraphSize(20, 43)), ('exact', 7, GraphSize(65, 133)),
+                ('strict_division', 14, GraphSize(68, 139))):
+            route = build(p, DHC, contract=mode)
+            self.assertEqual(route.target.size, size)
+            actual = set(cycles(route.target))
+            self.assertEqual(len(actual), expected)
+            self.assertEqual(len({route.decode(y) for y in actual}), 7)
+            if mode == 'decision':
+                with self.assertRaises(ValueError):
+                    recover_count(route, expected)
+            else:
+                self.assertEqual(recover_count(route, expected), 7)
+                for y in actual:
+                    self.assertEqual(encode_with_tag(route, *decode_with_tag(route, y)), y)
+        self.assertEqual(build(CNF(0, ()), UHC).target.size, GraphSize(3, 3))
+        self.assertEqual(build(CNF(1, ((),)), DHC).target.size, GraphSize(0, 0))
+        compact = build(p, ONE).target
+        self.assertEqual((compact.nvars, len(compact.clauses)), (8, 4))
+        self.assertEqual(build(p, TSP).target.parameters['integer_payload_bits'], 18916)
+        with self.assertRaises(ValueError):
+            through_prefix(route, UHC)
+        with self.assertRaises(ValueError):
+            build(p, DHC, metric=True)
+        with self.assertRaises(ValueError):
+            build(p, DHC, contract='unknown')
 
     def test_required_maxsat_clause_frontier(self):
         from np.model import CNF

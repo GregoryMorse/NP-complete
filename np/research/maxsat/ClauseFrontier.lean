@@ -92,10 +92,28 @@ def reduction : ParsimoniousReduction satProblem satProblem where
 def occurrences (xs : Tape n) := (xs.map List.length).sum
 def width (xs : Tape n) := (xs.map List.length).foldr max 0
 
+/-- A nonnegative charge for each row, determined by its arity. -/
+def charge (c : Nat → Nat) (xs : Tape n) := (xs.map (fun r => c r.length)).sum
+
 structure Smaller (xs ys : Tape n) : Prop where
   count : xs.length≤ys.length
   mass : occurrences xs≤occurrences ys
   widest : width xs≤width ys
+  charges : ∀ c : Nat → Nat, (∀ a b, a≤b → c a≤c b) → charge c xs≤charge c ys
+
+theorem erase_charge (c : Nat → Nat) (ys : Tape n) (q : Row n) (present : q∈ys) :
+    charge c ys=c q.length+charge c (ys.erase q) := by
+  induction ys with
+  | nil => cases present
+  | cons y ys ih =>
+    by_cases same : y=q
+    · subst y
+      simp [charge]
+    · have step := ih ((List.mem_cons.mp present).resolve_left (Ne.symm same))
+      simp only [List.erase_cons_tail (show ¬(q==y)=true by simp [Ne.symm same]),
+        List.erase_cons_tail (show ¬(y==q)=true by simp [same])]
+      change c y.length+charge c ys=c q.length+(c y.length+charge c (ys.erase q))
+      omega
 
 theorem erase_cost (ys : Tape n) (q : Row n) (present : q∈ys) :
     occurrences ys=q.length+occurrences (ys.erase q) ∧ width ys=max q.length (width (ys.erase q)) := by
@@ -120,7 +138,7 @@ theorem allocation (xs ys : Tape n) (rel : Row n → Row n → Prop)
     (single : ∀ r∈xs, ∀ s∈xs, ∀ q∈ys, rel r q → rel s q → r=s) : Smaller xs ys := by
   induction xs generalizing ys with
   | nil =>
-    exact ⟨Nat.zero_le _,Nat.zero_le _,Nat.zero_le _⟩
+    exact ⟨Nat.zero_le _,Nat.zero_le _,Nat.zero_le _,fun _ _ => Nat.zero_le _⟩
   | cons r xs ih =>
     obtain ⟨q,hq,assigned⟩ := existsRow r List.mem_cons_self
     have cost := (simple r List.mem_cons_self).length_le_of_subset (pays r List.mem_cons_self q hq assigned)
@@ -141,13 +159,16 @@ theorem allocation (xs ys : Tape n) (rel : Row n → Row n → Prop)
     have sum := erase_cost ys q hq
     have sub := List.length_erase_of_mem hq
     have positive := List.length_pos_of_mem hq
-    obtain ⟨number,mass,widest⟩ := tail
+    obtain ⟨number,mass,widest,charges⟩ := tail
     constructor
     · rw [List.length_cons]; omega
     · change r.length+occurrences xs≤occurrences ys
       omega
     · change max r.length (width xs)≤width ys
       omega
+    · intro c mono
+      rw [erase_charge c ys q hq]
+      exact Nat.add_le_add (mono _ _ cost) (charges c mono)
 
 theorem minimal {xs : Tape n} (distinct : xs.Pairwise apart) {r s : Row n}
     (hr : r∈xs) (hs : s∈xs) (sub : r⊆s) : r=s := by

@@ -2330,3 +2330,72 @@ No claim covers arbitrary score thresholds, soft costs,
 auxiliary encodings or a change of prefix. Subsumption is standard.
 Publication priority for the combined comparison is unassessed.
 [Clause proof](research/maxsat/ClauseFrontier.lean) · [Endpoint proof](research/maxsat/ClauseMaxSat.lean) · [Compiler](research/maxsat/clause_frontier.py) · [Replay](results/maxsat-clause-frontier-lean.json).
+
+## RR097. Short terminals for guarded Hamiltonian routes
+
+The anchor-free signed exact-one terminal can feed the numbered
+Hamiltonian ports directly. For a fixed live CNF let `u` count its
+nonunit clauses and `p` equal one if any clause is present and
+zero otherwise. The short terminal saves `2p+3u` internal bits and
+`p+3u` triples relative to the pinned construction. Each internal
+bit costs three vertices and six arcs. Each triple costs ten
+vertices and 21 arcs. The directed savings therefore equal
+`16p+39u` vertices and `33p+81u` arcs. Splitting into undirected
+triples saves `48p+117u` vertices and `65p+159u` edges. These
+differences compare the same CNF on both sides. Preprocessing can
+save more. Both routes use the same special cases for rejection
+and for the true empty input.
+
+The row allocation lemma of RR096 now proves a lower bound for
+**every nonnegative nondecreasing function of row width**, summed
+over the tape. In particular it applies separately to the indicator
+of width at least two and to `max(width-2,0)`. This matters because
+subtracting two independently minimized size coordinates would not
+give a lower bound on the number of OR gates. The retained CNF
+minimizes both terms simultaneously. The exact compiler chooses
+short terminals. Strict recovery adds one independent bit and has
+divisor two. For decision, optional slots weakly dominate both
+mandatory layouts in the two graph coordinates.
+
+| Construction for a single three-literal clause on three variables | Vertices | Arcs | Rooted cycles |
+|---|---:|---:|---:|
+| Registered pinned exact | 120 | 247 | 7 |
+| Short terminal exact | 65 | 133 | 7 |
+| Short terminal strict | 68 | 139 | 14 |
+| Optional decision | 20 | 43 | 12 |
+
+Lean proves the bounds after a fixed exact CNF prefix, under mutual
+single-clause subsumption after normalization or, given critical
+words, all equivalent conjunctions on those bits. The layouts use
+the specified numbered rows, the pinned or short terminal family,
+optional detours for decision, and independent free tags for strict
+recovery. The result transports to the registered path and spanning
+walk suffixes, and to TSP order and dense integer payload separately
+in each weight mode. For the example above, the zero-one TSP
+payload drops from 64,621 to 18,916 bits. Changes of prefix, shared
+gates, other row geometries and arbitrary encodings remain open.
+Publication priority for the combined comparison is unassessed.
+
+The focused replay audits 48 Lean declarations. It checks 62
+directed graphs against the sparse Lean tapes and 102 Lean witness
+round trips. The Python checks include 2,478 registered construction
+profiles, 180 direct examples and all 256 subsets of the eight
+signed ternary clauses in all three modes. They enumerate 2,847
+complete target inventories. Another 579 exceed the inventory
+caps and receive size checks and, where available, witness replay.
+The verifier records 268 decision profiles with excess witnesses
+and 435 positive strict profiles with exactly doubled counts.
+[Construction and formulas](HAMILTONIAN.md#short-exact-one-terminals-and-optional-detours) · [Proof](research/hamiltonian_ports/TerminalRoutes.lean) · [Replay](results/terminal-hamiltonian-lean.json).
+
+The [separate native census](research/hamiltonian_ports/verify_terminal_fibers.py)
+removes the inventory cap for the ternary cube. It enumerates all
+1,536 combinations of 256 clause sets, two cycle domains and three
+contracts, up to 453 directed or 1,359 undirected vertices. In each
+domain the totals are 1,024 exact, 2,048 strict and 6,912 optional
+cycles. For a fixed assignment each of the eight rows can be absent
+or visited at any true occurrence. Summing over clause subsets gives
+`1*2^3*3^3*4=864` optional cycles per assignment. The checker verifies
+the product separately for every satisfying assignment of each input.
+On 192 of the 256 inputs, the optional fibers have unequal sizes.
+This is finite evidence for the per-assignment product formula.
+Reproduce with `python -Bm np.research.hamiltonian_ports.verify_terminal_fibers`.

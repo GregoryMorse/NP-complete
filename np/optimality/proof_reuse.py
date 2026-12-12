@@ -2209,6 +2209,53 @@ def maxsat_frontier_components(data, components):
     )]
 
 
+def terminal_port_components(data, components):
+    """Track only those terminal alternatives with verified registered counterparts."""
+    from np.research.hamiltonian_ports import verify_terminal as audit
+    from np.routing import route_registry
+
+    receipt = current_focused_receipt(audit.RECEIPT, audit.DECLARATIONS)
+    if receipt is None:
+        return []
+    roster = list(audit.compiler.consumers(data, route_registry()))
+    if roster != receipt.get('registered_consumers'):
+        return []
+    active = [c for c in components if c['evidence'] == 'kernel_checked_component']
+    exact = {r for c in active for r in c.get('exact_route_consumers', ())}
+    sources = {'sat-hamiltonian-numbered-exact', 'sat-cycle-registered-exact-suffixes',
+               'exact-one-reverse-registered-routes'}
+    steps = {key for c in active if c['id'] in sources for key in c['primitive_consumers']}
+    matches = [r for r in roster if set(r['suffix']) <= steps and
+               (r['id'] in exact or (not r['prefix'] and r['suffix'] == [r['id']]))]
+    result = []
+    for one, identifier, scope in (
+        (False, 'terminal-hamiltonian-ports',
+         'Use guarded numbered rows with optional detours for decision, and either pinned OR gates '
+         'or short signed terminals for counting. Compare vertices and physical edges or arcs after '
+         'the specified cycle and path suffixes, including spanning thresholds. For TSP compare order '
+         'and integer payload separately in zero-one and positive metric mode.'),
+        (True, 'terminal-exact-one-clauses',
+         'Compare variables and triples under the pinned and anchor-free signed exact-one compilers. '
+         'Decision uses the same witness map as the exact construction.'),
+    ):
+        routes = [r for r in matches if (r['target'] == audit.ONE) == one]
+        if not routes:
+            continue
+        cells = {(r['source'], r['target']) for r in routes}
+        result.append(dict(
+            id=identifier, evidence='kernel_checked_component', verification=audit.RECEIPT,
+            theorems=list(audit.DECLARATIONS), primitive_consumers=[],
+            registered_suffix_consumers=[r['id'] for r in routes],
+            scoped_route_cells=[dict(source=s, target=t) for s,t in sorted(cells)],
+            applicable_contracts=['decision', 'exact', 'strict_division'], strict_factor=2,
+            scope='Fix the exact CNF prefix. Compare mutual single-clause subsumption after normalization '
+                  'or, with critical assignments, all equivalent conjunctions on those coordinates. '
+                  'Strict recovery uses independent free bits. ' + scope,
+            relative_reference_dominance=True, full_primitive_optimality=False, full_route_optimality=False,
+        ))
+    return result
+
+
 def maxsat_outgoing_components(data):
     from np.research.maxsat import outgoing_routes as recipes
     from np.research.maxsat.verify_outgoing import BRIDGES, MINIMA, RECEIPT
@@ -4578,4 +4625,5 @@ def formal_components(data):
     result['components'].extend(exact_one_reverse_components(data))
     result['components'].extend(positive_exact_one_components(data))
     result['components'].extend(maxsat_frontier_components(data, result['components']))
+    result['components'].extend(terminal_port_components(data, result['components']))
     return result

@@ -120,7 +120,7 @@
     "hard_bytes": 1450000000,
     "kind": "Windows Job Object commit limit"
   },
-  "peak_job_commit_bytes": 998064128,
+  "peak_job_commit_bytes": 993730560,
   "registered_consumers": [
     {
       "id": "K25-maxsat-sat",
@@ -1325,7 +1325,7 @@
     "research/lean_checked_replay.py": "732ca98b2891287e0f997e645351ec0a7a16bb3abefbadf17376bae7f50057d7",
     "research/lean_route_build.py": "548909cc996e1c0e2f949b77210f728554461d2133429d9783d39bef700d5876",
     "research/long_walks/WalkOneHotCost.lean": "af6c9ed9cdc5886353899a184d6fc7974d42c41765a88c0f4f163121c4a07e3e",
-    "research/maxsat/ClauseFrontier.lean": "7c6a424e1c309507a67cda7f95da68d8951ece22306c2d33d24e0fc1610d3170",
+    "research/maxsat/ClauseFrontier.lean": "1a8ba10725138a4fcd32c4cb1b391ac15d5c564f3d2d0b923e0cd0e9ace95d64",
     "research/maxsat/ClauseMaxSat.lean": "3cbf68971405fc98034266e11e070d1170732b823cc970f0afcd016d271b3988",
     "research/maxsat/MaxSatBridge.lean": "322ca901150df55f119c0a6d5b5e533b29cba9371e1307ed8c0e49597ce3ce08",
     "research/maxsat/clause_frontier.py": "61aa2116b1045278ecc55bb8d6f06fbde56d0618f6c515b8c4d74b6aff284eef",

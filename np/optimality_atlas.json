@@ -21887,6 +21887,2203 @@
         "relative_reference_dominance": true,
         "full_primitive_optimality": false,
         "full_route_optimality": false
+      },
+      {
+        "id": "terminal-hamiltonian-ports",
+        "evidence": "kernel_checked_component",
+        "verification": "results/terminal-hamiltonian-lean.json",
+        "theorems": [
+          "NPFormal.TerminalPort.tape_sizes",
+          "NPFormal.TerminalPort.inputWitnesses",
+          "NPFormal.TerminalPort.directed",
+          "NPFormal.TerminalPort.symmetric",
+          "NPFormal.TerminalPort.optionalSymmetric",
+          "NPFormal.TerminalPort.decisionVia",
+          "NPFormal.TerminalPort.exactVia",
+          "NPFormal.TerminalPort.strictVia",
+          "NPFormal.TerminalPort.pinned_sym",
+          "NPFormal.TerminalPort.terminal_sym",
+          "NPFormal.TerminalPort.optional_sym",
+          "NPFormal.TerminalPort.counted",
+          "NPFormal.TerminalPort.raw",
+          "NPFormal.TerminalPort.directed_sizes",
+          "NPFormal.TerminalPort.symmetric_sizes",
+          "NPFormal.TerminalPort.terminal_saves",
+          "NPFormal.TerminalPort.critical_empty",
+          "NPFormal.TerminalPort.shape_reduced",
+          "NPFormal.TerminalPort.comparison",
+          "NPFormal.TerminalPort.local_minimum",
+          "NPFormal.TerminalPort.semantic_minimum",
+          "NPFormal.TerminalPort.raw_minimum",
+          "NPFormal.TerminalPort.optional_le",
+          "NPFormal.TerminalPort.core_optimum",
+          "NPFormal.TerminalPort.cycle_optimum",
+          "NPFormal.TerminalPort.triple_optimum",
+          "NPFormal.TerminalPort.sizes",
+          "NPFormal.TerminalPort.path_mono",
+          "NPFormal.TerminalPort.tour_mono",
+          "NPFormal.TerminalPort.optimal",
+          "NPFormal.TerminalPort.fixed_prefix",
+          "NPFormal.TerminalPort.fixed_decision",
+          "NPFormal.ClauseFrontier.attained",
+          "NPFormal.ClauseFrontier.unate_critical",
+          "NPFormal.ExactOneWitnesses.exact",
+          "NPFormal.ExactOneSizes.compact_saves",
+          "NPFormal.SatCycleSuffixSizes.path_sizes",
+          "NPFormal.SatCycleSuffixSizes.fixed_positions",
+          "NPFormal.SatCycleSuffixSizes.longest_cycle_sizes",
+          "NPFormal.SatCycleSuffixSizes.longest_path_sizes",
+          "NPFormal.SatCycleSuffixes.directedPath",
+          "NPFormal.SatCycleSuffixes.undirectedPath",
+          "NPFormal.SatCycleSuffixes.fixedPath",
+          "NPFormal.SatCycleSuffixes.longestPath",
+          "NPFormal.SatCycleSuffixes.longestCycle",
+          "NPFormal.HamiltonianCosts.reduction",
+          "NPFormal.HamiltonianCosts.zero_one_parameters",
+          "NPFormal.HamiltonianCosts.metric_parameters"
+        ],
+        "primitive_consumers": [],
+        "registered_suffix_consumers": [
+          "H03-sat",
+          "H03-3sat",
+          "H06-sat",
+          "H06-3sat",
+          "C01-sat-tsp",
+          "CREF-metric-sat-tsp",
+          "C02-3sat-tsp",
+          "CREF-metric-3sat-tsp",
+          "C04-tsp-dhc",
+          "C05-tsp-uhc",
+          "C10-sat-directed-hamiltonian-path",
+          "C10-sat-undirected-hamiltonian-path",
+          "C10-sat-st-directed-hamiltonian-path",
+          "C10-sat-longest-path",
+          "C10-sat-longest-cycle",
+          "C10-3sat-directed-hamiltonian-path",
+          "C10-3sat-undirected-hamiltonian-path",
+          "C10-3sat-st-directed-hamiltonian-path",
+          "C10-3sat-longest-path",
+          "C10-3sat-longest-cycle",
+          "C10-tsp-directed-hamiltonian-path",
+          "C10-tsp-undirected-hamiltonian-path",
+          "C10-tsp-st-directed-hamiltonian-path",
+          "C10-tsp-longest-path",
+          "C10-tsp-longest-cycle",
+          "C10-binary-ilp-directed-hamiltonian-cycle",
+          "C10-binary-ilp-undirected-hamiltonian-cycle",
+          "C10-binary-ilp-tsp",
+          "C10-binary-ilp-directed-hamiltonian-path",
+          "C10-binary-ilp-undirected-hamiltonian-path",
+          "C10-binary-ilp-st-directed-hamiltonian-path",
+          "C10-binary-ilp-longest-path",
+          "C10-binary-ilp-longest-cycle",
+          "C10-vertex-cover-directed-hamiltonian-cycle",
+          "C10-vertex-cover-undirected-hamiltonian-cycle",
+          "C10-vertex-cover-tsp",
+          "C10-vertex-cover-directed-hamiltonian-path",
+          "C10-vertex-cover-undirected-hamiltonian-path",
+          "C10-vertex-cover-st-directed-hamiltonian-path",
+          "C10-vertex-cover-longest-path",
+          "C10-vertex-cover-longest-cycle",
+          "C10-independent-set-directed-hamiltonian-cycle",
+          "C10-independent-set-undirected-hamiltonian-cycle",
+          "C10-independent-set-tsp",
+          "C10-independent-set-directed-hamiltonian-path",
+          "C10-independent-set-undirected-hamiltonian-path",
+          "C10-independent-set-st-directed-hamiltonian-path",
+          "C10-independent-set-longest-path",
+          "C10-independent-set-longest-cycle",
+          "C10-clique-directed-hamiltonian-cycle",
+          "C10-clique-undirected-hamiltonian-cycle",
+          "C10-clique-tsp",
+          "C10-clique-directed-hamiltonian-path",
+          "C10-clique-undirected-hamiltonian-path",
+          "C10-clique-st-directed-hamiltonian-path",
+          "C10-clique-longest-path",
+          "C10-clique-longest-cycle",
+          "C10-exact-cover-directed-hamiltonian-cycle",
+          "C10-exact-cover-undirected-hamiltonian-cycle",
+          "C10-exact-cover-tsp",
+          "C10-exact-cover-directed-hamiltonian-path",
+          "C10-exact-cover-undirected-hamiltonian-path",
+          "C10-exact-cover-st-directed-hamiltonian-path",
+          "C10-exact-cover-longest-path",
+          "C10-exact-cover-longest-cycle",
+          "C10-set-cover-directed-hamiltonian-cycle",
+          "C10-set-cover-undirected-hamiltonian-cycle",
+          "C10-set-cover-tsp",
+          "C10-set-cover-directed-hamiltonian-path",
+          "C10-set-cover-undirected-hamiltonian-path",
+          "C10-set-cover-st-directed-hamiltonian-path",
+          "C10-set-cover-longest-path",
+          "C10-set-cover-longest-cycle",
+          "C10-hitting-set-directed-hamiltonian-cycle",
+          "C10-hitting-set-undirected-hamiltonian-cycle",
+          "C10-hitting-set-tsp",
+          "C10-hitting-set-directed-hamiltonian-path",
+          "C10-hitting-set-undirected-hamiltonian-path",
+          "C10-hitting-set-st-directed-hamiltonian-path",
+          "C10-hitting-set-longest-path",
+          "C10-hitting-set-longest-cycle",
+          "C10-graph-coloring-directed-hamiltonian-cycle",
+          "C10-graph-coloring-undirected-hamiltonian-cycle",
+          "C10-graph-coloring-tsp",
+          "C10-graph-coloring-directed-hamiltonian-path",
+          "C10-graph-coloring-undirected-hamiltonian-path",
+          "C10-graph-coloring-st-directed-hamiltonian-path",
+          "C10-graph-coloring-longest-path",
+          "C10-graph-coloring-longest-cycle",
+          "C10-3-coloring-directed-hamiltonian-cycle",
+          "C10-3-coloring-undirected-hamiltonian-cycle",
+          "C10-3-coloring-tsp",
+          "C10-3-coloring-directed-hamiltonian-path",
+          "C10-3-coloring-undirected-hamiltonian-path",
+          "C10-3-coloring-st-directed-hamiltonian-path",
+          "C10-3-coloring-longest-path",
+          "C10-3-coloring-longest-cycle",
+          "C10-subset-sum-directed-hamiltonian-cycle",
+          "C10-subset-sum-undirected-hamiltonian-cycle",
+          "C10-subset-sum-tsp",
+          "C10-subset-sum-directed-hamiltonian-path",
+          "C10-subset-sum-undirected-hamiltonian-path",
+          "C10-subset-sum-st-directed-hamiltonian-path",
+          "C10-subset-sum-longest-path",
+          "C10-subset-sum-longest-cycle",
+          "C10-knapsack-directed-hamiltonian-cycle",
+          "C10-knapsack-undirected-hamiltonian-cycle",
+          "C10-knapsack-tsp",
+          "C10-knapsack-directed-hamiltonian-path",
+          "C10-knapsack-undirected-hamiltonian-path",
+          "C10-knapsack-st-directed-hamiltonian-path",
+          "C10-knapsack-longest-path",
+          "C10-knapsack-longest-cycle",
+          "C10-partition-directed-hamiltonian-cycle",
+          "C10-partition-undirected-hamiltonian-cycle",
+          "C10-partition-tsp",
+          "C10-partition-directed-hamiltonian-path",
+          "C10-partition-undirected-hamiltonian-path",
+          "C10-partition-st-directed-hamiltonian-path",
+          "C10-partition-longest-path",
+          "C10-partition-longest-cycle",
+          "C10-max-cut-directed-hamiltonian-cycle",
+          "C10-max-cut-undirected-hamiltonian-cycle",
+          "C10-max-cut-tsp",
+          "C10-max-cut-directed-hamiltonian-path",
+          "C10-max-cut-undirected-hamiltonian-path",
+          "C10-max-cut-st-directed-hamiltonian-path",
+          "C10-max-cut-longest-path",
+          "C10-max-cut-longest-cycle",
+          "C10-maxsat-directed-hamiltonian-cycle",
+          "C10-maxsat-undirected-hamiltonian-cycle",
+          "C10-maxsat-tsp",
+          "C10-maxsat-directed-hamiltonian-path",
+          "C10-maxsat-undirected-hamiltonian-path",
+          "C10-maxsat-st-directed-hamiltonian-path",
+          "C10-maxsat-longest-path",
+          "C10-maxsat-longest-cycle",
+          "C10-weighted-partial-maxsat-directed-hamiltonian-cycle",
+          "C10-weighted-partial-maxsat-undirected-hamiltonian-cycle",
+          "C10-weighted-partial-maxsat-tsp",
+          "C10-weighted-partial-maxsat-directed-hamiltonian-path",
+          "C10-weighted-partial-maxsat-undirected-hamiltonian-path",
+          "C10-weighted-partial-maxsat-st-directed-hamiltonian-path",
+          "C10-weighted-partial-maxsat-longest-path",
+          "C10-weighted-partial-maxsat-longest-cycle",
+          "C10-directed-hamiltonian-path-undirected-hamiltonian-cycle",
+          "C10-directed-hamiltonian-path-tsp",
+          "C10-directed-hamiltonian-path-longest-cycle",
+          "C10-undirected-hamiltonian-path-directed-hamiltonian-cycle",
+          "C10-undirected-hamiltonian-path-directed-hamiltonian-path",
+          "C10-undirected-hamiltonian-path-st-directed-hamiltonian-path",
+          "C10-steiner-tree-directed-hamiltonian-cycle",
+          "C10-steiner-tree-undirected-hamiltonian-cycle",
+          "C10-steiner-tree-tsp",
+          "C10-steiner-tree-directed-hamiltonian-path",
+          "C10-steiner-tree-undirected-hamiltonian-path",
+          "C10-steiner-tree-st-directed-hamiltonian-path",
+          "C10-steiner-tree-longest-path",
+          "C10-steiner-tree-longest-cycle",
+          "C10-dominating-set-directed-hamiltonian-cycle",
+          "C10-dominating-set-undirected-hamiltonian-cycle",
+          "C10-dominating-set-tsp",
+          "C10-dominating-set-directed-hamiltonian-path",
+          "C10-dominating-set-undirected-hamiltonian-path",
+          "C10-dominating-set-st-directed-hamiltonian-path",
+          "C10-dominating-set-longest-path",
+          "C10-dominating-set-longest-cycle",
+          "C10-set-packing-directed-hamiltonian-cycle",
+          "C10-set-packing-undirected-hamiltonian-cycle",
+          "C10-set-packing-tsp",
+          "C10-set-packing-directed-hamiltonian-path",
+          "C10-set-packing-undirected-hamiltonian-path",
+          "C10-set-packing-st-directed-hamiltonian-path",
+          "C10-set-packing-longest-path",
+          "C10-set-packing-longest-cycle",
+          "C10-x3c-directed-hamiltonian-cycle",
+          "C10-x3c-undirected-hamiltonian-cycle",
+          "C10-x3c-tsp",
+          "C10-x3c-directed-hamiltonian-path",
+          "C10-x3c-undirected-hamiltonian-path",
+          "C10-x3c-st-directed-hamiltonian-path",
+          "C10-x3c-longest-path",
+          "C10-x3c-longest-cycle",
+          "C10-3-dimensional-matching-directed-hamiltonian-cycle",
+          "C10-3-dimensional-matching-undirected-hamiltonian-cycle",
+          "C10-3-dimensional-matching-tsp",
+          "C10-3-dimensional-matching-directed-hamiltonian-path",
+          "C10-3-dimensional-matching-undirected-hamiltonian-path",
+          "C10-3-dimensional-matching-st-directed-hamiltonian-path",
+          "C10-3-dimensional-matching-longest-path",
+          "C10-3-dimensional-matching-longest-cycle",
+          "C10-perfect-3-dimensional-matching-directed-hamiltonian-cycle",
+          "C10-perfect-3-dimensional-matching-undirected-hamiltonian-cycle",
+          "C10-perfect-3-dimensional-matching-tsp",
+          "C10-perfect-3-dimensional-matching-directed-hamiltonian-path",
+          "C10-perfect-3-dimensional-matching-undirected-hamiltonian-path",
+          "C10-perfect-3-dimensional-matching-st-directed-hamiltonian-path",
+          "C10-perfect-3-dimensional-matching-longest-path",
+          "C10-perfect-3-dimensional-matching-longest-cycle",
+          "C10-positive-1-in-3sat-directed-hamiltonian-cycle",
+          "C10-positive-1-in-3sat-undirected-hamiltonian-cycle",
+          "C10-positive-1-in-3sat-tsp",
+          "C10-positive-1-in-3sat-directed-hamiltonian-path",
+          "C10-positive-1-in-3sat-undirected-hamiltonian-path",
+          "C10-positive-1-in-3sat-st-directed-hamiltonian-path",
+          "C10-positive-1-in-3sat-longest-path",
+          "C10-positive-1-in-3sat-longest-cycle",
+          "C10-1-in-3sat-directed-hamiltonian-cycle",
+          "C10-1-in-3sat-undirected-hamiltonian-cycle",
+          "C10-1-in-3sat-tsp",
+          "C10-1-in-3sat-directed-hamiltonian-path",
+          "C10-1-in-3sat-undirected-hamiltonian-path",
+          "C10-1-in-3sat-st-directed-hamiltonian-path",
+          "C10-1-in-3sat-longest-path",
+          "C10-1-in-3sat-longest-cycle",
+          "C10-nae-3sat-directed-hamiltonian-cycle",
+          "C10-nae-3sat-undirected-hamiltonian-cycle",
+          "C10-nae-3sat-tsp",
+          "C10-nae-3sat-directed-hamiltonian-path",
+          "C10-nae-3sat-undirected-hamiltonian-path",
+          "C10-nae-3sat-st-directed-hamiltonian-path",
+          "C10-nae-3sat-longest-path",
+          "C10-nae-3sat-longest-cycle",
+          "C10-positive-nae-3sat-directed-hamiltonian-cycle",
+          "C10-positive-nae-3sat-undirected-hamiltonian-cycle",
+          "C10-positive-nae-3sat-tsp",
+          "C10-positive-nae-3sat-directed-hamiltonian-path",
+          "C10-positive-nae-3sat-undirected-hamiltonian-path",
+          "C10-positive-nae-3sat-st-directed-hamiltonian-path",
+          "C10-positive-nae-3sat-longest-path",
+          "C10-positive-nae-3sat-longest-cycle",
+          "C10-circuit-sat-directed-hamiltonian-cycle",
+          "C10-circuit-sat-undirected-hamiltonian-cycle",
+          "C10-circuit-sat-tsp",
+          "C10-circuit-sat-directed-hamiltonian-path",
+          "C10-circuit-sat-undirected-hamiltonian-path",
+          "C10-circuit-sat-st-directed-hamiltonian-path",
+          "C10-circuit-sat-longest-path",
+          "C10-circuit-sat-longest-cycle",
+          "C10-pseudo-boolean-sat-directed-hamiltonian-cycle",
+          "C10-pseudo-boolean-sat-undirected-hamiltonian-cycle",
+          "C10-pseudo-boolean-sat-tsp",
+          "C10-pseudo-boolean-sat-directed-hamiltonian-path",
+          "C10-pseudo-boolean-sat-undirected-hamiltonian-path",
+          "C10-pseudo-boolean-sat-st-directed-hamiltonian-path",
+          "C10-pseudo-boolean-sat-longest-path",
+          "C10-pseudo-boolean-sat-longest-cycle",
+          "C10-qubo-threshold-directed-hamiltonian-cycle",
+          "C10-qubo-threshold-undirected-hamiltonian-cycle",
+          "C10-qubo-threshold-tsp",
+          "C10-qubo-threshold-directed-hamiltonian-path",
+          "C10-qubo-threshold-undirected-hamiltonian-path",
+          "C10-qubo-threshold-st-directed-hamiltonian-path",
+          "C10-qubo-threshold-longest-path",
+          "C10-qubo-threshold-longest-cycle",
+          "C10-finite-csp-directed-hamiltonian-cycle",
+          "C10-finite-csp-undirected-hamiltonian-cycle",
+          "C10-finite-csp-tsp",
+          "C10-finite-csp-directed-hamiltonian-path",
+          "C10-finite-csp-undirected-hamiltonian-path",
+          "C10-finite-csp-st-directed-hamiltonian-path",
+          "C10-finite-csp-longest-path",
+          "C10-finite-csp-longest-cycle",
+          "C10-binary-csp-directed-hamiltonian-cycle",
+          "C10-binary-csp-undirected-hamiltonian-cycle",
+          "C10-binary-csp-tsp",
+          "C10-binary-csp-directed-hamiltonian-path",
+          "C10-binary-csp-undirected-hamiltonian-path",
+          "C10-binary-csp-st-directed-hamiltonian-path",
+          "C10-binary-csp-longest-path",
+          "C10-binary-csp-longest-cycle",
+          "C10-list-3-coloring-directed-hamiltonian-cycle",
+          "C10-list-3-coloring-undirected-hamiltonian-cycle",
+          "C10-list-3-coloring-tsp",
+          "C10-list-3-coloring-directed-hamiltonian-path",
+          "C10-list-3-coloring-undirected-hamiltonian-path",
+          "C10-list-3-coloring-st-directed-hamiltonian-path",
+          "C10-list-3-coloring-longest-path",
+          "C10-list-3-coloring-longest-cycle",
+          "C10-precoloring-extension-3-directed-hamiltonian-cycle",
+          "C10-precoloring-extension-3-undirected-hamiltonian-cycle",
+          "C10-precoloring-extension-3-tsp",
+          "C10-precoloring-extension-3-directed-hamiltonian-path",
+          "C10-precoloring-extension-3-undirected-hamiltonian-path",
+          "C10-precoloring-extension-3-st-directed-hamiltonian-path",
+          "C10-precoloring-extension-3-longest-path",
+          "C10-precoloring-extension-3-longest-cycle",
+          "C10-graph-homomorphism-directed-hamiltonian-cycle",
+          "C10-graph-homomorphism-undirected-hamiltonian-cycle",
+          "C10-graph-homomorphism-tsp",
+          "C10-graph-homomorphism-directed-hamiltonian-path",
+          "C10-graph-homomorphism-undirected-hamiltonian-path",
+          "C10-graph-homomorphism-st-directed-hamiltonian-path",
+          "C10-graph-homomorphism-longest-path",
+          "C10-graph-homomorphism-longest-cycle",
+          "C10-subgraph-isomorphism-directed-hamiltonian-cycle",
+          "C10-subgraph-isomorphism-undirected-hamiltonian-cycle",
+          "C10-subgraph-isomorphism-tsp",
+          "C10-subgraph-isomorphism-directed-hamiltonian-path",
+          "C10-subgraph-isomorphism-undirected-hamiltonian-path",
+          "C10-subgraph-isomorphism-st-directed-hamiltonian-path",
+          "C10-subgraph-isomorphism-longest-path",
+          "C10-subgraph-isomorphism-longest-cycle",
+          "C10-induced-subgraph-isomorphism-directed-hamiltonian-cycle",
+          "C10-induced-subgraph-isomorphism-undirected-hamiltonian-cycle",
+          "C10-induced-subgraph-isomorphism-tsp",
+          "C10-induced-subgraph-isomorphism-directed-hamiltonian-path",
+          "C10-induced-subgraph-isomorphism-undirected-hamiltonian-path",
+          "C10-induced-subgraph-isomorphism-st-directed-hamiltonian-path",
+          "C10-induced-subgraph-isomorphism-longest-path",
+          "C10-induced-subgraph-isomorphism-longest-cycle",
+          "C10-feedback-vertex-set-directed-hamiltonian-cycle",
+          "C10-feedback-vertex-set-undirected-hamiltonian-cycle",
+          "C10-feedback-vertex-set-tsp",
+          "C10-feedback-vertex-set-directed-hamiltonian-path",
+          "C10-feedback-vertex-set-undirected-hamiltonian-path",
+          "C10-feedback-vertex-set-st-directed-hamiltonian-path",
+          "C10-feedback-vertex-set-longest-path",
+          "C10-feedback-vertex-set-longest-cycle",
+          "C10-directed-feedback-vertex-set-directed-hamiltonian-cycle",
+          "C10-directed-feedback-vertex-set-undirected-hamiltonian-cycle",
+          "C10-directed-feedback-vertex-set-tsp",
+          "C10-directed-feedback-vertex-set-directed-hamiltonian-path",
+          "C10-directed-feedback-vertex-set-undirected-hamiltonian-path",
+          "C10-directed-feedback-vertex-set-st-directed-hamiltonian-path",
+          "C10-directed-feedback-vertex-set-longest-path",
+          "C10-directed-feedback-vertex-set-longest-cycle",
+          "C10-directed-feedback-arc-set-directed-hamiltonian-cycle",
+          "C10-directed-feedback-arc-set-undirected-hamiltonian-cycle",
+          "C10-directed-feedback-arc-set-tsp",
+          "C10-directed-feedback-arc-set-directed-hamiltonian-path",
+          "C10-directed-feedback-arc-set-undirected-hamiltonian-path",
+          "C10-directed-feedback-arc-set-st-directed-hamiltonian-path",
+          "C10-directed-feedback-arc-set-longest-path",
+          "C10-directed-feedback-arc-set-longest-cycle",
+          "C10-odd-cycle-transversal-directed-hamiltonian-cycle",
+          "C10-odd-cycle-transversal-undirected-hamiltonian-cycle",
+          "C10-odd-cycle-transversal-tsp",
+          "C10-odd-cycle-transversal-directed-hamiltonian-path",
+          "C10-odd-cycle-transversal-undirected-hamiltonian-path",
+          "C10-odd-cycle-transversal-st-directed-hamiltonian-path",
+          "C10-odd-cycle-transversal-longest-path",
+          "C10-odd-cycle-transversal-longest-cycle",
+          "C10-vertex-clique-partition-directed-hamiltonian-cycle",
+          "C10-vertex-clique-partition-undirected-hamiltonian-cycle",
+          "C10-vertex-clique-partition-tsp",
+          "C10-vertex-clique-partition-directed-hamiltonian-path",
+          "C10-vertex-clique-partition-undirected-hamiltonian-path",
+          "C10-vertex-clique-partition-st-directed-hamiltonian-path",
+          "C10-vertex-clique-partition-longest-path",
+          "C10-vertex-clique-partition-longest-cycle",
+          "C10-longest-path-directed-hamiltonian-cycle",
+          "C10-longest-path-undirected-hamiltonian-cycle",
+          "C10-longest-path-tsp",
+          "C10-longest-path-directed-hamiltonian-path",
+          "C10-longest-path-undirected-hamiltonian-path",
+          "C10-longest-path-st-directed-hamiltonian-path",
+          "C10-longest-path-longest-cycle",
+          "C10-longest-cycle-directed-hamiltonian-cycle",
+          "C10-longest-cycle-undirected-hamiltonian-cycle",
+          "C10-longest-cycle-tsp",
+          "C10-longest-cycle-directed-hamiltonian-path",
+          "C10-longest-cycle-undirected-hamiltonian-path",
+          "C10-longest-cycle-st-directed-hamiltonian-path",
+          "C10-longest-cycle-longest-path"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "1-in-3sat",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "1-in-3sat",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "1-in-3sat",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "1-in-3sat",
+            "target": "longest-path"
+          },
+          {
+            "source": "1-in-3sat",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "1-in-3sat",
+            "target": "tsp"
+          },
+          {
+            "source": "1-in-3sat",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "1-in-3sat",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "3-coloring",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "3-coloring",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "3-coloring",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "3-coloring",
+            "target": "longest-path"
+          },
+          {
+            "source": "3-coloring",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "3-coloring",
+            "target": "tsp"
+          },
+          {
+            "source": "3-coloring",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "3-coloring",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "longest-path"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "tsp"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "3sat",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "3sat",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "3sat",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "3sat",
+            "target": "longest-path"
+          },
+          {
+            "source": "3sat",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "3sat",
+            "target": "tsp"
+          },
+          {
+            "source": "3sat",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "3sat",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "binary-csp",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "binary-csp",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "binary-csp",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "binary-csp",
+            "target": "longest-path"
+          },
+          {
+            "source": "binary-csp",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "binary-csp",
+            "target": "tsp"
+          },
+          {
+            "source": "binary-csp",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "binary-csp",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "longest-path"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "tsp"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "longest-path"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "tsp"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "clique",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "clique",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "clique",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "clique",
+            "target": "longest-path"
+          },
+          {
+            "source": "clique",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "clique",
+            "target": "tsp"
+          },
+          {
+            "source": "clique",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "clique",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "longest-path"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "tsp"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "longest-path"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "tsp"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "tsp"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "dominating-set",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "dominating-set",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "dominating-set",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "dominating-set",
+            "target": "longest-path"
+          },
+          {
+            "source": "dominating-set",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "dominating-set",
+            "target": "tsp"
+          },
+          {
+            "source": "dominating-set",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "dominating-set",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "exact-cover",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "exact-cover",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "exact-cover",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "exact-cover",
+            "target": "longest-path"
+          },
+          {
+            "source": "exact-cover",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "exact-cover",
+            "target": "tsp"
+          },
+          {
+            "source": "exact-cover",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "exact-cover",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "longest-path"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "tsp"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "finite-csp",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "finite-csp",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "finite-csp",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "finite-csp",
+            "target": "longest-path"
+          },
+          {
+            "source": "finite-csp",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "finite-csp",
+            "target": "tsp"
+          },
+          {
+            "source": "finite-csp",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "finite-csp",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "longest-path"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "tsp"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "longest-path"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "tsp"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "hitting-set",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "hitting-set",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "hitting-set",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "hitting-set",
+            "target": "longest-path"
+          },
+          {
+            "source": "hitting-set",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "hitting-set",
+            "target": "tsp"
+          },
+          {
+            "source": "hitting-set",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "hitting-set",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "independent-set",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "independent-set",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "independent-set",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "independent-set",
+            "target": "longest-path"
+          },
+          {
+            "source": "independent-set",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "independent-set",
+            "target": "tsp"
+          },
+          {
+            "source": "independent-set",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "independent-set",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "longest-path"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "tsp"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "knapsack",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "knapsack",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "knapsack",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "knapsack",
+            "target": "longest-path"
+          },
+          {
+            "source": "knapsack",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "knapsack",
+            "target": "tsp"
+          },
+          {
+            "source": "knapsack",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "knapsack",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "longest-path"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "tsp"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "longest-path"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "tsp"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "longest-path",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "longest-path",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "longest-path",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "longest-path",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "longest-path",
+            "target": "tsp"
+          },
+          {
+            "source": "longest-path",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "longest-path",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "max-cut",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "max-cut",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "max-cut",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "max-cut",
+            "target": "longest-path"
+          },
+          {
+            "source": "max-cut",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "max-cut",
+            "target": "tsp"
+          },
+          {
+            "source": "max-cut",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "max-cut",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "maxsat",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "maxsat",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "maxsat",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "maxsat",
+            "target": "longest-path"
+          },
+          {
+            "source": "maxsat",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "maxsat",
+            "target": "tsp"
+          },
+          {
+            "source": "maxsat",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "maxsat",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "longest-path"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "tsp"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "longest-path"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "tsp"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "partition",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "partition",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "partition",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "partition",
+            "target": "longest-path"
+          },
+          {
+            "source": "partition",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "partition",
+            "target": "tsp"
+          },
+          {
+            "source": "partition",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "partition",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "longest-path"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "tsp"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "longest-path"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "tsp"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "longest-path"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "tsp"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "longest-path"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "tsp"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "longest-path"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "tsp"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "longest-path"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "tsp"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "sat",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "sat",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "sat",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "sat",
+            "target": "longest-path"
+          },
+          {
+            "source": "sat",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "sat",
+            "target": "tsp"
+          },
+          {
+            "source": "sat",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "sat",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "set-cover",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "set-cover",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "set-cover",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "set-cover",
+            "target": "longest-path"
+          },
+          {
+            "source": "set-cover",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "set-cover",
+            "target": "tsp"
+          },
+          {
+            "source": "set-cover",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "set-cover",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "set-packing",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "set-packing",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "set-packing",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "set-packing",
+            "target": "longest-path"
+          },
+          {
+            "source": "set-packing",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "set-packing",
+            "target": "tsp"
+          },
+          {
+            "source": "set-packing",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "set-packing",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "longest-path"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "tsp"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "longest-path"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "tsp"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "subset-sum",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "subset-sum",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "subset-sum",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "subset-sum",
+            "target": "longest-path"
+          },
+          {
+            "source": "subset-sum",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "subset-sum",
+            "target": "tsp"
+          },
+          {
+            "source": "subset-sum",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "subset-sum",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "tsp",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "tsp",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "tsp",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "tsp",
+            "target": "longest-path"
+          },
+          {
+            "source": "tsp",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "tsp",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "tsp",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "longest-path"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "tsp"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "longest-path"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "tsp"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "longest-path"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "tsp"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "undirected-hamiltonian-path"
+          },
+          {
+            "source": "x3c",
+            "target": "directed-hamiltonian-cycle"
+          },
+          {
+            "source": "x3c",
+            "target": "directed-hamiltonian-path"
+          },
+          {
+            "source": "x3c",
+            "target": "longest-cycle"
+          },
+          {
+            "source": "x3c",
+            "target": "longest-path"
+          },
+          {
+            "source": "x3c",
+            "target": "st-directed-hamiltonian-path"
+          },
+          {
+            "source": "x3c",
+            "target": "tsp"
+          },
+          {
+            "source": "x3c",
+            "target": "undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "x3c",
+            "target": "undirected-hamiltonian-path"
+          }
+        ],
+        "applicable_contracts": [
+          "decision",
+          "exact",
+          "strict_division"
+        ],
+        "strict_factor": 2,
+        "scope": "Fix the exact CNF prefix. Compare mutual single-clause subsumption after normalization or, with critical assignments, all equivalent conjunctions on those coordinates. Strict recovery uses independent free bits. Use guarded numbered rows with optional detours for decision, and either pinned OR gates or short signed terminals for counting. Compare vertices and physical edges or arcs after the specified cycle and path suffixes, including spanning thresholds. For TSP compare order and integer payload separately in zero-one and positive metric mode.",
+        "relative_reference_dominance": true,
+        "full_primitive_optimality": false,
+        "full_route_optimality": false
+      },
+      {
+        "id": "terminal-exact-one-clauses",
+        "evidence": "kernel_checked_component",
+        "verification": "results/terminal-hamiltonian-lean.json",
+        "theorems": [
+          "NPFormal.TerminalPort.tape_sizes",
+          "NPFormal.TerminalPort.inputWitnesses",
+          "NPFormal.TerminalPort.directed",
+          "NPFormal.TerminalPort.symmetric",
+          "NPFormal.TerminalPort.optionalSymmetric",
+          "NPFormal.TerminalPort.decisionVia",
+          "NPFormal.TerminalPort.exactVia",
+          "NPFormal.TerminalPort.strictVia",
+          "NPFormal.TerminalPort.pinned_sym",
+          "NPFormal.TerminalPort.terminal_sym",
+          "NPFormal.TerminalPort.optional_sym",
+          "NPFormal.TerminalPort.counted",
+          "NPFormal.TerminalPort.raw",
+          "NPFormal.TerminalPort.directed_sizes",
+          "NPFormal.TerminalPort.symmetric_sizes",
+          "NPFormal.TerminalPort.terminal_saves",
+          "NPFormal.TerminalPort.critical_empty",
+          "NPFormal.TerminalPort.shape_reduced",
+          "NPFormal.TerminalPort.comparison",
+          "NPFormal.TerminalPort.local_minimum",
+          "NPFormal.TerminalPort.semantic_minimum",
+          "NPFormal.TerminalPort.raw_minimum",
+          "NPFormal.TerminalPort.optional_le",
+          "NPFormal.TerminalPort.core_optimum",
+          "NPFormal.TerminalPort.cycle_optimum",
+          "NPFormal.TerminalPort.triple_optimum",
+          "NPFormal.TerminalPort.sizes",
+          "NPFormal.TerminalPort.path_mono",
+          "NPFormal.TerminalPort.tour_mono",
+          "NPFormal.TerminalPort.optimal",
+          "NPFormal.TerminalPort.fixed_prefix",
+          "NPFormal.TerminalPort.fixed_decision",
+          "NPFormal.ClauseFrontier.attained",
+          "NPFormal.ClauseFrontier.unate_critical",
+          "NPFormal.ExactOneWitnesses.exact",
+          "NPFormal.ExactOneSizes.compact_saves",
+          "NPFormal.SatCycleSuffixSizes.path_sizes",
+          "NPFormal.SatCycleSuffixSizes.fixed_positions",
+          "NPFormal.SatCycleSuffixSizes.longest_cycle_sizes",
+          "NPFormal.SatCycleSuffixSizes.longest_path_sizes",
+          "NPFormal.SatCycleSuffixes.directedPath",
+          "NPFormal.SatCycleSuffixes.undirectedPath",
+          "NPFormal.SatCycleSuffixes.fixedPath",
+          "NPFormal.SatCycleSuffixes.longestPath",
+          "NPFormal.SatCycleSuffixes.longestCycle",
+          "NPFormal.HamiltonianCosts.reduction",
+          "NPFormal.HamiltonianCosts.zero_one_parameters",
+          "NPFormal.HamiltonianCosts.metric_parameters"
+        ],
+        "primitive_consumers": [],
+        "registered_suffix_consumers": [
+          "B02-sat",
+          "B02-3sat",
+          "C10-directed-hamiltonian-cycle-1-in-3sat",
+          "C10-undirected-hamiltonian-cycle-1-in-3sat",
+          "C10-tsp-1-in-3sat",
+          "C10-binary-ilp-1-in-3sat",
+          "C10-vertex-cover-1-in-3sat",
+          "C10-independent-set-1-in-3sat",
+          "C10-clique-1-in-3sat",
+          "C10-exact-cover-1-in-3sat",
+          "C10-set-cover-1-in-3sat",
+          "C10-hitting-set-1-in-3sat",
+          "C10-graph-coloring-1-in-3sat",
+          "C10-3-coloring-1-in-3sat",
+          "C10-subset-sum-1-in-3sat",
+          "C10-knapsack-1-in-3sat",
+          "C10-partition-1-in-3sat",
+          "C10-max-cut-1-in-3sat",
+          "C10-maxsat-1-in-3sat",
+          "C10-weighted-partial-maxsat-1-in-3sat",
+          "C10-directed-hamiltonian-path-1-in-3sat",
+          "C10-undirected-hamiltonian-path-1-in-3sat",
+          "C10-st-directed-hamiltonian-path-1-in-3sat",
+          "C10-steiner-tree-1-in-3sat",
+          "C10-dominating-set-1-in-3sat",
+          "C10-set-packing-1-in-3sat",
+          "C10-x3c-1-in-3sat",
+          "C10-3-dimensional-matching-1-in-3sat",
+          "C10-perfect-3-dimensional-matching-1-in-3sat",
+          "C10-nae-3sat-1-in-3sat",
+          "C10-positive-nae-3sat-1-in-3sat",
+          "C10-circuit-sat-1-in-3sat",
+          "C10-pseudo-boolean-sat-1-in-3sat",
+          "C10-qubo-threshold-1-in-3sat",
+          "C10-finite-csp-1-in-3sat",
+          "C10-binary-csp-1-in-3sat",
+          "C10-list-3-coloring-1-in-3sat",
+          "C10-precoloring-extension-3-1-in-3sat",
+          "C10-graph-homomorphism-1-in-3sat",
+          "C10-subgraph-isomorphism-1-in-3sat",
+          "C10-induced-subgraph-isomorphism-1-in-3sat",
+          "C10-feedback-vertex-set-1-in-3sat",
+          "C10-directed-feedback-vertex-set-1-in-3sat",
+          "C10-directed-feedback-arc-set-1-in-3sat",
+          "C10-odd-cycle-transversal-1-in-3sat",
+          "C10-vertex-clique-partition-1-in-3sat",
+          "C10-longest-path-1-in-3sat",
+          "C10-longest-cycle-1-in-3sat"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "3-coloring",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "3sat",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "binary-csp",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "clique",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "dominating-set",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "exact-cover",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "finite-csp",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "hitting-set",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "independent-set",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "knapsack",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "longest-path",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "max-cut",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "maxsat",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "partition",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "sat",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "set-cover",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "set-packing",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "subset-sum",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "tsp",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "1-in-3sat"
+          },
+          {
+            "source": "x3c",
+            "target": "1-in-3sat"
+          }
+        ],
+        "applicable_contracts": [
+          "decision",
+          "exact",
+          "strict_division"
+        ],
+        "strict_factor": 2,
+        "scope": "Fix the exact CNF prefix. Compare mutual single-clause subsumption after normalization or, with critical assignments, all equivalent conjunctions on those coordinates. Strict recovery uses independent free bits. Compare variables and triples under the pinned and anchor-free signed exact-one compilers. Decision uses the same witness map as the exact construction.",
+        "relative_reference_dominance": true,
+        "full_primitive_optimality": false,
+        "full_route_optimality": false
       }
     ],
     "reusable_modules": [
@@ -22740,7 +24937,7 @@
   "problem_count": 50,
   "ordered_cells": 2500,
   "globally_proven_cells": 0,
-  "scoped_route_optimality_cells": 318,
+  "scoped_route_optimality_cells": 729,
   "interpretation": "Unproved is not a claim of suboptimality or existence under each raw count contract. Normalized variants remain separately named.",
   "cells": [
     {
@@ -22762,7 +24959,10 @@
       "target": "directed-hamiltonian-cycle",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
+      ]
     },
     {
       "source": "sat",
@@ -22773,6 +24973,9 @@
       "lean_verified_exact_routes": [
         "CREF-sat-dhc-uhc",
         "CREF-sat-3sat-dhc-uhc"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -22784,6 +24987,9 @@
       "lean_verified_exact_routes": [
         "C01-sat-tsp",
         "CREF-metric-sat-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -22938,6 +25144,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-sat-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -22948,6 +25157,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-sat-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -22958,6 +25170,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-sat-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -23032,7 +25247,10 @@
       "target": "1-in-3sat",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
+      ]
     },
     {
       "source": "sat",
@@ -23191,6 +25409,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-sat-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -23201,6 +25422,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-sat-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -23222,14 +25446,20 @@
       "target": "directed-hamiltonian-cycle",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
+      ]
     },
     {
       "source": "3sat",
       "target": "undirected-hamiltonian-cycle",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
+      ]
     },
     {
       "source": "3sat",
@@ -23240,6 +25470,9 @@
       "lean_verified_exact_routes": [
         "C02-3sat-tsp",
         "CREF-metric-3sat-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -23388,6 +25621,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3sat-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -23398,6 +25634,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3sat-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -23408,6 +25647,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3sat-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -23482,7 +25724,10 @@
       "target": "1-in-3sat",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
+      ]
     },
     {
       "source": "3sat",
@@ -23629,6 +25874,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3sat-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -23639,6 +25887,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3sat-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -23944,6 +26195,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-cycle-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -24470,6 +26724,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-cycle-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -24687,6 +26944,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C04-tsp-dhc"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -24697,6 +26957,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C05-tsp-uhc"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -24899,6 +27162,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-tsp-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -24909,6 +27175,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-tsp-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -24919,6 +27188,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-tsp-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -24999,6 +27271,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-tsp-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -25179,6 +27454,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-tsp-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -25189,6 +27467,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-tsp-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -25213,6 +27494,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -25223,6 +27507,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -25233,6 +27520,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -25405,6 +27695,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -25415,6 +27708,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -25425,6 +27721,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -25505,6 +27804,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -25682,6 +27984,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -25692,6 +27997,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -25722,6 +28030,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -25732,6 +28043,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -25742,6 +28056,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -25919,6 +28236,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -25929,6 +28249,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -25939,6 +28262,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -26019,6 +28345,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -26196,6 +28525,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -26206,6 +28538,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -26236,6 +28571,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -26246,6 +28584,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -26256,6 +28597,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -26439,6 +28783,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -26449,6 +28796,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -26459,6 +28809,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -26536,6 +28889,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -26716,6 +29072,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -26726,6 +29085,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -26756,6 +29118,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -26766,6 +29131,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -26776,6 +29144,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -26959,6 +29330,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -26969,6 +29343,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -26979,6 +29356,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -27059,6 +29439,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -27239,6 +29622,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -27249,6 +29635,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -27279,6 +29668,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -27289,6 +29681,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -27299,6 +29694,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -27488,6 +29886,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -27498,6 +29899,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -27508,6 +29912,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -27585,6 +29992,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -27765,6 +30175,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -27775,6 +30188,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -27805,6 +30221,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -27815,6 +30234,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -27825,6 +30247,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -27991,6 +30416,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -28001,6 +30429,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -28011,6 +30442,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -28091,6 +30525,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -28271,6 +30708,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -28281,6 +30721,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -28311,6 +30754,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -28321,6 +30767,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -28331,6 +30780,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -28497,6 +30949,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -28507,6 +30962,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -28517,6 +30975,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -28597,6 +31058,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -28777,6 +31241,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -28787,6 +31254,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -28811,6 +31281,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -28821,6 +31294,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -28831,6 +31307,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -29003,6 +31482,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -29013,6 +31495,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -29023,6 +31508,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -29103,6 +31591,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -29283,6 +31774,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -29293,6 +31787,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -29317,6 +31814,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -29327,6 +31827,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -29337,6 +31840,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -29506,6 +32012,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -29516,6 +32025,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -29526,6 +32038,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -29606,6 +32121,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -29786,6 +32304,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -29796,6 +32317,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -29826,6 +32350,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -29836,6 +32363,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -29846,6 +32376,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -30000,6 +32533,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -30010,6 +32546,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -30020,6 +32559,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -30100,6 +32642,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -30280,6 +32825,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -30290,6 +32838,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -30320,6 +32871,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -30330,6 +32884,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -30340,6 +32897,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -30506,6 +33066,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -30516,6 +33079,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -30526,6 +33092,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -30606,6 +33175,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -30786,6 +33358,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -30796,6 +33371,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -30826,6 +33404,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -30836,6 +33417,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -30846,6 +33430,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -31006,6 +33593,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -31016,6 +33606,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -31026,6 +33619,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -31106,6 +33702,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -31286,6 +33885,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -31296,6 +33898,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -31332,6 +33937,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-max-cut-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -31342,6 +33950,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-max-cut-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -31352,6 +33963,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-max-cut-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -31548,6 +34162,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-max-cut-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -31558,6 +34175,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-max-cut-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -31568,6 +34188,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-max-cut-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -31654,6 +34277,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-max-cut-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -31861,6 +34487,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-max-cut-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -31871,6 +34500,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-max-cut-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -31895,6 +34527,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -31905,6 +34540,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -31915,6 +34553,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -32084,6 +34725,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -32094,6 +34738,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -32104,6 +34751,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -32184,6 +34834,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -32364,6 +35017,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -32374,6 +35030,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -32398,6 +35057,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -32408,6 +35070,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -32418,6 +35083,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -32587,6 +35255,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -32597,6 +35268,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -32607,6 +35281,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -32687,6 +35364,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -32867,6 +35547,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -32877,6 +35560,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -32908,6 +35594,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -32918,6 +35607,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -33190,6 +35882,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -33380,6 +36075,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -33410,6 +36108,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-path-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -33622,6 +36323,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-path-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -33639,6 +36343,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-path-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -33719,6 +36426,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-path-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -34219,6 +36929,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-st-directed-hamiltonian-path-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -34433,6 +37146,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -34443,6 +37159,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -34453,6 +37172,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -34628,6 +37350,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -34638,6 +37363,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -34648,6 +37376,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -34725,6 +37456,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -34905,6 +37639,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -34915,6 +37652,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -34945,6 +37685,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -34955,6 +37698,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -34965,6 +37711,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -35137,6 +37886,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -35147,6 +37899,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -35157,6 +37912,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -35234,6 +37992,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -35414,6 +38175,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -35424,6 +38188,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -35460,6 +38227,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -35470,6 +38240,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -35480,6 +38253,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -35669,6 +38445,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -35679,6 +38458,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -35689,6 +38471,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -35766,6 +38551,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -35946,6 +38734,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -35956,6 +38747,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -35980,6 +38774,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -35990,6 +38787,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -36000,6 +38800,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -36169,6 +38972,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -36179,6 +38985,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -36189,6 +38998,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -36263,6 +39075,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -36443,6 +39258,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -36453,6 +39271,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -36489,6 +39310,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-dimensional-matching-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -36499,6 +39323,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-dimensional-matching-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -36509,6 +39336,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-dimensional-matching-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -36701,6 +39531,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-dimensional-matching-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -36711,6 +39544,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-dimensional-matching-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -36721,6 +39557,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-dimensional-matching-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -36795,6 +39634,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-dimensional-matching-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -36975,6 +39817,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-dimensional-matching-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -36985,6 +39830,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-dimensional-matching-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -37015,6 +39863,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-perfect-3-dimensional-matching-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -37025,6 +39876,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-perfect-3-dimensional-matching-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -37035,6 +39889,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-perfect-3-dimensional-matching-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -37207,6 +40064,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-perfect-3-dimensional-matching-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -37217,6 +40077,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-perfect-3-dimensional-matching-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -37227,6 +40090,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-perfect-3-dimensional-matching-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -37295,6 +40161,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-perfect-3-dimensional-matching-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -37475,6 +40344,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-perfect-3-dimensional-matching-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -37485,6 +40357,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-perfect-3-dimensional-matching-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -37509,6 +40384,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -37519,6 +40397,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -37529,6 +40410,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -37704,6 +40588,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -37714,6 +40601,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -37724,6 +40614,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -37975,6 +40868,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -37985,6 +40881,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -38009,6 +40908,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -38019,6 +40921,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -38029,6 +40934,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -38204,6 +41112,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -38214,6 +41125,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -38224,6 +41138,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -38475,6 +41392,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -38485,6 +41405,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -38509,6 +41432,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -38519,6 +41445,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -38529,6 +41458,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -38704,6 +41636,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -38714,6 +41649,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -38724,6 +41662,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -38804,6 +41745,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -38978,6 +41922,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -38988,6 +41935,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -39012,6 +41962,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -39022,6 +41975,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -39032,6 +41988,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -39207,6 +42166,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -39217,6 +42179,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -39227,6 +42192,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -39307,6 +42275,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -39481,6 +42452,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -39491,6 +42465,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -39515,6 +42492,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -39525,6 +42505,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -39535,6 +42518,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -39710,6 +42696,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -39720,6 +42709,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -39730,6 +42722,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -39810,6 +42805,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -39987,6 +42985,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -39997,6 +42998,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -40027,6 +43031,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -40037,6 +43044,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -40047,6 +43057,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -40219,6 +43232,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -40229,6 +43245,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -40239,6 +43258,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -40319,6 +43341,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -40496,6 +43521,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -40506,6 +43534,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -40536,6 +43567,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -40546,6 +43580,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -40556,6 +43593,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -40728,6 +43768,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -40738,6 +43781,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -40748,6 +43794,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -40828,6 +43877,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -41005,6 +44057,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -41015,6 +44070,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -41039,6 +44097,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -41049,6 +44110,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -41059,6 +44123,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -41234,6 +44301,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -41244,6 +44314,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -41254,6 +44327,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -41334,6 +44410,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -41499,6 +44578,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -41509,6 +44591,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -41533,6 +44618,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -41543,6 +44631,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -41553,6 +44644,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -41728,6 +44822,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -41738,6 +44835,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -41748,6 +44848,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -41828,6 +44931,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -41993,6 +45099,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -42003,6 +45112,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -42033,6 +45145,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -42043,6 +45158,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -42053,6 +45171,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -42228,6 +45349,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -42238,6 +45362,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -42248,6 +45375,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -42328,6 +45458,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -42499,6 +45632,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -42509,6 +45645,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -42539,6 +45678,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -42549,6 +45691,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -42559,6 +45704,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -42734,6 +45882,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -42744,6 +45895,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -42754,6 +45908,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -42834,6 +45991,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -43005,6 +46165,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -43015,6 +46178,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -43039,6 +46205,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -43049,6 +46218,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -43059,6 +46231,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -43234,6 +46409,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -43244,6 +46422,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -43254,6 +46435,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -43334,6 +46518,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -43508,6 +46695,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -43518,6 +46708,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -43542,6 +46735,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -43552,6 +46748,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -43562,6 +46761,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -43737,6 +46939,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -43747,6 +46952,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -43757,6 +46965,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -43837,6 +47048,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -44011,6 +47225,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -44021,6 +47238,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -44045,6 +47265,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -44055,6 +47278,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -44065,6 +47291,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -44240,6 +47469,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -44250,6 +47482,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -44260,6 +47495,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -44340,6 +47578,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -44514,6 +47755,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -44524,6 +47768,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -44548,6 +47795,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -44558,6 +47808,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -44568,6 +47821,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -44749,6 +48005,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -44759,6 +48018,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -44769,6 +48031,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -44849,6 +48114,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -45026,6 +48294,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -45036,6 +48307,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -45060,6 +48334,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -45070,6 +48347,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -45080,6 +48360,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -45261,6 +48544,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -45271,6 +48557,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -45281,6 +48570,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -45361,6 +48653,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -45538,6 +48833,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -45548,6 +48846,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -45572,6 +48873,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -45582,6 +48886,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -45592,6 +48899,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -45773,6 +49083,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -45783,6 +49096,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -45793,6 +49109,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -45873,6 +49192,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -46050,6 +49372,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -46060,6 +49385,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -46084,6 +49412,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -46094,6 +49425,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -46104,6 +49438,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -46285,6 +49622,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -46295,6 +49635,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -46305,6 +49648,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -46385,6 +49731,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -46562,6 +49911,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -46572,6 +49924,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -46596,6 +49951,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -46606,6 +49964,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -46616,6 +49977,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -46800,6 +50164,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -46810,6 +50177,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -46820,6 +50190,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -46900,6 +50273,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -47077,6 +50453,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -47087,6 +50466,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -47120,6 +50502,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -47130,6 +50515,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -47140,6 +50528,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -47338,6 +50729,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -47348,6 +50742,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -47358,6 +50755,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -47438,6 +50838,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -47625,6 +51028,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-longest-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -47658,6 +51064,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-directed-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -47668,6 +51077,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-undirected-hamiltonian-cycle"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -47678,6 +51090,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-tsp"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -47876,6 +51291,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -47886,6 +51304,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-undirected-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -47896,6 +51317,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-st-directed-hamiltonian-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
@@ -47976,6 +51400,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-exact-one-clauses"
       ]
     },
     {
@@ -48156,6 +51583,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-longest-path"
+      ],
+      "lean_scoped_route_components": [
+        "terminal-hamiltonian-ports"
       ]
     },
     {
