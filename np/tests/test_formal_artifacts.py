@@ -1583,6 +1583,18 @@ class FormalArtifactTests(unittest.TestCase):
         self.assertEqual(required_cells, {(s,t) for s in atlas['selected_problems']
                                           for t in ('maxsat','weighted-partial-maxsat') if s != t})
         from np.research.hamiltonian_ports import verify_terminal
+        from np.research.hamiltonian_ports import verify_optional_fibers as optional
+        optional_report = current_focused_receipt(optional.RECEIPT, optional.DECLARATIONS)
+        self.assertIsNotNone(optional_report)
+        proof = components['sat-hamiltonian-optional-fibers']
+        self.assertFalse(proof['full_primitive_optimality'] or proof['full_route_optimality'])
+        self.assertEqual(set(proof['primitive_consumers']),
+                         {'H03D-sat', 'H03D-3sat', 'H06D-sat', 'H06D-3sat'})
+        cube = optional_report['signed_cube']
+        self.assertEqual((cube['inventories'], cube['cycles'], cube['nonuniform']), (512, 13824, 384))
+        for field in ('strict_positive', 'exact_positive', 'lean_tags', 'lean_assignments',
+                      'nonuniform', 'suffix_round_trips', 'block_words'):
+            self.assertGreater(optional_report['replay'][field], 0)
         terminals = current_focused_receipt(verify_terminal.RECEIPT, verify_terminal.DECLARATIONS)
         self.assertIsNotNone(terminals)
         self.assertEqual(len(terminals['registered_consumers']), 413)
@@ -2016,6 +2028,48 @@ class FormalArtifactTests(unittest.TestCase):
                 front = route_frontier(source, endpoint)
                 self.assertEqual(set(front), {'direct','compact','compactThree','directChain','compactChain'})
                 self.assertEqual({size_vector(endpoint, r.target) for r in front.values()}, expected)
+
+    def test_optional_hamiltonian_fibers(self):
+        from np.graphs import GraphSize, cycles
+        from np.model import CNF
+        from np.reductions import count_factor, decode_with_tag, encode_with_tag, identity, recover_count
+        from np.research.hamiltonian_ports.optional_fibers import (
+            OptionalPorts, block_factor, certified_factor, through_prefix, weight)
+        from np.research.hamiltonian_ports.terminal import DHC, build
+        from np.research.hamiltonian_ports.verify_optional_fibers import TERNARY, XOR, block
+
+        # Two assignments have four tours in total, yet no uniform divisor.
+        uneven = CNF(1, ((1, 1, 1, -1),))
+        self.assertEqual([weight(uneven, (b,)) for b in (False, True)], [1, 3])
+        self.assertIsNone(certified_factor(uneven))
+        self.assertIsNone(block_factor(CNF(1, ((1, -1),))))
+        self.assertEqual(block_factor(CNF(1, ((1, -1), (-1, 1)))), 1)
+        self.assertIsNone(certified_factor(CNF(11, (tuple(range(1, 12)),))))
+        self.assertEqual(certified_factor(CNF(11, (tuple(range(1, 12)), ()))), 1)
+        self.assertEqual(block_factor(CNF(12, block(tuple(range(1, 13))))), 2**55)
+        self.assertEqual(block_factor(CNF(4, block((1, 2, 3)) + block((1, 2, 4)))), 4)
+        for d in (False, True):
+            codec = OptionalPorts(uneven, undirected=d)
+            self.assertEqual(len(set(cycles(codec.route.target))), 4)
+            with self.assertRaises(ValueError):
+                codec.counted()
+            for tag in (-1, True, 1):
+                with self.assertRaises(ValueError):
+                    codec.encode((False,), tag)
+            with self.assertRaises(ValueError):
+                codec.decode(())
+            for p, q in ((XOR, 1), (TERNARY, 2), (CNF(2, ((1, 1), (1, 1))), 4)):
+                r = OptionalPorts(p, undirected=d).counted()
+                self.assertEqual(count_factor(r), q)
+                targets = set(cycles(r.target))
+                for y in targets:
+                    self.assertEqual(encode_with_tag(r, *decode_with_tag(r, y)), y)
+                self.assertEqual(recover_count(r, len(targets)), len({r.decode(y) for y in targets}))
+        r = through_prefix(identity(TERNARY), DHC)
+        self.assertEqual(r.target.size, GraphSize(41, 91))
+        self.assertEqual(build(TERNARY, DHC, contract='strict_division').target.size, GraphSize(107, 220))
+        # Repeated occurrences vanish under normalization. Recompute the divisor.
+        self.assertEqual(count_factor(through_prefix(identity(CNF(1, ((1, 1),))), DHC)), 1)
 
     def test_terminal_hamiltonian_contracts(self):
         from np.graphs import GraphSize, cycles

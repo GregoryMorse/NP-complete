@@ -45,6 +45,8 @@ def main():
     modules.append('np.tests.test_formal_artifacts.FormalArtifactTests.'
                    'test_terminal_hamiltonian_contracts')
     modules.append('np.tests.test_formal_artifacts.FormalArtifactTests.'
+                   'test_optional_hamiltonian_fibers')
+    modules.append('np.tests.test_formal_artifacts.FormalArtifactTests.'
                    'test_clique_mixed_portfolio_changes_the_winning_prefix')
     modules.append('np.tests.test_formal_artifacts.FormalArtifactTests.'
                    'test_one_hot_guards_make_short_walk_prefix_parsimonious')
@@ -218,7 +220,7 @@ def main():
                  'cut-odd-clique-lean.json',
                  'cut-guarded-routes-lean.json', 'maxsat-routes-lean.json', 'maxsat-cnf-outgoing-lean.json',
                  'maxsat-clause-frontier-lean.json',
-                 'terminal-hamiltonian-lean.json',
+                 'terminal-hamiltonian-lean.json', 'optional-hamiltonian-lean.json',
                  'tsp-sorted-tour-lean.json', 'tsp-tour-decoder-lean.json', 'tsp-arithmetic-lean.json',
                  'tsp-cycle-frontier-lean.json', 'tsp-degree-rows-lean.json', 'tsp-registered-routes-lean.json',
                  'tsp-exact-two-minima-lean.json', 'tsp-compact-cnf-lean.json', 'ranked-counted-routes-lean.json',

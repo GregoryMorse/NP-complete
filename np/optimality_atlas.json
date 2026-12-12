@@ -13979,6 +13979,56 @@
         "full_route_optimality": false
       },
       {
+        "id": "sat-hamiltonian-optional-fibers",
+        "verification": "results/optional-hamiltonian-lean.json",
+        "theorems": [
+          "NPFormal.OptionalTour.picks_unique",
+          "NPFormal.OptionalTour.determined",
+          "NPFormal.OptionalTour.read_matches",
+          "NPFormal.OptionalTour.build_matches",
+          "NPFormal.OptionalTour.same_tour",
+          "NPFormal.OptionalTour.fiber",
+          "NPFormal.OptionalTape.product_formula",
+          "NPFormal.OptionalTape.positive",
+          "NPFormal.OptionalTape.digits",
+          "NPFormal.OptionalTape.projected",
+          "NPFormal.OptionalTape.fiber",
+          "NPFormal.OptionalCount.liveTags",
+          "NPFormal.OptionalCount.tags",
+          "NPFormal.OptionalCount.total",
+          "NPFormal.OptionalCount.uniform",
+          "NPFormal.OptionalCount.count",
+          "NPFormal.OptionalCount.exact",
+          "NPFormal.OptionalBlocks.source_mass",
+          "NPFormal.OptionalBlocks.more",
+          "NPFormal.OptionalBlocks.pair_mass",
+          "NPFormal.OptionalBlocks.one_block",
+          "NPFormal.OptionalBlocks.constant",
+          "NPFormal.OptionalBlocks.counted",
+          "NPFormal.OptionalRoutes.symmetric",
+          "NPFormal.OptionalRoutes.countedVia",
+          "NPFormal.OptionalRoutes.directedVia",
+          "NPFormal.OptionalRoutes.symmetricVia",
+          "NPFormal.OptionalRoutes.minimum",
+          "NPFormal.OptionalRoutes.saved"
+        ],
+        "primitive_consumers": [
+          "H03D-3sat",
+          "H03D-sat",
+          "H06D-3sat",
+          "H06D-sat"
+        ],
+        "applicable_contracts": [
+          "decision",
+          "exact",
+          "strict_division"
+        ],
+        "scope": "The raw optional graph has one tour per tuple of true occurrence positions. A unit or constant positive product on the emitted tape permits conditional exact or tagged recovery. Pairwise exactly-one blocks admit a closed divisor. The comparison fixes the prefix, guard layout family and suffix. The registered decision primitives have no unconditional divisor.",
+        "evidence": "kernel_checked_component",
+        "full_primitive_optimality": false,
+        "full_route_optimality": false
+      },
+      {
         "id": "sat-hamiltonian-numbered-port-size",
         "verification": "results/hamiltonian-port-size-lean.json",
         "theorems": [
@@ -51775,6 +51825,7 @@
         "hamiltonian-guarded-row-traversal",
         "hamiltonian-signed-slot-arcs",
         "sat-hamiltonian-numbered-decision",
+        "sat-hamiltonian-optional-fibers",
         "sat-hamiltonian-numbered-port-size"
       ],
       "component_scope": "Local Boolean interface kernels only; neither whole reduction nor Hamiltonian graph size is certified by these components. Shared NAE reference phase contributes one global factor, not one per gate."
@@ -51813,6 +51864,7 @@
         "hamiltonian-guarded-row-traversal",
         "hamiltonian-signed-slot-arcs",
         "sat-hamiltonian-numbered-decision",
+        "sat-hamiltonian-optional-fibers",
         "sat-hamiltonian-numbered-port-size"
       ],
       "component_scope": "Local Boolean interface kernels only; neither whole reduction nor Hamiltonian graph size is certified by these components. Shared NAE reference phase contributes one global factor, not one per gate."
@@ -51913,6 +51965,7 @@
         "hamiltonian-guarded-row-traversal",
         "hamiltonian-signed-slot-arcs",
         "sat-hamiltonian-numbered-decision",
+        "sat-hamiltonian-optional-fibers",
         "sat-hamiltonian-numbered-port-size"
       ],
       "component_scope": "Local Boolean interface kernels only; neither whole reduction nor Hamiltonian graph size is certified by these components. Shared NAE reference phase contributes one global factor, not one per gate."
@@ -51951,6 +52004,7 @@
         "hamiltonian-guarded-row-traversal",
         "hamiltonian-signed-slot-arcs",
         "sat-hamiltonian-numbered-decision",
+        "sat-hamiltonian-optional-fibers",
         "sat-hamiltonian-numbered-port-size"
       ],
       "component_scope": "Local Boolean interface kernels only; neither whole reduction nor Hamiltonian graph size is certified by these components. Shared NAE reference phase contributes one global factor, not one per gate."

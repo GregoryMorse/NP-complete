@@ -2399,3 +2399,54 @@ the product separately for every satisfying assignment of each input.
 On 192 of the 256 inputs, the optional fibers have unequal sizes.
 This is finite evidence for the per-assignment product formula.
 Reproduce with `python -Bm np.research.hamiltonian_ports.verify_terminal_fibers`.
+
+## RR098. Counting optional Hamiltonian detours without a free bit
+
+**Status.** Lean proves the occurrence product, the inverse maps, a
+closed divisor for pairwise exactly-one inputs, and a size comparison
+within the guarded layouts. Priority in the literature is unassessed.
+
+The optional H03D and H06D graphs have one cycle per tuple of true
+occurrences, one position in each input clause, for a fixed assignment.
+The predecessor of each clause vertex identifies its position uniquely.
+A common product of the clause counts therefore gives a recoverable
+factor on the existing decision graph. With a variable product the
+same maps give a weighted sum. They do not justify uniform division.
+
+For an exactly-one block encoded by a signed row of length `k≥1` and
+the pairwise exclusions, the product is `2^binom(k-1,2)`. Only pairs
+of false positions have two true literals in their exclusion. For
+any partition of the clause occurrences into these blocks the exponents
+add, even with overlapping variables. In particular binary blocks give
+exact maps and each ternary block contributes one bit of multiplicity.
+The formula applies to the actual tape. Deduplicating a repeated
+exclusion can change the product.
+
+Relative to the short mandatory terminal of RR097 on the same live
+tape with no empty clause, the optional graph saves `6m+39G` vertices
+and `13m+79G−2u` arcs. Here `m` counts clauses, `u` counts nonunit
+clauses and `G=sum(max(width−2,0))`. The bound fixes the exact CNF
+prefix, guarded row geometry, admissible row comparison and graph
+suffix. When the optional tape meets the counting contract, it attains
+the existing decision size bound even against competitors adding
+independent bits. Other prefixes and encodings remain open.
+
+For `(x∨y)(x∨z)(y∨z)(¬x∨¬y∨¬z)`, the three weight-two assignments
+give six tours. The optional graph has 41 vertices and 91 arcs. The
+short mandatory graph has 104 vertices and 214 arcs at factor one,
+or 107 vertices and 220 arcs with an independent bit at factor two.
+
+The replay covers 100 assignment weights and 32 complete Lean/Python
+tagged round trips. It limits executable Lean maps to 24 vertices,
+extended to 42 for one variable. The native solver checks 32 additional
+cycle inventories and all 512 signed ternary cube inventories. The cube
+gives 13,824 tours with 384 nonuniform instances. The audit also checks
+8,190 words at block widths 1 through 12 and 72 tagged round trips
+through the graph suffixes, including both TSP modes. Python pattern
+recognition and its bounded fallback have finite validation. The Lean
+block theorem assumes the clause partition, up to row permutation.
+The new component adds no cells to the route coverage tally.
+
+[Counting proof](research/hamiltonian_ports/OptionalCount.lean) · [Block proof](research/hamiltonian_ports/OptionalBlocks.lean) · [Route bounds](research/hamiltonian_ports/OptionalRoutes.lean) · [Usage](HAMILTONIAN.md#counting-optional-detours) · [Replay](results/optional-hamiltonian-lean.json).
+
+Reproduce with `python -Bm np.research.hamiltonian_ports.verify_optional_fibers`.

@@ -1906,6 +1906,7 @@ def hamiltonian_port_components(data):
 
 def sat_hamiltonian_components(data):
     from np.research.hamiltonian_ports import registered_sat_ports as routes
+    from np.research.hamiltonian_ports import verify_optional_fibers as optional
     from np.research.hamiltonian_ports import registered_sat_suffixes as suffixes
     from np.research.hamiltonian_ports import verify_port_sizes as sizes
     from np.research.hamiltonian_ports import verify_sat_ports as direct
@@ -1934,6 +1935,16 @@ def sat_hamiltonian_components(data):
                    'both graph directions. Per-assignment multiplicities are cross-checked by complete '
                    'Python enumeration. They can differ within one instance.', **common),
     ]
+    if current_focused_receipt(optional.RECEIPT, optional.DECLARATIONS) is not None:
+        results.append(dict(
+            id='sat-hamiltonian-optional-fibers', verification=optional.RECEIPT,
+            theorems=list(optional.DECLARATIONS), primitive_consumers=decision,
+            applicable_contracts=['decision', 'exact', 'strict_division'],
+            scope='The raw optional graph has one tour per tuple of true occurrence positions. '
+                  'A unit or constant positive product on the emitted tape permits conditional '
+                  'exact or tagged recovery. Pairwise exactly-one blocks admit a closed divisor. '
+                  'The comparison fixes the prefix, guard layout family and suffix. The registered '
+                  'decision primitives have no unconditional divisor.', **common))
     if current_focused_receipt(sizes.RECEIPT,sizes.PROOFS) is not None:
         results.append(
             dict(id='sat-hamiltonian-numbered-port-size',verification=sizes.RECEIPT,theorems=list(sizes.PROOFS),

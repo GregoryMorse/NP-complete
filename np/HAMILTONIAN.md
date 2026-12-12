@@ -61,7 +61,7 @@ The local arc minimum fixes five labels and both oriented path signatures, plus 
 
 The numbered emitter discharges the guarded-row and ordering certificates for arbitrary signed tapes. It assigns slots by original occurrence positions, including repeated literals, and checks that every numbered arc has its prescribed role. The tour constructor splices selected detours into the row ordering and has both ordinary inverse laws in the mandatory layout. Lean composes it with the SAT-to-exact-one compiler, preserves the first two pin rows, and uses split-path contraction for the canonical undirected cycles. Directed and undirected empty and false instances use their own verified branches.
 
-The focused replay compares the exact gate tape, row order and complete labeled graph with Python on 156 registered profiles. It includes empty and unused rows, repeated literals, every signed ternary-clause pattern, the conjunction of all eight signed ternary clauses, and 42 profiles where the optional layout yields more cycles than source assignments. The Python oracle enumerates every cycle in these profiles. Lean executes both exact witness maps on the recorded profiles up to 100 target vertices. Its sparse emitter has no duplicate arcs and gives the exact live directed vertex and arc formulas above. The undirected size uses the existing split-path edge theorem. The per-assignment product of true-occurrence counts is checked by replay. A single uniform integer divisor cannot recover the optional counts on all inputs. For `x1 OR x2`, three source witnesses yield four target cycles with fibers 1, 1 and 2. [Lean proofs](research/hamiltonian_ports/) · [Direct replay](results/sat-hamiltonian-lean.json) · [Size audit](results/hamiltonian-port-size-lean.json) · [Composed routes](results/sat-hamiltonian-routes-lean.json).
+The focused replay compares the exact gate tape, row order and complete labeled graph with Python on 156 registered profiles. It includes empty and unused rows, repeated literals, every signed ternary-clause pattern, the conjunction of all eight signed ternary clauses, and 42 profiles where the optional layout yields more cycles than source assignments. The Python oracle enumerates every cycle in these profiles. Lean executes both exact witness maps on the recorded profiles up to 100 target vertices. Its sparse emitter has no duplicate arcs and gives the exact live directed vertex and arc formulas above. The undirected size uses the existing split-path edge theorem. Lean now proves the [per-assignment product](#counting-optional-detours) for arbitrary inputs. A single uniform integer divisor cannot recover the optional counts on all inputs. For `x1 OR x2`, three source witnesses yield four target cycles with fibers 1, 1 and 2. [Lean proofs](research/hamiltonian_ports/) · [Direct replay](results/sat-hamiltonian-lean.json) · [Size audit](results/hamiltonian-port-size-lean.json) · [Composed routes](results/sat-hamiltonian-routes-lean.json).
 
 ### Short exact-one terminals and optional detours
 
@@ -117,6 +117,71 @@ The [size comparison](RESEARCH_RESULTS.md#rr097-short-terminals-for-guarded-hami
 fixes that prefix and the guarded geometry. Endpoint guard contraction,
 shared gates and arbitrary new layout families lie outside the proof.
 [Lean maps](research/hamiltonian_ports/TerminalPort.lean) · [Graph sizes](research/hamiltonian_ports/TerminalSizes.lean) · [Bound](research/hamiltonian_ports/TerminalBounds.lean) · [Endpoint proof](research/hamiltonian_ports/TerminalRoutes.lean) · [Replay](results/terminal-hamiltonian-lean.json).
+
+### Counting optional detours
+
+The optional graph has exactly one tour for every choice of a true
+**occurrence** in every clause of a given satisfying assignment. Distinct
+copies of the same literal give distinct choices. For a Boolean word
+`w`, let `h_j(w)` count true positions in clause `j`. Then
+
+```text
+tours over w = product_j h_j(w)
+total tours  = sum over models w of product_j h_j(w)
+```
+
+A false clause makes the product zero. The empty product is one,
+including when free variables remain. The decoder reads the row
+directions, then the predecessor of each clause vertex. That predecessor
+identifies the exact slot used. Together these choices fix every
+successor and hence the rooted tour. The proof transports this result
+through the numbered graph and undirected split. It also checks the
+separate constant graphs at zero variables and on empty clauses.
+
+[Row proof](research/hamiltonian_ports/OptionalTour.lean) · [Tour inverse](research/hamiltonian_ports/OptionalCodec.lean) · [Original occurrences](research/hamiltonian_ports/OptionalTape.lean) · [Total and conditional counts](research/hamiltonian_ports/OptionalCount.lean).
+
+A common product `q>0` on all models gives an explicit tag in
+`0..q-1`. Its first digit indexes the first clause's true positions and
+is least significant. When `q=1` the map is bijective. A divisible
+total alone is insufficient. The single row `(x,x,x,¬x)` has two
+models and four tours, with respective multiplicities one and three.
+
+For a signed row of length `k≥1` with every pairwise exclusion, each
+model makes exactly one position true. The long row has one choice.
+Each pair of false positions gives two choices in its negative clause.
+Every other pair gives one. The divisor is `2^binom(k-1,2)`. Multiply
+the divisors for blocks that partition the clause occurrences.
+Variables may occur in multiple blocks. If a pairwise clause is shared
+as a single copy, this argument cannot charge it twice.
+
+```python
+from np.model import CNF
+from np.reductions import count_factor, decode_with_tag, encode_with_tag, identity, recover_count
+from np.research.hamiltonian_ports.optional_fibers import OptionalPorts, through_prefix
+from np.research.hamiltonian_ports.terminal import DHC
+
+p = CNF(3, ((1, 2), (1, 3), (2, 3), (-1, -2, -3)))
+raw = OptionalPorts(p)
+r = raw.counted()
+assert count_factor(r) == 2 and recover_count(r, 6) == 3
+word = (True, True, False)
+assert decode_with_tag(r, encode_with_tag(r, word, 1)) == (word, 1)
+reduced = through_prefix(identity(p), DHC)
+assert count_factor(reduced) == 2
+```
+
+`OptionalPorts` keeps raw order and multiplicity. Its `encode` and
+`decode` methods also work with variable fiber sizes. The opt-in
+`counted()` recognizes the pairwise pattern or checks a complete
+truth table on at most ten active variables. It raises `ValueError`
+if neither check supplies a common factor. The registered H03D and
+H06D contracts remain decision-only. `through_prefix` first removes
+redundant clauses and literals, then checks the actual reduced tape.
+Do not reuse a divisor after this rewrite. If uniformity fails, the
+[short terminals](#short-exact-one-terminals-and-optional-detours)
+still support exact and fixed-factor routes.
+
+[Block divisor](research/hamiltonian_ports/OptionalBlocks.lean) · [Suffix proofs and size comparison](research/hamiltonian_ports/OptionalRoutes.lean) · [Python implementation](research/hamiltonian_ports/optional_fibers.py) · [Verification receipt](results/optional-hamiltonian-lean.json).
 
 ### Exact cycle suffixes
 
