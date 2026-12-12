@@ -2600,3 +2600,56 @@ exact counts and division by two. This strengthens the existing 83
 coverage pairs. The Python detector itself has finite validation.
 
 [Generated proofs](research/paired_cover/local_tables.py) · [Certificate checker](research/paired_cover/LocalCertificates.lean) · [Composition](research/paired_cover/ComponentCompiler.lean) · [Receipt](results/paired-cover-lean.json).
+
+## RR104. Packing unused variables in four graph deletion reductions
+
+**Status.** Lean checks the two size minima for a fixed tight kernel
+and detached one-deletion components. Literature priority is open.
+
+Each unused bit in 3SAT doubles the required witness inventory. A block
+with r successful singleton cuts costs at least r vertices and r edges.
+For FVS with r = 2 and for OCT with even r, a second obstruction forces
+two more vertices and three more edges. A path with two separate
+two-edge closures attains the latter bound. Factoring the product of
+the radices yields matching minima for every bit count, even when
+competitors choose the number of blocks and any strict integer divisor.
+
+One free FVS bit is a useful exception to the usual size tradeoff.
+The smallest exact graph addition is a diamond with four vertices and
+five edges. The smallest strict addition is a square with four vertices
+and four edges. Its four deletions encode the bit and a binary tag.
+Two free bits use the same square exactly. The Python counting frontier
+retains a strict alternative only for a saving in graph size.
+
+The proof covers budgeted products and labelled singleton choices.
+Its hypotheses include the kernel floor and simple cycle incidences.
+The reduction to a flat Python graph has finite replay evidence.
+The 192 affected ordered pairs share this result. They include
+188 fixed prefixes and four direct 3SAT conversions.
+
+[Constructions and formulas](research/deletion_choices/README.md) · [Lower bound](research/deletion_choices/Incidence.lean) · [Attainment](research/deletion_choices/Physical.lean) · [Count law](research/deletion_choices/CutWords.lean).
+
+## RR105. Seven triples per exact-one clause in perfect three-dimensional matching
+
+**Status.** A finite local optimum and a direct construction. The comparison
+fixes the occurrence cycle and three clause coordinates. Literature
+priority and full Lean verification of the new compiler remain open.
+
+Retain the two variable-cycle coordinates of each occurrence. Give a
+clause three private first coordinates 0, 1 and 2. A true literal takes
+0. For the three positions in order, a false literal may take {1},
+{1,2} or {2}. A matching covers 0 precisely once. Whichever position
+takes 0, the other two have a unique assignment of 1 and 2. Thus the
+seven triples suffice for exact counting, including signed occurrences.
+With m clauses and A unused bits, each part now has 3m+2A elements
+and the instance has 7m+4A triples. The registered construction has
+4m+2A elements per part and 9m+4A triples.
+
+Allow an arbitrary subset of the three coordinates for each position
+and truth value. Exhausting the 2^18 tables gives 18 minimum exact
+tables at cost seven. The decision minimum is also seven. Strict
+uniform multiplicity first occurs at cost nine. Allow both 1 and 2
+for every false literal in one clause and each matching has a binary
+choice. This costs two extra triples in total for any nonempty formula.
+
+[Construction and independent enumeration](research/matching_choices/README.md).

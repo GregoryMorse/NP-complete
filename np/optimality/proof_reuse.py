@@ -3135,6 +3135,46 @@ def ranked_choice_components():
     return result
 
 
+def deletion_choice_components(data, components):
+    """Reuse only an audited exact 3SAT prefix and its matching GD02 endpoint."""
+    from np.research.deletion_choices import verify as audit
+    from np.routing import route_registry
+
+    receipt = current_focused_receipt(audit.RECEIPT, audit.DECLARATIONS)
+    if receipt is None or not set(audit.INPUTS) <= receipt['sha256'].keys():
+        return []
+    roster = list(audit.routes.consumers(data, route_registry()))
+    profiles = receipt.get('prefixes', {})
+    small = receipt.get('boundaries', {})
+    if (roster != receipt.get('registered_consumers') or profiles.get('checks') != 6 * len(roster)
+            or profiles.get('complete_inventories') != 6 * len(roster)
+            or small.get('complete_inventories') != 12 * small.get('inputs', -1)
+            or not profiles.get('raw_nonempty') or not profiles.get('raw_empty')
+            or not all(small.get(k) for k in ('decision_loss', 'factor_1', 'factor_2', 'factor_3'))
+            or receipt.get('replay', {}).get('profiles') != 112
+            or set(receipt.get('census', {}).get('attained', {})) != set(audit.KINDS)):
+        return []
+    checked = [c for c in components if c['evidence'] == 'kernel_checked_component']
+    registered = {r for c in checked for r in c.get('exact_route_consumers', ())}
+    direct = {r for c in checked if c['id'] in ('deletion-sat-source-routes', 'registered-deletion-compiler-routes')
+              for r in c['primitive_consumers']}
+    active = [r for r in roster if r['suffix'][0] in direct and (r['id'] in registered or r['id'] in direct)]
+    if not active:
+        return []
+    cells = sorted({(r['source'], r['target']) for r in active})
+    return [dict(
+        id='deletion-singleton-choices', verification=audit.RECEIPT, evidence='kernel_checked_component',
+        theorems=list(audit.DECLARATIONS), primitive_consumers=[],
+        registered_suffix_consumers=[r['id'] for r in active],
+        scoped_route_cells=[dict(source=s, target=t) for s, t in cells],
+        applicable_contracts=['decision', 'exact', 'strict_division'], strict_factors=[2, 3],
+        scope='Fix the bijective 3SAT prefix and tight kernel on used variables. Minimize added vertices '
+              'and edges among disjoint one-deletion components with simple-cycle incidence. Decision '
+              'drops unused bits. Exact realizes their full product. Strict allows any integer factor '
+              'greater than one. The new suffix is opt-in. The budget coordinate is reported separately.',
+        full_primitive_optimality=False, full_route_optimality=False)]
+
+
 def paired_cover_components(data, components):
     """Replace only the final domination suffix of a previously checked exact route."""
     from np.research.paired_cover import verify as audit
@@ -4731,4 +4771,5 @@ def formal_components(data):
     result['components'].extend(terminal_port_components(data, result['components']))
     result['components'].extend(witness_width_components(data))
     result['components'].extend(paired_cover_components(data, result['components']))
+    result['components'].extend(deletion_choice_components(data, result['components']))
     return result

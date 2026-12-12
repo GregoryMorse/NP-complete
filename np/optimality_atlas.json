@@ -26546,6 +26546,1027 @@
         "scope": "Fix a bijective CNF prefix. One block per variable with two singleton truth states and a private vertex, one test vertex per clause, and simple literal wires. Decision allows extra singleton states. Exact forbids them. Strict adds a detached single-pick component with at least two choices. Minimize vertices and edges under mutual single-row implication, or equivalent CNF with critical rejecting words.",
         "full_primitive_optimality": false,
         "full_route_optimality": false
+      },
+      {
+        "id": "deletion-singleton-choices",
+        "verification": "results/deletion-choices-lean.json",
+        "evidence": "kernel_checked_component",
+        "theorems": [
+          "DeletionChoices.split_price",
+          "DeletionChoices.power",
+          "DeletionChoices.single",
+          "DeletionChoices.decompose",
+          "DeletionChoices.combine",
+          "DeletionChoices.aggregate",
+          "DeletionChoices.power_order",
+          "DeletionChoices.lower",
+          "DeletionChoices.pair_step",
+          "DeletionChoices.exact_sharp",
+          "DeletionChoices.sharp",
+          "DeletionChoices.optimal",
+          "DeletionChoices.Component.inside",
+          "DeletionChoices.Component.excess",
+          "DeletionChoices.Component.second",
+          "DeletionChoices.Component.charge",
+          "DeletionChoices.Component.minimum_cost",
+          "DeletionChoices.eq_scan",
+          "DeletionChoices.one_spec",
+          "DeletionChoices.concrete",
+          "DeletionChoices.realizes",
+          "DeletionChoices.floor",
+          "DeletionChoices.tight",
+          "DeletionChoices.cons_iff",
+          "DeletionChoices.step",
+          "DeletionChoices.zero",
+          "DeletionChoices.unrank",
+          "DeletionChoices.codec",
+          "DeletionChoices.attach",
+          "DeletionChoices.decision",
+          "DeletionChoices.join",
+          "DeletionChoices.count_law",
+          "DeletionChoices.contracts",
+          "DeletionChoices.fromCNF",
+          "DeletionChoices.unconstrained",
+          "NPFormal.DeletionCycleGraph.raw_complete",
+          "NPFormal.SupportCompression.modelEquiv"
+        ],
+        "primitive_consumers": [],
+        "registered_suffix_consumers": [
+          "GD02-feedback-vertex-set",
+          "GD02-directed-feedback-vertex-set",
+          "GD02-directed-feedback-arc-set",
+          "GD02-odd-cycle-transversal",
+          "C10-sat-feedback-vertex-set",
+          "C10-sat-directed-feedback-vertex-set",
+          "C10-sat-directed-feedback-arc-set",
+          "C10-sat-odd-cycle-transversal",
+          "C10-directed-hamiltonian-cycle-feedback-vertex-set",
+          "C10-directed-hamiltonian-cycle-directed-feedback-vertex-set",
+          "C10-directed-hamiltonian-cycle-directed-feedback-arc-set",
+          "C10-directed-hamiltonian-cycle-odd-cycle-transversal",
+          "C10-undirected-hamiltonian-cycle-feedback-vertex-set",
+          "C10-undirected-hamiltonian-cycle-directed-feedback-vertex-set",
+          "C10-undirected-hamiltonian-cycle-directed-feedback-arc-set",
+          "C10-undirected-hamiltonian-cycle-odd-cycle-transversal",
+          "C10-tsp-feedback-vertex-set",
+          "C10-tsp-directed-feedback-vertex-set",
+          "C10-tsp-directed-feedback-arc-set",
+          "C10-tsp-odd-cycle-transversal",
+          "C10-binary-ilp-feedback-vertex-set",
+          "C10-binary-ilp-directed-feedback-vertex-set",
+          "C10-binary-ilp-directed-feedback-arc-set",
+          "C10-binary-ilp-odd-cycle-transversal",
+          "C10-vertex-cover-feedback-vertex-set",
+          "C10-vertex-cover-directed-feedback-arc-set",
+          "C10-vertex-cover-odd-cycle-transversal",
+          "C10-independent-set-feedback-vertex-set",
+          "C10-independent-set-directed-feedback-arc-set",
+          "C10-independent-set-odd-cycle-transversal",
+          "C10-clique-feedback-vertex-set",
+          "C10-clique-directed-feedback-arc-set",
+          "C10-clique-odd-cycle-transversal",
+          "C10-exact-cover-feedback-vertex-set",
+          "C10-exact-cover-directed-feedback-vertex-set",
+          "C10-exact-cover-directed-feedback-arc-set",
+          "C10-exact-cover-odd-cycle-transversal",
+          "C10-set-cover-feedback-vertex-set",
+          "C10-set-cover-directed-feedback-vertex-set",
+          "C10-set-cover-directed-feedback-arc-set",
+          "C10-set-cover-odd-cycle-transversal",
+          "C10-hitting-set-feedback-vertex-set",
+          "C10-hitting-set-directed-feedback-vertex-set",
+          "C10-hitting-set-directed-feedback-arc-set",
+          "C10-hitting-set-odd-cycle-transversal",
+          "C10-graph-coloring-feedback-vertex-set",
+          "C10-graph-coloring-directed-feedback-vertex-set",
+          "C10-graph-coloring-directed-feedback-arc-set",
+          "C10-graph-coloring-odd-cycle-transversal",
+          "C10-3-coloring-feedback-vertex-set",
+          "C10-3-coloring-directed-feedback-vertex-set",
+          "C10-3-coloring-directed-feedback-arc-set",
+          "C10-3-coloring-odd-cycle-transversal",
+          "C10-subset-sum-feedback-vertex-set",
+          "C10-subset-sum-directed-feedback-vertex-set",
+          "C10-subset-sum-directed-feedback-arc-set",
+          "C10-subset-sum-odd-cycle-transversal",
+          "C10-knapsack-feedback-vertex-set",
+          "C10-knapsack-directed-feedback-vertex-set",
+          "C10-knapsack-directed-feedback-arc-set",
+          "C10-knapsack-odd-cycle-transversal",
+          "C10-partition-feedback-vertex-set",
+          "C10-partition-directed-feedback-vertex-set",
+          "C10-partition-directed-feedback-arc-set",
+          "C10-partition-odd-cycle-transversal",
+          "C10-max-cut-feedback-vertex-set",
+          "C10-max-cut-directed-feedback-vertex-set",
+          "C10-max-cut-directed-feedback-arc-set",
+          "C10-max-cut-odd-cycle-transversal",
+          "C10-maxsat-feedback-vertex-set",
+          "C10-maxsat-directed-feedback-vertex-set",
+          "C10-maxsat-directed-feedback-arc-set",
+          "C10-maxsat-odd-cycle-transversal",
+          "C10-weighted-partial-maxsat-feedback-vertex-set",
+          "C10-weighted-partial-maxsat-directed-feedback-vertex-set",
+          "C10-weighted-partial-maxsat-directed-feedback-arc-set",
+          "C10-weighted-partial-maxsat-odd-cycle-transversal",
+          "C10-directed-hamiltonian-path-feedback-vertex-set",
+          "C10-directed-hamiltonian-path-directed-feedback-vertex-set",
+          "C10-directed-hamiltonian-path-directed-feedback-arc-set",
+          "C10-directed-hamiltonian-path-odd-cycle-transversal",
+          "C10-undirected-hamiltonian-path-feedback-vertex-set",
+          "C10-undirected-hamiltonian-path-directed-feedback-vertex-set",
+          "C10-undirected-hamiltonian-path-directed-feedback-arc-set",
+          "C10-undirected-hamiltonian-path-odd-cycle-transversal",
+          "C10-st-directed-hamiltonian-path-feedback-vertex-set",
+          "C10-st-directed-hamiltonian-path-directed-feedback-vertex-set",
+          "C10-st-directed-hamiltonian-path-directed-feedback-arc-set",
+          "C10-st-directed-hamiltonian-path-odd-cycle-transversal",
+          "C10-steiner-tree-feedback-vertex-set",
+          "C10-steiner-tree-directed-feedback-vertex-set",
+          "C10-steiner-tree-directed-feedback-arc-set",
+          "C10-steiner-tree-odd-cycle-transversal",
+          "C10-dominating-set-feedback-vertex-set",
+          "C10-dominating-set-directed-feedback-vertex-set",
+          "C10-dominating-set-directed-feedback-arc-set",
+          "C10-dominating-set-odd-cycle-transversal",
+          "C10-set-packing-feedback-vertex-set",
+          "C10-set-packing-directed-feedback-arc-set",
+          "C10-set-packing-odd-cycle-transversal",
+          "C10-x3c-feedback-vertex-set",
+          "C10-x3c-directed-feedback-vertex-set",
+          "C10-x3c-directed-feedback-arc-set",
+          "C10-x3c-odd-cycle-transversal",
+          "C10-3-dimensional-matching-feedback-vertex-set",
+          "C10-3-dimensional-matching-directed-feedback-vertex-set",
+          "C10-3-dimensional-matching-directed-feedback-arc-set",
+          "C10-3-dimensional-matching-odd-cycle-transversal",
+          "C10-perfect-3-dimensional-matching-feedback-vertex-set",
+          "C10-perfect-3-dimensional-matching-directed-feedback-vertex-set",
+          "C10-perfect-3-dimensional-matching-directed-feedback-arc-set",
+          "C10-perfect-3-dimensional-matching-odd-cycle-transversal",
+          "C10-positive-1-in-3sat-feedback-vertex-set",
+          "C10-positive-1-in-3sat-directed-feedback-vertex-set",
+          "C10-positive-1-in-3sat-directed-feedback-arc-set",
+          "C10-positive-1-in-3sat-odd-cycle-transversal",
+          "C10-1-in-3sat-feedback-vertex-set",
+          "C10-1-in-3sat-directed-feedback-vertex-set",
+          "C10-1-in-3sat-directed-feedback-arc-set",
+          "C10-1-in-3sat-odd-cycle-transversal",
+          "C10-nae-3sat-feedback-vertex-set",
+          "C10-nae-3sat-directed-feedback-vertex-set",
+          "C10-nae-3sat-directed-feedback-arc-set",
+          "C10-nae-3sat-odd-cycle-transversal",
+          "C10-positive-nae-3sat-feedback-vertex-set",
+          "C10-positive-nae-3sat-directed-feedback-vertex-set",
+          "C10-positive-nae-3sat-directed-feedback-arc-set",
+          "C10-positive-nae-3sat-odd-cycle-transversal",
+          "C10-circuit-sat-feedback-vertex-set",
+          "C10-circuit-sat-directed-feedback-vertex-set",
+          "C10-circuit-sat-directed-feedback-arc-set",
+          "C10-circuit-sat-odd-cycle-transversal",
+          "C10-pseudo-boolean-sat-feedback-vertex-set",
+          "C10-pseudo-boolean-sat-directed-feedback-vertex-set",
+          "C10-pseudo-boolean-sat-directed-feedback-arc-set",
+          "C10-pseudo-boolean-sat-odd-cycle-transversal",
+          "C10-qubo-threshold-feedback-vertex-set",
+          "C10-qubo-threshold-directed-feedback-vertex-set",
+          "C10-qubo-threshold-directed-feedback-arc-set",
+          "C10-qubo-threshold-odd-cycle-transversal",
+          "C10-finite-csp-feedback-vertex-set",
+          "C10-finite-csp-directed-feedback-vertex-set",
+          "C10-finite-csp-directed-feedback-arc-set",
+          "C10-finite-csp-odd-cycle-transversal",
+          "C10-binary-csp-feedback-vertex-set",
+          "C10-binary-csp-directed-feedback-vertex-set",
+          "C10-binary-csp-directed-feedback-arc-set",
+          "C10-binary-csp-odd-cycle-transversal",
+          "C10-list-3-coloring-feedback-vertex-set",
+          "C10-list-3-coloring-directed-feedback-vertex-set",
+          "C10-list-3-coloring-directed-feedback-arc-set",
+          "C10-list-3-coloring-odd-cycle-transversal",
+          "C10-precoloring-extension-3-feedback-vertex-set",
+          "C10-precoloring-extension-3-directed-feedback-vertex-set",
+          "C10-precoloring-extension-3-directed-feedback-arc-set",
+          "C10-precoloring-extension-3-odd-cycle-transversal",
+          "C10-graph-homomorphism-feedback-vertex-set",
+          "C10-graph-homomorphism-directed-feedback-vertex-set",
+          "C10-graph-homomorphism-directed-feedback-arc-set",
+          "C10-graph-homomorphism-odd-cycle-transversal",
+          "C10-subgraph-isomorphism-feedback-vertex-set",
+          "C10-subgraph-isomorphism-directed-feedback-vertex-set",
+          "C10-subgraph-isomorphism-directed-feedback-arc-set",
+          "C10-subgraph-isomorphism-odd-cycle-transversal",
+          "C10-induced-subgraph-isomorphism-feedback-vertex-set",
+          "C10-induced-subgraph-isomorphism-directed-feedback-vertex-set",
+          "C10-induced-subgraph-isomorphism-directed-feedback-arc-set",
+          "C10-induced-subgraph-isomorphism-odd-cycle-transversal",
+          "C10-feedback-vertex-set-directed-feedback-vertex-set",
+          "C10-feedback-vertex-set-directed-feedback-arc-set",
+          "C10-feedback-vertex-set-odd-cycle-transversal",
+          "C10-directed-feedback-vertex-set-feedback-vertex-set",
+          "C10-directed-feedback-vertex-set-directed-feedback-arc-set",
+          "C10-directed-feedback-vertex-set-odd-cycle-transversal",
+          "C10-directed-feedback-arc-set-feedback-vertex-set",
+          "C10-directed-feedback-arc-set-directed-feedback-vertex-set",
+          "C10-directed-feedback-arc-set-odd-cycle-transversal",
+          "C10-odd-cycle-transversal-feedback-vertex-set",
+          "C10-odd-cycle-transversal-directed-feedback-vertex-set",
+          "C10-odd-cycle-transversal-directed-feedback-arc-set",
+          "C10-vertex-clique-partition-feedback-vertex-set",
+          "C10-vertex-clique-partition-directed-feedback-vertex-set",
+          "C10-vertex-clique-partition-directed-feedback-arc-set",
+          "C10-vertex-clique-partition-odd-cycle-transversal",
+          "C10-longest-path-feedback-vertex-set",
+          "C10-longest-path-directed-feedback-vertex-set",
+          "C10-longest-path-directed-feedback-arc-set",
+          "C10-longest-path-odd-cycle-transversal",
+          "C10-longest-cycle-feedback-vertex-set",
+          "C10-longest-cycle-directed-feedback-vertex-set",
+          "C10-longest-cycle-directed-feedback-arc-set",
+          "C10-longest-cycle-odd-cycle-transversal"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "1-in-3sat",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "1-in-3sat",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "1-in-3sat",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "1-in-3sat",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "3-coloring",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "3-coloring",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "3-coloring",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "3-coloring",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "3sat",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "3sat",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "3sat",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "3sat",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "binary-csp",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "binary-csp",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "binary-csp",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "binary-csp",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "clique",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "clique",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "clique",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "dominating-set",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "dominating-set",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "dominating-set",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "dominating-set",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "exact-cover",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "exact-cover",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "exact-cover",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "exact-cover",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "finite-csp",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "finite-csp",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "finite-csp",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "finite-csp",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "hitting-set",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "hitting-set",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "hitting-set",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "hitting-set",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "independent-set",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "independent-set",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "independent-set",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "knapsack",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "knapsack",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "knapsack",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "knapsack",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "longest-path",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "longest-path",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "longest-path",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "longest-path",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "max-cut",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "max-cut",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "max-cut",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "max-cut",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "maxsat",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "maxsat",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "maxsat",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "maxsat",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "partition",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "partition",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "partition",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "partition",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "sat",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "sat",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "sat",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "sat",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "set-cover",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "set-cover",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "set-cover",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "set-cover",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "set-packing",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "set-packing",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "set-packing",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "subset-sum",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "subset-sum",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "subset-sum",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "subset-sum",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "tsp",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "tsp",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "tsp",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "tsp",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "odd-cycle-transversal"
+          },
+          {
+            "source": "x3c",
+            "target": "directed-feedback-arc-set"
+          },
+          {
+            "source": "x3c",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "x3c",
+            "target": "feedback-vertex-set"
+          },
+          {
+            "source": "x3c",
+            "target": "odd-cycle-transversal"
+          }
+        ],
+        "applicable_contracts": [
+          "decision",
+          "exact",
+          "strict_division"
+        ],
+        "strict_factors": [
+          2,
+          3
+        ],
+        "scope": "Fix the bijective 3SAT prefix and tight kernel on used variables. Minimize added vertices and edges among disjoint one-deletion components with simple-cycle incidence. Decision drops unused bits. Exact realizes their full product. Strict allows any integer factor greater than one. The new suffix is opt-in. The budget coordinate is reported separately.",
+        "full_primitive_optimality": false,
+        "full_route_optimality": false
       }
     ],
     "reusable_modules": [
@@ -27400,7 +28421,7 @@
   "ordered_cells": 2500,
   "globally_proven_cells": 0,
   "witness_width_optimality_cells": 56,
-  "scoped_route_optimality_cells": 900,
+  "scoped_route_optimality_cells": 1092,
   "interpretation": "Unproved is not a claim of suboptimality or existence under each raw count contract. Normalized variants remain separately named.",
   "cells": [
     {
@@ -27945,6 +28966,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-sat-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -27955,6 +28979,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-sat-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -27965,6 +28992,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-sat-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -27975,6 +29005,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-sat-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -28566,28 +29599,40 @@
       "target": "feedback-vertex-set",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
+      ]
     },
     {
       "source": "3sat",
       "target": "directed-feedback-vertex-set",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
+      ]
     },
     {
       "source": "3sat",
       "target": "directed-feedback-arc-set",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
+      ]
     },
     {
       "source": "3sat",
       "target": "odd-cycle-transversal",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
+      ]
     },
     {
       "source": "3sat",
@@ -29067,6 +30112,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-cycle-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -29077,6 +30125,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-cycle-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -29087,6 +30138,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-cycle-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -29097,6 +30151,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-cycle-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -29605,6 +30662,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-cycle-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -29615,6 +30675,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-cycle-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -29625,6 +30688,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-cycle-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -29635,6 +30701,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-cycle-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -30161,6 +31230,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-tsp-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -30171,6 +31243,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-tsp-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -30181,6 +31256,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-tsp-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -30191,6 +31269,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-tsp-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -30723,6 +31804,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -30733,6 +31817,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -30743,6 +31830,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -30753,6 +31843,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -31386,6 +32479,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -31416,6 +32512,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -31426,6 +32525,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -32063,6 +33165,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -32097,6 +33202,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -32107,6 +33215,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -32748,6 +33859,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -32782,6 +33896,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -32792,6 +33909,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -33324,6 +34444,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -33334,6 +34457,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -33344,6 +34470,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -33354,6 +34483,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -33921,6 +35053,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -33931,6 +35066,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -33941,6 +35079,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -33951,6 +35092,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -34518,6 +35662,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -34528,6 +35675,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -34538,6 +35688,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -34548,6 +35701,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -35060,6 +36216,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -35070,6 +36229,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -35080,6 +36242,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -35090,6 +36255,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -35599,6 +36767,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -35609,6 +36780,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -35619,6 +36793,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -35629,6 +36806,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -36200,6 +37380,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -36210,6 +37393,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -36220,6 +37406,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -36230,6 +37419,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -36790,6 +37982,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -36800,6 +37995,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -36810,6 +38008,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -36820,6 +38021,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -37326,6 +38530,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -37336,6 +38543,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -37346,6 +38556,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -37356,6 +38569,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -37931,6 +39147,9 @@
       ],
       "lean_verified_conditional_count_routes": [
         "odd-clique-division-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -37941,6 +39160,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-max-cut-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -37954,6 +39176,9 @@
       ],
       "lean_verified_conditional_count_routes": [
         "odd-clique-division-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -37967,6 +39192,9 @@
       ],
       "lean_verified_conditional_count_routes": [
         "odd-clique-division-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -38476,6 +39704,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -38486,6 +39717,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -38496,6 +39730,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -38506,6 +39743,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -39015,6 +40255,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -39025,6 +40268,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -39035,6 +40281,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -39045,6 +40294,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -39542,6 +40794,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -39552,6 +40807,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -39562,6 +40820,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -39572,6 +40833,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -40095,6 +41359,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-path-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -40105,6 +41372,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-path-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -40115,6 +41385,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-path-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -40125,6 +41398,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-path-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -40607,6 +41883,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-st-directed-hamiltonian-path-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -40617,6 +41896,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-st-directed-hamiltonian-path-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -40627,6 +41909,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-st-directed-hamiltonian-path-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -40637,6 +41922,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-st-directed-hamiltonian-path-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -41143,6 +42431,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -41153,6 +42444,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -41163,6 +42457,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -41173,6 +42470,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -41679,6 +42979,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -41689,6 +42992,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -41699,6 +43005,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -41709,6 +43018,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -42352,6 +43664,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -42387,6 +43702,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -42397,6 +43715,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -42900,6 +44221,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -42910,6 +44234,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -42920,6 +44247,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -42930,6 +44260,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -43462,6 +44795,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-dimensional-matching-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -43472,6 +44808,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-dimensional-matching-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -43482,6 +44821,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-dimensional-matching-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -43492,6 +44834,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-dimensional-matching-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -43995,6 +45340,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-perfect-3-dimensional-matching-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -44005,6 +45353,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-perfect-3-dimensional-matching-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -44015,6 +45366,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-perfect-3-dimensional-matching-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -44025,6 +45379,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-perfect-3-dimensional-matching-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -44528,6 +45885,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -44538,6 +45898,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -44548,6 +45911,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -44558,6 +45924,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -45061,6 +46430,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -45071,6 +46443,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -45081,6 +46456,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -45091,6 +46469,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -45600,6 +46981,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -45610,6 +46994,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -45620,6 +47007,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -45630,6 +47020,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -46139,6 +47532,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -46149,6 +47545,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -46159,6 +47558,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -46169,6 +47571,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -46681,6 +48086,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -46691,6 +48099,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -46701,6 +48112,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -46711,6 +48125,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -47249,6 +48666,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -47259,6 +48679,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -47269,6 +48692,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -47279,6 +48705,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -47794,6 +49223,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -47804,6 +49236,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -47814,6 +49249,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -47824,6 +49262,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -48324,6 +49765,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -48334,6 +49778,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -48344,6 +49791,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -48354,6 +49804,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -48854,6 +50307,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -48864,6 +50320,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -48874,6 +50333,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -48884,6 +50346,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -49396,6 +50861,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -49406,6 +50874,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -49416,6 +50887,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -49426,6 +50900,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -49938,6 +51415,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -49948,6 +51428,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -49958,6 +51441,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -49968,6 +51454,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -50477,6 +51966,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -50487,6 +51979,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -50497,6 +51992,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -50507,6 +52005,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -51016,6 +52517,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -51026,6 +52530,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -51036,6 +52543,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -51046,6 +52556,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -51555,6 +53068,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -51565,6 +53081,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -51575,6 +53094,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -51585,6 +53107,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -52113,6 +53638,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -52123,6 +53651,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -52133,6 +53664,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -52654,6 +54188,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -52671,6 +54208,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -52681,6 +54221,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -53202,6 +54745,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -53212,6 +54758,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -53229,6 +54778,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -53750,6 +55302,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -53760,6 +55315,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -53770,6 +55328,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -54301,6 +55862,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -54311,6 +55875,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -54321,6 +55888,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -54331,6 +55901,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -54875,6 +56448,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -54885,6 +56461,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -54895,6 +56474,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -54905,6 +56487,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -55446,6 +57031,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -55456,6 +57044,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -55466,6 +57057,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-directed-feedback-arc-set"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {
@@ -55476,6 +57070,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-odd-cycle-transversal"
+      ],
+      "lean_scoped_route_components": [
+        "deletion-singleton-choices"
       ]
     },
     {

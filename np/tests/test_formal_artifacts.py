@@ -1619,17 +1619,18 @@ class FormalArtifactTests(unittest.TestCase):
             terminal_cells.update(actual)
         width_cells = {(p['source'], p['target']) for p in components['witness-width-exact']['scoped_route_cells']}
         self.assertEqual(atlas['witness_width_optimality_cells'], len(width_cells))
-        paired = set()
-        for key, expected in (('paired-literal-coverage', 83), ('private-domination-frontier', 49)):
+        suffixes = set()
+        for key, expected in (('paired-literal-coverage', 83), ('private-domination-frontier', 49),
+                              ('deletion-singleton-choices', 192)):
             part = components[key]
             actual = {(c['source'], c['target']) for c in atlas['cells']
                       if key in c.get('lean_scoped_route_components', ())}
             self.assertEqual(len(actual), expected)
             self.assertEqual(part['applicable_contracts'], ['decision', 'exact', 'strict_division'])
             self.assertFalse(part['full_route_optimality'] or part['full_primitive_optimality'])
-            paired.update(actual)
+            suffixes.update(actual)
         self.assertEqual(atlas['scoped_route_optimality_cells'],
-                         len(paired | width_cells | terminal_cells | required_cells | mixed_cells | deletion_scopes | walk_cells | rank_cells |
+                         len(suffixes | width_cells | terminal_cells | required_cells | mixed_cells | deletion_scopes | walk_cells | rank_cells |
                              fifteen_cells | choice_cells | color_cells |
                              subset_targets | {(numeric_frontier.plans.SOURCE,q) for q in scoped}))
         self.assertFalse(mixed['full_primitive_optimality'] or mixed['full_route_optimality'])

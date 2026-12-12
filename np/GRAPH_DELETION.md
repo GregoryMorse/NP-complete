@@ -2,6 +2,14 @@
 
 Ranks 44-47 share a [relation](families/deletions.py), [obstruction search](families/deletion_search.py), [checked graph views](families/deletion_views.py) and [functional SAT compiler](encodings/deletion_cnf.py). They add four nodes to the family atlas. The 899-record objective remains active.
 
+The [optional packing step](research/deletion_choices/README.md)
+replaces unused-variable gadgets after 3SAT normalization. A single
+square gives a parsimonious encoding of two free bits for Feedback
+Vertex Set. The same choice count for Odd Cycle Transversal uses a
+path shared by two odd cycles. The [proof](research/deletion_choices/Incidence.lean)
+allows arbitrary detached components with one deletion per component.
+The older positive-width results below keep the whole conflict graph fixed.
+
 ## Relations and boundary conventions
 
 | ID | Residual predicate | Deletion slots |

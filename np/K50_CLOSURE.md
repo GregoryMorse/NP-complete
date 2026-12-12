@@ -20,7 +20,7 @@ The December 10 registration check covers all 2,500 selected cells for raw count
 | Parameters | Full destination vectors, bit widths, structural statistics and scenario assumptions | Executable formulas and tests exist; the fresh-prefix compiler vector is Lean-proved. |
 | Components | Complete template, every allowed gadget represented, lower bounds and matching upper constructions | Four all-helper constraint lower bounds; eight fixed-slot exclusions; exact-one/NAE helper bounds; and OR4 helper-coordinate bounds with matching exact/division constructions are checked by Lean. Complete isolated OR4/OR5/OR6 exact/strict size minima, OR4/OR5 decision elimination, the complete retained-port OR4 decision/exact/strict vectors and actual witness maps are checked. Other families remain open. |
 | Layouts/composition | Retained boundaries, disjoint private witnesses, shared references, arithmetic widths, exact cost accumulation | Generic composition/gluing and concrete private CNF flattening are proved. The actual OR4 compiler has independent-template exact/strict optima, decision bounds/attainment and one global division bit. Isolated/recursive compiler and remaining graph/numeric adapters remain open; the complete mixed-ILP arithmetic adapter is now proved. |
-| Route frontier | Compare compatible direct and fallback constructions over feasible parameter regions | **900 of 2,500 ordered pairs (36%)** have at least one scoped route optimum. The earlier 729 comprise 220 other comparisons, 363 guarded Hamiltonian layouts and suffixes, 48 signed exact-one layouts and 98 all-required MaxSAT suffixes. The 56 witness-width pairs overlap 17 of those 729, adding 39. The new [paired coverage and domination suffixes](research/paired_cover/README.md) add 132 disjoint pairs, with 42 for Set Cover, 41 for Hitting Set and 49 for Dominating Set. There are 1,600 pairs without a scoped route optimum. |
+| Route frontier | Compare compatible direct and fallback constructions over feasible parameter regions | **1,092 of 2,500 ordered pairs (43.68%)** have at least one scoped route optimum. The earlier 729 comprise 220 other comparisons, 363 guarded Hamiltonian layouts and suffixes, 48 signed exact-one layouts and 98 all-required MaxSAT suffixes. The 56 witness-width pairs overlap 17 of those 729, adding 39. The [paired coverage and domination suffixes](research/paired_cover/README.md) add 132 disjoint pairs, with 42 for Set Cover, 41 for Hitting Set and 49 for Dominating Set. The [graph deletion choices](research/deletion_choices/README.md) add 192 more, including 49 each for FVS, OCT and directed feedback arc set and 45 for directed feedback vertex set. There are 1,408 pairs without a scoped route optimum. |
 | Worst-case ordinary witness bits | Compare all target instances under a count requirement | [Lean proves](research/witness_width/README.md) the exact minimum n on 56 pairs and the strict-division minimum n+1 on 30 of those pairs. The divisor may depend on the input and must be at least two on every positive instance. |
 | Whole-cell optimality | Cover every size objective and all three contracts for the full reduction | Zero cells have this proof. A minimum for one coordinate leaves other coordinates and their tradeoffs open. |
 | Solver transfer | Sound partial-state deductions, compact explanations, count reconstruction and measured performance | Existing mechanisms provide a starting point. Full cross-domain technique coverage and performance gains remain research work. |
@@ -54,7 +54,19 @@ The product theorem permits arbitrarily mixed competing tests and a
 single summed budget. A free tag adds exactly one test and two incidences
 to the minima on live inputs. The checker compared 2,332 additional full
 inventories. Automatic Python component extraction has finite replay
-evidence. The number of distinct pairs remains 900.
+evidence. That extension left the distinct pair count at 900.
+
+The [deletion batch](research/deletion_choices/README.md) fixes the
+3SAT prefix and used-variable kernel, then minimizes the vertices and
+edges needed to encode unused variables with disconnected components
+that take one deletion apiece. All positive integer recovery factors
+above one compete for the strict minimum. The new implementation is
+opt-in. The [receipt](results/deletion-choices-lean.json) covers four
+direct steps and 188 composed routes. Lean checks the bounds, concrete
+component cycles and cut products. Of 1,152 route checks, 1,111 also
+enumerated every budget-feasible mask. The remaining 41 enumerated
+the complete witness sets by decomposing the actual target graphs.
+The layer does not optimize the prefix or the budget.
 
 A reusable family description needs its boundary relation/decoder, finite or symbolic witness domain, three count contracts, parameter vector, allowed constraint signature, closure under substitution, layout/gluing assumptions, and component cost objectives. Proof evidence must state which of these hypotheses it discharges. Primitive and route records consume shared components; they must not copy or silently widen their scopes.
 

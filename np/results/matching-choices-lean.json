@@ -1,0 +1,66 @@
+{
+  "audited_declarations": {
+    "MatchingChoices.achieved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MatchingChoices.complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MatchingChoices.diff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MatchingChoices.distance": [],
+    "MatchingChoices.minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MatchingChoices.positive": [],
+    "MatchingChoices.single": [
+      "propext"
+    ],
+    "MatchingChoices.strict_minimum": [
+      "Quot.sound",
+      "propext"
+    ],
+    "MatchingChoices.two_ports": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "memory": {
+    "hard_bytes": 1150000000,
+    "kind": "Windows Job Object commit limit"
+  },
+  "peak_job_commit_bytes": 892203008,
+  "scope": "Local coordinate tables only. The new full Python compiler has finite checks. No registration or route promotion.",
+  "sha256": {
+    "classic.py": "17ee6726d6cbc22a3c3728fbc7368ab1152f45abbd3354cdc01bfc0704318f8e",
+    "families/boolean.py": "5060379ce6a6b2de0246ae2b30120ff1d6fd1e771d6031eb019100cf69f21d4e",
+    "families/common.py": "69989200325dc03e0915583b636da0a9d6dc0f124a2cc68ffce843ba77a7f1bc",
+    "families/exact_cover.py": "58a2421e6452e3ce380d214ca5d0993aaf2e3a8f390a2b953d1e0e89deb3e43b",
+    "families/independent_sets.py": "a1552ae1d587f9e086bfdf299c9039bafe17c8c4bc5d5f58c48afd66aa3438f9",
+    "families/set_matching.py": "96ba539a034d71894639254c55f85aed2d7a6dc369f4aacdbe8ba7f04a8dc82d",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "model.py": "22a1bf4f8749270ecd1e7ffa60c4f3c3143f3b035d186043485dbe1c5af506c1",
+    "optimality/memory.py": "7b6e2379566e9dce19063bbb9a7e48e5203dd50707c1c573b333cf5033fb09de",
+    "reductions.py": "ebaf184eaaa8930e160989c1369acab943d795a73f9e853a6d3c358c539f96e4",
+    "research/graph_deletion/lean_replay.py": "0229cab919cf7ac063e0d491e68bb9910a4da52420f58675555cf703394b405f",
+    "research/graph_deletion/verify_fan.py": "548c42a725ad19dcd2151c16687d832dc9ed7b0a7816f6154a615a3ca1927d1e",
+    "research/lean_checked_replay.py": "732ca98b2891287e0f997e645351ec0a7a16bb3abefbadf17376bae7f50057d7",
+    "research/lean_route_build.py": "548909cc996e1c0e2f949b77210f728554461d2133429d9783d39bef700d5876",
+    "research/matching_choices/Clause.lean": "3042929a3806e95d05cfc06377fb30d9079e5d6d87d9671bdb73ea5f92cea795",
+    "research/matching_choices/routes.py": "53ba609c53197121d9705d1ff3cf6eba7661785096916307eccaecd45147fea2",
+    "research/matching_choices/verify.py": "62262847838a23648609477ef6cddb6debab08d4eac7a1201257674aaf14cec2",
+    "tests/test_matching_choices.py": "48e8a9a1206d81fc9d89bdb26683f9730398beb881d53e44e3fac6d041bd6f20"
+  },
+  "successful": true,
+  "tables": 262144,
+  "tests_run": 3,
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

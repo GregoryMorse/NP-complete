@@ -1,0 +1,2586 @@
+{
+  "audited_declarations": {
+    "DeletionChoices.Component.charge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.Component.excess": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.Component.inside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.Component.minimum_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.Component.second": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.aggregate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.attach": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.codec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.combine": [
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.concrete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.cons_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.contracts": [
+      "propext"
+    ],
+    "DeletionChoices.count_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.decision": [],
+    "DeletionChoices.decompose": [
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.eq_scan": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.exact_sharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.floor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.fromCNF": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.join": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.one_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.optimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.pair_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.power": [
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.power_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.realizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.sharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.single": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.split_price": [
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.tight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.unconstrained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.unrank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeletionChoices.zero": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.DeletionCycleGraph.raw_complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.SupportCompression.modelEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "boundaries": {
+    "checks": 6312,
+    "complete_inventories": 6312,
+    "decision_loss": 64,
+    "decomposed": 5314,
+    "factor_1": 1444,
+    "factor_2": 742,
+    "factor_3": 702,
+    "inputs": 526,
+    "raw": 998,
+    "raw_empty": 408,
+    "raw_nonempty": 590,
+    "words": 24894
+  },
+  "census": {
+    "attained": {
+      "directed-feedback-arc-set": [
+        2,
+        3,
+        4
+      ],
+      "directed-feedback-vertex-set": [
+        2,
+        3,
+        4
+      ],
+      "feedback-vertex-set": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "odd-cycle-transversal": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "by_kind": {
+      "directed-feedback-arc-set": 4166,
+      "directed-feedback-vertex-set": 4166,
+      "feedback-vertex-set": 33868,
+      "odd-cycle-transversal": 33868
+    },
+    "graph_kind_pairs": 76068
+  },
+  "memory": {
+    "hard_bytes": 1450000000,
+    "kind": "Windows Job Object commit limit"
+  },
+  "peak_job_commit_bytes": 1088225280,
+  "prefixes": {
+    "checks": 1152,
+    "complete_inventories": 1152,
+    "decision_loss": 0,
+    "decomposed": 41,
+    "factor_1": 192,
+    "factor_2": 94,
+    "factor_3": 98,
+    "raw": 1111,
+    "raw_empty": 576,
+    "raw_nonempty": 535,
+    "words": 866
+  },
+  "registered_consumers": [
+    {
+      "id": "GD02-feedback-vertex-set",
+      "prefix": [],
+      "source": "3sat",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "GD02-directed-feedback-vertex-set",
+      "prefix": [],
+      "source": "3sat",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "GD02-directed-feedback-arc-set",
+      "prefix": [],
+      "source": "3sat",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "GD02-odd-cycle-transversal",
+      "prefix": [],
+      "source": "3sat",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-sat-feedback-vertex-set",
+      "prefix": [
+        "R02P"
+      ],
+      "source": "sat",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-sat-directed-feedback-vertex-set",
+      "prefix": [
+        "R02P"
+      ],
+      "source": "sat",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-sat-directed-feedback-arc-set",
+      "prefix": [
+        "R02P"
+      ],
+      "source": "sat",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-sat-odd-cycle-transversal",
+      "prefix": [
+        "R02P"
+      ],
+      "source": "sat",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-directed-hamiltonian-cycle-feedback-vertex-set",
+      "prefix": [
+        "H01-dhc-3sat"
+      ],
+      "source": "directed-hamiltonian-cycle",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-directed-hamiltonian-cycle-directed-feedback-vertex-set",
+      "prefix": [
+        "H01-dhc-3sat"
+      ],
+      "source": "directed-hamiltonian-cycle",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-directed-hamiltonian-cycle-directed-feedback-arc-set",
+      "prefix": [
+        "H01-dhc-3sat"
+      ],
+      "source": "directed-hamiltonian-cycle",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-directed-hamiltonian-cycle-odd-cycle-transversal",
+      "prefix": [
+        "H01-dhc-3sat"
+      ],
+      "source": "directed-hamiltonian-cycle",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-undirected-hamiltonian-cycle-feedback-vertex-set",
+      "prefix": [
+        "H01-uhc-3sat"
+      ],
+      "source": "undirected-hamiltonian-cycle",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-undirected-hamiltonian-cycle-directed-feedback-vertex-set",
+      "prefix": [
+        "H01-uhc-3sat"
+      ],
+      "source": "undirected-hamiltonian-cycle",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-undirected-hamiltonian-cycle-directed-feedback-arc-set",
+      "prefix": [
+        "H01-uhc-3sat"
+      ],
+      "source": "undirected-hamiltonian-cycle",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-undirected-hamiltonian-cycle-odd-cycle-transversal",
+      "prefix": [
+        "H01-uhc-3sat"
+      ],
+      "source": "undirected-hamiltonian-cycle",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-tsp-feedback-vertex-set",
+      "prefix": [
+        "T01-3sat"
+      ],
+      "source": "tsp",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-tsp-directed-feedback-vertex-set",
+      "prefix": [
+        "T01-3sat"
+      ],
+      "source": "tsp",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-tsp-directed-feedback-arc-set",
+      "prefix": [
+        "T01-3sat"
+      ],
+      "source": "tsp",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-tsp-odd-cycle-transversal",
+      "prefix": [
+        "T01-3sat"
+      ],
+      "source": "tsp",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-binary-ilp-feedback-vertex-set",
+      "prefix": [
+        "L02-3sat"
+      ],
+      "source": "binary-ilp",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-binary-ilp-directed-feedback-vertex-set",
+      "prefix": [
+        "L02-3sat"
+      ],
+      "source": "binary-ilp",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-binary-ilp-directed-feedback-arc-set",
+      "prefix": [
+        "L02-3sat"
+      ],
+      "source": "binary-ilp",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-binary-ilp-odd-cycle-transversal",
+      "prefix": [
+        "L02-3sat"
+      ],
+      "source": "binary-ilp",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-vertex-cover-feedback-vertex-set",
+      "prefix": [
+        "V02-vertex-cover-3sat"
+      ],
+      "source": "vertex-cover",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-vertex-cover-directed-feedback-arc-set",
+      "prefix": [
+        "V02-vertex-cover-3sat"
+      ],
+      "source": "vertex-cover",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-vertex-cover-odd-cycle-transversal",
+      "prefix": [
+        "V02-vertex-cover-3sat"
+      ],
+      "source": "vertex-cover",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-independent-set-feedback-vertex-set",
+      "prefix": [
+        "V02-independent-set-3sat"
+      ],
+      "source": "independent-set",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-independent-set-directed-feedback-arc-set",
+      "prefix": [
+        "V02-independent-set-3sat"
+      ],
+      "source": "independent-set",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-independent-set-odd-cycle-transversal",
+      "prefix": [
+        "V02-independent-set-3sat"
+      ],
+      "source": "independent-set",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-clique-feedback-vertex-set",
+      "prefix": [
+        "V02-clique-3sat"
+      ],
+      "source": "clique",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-clique-directed-feedback-arc-set",
+      "prefix": [
+        "V02-clique-3sat"
+      ],
+      "source": "clique",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-clique-odd-cycle-transversal",
+      "prefix": [
+        "V02-clique-3sat"
+      ],
+      "source": "clique",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-exact-cover-feedback-vertex-set",
+      "prefix": [
+        "X02-3sat"
+      ],
+      "source": "exact-cover",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-exact-cover-directed-feedback-vertex-set",
+      "prefix": [
+        "X02-3sat"
+      ],
+      "source": "exact-cover",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-exact-cover-directed-feedback-arc-set",
+      "prefix": [
+        "X02-3sat"
+      ],
+      "source": "exact-cover",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-exact-cover-odd-cycle-transversal",
+      "prefix": [
+        "X02-3sat"
+      ],
+      "source": "exact-cover",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-set-cover-feedback-vertex-set",
+      "prefix": [
+        "SC02-set-cover",
+        "L02-3sat"
+      ],
+      "source": "set-cover",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-set-cover-directed-feedback-vertex-set",
+      "prefix": [
+        "SC02-set-cover",
+        "L02-3sat"
+      ],
+      "source": "set-cover",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-set-cover-directed-feedback-arc-set",
+      "prefix": [
+        "SC02-set-cover",
+        "L02-3sat"
+      ],
+      "source": "set-cover",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-set-cover-odd-cycle-transversal",
+      "prefix": [
+        "SC02-set-cover",
+        "L02-3sat"
+      ],
+      "source": "set-cover",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-hitting-set-feedback-vertex-set",
+      "prefix": [
+        "SC02-hitting-set",
+        "L02-3sat"
+      ],
+      "source": "hitting-set",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-hitting-set-directed-feedback-vertex-set",
+      "prefix": [
+        "SC02-hitting-set",
+        "L02-3sat"
+      ],
+      "source": "hitting-set",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-hitting-set-directed-feedback-arc-set",
+      "prefix": [
+        "SC02-hitting-set",
+        "L02-3sat"
+      ],
+      "source": "hitting-set",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-hitting-set-odd-cycle-transversal",
+      "prefix": [
+        "SC02-hitting-set",
+        "L02-3sat"
+      ],
+      "source": "hitting-set",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-graph-coloring-feedback-vertex-set",
+      "prefix": [
+        "K25-verifier-graph-coloring-3sat"
+      ],
+      "source": "graph-coloring",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-graph-coloring-directed-feedback-vertex-set",
+      "prefix": [
+        "K25-verifier-graph-coloring-3sat"
+      ],
+      "source": "graph-coloring",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-graph-coloring-directed-feedback-arc-set",
+      "prefix": [
+        "K25-verifier-graph-coloring-3sat"
+      ],
+      "source": "graph-coloring",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-graph-coloring-odd-cycle-transversal",
+      "prefix": [
+        "K25-verifier-graph-coloring-3sat"
+      ],
+      "source": "graph-coloring",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-3-coloring-feedback-vertex-set",
+      "prefix": [
+        "K25-verifier-3-coloring-3sat"
+      ],
+      "source": "3-coloring",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-3-coloring-directed-feedback-vertex-set",
+      "prefix": [
+        "K25-verifier-3-coloring-3sat"
+      ],
+      "source": "3-coloring",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-3-coloring-directed-feedback-arc-set",
+      "prefix": [
+        "K25-verifier-3-coloring-3sat"
+      ],
+      "source": "3-coloring",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-3-coloring-odd-cycle-transversal",
+      "prefix": [
+        "K25-verifier-3-coloring-3sat"
+      ],
+      "source": "3-coloring",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-subset-sum-feedback-vertex-set",
+      "prefix": [
+        "K25-ilp-subset-sum",
+        "L02-3sat"
+      ],
+      "source": "subset-sum",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-subset-sum-directed-feedback-vertex-set",
+      "prefix": [
+        "K25-ilp-subset-sum",
+        "L02-3sat"
+      ],
+      "source": "subset-sum",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-subset-sum-directed-feedback-arc-set",
+      "prefix": [
+        "K25-ilp-subset-sum",
+        "L02-3sat"
+      ],
+      "source": "subset-sum",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-subset-sum-odd-cycle-transversal",
+      "prefix": [
+        "K25-ilp-subset-sum",
+        "L02-3sat"
+      ],
+      "source": "subset-sum",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-knapsack-feedback-vertex-set",
+      "prefix": [
+        "K25-ilp-knapsack",
+        "L02-3sat"
+      ],
+      "source": "knapsack",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-knapsack-directed-feedback-vertex-set",
+      "prefix": [
+        "K25-ilp-knapsack",
+        "L02-3sat"
+      ],
+      "source": "knapsack",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-knapsack-directed-feedback-arc-set",
+      "prefix": [
+        "K25-ilp-knapsack",
+        "L02-3sat"
+      ],
+      "source": "knapsack",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-knapsack-odd-cycle-transversal",
+      "prefix": [
+        "K25-ilp-knapsack",
+        "L02-3sat"
+      ],
+      "source": "knapsack",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-partition-feedback-vertex-set",
+      "prefix": [
+        "K25-partition-sum",
+        "K25-ilp-subset-sum",
+        "L02-3sat"
+      ],
+      "source": "partition",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-partition-directed-feedback-vertex-set",
+      "prefix": [
+        "K25-partition-sum",
+        "K25-ilp-subset-sum",
+        "L02-3sat"
+      ],
+      "source": "partition",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-partition-directed-feedback-arc-set",
+      "prefix": [
+        "K25-partition-sum",
+        "K25-ilp-subset-sum",
+        "L02-3sat"
+      ],
+      "source": "partition",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-partition-odd-cycle-transversal",
+      "prefix": [
+        "K25-partition-sum",
+        "K25-ilp-subset-sum",
+        "L02-3sat"
+      ],
+      "source": "partition",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-max-cut-feedback-vertex-set",
+      "prefix": [
+        "K25-cut-ilp",
+        "L02-3sat"
+      ],
+      "source": "max-cut",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-max-cut-directed-feedback-vertex-set",
+      "prefix": [
+        "K25-cut-ilp",
+        "L02-3sat"
+      ],
+      "source": "max-cut",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-max-cut-directed-feedback-arc-set",
+      "prefix": [
+        "K25-cut-ilp",
+        "L02-3sat"
+      ],
+      "source": "max-cut",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-max-cut-odd-cycle-transversal",
+      "prefix": [
+        "K25-cut-ilp",
+        "L02-3sat"
+      ],
+      "source": "max-cut",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-maxsat-feedback-vertex-set",
+      "prefix": [
+        "K25-verifier-maxsat-3sat"
+      ],
+      "source": "maxsat",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-maxsat-directed-feedback-vertex-set",
+      "prefix": [
+        "K25-verifier-maxsat-3sat"
+      ],
+      "source": "maxsat",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-maxsat-directed-feedback-arc-set",
+      "prefix": [
+        "K25-verifier-maxsat-3sat"
+      ],
+      "source": "maxsat",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-maxsat-odd-cycle-transversal",
+      "prefix": [
+        "K25-verifier-maxsat-3sat"
+      ],
+      "source": "maxsat",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-weighted-partial-maxsat-feedback-vertex-set",
+      "prefix": [
+        "K25-verifier-weighted-partial-maxsat-3sat"
+      ],
+      "source": "weighted-partial-maxsat",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-weighted-partial-maxsat-directed-feedback-vertex-set",
+      "prefix": [
+        "K25-verifier-weighted-partial-maxsat-3sat"
+      ],
+      "source": "weighted-partial-maxsat",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-weighted-partial-maxsat-directed-feedback-arc-set",
+      "prefix": [
+        "K25-verifier-weighted-partial-maxsat-3sat"
+      ],
+      "source": "weighted-partial-maxsat",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-weighted-partial-maxsat-odd-cycle-transversal",
+      "prefix": [
+        "K25-verifier-weighted-partial-maxsat-3sat"
+      ],
+      "source": "weighted-partial-maxsat",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-directed-hamiltonian-path-feedback-vertex-set",
+      "prefix": [
+        "K25-verifier-directed-hamiltonian-path-3sat"
+      ],
+      "source": "directed-hamiltonian-path",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-directed-hamiltonian-path-directed-feedback-vertex-set",
+      "prefix": [
+        "K25-verifier-directed-hamiltonian-path-3sat"
+      ],
+      "source": "directed-hamiltonian-path",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-directed-hamiltonian-path-directed-feedback-arc-set",
+      "prefix": [
+        "K25-verifier-directed-hamiltonian-path-3sat"
+      ],
+      "source": "directed-hamiltonian-path",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-directed-hamiltonian-path-odd-cycle-transversal",
+      "prefix": [
+        "K25-verifier-directed-hamiltonian-path-3sat"
+      ],
+      "source": "directed-hamiltonian-path",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-undirected-hamiltonian-path-feedback-vertex-set",
+      "prefix": [
+        "K25-verifier-undirected-hamiltonian-path-3sat"
+      ],
+      "source": "undirected-hamiltonian-path",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-undirected-hamiltonian-path-directed-feedback-vertex-set",
+      "prefix": [
+        "K25-verifier-undirected-hamiltonian-path-3sat"
+      ],
+      "source": "undirected-hamiltonian-path",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-undirected-hamiltonian-path-directed-feedback-arc-set",
+      "prefix": [
+        "K25-verifier-undirected-hamiltonian-path-3sat"
+      ],
+      "source": "undirected-hamiltonian-path",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-undirected-hamiltonian-path-odd-cycle-transversal",
+      "prefix": [
+        "K25-verifier-undirected-hamiltonian-path-3sat"
+      ],
+      "source": "undirected-hamiltonian-path",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-st-directed-hamiltonian-path-feedback-vertex-set",
+      "prefix": [
+        "K25-verifier-st-directed-hamiltonian-path-3sat"
+      ],
+      "source": "st-directed-hamiltonian-path",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-st-directed-hamiltonian-path-directed-feedback-vertex-set",
+      "prefix": [
+        "K25-verifier-st-directed-hamiltonian-path-3sat"
+      ],
+      "source": "st-directed-hamiltonian-path",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-st-directed-hamiltonian-path-directed-feedback-arc-set",
+      "prefix": [
+        "K25-verifier-st-directed-hamiltonian-path-3sat"
+      ],
+      "source": "st-directed-hamiltonian-path",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-st-directed-hamiltonian-path-odd-cycle-transversal",
+      "prefix": [
+        "K25-verifier-st-directed-hamiltonian-path-3sat"
+      ],
+      "source": "st-directed-hamiltonian-path",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-steiner-tree-feedback-vertex-set",
+      "prefix": [
+        "K25-verifier-steiner-tree-3sat"
+      ],
+      "source": "steiner-tree",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-steiner-tree-directed-feedback-vertex-set",
+      "prefix": [
+        "K25-verifier-steiner-tree-3sat"
+      ],
+      "source": "steiner-tree",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-steiner-tree-directed-feedback-arc-set",
+      "prefix": [
+        "K25-verifier-steiner-tree-3sat"
+      ],
+      "source": "steiner-tree",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-steiner-tree-odd-cycle-transversal",
+      "prefix": [
+        "K25-verifier-steiner-tree-3sat"
+      ],
+      "source": "steiner-tree",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-dominating-set-feedback-vertex-set",
+      "prefix": [
+        "K25-dom-cover",
+        "SC02-set-cover",
+        "L02-3sat"
+      ],
+      "source": "dominating-set",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-dominating-set-directed-feedback-vertex-set",
+      "prefix": [
+        "K25-dom-cover",
+        "SC02-set-cover",
+        "L02-3sat"
+      ],
+      "source": "dominating-set",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-dominating-set-directed-feedback-arc-set",
+      "prefix": [
+        "K25-dom-cover",
+        "SC02-set-cover",
+        "L02-3sat"
+      ],
+      "source": "dominating-set",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-dominating-set-odd-cycle-transversal",
+      "prefix": [
+        "K25-dom-cover",
+        "SC02-set-cover",
+        "L02-3sat"
+      ],
+      "source": "dominating-set",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-set-packing-feedback-vertex-set",
+      "prefix": [
+        "SM01",
+        "V02-independent-set-3sat"
+      ],
+      "source": "set-packing",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-set-packing-directed-feedback-arc-set",
+      "prefix": [
+        "SM01",
+        "V02-independent-set-3sat"
+      ],
+      "source": "set-packing",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-set-packing-odd-cycle-transversal",
+      "prefix": [
+        "SM01",
+        "V02-independent-set-3sat"
+      ],
+      "source": "set-packing",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-x3c-feedback-vertex-set",
+      "prefix": [
+        "SM04-3sat-auto"
+      ],
+      "source": "x3c",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-x3c-directed-feedback-vertex-set",
+      "prefix": [
+        "SM04-3sat-auto"
+      ],
+      "source": "x3c",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-x3c-directed-feedback-arc-set",
+      "prefix": [
+        "SM04-3sat-auto"
+      ],
+      "source": "x3c",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-x3c-odd-cycle-transversal",
+      "prefix": [
+        "SM04-3sat-auto"
+      ],
+      "source": "x3c",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-3-dimensional-matching-feedback-vertex-set",
+      "prefix": [
+        "SM09-3-dimensional-matching",
+        "L02-3sat"
+      ],
+      "source": "3-dimensional-matching",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-3-dimensional-matching-directed-feedback-vertex-set",
+      "prefix": [
+        "SM09-3-dimensional-matching",
+        "L02-3sat"
+      ],
+      "source": "3-dimensional-matching",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-3-dimensional-matching-directed-feedback-arc-set",
+      "prefix": [
+        "SM09-3-dimensional-matching",
+        "L02-3sat"
+      ],
+      "source": "3-dimensional-matching",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-3-dimensional-matching-odd-cycle-transversal",
+      "prefix": [
+        "SM09-3-dimensional-matching",
+        "L02-3sat"
+      ],
+      "source": "3-dimensional-matching",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-perfect-3-dimensional-matching-feedback-vertex-set",
+      "prefix": [
+        "SM05",
+        "SM04-3sat-auto"
+      ],
+      "source": "perfect-3-dimensional-matching",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-perfect-3-dimensional-matching-directed-feedback-vertex-set",
+      "prefix": [
+        "SM05",
+        "SM04-3sat-auto"
+      ],
+      "source": "perfect-3-dimensional-matching",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-perfect-3-dimensional-matching-directed-feedback-arc-set",
+      "prefix": [
+        "SM05",
+        "SM04-3sat-auto"
+      ],
+      "source": "perfect-3-dimensional-matching",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-perfect-3-dimensional-matching-odd-cycle-transversal",
+      "prefix": [
+        "SM05",
+        "SM04-3sat-auto"
+      ],
+      "source": "perfect-3-dimensional-matching",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-positive-1-in-3sat-feedback-vertex-set",
+      "prefix": [
+        "B01-positive-1-in-3sat-3sat"
+      ],
+      "source": "positive-1-in-3sat",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-positive-1-in-3sat-directed-feedback-vertex-set",
+      "prefix": [
+        "B01-positive-1-in-3sat-3sat"
+      ],
+      "source": "positive-1-in-3sat",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-positive-1-in-3sat-directed-feedback-arc-set",
+      "prefix": [
+        "B01-positive-1-in-3sat-3sat"
+      ],
+      "source": "positive-1-in-3sat",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-positive-1-in-3sat-odd-cycle-transversal",
+      "prefix": [
+        "B01-positive-1-in-3sat-3sat"
+      ],
+      "source": "positive-1-in-3sat",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-1-in-3sat-feedback-vertex-set",
+      "prefix": [
+        "B01-1-in-3sat-3sat"
+      ],
+      "source": "1-in-3sat",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-1-in-3sat-directed-feedback-vertex-set",
+      "prefix": [
+        "B01-1-in-3sat-3sat"
+      ],
+      "source": "1-in-3sat",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-1-in-3sat-directed-feedback-arc-set",
+      "prefix": [
+        "B01-1-in-3sat-3sat"
+      ],
+      "source": "1-in-3sat",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-1-in-3sat-odd-cycle-transversal",
+      "prefix": [
+        "B01-1-in-3sat-3sat"
+      ],
+      "source": "1-in-3sat",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-nae-3sat-feedback-vertex-set",
+      "prefix": [
+        "B01-nae-3sat-3sat"
+      ],
+      "source": "nae-3sat",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-nae-3sat-directed-feedback-vertex-set",
+      "prefix": [
+        "B01-nae-3sat-3sat"
+      ],
+      "source": "nae-3sat",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-nae-3sat-directed-feedback-arc-set",
+      "prefix": [
+        "B01-nae-3sat-3sat"
+      ],
+      "source": "nae-3sat",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-nae-3sat-odd-cycle-transversal",
+      "prefix": [
+        "B01-nae-3sat-3sat"
+      ],
+      "source": "nae-3sat",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-positive-nae-3sat-feedback-vertex-set",
+      "prefix": [
+        "B01-positive-nae-3sat-3sat"
+      ],
+      "source": "positive-nae-3sat",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-positive-nae-3sat-directed-feedback-vertex-set",
+      "prefix": [
+        "B01-positive-nae-3sat-3sat"
+      ],
+      "source": "positive-nae-3sat",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-positive-nae-3sat-directed-feedback-arc-set",
+      "prefix": [
+        "B01-positive-nae-3sat-3sat"
+      ],
+      "source": "positive-nae-3sat",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-positive-nae-3sat-odd-cycle-transversal",
+      "prefix": [
+        "B01-positive-nae-3sat-3sat"
+      ],
+      "source": "positive-nae-3sat",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-circuit-sat-feedback-vertex-set",
+      "prefix": [
+        "B07-3sat"
+      ],
+      "source": "circuit-sat",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-circuit-sat-directed-feedback-vertex-set",
+      "prefix": [
+        "B07-3sat"
+      ],
+      "source": "circuit-sat",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-circuit-sat-directed-feedback-arc-set",
+      "prefix": [
+        "B07-3sat"
+      ],
+      "source": "circuit-sat",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-circuit-sat-odd-cycle-transversal",
+      "prefix": [
+        "B07-3sat"
+      ],
+      "source": "circuit-sat",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-pseudo-boolean-sat-feedback-vertex-set",
+      "prefix": [
+        "C02",
+        "L02-3sat"
+      ],
+      "source": "pseudo-boolean-sat",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-pseudo-boolean-sat-directed-feedback-vertex-set",
+      "prefix": [
+        "C02",
+        "L02-3sat"
+      ],
+      "source": "pseudo-boolean-sat",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-pseudo-boolean-sat-directed-feedback-arc-set",
+      "prefix": [
+        "C02",
+        "L02-3sat"
+      ],
+      "source": "pseudo-boolean-sat",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-pseudo-boolean-sat-odd-cycle-transversal",
+      "prefix": [
+        "C02",
+        "L02-3sat"
+      ],
+      "source": "pseudo-boolean-sat",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-qubo-threshold-feedback-vertex-set",
+      "prefix": [
+        "C05",
+        "L02-3sat"
+      ],
+      "source": "qubo-threshold",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-qubo-threshold-directed-feedback-vertex-set",
+      "prefix": [
+        "C05",
+        "L02-3sat"
+      ],
+      "source": "qubo-threshold",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-qubo-threshold-directed-feedback-arc-set",
+      "prefix": [
+        "C05",
+        "L02-3sat"
+      ],
+      "source": "qubo-threshold",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-qubo-threshold-odd-cycle-transversal",
+      "prefix": [
+        "C05",
+        "L02-3sat"
+      ],
+      "source": "qubo-threshold",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-finite-csp-feedback-vertex-set",
+      "prefix": [
+        "C09-finite-csp-3sat"
+      ],
+      "source": "finite-csp",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-finite-csp-directed-feedback-vertex-set",
+      "prefix": [
+        "C09-finite-csp-3sat"
+      ],
+      "source": "finite-csp",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-finite-csp-directed-feedback-arc-set",
+      "prefix": [
+        "C09-finite-csp-3sat"
+      ],
+      "source": "finite-csp",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-finite-csp-odd-cycle-transversal",
+      "prefix": [
+        "C09-finite-csp-3sat"
+      ],
+      "source": "finite-csp",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-binary-csp-feedback-vertex-set",
+      "prefix": [
+        "C09-binary-csp-3sat"
+      ],
+      "source": "binary-csp",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-binary-csp-directed-feedback-vertex-set",
+      "prefix": [
+        "C09-binary-csp-3sat"
+      ],
+      "source": "binary-csp",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-binary-csp-directed-feedback-arc-set",
+      "prefix": [
+        "C09-binary-csp-3sat"
+      ],
+      "source": "binary-csp",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-binary-csp-odd-cycle-transversal",
+      "prefix": [
+        "C09-binary-csp-3sat"
+      ],
+      "source": "binary-csp",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-list-3-coloring-feedback-vertex-set",
+      "prefix": [
+        "GM04-list-3-coloring",
+        "C09-binary-csp-3sat"
+      ],
+      "source": "list-3-coloring",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-list-3-coloring-directed-feedback-vertex-set",
+      "prefix": [
+        "GM04-list-3-coloring",
+        "C09-binary-csp-3sat"
+      ],
+      "source": "list-3-coloring",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-list-3-coloring-directed-feedback-arc-set",
+      "prefix": [
+        "GM04-list-3-coloring",
+        "C09-binary-csp-3sat"
+      ],
+      "source": "list-3-coloring",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-list-3-coloring-odd-cycle-transversal",
+      "prefix": [
+        "GM04-list-3-coloring",
+        "C09-binary-csp-3sat"
+      ],
+      "source": "list-3-coloring",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-precoloring-extension-3-feedback-vertex-set",
+      "prefix": [
+        "GM04-precoloring-extension-3",
+        "C09-binary-csp-3sat"
+      ],
+      "source": "precoloring-extension-3",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-precoloring-extension-3-directed-feedback-vertex-set",
+      "prefix": [
+        "GM04-precoloring-extension-3",
+        "C09-binary-csp-3sat"
+      ],
+      "source": "precoloring-extension-3",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-precoloring-extension-3-directed-feedback-arc-set",
+      "prefix": [
+        "GM04-precoloring-extension-3",
+        "C09-binary-csp-3sat"
+      ],
+      "source": "precoloring-extension-3",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-precoloring-extension-3-odd-cycle-transversal",
+      "prefix": [
+        "GM04-precoloring-extension-3",
+        "C09-binary-csp-3sat"
+      ],
+      "source": "precoloring-extension-3",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-graph-homomorphism-feedback-vertex-set",
+      "prefix": [
+        "GM07-graph-homomorphism-3sat-binary-forbidden"
+      ],
+      "source": "graph-homomorphism",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-graph-homomorphism-directed-feedback-vertex-set",
+      "prefix": [
+        "GM07-graph-homomorphism-3sat-binary-forbidden"
+      ],
+      "source": "graph-homomorphism",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-graph-homomorphism-directed-feedback-arc-set",
+      "prefix": [
+        "GM07-graph-homomorphism-3sat-binary-forbidden"
+      ],
+      "source": "graph-homomorphism",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-graph-homomorphism-odd-cycle-transversal",
+      "prefix": [
+        "GM07-graph-homomorphism-3sat-binary-forbidden"
+      ],
+      "source": "graph-homomorphism",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-subgraph-isomorphism-feedback-vertex-set",
+      "prefix": [
+        "GM07-subgraph-isomorphism-3sat-binary-forbidden"
+      ],
+      "source": "subgraph-isomorphism",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-subgraph-isomorphism-directed-feedback-vertex-set",
+      "prefix": [
+        "GM07-subgraph-isomorphism-3sat-binary-forbidden"
+      ],
+      "source": "subgraph-isomorphism",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-subgraph-isomorphism-directed-feedback-arc-set",
+      "prefix": [
+        "GM07-subgraph-isomorphism-3sat-binary-forbidden"
+      ],
+      "source": "subgraph-isomorphism",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-subgraph-isomorphism-odd-cycle-transversal",
+      "prefix": [
+        "GM07-subgraph-isomorphism-3sat-binary-forbidden"
+      ],
+      "source": "subgraph-isomorphism",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-induced-subgraph-isomorphism-feedback-vertex-set",
+      "prefix": [
+        "GM07-induced-subgraph-isomorphism-3sat-binary-forbidden"
+      ],
+      "source": "induced-subgraph-isomorphism",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-induced-subgraph-isomorphism-directed-feedback-vertex-set",
+      "prefix": [
+        "GM07-induced-subgraph-isomorphism-3sat-binary-forbidden"
+      ],
+      "source": "induced-subgraph-isomorphism",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-induced-subgraph-isomorphism-directed-feedback-arc-set",
+      "prefix": [
+        "GM07-induced-subgraph-isomorphism-3sat-binary-forbidden"
+      ],
+      "source": "induced-subgraph-isomorphism",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-induced-subgraph-isomorphism-odd-cycle-transversal",
+      "prefix": [
+        "GM07-induced-subgraph-isomorphism-3sat-binary-forbidden"
+      ],
+      "source": "induced-subgraph-isomorphism",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-feedback-vertex-set-directed-feedback-vertex-set",
+      "prefix": [
+        "GD03-feedback-vertex-set-3sat-cycles-auto"
+      ],
+      "source": "feedback-vertex-set",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-feedback-vertex-set-directed-feedback-arc-set",
+      "prefix": [
+        "GD03-feedback-vertex-set-3sat-cycles-auto"
+      ],
+      "source": "feedback-vertex-set",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-feedback-vertex-set-odd-cycle-transversal",
+      "prefix": [
+        "GD03-feedback-vertex-set-3sat-cycles-auto"
+      ],
+      "source": "feedback-vertex-set",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-directed-feedback-vertex-set-feedback-vertex-set",
+      "prefix": [
+        "GD03-directed-feedback-vertex-set-3sat-cycles-auto"
+      ],
+      "source": "directed-feedback-vertex-set",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-directed-feedback-vertex-set-directed-feedback-arc-set",
+      "prefix": [
+        "GD03-directed-feedback-vertex-set-3sat-cycles-auto"
+      ],
+      "source": "directed-feedback-vertex-set",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-directed-feedback-vertex-set-odd-cycle-transversal",
+      "prefix": [
+        "GD03-directed-feedback-vertex-set-3sat-cycles-auto"
+      ],
+      "source": "directed-feedback-vertex-set",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-directed-feedback-arc-set-feedback-vertex-set",
+      "prefix": [
+        "GD03-directed-feedback-arc-set-3sat-cycles-auto"
+      ],
+      "source": "directed-feedback-arc-set",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-directed-feedback-arc-set-directed-feedback-vertex-set",
+      "prefix": [
+        "GD03-directed-feedback-arc-set-3sat-cycles-auto"
+      ],
+      "source": "directed-feedback-arc-set",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-directed-feedback-arc-set-odd-cycle-transversal",
+      "prefix": [
+        "GD03-directed-feedback-arc-set-3sat-cycles-auto"
+      ],
+      "source": "directed-feedback-arc-set",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-odd-cycle-transversal-feedback-vertex-set",
+      "prefix": [
+        "GD03-odd-cycle-transversal-3sat-cycles-auto"
+      ],
+      "source": "odd-cycle-transversal",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-odd-cycle-transversal-directed-feedback-vertex-set",
+      "prefix": [
+        "GD03-odd-cycle-transversal-3sat-cycles-auto"
+      ],
+      "source": "odd-cycle-transversal",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-odd-cycle-transversal-directed-feedback-arc-set",
+      "prefix": [
+        "GD03-odd-cycle-transversal-3sat-cycles-auto"
+      ],
+      "source": "odd-cycle-transversal",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-vertex-clique-partition-feedback-vertex-set",
+      "prefix": [
+        "CP04-3sat-binary"
+      ],
+      "source": "vertex-clique-partition",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-vertex-clique-partition-directed-feedback-vertex-set",
+      "prefix": [
+        "CP04-3sat-binary"
+      ],
+      "source": "vertex-clique-partition",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-vertex-clique-partition-directed-feedback-arc-set",
+      "prefix": [
+        "CP04-3sat-binary"
+      ],
+      "source": "vertex-clique-partition",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-vertex-clique-partition-odd-cycle-transversal",
+      "prefix": [
+        "CP04-3sat-binary"
+      ],
+      "source": "vertex-clique-partition",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-longest-path-feedback-vertex-set",
+      "prefix": [
+        "LW02-longest-path-3sat-compact"
+      ],
+      "source": "longest-path",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-longest-path-directed-feedback-vertex-set",
+      "prefix": [
+        "LW02-longest-path-3sat-compact"
+      ],
+      "source": "longest-path",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-longest-path-directed-feedback-arc-set",
+      "prefix": [
+        "LW02-longest-path-3sat-compact"
+      ],
+      "source": "longest-path",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-longest-path-odd-cycle-transversal",
+      "prefix": [
+        "LW02-longest-path-3sat-compact"
+      ],
+      "source": "longest-path",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    },
+    {
+      "id": "C10-longest-cycle-feedback-vertex-set",
+      "prefix": [
+        "LW02-longest-cycle-3sat-compact"
+      ],
+      "source": "longest-cycle",
+      "suffix": [
+        "GD02-feedback-vertex-set"
+      ],
+      "target": "feedback-vertex-set"
+    },
+    {
+      "id": "C10-longest-cycle-directed-feedback-vertex-set",
+      "prefix": [
+        "LW02-longest-cycle-3sat-compact"
+      ],
+      "source": "longest-cycle",
+      "suffix": [
+        "GD02-directed-feedback-vertex-set"
+      ],
+      "target": "directed-feedback-vertex-set"
+    },
+    {
+      "id": "C10-longest-cycle-directed-feedback-arc-set",
+      "prefix": [
+        "LW02-longest-cycle-3sat-compact"
+      ],
+      "source": "longest-cycle",
+      "suffix": [
+        "GD02-directed-feedback-arc-set"
+      ],
+      "target": "directed-feedback-arc-set"
+    },
+    {
+      "id": "C10-longest-cycle-odd-cycle-transversal",
+      "prefix": [
+        "LW02-longest-cycle-3sat-compact"
+      ],
+      "source": "longest-cycle",
+      "suffix": [
+        "GD02-odd-cycle-transversal"
+      ],
+      "target": "odd-cycle-transversal"
+    }
+  ],
+  "replay": {
+    "profiles": 112,
+    "words": 3230
+  },
+  "scope": "Fixed bijective prefix and tight kernel. Minimize added vertices and edges for detached one-deletion components. Competitors supply simple-cycle incidence. Exact and strict products are structural, even for an unsatisfiable kernel. Lean checks product witnesses. Physical flattening and Python agreement are finite.",
+  "sha256": {
+    "classic.py": "17ee6726d6cbc22a3c3728fbc7368ab1152f45abbd3354cdc01bfc0704318f8e",
+    "classic_sizes.py": "c106cf4ae8ff09c9a3e16c835986667c651bc7bf6e7116638cea12c40a8dfab5",
+    "encodings/__init__.py": "c0cf189db562c7b8a67b397ad7d8c12300e1ceb0f9c9bd5d758211f87ac3c529",
+    "encodings/binary_domains.py": "06998583c8cecba1512bea76a4d81417c1cf5e62974ff4f0632a6489893c9cbb",
+    "encodings/boolean_sizes.py": "6ba524edd5052e5f259841721bbd96f7f4529adccd850e56032425744f973fb1",
+    "encodings/cardinality.py": "c6cd076869620297dd50921ad1e5809c4a04972c49a3a93186fa65e3779927d9",
+    "encodings/cell_inputs.py": "272152eb8ff2b876535962a9318ee972f4c656c60eb063ee69126fa779fc1a79",
+    "encodings/cnf_slices.py": "b46828f1b2296325b368ecfbf6b0fc659b978e6273488935147cf060697be2a9",
+    "encodings/constraint_sizes.py": "1f6da1687ee11181aef352b85903f42f7c24960c75a606dd5f95b823bd4b4f0b",
+    "encodings/cover_ilp.py": "0d6283efc08d4e3a00b14840a160d7e2feac1110e81767366ad32a7660cf5991",
+    "encodings/cover_incidence.py": "dd3ec5fdec6e6fe11ba4cbd9414da7207c989765b2c50600d81d5a0c9fb08cc9",
+    "encodings/deletion_cnf.py": "deee7ef5e8cbf408023963ccf0c0d0cc0b2868fa3197b5eab81bbfc487bff02e",
+    "encodings/deletion_layout.py": "f869e5b28aff9500ae252a7a9136778fb74b0eb03fd12d085588e04f06c18829",
+    "encodings/deletion_sizes.py": "6a40fcf42d40429dd2ac8211d8c5044b8706b56729f6b335a31c8ad86a39a365",
+    "encodings/division.py": "bb62df98b4ef191c43ed369523b920816b91bd0459d00f9f5352e054c4a25f25",
+    "encodings/exact_one.py": "0c07647e6f3b2072919998dbde3ca649ab7a5bf4c4812f4c7f3ed1ddd69b3dc8",
+    "encodings/factorization.py": "7b249aa8d933bcbe9e8315cbbf35885d20739b85f80d1e24e45ccd92b883bc8d",
+    "encodings/full_adder.py": "5355b5f603396bd03ed96c9fac2760fbb19d67727f20f6d77e583e27d37aad58",
+    "encodings/functional.py": "b999141c66be5d2a14883e9f4a1d9570c4e9af226399fff4455a52173a48bb8b",
+    "encodings/graph_anchors.py": "96340594a4e58bd8b94d75887d41d9f1e3790e0214bb731a18feaf65d01d1277",
+    "encodings/graph_map_cnf.py": "51c59d9d8e55d787d17c57dba513f5b44b3f84a02c00f7a09a10bc4c6ef826cd",
+    "encodings/graph_map_sizes.py": "597874a687ca98bc726eaa43fc2f9a10dd4fe96a888c59f02b4af6260048e83e",
+    "encodings/half_adder.py": "1724846f66a87c97b67d9f45af5329e759cb3ad4e7ecb540b5bd9034a9d2a1a0",
+    "encodings/ilp_polarity.py": "0bc18f7358cf802babd780e9358692d72a90399eadb847df0d0ce9cc6eab3ac9",
+    "encodings/linear_equality.py": "207bc285d8fe0e3ce3dcd45e5a8271cbe5ea7c02334af284ecdc29c81a6b1129",
+    "encodings/local_tuples.py": "85fa8bb017a0046ba87aedf63faff7a6b9dad933c1eccb1aefc81d1dff30a9c7",
+    "encodings/logic.py": "ca5528b2614c7cdc8dfb25f8188d44f56505e0353cc138158241e33dbe0a2d03",
+    "encodings/modular_words.py": "ff280658a404360355a0fe7471cb2f54b94b7706d4d54ebf2f3ef7948bcfa3c1",
+    "encodings/multiplication.py": "ca02bc432cda7634fe8727c943b20c712baa92c23f22f2cc56da96dbc763ed0b",
+    "encodings/normalization.py": "fa4c938e070e3c014b46607948f569899becbbf917b4e9106ad15caf3735c204",
+    "encodings/ntt.py": "f25136ed0d635b958c228e2d7bdc090737637332644ea23da1abf3530f7f9954",
+    "encodings/partition_cnf.py": "187b2c953a9f095d5bd647bb3af3d525184910e9c7e3f04128e65ddc00ec2788",
+    "encodings/partition_forward.py": "6b32db5849378db34d63c288bece13a0ba6540b56acf9efc12911cbaea201021",
+    "encodings/partition_sizes.py": "b0d5ea64000a957bf512e56795691cd93d3dde78b33d94f661d3b50b91d1c91b",
+    "encodings/rank_encodings.py": "ec258ddafae118ea0c2a176dc35bcd8470870a781ad996c848f5112d91ca3109",
+    "encodings/recipe_sizes.py": "9eccdede7b72c58f062826f65ed78fc32d3f0293a733223c39b3793a22cac103",
+    "encodings/set_cnf.py": "cd269519e11a462b1c376ac0144f31afcfdd1ea09319b6d77586263bbfe509da",
+    "encodings/set_matching_sizes.py": "6e6fe4651f330936343c7bcfa49ba6e2ae9494482c474b771c0de2f464eaf638",
+    "encodings/size_maps.py": "669027ef5fbf096aecdc235876995c732ec91fec14970ef0ab90628cf016b685",
+    "encodings/subset_masks.py": "57e6b31deece3e426b2c0a3876efef4949e03c6e751b1e9196aedbe21599cbb7",
+    "encodings/subset_policy.py": "64160c8efa21555de26020db918eb9f355e4315538b30309e72625d889e61cd5",
+    "encodings/subset_sum.py": "933dab95e0c1dd2025589d93858588262556f64ab475b1346e798797d7ef26cd",
+    "encodings/sum_bit.py": "b2e4d29454bf01ba50eb249ed8ff68c5c6d87327eb03e5c56a6ce94da915991a",
+    "encodings/value_precedence.py": "0b4499b271469097818c4cfa6c96c7f7fb2cf7a8671b3f910457f8f558ff1331",
+    "encodings/walk_cnf.py": "82d0abcfacdba55aac9c54aca88673861f0419a5e6e07f38f792f04ada3a82fb",
+    "encodings/walk_sizes.py": "0396f66ed0b1d0f760e16f6dfcf11807e13a6ce89fc4940b45768bc163618cf7",
+    "encodings/weighted_rows.py": "6002ef3a1180bb26b2eaabaca93d9b19ae272796a4d7e30f7f08d283f45bd96d",
+    "encodings/weighted_words.py": "183c5f5160947ed7bd0de996e2f3d1b6929452f61ac7ac21308c2bb6ae008805",
+    "families/__init__.py": "13fa73b587e2927844de1cbb9f910c6a39ea19baae7e5813b10396d46fc2e6f6",
+    "families/all_different.py": "654fd50c4b3e9b50e817b8ac2de439a79b5f64c0172b283f8360039c2358555e",
+    "families/boolean.py": "5060379ce6a6b2de0246ae2b30120ff1d6fd1e771d6031eb019100cf69f21d4e",
+    "families/boolean_gadgets.py": "10d4689859b05ad42e013334c4e389cbab8efa7457178a0a7b5bf29af4e10026",
+    "families/clique_counts.py": "d5bce69776df3bbefd577c3051fa07857adaeb57e31e5eab0868aa9bff83a4f5",
+    "families/color_lists.py": "9d51fb9d8088cf564d29f034510accf0efef1697c7e624cea34780230b48a5eb",
+    "families/coloring.py": "ef0a7bf59886bb14f0fb97c4e062fb3b8a57f4525c863d2ab5b6ba28ac4cb3c0",
+    "families/common.py": "69989200325dc03e0915583b636da0a9d6dc0f124a2cc68ffce843ba77a7f1bc",
+    "families/cover_tables.py": "d071e2bb38d03884fc6d9c0452cbd8f4c7ad9b9129071fbf3677d18d4f22d79b",
+    "families/csp.py": "51ae559eeaad6c416bdcd13e13d3b93d66203d6c68f5b3c1161fdc229ef6b58c",
+    "families/cut_elimination.py": "bdf01323fd712e4454f65e35a360396aefc487709eeb7a0cb6f3af3908ecb4ed",
+    "families/cut_paths.py": "0982f1a0578960994ebad8cd8dcd54208e9917e002add1dd0b8b62b47134f917",
+    "families/cuts.py": "40c240764b792c6d96127b58ff588cebeec7d97b7a288bd906bee39060a1240d",
+    "families/cycle_maps.py": "d10d55162b5982e3a2f223747f8f0f46e655c9c23d2d9fd30e4a29cfb25810e2",
+    "families/deletion_search.py": "fa8cc18e1f9a44a0463fecede273f771b118951184b5e75513fa4238bc152416",
+    "families/deletion_views.py": "82f52b1da9e9a6bbe51cf77ab21897091965e11ff09ea5ae7c449513e82db702",
+    "families/deletions.py": "32a92c29b7134579c2c01453d804b72fdc166e8cc2594ffc753b999e56d0bf2a",
+    "families/dispatch.py": "7c8debba52754ee7d4594ea4634cd2bb4179762c610136a8bbd7922151ae7b99",
+    "families/domination.py": "2b9ac7e111f936dd4d4940b4a64075d536aa35cfe158fa23d119b0ce2275c294",
+    "families/exact_cover.py": "58a2421e6452e3ce380d214ca5d0993aaf2e3a8f390a2b953d1e0e89deb3e43b",
+    "families/factor_engine.py": "9df267cc2cfb7b0322ca1b41105fc6f6a6ad9af8ac8f77b6c28b0e5c8c4d729c",
+    "families/graph_maps.py": "fd43527f12ce0852c3915072401dd3c31e922158af2ba4b4ac7086d7a627ad24",
+    "families/independent_sets.py": "a1552ae1d587f9e086bfdf299c9039bafe17c8c4bc5d5f58c48afd66aa3438f9",
+    "families/linear.py": "ae5ca20e3e11a138789e307a783c35679cd7bd8d5ca168e238ff64ee9a312dd6",
+    "families/maxsat.py": "4372ffb773d78d68ae5e9fe7d026174c2a51c6274d39bcfa3bcd15ba124abfdf",
+    "families/models.py": "e165170c77ebeff6a075c0e36d93bc215d4c3f70905a85fdc88083357dfdeb9f",
+    "families/numeric.py": "08d4c8be1355907b00880d1323e4ea3d9f9e519c7d3194955e00490b3ef4429f",
+    "families/obstructions.py": "17f2b2be8ee8a61e9f1eb3cf7dc4c3d58f409b7e3d4eb684508e7201439c458b",
+    "families/partitions.py": "9cf00d2caf08c408ab9287f07644130113c5edd1e9627883e781bc402ad8a2b6",
+    "families/paths.py": "28f7c7109d339e0529da2db9ce43c207e84c724e67f52f06978b947abcaca43f",
+    "families/quadratic.py": "f60b9eebe9d9d1dabcc68666c8927feed2978eed8e205db4d9a0044385915a6a",
+    "families/set_matching.py": "96ba539a034d71894639254c55f85aed2d7a6dc369f4aacdbe8ba7f04a8dc82d",
+    "families/steiner.py": "7f32eb11b74dd5d1597634b41264886f3123679622c9290884a6c17a316f8002",
+    "families/table_engine.py": "951d26bdc06a408281ab56277ead02dcf354b75dc17f5ada2dbdf699b8c771cd",
+    "families/walks.py": "d6b12a9c601c5b8ce92eb605af44a6eaafa0363905953b36296cdbb0b1a14020",
+    "fixtures/boolean.json": "16a1794ad752335a913c27d7dd75d6db0648bd66ecff45107c4cd75e02e9589c",
+    "fixtures/constraints.json": "ed21a6dbf137e356eb938f5197047a90a1e65da8582fbd70b013e9681a1115aa",
+    "fixtures/deletions.json": "c5f1514a0591c1980ed1d4bff59d30b4addaf6ee831179a27f72dec739ea4ec8",
+    "fixtures/graph_maps.json": "7c8e191eced7ace988db1a922dcf3a470f383362c9d65e694a27cb3da36c3735",
+    "fixtures/graph_structure.json": "5e723151b0836b1c0cbe53d68fd3c7ea0578a50417f785c48ddd2d09e52fda02",
+    "fixtures/graphs.json": "23964b553aa98a6b19590548e4f6320b3079fad1ae81e334781162060589b633",
+    "fixtures/ilp_polarity.json": "884dd2ded5a6a5496744e81fa7e7f441cb7ddf7ac67a7513cc22481a9b955120",
+    "fixtures/linear.json": "53f70cbd20db2a6464b43413298bd8b6f892ed58a56e59fc5ca43de5f1b32115",
+    "fixtures/numeric.json": "03cf583dc83b0307ed5b247a1dc5d306f96e4936b71ea3523320e91087ced119",
+    "fixtures/set_matching.json": "0fee2bc057ef242df50d8efc8cc3cf727ae4282483e2dcbb147e5c3ea651e393",
+    "fixtures/sets.json": "6b5c8eb3cfa4c97e1b4f17dff1e3a272ac376f8b5a42d69ce03389534d1d8695",
+    "fixtures/weighted_rows.json": "705c88d7c211896f57943bb82bebdcbdb868b1225042d82a9ecfc7c5ea8d2495",
+    "formal/NPFormal/BitCodes.lean": "ac4e744fb2c908ece481c40e9ce42e90da60c73ce17faf65efa84dd9a85ce19e",
+    "formal/NPFormal/BooleanGadgets.lean": "b7e7cb4ae333bc9551a4047ee05813d3c84ddeac90b6c70022856fe044d6b3ed",
+    "formal/NPFormal/CNFDensity.lean": "e32b471fb983b199ff003dd487216bcdd494b678bdc96810f1ab6ed83de128ed",
+    "formal/NPFormal/CanonicalColumns.lean": "6a4da5bc5894ada585b86466e944f455240a10eb5a1dc3aa58e3e769efba28c1",
+    "formal/NPFormal/CompilerBounds.lean": "4bb6d71478996ae05abbfd188f165a7834bfa2fc13f9a92668d98d6ca531fdc9",
+    "formal/NPFormal/Composition.lean": "243136ecd298e0c0a09669d48d2665d46d1bd9f1dcf2ff75af97dd84f015e97c",
+    "formal/NPFormal/CountContracts.lean": "5ea9824974fe2dbc7e014390081e21f4b48b7168b2e757c95188e70ac67535d6",
+    "formal/NPFormal/CountCubes.lean": "fb7dad305b5896be6c449ca30179e3577a1d22f0f13e5616a1970b85fb8bcb1f",
+    "formal/NPFormal/CountedProjection.lean": "d6fc063363bd195de58c358505d1797bcde544275397fc5e2ee6a86fa6577c43",
+    "formal/NPFormal/Counting.lean": "e6cf73b918175940af34e58b27a3b0bdc13114fc75b3f669cc9a97f27c990cac",
+    "formal/NPFormal/CoverChecker.lean": "b3b5deee35392ced762939bb3abf4d5ef7c7bbe4d876dbbb671e62de176e8540",
+    "formal/NPFormal/Emitted.lean": "553c6483d5444e09694ea4742054724eed9a6b30622e664066da0f1d2ab62bd2",
+    "formal/NPFormal/EncodingBounds.lean": "c625ab9c8303baa84ada4bb038b0c5a62c321defc451ca59c2403c45f7a633a6",
+    "formal/NPFormal/FiniteModels.lean": "4f7e0720b4d0efb87ad5fdf77888314eb8f24a19603d1dfd3eab552ac1e51d0b",
+    "formal/NPFormal/FlatCompiler.lean": "0c6627b36f5fe9462e42b8dd7fd980b1e048497c044078517201036dcfbe656b",
+    "formal/NPFormal/GadgetSubstitution.lean": "131056bc03e3ba312893ecdf85528cea777d395f81eaf1b87f6a943f9e55c223",
+    "formal/NPFormal/ORFamilyBounds.lean": "4dfc771c30e31d0db06cbf30892b49bf00e2467c9e04356eb8b56cb9a7f322c9",
+    "formal/NPFormal/PalomarBridge.lean": "81406d3122e96aa1ea2ea6f554988c66d0d2f933b0da58b0a280cd546e338be9",
+    "formal/NPFormal/Prefix.lean": "9e525019a416252e4a9e8f9f2d03d5598140d644d2dd0c3bc8cbb6f88696de49",
+    "formal/NPFormal/Sat3.lean": "b01b78be40745d96184e2fec7b73396359ccf1d615fe3cf95fa4110c3430cea9",
+    "formal/NPFormal/SupportCompression.lean": "55a891977fe0732c546f02eccd7362c91fc5243b66b0dbce6e398199960344d3",
+    "formal/NPFormal/TemplateBridge.lean": "17d21fbf43ae9e7f3e88ac28b9beba319c9dbcba0adefbb45fc9eb92e73a7281",
+    "formal/NPFormal/Witness.lean": "fdc6283432d55a391e29dbdf5499eecfac57ae3695959599f51f288a5e0e9fbe",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "formal/vendor/palomar/Complexity/SAT.lean": "56edf8fccc9aa9186b8f9ac1f5cec071e05be0c5999d22a1352d41e0851f890c",
+    "formulas.py": "4aded3b267596655f74346639d6bfa966f53a0406ff6c5f7194760673386cbf8",
+    "graphs.py": "a7f7c58d90fc79f593c0b955821f1b6ecdccfcf3901dc57b4d1b9755ff6bccf6",
+    "lab.py": "4c217a0b69e822a63800db0be8362599ae4649053bd6442cf956380651a28a96",
+    "model.py": "22a1bf4f8749270ecd1e7ffa60c4f3c3143f3b035d186043485dbe1c5af506c1",
+    "optimality/memory.py": "7b6e2379566e9dce19063bbb9a7e48e5203dd50707c1c573b333cf5033fb09de",
+    "reduction_formulas.json": "5df90beedd16d9408442571edbe6ea14d90078e9d84a5eb0ad298fbea2953aa2",
+    "reductions.json": "f37b718d0f0f2cbdc6b355737bd53ec98f5bb9c87fa05dc777817ae3c2fb6aeb",
+    "reductions.py": "ebaf184eaaa8930e160989c1369acab943d795a73f9e853a6d3c358c539f96e4",
+    "registry.py": "b393592ea81ecab4a8f72a706522a9d1f628d4558ce2bcc3ee8a528f6a784710",
+    "research/deletion_choices/Choices.lean": "322e2cfe4ae01173843df5b61c5141afa3e83293e498e688a131536e262bfa0f",
+    "research/deletion_choices/CutWords.lean": "1e71cb5e4d97d87fbf7f632c23ee4e752ea121f977e5ed2e7d69f107823a4a90",
+    "research/deletion_choices/Incidence.lean": "7409d10786960366b2193e20a75ec25654ae40fed93fe24447ffc6fd66505acd",
+    "research/deletion_choices/Physical.lean": "9fe45a48e10e00acb020411b00919b87a07e0914940ff4a5528e67c97f1afd90",
+    "research/deletion_choices/Plan.lean": "4a565b6605c04fcd31970952996e2e2255a51b1c50fad76ff32213f132272636",
+    "research/deletion_choices/Probes.lean": "2ebd8006e05174ad82381636d6875b1b5886508b062021a6806057faaeadb3b1",
+    "research/deletion_choices/routes.py": "b787c36dbab286c9ee5ebf2c774a9a958f22e4d1d254a09527dce9a86946a935",
+    "research/deletion_choices/verify.py": "037ff68594c57febb6387c0c4347486149e0a6be0ba2c0d8fffac2c52e7c07b7",
+    "research/graph_deletion/DeletionBoundedSearch.lean": "e0cb71fc7a3078e6a44aff2a9eed8b6604bf10d43939a36cb929f977066f100e",
+    "research/graph_deletion/DeletionCycleGraph.lean": "8ff6ddcc0697efef306ac9e2384f2df628248f8dcc7cc967978ccc56200e2969",
+    "research/graph_deletion/DeletionCycleSearch.lean": "c60a6d237c4ebb0fd5086425a16f45e23cdcb7d073bfb1714488f54fb55300f4",
+    "research/graph_deletion/lean_replay.py": "0229cab919cf7ac063e0d491e68bb9910a4da52420f58675555cf703394b405f",
+    "research/graph_deletion/verify_fan.py": "548c42a725ad19dcd2151c16687d832dc9ed7b0a7816f6154a615a3ca1927d1e",
+    "research/lean_checked_replay.py": "732ca98b2891287e0f997e645351ec0a7a16bb3abefbadf17376bae7f50057d7",
+    "research/lean_route_build.py": "548909cc996e1c0e2f949b77210f728554461d2133429d9783d39bef700d5876",
+    "routes.json": "89e34e235ca505308efcbab9c84d7b4b6090f319297f0f0942290e4f4166965d",
+    "routing.py": "383828f6efe265e70d6f48c1c0599c2ac7ea4efad8073443246f09812862284f",
+    "testing/fixtures.py": "8056129fb6e721fed33dad6f9682d94540e5495f25c6b9a47c2f134482ef06ec",
+    "transforms/__init__.py": "de550503d2915193c4efe01dfd53042df25f7fae2ce17a0bcbbaa5614684c253",
+    "transforms/boolean.py": "f87e2fa6d7db4a3ab5830ad52bc93b8cc20602c14e7c80e258c3e7ab62082faa",
+    "transforms/coloring.py": "e45109a54228cbb252f3631c4a0e25e5492b9725152daa9dda07cf4dcb7a7765",
+    "transforms/constraints.py": "fed164a3f8f6fdf8da0b9168d4ddb6542bbcea07d141fb9466b61414560de073",
+    "transforms/cuts.py": "85fdb753919a727bc997804e8948f6c371693eade4cd5e0f4abe0e01f01d0330",
+    "transforms/deletions.py": "7c97fcbe22ce59485352364bb824e350c9501c9ac91887a9d907dc802b70e902",
+    "transforms/domination.py": "9ff56268130cb91a7e4b2af4b1fd424c12d71342011127a57d588d3068abdc9e",
+    "transforms/graph_maps.py": "40ea8da28808a47d261f9d5eadecbb351efcfc781fb7be2d8f7d5588b6633061",
+    "transforms/ilp_cnf.py": "cdc73cac514dd6670555cc34151ef30f14f25c5d8a671b3ecebac99c6d3c3a1f",
+    "transforms/maxsat.py": "aa282ef5b2e52d03a7a0674d19cecd4ed6c595f7bd55191ea182c879e90b2077",
+    "transforms/numeric.py": "c480da2db3fc626442b1f15d8e8b51b3ebc1b89e96d7bca9ea2ecafae143bc9d",
+    "transforms/partitions.py": "dcb2baf3667138dd0caa0df9e4bb2bda894f932320ed3de71f6a637b871aca55",
+    "transforms/paths.py": "de0fcb45c1f269c126b0ed128b7de3a0ace37c6cb07f8c919837ee67b7ebc9c4",
+    "transforms/set_matching.py": "80c47459b3c1c2ada586a22caae53e56e3c86dbbfffe82831e155a6d06e91ab2",
+    "transforms/steiner.py": "b5c1a4314538d704e17460f3e5fef104826b23557b39d30c9d02570a7e312d77",
+    "transforms/subset_ilp.py": "151af090a1f83113881b9aaab6f975f31e9b6260405201ab9301877aa0da4f89",
+    "transforms/walks.py": "03de2ef77a8738b0bc9f0c16ed854b4469bb8811a949309e2d2dcfc51c8a6275"
+  },
+  "successful": true,
+  "toolchain": "leanprover/lean4:v4.35.0"
+}
