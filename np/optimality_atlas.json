@@ -27567,6 +27567,853 @@
         "scope": "Fix the bijective 3SAT prefix and tight kernel on used variables. Minimize added vertices and edges among disjoint one-deletion components with simple-cycle incidence. Decision drops unused bits. Exact realizes their full product. Strict allows any integer factor greater than one. The new suffix is opt-in. The budget coordinate is reported separately.",
         "full_primitive_optimality": false,
         "full_route_optimality": false
+      },
+      {
+        "id": "compact-exact-one-matching",
+        "verification": "results/matching-choices-lean.json",
+        "evidence": "kernel_checked_component",
+        "theorems": [
+          "MatchingChoices.single",
+          "MatchingChoices.positive",
+          "MatchingChoices.minimum",
+          "MatchingChoices.diff",
+          "MatchingChoices.distance",
+          "MatchingChoices.two_ports",
+          "MatchingChoices.strict_minimum",
+          "MatchingChoices.complete",
+          "MatchingChoices.achieved",
+          "MatchingChoices.cells_spec",
+          "MatchingChoices.picks_mem",
+          "MatchingChoices.core_mem",
+          "MatchingChoices.free_mem",
+          "MatchingChoices.disjoint_rows",
+          "MatchingChoices.unique",
+          "MatchingChoices.number_inj",
+          "MatchingChoices.number_onto",
+          "MatchingChoices.triple_inj",
+          "MatchingChoices.tape_length",
+          "MatchingChoices.dimensions",
+          "MatchingChoices.row_mem",
+          "MatchingChoices.row_locate",
+          "MatchingChoices.locate_row",
+          "MatchingChoices.present",
+          "MatchingChoices.on_row",
+          "MatchingChoices.flatten_expand",
+          "MatchingChoices.expand_flatten",
+          "MatchingChoices.column_eq",
+          "MatchingChoices.valid",
+          "MatchingChoices.color_paint",
+          "MatchingChoices.free_paint",
+          "MatchingChoices.on_private",
+          "MatchingChoices.on_y",
+          "MatchingChoices.paint_read",
+          "MatchingChoices.at_core",
+          "MatchingChoices.hits_iff",
+          "MatchingChoices.full_three",
+          "MatchingChoices.x_iff",
+          "MatchingChoices.z_iff",
+          "MatchingChoices.full_id",
+          "MatchingChoices.axes",
+          "MatchingChoices.introduce",
+          "MatchingChoices.eliminate",
+          "MatchingChoices.sign_test",
+          "MatchingChoices.legal",
+          "MatchingChoices.literal_match",
+          "MatchingChoices.word_color",
+          "MatchingChoices.put",
+          "MatchingChoices.coherent",
+          "MatchingChoices.get",
+          "MatchingChoices.used",
+          "MatchingChoices.unused_bit",
+          "MatchingChoices.recover",
+          "MatchingChoices.tagged",
+          "MatchingChoices.extra_recovery",
+          "MatchingChoices.pack",
+          "MatchingChoices.decode",
+          "MatchingChoices.digit",
+          "MatchingChoices.forward",
+          "MatchingChoices.reverse",
+          "MatchingChoices.decision",
+          "MatchingChoices.parsimonious",
+          "MatchingChoices.divided",
+          "MatchingChoices.route",
+          "MatchingChoices.taggedRoute",
+          "MatchingChoices.decisionRoute",
+          "MatchingChoices.exact_count",
+          "MatchingChoices.divided_count",
+          "MatchingChoices.Price.baseline",
+          "MatchingChoices.Price.multiple_of_count",
+          "MatchingChoices.Price.strict_table",
+          "MatchingChoices.Price.ordinary",
+          "MatchingChoices.Price.strict_product",
+          "MatchingChoices.Price.branches_minimum",
+          "MatchingChoices.Price.optimal",
+          "MatchingChoices.Price.x3c",
+          "NPFormal.MatchingPorts.toX3C",
+          "NPFormal.MatchingPorts.toThreshold",
+          "NPFormal.MatchingPorts.threshold_dimensions",
+          "NPFormal.MatchingPorts.x3c_dimensions",
+          "NPFormal.MatchingTransfers.perfectToPacking",
+          "NPFormal.MatchingTransfers.packing_dimensions",
+          "NPFormal.ExactOneMatching.source_semantics",
+          "NPFormal.MatchingOccurrenceCycle.closed_extract",
+          "NPFormal.MatchingBinaryMinimum.binary_port_models",
+          "NPFormal.MatchingBinaryMinimum.two_matching_lower_bound"
+        ],
+        "primitive_consumers": [],
+        "registered_suffix_consumers": [
+          "SM10-1-in-3sat",
+          "SM10-positive-1-in-3sat",
+          "C10-sat-set-packing",
+          "C10-sat-x3c",
+          "C10-sat-3-dimensional-matching",
+          "C10-sat-perfect-3-dimensional-matching",
+          "C10-3sat-x3c",
+          "C10-3sat-3-dimensional-matching",
+          "C10-3sat-perfect-3-dimensional-matching",
+          "C10-directed-hamiltonian-cycle-x3c",
+          "C10-directed-hamiltonian-cycle-3-dimensional-matching",
+          "C10-directed-hamiltonian-cycle-perfect-3-dimensional-matching",
+          "C10-undirected-hamiltonian-cycle-x3c",
+          "C10-undirected-hamiltonian-cycle-3-dimensional-matching",
+          "C10-undirected-hamiltonian-cycle-perfect-3-dimensional-matching",
+          "C10-tsp-x3c",
+          "C10-tsp-3-dimensional-matching",
+          "C10-tsp-perfect-3-dimensional-matching",
+          "C10-binary-ilp-x3c",
+          "C10-binary-ilp-3-dimensional-matching",
+          "C10-binary-ilp-perfect-3-dimensional-matching",
+          "C10-vertex-cover-x3c",
+          "C10-vertex-cover-3-dimensional-matching",
+          "C10-vertex-cover-perfect-3-dimensional-matching",
+          "C10-independent-set-x3c",
+          "C10-independent-set-3-dimensional-matching",
+          "C10-independent-set-perfect-3-dimensional-matching",
+          "C10-clique-x3c",
+          "C10-clique-3-dimensional-matching",
+          "C10-clique-perfect-3-dimensional-matching",
+          "C10-exact-cover-x3c",
+          "C10-exact-cover-3-dimensional-matching",
+          "C10-exact-cover-perfect-3-dimensional-matching",
+          "C10-set-cover-x3c",
+          "C10-set-cover-3-dimensional-matching",
+          "C10-set-cover-perfect-3-dimensional-matching",
+          "C10-hitting-set-x3c",
+          "C10-hitting-set-3-dimensional-matching",
+          "C10-hitting-set-perfect-3-dimensional-matching",
+          "C10-graph-coloring-x3c",
+          "C10-graph-coloring-3-dimensional-matching",
+          "C10-graph-coloring-perfect-3-dimensional-matching",
+          "C10-3-coloring-x3c",
+          "C10-3-coloring-3-dimensional-matching",
+          "C10-3-coloring-perfect-3-dimensional-matching",
+          "C10-subset-sum-x3c",
+          "C10-subset-sum-3-dimensional-matching",
+          "C10-subset-sum-perfect-3-dimensional-matching",
+          "C10-knapsack-x3c",
+          "C10-knapsack-3-dimensional-matching",
+          "C10-knapsack-perfect-3-dimensional-matching",
+          "C10-partition-x3c",
+          "C10-partition-3-dimensional-matching",
+          "C10-partition-perfect-3-dimensional-matching",
+          "C10-max-cut-x3c",
+          "C10-max-cut-3-dimensional-matching",
+          "C10-max-cut-perfect-3-dimensional-matching",
+          "C10-maxsat-x3c",
+          "C10-maxsat-3-dimensional-matching",
+          "C10-maxsat-perfect-3-dimensional-matching",
+          "C10-weighted-partial-maxsat-x3c",
+          "C10-weighted-partial-maxsat-3-dimensional-matching",
+          "C10-weighted-partial-maxsat-perfect-3-dimensional-matching",
+          "C10-directed-hamiltonian-path-x3c",
+          "C10-directed-hamiltonian-path-3-dimensional-matching",
+          "C10-directed-hamiltonian-path-perfect-3-dimensional-matching",
+          "C10-undirected-hamiltonian-path-x3c",
+          "C10-undirected-hamiltonian-path-3-dimensional-matching",
+          "C10-undirected-hamiltonian-path-perfect-3-dimensional-matching",
+          "C10-st-directed-hamiltonian-path-x3c",
+          "C10-st-directed-hamiltonian-path-3-dimensional-matching",
+          "C10-st-directed-hamiltonian-path-perfect-3-dimensional-matching",
+          "C10-steiner-tree-x3c",
+          "C10-steiner-tree-3-dimensional-matching",
+          "C10-steiner-tree-perfect-3-dimensional-matching",
+          "C10-dominating-set-x3c",
+          "C10-dominating-set-3-dimensional-matching",
+          "C10-dominating-set-perfect-3-dimensional-matching",
+          "C10-set-packing-x3c",
+          "C10-set-packing-3-dimensional-matching",
+          "C10-set-packing-perfect-3-dimensional-matching",
+          "C10-x3c-3-dimensional-matching",
+          "C10-x3c-perfect-3-dimensional-matching",
+          "C10-3-dimensional-matching-x3c",
+          "C10-3-dimensional-matching-perfect-3-dimensional-matching",
+          "C10-positive-1-in-3sat-set-packing",
+          "C10-positive-1-in-3sat-x3c",
+          "C10-positive-1-in-3sat-3-dimensional-matching",
+          "C10-1-in-3sat-set-packing",
+          "C10-1-in-3sat-x3c",
+          "C10-1-in-3sat-3-dimensional-matching",
+          "C10-nae-3sat-x3c",
+          "C10-nae-3sat-3-dimensional-matching",
+          "C10-nae-3sat-perfect-3-dimensional-matching",
+          "C10-positive-nae-3sat-x3c",
+          "C10-positive-nae-3sat-3-dimensional-matching",
+          "C10-positive-nae-3sat-perfect-3-dimensional-matching",
+          "C10-circuit-sat-x3c",
+          "C10-circuit-sat-3-dimensional-matching",
+          "C10-circuit-sat-perfect-3-dimensional-matching",
+          "C10-pseudo-boolean-sat-x3c",
+          "C10-pseudo-boolean-sat-3-dimensional-matching",
+          "C10-pseudo-boolean-sat-perfect-3-dimensional-matching",
+          "C10-qubo-threshold-x3c",
+          "C10-qubo-threshold-3-dimensional-matching",
+          "C10-qubo-threshold-perfect-3-dimensional-matching",
+          "C10-finite-csp-x3c",
+          "C10-finite-csp-3-dimensional-matching",
+          "C10-finite-csp-perfect-3-dimensional-matching",
+          "C10-binary-csp-x3c",
+          "C10-binary-csp-3-dimensional-matching",
+          "C10-binary-csp-perfect-3-dimensional-matching",
+          "C10-list-3-coloring-x3c",
+          "C10-list-3-coloring-3-dimensional-matching",
+          "C10-list-3-coloring-perfect-3-dimensional-matching",
+          "C10-precoloring-extension-3-x3c",
+          "C10-precoloring-extension-3-3-dimensional-matching",
+          "C10-precoloring-extension-3-perfect-3-dimensional-matching",
+          "C10-graph-homomorphism-x3c",
+          "C10-graph-homomorphism-3-dimensional-matching",
+          "C10-graph-homomorphism-perfect-3-dimensional-matching",
+          "C10-subgraph-isomorphism-x3c",
+          "C10-subgraph-isomorphism-3-dimensional-matching",
+          "C10-subgraph-isomorphism-perfect-3-dimensional-matching",
+          "C10-induced-subgraph-isomorphism-x3c",
+          "C10-induced-subgraph-isomorphism-3-dimensional-matching",
+          "C10-induced-subgraph-isomorphism-perfect-3-dimensional-matching",
+          "C10-feedback-vertex-set-x3c",
+          "C10-feedback-vertex-set-3-dimensional-matching",
+          "C10-feedback-vertex-set-perfect-3-dimensional-matching",
+          "C10-directed-feedback-vertex-set-x3c",
+          "C10-directed-feedback-vertex-set-3-dimensional-matching",
+          "C10-directed-feedback-vertex-set-perfect-3-dimensional-matching",
+          "C10-directed-feedback-arc-set-x3c",
+          "C10-directed-feedback-arc-set-3-dimensional-matching",
+          "C10-directed-feedback-arc-set-perfect-3-dimensional-matching",
+          "C10-odd-cycle-transversal-x3c",
+          "C10-odd-cycle-transversal-3-dimensional-matching",
+          "C10-odd-cycle-transversal-perfect-3-dimensional-matching",
+          "C10-vertex-clique-partition-x3c",
+          "C10-vertex-clique-partition-3-dimensional-matching",
+          "C10-vertex-clique-partition-perfect-3-dimensional-matching",
+          "C10-longest-path-x3c",
+          "C10-longest-path-3-dimensional-matching",
+          "C10-longest-path-perfect-3-dimensional-matching",
+          "C10-longest-cycle-x3c",
+          "C10-longest-cycle-3-dimensional-matching",
+          "C10-longest-cycle-perfect-3-dimensional-matching"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "1-in-3sat",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "1-in-3sat",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "1-in-3sat",
+            "target": "set-packing"
+          },
+          {
+            "source": "1-in-3sat",
+            "target": "x3c"
+          },
+          {
+            "source": "3-coloring",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "3-coloring",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "3-coloring",
+            "target": "x3c"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "x3c"
+          },
+          {
+            "source": "3sat",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "3sat",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "3sat",
+            "target": "x3c"
+          },
+          {
+            "source": "binary-csp",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "binary-csp",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "binary-csp",
+            "target": "x3c"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "x3c"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "x3c"
+          },
+          {
+            "source": "clique",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "clique",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "clique",
+            "target": "x3c"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "x3c"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "x3c"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "x3c"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "x3c"
+          },
+          {
+            "source": "dominating-set",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "dominating-set",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "dominating-set",
+            "target": "x3c"
+          },
+          {
+            "source": "exact-cover",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "exact-cover",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "exact-cover",
+            "target": "x3c"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "x3c"
+          },
+          {
+            "source": "finite-csp",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "finite-csp",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "finite-csp",
+            "target": "x3c"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "x3c"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "x3c"
+          },
+          {
+            "source": "hitting-set",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "hitting-set",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "hitting-set",
+            "target": "x3c"
+          },
+          {
+            "source": "independent-set",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "independent-set",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "independent-set",
+            "target": "x3c"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "x3c"
+          },
+          {
+            "source": "knapsack",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "knapsack",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "knapsack",
+            "target": "x3c"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "x3c"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "x3c"
+          },
+          {
+            "source": "longest-path",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "longest-path",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "longest-path",
+            "target": "x3c"
+          },
+          {
+            "source": "max-cut",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "max-cut",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "max-cut",
+            "target": "x3c"
+          },
+          {
+            "source": "maxsat",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "maxsat",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "maxsat",
+            "target": "x3c"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "x3c"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "x3c"
+          },
+          {
+            "source": "partition",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "partition",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "partition",
+            "target": "x3c"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "set-packing"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "x3c"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "x3c"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "x3c"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "x3c"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "x3c"
+          },
+          {
+            "source": "sat",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "sat",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "sat",
+            "target": "set-packing"
+          },
+          {
+            "source": "sat",
+            "target": "x3c"
+          },
+          {
+            "source": "set-cover",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "set-cover",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "set-cover",
+            "target": "x3c"
+          },
+          {
+            "source": "set-packing",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "set-packing",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "set-packing",
+            "target": "x3c"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "x3c"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "x3c"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "x3c"
+          },
+          {
+            "source": "subset-sum",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "subset-sum",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "subset-sum",
+            "target": "x3c"
+          },
+          {
+            "source": "tsp",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "tsp",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "tsp",
+            "target": "x3c"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "x3c"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "x3c"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "x3c"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "x3c"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "perfect-3-dimensional-matching"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "x3c"
+          },
+          {
+            "source": "x3c",
+            "target": "3-dimensional-matching"
+          },
+          {
+            "source": "x3c",
+            "target": "perfect-3-dimensional-matching"
+          }
+        ],
+        "applicable_contracts": [
+          "decision",
+          "exact",
+          "strict_division"
+        ],
+        "strict_factor": 2,
+        "scope": "Fix the exact-one prefix, variable occurrence cycles, three private coordinates per clause and the final matching, X3C or packing adapter. Minimize part order and triples, hence also the corresponding set universe and row count. Decision omits unused variables. Counting retains one independent binary block per unused bit. Strict division requires multiple extensions on every independent one-true input or additional detached blocks. The compact compiler is opt-in. The registered SM10 construction is unchanged.",
+        "full_primitive_optimality": false,
+        "full_route_optimality": false
       }
     ],
     "reusable_modules": [
@@ -28421,7 +29268,7 @@
   "ordered_cells": 2500,
   "globally_proven_cells": 0,
   "witness_width_optimality_cells": 56,
-  "scoped_route_optimality_cells": 1092,
+  "scoped_route_optimality_cells": 1240,
   "interpretation": "Unproved is not a claim of suboptimality or existence under each raw count contract. Normalized variants remain separately named.",
   "cells": [
     {
@@ -28758,6 +29605,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-sat-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -28768,6 +29618,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-sat-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -28778,6 +29631,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-sat-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -28788,6 +29644,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-sat-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -29402,6 +30261,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3sat-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -29412,6 +30274,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3sat-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -29422,6 +30287,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3sat-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -29939,6 +30807,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-cycle-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -29949,6 +30820,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-cycle-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -29959,6 +30833,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-cycle-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -30489,6 +31366,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-cycle-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -30499,6 +31379,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-cycle-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -30509,6 +31392,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-cycle-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -31057,6 +31943,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-tsp-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -31067,6 +31956,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-tsp-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -31077,6 +31969,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-tsp-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -31611,6 +32506,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -31621,6 +32519,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -31631,6 +32532,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -32281,6 +33185,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -32291,6 +33198,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -32301,6 +33211,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -32967,6 +33880,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -32977,6 +33893,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -32987,6 +33906,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -33661,6 +34583,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -33671,6 +34596,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -33681,6 +34609,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -34271,6 +35202,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -34281,6 +35215,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -34291,6 +35228,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -34855,6 +35795,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -34865,6 +35808,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -34875,6 +35821,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -35464,6 +36413,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -35474,6 +36426,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -35484,6 +36439,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -36043,6 +37001,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -36053,6 +37014,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -36063,6 +37027,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -36594,6 +37561,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -36604,6 +37574,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -36614,6 +37587,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -37182,6 +38158,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -37192,6 +38171,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -37202,6 +38184,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -37784,6 +38769,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -37794,6 +38782,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -37804,6 +38795,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -38357,6 +39351,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -38367,6 +39364,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -38377,6 +39377,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -38953,6 +39956,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-max-cut-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -38963,6 +39969,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-max-cut-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -38973,6 +39982,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-max-cut-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -39531,6 +40543,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -39541,6 +40556,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -39551,6 +40569,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -40082,6 +41103,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -40092,6 +41116,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -40102,6 +41129,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -40621,6 +41651,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -40631,6 +41664,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -40641,6 +41677,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -41186,6 +42225,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-path-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -41196,6 +42238,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-path-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -41206,6 +42251,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-path-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -41710,6 +42758,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-st-directed-hamiltonian-path-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -41720,6 +42771,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-st-directed-hamiltonian-path-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -41730,6 +42784,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-st-directed-hamiltonian-path-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -42258,6 +43315,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -42268,6 +43328,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -42278,6 +43341,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -42806,6 +43872,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -42816,6 +43885,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -42826,6 +43898,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -43466,6 +44541,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -43476,6 +44554,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -43486,6 +44567,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -44058,6 +45142,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -44068,6 +45155,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -44625,6 +45715,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-dimensional-matching-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -44642,6 +45735,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-dimensional-matching-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -45714,6 +46810,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -45724,6 +46823,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -45734,6 +46836,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -45741,7 +46846,10 @@
       "target": "perfect-3-dimensional-matching",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
+      ]
     },
     {
       "source": "positive-1-in-3sat",
@@ -46259,6 +47367,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -46269,6 +47380,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -46279,6 +47393,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -46286,7 +47403,10 @@
       "target": "perfect-3-dimensional-matching",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
+      ]
     },
     {
       "source": "1-in-3sat",
@@ -46814,6 +47934,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -46824,6 +47947,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -46834,6 +47960,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -47365,6 +48494,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -47375,6 +48507,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -47385,6 +48520,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -47916,6 +49054,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -47926,6 +49067,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -47936,6 +49080,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -48496,6 +49643,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -48506,6 +49656,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -48516,6 +49669,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -49053,6 +50209,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -49063,6 +50222,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -49073,6 +50235,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -49607,6 +50772,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -49617,6 +50785,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -49627,6 +50798,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -50149,6 +51323,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -50159,6 +51336,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -50169,6 +51349,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -50697,6 +51880,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -50707,6 +51893,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -50717,6 +51906,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -51251,6 +52443,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -51261,6 +52456,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -51271,6 +52469,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -51799,6 +53000,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -51809,6 +53013,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -51819,6 +53026,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -52350,6 +53560,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -52360,6 +53573,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -52370,6 +53586,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -52901,6 +54120,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -52911,6 +54133,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -52921,6 +54146,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -53458,6 +54686,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -53468,6 +54699,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -53478,6 +54712,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -54015,6 +55252,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -54025,6 +55265,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -54035,6 +55278,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -54572,6 +55818,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -54582,6 +55831,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -54592,6 +55844,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -55129,6 +56384,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -55139,6 +56397,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -55149,6 +56410,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -55689,6 +56953,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -55699,6 +56966,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -55709,6 +56979,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -56275,6 +57548,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -56285,6 +57561,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -56295,6 +57574,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -56858,6 +58140,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-x3c"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -56868,6 +58153,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {
@@ -56878,6 +58166,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-perfect-3-dimensional-matching"
+      ],
+      "lean_scoped_route_components": [
+        "compact-exact-one-matching"
       ]
     },
     {

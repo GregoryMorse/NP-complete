@@ -3,14 +3,39 @@
 from np.families.boolean import TripleFormula
 from np.families.set_matching import PerfectThreeMatching
 from np.reductions import Reduction
+from np.research import bijective_context
+from np.routing import build_path
 
 FALSE_SLOTS = ((1,), (1, 2), (2,))
+PERFECT = 'perfect-3-dimensional-matching'
+MATCHING = '3-dimensional-matching'
+CONTRACTS = ('decision', 'exact', 'strict_division')
+STARTS = {'SM10-' + src: (src, PERFECT, 'exact_one_to_perfect_matching', dict(source_id=src))
+          for src in ('1-in-3sat', 'positive-1-in-3sat')}
+ADAPTERS = {
+    'SM05': (PERFECT, 'x3c', 'perfect_matching_to_x3c', {}),
+    'SM06': (PERFECT, MATCHING, 'perfect_to_matching', {}),
+    'SM07-' + PERFECT: (PERFECT, 'set-packing', 'matching_to_packing', dict(source_id=PERFECT)),
+}
+ENDINGS = {PERFECT: (), **{sig[1]: (key,) for key, sig in ADAPTERS.items()}}
+
+
+def consumers(data, catalogue):
+    return bijective_context.consumers(data, catalogue, STARTS, ADAPTERS)
+
+
+def through_prefix(prefix, endpoint=PERFECT, *, contract='exact'):
+    if endpoint not in ENDINGS:
+        raise ValueError('unsupported matching endpoint')
+    middle = build(prefix.target, contract=contract)
+    after = build_path(PERFECT, ENDINGS[endpoint], middle.target)
+    return bijective_context.surround(prefix, middle, after)
 
 
 def build(p, *, contract='exact'):
     if not isinstance(p, TripleFormula) or not p.exact_one:
         raise ValueError('expected signed or positive exact-one clauses')
-    if contract not in ('decision', 'exact', 'strict_division'):
+    if contract not in CONTRACTS:
         raise ValueError('unknown counting contract')
     decision = contract == 'decision'
     strict = contract == 'strict_division'

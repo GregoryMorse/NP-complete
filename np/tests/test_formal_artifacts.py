@@ -1621,7 +1621,7 @@ class FormalArtifactTests(unittest.TestCase):
         self.assertEqual(atlas['witness_width_optimality_cells'], len(width_cells))
         suffixes = set()
         for key, expected in (('paired-literal-coverage', 83), ('private-domination-frontier', 49),
-                              ('deletion-singleton-choices', 192)):
+                              ('deletion-singleton-choices', 192), ('compact-exact-one-matching', 148)):
             part = components[key]
             actual = {(c['source'], c['target']) for c in atlas['cells']
                       if key in c.get('lean_scoped_route_components', ())}

@@ -3135,6 +3135,46 @@ def ranked_choice_components():
     return result
 
 
+def matching_choice_components(data, components):
+    """Reuse the compact exact-one compiler only inside checked bijective routes."""
+    from np.research.matching_choices import verify as audit
+    from np.routing import route_registry
+
+    receipt = current_focused_receipt(audit.RECEIPT, audit.DECLARATIONS)
+    if receipt is None or not set(audit.INPUTS) <= receipt['sha256'].keys():
+        return []
+    roster = list(audit.routes.consumers(data, route_registry()))
+    profiles = receipt.get('prefixes', {})
+    replay = receipt.get('replay', {})
+    if (roster != receipt.get('registered_consumers') or receipt.get('tables') != 8**6
+            or replay.get('profiles') != 4383 or replay.get('layouts') != 3 * 4383
+            or profiles.get('complete_inventories') != 6 * len(roster)
+            or any(profiles.get(mode+'_'+outcome) != len(roster) for mode in audit.routes.CONTRACTS
+                   for outcome in ('positive', 'negative'))):
+        return []
+    checked = [c for c in components if c['evidence'] == 'kernel_checked_component']
+    registered = {r for c in checked for r in c.get('exact_route_consumers', ())}
+    direct = {r for c in checked if c['id'] in ('exact-one-matching-witnesses', 'registered-matching-routes')
+              for r in c['primitive_consumers']}
+    active = [r for r in roster if set(r['suffix']) <= direct and (r['id'] in registered or r['id'] in direct)]
+    if not active:
+        return []
+    cells = sorted({(r['source'], r['target']) for r in active})
+    return [dict(
+        id='compact-exact-one-matching', verification=audit.RECEIPT, evidence='kernel_checked_component',
+        theorems=list(audit.DECLARATIONS), primitive_consumers=[],
+        registered_suffix_consumers=[r['id'] for r in active],
+        scoped_route_cells=[dict(source=s, target=t) for s, t in cells],
+        applicable_contracts=list(audit.routes.CONTRACTS), strict_factor=2,
+        scope='Fix the exact-one prefix, variable occurrence cycles, three private coordinates per clause '
+              'and the final matching, X3C or packing adapter. Minimize part order and triples, hence '
+              'also the corresponding set universe and row count. Decision omits unused variables. '
+              'Counting retains one independent binary block per unused bit. Strict division requires '
+              'multiple extensions on every independent one-true input or additional detached blocks. '
+              'The compact compiler is opt-in. The registered SM10 construction is unchanged.',
+        full_primitive_optimality=False, full_route_optimality=False)]
+
+
 def deletion_choice_components(data, components):
     """Reuse only an audited exact 3SAT prefix and its matching GD02 endpoint."""
     from np.research.deletion_choices import verify as audit
@@ -4772,4 +4812,5 @@ def formal_components(data):
     result['components'].extend(witness_width_components(data))
     result['components'].extend(paired_cover_components(data, result['components']))
     result['components'].extend(deletion_choice_components(data, result['components']))
+    result['components'].extend(matching_choice_components(data, result['components']))
     return result

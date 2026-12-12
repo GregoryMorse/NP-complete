@@ -26,6 +26,7 @@ def main():
     modules.append('np.tests.test_witness_width')
     modules.append('np.tests.test_paired_cover')
     modules.append('np.tests.test_deletion_choices')
+    modules.extend(('np.tests.test_matching_choices', 'np.tests.test_matching_context'))
     modules.append('np.tests.test_parity_sum_context')
     modules.append('np.tests.test_parity_slices')
     modules.append('np.tests.test_word_programs')
@@ -129,7 +130,8 @@ def main():
     files += [ROOT/'tests/test_witness_width.py', ROOT/'tests/test_formal_artifacts.py',
               ROOT/'research/witness_width/README.md', ROOT/'tests/test_paired_cover.py',
               ROOT/'research/paired_cover/README.md', ROOT/'tests/test_deletion_choices.py',
-              ROOT/'research/deletion_choices/README.md']
+              ROOT/'research/deletion_choices/README.md', ROOT/'tests/test_matching_choices.py',
+              ROOT/'tests/test_matching_context.py', ROOT/'research/matching_choices/README.md']
     files += [ROOT/'RESEARCH_RESULTS.md',ROOT/'PAPERS.md',ROOT/'research/ranked_choices/README.md',
               ROOT/'research/component_recoding.py',ROOT/'research/or4_optimality.py',ROOT/'research/or4_optimality.json',ROOT/'tests/test_component_recoding.py']
     files += [ROOT/p for p in research_sources]+[ROOT/'results/research_verification.json']
@@ -228,7 +230,7 @@ def main():
                  'cut-guarded-routes-lean.json', 'maxsat-routes-lean.json', 'maxsat-cnf-outgoing-lean.json',
                  'maxsat-clause-frontier-lean.json',
                  'terminal-hamiltonian-lean.json', 'optional-hamiltonian-lean.json', 'witness-width-lean.json',
-                 'paired-cover-lean.json', 'deletion-choices-lean.json',
+                 'paired-cover-lean.json', 'deletion-choices-lean.json', 'matching-choices-lean.json',
                  'tsp-sorted-tour-lean.json', 'tsp-tour-decoder-lean.json', 'tsp-arithmetic-lean.json',
                  'tsp-cycle-frontier-lean.json', 'tsp-degree-rows-lean.json', 'tsp-registered-routes-lean.json',
                  'tsp-exact-two-minima-lean.json', 'tsp-compact-cnf-lean.json', 'ranked-counted-routes-lean.json',

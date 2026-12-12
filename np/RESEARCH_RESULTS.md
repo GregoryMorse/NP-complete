@@ -2631,9 +2631,10 @@ The 192 affected ordered pairs share this result. They include
 
 ## RR105. Seven triples per exact-one clause in perfect three-dimensional matching
 
-**Status.** A finite local optimum and a direct construction. The comparison
-fixes the occurrence cycle and three clause coordinates. Literature
-priority and full Lean verification of the new compiler remain open.
+**Status.** Lean proves the compiler and simultaneous size minima for
+independent clause tables with fixed occurrence cycles, three private
+coordinates per clause and separate binary blocks for unused variables.
+Literature priority remains open.
 
 Retain the two variable-cycle coordinates of each occurrence. Give a
 clause three private first coordinates 0, 1 and 2. A true literal takes
@@ -2652,4 +2653,20 @@ uniform multiplicity first occurs at cost nine. Allow both 1 and 2
 for every false literal in one clause and each matching has a binary
 choice. This costs two extra triples in total for any nonempty formula.
 
-[Construction and independent enumeration](research/matching_choices/README.md).
+The strict lower bound holds across the entire formula even when a
+competitor chooses where to put the extra multiplicity. Suppose each
+table admits some one-true pattern with a unique extension. Combining
+those patterns gives a unique extension of the whole product. Thus a
+strict multiplier on every independent input needs at least one table
+with multiple extensions on all three accepted patterns, or a separate
+component. The first costs at least two extra triples. The second costs
+at least four and is necessary when m = 0. This proof excludes compilers
+that exploit correlations between clauses or jointly encode unused bits.
+
+The optional compiler fits 148 audited routes with fixed surrounding
+bijections. Lean proves the witness maps for decision, exact counts and
+division by two. The Python comparison covers 13,149 direct layouts
+and 888 complete target inventories on the routes. Correspondence with
+Python for arbitrary inputs remains open.
+
+[Construction and independent enumeration](research/matching_choices/README.md) · [Count laws](research/matching_choices/CompactContracts.lean) · [Product minimum](research/matching_choices/CompactMinimum.lean) · [Replay](results/matching-choices-lean.json).

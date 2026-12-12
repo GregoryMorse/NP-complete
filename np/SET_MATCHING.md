@@ -53,6 +53,15 @@ The audit compares Python and Lean on 250 profiles, including 201 complete targe
 
 ## A raw bijection from signed exact-one SAT to perfect 3DM
 
+The registered SM10 construction is described below. An [optional
+seven-triple construction](research/matching_choices/README.md) keeps
+the variable cycles and removes the clause fillers. It gives the same
+bijection guarantee with `q=3m+2z` and `t=7m+4z`, saving one vertex
+per part and two triples per clause. Lean proves both minima in the
+independent clause table class, with one private block per unused bit.
+The comparison also covers decision and strict division. Joint encoding
+of free bits, as in the paired prototype below, is outside this class.
+
 This locally derived construction targets ordinary distinct triples. It is not asserted to be new or globally smallest. The classic variable-cycle idea also appears in [Bosboom et al., P86](PAPERS.md); their published construction has a stronger linear-intersection promise. The compact construction here permits triples sharing two coordinates and does not claim that promise.
 
 Let the source have n variables, m clauses of exactly three literal occurrences, and z unused variables. Occurrences, including repeated literals, have IDs i=0,…,3m−1; occurrence i belongs to clause j. Use:

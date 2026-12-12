@@ -104,6 +104,77 @@ from Algorithm X and use independent coordinate permutations for
 q ≤ 4. They include every ordered pair of signed clauses on two
 variables, all single signed clauses on three variables and positive,
 unused, repeated and empty cases. These 4,383 formulas give 13,149
-inventory comparisons across three modes. The end-to-end compiler has
-a mathematical proof and finite tests. Full Lean verification and
-route promotion remain open. The existing atlas is unchanged.
+inventory comparisons across three modes. For the same inputs the Lean
+replay checks ordered triples, the full target membership masks and the
+decoded assignments and tags against Python. This comparison establishes agreement on
+these inputs. A universal correspondence proof remains open.
+
+## What Lean proves for arbitrary formulas
+
+[CompactLayout.lean](CompactLayout.lean) enumerates legal occurrence
+and free-bit rows. It proves distinctness of the numbered triples and
+the two size formulas. [CompactRows.lean](CompactRows.lean) relates
+ordinary Boolean membership masks to those rows in both directions.
+A full Y coordinate picks one color per occurrence. Each independent
+binary component also has a unique decoded bit.
+
+[CompactAxes.lean](CompactAxes.lean) proves that a full X coordinate at
+every vertex is equivalent to a permutation of the three colors in each
+clause. The Z conditions force variable choices to agree around each
+occurrence cycle. [CompactPalette.lean](CompactPalette.lean) recovers
+the literal truth values and the optional tag from those permutations.
+[CompactWitnesses.lean](CompactWitnesses.lean) proves both inverses on
+the actual target masks. It handles decision projection, arbitrary
+unused bits and the spare tag for an empty formula.
+
+[CompactContracts.lean](CompactContracts.lean) provides the decision
+map, the bijection, the equivalence to source solutions paired with
+a two-valued tag, and the multiplication and division laws. These
+theorems compose with arbitrary fixed bijections on both sides.
+They apply to signed and positive exact-one formulas.
+
+## Whole construction minimum
+
+[CompactMinimum.lean](CompactMinimum.lean) sums the lower bounds over
+any number of independent tables. Each of the m clauses receives its
+own three X coordinates. All tables must work on every local input.
+Counting retains one independent binary component for each unused bit.
+Competitors may add detached components with at least two solutions each.
+They can choose any strict factor above one, provided it works for
+**every independent combination** of one-true clause patterns.
+
+If every table admits a pattern with exactly one extension, choose
+one such pattern in each clause. Their product has one extension.
+Therefore strict division without an extra detached component requires
+at least one table with two or more extensions on all three accepted
+patterns. That table costs at least nine triples. All others cost at
+least seven. One nine-triple table meets this bound for m > 0. For
+m = 0 an independent tag needs at least two vertices in each part
+and four triples. The same lower bounds apply to each binary block.
+
+The construction simultaneously minimizes part size q and row count t
+under these conditions. It allows arbitrary subsets of colors at
+the six local ports. Its scope excludes exploiting correlations between
+clauses, sharing ports across clauses and combining unused bits into
+one joint code.
+
+## Reuse with fixed adapters
+
+`through_prefix(prefix, endpoint, contract=...)` takes any bijective
+prefix ending in signed or positive exact-one SAT. The prefix can be
+the identity. The endpoint is one of the following fixed adapters.
+
+| Endpoint | Output sizes |
+| --- | --- |
+| Perfect 3-dimensional matching | Three parts of size q, t triples |
+| 3-dimensional matching | The same triples with threshold q |
+| X3C | 3q elements, t sets, 3t incidences |
+| Set Packing | 3q elements, t sets, 3t incidences, threshold q |
+
+Each adapter preserves ordinary membership masks. The minima for q and
+t transfer because the adapters use the same increasing size formulas
+for every competitor. The atlas indexes this opt-in substitution only
+on paths with checked exact identities or prefixes and the recorded
+adapter signatures. The original SM10 registry entries remain available.
+The audit exhausts the target witness sets on positive and negative
+boundary examples across the three modes and all 148 paths.
