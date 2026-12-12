@@ -1,0 +1,41 @@
+{
+ "name": "twinprime_tr_native",
+ "states": 18,
+ "start": 0,
+ "beep_transition": [
+  4,
+  0
+ ],
+ "sha256": "ead0dbb2de41f943a7d6cae58606ae33fe4297b745303a3e2b948eaec8237c7e",
+ "from": "twinprime_native",
+ "merged": [
+  [
+   3,
+   5
+  ]
+ ],
+ "state_map": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  3,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17
+ ],
+ "format": "states '_'-separated; state = 'w0M0n0,w1M1n1'; '---' halt/undefined; start = 0; beep_transition = [state, read bit]",
+ "standard_text": "1RB1LA_1RC0RD_1LA1RC_0LN0RE_0LD0LG_0LM0LG_0LH1LG_1RI1LH_0LJ0RK_0RI1LJ_0RL1RK_1RF1RL_0LN1LM_1RC1LO_1RR1LP_1RC1LQ_1RR1LQ_0RD1RR",
+ "property": "visits the beep state exactly once per lesser twin prime p >= 3; quasihalts iff there are finitely many twin primes (beep-transition version: the marked instruction instead of the beep state)"
+}
