@@ -5,6 +5,7 @@ public import ZP.MainTwin
 public import ZP.Cryptid.Mersenne
 public import ZP.Cryptid.Singmaster
 public import ZP.Cryptid.ABC
+public import ZP.Cryptid.Collatz
 
 @[expose] public section
 
@@ -231,5 +232,12 @@ theorem abcTr_pseudoquasihalts_iff :
   rw [pqhAt_iff, ← (ZP.recur_iff (· + 1) (fun n => Nat.lt_succ_self _) hb ho),
     ← ZP.AB.pqh_iff]
   exact abcPseudoquasihalts_iff
+
+/-- Collatz: the beep state O is entered only by N reading 0, so the table itself, with that
+instruction marked, is the beep-transition machine. -/
+theorem collatzTr_quasihalts_iff : QuasihaltsAt collatzMachine 13 false ↔ ¬ Collatz := by
+  rw [quasihaltsAt_iff, ZP.quasihaltsAt_of_entry _ _ _ (ZP.entryB_spec (by decide +kernel)),
+    ← quasihalts_iff]
+  exact collatzQuasihalts_iff
 
 end ZC

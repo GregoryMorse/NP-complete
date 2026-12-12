@@ -70,3 +70,10 @@ theorem ZC.singmaster_tr_quasihalts_iff :
 theorem ZC.abc_tr_pseudoquasihalts_iff :
     ZC.PseudoquasihaltsAt ZC.abcTrMachine (288, true) (286, false) ↔ ¬ ZC.ABC :=
   ZC.abcTr_pseudoquasihalts_iff
+
+theorem ZC.collatz_quasihalts_iff : ZC.Quasihalts ZC.collatzMachine ↔ ¬ ZC.Collatz :=
+  ZC.collatzQuasihalts_iff
+
+theorem ZC.collatz_tr_quasihalts_iff :
+    ZC.QuasihaltsAt ZC.collatzMachine 13 false ↔ ¬ ZC.Collatz :=
+  ZC.collatzTr_quasihalts_iff

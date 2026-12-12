@@ -81,6 +81,7 @@ CTABLES = {
     'gilbreath_native': ('gilbreathMachine', 'Gilbreath'),
     'singmaster_native': ('singmasterMachine', 'Singmaster'),
     'abc_native': ('abcMachine', 'ABC'),
+    'collatz17_native': ('collatzMachine', 'Collatz'),
     # beep transitions (cryptids/beeptr.py)
     'mersenne_tr_native': ('mersenneTrMachine', 'MersenneTr'),
     'twinprime_tr_native': ('twinTrMachine', 'TwinTr'),

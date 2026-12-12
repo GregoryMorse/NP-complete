@@ -17,10 +17,10 @@ ROOTS = ['ZP.Defs', 'ZP.Table', 'ZP.DefsPP', 'ZP.DefsBPP', 'ZP.DefsMH', 'ZP.Defs
          'ZP.DefsNTT', 'ZP.TableNTT', 'ZP.DefsTwin', 'ZP.TableTwin', 'ZP.DefsMul', 'ZP.DefsMM', 'ZP.TableMul',
          'ZP.DefsConp', 'ZP.TableConp', 'ZP.DefsPoly']
 # the cryptids (`cryptids/`, namespace ZC) have their own Challenge, ChallengeCryptids.lean
-CROOTS = ['ZP.Cryptid.Defs', 'ZP.Cryptid.DefsMersenne', 'ZP.Cryptid.DefsLychrel', 'ZP.Cryptid.DefsCuboid', 'ZP.Cryptid.DefsErdosMoser', 'ZP.Cryptid.DefsErdosStraus', 'ZP.Cryptid.DefsHadamard', 'ZP.Cryptid.DefsBeal', 'ZP.Cryptid.DefsGraceful', 'ZP.Cryptid.DefsGilbreath', 'ZP.Cryptid.DefsSingmaster', 'ZP.Cryptid.DefsABC', 'ZP.Cryptid.DefsTwin',
+CROOTS = ['ZP.Cryptid.Defs', 'ZP.Cryptid.DefsMersenne', 'ZP.Cryptid.DefsLychrel', 'ZP.Cryptid.DefsCuboid', 'ZP.Cryptid.DefsErdosMoser', 'ZP.Cryptid.DefsErdosStraus', 'ZP.Cryptid.DefsHadamard', 'ZP.Cryptid.DefsBeal', 'ZP.Cryptid.DefsGraceful', 'ZP.Cryptid.DefsGilbreath', 'ZP.Cryptid.DefsSingmaster', 'ZP.Cryptid.DefsABC', 'ZP.Cryptid.DefsTwin', 'ZP.Cryptid.DefsCollatz',
           'ZP.Cryptid.TableMersenne', 'ZP.Cryptid.TableLychrel', 'ZP.Cryptid.TableCuboid', 'ZP.Cryptid.TableErdosMoser',
           'ZP.Cryptid.TableErdosStraus', 'ZP.Cryptid.TableHadamard', 'ZP.Cryptid.TableBeal', 'ZP.Cryptid.TableGraceful', 'ZP.Cryptid.TableGilbreath', 'ZP.Cryptid.TableSingmaster', 'ZP.Cryptid.TableABC',
-          'ZP.Cryptid.TableMersenneTr', 'ZP.Cryptid.TableTwinTr', 'ZP.Cryptid.TableSingmasterTr', 'ZP.Cryptid.TableABCTr']
+          'ZP.Cryptid.TableMersenneTr', 'ZP.Cryptid.TableTwinTr', 'ZP.Cryptid.TableSingmasterTr', 'ZP.Cryptid.TableABCTr', 'ZP.Cryptid.TableCollatz']
 WIDTH = 600
 
 def path(m): return ROOT / (m.replace('.', '/') + '.lean')

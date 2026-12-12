@@ -170,6 +170,11 @@ def ABC : Prop :=
     rad (a * b * (a + b)) ^ (n + 1) < (a + b) ^ n → a + b ≤ C
 /-- There are infinitely many twin primes. -/
 def TwinPrimes : Prop := ∀ n, ∃ p, n ≤ p ∧ IsPrime p ∧ IsPrime (p + 2)
+/-- The Collatz map: `v / 2` for even `v`, `3 v + 1` for odd `v`. -/
+def collatzStep (v : Nat) : Nat := if v % 2 = 0 then v / 2 else 3 * v + 1
+/-- The Collatz conjecture: iterating the map from any positive integer reaches 1
+(`Nat.repeat f k v` is `f` applied `k` times to `v`). -/
+def Collatz : Prop := ∀ n, 1 ≤ n → ∃ k, Nat.repeat collatzStep k n = 1
 def mersenneMachineRows0 : List (Nat × Nat) := [(8,35),(30,8),(23,15),(19,16),(24,20),(26,4),(29,26),(11,30),(0,39),(41,49),(77,0),(73,49),(53,50),(60,54),(61,67),(59,62),(71,68),(48,72),(77,74),(8,82),(88,82),(35,88)]
 /-- `machines/mersenne_native.txt` (22 states, beep state 10, SHA-256 of the
 standard text 27d040128694474b8138c9e973889d9ca69db40fdd3b90ea355d699cd0c9d0af). Row q is (code on 0, code on 1). -/
@@ -413,4 +418,11 @@ def abcTrMachineTable : List (Nat × Nat) :=
   abcTrMachineRows10
 /-- abc_tr_native as a machine (its beep field is unused: it beeps on an instruction). -/
 def abcTrMachine : TM := ⟨abcTrMachineTable, 337⟩
+def collatzMachineRows0 : List (Nat × Nat) := [(48,7),(10,8),(41,13),(20,14),(23,7),(25,25),(30,26),(3,35),(40,36),(24,24),(3,42),(49,49),(53,50),(60,54),(3,63),(67,64),(48,68)]
+/-- `machines/collatz17_native.txt` (17 states, beep state 14, SHA-256 of the
+standard text 6384ffc4eacecd01d2c63e30b04fbd5ec6ac76feda4b66fcbbf03e63dd68ab7a). Row q is (code on 0, code on 1). -/
+def collatzMachineTable : List (Nat × Nat) :=
+  collatzMachineRows0
+/-- collatz17_native as a machine with its designated beep state. -/
+def collatzMachine : TM := ⟨collatzMachineTable, 14⟩
 end ZC
