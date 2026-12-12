@@ -57,6 +57,11 @@ def TM.conf (M : TM) : Nat → Option Conf
 def Quasihalts (M : TM) : Prop :=
   ∃ N, ∀ k, N ≤ k → ∀ c, M.conf k = some c → c.q ≠ M.beep
 
+/-- Beep transition instead of beep state: the machine is in state `q` reading `b` (about to run that
+instruction) at only finitely many times. -/
+def QuasihaltsAt (M : TM) (q : Nat) (b : Bool) : Prop :=
+  ∃ N, ∀ k, N ≤ k → ∀ c, M.conf k = some c → ¬ (c.q = q ∧ c.tape c.head = b)
+
 /-! ## Guest programs (docs/native.md, ref/zp2_ref.py)
 
 Bit strings are `List Bool` (`true` = 1). A code `P` is run on the cyclic string

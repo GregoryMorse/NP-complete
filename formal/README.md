@@ -78,8 +78,9 @@ Plans for the rest are in `plans/`.
 | Z_LNL (415) | `ZP.zlnl_quasihalts_iff_sentence` | `ZP.zlnlQuasihalts_iff_sentence` | `DefsLNL TableLNL … MainLNL` |
 | Z_coNP (317) | `ZP.zconp_quasihalts_iff_sentence` | `ZP.zconpQuasihalts_iff_sentence` | `DefsConp TableConp LogicBaseConp LogicConp CompileConp ChecksConp ConpRot ConpFuel ConpInterp ConpRun ConpGad ConpSearch ConpPair MainConp` |
 | twin primes (19) | `ZP.twin_quasihalts_iff` | | `DefsTwin TableTwin TwinRound MainTwin` |
+| all fifteen, beep transition | `ZP.beep_transitions` | | `BeepTr` |
 
-State counts are those of the literal tables selected in `Challenge.lean` (`machines/*_native.tbl`). All fifteen Challenge
+State counts are those of the literal tables selected in `Challenge.lean` (`machines/*_native.tbl`). All sixteen Challenge
 theorems are proved in `Solution.lean`; the older state counts quoted in `plans/` (e.g. 550 for Z_NTT)
 refer to earlier designs.
 
@@ -91,6 +92,39 @@ number of states (403).
 Shared infrastructure: `Ext` (extension of logical machines), `LogicBase` (zp2 without the
 transitions that the derived machines change), `LogicalG` (generic simulation from a per-pair
 lemma), `Compile` (generic over a `Cert`), `GenericP` (any truth function).
+
+## Cryptids
+The hand-designed machines of `cryptids/` (open problems: Mersenne primes, perfect cuboid, Beal, …) have their
+own Challenge, `ChallengeCryptids.lean`, with `SolutionCryptids.lean` and `comparator_cryptids.json`; the main
+Challenge is at its size cap. Their trusted definitions are in the namespace `ZC` (`ZP/Cryptid/Defs*.lean`,
+`ZP/Cryptid/Table*.lean`, assembled by `gen_challenge.py` into the Challenge and `ZP/Cryptid/AllDefs.lean`), and
+`ZP/Cryptid/Bridge.lean` proves they agree with `ZP`'s. All are proved:
+
+| machine (states) | cryptid Challenge theorem | files |
+|---|---|---|
+| Mersenne primes (22) | `ZC.mersenne_quasihalts_iff` | `Cryptid/DefsMersenne Cryptid/TableMersenne BinRun Cryptid/Mersenne` |
+| 196 / Lychrel (141) | `ZC.lychrel_halts_iff` | `Cryptid/DefsLychrel Cryptid/TableLychrel CompileHalt Cryptid/LogicLychrel Cryptid/CertLychrel Cryptid/LychrelSeg Cryptid/Lychrel` |
+| perfect cuboid (110) | `ZC.cuboid_halts_iff` | `Cryptid/DefsCuboid Cryptid/TableCuboid CompileHalt Cryptid/LogicCuboid Cryptid/CertCuboid Cryptid/CuboidSeg Cryptid/Cuboid` |
+| Erdős–Moser (126) | `ZC.erdosMoser_halts_iff` | `Cryptid/DefsErdosMoser Cryptid/TableErdosMoser CompileHalt Cryptid/LogicErdosMoser Cryptid/CertErdosMoser Cryptid/ErdosMoserSeg Cryptid/ErdosMoser` |
+| Erdős–Straus (184) | `ZC.erdosStraus_halts_iff` | `Cryptid/DefsErdosStraus Cryptid/TableErdosStraus CompileHalt Cryptid/LogicErdosStraus Cryptid/CertErdosStraus Cryptid/ErdosStrausSeg Cryptid/ErdosStraus` |
+| Hadamard (167) | `ZC.hadamard_halts_iff` | `Cryptid/DefsHadamard Cryptid/TableHadamard CompileHalt Cryptid/LogicHadamard Cryptid/CertHadamard Cryptid/HadamardSeg Cryptid/Hadamard` |
+| Beal (216) | `ZC.beal_halts_iff` | `Cryptid/DefsBeal Cryptid/TableBeal CompileHalt Cryptid/LogicBeal Cryptid/CertBeal Cryptid/BealSeg Cryptid/Beal` |
+| graceful tree (372) | `ZC.graceful_halts_iff` | `Cryptid/DefsGraceful Cryptid/TableGraceful CompileHalt Cryptid/LogicGraceful Cryptid/CertGraceful Cryptid/GracefulSeg Cryptid/Graceful` |
+| Gilbreath (182) | `ZC.gilbreath_halts_iff` | `Cryptid/DefsGilbreath Cryptid/TableGilbreath CompileHalt Cryptid/LogicGilbreath Cryptid/CertGilbreath Cryptid/GilbreathSeg Cryptid/Gilbreath` |
+| Singmaster (123, beeper) | `ZC.singmaster_quasihalts_iff` | `Cryptid/DefsSingmaster Cryptid/TableSingmaster GenStep Cryptid/LogicSingmaster Cryptid/CertSingmaster Cryptid/SingmasterSeg Cryptid/Singmaster` |
+| abc (339, beep and boop) | `ZC.abc_pseudoquasihalts_iff` | `Cryptid/DefsABC Cryptid/TableABC Cryptid/LogicABC Cryptid/CertABC Cryptid/Boop Cryptid/ABCSeg Cryptid/ABCMath Cryptid/ABCRun Cryptid/ABC` |
+| Collatz (17, Mira-Cult's beeper) | `ZC.collatz_quasihalts_iff` | `Cryptid/DefsCollatz Cryptid/TableCollatz BinRun Cryptid/Collatz` |
+| Mersenne, beep transition (21) | `ZC.mersenne_tr_quasihalts_iff` | `Cryptid/TableMersenneTr BeepTr Cryptid/BeepTr` |
+| twin primes, beep transition (18) | `ZC.twin_tr_quasihalts_iff` | `Cryptid/DefsTwin Cryptid/TableTwinTr BeepTr Cryptid/BeepTr` |
+| Singmaster, beep transition (122) | `ZC.singmaster_tr_quasihalts_iff` | `Cryptid/TableSingmasterTr BeepTr Cryptid/BeepTr` |
+| abc, beep and boop transitions (337) | `ZC.abc_tr_pseudoquasihalts_iff` | `Cryptid/TableABCTr BeepTr Cryptid/BeepTr` |
+| Collatz, beep transition (17) | `ZC.collatz_tr_quasihalts_iff` | `Cryptid/BeepTr` |
+
+`ZP/CompileHalt.lean` (`Cert.halts_iff`) and `gen_cryptid.py` reduce each BB cryptid's table to its logical
+machine; `ZP/Cryptid/Boop.lean` (`Cert.event`, `recur_iff`, `rounds_recur`) does the same for the beep and
+boop of abc. The plan is `plans/16-cryptids.md`. The beep-transition tables are the beep-state tables with merged states
+(`cryptids/beeptr.py`); `ZP/Cryptid/BeepTr.lean` transfers each theorem to them through
+`ZP/BeepTr.lean` (`quasihaltsAt_refine`, `quasihaltsAt_of_entry`), see `cryptids/beep-transitions.md`.
 
 ## Status
 * CI (`.github/workflows/ci.yml`, job *Lean*) builds everything and prints a census of the

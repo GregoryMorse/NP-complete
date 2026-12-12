@@ -56,3 +56,12 @@ theorem ZP.zlp_quasihalts_iff_sentence : ZP.Quasihalts ZP.zlpMachine ↔ ZP.Sent
 
 theorem ZP.zlnl_quasihalts_iff_sentence : ZP.Quasihalts ZP.zlnlMachine ↔ ZP.SentenceLNL :=
   ZP.zlnlQuasihalts_iff_sentence
+
+theorem ZP.beep_transitions : ∀ x ∈ [(ZP.zpMachine, 10, true), (ZP.zppMachine, 15, true), (ZP.zpsMachine, 10, true), (ZP.zfacMachine, 5, true), (ZP.zdlMachine, 4, true), (ZP.zgiMachine, 4, true), (ZP.znttMachine, 441, false), (ZP.zmulMachine, 30, false), (ZP.zconpMachine, 7, false), (ZP.twinMachine, 5, false), (ZP.zbppMachine, 15, true), (ZP.zppolyMachine, 308, false), (ZP.zmmMachine, 30, false), (ZP.zlpMachine, 6, true), (ZP.zlnlMachine, 6, true)],
+    (ZP.QuasihaltsAt x.1 x.2.1 x.2.2 ↔ ZP.Quasihalts x.1) := by
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+  first
+  | exact ZP.quasihaltsAt_of_halt _ _ (by decide +kernel)
+  | exact ZP.quasihaltsAt_of_entry _ _ _ (ZP.entryB_spec (by decide +kernel))

@@ -44,6 +44,15 @@ if len(ch.encode()) > 100 * 1024:
 if ch.count('\n') > 1000:
     err(f'Challenge.lean has {ch.count(chr(10))} lines (cap 1000)')
 
+cc = read('formal/ChallengeCryptids.lean')     # the cryptids' own Challenge, same caps
+if len(cc.encode()) > 100 * 1024 or cc.count('\n') > 1000:
+    err(f'ChallengeCryptids.lean is {len(cc.encode())} bytes, {cc.count(chr(10))} lines (caps 102400, 1000)')
+ccomp = json.loads(read('formal/comparator_cryptids.json'))
+if set(ccomp) != {'challenge_module', 'solution_module', 'theorem_names', 'definition_names',
+                  'permitted_axioms'} or not set(ccomp['permitted_axioms']) <= {
+                      'propext', 'Quot.sound', 'Classical.choice'}:
+    err('comparator_cryptids.json: keys or axioms')
+
 comp = json.loads(read('formal/comparator.json'))
 keys = {'challenge_module', 'solution_module', 'theorem_names', 'definition_names', 'permitted_axioms'}
 if set(comp) != keys:
