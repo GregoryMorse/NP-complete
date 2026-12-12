@@ -2450,3 +2450,37 @@ The new component adds no cells to the route coverage tally.
 [Counting proof](research/hamiltonian_ports/OptionalCount.lean) · [Block proof](research/hamiltonian_ports/OptionalBlocks.lean) · [Route bounds](research/hamiltonian_ports/OptionalRoutes.lean) · [Usage](HAMILTONIAN.md#counting-optional-detours) · [Replay](results/optional-hamiltonian-lean.json).
 
 Reproduce with `python -Bm np.research.hamiltonian_ports.verify_optional_fibers`.
+
+## RR099. Tight ordinary witness width for exact and strict count transfers
+
+**Status.** Lean proves the shared capacity bound, attainment across
+56 ordered pairs and the tie conditions for graph duality. The counting
+argument is elementary. The reusable typed coverage and graph refinements
+are recorded for comparison with prior work. Priority is unassessed.
+
+Write n for source witness bits. Whenever some input of each width n
+accepts all words, exact recovery needs at least n target bits in the
+worst case. Requiring a strict integer divisor on every positive input
+raises the minimum to at least n+1, even for an input-dependent divisor.
+The source attaining the bound works against every competitor. The
+argument also applies pointwise above half of the source capacity.
+
+There are 59 exact plans on 56 pairs and 30 strict plans on a subset of
+30 pairs. The former use at most n bits, the latter at most n+1 with
+factor two. Strict plans here are comparison constructions. They leave
+the production routes unchanged. For graph subset duality, tying the
+order on the canonical full inputs forces the edge count and cannot
+improve the signed threshold width. For Independent Set, a nonpositive
+threshold and a common vertex on all edges suffice for pointwise
+optimality in bits.
+
+The audit checks 108 Lean declarations. It compares 3,689 tagged round
+trips across Lean and Python. Python exhaustively checks both witness
+sets for 1,086 plan instances and another 3,072 applications to the 256
+signed ternary clause subsets. The graph check covers 1,539 labelled
+graph, threshold and relation combinations through four vertices.
+Python correspondence remains finite. The lower bound concerns the
+ordinary witness dimension and leaves the encoded size and decision
+contract open.
+
+[Proof and reproduction](research/witness_width/README.md) · [Plan list and evidence](results/witness-width-lean.json).

@@ -1617,8 +1617,10 @@ class FormalArtifactTests(unittest.TestCase):
             self.assertEqual(len(actual), expected)
             self.assertEqual(actual, {(r['source'],r['target']) for r in rows})
             terminal_cells.update(actual)
+        width_cells = {(p['source'], p['target']) for p in components['witness-width-exact']['scoped_route_cells']}
+        self.assertEqual(atlas['witness_width_optimality_cells'], len(width_cells))
         self.assertEqual(atlas['scoped_route_optimality_cells'],
-                         len(terminal_cells | required_cells | mixed_cells | deletion_scopes | walk_cells | rank_cells |
+                         len(width_cells | terminal_cells | required_cells | mixed_cells | deletion_scopes | walk_cells | rank_cells |
                              fifteen_cells | choice_cells | color_cells |
                              subset_targets | {(numeric_frontier.plans.SOURCE,q) for q in scoped}))
         self.assertFalse(mixed['full_primitive_optimality'] or mixed['full_route_optimality'])

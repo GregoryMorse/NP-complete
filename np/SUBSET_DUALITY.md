@@ -197,11 +197,19 @@ remain mandatory. Current proof hashes and results are in
 interfaces. Generic complement cardinality and positive-instance factor
 uniqueness are in `FiniteRegions` and `Counting`.
 
-The next concrete obligations in this family are the subset-to-ILP/CNF
-adapters, functional cardinality/arithmetic encoders, and native solver
-implementation refinement. Existing Python kernel sharing does not by itself
-prove its mutable implementation or a new performance gain. Whole k=50
-verification and unrestricted route optimality remain open.
+## Worst-case order and ties
+
+All six exact cross-conversions attain the smallest possible worst-case
+vertex count n over arbitrary count-preserving maps. The hard source is
+edgeless at threshold zero for Independent Set, edgeless at threshold n
+for Vertex Cover, and complete at threshold zero for Clique. All 2^n words
+work. Matching this count on n vertices forces the same target graph as the
+direct conversion. Its signed threshold width is minimal among these ties.
+This result also covers n = 0. [Lean proof](research/witness_width/WidthRigidity.lean).
+
+[The shared argument](research/witness_width/README.md) applies to both
+checked graph-to-ILP encodings for the column objective. The full size
+tradeoffs, arbitrary decision reductions and Python refinement remain open.
 
 These are classical dualities and elementary signature/field arguments.
 No mathematical novelty is claimed. RR006 records reusable formal closure;

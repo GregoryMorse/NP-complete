@@ -1,6 +1,20 @@
 # Gadget synthesis and exact optimality certificates
 
-Research date: 2026-11-05. The 50 selected relations still have 2,500 supported ordered pairs, but **the full transformations have not been proved globally optimal**. [Machine-readable audit](optimality_atlas.json) marks all cells and all 328 primitives accordingly. Local component results below do not silently upgrade a whole route. Further square expansion is deferred while we audit templates and their lower bounds.
+The [atlas](optimality_atlas.json) tracks 331 primitives and 2,500 ordered pairs. A gadget optimum specifies what may vary, what the interface must preserve and which cost is minimized. The [closure ledger](K50_CLOSURE.md) reports scoped route results separately from whole-cell optimality.
+
+## Examples of proved cross-problem minima
+
+| Conversion | Fixed interface | Minimum and counting guarantee |
+| --- | --- | --- |
+| SAT → signed 1-in-3SAT | A binary OR on two distinct retained inputs. Signed triples may repeat literals. Constants are excluded. | [One helper and one triple](research/exact_one_reverse/ExactOneBinaryMinimum.lean). In exactly-one(¬a, ¬b, w), w must equal a AND b on every accepted input. The all-false input has no extension. The decision lower bound also covers exact maps. |
+| SAT → signed 1-in-3SAT | The output z = a OR b must also be available for later gates. The three labelled bits a, b and z are retained. | [Three helpers](formal/NPFormal/RepresentationBounds.lean) and [three triples](formal/NPFormal/GlobalExamples.lean). The [implemented gate](families/boolean_gadgets.py) attains both bounds with one extension for each valid port assignment. |
+| SAT → directed Hamiltonian Cycle | Five labelled slot roles and the prescribed forward and reverse path signatures | [Seven arcs with a required detour or eight with a bypass](HAMILTONIAN.md). This is an arc-support minimum. Optional detours can give different numbers of tours to different assignments. |
+| Undirected → directed Hamiltonian Cycle | Same labels, arc deletion from the bidirected graph and an edge-local rule for every input | [Two arcs per edge](results/hamiltonian-arc-support-lean.json) for strict division. Each undirected cycle of length at least three has two orientations. |
+| Independent Set → Vertex Cover | Any converter preserving the ordinary solution count | [Exactly n vertices in the worst case](research/witness_width/README.md). Every edgeless input with threshold zero has 2^n solutions. Edges and threshold widths have additional bounds when a competitor ties on order at these inputs. |
+
+The first two rows explain why port choices matter. Write R for exactly one true literal. The reusable gate emits R(a, ¬z, u), R(b, ¬z, v) and R(u, v, w). The first two force u = z − a and v = z − b. The third excludes z = 1 when a = b = 0 and uniquely determines w otherwise. At the end of a clause the compiler only needs to enforce truth, so it can use the smaller terminal.
+
+The atlas fields `lean_scoped_route_components` and `unrestricted_witness_width` identify the applicable results per pair. The latter fixes the objective and count contract while allowing any competing construction. The complete encoded size and decision-only lower bounds remain open for these width comparisons.
 
 ## K=50 reusable proof program
 

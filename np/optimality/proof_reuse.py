@@ -3135,6 +3135,42 @@ def ranked_choice_components():
     return result
 
 
+def witness_width_components(data):
+    """Only attach the precise plans whose typed statements and replays were checked."""
+    from np.research.witness_width import plans, verify
+
+    try:
+        rows = plans.roster(data)
+    except ValueError:
+        return []
+    proofs = [*verify.COMMON, *(row['declaration'] for row in rows)]
+    receipt = current_focused_receipt(plans.RECEIPT, proofs)
+    if (receipt is None or rows != receipt.get('plans')
+            or plans.digest(rows) != receipt.get('generated_sha256')
+            or not set(verify.INPUTS) <= receipt['sha256'].keys()
+            or receipt.get('replay', {}).get('lean_instances') != 5 * len(rows)):
+        return []
+    result = []
+    for d, contract in enumerate(('exact', 'strict_division')):
+        group = [row for row in rows if row['extra_bits'] == d]
+        pairs = sorted({(row['source'], row['target']) for row in group})
+        result.append(dict(
+            id='witness-width-' + contract, verification=plans.RECEIPT,
+            evidence='kernel_checked_component', applicable_contracts=[contract],
+            theorems=[*verify.COMMON, *(row['declaration'] for row in group)],
+            primitive_consumers=sorted({step for row in group for step in row['steps']
+                                        if step not in plans.TAGS.values()}),
+            scoped_route_cells=[dict(source=s, target=t) for s, t in pairs],
+            witness_width_plans=group,
+            scope='Minimum worst-case ordinary target witness bits for n source witness bits. '
+                  'The lower bound admits any target with at least the required count. '
+                  + ('Every strict integer divisor must be at least two on each positive input. '
+                     'Free-bit plans are comparison witnesses only.' if d else
+                     'The exact plans use bijections. No decision-only lower bound follows.'),
+            full_primitive_optimality=False, full_route_optimality=False))
+    return result
+
+
 def formal_components(data):
     path=ROOT/'formal/verification.json'
     if not path.is_file():
@@ -4637,4 +4673,5 @@ def formal_components(data):
     result['components'].extend(positive_exact_one_components(data))
     result['components'].extend(maxsat_frontier_components(data, result['components']))
     result['components'].extend(terminal_port_components(data, result['components']))
+    result['components'].extend(witness_width_components(data))
     return result

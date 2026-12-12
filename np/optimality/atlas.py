@@ -43,6 +43,7 @@ def manifest():
     uniform_by_cell = defaultdict(list)
     conditional_by_cell = defaultdict(list)
     scopes_by_cell = defaultdict(list)
+    widths_by_cell = defaultdict(list)
     exact_ids = {route for group in ('numeric_route_semantics', 'graph_route_semantics', 'csp_route_semantics',
                                     'subset_route_semantics', 'subset_destination_route_semantics','exact_cover_route_semantics',
                                     'graph_map_route_semantics')
@@ -65,6 +66,11 @@ def manifest():
                 conditional_by_cell[route['source'], route['target']].append(route['id'])
             for scope in component.get('scoped_route_cells', []):
                 scopes_by_cell[scope['source'], scope['target']].append(component['id'])
+            for plan in component.get('witness_width_plans', []):
+                widths_by_cell[plan['source'], plan['target']].append(dict(
+                    contract=component['applicable_contracts'][0], steps=plan['steps'],
+                    worst_case_bits='n+1' if plan['extra_bits'] else 'n',
+                    theorem=plan['declaration']))
     cells = [dict(source=source, target=target,
                   decision_global_optimality='not_proven',
                   exact_global_optimality='not_proven',
@@ -83,10 +89,16 @@ def manifest():
             cell['lean_verified_conditional_count_routes'] = guarded_routes
         if cell_key in scopes_by_cell:
             cell['lean_scoped_route_components'] = scopes_by_cell[cell_key]
+        if cell_key in widths_by_cell:
+            cell['unrestricted_witness_width'] = widths_by_cell[cell_key]
     program_path=Path(__file__).resolve().parents[1]/'results/optimality/boolean/index.json'
     program=json.loads(program_path.read_text(encoding='utf-8')) if program_path.exists() else None
     return dict(schema_version=1, shared_formal_components=formal, selected_problems=selected, problem_count=len(selected),
-                ordered_cells=len(cells), globally_proven_cells=0,
+                ordered_cells=len(cells),
+                globally_proven_cells=sum(all(cell[key] == 'proven' for key in (
+                    'decision_global_optimality', 'exact_global_optimality',
+                    'uniform_division_global_optimality')) for cell in cells),
+                witness_width_optimality_cells=sum('unrestricted_witness_width' in cell for cell in cells),
                 scoped_route_optimality_cells=sum('lean_scoped_route_components' in cell for cell in cells),
                 interpretation='Unproved is not a claim of suboptimality or existence under each raw count contract. Normalized variants remain separately named.',
                 cells=cells, primitives=primitives,

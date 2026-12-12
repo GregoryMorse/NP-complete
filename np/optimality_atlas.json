@@ -24134,6 +24134,1438 @@
         "relative_reference_dominance": true,
         "full_primitive_optimality": false,
         "full_route_optimality": false
+      },
+      {
+        "id": "witness-width-exact",
+        "verification": "results/witness-width-lean.json",
+        "evidence": "kernel_checked_component",
+        "applicable_contracts": [
+          "exact"
+        ],
+        "theorems": [
+          "NPFormal.WitnessWidth.Space.capacity",
+          "NPFormal.WitnessWidth.Space.full_iff",
+          "NPFormal.WitnessWidth.floor",
+          "NPFormal.WitnessWidth.Plan.counts",
+          "NPFormal.WitnessWidth.Plan.inherit_full",
+          "NPFormal.WitnessWidth.Plan.optimal",
+          "NPFormal.WitnessWidth.Plan.arbitrary_divisor",
+          "NPFormal.WitnessWidth.star",
+          "NPFormal.WitnessWidth.star_optimal",
+          "NPFormal.WitnessWidth.dense",
+          "NPFormal.WitnessWidth.tie",
+          "NPFormal.WitnessWidth.shape",
+          "NPFormal.WitnessWidth.rigid",
+          "NPFormal.WitnessWidth.strict_ilp",
+          "NPFormal.WitnessWidth.padded_valid",
+          "NPFormal.WitnessWidth.padded_sum",
+          "NPFormal.WitnessWidth.graph_columns",
+          "NPFormal.WitnessWidth.cover_columns",
+          "NPFormal.WitnessWidth.input_bound",
+          "NPFormal.AuditedWidth.route_0_optimal",
+          "NPFormal.AuditedWidth.route_2_optimal",
+          "NPFormal.AuditedWidth.route_4_optimal",
+          "NPFormal.AuditedWidth.route_6_optimal",
+          "NPFormal.AuditedWidth.route_8_optimal",
+          "NPFormal.AuditedWidth.route_10_optimal",
+          "NPFormal.AuditedWidth.route_12_optimal",
+          "NPFormal.AuditedWidth.route_14_optimal",
+          "NPFormal.AuditedWidth.route_15_optimal",
+          "NPFormal.AuditedWidth.route_17_optimal",
+          "NPFormal.AuditedWidth.route_18_optimal",
+          "NPFormal.AuditedWidth.route_19_optimal",
+          "NPFormal.AuditedWidth.route_20_optimal",
+          "NPFormal.AuditedWidth.route_22_optimal",
+          "NPFormal.AuditedWidth.route_23_optimal",
+          "NPFormal.AuditedWidth.route_24_optimal",
+          "NPFormal.AuditedWidth.route_25_optimal",
+          "NPFormal.AuditedWidth.route_27_optimal",
+          "NPFormal.AuditedWidth.route_29_optimal",
+          "NPFormal.AuditedWidth.route_30_optimal",
+          "NPFormal.AuditedWidth.route_31_optimal",
+          "NPFormal.AuditedWidth.route_33_optimal",
+          "NPFormal.AuditedWidth.route_34_optimal",
+          "NPFormal.AuditedWidth.route_35_optimal",
+          "NPFormal.AuditedWidth.route_36_optimal",
+          "NPFormal.AuditedWidth.route_38_optimal",
+          "NPFormal.AuditedWidth.route_39_optimal",
+          "NPFormal.AuditedWidth.route_40_optimal",
+          "NPFormal.AuditedWidth.route_41_optimal",
+          "NPFormal.AuditedWidth.route_43_optimal",
+          "NPFormal.AuditedWidth.route_45_optimal",
+          "NPFormal.AuditedWidth.route_47_optimal",
+          "NPFormal.AuditedWidth.route_49_optimal",
+          "NPFormal.AuditedWidth.route_51_optimal",
+          "NPFormal.AuditedWidth.route_53_optimal",
+          "NPFormal.AuditedWidth.route_55_optimal",
+          "NPFormal.AuditedWidth.route_57_optimal",
+          "NPFormal.AuditedWidth.route_59_optimal",
+          "NPFormal.AuditedWidth.route_60_optimal",
+          "NPFormal.AuditedWidth.route_62_optimal",
+          "NPFormal.AuditedWidth.route_64_optimal",
+          "NPFormal.AuditedWidth.route_65_optimal",
+          "NPFormal.AuditedWidth.route_66_optimal",
+          "NPFormal.AuditedWidth.route_67_optimal",
+          "NPFormal.AuditedWidth.route_68_optimal",
+          "NPFormal.AuditedWidth.route_70_optimal",
+          "NPFormal.AuditedWidth.route_71_optimal",
+          "NPFormal.AuditedWidth.route_72_optimal",
+          "NPFormal.AuditedWidth.route_74_optimal",
+          "NPFormal.AuditedWidth.route_76_optimal",
+          "NPFormal.AuditedWidth.route_78_optimal",
+          "NPFormal.AuditedWidth.route_79_optimal",
+          "NPFormal.AuditedWidth.route_81_optimal",
+          "NPFormal.AuditedWidth.route_82_optimal",
+          "NPFormal.AuditedWidth.route_83_optimal",
+          "NPFormal.AuditedWidth.route_84_optimal",
+          "NPFormal.AuditedWidth.route_85_optimal",
+          "NPFormal.AuditedWidth.route_87_optimal",
+          "NPFormal.AuditedWidth.route_88_optimal"
+        ],
+        "primitive_consumers": [
+          "B08-3sat",
+          "B08-sat",
+          "C01-3sat",
+          "C01-sat",
+          "C02",
+          "C03",
+          "GD01",
+          "K25-ilp-knapsack",
+          "K25-ilp-subset-sum",
+          "K25-maxsat-3sat",
+          "K25-maxsat-3sat-weighted",
+          "K25-maxsat-sat",
+          "K25-maxsat-sat-weighted",
+          "K25-sum-knapsack",
+          "L01-3sat",
+          "L01-sat",
+          "R03",
+          "SC01-hitting-set",
+          "SC01-set-cover",
+          "SC02-hitting-set",
+          "SC02-set-cover",
+          "SC03-hitting-set",
+          "SC03-set-cover",
+          "SM01",
+          "SM02",
+          "SM09-set-packing",
+          "V01-clique-independent-set",
+          "V01-clique-vertex-cover",
+          "V01-independent-set-clique",
+          "V01-independent-set-vertex-cover",
+          "V01-vertex-cover-clique",
+          "V01-vertex-cover-independent-set",
+          "V03-clique",
+          "V03-independent-set",
+          "V03-vertex-cover",
+          "V03U-clique",
+          "V03U-independent-set",
+          "V03U-vertex-cover"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "3sat",
+            "target": "binary-ilp"
+          },
+          {
+            "source": "3sat",
+            "target": "circuit-sat"
+          },
+          {
+            "source": "3sat",
+            "target": "maxsat"
+          },
+          {
+            "source": "3sat",
+            "target": "pseudo-boolean-sat"
+          },
+          {
+            "source": "3sat",
+            "target": "sat"
+          },
+          {
+            "source": "3sat",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "pseudo-boolean-sat"
+          },
+          {
+            "source": "clique",
+            "target": "binary-ilp"
+          },
+          {
+            "source": "clique",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "clique",
+            "target": "hitting-set"
+          },
+          {
+            "source": "clique",
+            "target": "independent-set"
+          },
+          {
+            "source": "clique",
+            "target": "pseudo-boolean-sat"
+          },
+          {
+            "source": "clique",
+            "target": "set-cover"
+          },
+          {
+            "source": "clique",
+            "target": "set-packing"
+          },
+          {
+            "source": "clique",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "hitting-set",
+            "target": "binary-ilp"
+          },
+          {
+            "source": "hitting-set",
+            "target": "pseudo-boolean-sat"
+          },
+          {
+            "source": "hitting-set",
+            "target": "set-cover"
+          },
+          {
+            "source": "independent-set",
+            "target": "binary-ilp"
+          },
+          {
+            "source": "independent-set",
+            "target": "clique"
+          },
+          {
+            "source": "independent-set",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "independent-set",
+            "target": "hitting-set"
+          },
+          {
+            "source": "independent-set",
+            "target": "pseudo-boolean-sat"
+          },
+          {
+            "source": "independent-set",
+            "target": "set-cover"
+          },
+          {
+            "source": "independent-set",
+            "target": "set-packing"
+          },
+          {
+            "source": "independent-set",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "knapsack",
+            "target": "binary-ilp"
+          },
+          {
+            "source": "knapsack",
+            "target": "pseudo-boolean-sat"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "binary-ilp"
+          },
+          {
+            "source": "sat",
+            "target": "binary-ilp"
+          },
+          {
+            "source": "sat",
+            "target": "circuit-sat"
+          },
+          {
+            "source": "sat",
+            "target": "maxsat"
+          },
+          {
+            "source": "sat",
+            "target": "pseudo-boolean-sat"
+          },
+          {
+            "source": "sat",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "set-cover",
+            "target": "binary-ilp"
+          },
+          {
+            "source": "set-cover",
+            "target": "hitting-set"
+          },
+          {
+            "source": "set-cover",
+            "target": "pseudo-boolean-sat"
+          },
+          {
+            "source": "set-packing",
+            "target": "binary-ilp"
+          },
+          {
+            "source": "set-packing",
+            "target": "clique"
+          },
+          {
+            "source": "set-packing",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "set-packing",
+            "target": "hitting-set"
+          },
+          {
+            "source": "set-packing",
+            "target": "independent-set"
+          },
+          {
+            "source": "set-packing",
+            "target": "pseudo-boolean-sat"
+          },
+          {
+            "source": "set-packing",
+            "target": "set-cover"
+          },
+          {
+            "source": "set-packing",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "subset-sum",
+            "target": "binary-ilp"
+          },
+          {
+            "source": "subset-sum",
+            "target": "knapsack"
+          },
+          {
+            "source": "subset-sum",
+            "target": "pseudo-boolean-sat"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "binary-ilp"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "clique"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "directed-feedback-vertex-set"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "hitting-set"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "independent-set"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "pseudo-boolean-sat"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "set-cover"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "set-packing"
+          }
+        ],
+        "witness_width_plans": [
+          {
+            "source": "3sat",
+            "target": "binary-ilp",
+            "steps": [
+              "L01-3sat"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_0_optimal"
+          },
+          {
+            "source": "3sat",
+            "target": "circuit-sat",
+            "steps": [
+              "B08-3sat"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_2_optimal"
+          },
+          {
+            "source": "3sat",
+            "target": "maxsat",
+            "steps": [
+              "K25-maxsat-3sat"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_4_optimal"
+          },
+          {
+            "source": "3sat",
+            "target": "pseudo-boolean-sat",
+            "steps": [
+              "C01-3sat"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_6_optimal"
+          },
+          {
+            "source": "3sat",
+            "target": "sat",
+            "steps": [
+              "R03"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_8_optimal"
+          },
+          {
+            "source": "3sat",
+            "target": "weighted-partial-maxsat",
+            "steps": [
+              "K25-maxsat-3sat-weighted"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_10_optimal"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "pseudo-boolean-sat",
+            "steps": [
+              "C03"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_12_optimal"
+          },
+          {
+            "source": "clique",
+            "target": "binary-ilp",
+            "steps": [
+              "V03-clique"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_14_optimal"
+          },
+          {
+            "source": "clique",
+            "target": "binary-ilp",
+            "steps": [
+              "V03U-clique"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_15_optimal"
+          },
+          {
+            "source": "clique",
+            "target": "directed-feedback-vertex-set",
+            "steps": [
+              "V01-clique-vertex-cover",
+              "GD01"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_17_optimal"
+          },
+          {
+            "source": "clique",
+            "target": "hitting-set",
+            "steps": [
+              "V01-clique-vertex-cover",
+              "SC03-hitting-set"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_18_optimal"
+          },
+          {
+            "source": "clique",
+            "target": "independent-set",
+            "steps": [
+              "V01-clique-independent-set"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_19_optimal"
+          },
+          {
+            "source": "clique",
+            "target": "pseudo-boolean-sat",
+            "steps": [
+              "V03-clique",
+              "C03"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_20_optimal"
+          },
+          {
+            "source": "clique",
+            "target": "set-cover",
+            "steps": [
+              "V01-clique-vertex-cover",
+              "SC03-set-cover"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_22_optimal"
+          },
+          {
+            "source": "clique",
+            "target": "set-packing",
+            "steps": [
+              "V01-clique-independent-set",
+              "SM02"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_23_optimal"
+          },
+          {
+            "source": "clique",
+            "target": "vertex-cover",
+            "steps": [
+              "V01-clique-vertex-cover"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_24_optimal"
+          },
+          {
+            "source": "hitting-set",
+            "target": "binary-ilp",
+            "steps": [
+              "SC02-hitting-set"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_25_optimal"
+          },
+          {
+            "source": "hitting-set",
+            "target": "pseudo-boolean-sat",
+            "steps": [
+              "SC02-hitting-set",
+              "C03"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_27_optimal"
+          },
+          {
+            "source": "hitting-set",
+            "target": "set-cover",
+            "steps": [
+              "SC01-hitting-set"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_29_optimal"
+          },
+          {
+            "source": "independent-set",
+            "target": "binary-ilp",
+            "steps": [
+              "V03-independent-set"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_30_optimal"
+          },
+          {
+            "source": "independent-set",
+            "target": "binary-ilp",
+            "steps": [
+              "V03U-independent-set"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_31_optimal"
+          },
+          {
+            "source": "independent-set",
+            "target": "clique",
+            "steps": [
+              "V01-independent-set-clique"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_33_optimal"
+          },
+          {
+            "source": "independent-set",
+            "target": "directed-feedback-vertex-set",
+            "steps": [
+              "V01-independent-set-vertex-cover",
+              "GD01"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_34_optimal"
+          },
+          {
+            "source": "independent-set",
+            "target": "hitting-set",
+            "steps": [
+              "V01-independent-set-vertex-cover",
+              "SC03-hitting-set"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_35_optimal"
+          },
+          {
+            "source": "independent-set",
+            "target": "pseudo-boolean-sat",
+            "steps": [
+              "V03-independent-set",
+              "C03"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_36_optimal"
+          },
+          {
+            "source": "independent-set",
+            "target": "set-cover",
+            "steps": [
+              "V01-independent-set-vertex-cover",
+              "SC03-set-cover"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_38_optimal"
+          },
+          {
+            "source": "independent-set",
+            "target": "set-packing",
+            "steps": [
+              "SM02"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_39_optimal"
+          },
+          {
+            "source": "independent-set",
+            "target": "vertex-cover",
+            "steps": [
+              "V01-independent-set-vertex-cover"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_40_optimal"
+          },
+          {
+            "source": "knapsack",
+            "target": "binary-ilp",
+            "steps": [
+              "K25-ilp-knapsack"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_41_optimal"
+          },
+          {
+            "source": "knapsack",
+            "target": "pseudo-boolean-sat",
+            "steps": [
+              "K25-ilp-knapsack",
+              "C03"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_43_optimal"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "binary-ilp",
+            "steps": [
+              "C02"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_45_optimal"
+          },
+          {
+            "source": "sat",
+            "target": "binary-ilp",
+            "steps": [
+              "L01-sat"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_47_optimal"
+          },
+          {
+            "source": "sat",
+            "target": "circuit-sat",
+            "steps": [
+              "B08-sat"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_49_optimal"
+          },
+          {
+            "source": "sat",
+            "target": "maxsat",
+            "steps": [
+              "K25-maxsat-sat"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_51_optimal"
+          },
+          {
+            "source": "sat",
+            "target": "pseudo-boolean-sat",
+            "steps": [
+              "C01-sat"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_53_optimal"
+          },
+          {
+            "source": "sat",
+            "target": "weighted-partial-maxsat",
+            "steps": [
+              "K25-maxsat-sat-weighted"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_55_optimal"
+          },
+          {
+            "source": "set-cover",
+            "target": "binary-ilp",
+            "steps": [
+              "SC02-set-cover"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_57_optimal"
+          },
+          {
+            "source": "set-cover",
+            "target": "hitting-set",
+            "steps": [
+              "SC01-set-cover"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_59_optimal"
+          },
+          {
+            "source": "set-cover",
+            "target": "pseudo-boolean-sat",
+            "steps": [
+              "SC02-set-cover",
+              "C03"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_60_optimal"
+          },
+          {
+            "source": "set-packing",
+            "target": "binary-ilp",
+            "steps": [
+              "SM09-set-packing"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_62_optimal"
+          },
+          {
+            "source": "set-packing",
+            "target": "clique",
+            "steps": [
+              "SM01",
+              "V01-independent-set-clique"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_64_optimal"
+          },
+          {
+            "source": "set-packing",
+            "target": "directed-feedback-vertex-set",
+            "steps": [
+              "SM01",
+              "V01-independent-set-vertex-cover",
+              "GD01"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_65_optimal"
+          },
+          {
+            "source": "set-packing",
+            "target": "hitting-set",
+            "steps": [
+              "SM01",
+              "V01-independent-set-vertex-cover",
+              "SC03-hitting-set"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_66_optimal"
+          },
+          {
+            "source": "set-packing",
+            "target": "independent-set",
+            "steps": [
+              "SM01"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_67_optimal"
+          },
+          {
+            "source": "set-packing",
+            "target": "pseudo-boolean-sat",
+            "steps": [
+              "SM09-set-packing",
+              "C03"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_68_optimal"
+          },
+          {
+            "source": "set-packing",
+            "target": "set-cover",
+            "steps": [
+              "SM01",
+              "V01-independent-set-vertex-cover",
+              "SC03-set-cover"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_70_optimal"
+          },
+          {
+            "source": "set-packing",
+            "target": "vertex-cover",
+            "steps": [
+              "SM01",
+              "V01-independent-set-vertex-cover"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_71_optimal"
+          },
+          {
+            "source": "subset-sum",
+            "target": "binary-ilp",
+            "steps": [
+              "K25-ilp-subset-sum"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_72_optimal"
+          },
+          {
+            "source": "subset-sum",
+            "target": "knapsack",
+            "steps": [
+              "K25-sum-knapsack"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_74_optimal"
+          },
+          {
+            "source": "subset-sum",
+            "target": "pseudo-boolean-sat",
+            "steps": [
+              "K25-ilp-subset-sum",
+              "C03"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_76_optimal"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "binary-ilp",
+            "steps": [
+              "V03-vertex-cover"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_78_optimal"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "binary-ilp",
+            "steps": [
+              "V03U-vertex-cover"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_79_optimal"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "clique",
+            "steps": [
+              "V01-vertex-cover-clique"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_81_optimal"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "directed-feedback-vertex-set",
+            "steps": [
+              "GD01"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_82_optimal"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "hitting-set",
+            "steps": [
+              "SC03-hitting-set"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_83_optimal"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "independent-set",
+            "steps": [
+              "V01-vertex-cover-independent-set"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_84_optimal"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "pseudo-boolean-sat",
+            "steps": [
+              "V03-vertex-cover",
+              "C03"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_85_optimal"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "set-cover",
+            "steps": [
+              "SC03-set-cover"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_87_optimal"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "set-packing",
+            "steps": [
+              "V01-vertex-cover-independent-set",
+              "SM02"
+            ],
+            "extra_bits": 0,
+            "declaration": "NPFormal.AuditedWidth.route_88_optimal"
+          }
+        ],
+        "scope": "Minimum worst-case ordinary target witness bits for n source witness bits. The lower bound admits any target with at least the required count. The exact plans use bijections. No decision-only lower bound follows.",
+        "full_primitive_optimality": false,
+        "full_route_optimality": false
+      },
+      {
+        "id": "witness-width-strict_division",
+        "verification": "results/witness-width-lean.json",
+        "evidence": "kernel_checked_component",
+        "applicable_contracts": [
+          "strict_division"
+        ],
+        "theorems": [
+          "NPFormal.WitnessWidth.Space.capacity",
+          "NPFormal.WitnessWidth.Space.full_iff",
+          "NPFormal.WitnessWidth.floor",
+          "NPFormal.WitnessWidth.Plan.counts",
+          "NPFormal.WitnessWidth.Plan.inherit_full",
+          "NPFormal.WitnessWidth.Plan.optimal",
+          "NPFormal.WitnessWidth.Plan.arbitrary_divisor",
+          "NPFormal.WitnessWidth.star",
+          "NPFormal.WitnessWidth.star_optimal",
+          "NPFormal.WitnessWidth.dense",
+          "NPFormal.WitnessWidth.tie",
+          "NPFormal.WitnessWidth.shape",
+          "NPFormal.WitnessWidth.rigid",
+          "NPFormal.WitnessWidth.strict_ilp",
+          "NPFormal.WitnessWidth.padded_valid",
+          "NPFormal.WitnessWidth.padded_sum",
+          "NPFormal.WitnessWidth.graph_columns",
+          "NPFormal.WitnessWidth.cover_columns",
+          "NPFormal.WitnessWidth.input_bound",
+          "NPFormal.AuditedWidth.route_1_optimal",
+          "NPFormal.AuditedWidth.route_3_optimal",
+          "NPFormal.AuditedWidth.route_5_optimal",
+          "NPFormal.AuditedWidth.route_7_optimal",
+          "NPFormal.AuditedWidth.route_9_optimal",
+          "NPFormal.AuditedWidth.route_11_optimal",
+          "NPFormal.AuditedWidth.route_13_optimal",
+          "NPFormal.AuditedWidth.route_16_optimal",
+          "NPFormal.AuditedWidth.route_21_optimal",
+          "NPFormal.AuditedWidth.route_26_optimal",
+          "NPFormal.AuditedWidth.route_28_optimal",
+          "NPFormal.AuditedWidth.route_32_optimal",
+          "NPFormal.AuditedWidth.route_37_optimal",
+          "NPFormal.AuditedWidth.route_42_optimal",
+          "NPFormal.AuditedWidth.route_44_optimal",
+          "NPFormal.AuditedWidth.route_46_optimal",
+          "NPFormal.AuditedWidth.route_48_optimal",
+          "NPFormal.AuditedWidth.route_50_optimal",
+          "NPFormal.AuditedWidth.route_52_optimal",
+          "NPFormal.AuditedWidth.route_54_optimal",
+          "NPFormal.AuditedWidth.route_56_optimal",
+          "NPFormal.AuditedWidth.route_58_optimal",
+          "NPFormal.AuditedWidth.route_61_optimal",
+          "NPFormal.AuditedWidth.route_63_optimal",
+          "NPFormal.AuditedWidth.route_69_optimal",
+          "NPFormal.AuditedWidth.route_73_optimal",
+          "NPFormal.AuditedWidth.route_75_optimal",
+          "NPFormal.AuditedWidth.route_77_optimal",
+          "NPFormal.AuditedWidth.route_80_optimal",
+          "NPFormal.AuditedWidth.route_86_optimal"
+        ],
+        "primitive_consumers": [
+          "B08-sat",
+          "C01-sat",
+          "C02",
+          "C03",
+          "K25-ilp-knapsack",
+          "K25-ilp-subset-sum",
+          "K25-maxsat-sat",
+          "K25-maxsat-sat-weighted",
+          "K25-sum-knapsack",
+          "L01-3sat",
+          "L01-sat",
+          "R03",
+          "SC02-hitting-set",
+          "SC02-set-cover",
+          "SM09-set-packing",
+          "V03-clique",
+          "V03-independent-set",
+          "V03-vertex-cover"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "3sat",
+            "target": "binary-ilp"
+          },
+          {
+            "source": "3sat",
+            "target": "circuit-sat"
+          },
+          {
+            "source": "3sat",
+            "target": "maxsat"
+          },
+          {
+            "source": "3sat",
+            "target": "pseudo-boolean-sat"
+          },
+          {
+            "source": "3sat",
+            "target": "sat"
+          },
+          {
+            "source": "3sat",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "pseudo-boolean-sat"
+          },
+          {
+            "source": "clique",
+            "target": "binary-ilp"
+          },
+          {
+            "source": "clique",
+            "target": "pseudo-boolean-sat"
+          },
+          {
+            "source": "hitting-set",
+            "target": "binary-ilp"
+          },
+          {
+            "source": "hitting-set",
+            "target": "pseudo-boolean-sat"
+          },
+          {
+            "source": "independent-set",
+            "target": "binary-ilp"
+          },
+          {
+            "source": "independent-set",
+            "target": "pseudo-boolean-sat"
+          },
+          {
+            "source": "knapsack",
+            "target": "binary-ilp"
+          },
+          {
+            "source": "knapsack",
+            "target": "pseudo-boolean-sat"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "binary-ilp"
+          },
+          {
+            "source": "sat",
+            "target": "binary-ilp"
+          },
+          {
+            "source": "sat",
+            "target": "circuit-sat"
+          },
+          {
+            "source": "sat",
+            "target": "maxsat"
+          },
+          {
+            "source": "sat",
+            "target": "pseudo-boolean-sat"
+          },
+          {
+            "source": "sat",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "set-cover",
+            "target": "binary-ilp"
+          },
+          {
+            "source": "set-cover",
+            "target": "pseudo-boolean-sat"
+          },
+          {
+            "source": "set-packing",
+            "target": "binary-ilp"
+          },
+          {
+            "source": "set-packing",
+            "target": "pseudo-boolean-sat"
+          },
+          {
+            "source": "subset-sum",
+            "target": "binary-ilp"
+          },
+          {
+            "source": "subset-sum",
+            "target": "knapsack"
+          },
+          {
+            "source": "subset-sum",
+            "target": "pseudo-boolean-sat"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "binary-ilp"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "pseudo-boolean-sat"
+          }
+        ],
+        "witness_width_plans": [
+          {
+            "source": "3sat",
+            "target": "binary-ilp",
+            "steps": [
+              "L01-3sat",
+              "+ilp"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_1_optimal"
+          },
+          {
+            "source": "3sat",
+            "target": "circuit-sat",
+            "steps": [
+              "R03",
+              "+cnf",
+              "B08-sat"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_3_optimal"
+          },
+          {
+            "source": "3sat",
+            "target": "maxsat",
+            "steps": [
+              "R03",
+              "+cnf",
+              "K25-maxsat-sat"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_5_optimal"
+          },
+          {
+            "source": "3sat",
+            "target": "pseudo-boolean-sat",
+            "steps": [
+              "R03",
+              "+cnf",
+              "C01-sat"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_7_optimal"
+          },
+          {
+            "source": "3sat",
+            "target": "sat",
+            "steps": [
+              "R03",
+              "+cnf"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_9_optimal"
+          },
+          {
+            "source": "3sat",
+            "target": "weighted-partial-maxsat",
+            "steps": [
+              "R03",
+              "+cnf",
+              "K25-maxsat-sat-weighted"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_11_optimal"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "pseudo-boolean-sat",
+            "steps": [
+              "+ilp",
+              "C03"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_13_optimal"
+          },
+          {
+            "source": "clique",
+            "target": "binary-ilp",
+            "steps": [
+              "V03-clique",
+              "+ilp"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_16_optimal"
+          },
+          {
+            "source": "clique",
+            "target": "pseudo-boolean-sat",
+            "steps": [
+              "V03-clique",
+              "+ilp",
+              "C03"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_21_optimal"
+          },
+          {
+            "source": "hitting-set",
+            "target": "binary-ilp",
+            "steps": [
+              "SC02-hitting-set",
+              "+ilp"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_26_optimal"
+          },
+          {
+            "source": "hitting-set",
+            "target": "pseudo-boolean-sat",
+            "steps": [
+              "SC02-hitting-set",
+              "+ilp",
+              "C03"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_28_optimal"
+          },
+          {
+            "source": "independent-set",
+            "target": "binary-ilp",
+            "steps": [
+              "V03-independent-set",
+              "+ilp"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_32_optimal"
+          },
+          {
+            "source": "independent-set",
+            "target": "pseudo-boolean-sat",
+            "steps": [
+              "V03-independent-set",
+              "+ilp",
+              "C03"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_37_optimal"
+          },
+          {
+            "source": "knapsack",
+            "target": "binary-ilp",
+            "steps": [
+              "K25-ilp-knapsack",
+              "+ilp"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_42_optimal"
+          },
+          {
+            "source": "knapsack",
+            "target": "pseudo-boolean-sat",
+            "steps": [
+              "K25-ilp-knapsack",
+              "+ilp",
+              "C03"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_44_optimal"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "binary-ilp",
+            "steps": [
+              "C02",
+              "+ilp"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_46_optimal"
+          },
+          {
+            "source": "sat",
+            "target": "binary-ilp",
+            "steps": [
+              "L01-sat",
+              "+ilp"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_48_optimal"
+          },
+          {
+            "source": "sat",
+            "target": "circuit-sat",
+            "steps": [
+              "+cnf",
+              "B08-sat"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_50_optimal"
+          },
+          {
+            "source": "sat",
+            "target": "maxsat",
+            "steps": [
+              "+cnf",
+              "K25-maxsat-sat"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_52_optimal"
+          },
+          {
+            "source": "sat",
+            "target": "pseudo-boolean-sat",
+            "steps": [
+              "+cnf",
+              "C01-sat"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_54_optimal"
+          },
+          {
+            "source": "sat",
+            "target": "weighted-partial-maxsat",
+            "steps": [
+              "+cnf",
+              "K25-maxsat-sat-weighted"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_56_optimal"
+          },
+          {
+            "source": "set-cover",
+            "target": "binary-ilp",
+            "steps": [
+              "SC02-set-cover",
+              "+ilp"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_58_optimal"
+          },
+          {
+            "source": "set-cover",
+            "target": "pseudo-boolean-sat",
+            "steps": [
+              "SC02-set-cover",
+              "+ilp",
+              "C03"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_61_optimal"
+          },
+          {
+            "source": "set-packing",
+            "target": "binary-ilp",
+            "steps": [
+              "SM09-set-packing",
+              "+ilp"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_63_optimal"
+          },
+          {
+            "source": "set-packing",
+            "target": "pseudo-boolean-sat",
+            "steps": [
+              "SM09-set-packing",
+              "+ilp",
+              "C03"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_69_optimal"
+          },
+          {
+            "source": "subset-sum",
+            "target": "binary-ilp",
+            "steps": [
+              "K25-ilp-subset-sum",
+              "+ilp"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_73_optimal"
+          },
+          {
+            "source": "subset-sum",
+            "target": "knapsack",
+            "steps": [
+              "+sum",
+              "K25-sum-knapsack"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_75_optimal"
+          },
+          {
+            "source": "subset-sum",
+            "target": "pseudo-boolean-sat",
+            "steps": [
+              "K25-ilp-subset-sum",
+              "+ilp",
+              "C03"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_77_optimal"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "binary-ilp",
+            "steps": [
+              "V03-vertex-cover",
+              "+ilp"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_80_optimal"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "pseudo-boolean-sat",
+            "steps": [
+              "V03-vertex-cover",
+              "+ilp",
+              "C03"
+            ],
+            "extra_bits": 1,
+            "declaration": "NPFormal.AuditedWidth.route_86_optimal"
+          }
+        ],
+        "scope": "Minimum worst-case ordinary target witness bits for n source witness bits. The lower bound admits any target with at least the required count. Every strict integer divisor must be at least two on each positive input. Free-bit plans are comparison witnesses only.",
+        "full_primitive_optimality": false,
+        "full_route_optimality": false
       }
     ],
     "reusable_modules": [
@@ -24987,7 +26419,8 @@
   "problem_count": 50,
   "ordered_cells": 2500,
   "globally_proven_cells": 0,
-  "scoped_route_optimality_cells": 729,
+  "witness_width_optimality_cells": 56,
+  "scoped_route_optimality_cells": 768,
   "interpretation": "Unproved is not a claim of suboptimality or existence under each raw count contract. Normalized variants remain separately named.",
   "cells": [
     {
@@ -25047,7 +26480,30 @@
       "target": "binary-ilp",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "L01-sat"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_47_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "L01-sat",
+            "+ilp"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_48_optimal"
+        }
+      ]
     },
     {
       "source": "sat",
@@ -25173,7 +26629,28 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "maxsat-required-clause-frontier"
+        "maxsat-required-clause-frontier",
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "K25-maxsat-sat"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_51_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "+cnf",
+            "K25-maxsat-sat"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_52_optimal"
+        }
       ]
     },
     {
@@ -25183,7 +26660,28 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "maxsat-required-clause-frontier"
+        "maxsat-required-clause-frontier",
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "K25-maxsat-sat-weighted"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_55_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "+cnf",
+            "K25-maxsat-sat-weighted"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_56_optimal"
+        }
       ]
     },
     {
@@ -25324,14 +26822,60 @@
       "target": "circuit-sat",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "B08-sat"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_49_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "+cnf",
+            "B08-sat"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_50_optimal"
+        }
+      ]
     },
     {
       "source": "sat",
       "target": "pseudo-boolean-sat",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "C01-sat"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_53_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "+cnf",
+            "C01-sat"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_54_optimal"
+        }
+      ]
     },
     {
       "source": "sat",
@@ -25482,7 +27026,30 @@
       "target": "sat",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "R03"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_8_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "R03",
+            "+cnf"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_9_optimal"
+        }
+      ]
     },
     {
       "source": "3sat",
@@ -25530,7 +27097,30 @@
       "target": "binary-ilp",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "L01-3sat"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_0_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "L01-3sat",
+            "+ilp"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_1_optimal"
+        }
+      ]
     },
     {
       "source": "3sat",
@@ -25650,7 +27240,29 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "maxsat-required-clause-frontier"
+        "maxsat-required-clause-frontier",
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "K25-maxsat-3sat"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_4_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "R03",
+            "+cnf",
+            "K25-maxsat-sat"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_5_optimal"
+        }
       ]
     },
     {
@@ -25660,7 +27272,29 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "maxsat-required-clause-frontier"
+        "maxsat-required-clause-frontier",
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "K25-maxsat-3sat-weighted"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_10_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "R03",
+            "+cnf",
+            "K25-maxsat-sat-weighted"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_11_optimal"
+        }
       ]
     },
     {
@@ -25801,14 +27435,62 @@
       "target": "circuit-sat",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "B08-3sat"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_2_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "R03",
+            "+cnf",
+            "B08-sat"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_3_optimal"
+        }
+      ]
     },
     {
       "source": "3sat",
       "target": "pseudo-boolean-sat",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "C01-3sat"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_6_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "R03",
+            "+cnf",
+            "C01-sat"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_7_optimal"
+        }
+      ]
     },
     {
       "source": "3sat",
@@ -27894,7 +29576,30 @@
       "target": "pseudo-boolean-sat",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "C03"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_12_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "+ilp",
+            "C03"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_13_optimal"
+        }
+      ]
     },
     {
       "source": "binary-ilp",
@@ -28118,7 +29823,36 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "ranked-choice-fifteen-ilp"
+        "ranked-choice-fifteen-ilp",
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "V03-vertex-cover"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_78_optimal"
+        },
+        {
+          "contract": "exact",
+          "steps": [
+            "V03U-vertex-cover"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_79_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "V03-vertex-cover",
+            "+ilp"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_80_optimal"
+        }
       ]
     },
     {
@@ -28140,7 +29874,18 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
         "ranked-choice-fifteen-subsets",
-        "ranked-choice-fifteen-subset-edge-frontier"
+        "ranked-choice-fifteen-subset-edge-frontier",
+        "witness-width-exact"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "V01-vertex-cover-independent-set"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_84_optimal"
+        }
       ]
     },
     {
@@ -28151,7 +29896,18 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
         "ranked-choice-fifteen-subsets",
-        "ranked-choice-fifteen-clique-edge-frontier"
+        "ranked-choice-fifteen-clique-edge-frontier",
+        "witness-width-exact"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "V01-vertex-cover-clique"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_81_optimal"
+        }
       ]
     },
     {
@@ -28169,14 +29925,40 @@
       "target": "set-cover",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "witness-width-exact"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "SC03-set-cover"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_87_optimal"
+        }
+      ]
     },
     {
       "source": "vertex-cover",
       "target": "hitting-set",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "witness-width-exact"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "SC03-hitting-set"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_83_optimal"
+        }
+      ]
     },
     {
       "source": "vertex-cover",
@@ -28345,6 +30127,20 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "witness-width-exact"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "V01-vertex-cover-independent-set",
+            "SM02"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_88_optimal"
+        }
       ]
     },
     {
@@ -28438,6 +30234,31 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-pseudo-boolean-sat"
+      ],
+      "lean_scoped_route_components": [
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "V03-vertex-cover",
+            "C03"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_85_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "V03-vertex-cover",
+            "+ilp",
+            "C03"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_86_optimal"
+        }
       ]
     },
     {
@@ -28535,7 +30356,20 @@
       "target": "directed-feedback-vertex-set",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "witness-width-exact"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "GD01"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_82_optimal"
+        }
+      ]
     },
     {
       "source": "vertex-cover",
@@ -28659,7 +30493,36 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "ranked-choice-fifteen-ilp"
+        "ranked-choice-fifteen-ilp",
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "V03-independent-set"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_30_optimal"
+        },
+        {
+          "contract": "exact",
+          "steps": [
+            "V03U-independent-set"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_31_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "V03-independent-set",
+            "+ilp"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_32_optimal"
+        }
       ]
     },
     {
@@ -28670,7 +30533,18 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
         "ranked-choice-fifteen-subsets",
-        "ranked-choice-fifteen-subset-edge-frontier"
+        "ranked-choice-fifteen-subset-edge-frontier",
+        "witness-width-exact"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "V01-independent-set-vertex-cover"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_40_optimal"
+        }
       ]
     },
     {
@@ -28692,7 +30566,18 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
         "ranked-choice-fifteen-subsets",
-        "ranked-choice-fifteen-clique-edge-frontier"
+        "ranked-choice-fifteen-clique-edge-frontier",
+        "witness-width-exact"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "V01-independent-set-clique"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_33_optimal"
+        }
       ]
     },
     {
@@ -28713,6 +30598,20 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "witness-width-exact"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "V01-independent-set-vertex-cover",
+            "SC03-set-cover"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_38_optimal"
+        }
       ]
     },
     {
@@ -28723,6 +30622,20 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "witness-width-exact"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "V01-independent-set-vertex-cover",
+            "SC03-hitting-set"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_35_optimal"
+        }
       ]
     },
     {
@@ -28889,7 +30802,20 @@
       "target": "set-packing",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "witness-width-exact"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "SM02"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_39_optimal"
+        }
+      ]
     },
     {
       "source": "independent-set",
@@ -28982,6 +30908,31 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-pseudo-boolean-sat"
+      ],
+      "lean_scoped_route_components": [
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "V03-independent-set",
+            "C03"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_36_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "V03-independent-set",
+            "+ilp",
+            "C03"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_37_optimal"
+        }
       ]
     },
     {
@@ -29082,6 +31033,20 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "witness-width-exact"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "V01-independent-set-vertex-cover",
+            "GD01"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_34_optimal"
+        }
       ]
     },
     {
@@ -29206,7 +31171,36 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "ranked-choice-fifteen-ilp"
+        "ranked-choice-fifteen-ilp",
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "V03-clique"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_14_optimal"
+        },
+        {
+          "contract": "exact",
+          "steps": [
+            "V03U-clique"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_15_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "V03-clique",
+            "+ilp"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_16_optimal"
+        }
       ]
     },
     {
@@ -29217,7 +31211,18 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
         "ranked-choice-fifteen-subsets",
-        "ranked-choice-fifteen-subset-edge-frontier"
+        "ranked-choice-fifteen-subset-edge-frontier",
+        "witness-width-exact"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "V01-clique-vertex-cover"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_24_optimal"
+        }
       ]
     },
     {
@@ -29228,7 +31233,18 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
         "ranked-choice-fifteen-subsets",
-        "ranked-choice-fifteen-subset-edge-frontier"
+        "ranked-choice-fifteen-subset-edge-frontier",
+        "witness-width-exact"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "V01-clique-independent-set"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_19_optimal"
+        }
       ]
     },
     {
@@ -29260,6 +31276,20 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "witness-width-exact"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "V01-clique-vertex-cover",
+            "SC03-set-cover"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_22_optimal"
+        }
       ]
     },
     {
@@ -29270,6 +31300,20 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "witness-width-exact"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "V01-clique-vertex-cover",
+            "SC03-hitting-set"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_18_optimal"
+        }
       ]
     },
     {
@@ -29439,6 +31483,20 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "witness-width-exact"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "V01-clique-independent-set",
+            "SM02"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_23_optimal"
+        }
       ]
     },
     {
@@ -29532,6 +31590,31 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-pseudo-boolean-sat"
+      ],
+      "lean_scoped_route_components": [
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "V03-clique",
+            "C03"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_20_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "V03-clique",
+            "+ilp",
+            "C03"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_21_optimal"
+        }
       ]
     },
     {
@@ -29632,6 +31715,20 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "witness-width-exact"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "V01-clique-vertex-cover",
+            "GD01"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_17_optimal"
+        }
       ]
     },
     {
@@ -30307,7 +32404,30 @@
       "target": "binary-ilp",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "SC02-set-cover"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_57_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "SC02-set-cover",
+            "+ilp"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_58_optimal"
+        }
+      ]
     },
     {
       "source": "set-cover",
@@ -30361,7 +32481,20 @@
       "target": "hitting-set",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "witness-width-exact"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "SC01-set-cover"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_59_optimal"
+        }
+      ]
     },
     {
       "source": "set-cover",
@@ -30618,6 +32751,31 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-pseudo-boolean-sat"
+      ],
+      "lean_scoped_route_components": [
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "SC02-set-cover",
+            "C03"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_60_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "SC02-set-cover",
+            "+ilp",
+            "C03"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_61_optimal"
+        }
       ]
     },
     {
@@ -30840,7 +32998,30 @@
       "target": "binary-ilp",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "SC02-hitting-set"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_25_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "SC02-hitting-set",
+            "+ilp"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_26_optimal"
+        }
+      ]
     },
     {
       "source": "hitting-set",
@@ -30887,7 +33068,20 @@
       "target": "set-cover",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "witness-width-exact"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "SC01-hitting-set"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_29_optimal"
+        }
+      ]
     },
     {
       "source": "hitting-set",
@@ -31151,6 +33345,31 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-pseudo-boolean-sat"
+      ],
+      "lean_scoped_route_components": [
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "SC02-hitting-set",
+            "C03"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_27_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "SC02-hitting-set",
+            "+ilp",
+            "C03"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_28_optimal"
+        }
       ]
     },
     {
@@ -32436,7 +34655,30 @@
       "target": "binary-ilp",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "K25-ilp-subset-sum"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_72_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "K25-ilp-subset-sum",
+            "+ilp"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_73_optimal"
+        }
+      ]
     },
     {
       "source": "subset-sum",
@@ -32530,7 +34772,30 @@
       "target": "knapsack",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "K25-sum-knapsack"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_74_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "+sum",
+            "K25-sum-knapsack"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_75_optimal"
+        }
+      ]
     },
     {
       "source": "subset-sum",
@@ -32735,6 +35000,31 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-pseudo-boolean-sat"
+      ],
+      "lean_scoped_route_components": [
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "K25-ilp-subset-sum",
+            "C03"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_76_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "K25-ilp-subset-sum",
+            "+ilp",
+            "C03"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_77_optimal"
+        }
       ]
     },
     {
@@ -32957,7 +35247,30 @@
       "target": "binary-ilp",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "K25-ilp-knapsack"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_41_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "K25-ilp-knapsack",
+            "+ilp"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_42_optimal"
+        }
+      ]
     },
     {
       "source": "knapsack",
@@ -33268,6 +35581,31 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-pseudo-boolean-sat"
+      ],
+      "lean_scoped_route_components": [
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "K25-ilp-knapsack",
+            "C03"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_43_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "K25-ilp-knapsack",
+            "+ilp",
+            "C03"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_44_optimal"
+        }
       ]
     },
     {
@@ -38315,7 +40653,28 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "ranked-choice-fifteen-ilp"
+        "ranked-choice-fifteen-ilp",
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "SM09-set-packing"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_62_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "SM09-set-packing",
+            "+ilp"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_63_optimal"
+        }
       ]
     },
     {
@@ -38329,7 +40688,19 @@
       ],
       "lean_scoped_route_components": [
         "ranked-choice-fifteen-subsets",
-        "ranked-choice-fifteen-subset-edge-frontier"
+        "ranked-choice-fifteen-subset-edge-frontier",
+        "witness-width-exact"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "SM01",
+            "V01-independent-set-vertex-cover"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_71_optimal"
+        }
       ]
     },
     {
@@ -38340,7 +40711,18 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
         "ranked-choice-fifteen-subsets",
-        "ranked-choice-fifteen-subset-edge-frontier"
+        "ranked-choice-fifteen-subset-edge-frontier",
+        "witness-width-exact"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "SM01"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_67_optimal"
+        }
       ]
     },
     {
@@ -38354,7 +40736,19 @@
       ],
       "lean_scoped_route_components": [
         "ranked-choice-fifteen-subsets",
-        "ranked-choice-fifteen-clique-edge-frontier"
+        "ranked-choice-fifteen-clique-edge-frontier",
+        "witness-width-exact"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "SM01",
+            "V01-independent-set-clique"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_64_optimal"
+        }
       ]
     },
     {
@@ -38375,6 +40769,21 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "witness-width-exact"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "SM01",
+            "V01-independent-set-vertex-cover",
+            "SC03-set-cover"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_70_optimal"
+        }
       ]
     },
     {
@@ -38385,6 +40794,21 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "witness-width-exact"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "SM01",
+            "V01-independent-set-vertex-cover",
+            "SC03-hitting-set"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_66_optimal"
+        }
       ]
     },
     {
@@ -38644,6 +41068,31 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-pseudo-boolean-sat"
+      ],
+      "lean_scoped_route_components": [
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "SM09-set-packing",
+            "C03"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_68_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "SM09-set-packing",
+            "+ilp",
+            "C03"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_69_optimal"
+        }
       ]
     },
     {
@@ -38744,6 +41193,21 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-directed-feedback-vertex-set"
+      ],
+      "lean_scoped_route_components": [
+        "witness-width-exact"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "SM01",
+            "V01-independent-set-vertex-cover",
+            "GD01"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_65_optimal"
+        }
       ]
     },
     {
@@ -43117,7 +45581,30 @@
       "target": "binary-ilp",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "witness-width-exact",
+        "witness-width-strict_division"
+      ],
+      "unrestricted_witness_width": [
+        {
+          "contract": "exact",
+          "steps": [
+            "C02"
+          ],
+          "worst_case_bits": "n",
+          "theorem": "NPFormal.AuditedWidth.route_45_optimal"
+        },
+        {
+          "contract": "strict_division",
+          "steps": [
+            "C02",
+            "+ilp"
+          ],
+          "worst_case_bits": "n+1",
+          "theorem": "NPFormal.AuditedWidth.route_46_optimal"
+        }
+      ]
     },
     {
       "source": "pseudo-boolean-sat",
@@ -51700,7 +54187,9 @@
       "global_optimality": "not_proven",
       "local_component_certificates": [],
       "lean_scoped_components": [
-        "typed-width-three-endpoints"
+        "typed-width-three-endpoints",
+        "witness-width-exact",
+        "witness-width-strict_division"
       ],
       "component_scope": null
     },
@@ -52173,7 +54662,8 @@
       "global_optimality": "not_proven",
       "local_component_certificates": [],
       "lean_scoped_components": [
-        "bounded-set-incidence-reductions"
+        "bounded-set-incidence-reductions",
+        "witness-width-exact"
       ],
       "component_scope": null
     },
@@ -52187,7 +54677,9 @@
       "lean_scoped_components": [
         "bounded-set-incidence-reductions",
         "bounded-set-fixed-budget-ilp-minimum",
-        "bounded-set-guarded-ilp"
+        "bounded-set-guarded-ilp",
+        "witness-width-exact",
+        "witness-width-strict_division"
       ],
       "component_scope": null
     },
@@ -52199,7 +54691,8 @@
       "global_optimality": "not_proven",
       "local_component_certificates": [],
       "lean_scoped_components": [
-        "bounded-set-incidence-reductions"
+        "bounded-set-incidence-reductions",
+        "witness-width-exact"
       ],
       "component_scope": null
     },
@@ -52211,7 +54704,8 @@
       "global_optimality": "not_proven",
       "local_component_certificates": [],
       "lean_scoped_components": [
-        "bounded-set-incidence-reductions"
+        "bounded-set-incidence-reductions",
+        "witness-width-exact"
       ],
       "component_scope": null
     },
@@ -52226,7 +54720,9 @@
         "bounded-set-incidence-reductions",
         "bounded-set-fixed-budget-ilp-minimum",
         "bounded-set-guarded-ilp",
-        "sparse-hitting-set-dense-count-capacity"
+        "sparse-hitting-set-dense-count-capacity",
+        "witness-width-exact",
+        "witness-width-strict_division"
       ],
       "component_scope": null
     },
@@ -52238,7 +54734,8 @@
       "global_optimality": "not_proven",
       "local_component_certificates": [],
       "lean_scoped_components": [
-        "bounded-set-incidence-reductions"
+        "bounded-set-incidence-reductions",
+        "witness-width-exact"
       ],
       "component_scope": null
     },
@@ -52482,7 +54979,9 @@
       "local_component_certificates": [],
       "lean_scoped_components": [
         "sat-circuit-witnesses",
-        "sat-circuit-inversion-minimum"
+        "sat-circuit-inversion-minimum",
+        "witness-width-exact",
+        "witness-width-strict_division"
       ],
       "component_scope": null
     },
@@ -52547,7 +55046,8 @@
       "local_component_certificates": [],
       "lean_scoped_components": [
         "sat-circuit-witnesses",
-        "sat-circuit-inversion-minimum"
+        "sat-circuit-inversion-minimum",
+        "witness-width-exact"
       ],
       "component_scope": null
     },
@@ -52673,7 +55173,9 @@
       "global_optimality": "not_proven",
       "local_component_certificates": [],
       "lean_scoped_components": [
-        "pseudo-boolean-registered-exact-routes"
+        "pseudo-boolean-registered-exact-routes",
+        "witness-width-exact",
+        "witness-width-strict_division"
       ],
       "component_scope": null
     },
@@ -52712,7 +55214,8 @@
       "global_optimality": "not_proven",
       "local_component_certificates": [],
       "lean_scoped_components": [
-        "pseudo-boolean-registered-exact-routes"
+        "pseudo-boolean-registered-exact-routes",
+        "witness-width-exact"
       ],
       "component_scope": null
     },
@@ -52752,7 +55255,9 @@
       "local_component_certificates": [],
       "lean_scoped_components": [
         "pseudo-boolean-registered-exact-routes",
-        "exactly-one-dense-ilp-fixed-coordinates"
+        "exactly-one-dense-ilp-fixed-coordinates",
+        "witness-width-exact",
+        "witness-width-strict_division"
       ],
       "component_scope": null
     },
@@ -52764,7 +55269,9 @@
       "global_optimality": "not_proven",
       "local_component_certificates": [],
       "lean_scoped_components": [
-        "pseudo-boolean-registered-exact-routes"
+        "pseudo-boolean-registered-exact-routes",
+        "witness-width-exact",
+        "witness-width-strict_division"
       ],
       "component_scope": null
     },
@@ -53495,7 +56002,8 @@
       "global_optimality": "not_proven",
       "local_component_certificates": [],
       "lean_scoped_components": [
-        "indexed-packing-to-independent"
+        "indexed-packing-to-independent",
+        "witness-width-exact"
       ],
       "component_scope": null
     },
@@ -53507,7 +56015,8 @@
       "global_optimality": "not_proven",
       "local_component_certificates": [],
       "lean_scoped_components": [
-        "independent-to-indexed-packing"
+        "independent-to-indexed-packing",
+        "witness-width-exact"
       ],
       "component_scope": null
     },
@@ -53666,7 +56175,9 @@
       "local_component_certificates": [],
       "lean_scoped_components": [
         "matching-incidence-ilp-exact",
-        "matching-ilp-full-cube-and-rejection-minima"
+        "matching-ilp-full-cube-and-rejection-minima",
+        "witness-width-exact",
+        "witness-width-strict_division"
       ],
       "component_scope": null
     },
@@ -53742,7 +56253,8 @@
       "global_optimality": "not_proven",
       "local_component_certificates": [],
       "lean_scoped_components": [
-        "cover-to-directed-deletion"
+        "cover-to-directed-deletion",
+        "witness-width-exact"
       ],
       "component_scope": null
     },
@@ -55072,7 +57584,9 @@
       "local_component_certificates": [],
       "lean_scoped_components": [
         "sat-ilp-registered-exact-routes",
-        "sat-ilp-fixed-row-fields"
+        "sat-ilp-fixed-row-fields",
+        "witness-width-exact",
+        "witness-width-strict_division"
       ],
       "component_scope": null
     },
@@ -55085,7 +57599,9 @@
       "local_component_certificates": [],
       "lean_scoped_components": [
         "sat-ilp-registered-exact-routes",
-        "sat-ilp-fixed-row-fields"
+        "sat-ilp-fixed-row-fields",
+        "witness-width-exact",
+        "witness-width-strict_division"
       ],
       "component_scope": null
     },
@@ -55162,7 +57678,8 @@
         "simple-graph-complement-counts",
         "graph-subset-duality-semantics",
         "graph-subset-retained-format-coordinates",
-        "graph-subset-fixed-codec-optimum"
+        "graph-subset-fixed-codec-optimum",
+        "witness-width-exact"
       ],
       "component_scope": null
     },
@@ -55178,7 +57695,8 @@
         "simple-graph-complement-counts",
         "graph-subset-duality-semantics",
         "graph-subset-retained-format-coordinates",
-        "graph-subset-fixed-codec-optimum"
+        "graph-subset-fixed-codec-optimum",
+        "witness-width-exact"
       ],
       "component_scope": null
     },
@@ -55226,7 +57744,9 @@
         "subset-polarity-graph-optima",
         "cardinality-polarity-complete-frontier",
         "subset-polarity-production-selector",
-        "checked-polynomial-subset-mask-selector"
+        "checked-polynomial-subset-mask-selector",
+        "witness-width-exact",
+        "witness-width-strict_division"
       ],
       "component_scope": null
     },
@@ -55248,7 +57768,8 @@
         "subset-polarity-graph-optima",
         "cardinality-polarity-complete-frontier",
         "subset-polarity-production-selector",
-        "checked-polynomial-subset-mask-selector"
+        "checked-polynomial-subset-mask-selector",
+        "witness-width-exact"
       ],
       "component_scope": null
     },
@@ -55264,7 +57785,8 @@
         "simple-graph-complement-counts",
         "graph-subset-duality-semantics",
         "graph-subset-retained-format-coordinates",
-        "graph-subset-fixed-codec-optimum"
+        "graph-subset-fixed-codec-optimum",
+        "witness-width-exact"
       ],
       "component_scope": null
     },
@@ -55280,7 +57802,8 @@
         "simple-graph-complement-counts",
         "graph-subset-duality-semantics",
         "graph-subset-retained-format-coordinates",
-        "graph-subset-fixed-codec-optimum"
+        "graph-subset-fixed-codec-optimum",
+        "witness-width-exact"
       ],
       "component_scope": null
     },
@@ -55329,7 +57852,9 @@
         "cardinality-polarity-complete-frontier",
         "subset-polarity-production-selector",
         "checked-polynomial-subset-mask-selector",
-        "isolated-or-ilp-dense-format-coordinates"
+        "isolated-or-ilp-dense-format-coordinates",
+        "witness-width-exact",
+        "witness-width-strict_division"
       ],
       "component_scope": null
     },
@@ -55351,7 +57876,8 @@
         "subset-polarity-graph-optima",
         "cardinality-polarity-complete-frontier",
         "subset-polarity-production-selector",
-        "checked-polynomial-subset-mask-selector"
+        "checked-polynomial-subset-mask-selector",
+        "witness-width-exact"
       ],
       "component_scope": null
     },
@@ -55367,7 +57893,8 @@
         "simple-graph-complement-counts",
         "graph-subset-duality-semantics",
         "graph-subset-retained-format-coordinates",
-        "graph-subset-fixed-codec-optimum"
+        "graph-subset-fixed-codec-optimum",
+        "witness-width-exact"
       ],
       "component_scope": null
     },
@@ -55383,7 +57910,8 @@
         "simple-graph-complement-counts",
         "graph-subset-duality-semantics",
         "graph-subset-retained-format-coordinates",
-        "graph-subset-fixed-codec-optimum"
+        "graph-subset-fixed-codec-optimum",
+        "witness-width-exact"
       ],
       "component_scope": null
     },
@@ -55431,7 +57959,9 @@
         "subset-polarity-graph-optima",
         "cardinality-polarity-complete-frontier",
         "subset-polarity-production-selector",
-        "checked-polynomial-subset-mask-selector"
+        "checked-polynomial-subset-mask-selector",
+        "witness-width-exact",
+        "witness-width-strict_division"
       ],
       "component_scope": null
     },
@@ -55453,7 +57983,8 @@
         "subset-polarity-graph-optima",
         "cardinality-polarity-complete-frontier",
         "subset-polarity-production-selector",
-        "checked-polynomial-subset-mask-selector"
+        "checked-polynomial-subset-mask-selector",
+        "witness-width-exact"
       ],
       "component_scope": null
     },
@@ -55884,7 +58415,9 @@
       "local_component_certificates": [],
       "lean_scoped_components": [
         "maxsat-registered-exact-routes",
-        "maxsat-fixed-clause-tape"
+        "maxsat-fixed-clause-tape",
+        "witness-width-exact",
+        "witness-width-strict_division"
       ],
       "component_scope": null
     },
@@ -55897,7 +58430,9 @@
       "local_component_certificates": [],
       "lean_scoped_components": [
         "maxsat-registered-exact-routes",
-        "maxsat-fixed-clause-tape"
+        "maxsat-fixed-clause-tape",
+        "witness-width-exact",
+        "witness-width-strict_division"
       ],
       "component_scope": null
     },
@@ -56002,7 +58537,8 @@
       "local_component_certificates": [],
       "lean_scoped_components": [
         "maxsat-registered-exact-routes",
-        "maxsat-fixed-clause-tape"
+        "maxsat-fixed-clause-tape",
+        "witness-width-exact"
       ],
       "component_scope": null
     },
@@ -56015,7 +58551,8 @@
       "local_component_certificates": [],
       "lean_scoped_components": [
         "maxsat-registered-exact-routes",
-        "maxsat-fixed-clause-tape"
+        "maxsat-fixed-clause-tape",
+        "witness-width-exact"
       ],
       "component_scope": null
     },
@@ -56083,7 +58620,9 @@
       "lean_scoped_components": [
         "numeric-linear-pair-ordinary-witnesses",
         "numeric-linear-pair-complete-fields",
-        "exactly-one-dense-ilp-fixed-coordinates"
+        "exactly-one-dense-ilp-fixed-coordinates",
+        "witness-width-exact",
+        "witness-width-strict_division"
       ],
       "component_scope": null
     },
@@ -56096,7 +58635,9 @@
       "local_component_certificates": [],
       "lean_scoped_components": [
         "numeric-linear-pair-ordinary-witnesses",
-        "numeric-linear-pair-complete-fields"
+        "numeric-linear-pair-complete-fields",
+        "witness-width-exact",
+        "witness-width-strict_division"
       ],
       "component_scope": null
     },
@@ -56108,7 +58649,9 @@
       "global_optimality": "not_proven",
       "local_component_certificates": [],
       "lean_scoped_components": [
-        "numeric-linear-pair-ordinary-witnesses"
+        "numeric-linear-pair-ordinary-witnesses",
+        "witness-width-exact",
+        "witness-width-strict_division"
       ],
       "component_scope": null
     },
