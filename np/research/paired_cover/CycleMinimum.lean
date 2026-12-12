@@ -22,6 +22,24 @@ theorem narrow {n : Nat} (xs : Tape n) : width xs ≤ 2 ↔ ∀ r∈xs,r.length�
     simp only [List.forall_mem_cons,←ih]
     omega
 
+theorem binary_upper (p : CNF) (binary : ∀ r∈p.clauses,r.length≤2) :
+    (supports p).length ≤ p.clauses.length+p.n ∧
+    ClauseFrontier.occurrences (supports p) ≤ 2*(p.clauses.length+p.n) ∧ width (supports p)≤2 := by
+  have short := raw_dominance p
+  have high := (raw_bound p).count
+  simp only [raw,List.length_append,List.length_map,List.length_finRange] at high
+  have cnt := short.count
+  have num : (supports p).length ≤ p.clauses.length+p.n := by omega
+  have wid := Nat.le_trans short.widest ((narrow _).mpr binary)
+  have each (r : Row p.n) (h : r∈supports p) : r.length ≤ 2 := by
+    rcases List.mem_append.mp ((reduce_spec (raw p)).1 h) with old | guard
+    · exact (narrow _).mp wid r old
+    obtain ⟨i,_,rfl⟩ := List.mem_map.mp guard
+    exact Nat.le_refl _
+  have massLe : ClauseFrontier.occurrences (supports p)≤2*(supports p).length :=
+    mass_le_const _ List.length _ each
+  exact ⟨num,Nat.le_trans massLe (Nat.mul_le_mul_left 2 num),(narrow _).mpr each⟩
+
 /-- Applies to any flexible CNF with an isolated model that meets the
 binary row budget. Even competitors using wider tests must pay these costs. -/
 theorem isolated_optimum (p : CNF) (a : Fin p.n → Bool) (sat : p.Satisfied a)
@@ -33,21 +51,8 @@ theorem isolated_optimum (p : CNF) (a : Fin p.n → Bool) (sat : p.Satisfied a)
       2*p.n ≤ ys.length ∧ 4*p.n ≤ ClauseFrontier.occurrences ys ∧ 2≤width ys := by
   have bound := isolated_bound p a sat iso flex
   have low := bound _ (fun _ => Iff.rfl)
-  have short := raw_dominance p
-  have high := (raw_bound p).count
-  simp only [raw,List.length_append,List.length_map,List.length_finRange] at high
-  have cnt := short.count
-  have num : (supports p).length=2*p.n := by have := low.1; omega
-  have wid := Nat.le_trans short.widest ((narrow _).mpr binary)
-  have each (r : Row p.n) (h : r∈supports p) : r.length ≤ 2 := by
-    rcases List.mem_append.mp ((reduce_spec (raw p)).1 h) with old | guard
-    · exact (narrow _).mp wid r old
-    obtain ⟨i,_,rfl⟩ := List.mem_map.mp guard
-    exact Nat.le_refl _
-  have massLe : ClauseFrontier.occurrences (supports p)≤2*(supports p).length :=
-    mass_le_const _ List.length _ each
-  refine ⟨num,by have := low.2.1; omega,
-    Nat.le_antisymm ((narrow _).mpr each) (low.2.2 pos),?_⟩
+  obtain ⟨num,cost,wid⟩ := binary_upper p binary
+  refine ⟨by have := low.1; omega,by have := low.2.1; omega,Nat.le_antisymm wid (low.2.2 pos),?_⟩
   intro ys same
   obtain ⟨count,cost,widest⟩ := bound ys same
   exact ⟨count,cost,widest pos⟩

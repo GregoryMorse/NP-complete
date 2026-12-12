@@ -48,4 +48,34 @@ def run (p : CNF) : IO Unit := do
   IO.println (Json.arr #[setJson (a.map p),setJson (b.map p),setJson (c.map p),setJson (d.map p),
     graphJson (e.map p),graphJson (f.map p),graphJson (x.map p),Json.arr pairs]).compress
 
+def optimized (p : CNF) (out : Small.Compiled p) : IO Unit := do
+  let a := instanceOf out.tests
+  let strict := Small.strict out
+  let b := instanceOf strict.tests
+  let mut pairs : Array Json := #[]
+  for i in [:2^p.n] do
+    let w := fun j : Fin p.n => Nat.testBit i j.val
+    if yes : p.clauses.all (MaxSatBridge.hit w)=true then
+      let v : Solutions satProblem p := ⟨w,(MaxSatBridge.all_hits p w).mpr (List.all_eq_true.mp yes)⟩
+      let r := (Small.witnessed out).encode v
+      let s := (Small.dual out).encode v
+      for t in List.finRange 2 do
+        let u := (Small.counted out).decode (v,t)
+        let z := (Small.countedDual out).decode (v,t)
+        let f := (Small.counted out).encode u
+        let g := (Small.countedDual out).encode z
+        pairs := pairs.push (Json.arr #[bits w,toJson t.val,bits r.val,bits s.val,bits u.val,bits z.val,
+          bits ((Small.witnessed out).decode r).val,bits ((Small.dual out).decode s).val,
+          bits f.1.val,toJson f.2.val,bits g.1.val,toJson g.2.val])
+  IO.println (Json.arr #[setJson a,setJson (transpose a),setJson b,setJson (transpose b),
+    Json.arr pairs]).compress
+
+def part (p q : CNF) (both : Bool) : IO Unit := do
+  if hp : p.n≤3 then
+    if hq : q.n≤3 then
+      if both then
+        optimized _ (Small.compile (.both (.small p hp) (.small q hq)))
+      else
+        optimized _ (Small.compile (.small p hp))
+
 end NPFormal.PairedProbes

@@ -33,9 +33,9 @@ Its exact and factor-two coverage alternatives replace the registered
 graph detour after the same bijective CNF prefix. The domination alternatives
 use a triangle for decision, a diamond for exact counting, and a single
 detached edge for strict division. Their minima fix the block and clause
-interfaces. The coverage minima fix the selection coordinates, with a
-separate repair hypothesis when only selections within budget must agree.
-The [receipt](results/paired-cover-lean.json) tracks 66 checked declarations
+interfaces. The coverage minima fix the selection coordinates. The
+budgeted proofs use repairs, separation, isolated assignments or products.
+The [receipt](results/paired-cover-lean.json) tracks 139 checked declarations
 and 792 complete boundary inventories across the 132 paths. The original
 registry remains unchanged.
 
@@ -44,6 +44,17 @@ proves that the repair criterion is sufficient and incomplete. Pairwise
 separation and an isolated-assignment argument extend the scope of the
 same cells. A directed cycle of implications attains both 2n obligations
 and 4n incidences for every n ≥ 2 within the paired representation.
+
+The [independent component compiler](research/paired_cover/README.md#independent-components)
+strengthens the 83 existing coverage pairs. Under a fixed bijective prefix
+it minimizes tests, incidences and largest test on the paired slots for
+arbitrarily many independent small, unate or implication-cycle components.
+All 278 truth tables through three variables have kernel-checked optima.
+The product theorem permits arbitrarily mixed competing tests and a
+single summed budget. A free tag adds exactly one test and two incidences
+to the minima on live inputs. The checker compared 2,332 additional full
+inventories. Automatic Python component extraction has finite replay
+evidence. The number of distinct pairs remains 900.
 
 A reusable family description needs its boundary relation/decoder, finite or symbolic witness domain, three count contracts, parameter vector, allowed constraint signature, closure under substitution, layout/gluing assumptions, and component cost objectives. Proof evidence must state which of these hypotheses it discharges. Primitive and route records consume shared components; they must not copy or silently widen their scopes.
 

@@ -19,7 +19,7 @@ from np.research.mixed_radix.verify_lean import lean_instance
 from np.routing import build_path, route_registry
 from np.set_cover import models as set_models
 from np.testing.fixtures import boundary_examples
-from . import census, routes, triangle
+from . import census, local_tables, routes, triangle
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -28,7 +28,7 @@ RECEIPT = 'results/paired-cover-lean.json'
 INPUTS = (
     'research/paired_cover/verify.py', 'research/paired_cover/routes.py',
     'research/paired_cover/triangle.py', 'research/paired_cover/Probes.lean.in',
-    'research/paired_cover/census.py',
+    'research/paired_cover/census.py', 'research/paired_cover/local_tables.py',
     'research/lean_route_build.py', 'research/mixed_radix/verify_lean.py',
     'research/graph_deletion/lean_replay.py', 'research/graph_deletion/verify_fan.py',
     'research/maxsat/clause_frontier.py', 'formal/check_sat_subset_sum.py',
@@ -44,7 +44,17 @@ DECLARATIONS = tuple('NPFormal.' + space + '.' + name for space, group in (
                     'semantic_optimum clause_failure pair_failure unate physical_width physical_cost '
                     'profile budget_minimum tag tagged factor_two strict_profile '
                     'packing_bound binary_floor binary_costs hole_strict put_cost selected_iff '
-                    'cannot_replace isolated_bound raw_bound narrow isolated_optimum'),
+                    'cannot_replace isolated_bound raw_bound narrow binary_upper isolated_optimum repair_minimum'),
+    ('PairedCover.Blocks', 'join_left join_right glued weight partition combined tight upper combined_tight '
+                           'price Within.smaller Within.step slices lower separate no_mixing optimal_product '
+                           'cycle_optimal cycle_product encoded formula_spec product transfer sat_lower'),
+    ('PairedCover.FreePair', 'unit_price unit_optimal emitted product attach_price attach_spec project '
+                             'cycle_minimum emitted_cycle impossible'),
+    ('PairedCover.Small', 'enumerated count truth faithful realizes failure repaired isolated certified '
+                          'subsystems rejected finish formula_live append append_price witnessed dual '
+                          'strict counted countedDual physical permute_price permute_weight permute_accepts '
+                          'permute_optimal move cycle monotone valid0 valid1 valid2 valid3 all_tables '
+                          'complete leaf compile minimum'),
     ('PairedCover.Example', 'emitted separated optimum unrepaired'),
     ('PairedCover.Cycle', 'different constants flexible isolated minimum'),
     ('ClauseFrontier', 'agree reduce_spec local_minimum semantic_minimum unate_critical'),
@@ -56,7 +66,7 @@ DECLARATIONS = tuple('NPFormal.' + space + '.' + name for space, group in (
 
 
 def generate():
-    return triangle.generate() + '\n' + (HERE/'Probes.lean.in').read_text(encoding='utf-8')
+    return triangle.generate() + local_tables.generate() + (HERE/'Probes.lean.in').read_text(encoding='utf-8')
 
 
 def program_digest():
@@ -219,6 +229,70 @@ def check_lean(replay):
     return dict(stats)
 
 
+def table_formula(n, bits, offset=0):
+    """Forbid exactly the zero entries. The truth vector fixes the assignment order."""
+    return tuple(tuple(-(j+offset+1) if b else j+offset+1 for j, b in enumerate(a))
+                 for a, truth in zip(local_tables.valuations(n), bits, strict=True) if not truth)
+
+
+def component_samples():
+    for n in range(4):
+        for truth in local_tables.valuations(1 << n):
+            yield n, truth, 0, (True,), False
+    # Products exercise two nonempty factors, one empty factor and both empty.
+    for left, right in product(local_tables.valuations(4), repeat=2):
+        yield 2, left, 2, right, True
+    for i in (0, 1, 24, 25, 129, 254, 255):
+        for j in (0, 1, 24, 25, 129, 254, 255):
+            yield 3, bits(i, 8), 3, bits(j, 8), True
+
+
+def check_components(replay):
+    samples = list(component_samples())
+    stats = Counter()
+    for start in range(0, len(samples), 36):
+        group = samples[start:start+36]
+        values = ','.join(f'({lean_instance(n, table_formula(n, a))},{lean_instance(m, table_formula(m, b))})'
+                          for n, a, m, b, both in group)
+        header = f'import {MODULE}\nopen NPFormal\ndef ts : Array (CNF × CNF) := #[{values}]'
+        calls = [f"  PairedProbes.part (ts[{j}]'(by decide)).1 (ts[{j}]'(by decide)).2 {str(both).lower()}"
+                 for j, (*_, both) in enumerate(group)]
+        for (n, a, m, b, both), observed in zip(group, replay(header, calls, len(calls)), strict=True):
+            p = CNF(n+m, table_formula(n, a) + table_formula(m, b, n))
+            stats['products' if both else 'tables'] += 1
+            if not both:
+                local = local_tables.library(n)[a]
+                proof, _ = local_tables.certificate(n, a, local)
+                stats[proof] += 1
+            results = [routes.build(p, dst, contract=mode, componentwise=True)
+                       for mode in ('exact', 'strict_division') for dst in (routes.COVER, routes.HITTING)]
+            original = [w for i in range(1 << p.nvars) if p.accepts(w := bits(i, p.nvars))]
+            assert len(original) == sum(a)*sum(b)
+            c, _, d, _ = results
+            old = routes.build(p).target
+            before, after = old.size, c.target.size
+            assert after.sets == before.sets
+            assert after.incidences <= before.incidences and after.universe <= before.universe
+            stats['improved_products' if both else 'improved_tables'] += after != before
+            assert d.target.universe == after.universe+bool(original)
+            assert d.target.size.incidences == after.incidences+2*bool(original)
+            expected = []
+            for r in results:
+                inventory(r, original, stats)
+                q = r.target
+                expected.append([q.universe, len(q.sets), q.threshold, q.sets])
+            pairs = []
+            for w, t in product(original, range(2)):
+                exact = [r.encode(w) for r in results[:2]]
+                strict = [encode_with_tag(r, w, t) for r in results[2:]]
+                back = [r.decode(y) for r, y in zip(results[:2], exact)]
+                tags = [v for r, y in zip(results[2:], strict) for v in decode_with_tag(r, y)]
+                pairs.append([w, t, *exact, *strict, *back, *tags])
+            stats['lean_tag_pairs'] += len(pairs)
+            assert json.dumps(observed) == json.dumps([*expected, pairs]), (n, a, m, b)
+    return dict(stats)
+
+
 def main():
     if not __debug__:
         raise RuntimeError('Assertions required for exhaustive verification')
@@ -228,22 +302,25 @@ def main():
     assert roster and len(roster) == len({r['id'] for r in roster})
     small = matrix_census()
     larger = census.census()
-    with checked_build(ROOT, modules=('DominationCosts', 'PackingExample', 'CycleMinimum'),
+    with checked_build(ROOT, modules=('DominationCosts', 'PackingExample', 'RelabelBlocks'),
                        inputs=INPUTS, receipts=(),
                        local_roots=(HERE, *(ROOT/'research'/d for d in roots)),
                        namespace=MODULE, generated=generate(),
                        declarations=DECLARATIONS) as (replay, metadata):
+        components = check_components(replay)
         stats = check_lean(replay)
         prefixes = check_prefixes(roster)
     report = dict(successful=True, scope='Paired choice slots at a fixed budget and private domination blocks. '
                   'The general matrix comparison fixes the pre-budget predicate. Budget-only bounds use '
-                  'repairs, separation certificates or the isolated-model hypotheses. '
+                  'repairs, separation certificates, isolation or product decomposition. '
+                  'The opt-in component compiler checks all truth tables through three variables. '
+                  'The product proof covers arbitrary mixing on the same labels at the summed budget. '
                   'CNF prefixes are fixed, executable correspondence is finite.',
                   generated_sha256=program_digest(), replay=stats, matrix_census=small, three_variables=larger,
-                  registered_consumers=roster, prefixes=prefixes, memory=memory,
+                  registered_consumers=roster, prefixes=prefixes, components=components, memory=memory,
                   peak_job_commit_bytes=peak_memory(), **metadata)
     (ROOT/RECEIPT).write_text(json.dumps(report, indent=2, sort_keys=True)+'\n', encoding='utf-8')
-    print(stats, prefixes, small, larger, flush=True)
+    print(stats, prefixes, small, larger, components, flush=True)
 
 
 if __name__ == '__main__':

@@ -12,6 +12,7 @@ from np.research.maxsat.clause_frontier import minimal_rows
 from np.routing import certified_primitive
 from np.set_cover import BoundedSetSystem, SetSize
 from np.transforms.domination import sat_to_dominating
+from .local_tables import component_tests
 
 COVER = 'set-cover'
 HITTING = 'hitting-set'
@@ -27,8 +28,7 @@ def supports(n, rows):
     return rows + tuple((-i, i) for i in range(1, n + 1) if i not in forced)
 
 
-def paired(n, rows, endpoint):
-    tests = supports(n, rows)
+def paired(n, tests, endpoint):
     # First the false choices, then the true choices.
     columns = tuple(tuple(abs(x)-1 + n*(x > 0) for x in r) for r in tests)
     u, t = len(tests), 2*n
@@ -78,7 +78,7 @@ def graph(p, rows, strict, decision):
     return target, size, forward
 
 
-def build(p, endpoint=COVER, *, source_id='sat', contract='exact'):
+def build(p, endpoint=COVER, *, source_id='sat', contract='exact', componentwise=False):
     if not isinstance(p, CNF) or source_id not in ('sat', '3sat') or (source_id == '3sat' and not p.is_3cnf):
         raise ValueError('expected a well-typed SAT or 3SAT prefix')
     if endpoint not in TARGETS or contract not in ('decision', 'exact', 'strict_division'):
@@ -88,9 +88,12 @@ def build(p, endpoint=COVER, *, source_id='sat', contract='exact'):
     rows = minimal_rows(p)
     n = p.nvars + strict
     if endpoint == DOM:
+        if componentwise:
+            raise ValueError('component optimization is for coverage endpoints')
         target, size, forward = graph(p, rows, strict, decision)
     else:
-        target, size, forward = paired(n, rows, endpoint)
+        tests = component_tests(p.nvars, rows, strict) if componentwise else supports(n, rows)
+        target, size, forward = paired(n, tests, endpoint)
     if size != target.size:
         raise AssertionError('destination dimensions disagree with closed form')
 
@@ -109,16 +112,18 @@ def build(p, endpoint=COVER, *, source_id='sat', contract='exact'):
             w = tuple(y[n:n+p.nvars])
         return w, int(y[-1]) if strict else 0
 
-    return Reduction(f'paired-{source_id}-{endpoint}-{contract}', source_id, endpoint, p, target,
+    family = 'paired-components' if componentwise else 'paired'
+    return Reduction(f'{family}-{source_id}-{endpoint}-{contract}', source_id, endpoint, p, target,
                      'decision_only' if decision else 'constant_factor' if strict else 'bijective', size,
                      lambda y: decode(y)[0], lambda w: encode(w, 0), {} if decision else dict(count_factor=1 + strict),
                      encode if strict else None, decode if strict else None)
 
 
-def through_prefix(prefix, endpoint, *, contract='exact'):
+def through_prefix(prefix, endpoint, *, contract='exact', componentwise=False):
     if prefix.counting != 'bijective' or prefix.encode is None:
         raise ValueError('the prefix must be bijective')
-    suffix = build(prefix.target, endpoint, source_id=prefix.target_id, contract=contract)
+    suffix = build(prefix.target, endpoint, source_id=prefix.target_id, contract=contract,
+                   componentwise=componentwise)
 
     def decode(y):
         w, d = suffix.decode_tagged(y)

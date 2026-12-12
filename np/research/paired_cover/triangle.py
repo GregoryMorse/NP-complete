@@ -40,7 +40,7 @@ def generate():
 
 HEADER = """import DominationCosts
 import PackingExample
-import CycleMinimum
+import RelabelBlocks
 import Lean.Data.Json
 set_option autoImplicit false
 set_option warningAsError true

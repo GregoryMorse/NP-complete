@@ -2548,3 +2548,55 @@ rejections prove the three optima anyway. The independent census finds
 antichains. This resolves the apparent coincidence at two variables.
 
 [Proof and census details](research/paired_cover/README.md#beyond-single-slot-repairs) · [Isolated assignment](research/paired_cover/IsolatedAssignment.lean) · [Implication cycle](research/paired_cover/CycleMinimum.lean) · [Packing counterexample](research/paired_cover/PackingExample.lean).
+
+## RR102. Separation and a quantitative penalty for mixed coverage tests
+
+**Status.** Lean checks the decomposition, its converse and the penalty.
+The scope is labelled paired choices with a single summed budget.
+Priority in the literature remains unassessed.
+
+Let two independent nonempty predicates each exhaust their local
+selection budget on every success. Any equivalent coverage matrix on
+their combined slots can be split into equivalent local matrices.
+Choose one solution per side. In each projection discard every test
+already hit by the other solution, then remove all slots of the other
+side. No test can survive in both projections, since the two solutions
+together pass every test. Recombination gives the same successful words
+at the original summed budget.
+
+For a mixed test with a slots on one side and b on the other, the
+projections save at least min(a,b) incidences. These savings add over
+all tests. Hence every incidence optimum separates the components,
+even when the comparison permits completely different wiring. The
+two components' test counts and incidence counts add, while their
+largest widths combine by maximum. Any empty factor instead makes one
+empty test sufficient and optimal.
+
+An independent Boolean tag is one application. On live inputs the
+minimum test count rises by one and the minimum incidence count by two.
+This proves the sharp factor-two version of RR101 for implication cycles,
+with 2n + 1 tests and 4n + 2 incidences. Other symmetry codes remain open.
+
+[Separation proof](research/paired_cover/IndependentBlocks.lean) · [Factor-two proof](research/paired_cover/FreePair.lean) · [Scope and examples](research/paired_cover/README.md#independent-components).
+
+## RR103. A complete library of local coverage minima through three variables
+
+**Status.** Lean checks every table and the composition theorem.
+The claim concerns budgeted paired choices. Literature priority is open.
+
+All 278 Boolean functions of zero through three variables admit one
+matrix simultaneously minimizing the number of tests, total incidences
+and largest test size on the prescribed slots. The search used clause
+antichains and pair guards. The lower bounds allow arbitrary matrices.
+The proof uses 250 repair certificates and 28 isolated assignments.
+The last group includes the functions with three solutions for which
+RR101 had used a separate packing certificate.
+
+Combining these tables with RR102 gives such minima for any number of
+independent blocks. The Lean compiler also accepts unate factors and
+cycles of implications of arbitrary size. Python and Lean agreed on
+all 278 local tables and 305 products in both orientations, including
+exact counts and division by two. This strengthens the existing 83
+coverage pairs. The Python detector itself has finite validation.
+
+[Generated proofs](research/paired_cover/local_tables.py) · [Certificate checker](research/paired_cover/LocalCertificates.lean) · [Composition](research/paired_cover/ComponentCompiler.lean) · [Receipt](results/paired-cover-lean.json).

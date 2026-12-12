@@ -65,12 +65,13 @@ structure Failure (xs : Tape n) (r : Row n) (w : Fin (n+n) → Bool) : Prop wher
   other : ∀ s∈xs,s≠r → meets w s
   repair : ∀ l∈r, ∃ v,accepts xs v ∧ ∀ a,read v a=true → read w a=true ∨ a=l
 
-theorem semantic_optimum (p : CNF) (ys : Tape p.n)
-    (cert : ∀ r∈supports p, ∃ w, Failure (supports p) r w)
-    (same : ∀ w,accepts (supports p) w ↔ accepts ys w) :
-    Smaller (supports p) ys := by
-  let rel (r q : Row p.n) := ∃ w,Failure (supports p) r w ∧ ¬meets w q
-  have pays (r : Row p.n) (_ : r∈supports p) (q : Row p.n) (hq : q∈ys)
+theorem repair_minimum (xs ys : Tape n) (simple : ∀ r∈xs,r.Nodup)
+    (apartRows : xs.Pairwise apart)
+    (cert : ∀ r∈xs, ∃ w, Failure xs r w)
+    (same : ∀ w,accepts xs w ↔ accepts ys w) :
+    Smaller xs ys := by
+  let rel (r q : Row n) := ∃ w,Failure xs r w ∧ ¬meets w q
+  have pays (r : Row n) (_ : r∈xs) (q : Row n) (hq : q∈ys)
       (link : rel r q) : r⊆q := by
     obtain ⟨w,ok,no⟩ := link
     intro l hl
@@ -79,7 +80,7 @@ theorem semantic_optimum (p : CNF) (ys : Tape p.n)
     rcases one a yes with old | eq
     · exact (no ⟨a,ha,old⟩).elim
     · exact eq ▸ ha
-  refine allocation _ _ rel (clean_support p) (reduce_spec _).2.2 ?_ pays ?_
+  refine allocation _ _ rel simple apartRows ?_ pays ?_
   · intro r hr
     obtain ⟨w,ok⟩ := cert r hr
     apply Classical.byContradiction
@@ -93,5 +94,11 @@ theorem semantic_optimum (p : CNF) (ys : Tape p.n)
     intro ne
     obtain ⟨a,ha,on⟩ := ok.other r hr ne
     exact no ⟨a,pays r hr q hq x ha,on⟩
+
+theorem semantic_optimum (p : CNF) (ys : Tape p.n)
+    (cert : ∀ r∈supports p, ∃ w, Failure (supports p) r w)
+    (same : ∀ w,accepts (supports p) w ↔ accepts ys w) :
+    Smaller (supports p) ys :=
+  repair_minimum _ _ (clean_support p) (reduce_spec _).2.2 cert same
 
 end NPFormal.PairedCover

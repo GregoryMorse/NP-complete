@@ -134,6 +134,113 @@
       "Quot.sound",
       "propext"
     ],
+    "NPFormal.PairedCover.Blocks.Within.smaller": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Blocks.Within.step": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Blocks.combined": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Blocks.combined_tight": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Blocks.cycle_optimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Blocks.cycle_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Blocks.encoded": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Blocks.formula_spec": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Blocks.glued": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Blocks.join_left": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Blocks.join_right": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Blocks.lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Blocks.no_mixing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Blocks.optimal_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Blocks.partition": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Blocks.price": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Blocks.product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Blocks.sat_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Blocks.separate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Blocks.slices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Blocks.tight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Blocks.transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Blocks.upper": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Blocks.weight": [
+      "Quot.sound",
+      "propext"
+    ],
     "NPFormal.PairedCover.Cycle.constants": [
       "Quot.sound",
       "propext"
@@ -173,11 +280,243 @@
       "Quot.sound",
       "propext"
     ],
+    "NPFormal.PairedCover.FreePair.attach_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.FreePair.attach_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.FreePair.cycle_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.FreePair.emitted": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.FreePair.emitted_cycle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.FreePair.impossible": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.FreePair.product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.FreePair.project": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.FreePair.unit_optimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.FreePair.unit_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.all_tables": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.append": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.append_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.certified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.compile": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.count": [
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.counted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.countedDual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.cycle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.dual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.enumerated": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.failure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.faithful": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.finish": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.formula_live": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.isolated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.leaf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.monotone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.move": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.permute_accepts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.permute_optimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.permute_price": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.permute_weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.physical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.realizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.rejected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.repaired": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.strict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.subsystems": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.truth": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.valid0": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.valid1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.valid2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.valid3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.PairedCover.Small.witnessed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "NPFormal.PairedCover.binary_costs": [
       "Quot.sound",
       "propext"
     ],
     "NPFormal.PairedCover.binary_floor": [
+      "propext"
+    ],
+    "NPFormal.PairedCover.binary_upper": [
+      "Classical.choice",
+      "Quot.sound",
       "propext"
     ],
     "NPFormal.PairedCover.budget_minimum": [
@@ -284,6 +623,11 @@
       "Quot.sound",
       "propext"
     ],
+    "NPFormal.PairedCover.repair_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "NPFormal.PairedCover.rigid": [
       "Classical.choice",
       "Quot.sound",
@@ -320,7 +664,22 @@
       "propext"
     ]
   },
-  "generated_sha256": "299b4058af33ba634ce2de9d59a086bf8fb42a7b67add4c520749daa34f88b1e",
+  "components": {
+    "exact_positive": 1070,
+    "improved_products": 252,
+    "improved_tables": 231,
+    "inventories": 2332,
+    "isolated": 28,
+    "lean_tag_pairs": 5228,
+    "negative": 192,
+    "products": 305,
+    "raw_enumerations": 1624,
+    "repaired": 250,
+    "strict_positive": 1070,
+    "tables": 278,
+    "target_models": 15684
+  },
+  "generated_sha256": "2598dfb40bf5c55c33eed55637f9a8d34470e5db4dcf4602e643c1525bf32746",
   "matrix_census": {
     "budget_optimal": 311,
     "budget_predicates": 114,
@@ -334,7 +693,7 @@
     "hard_bytes": 1450000000,
     "kind": "Windows Job Object commit limit"
   },
-  "peak_job_commit_bytes": 1031761920,
+  "peak_job_commit_bytes": 1284968448,
   "prefixes": {
     "decision_excess": 0,
     "exact_positive": 215,
@@ -1955,7 +2314,7 @@
     "strict_positive": 2055,
     "target_models": 20858
   },
-  "scope": "Paired choice slots at a fixed budget and private domination blocks. The general matrix comparison fixes the pre-budget predicate. Budget-only bounds use repairs, separation certificates or the isolated-model hypotheses. CNF prefixes are fixed, executable correspondence is finite.",
+  "scope": "Paired choice slots at a fixed budget and private domination blocks. The general matrix comparison fixes the pre-budget predicate. Budget-only bounds use repairs, separation certificates, isolation or product decomposition. The opt-in component compiler checks all truth tables through three variables. The product proof covers arbitrary mixing on the same labels at the summed budget. CNF prefixes are fixed, executable correspondence is finite.",
   "sha256": {
     "classic.py": "17ee6726d6cbc22a3c3728fbc7368ab1152f45abbd3354cdc01bfc0704318f8e",
     "classic_sizes.py": "c106cf4ae8ff09c9a3e16c835986667c651bc7bf6e7116638cea12c40a8dfab5",
@@ -2266,21 +2625,27 @@
     "research/mixed_radix/OneHotPrefixCosts.lean": "4fb886daa71490e5cd4a4ec5f1897418d5bce31722249af69da1a8bc834145e8",
     "research/mixed_radix/OneHotPrefixGuards.lean": "9589f6cc613b7567b406215b992a8fe4d099dcc970b4abdfa36246a49111621f",
     "research/mixed_radix/verify_lean.py": "c7643cc9dc521b46100ef5528f470389f40169f91ccfed5b7edd7d9688d92ebe",
+    "research/paired_cover/ComponentCompiler.lean": "ba8881688529986c3b7edb01a79794935c6a627e05497d227e94f0d0f3120170",
     "research/paired_cover/CoverCosts.lean": "a24704f0e1d6db14dda0513d18993d2477926849cf48c8e5ed8bcabc6350c25b",
-    "research/paired_cover/CoverMinimum.lean": "6ffbefcf1d4f5854be0afd8ffe274b7e17080c3ce6cc4860b3bef965b036185d",
+    "research/paired_cover/CoverMinimum.lean": "be4f5f073ddbf7d7ff87c81f6aaf5bb287b9c663fb9437ab7801ed3134331371",
     "research/paired_cover/CoverPacking.lean": "a39e5fc897738d003b6ac9fb843865c0732bc1a2b0c5d55af8242cd8ea0bf989",
-    "research/paired_cover/CycleMinimum.lean": "ad4f1a9293d6cf636dc95f91ae9e667375032d2e402d29d385b77f71b97e60c9",
+    "research/paired_cover/CycleMinimum.lean": "5f1919ef23863ac589362a468be4f55411433eaab4ee8485be3e3bbd8f4f073e",
     "research/paired_cover/DominationCosts.lean": "3d563a2baff1fc72b914e6507271692ce55ad6a0da01546a0985e582867356e2",
     "research/paired_cover/DominationTag.lean": "70816a9b5a95962daa0de85e3196dfb8bb5f5c82e8efde731c88bd9c7564cca3",
+    "research/paired_cover/FreePair.lean": "afb2a8e7ea1fb61940469882f40cdd89beb6ded10c578a81c53ac903ee16f313",
+    "research/paired_cover/IndependentBlocks.lean": "ab4e8e595d85ef1fa6f881beeb0b9506ca1ca39546c82591c575fabe04ee19c1",
     "research/paired_cover/IsolatedAssignment.lean": "e083d21b8c9379b7808e971dba591fa961617d6d55751ac4d3f7dcbe2fb5fb22",
+    "research/paired_cover/LocalCertificates.lean": "b88247ca80489cdeb971e43e41371773fdcba9b28b0e6570cef48c101fba8d5d",
     "research/paired_cover/PackingExample.lean": "1ecf8b54f97a606694da00ab42719e842b3ccd622d62da3a17949ae842eb02ee",
     "research/paired_cover/PairFailures.lean": "cd07794f0f5c165ebb23e5a201a09486d3cf4af06087c61dec87d46417ed3aa1",
     "research/paired_cover/PairedCover.lean": "3ab0a8ee5295bd98d68d0f3a438a3ec85974e9d6f1df6e0b1ec3bff683f27565",
-    "research/paired_cover/Probes.lean.in": "b1185b7a609327d29fa5b721b622bd1cc133ad324a432f0c5ae8d885fad9e3ad",
+    "research/paired_cover/Probes.lean.in": "38ba578b229b464eab0ba5d68420bb942c0b32f2c55352a93041d05a432169d1",
+    "research/paired_cover/RelabelBlocks.lean": "5f11099ee27429e2319589525d17494d2fbeee20f86e4e1026cea9ac9e5b20cb",
     "research/paired_cover/census.py": "3379dd73e79ef1987da4ae6b597bb89c4b6397c33f57258ab5fb1234d29bb430",
-    "research/paired_cover/routes.py": "de0b8b3cf0fbec58c98ee0f82e1a97bbc53dba52ec26718094d6a1af6c118ed2",
-    "research/paired_cover/triangle.py": "a5e9ff5290be19a81eea3e9f90125794999c44c894c8008dbcd6af5234fd7ccb",
-    "research/paired_cover/verify.py": "c65958133c3a00509d88bca5ff7c78d90fa1726d355fa9e5d65bf20e870fe219",
+    "research/paired_cover/local_tables.py": "7dad43f810a5a2eb2809a08b352a3c4f7b1f8e58204cdbf06df84ec7f7735a66",
+    "research/paired_cover/routes.py": "d89bba068cc48ca33c7fff00fb9d99145c960060994ec5eeac1e24f286031baa",
+    "research/paired_cover/triangle.py": "dd02c9bac7c62a18e479d794e804d5b8599684eadd19afa6c06c4186a849b57e",
+    "research/paired_cover/verify.py": "6d02dff929b60ff5d8d7c649cf42dc228274e0fd005bc3b1f967dbbbffaea824",
     "research/set_cover_ilp/MinimalCoverage.lean": "dde83e2a3b6954a2a48a20b319faff84f7e86ff0527f397bdee0ec56c10ebce5",
     "research/set_cover_ilp/SetCoverILP.lean": "2a1e2eae10f3b2218a9a288ee772b2823518b12998f7cccee338c6663ee81df8",
     "routes.json": "89e34e235ca505308efcbab9c84d7b4b6090f319297f0f0942290e4f4166965d",

@@ -3144,8 +3144,12 @@ def paired_cover_components(data, components):
     if receipt is None or receipt.get('generated_sha256') != audit.program_digest():
         return []
     roster = list(audit.routes.consumers(data, route_registry()))
+    replay = receipt.get('components', {})
     if (roster != receipt.get('registered_consumers')
             or receipt.get('prefixes', {}).get('inventories') != 6 * len(roster)
+            or replay.get('tables') != sum(1 << (1 << n) for n in range(4))
+            or replay.get('products') != 16**2 + 7**2
+            or replay.get('inventories') != 4 * (replay['tables'] + replay['products'])
             or not set(audit.INPUTS) <= receipt['sha256'].keys()):
         return []
     checked = [c for c in components if c['evidence'] == 'kernel_checked_component']
@@ -3160,7 +3164,11 @@ def paired_cover_components(data, components):
          'the fixed slots while preserving coverage before the budget. With private failures and repairs '
          'the same minima hold for arbitrary matrices equivalent only within budget, including unate tapes. '
          'Pairwise separation also bounds the number of obligations. Flexible inputs with an isolated '
-         'model force 2n obligations and 4n incidences or more. Implication cycles attain both bounds.'),
+         'model force 2n obligations and 4n incidences or more. Implication cycles attain both bounds. '
+         'The opt-in component compiler attains all three minima within budget on products of '
+         'blocks of at most three variables, unate blocks and implication cycles. Competitors may '
+         'mix any slots. For a nonempty predicate one independent tag increases the row and incidence '
+         'minima by one and two, respectively. An empty predicate has a single empty test.'),
         ('private-domination-frontier', {audit.routes.DOM},
          'One block per variable with two singleton truth states and a private vertex, one test vertex '
          'per clause, and simple literal wires. Decision allows extra singleton states. Exact forbids '

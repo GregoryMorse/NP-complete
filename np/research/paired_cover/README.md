@@ -124,8 +124,121 @@ Every test has at least two members.
 The implication cycle x₁ → x₂ → … → xₙ → x₁ attains both bounds and
 maximum test size two for every n ≥ 2. Its two assignments are all false
 and all true. [Lower bound](IsolatedAssignment.lean) · [Attainment](CycleMinimum.lean).
-The strict free bit introduces a non-isolated direction, so the isolated
-model proof alone gives no strict-mode minimum.
+The free tag adds a one-bit neighbor. The next argument handles that case.
+
+### Independent components
+
+The opt-in compiler works on the budgeted predicate. For example, resolving
+(x ∨ y) ∧ (x ∨ ¬y) to x halves the obligation count. The choice of y must
+still be recorded. This example has two satisfying assignments.
+
+```python
+from np.model import CNF
+from np.research.paired_cover.routes import build, HITTING
+from np.reductions import recover_count
+from np.set_cover import count
+
+p = CNF(2, ((1, 2), (1, -2)))
+exact = build(p, HITTING, componentwise=True)
+strict = build(p, HITTING, componentwise=True, contract="strict_division")
+assert (len(exact.target.sets), exact.target.size.incidences) == (2, 3)
+assert (len(strict.target.sets), strict.target.size.incidences) == (3, 5)
+assert count(exact.target) == recover_count(strict, count(strict.target)) == 2
+```
+
+[IndependentBlocks.lean](IndependentBlocks.lean) proves a separation result.
+Assume two disjoint components both have solutions and every successful
+selection exhausts its local budget. The latter holds for paired SAT
+choices. Consider **any** matrix representing the product on the same
+labelled slots with only the sum of the budgets enforced. Fix one solution
+on each side and form two projections.
+
+* Pin the right solution. Discard tests it hits and remove right slots
+  from all remaining tests. The result represents the left predicate.
+* Pin the left solution and do the same for the right predicate.
+
+The two reference solutions together must hit every test. Thus no test
+can survive in both projections. If a test has a left entries and b right
+entries, the projections drop at least min(a,b) incidences in total.
+Recombination respects the global budget. Any side receiving less than
+its own budget must fail, so neither side can take extra slots.
+
+This argument preserves the tradeoff between costs. Every competitor is
+weakly dominated by a separated system in test count, incidences, maximum
+width and sums of nonnegative nondecreasing charges by test size. It also
+proves that **every incidence optimum is separated**. The excess over
+the independent incidence minima is at least the sum of min(a,b) over
+the tests. The bound can be tight. For x fixed true and y = z, add ¬x
+to one implication test. The three obligatory choices leave no budget to
+use ¬x. The incidence count goes from nine to ten.
+
+For live components the optimal vectors combine by adding test counts and
+incidences and taking the maximum width. Filter for nondominated vectors
+after combining. If any component has no solution, one empty test with
+zero incidences is optimal for the entire product. This exception matters
+even when the input contains no explicit empty clause.
+
+[FreePair.lean](FreePair.lean) specializes the product to an independent
+tag. For a nonempty predicate the minimum row count increases by one,
+the minimum incidence count by two, and minimum width becomes max(2, w).
+For an implication cycle these give 2n + 1 tests and 4n + 2 incidences.
+The tagged minimum fixes the two tag slots and the full selection predicate.
+It leaves other ways to obtain a uniform multiplicity open.
+
+### Compiling the complete small tables
+
+The [Python generator](local_tables.py) enumerates clause antichains
+and selects one candidate per truth table. Lean checks the chosen systems
+against all competing incidence matrices on the same paired slots. The
+search space of the generator does not restrict those competitors.
+
+| Variables | Functions | Repair proof | Isolated solution proof |
+| ---: | ---: | ---: | ---: |
+| 0 | 2 | 2 | 0 |
+| 1 | 4 | 4 | 0 |
+| 2 | 16 | 16 | 0 |
+| 3 | 256 | 228 | 28 |
+
+[LocalCertificates.lean](LocalCertificates.lean) checks that each pair is
+enforced, that the selected truth table is correct, and that each matrix
+attains all three minima. The generated theorem `Small.complete` covers
+arbitrary CNFs with at most three declared variables, including repetitions
+and unused slots. [ComponentCompiler.lean](ComponentCompiler.lean) combines
+any number of such blocks, handles empty products of solution sets, proves
+the physical bounds for both transposes and gives exact and factor-two
+witness inverses. [RelabelBlocks.lean](RelabelBlocks.lean) proves that a
+bijective relabelling preserves the bounds. Its `move` theorem requires
+the preprocessed and reordered input to have the corresponding truth
+predicate.
+
+The Python option `componentwise=True` is available on `build` and
+`through_prefix` for Set Cover and Hitting Set. After normalization it
+groups variables linked by common clauses. It handles components of at
+most three variables, unate components of any size and implication cycles
+in increasing variable-index order. It retains all free variables. It
+rejects larger unsupported components unless an empty component already
+settles the product. The defaults and registered paths are unchanged.
+The table search is a constant independent of input size, cached per
+arity. No whole-formula truth table is built for a large product.
+
+A larger example repeats the two-variable formula above on 5,000 pairs,
+with the variables interleaved. It has 2⁵⁰⁰⁰ assignments. The following
+checks the dimensions without enumerating them.
+
+```python
+k = 5000
+p = CNF(2*k, tuple((i, sign*(i+k)) for i in range(1, k+1) for sign in (-1, 1)))
+plain = build(p, HITTING).target.size
+exact = build(p, HITTING, componentwise=True).target.size
+tagged = build(p, HITTING, componentwise=True, contract="strict_division").target.size
+assert (plain.sets, plain.incidences) == (20000, 40000)
+assert (exact.sets, exact.incidences) == (10000, 15000)
+assert (tagged.sets, tagged.incidences) == (10001, 15002)
+```
+
+Lean checks the component plans and their composition. Correspondence with
+Python's automatic detection of components, index maps and emitted bytes
+is tested on finite data. The proof does not certify the Python interpreter.
 
 ## SAT to Dominating Set
 
@@ -174,13 +287,20 @@ python -Bm np.research.paired_cover.verify
 python -Bm unittest np.tests.test_paired_cover
 ```
 
-The focused audit checks 66 declarations and compares the physical
+The focused audit checks 139 declarations and compares the physical
 outputs on 750 formulas in Lean and Python. It covers the empty universe,
 empty clauses, tautologies, duplicate and complementary literals, wide
 clauses, all 256 signed ternary cube subsets and free variables. It checks
 5,236 complete target inventories on the small formulas and 792 more
 on positive and negative boundaries through all 132 eligible prefixes.
-The comparison with Python is finite.
+The component compiler adds 2,332 complete target inventories on 278
+truth tables and 305 products. These include all 256 ordered products
+of two two-variable truth tables and 49 selected three-by-three products.
+All 5,228 assignment and tag comparisons agreed. On the input CNFs
+formed by forbidding each rejected assignment with a full-width clause,
+the component compiler gave a smaller universe or fewer incidences than
+the ordinary paired Set Cover encoder on 231 of 278 tables and 252 of 305
+products. Neither coordinate increased. These rates describe only the tested fixtures.
 
 The independent census enumerates all 65,536 families of distinct
 supports over the four labelled choices for two variables. These induce
@@ -195,9 +315,9 @@ selection predicate, only minimal valid tests need be considered. A test
 may be strengthened until deleting another member rejects a valid word.
 Every maximal rejected selection must miss a test. A memoized set cover
 search on these requirements minimizes each cost independently. Of 284
-simultaneous optima, 228 admit
-repairs. Of the other 56, a disjoint test charge proves the row bound for
-48. The remaining eight accept exactly two complementary assignments
+simultaneous optima, 228 admit repairs. Of the other 56, a disjoint
+test charge proves the row bound for 48. The remaining eight accept
+exactly two complementary assignments
 and satisfy the isolated-model theorem. This census is a finite Python
 result. The packing example and the isolated-model theorem are checked
 separately in Lean.

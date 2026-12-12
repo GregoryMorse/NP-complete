@@ -99,6 +99,9 @@ class PairedCoverTests(TestCase):
         self.assertEqual(len(proof_reuse.paired_cover_components(data, prior)), 2)
         with patch.object(proof_reuse, 'current_focused_receipt', return_value=dict(report, generated_sha256='wrong')):
             self.assertEqual(proof_reuse.paired_cover_components(data, prior), [])
+        incomplete = dict(report, components=dict(report['components'], tables=277))
+        with patch.object(proof_reuse, 'current_focused_receipt', return_value=incomplete):
+            self.assertEqual(proof_reuse.paired_cover_components(data, prior), [])
         entry = next(r for r in data['implementations'] if r['id'] == 'K25-dom-cover')
         entry['options']['compact'] = False
         self.assertEqual(proof_reuse.paired_cover_components(data, prior), [])
@@ -128,3 +131,88 @@ class PairedCoverTests(TestCase):
             for u in blockers:
                 if w != u:
                     self.assertTrue(any(v & (w | u) == v for v in accepted))
+
+    def test_strict_component_minima(self):
+        for n in range(2, 11):
+            p = CNF(n, tuple((-(i+1), (i+1) % n + 1) for i in range(n)))
+            for endpoint in (routes.COVER, routes.HITTING):
+                r = routes.build(p, endpoint, componentwise=True, contract='strict_division')
+                q = r.target
+                self.assertEqual(q.threshold, n+1)
+                self.assertEqual(q.size.incidences, 4*n+2)
+                self.assertEqual(sorted([len(q.sets), q.universe]), [2*n+1, 2*n+2])
+                verify.inventory(r, [(False,)*n, (True,)*n], Counter())
+
+    def test_all_component_tables_and_costs(self):
+        library = verify.local_tables
+        report = proof_reuse.current_focused_receipt(verify.RECEIPT, verify.DECLARATIONS)
+        self.assertIsNotNone(report)
+        stats = report['components']
+        self.assertEqual((stats['tables'], stats['products'], stats['inventories']), (278, 305, 2332))
+        self.assertEqual((stats['improved_tables'], stats['improved_products']), (231, 252))
+        self.assertEqual((stats['repaired'], stats['isolated']), (250, 28))
+        for n in range(4):
+            self.assertEqual(len(library.library(n)), 1 << (1 << n))
+            for truth, tape in library.library(n).items():
+                masks = tuple(library.mask(n, row) for row in tape)
+                for w in range(1 << (2*n)):
+                    expected = any(ok and w == library.choices(a)
+                                   for a, ok in zip(library.valuations(n), truth))
+                    self.assertEqual(w.bit_count() <= n and all(w & m for m in masks), expected)
+                if n == 3:
+                    self.assertEqual(library.cost(tape), verify.census.minimal_cost(verify.census.status(masks)))
+        self.assertRaises(ValueError, library.library, 4)
+
+    def test_block_composition_and_relabeling(self):
+        # Disjoint mixed-polarity components over interleaved variable numbers.
+        p = CNF(7, ((1, 5), (1, -5), (-2, 7), (2, -7), (4, -4), (1, 5, 6)))
+        words = [w for w in product((False, True), repeat=7) if p.accepts(w)]
+        self.assertEqual(len(words), 32)
+        for endpoint in (routes.COVER, routes.HITTING):
+            old = routes.build(p, endpoint)
+            for mode in ('decision', 'exact', 'strict_division'):
+                r = routes.build(p, endpoint, contract=mode, componentwise=True)
+                self.assertLess(r.target.size.incidences, old.target.size.incidences)
+                verify.inventory(r, words, Counter())
+        chain = CNF(5, ((-1, 2), (-2, 3), (-3, 4), (-4, 5)))
+        self.assertRaises(ValueError, routes.build, chain, componentwise=True)
+        self.assertRaises(ValueError, routes.build, p, routes.DOM, componentwise=True)
+        # One empty component proves emptiness even beside an unsupported block.
+        dead = CNF(6, chain.clauses + ((6,), (-6,)))
+        for mode in ('exact', 'strict_division'):
+            q = routes.build(dead, routes.HITTING, contract=mode, componentwise=True)
+            self.assertEqual(q.target.sets, ((),))
+            verify.inventory(q, [], Counter())
+        unate = CNF(5, ((-1, 2), (2, 3, 4), (4, -5)))
+        expected = [w for w in product((False, True), repeat=5) if unate.accepts(w)]
+        verify.inventory(routes.build(unate, componentwise=True), expected, Counter())
+
+    def test_mixed_row_penalty(self):
+        # All 65,536 systems over two single-variable components.
+        budget = [w for w in range(16) if w.bit_count() <= 2]
+        hits = [sum(1 << w for w in budget if t & w) for t in range(16)]
+        full = sum(1 << w for w in budget)
+        bounds = {sum(1 << (x | y) for x, y in product(a, b)): len(a)+len(b)
+                  for a, b in product(((1,), (4,), (1, 4)), ((2,), (8,), (2, 8)))}
+        count = Counter()
+        for tests in verify.subsets(range(16)):
+            f = full
+            for t in tests:
+                f &= hits[t]
+            if f not in bounds:
+                continue
+            loss = sum(min((t & 5).bit_count(), (t & 10).bit_count()) for t in tests)
+            mass = sum(t.bit_count() for t in tests)
+            self.assertGreaterEqual(mass, bounds[f]+loss)
+            count['products'] += 1
+            count['mixed'] += loss > 0
+            count['minima'] += mass == bounds[f]
+        self.assertEqual(count, dict(products=7456, mixed=7431, minima=9))
+        # The inequality is sharp for x fixed true and y=z. Insert the unusable
+        # slot for false x into one implication. Its smaller side costs one.
+        base = (8, 18, 36, 34, 20)
+        mixed = (8, 18, 36, 35, 20)
+        census = verify.census
+        self.assertEqual(census.status(base), census.status(mixed))
+        self.assertEqual(census.minimal_cost(census.status(mixed)), (5, 9, 2))
+        self.assertEqual(sum(m.bit_count() for m in mixed), 10)
