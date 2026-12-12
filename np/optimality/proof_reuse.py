@@ -2175,6 +2175,40 @@ def maxsat_components(data):
     ]
 
 
+def maxsat_frontier_components(data, components):
+    """Only attach a suffix comparison to independently checked exact routes."""
+    from np.research.maxsat import verify_clause_frontier as audit
+    from np.routing import route_registry
+
+    receipt = current_focused_receipt(audit.RECEIPT, audit.DECLARATIONS)
+    if receipt is None:
+        return []
+    roster = list(audit.consumers(data, route_registry()))
+    if roster != receipt.get('registered_consumers'):
+        return []
+    checked = {r for c in components if c['evidence'] == 'kernel_checked_component'
+               for r in c.get('exact_route_consumers', ())}
+    direct = {r for c in components if c['id'] == 'maxsat-registered-exact-routes'
+              and c['evidence'] == 'kernel_checked_component' for r in c['primitive_consumers']}
+    matches = [r for r in roster if r['suffix'] in direct and (not r['prefix'] or r['id'] in checked)]
+    if not matches:
+        return []
+    cells = {(r['source'], r['target']) for r in matches}
+    return [dict(
+        id='maxsat-required-clause-frontier', evidence='kernel_checked_component',
+        verification=audit.RECEIPT, theorems=list(audit.DECLARATIONS), primitive_consumers=[],
+        registered_suffix_consumers=[r['id'] for r in matches],
+        scoped_route_cells=[dict(source=s, target=t) for s,t in sorted(cells)],
+        applicable_contracts=['decision', 'exact', 'strict_division'], strict_factor=2,
+        scope='Fix a bijective CNF prefix and require every row. The optional minimized suffix '
+              'attains joint minima for clauses, occurrences, width and numeric field sizes under '
+              'mutual single-row subsumption after normalization. With critical rejecting words '
+              'this extends to all equivalent CNFs on those variables. Strict competitors use '
+              'independent free tags. Other prefixes, arbitrary thresholds and soft rows are outside the class.',
+        relative_reference_dominance=True, full_primitive_optimality=False, full_route_optimality=False,
+    )]
+
+
 def maxsat_outgoing_components(data):
     from np.research.maxsat import outgoing_routes as recipes
     from np.research.maxsat.verify_outgoing import BRIDGES, MINIMA, RECEIPT
@@ -3035,7 +3069,10 @@ def ranked_choice_components():
                                  'The colex capacity gives exact analytic pruning and attainment. Lean '
                                  'closes the exact and strict count-15 and count-30 frontiers and the '
                                  'exact count-60 frontier. The two count-60 contracts share all '
-                                 'eighteen size points and each strict witness has a binary tag. The remaining census '
+                                 'eighteen size points and each strict witness has a binary tag. For every '
+                                 'exponent, Lean proves the whole sparse prefix Pareto optimal. When a '
+                                 'complete graph attains the order floor, the frontier is complete, including '
+                                 '22 points at exact count 120 or strict count 60. The remaining census '
                                  'returns the size frontier within the stated vertex and edge budgets.'))
     return result
 
@@ -4540,4 +4577,5 @@ def formal_components(data):
     result['components'].extend(positive_nae_components(data))
     result['components'].extend(exact_one_reverse_components(data))
     result['components'].extend(positive_exact_one_components(data))
+    result['components'].extend(maxsat_frontier_components(data, result['components']))
     return result

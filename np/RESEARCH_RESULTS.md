@@ -2234,3 +2234,99 @@ The replay checks 2,440 budget combinations, all named layout sizes,
 and both directions of the counted witness maps. Publication priority
 for this frontier is unassessed.
 [Complete frontier proof](research/ranked_choices/CliqueSixtyFrontier.lean) · [Capacity](research/ranked_choices/CliqueCapacity.lean) · [Replay](results/ranked-choice-fifteen-clique-frontier-lean.json).
+
+## RR095. Sparse Clique frontiers and the complete count-120 case
+
+Let `q=15*2^b` be the positive source count. Write `R=15*2^e`
+for the minimum target count, with `e=b` for exact and `e=b+1`
+for strict uniform recovery. Compare numbers of vertices and physical
+edges over simple graphs, signed size thresholds and all admissible
+strict divisors. For every `m < choose(e+4,2)`, write
+`m=choose(a,2)+r` with `0<=r<a`. The least feasible order at
+that edge budget is
+
+```
+n(m) = R - (2^a + 2^r - a - 2) - 1.
+```
+
+The parenthesis is the known clique capacity from RR093. In this
+range the resulting order strictly exceeds `e+4`, so the colex
+core fits and padding attains the bound at threshold zero. Capacity
+increases strictly at every step, including a change of `a`. Hence
+each sparse point is Pareto optimal. If the binomial tail on the
+complete graph of order `e+4` equals `R` for some threshold, that
+graph attains the vertex floor and completes the frontier.
+
+At `e=3` the threshold is two, since `128-1-7=120`. In order of
+edge counts 0 through 21 the vertex counts are
+
+```
+119 118 117 115 114 112 108 107 105 101 93 92 90 86 78 62 61 59 55 47 31 7
+```
+
+Lean proves the general comparison. The count-120 replay checks
+5,280 source/tag pairs and 5,808 budget combinations. With `e=4096`
+and a cap of 4,101 vertices, binary search excludes 8,402,950 sparse
+edge counts in 23 capacity evaluations. This measures the cutoff
+search alone. Emitting every instance can take exponential space
+in `e`. Publication priority for the frontier is unassessed.
+[Proof](research/ranked_choices/CliqueCompleteFrontier.lean) · [Compiler](research/ranked_choices/fifteen_clique_frontier.py) · [Replay](results/ranked-choice-fifteen-clique-frontier-lean.json).
+
+## RR096. Fixed-prefix MaxSAT size bounds from critical assignments
+
+Fix a bijective encoding to CNF and keep every original assignment
+coordinate. Normalize the resulting clauses and keep their inclusion
+minima. Require all remaining clauses, using score threshold `m` for
+ordinary MaxSAT or all hard rows, zero weights and budget zero for
+weighted partial MaxSAT. Strict recovery adds one independent free
+variable, with divisor two. The decision view reuses the exact map.
+
+The retained clauses simultaneously minimize row count, total literal
+occurrences and maximum width among conjunctions related by single-row
+subsumption in both directions after normalization. A competitor must
+cover each retained clause with a subset and must itself be covered.
+Incomparability forces distinct rows containing every required literal.
+This also minimizes the signed width of `m` and the weighted metadata
+payload `2*m+1` in the specified formats. Strict competitors add only
+independent free coordinates and must add at least one.
+
+A sufficient condition extends the comparison to all equivalent CNFs
+on the same variables. For each retained clause, find an assignment
+rejecting only that clause for which flipping **any one** of its
+variables satisfies the entire formula. A competing clause rejecting
+this assignment must contain each of those literals to permit every
+repair. It therefore cannot reject a second clause's private assignment.
+For unate retained formulas, start with every occurring literal true
+and flip the variables of the chosen clause. Incomparability leaves
+every other clause with a true literal outside that set.
+
+Of the 512 sets of simple nontautological clauses on two bits, 311
+pass the condition after reduction, including all 309 unate outputs
+counted by input. Each attains the minima computed independently by
+truth table. The other 201 miss at least one minimum. For example,
+`(x OR y) AND (x OR NOT y)` reduces by resolution to `x` but neither
+row subsumes the other.
+
+The critical condition is sufficient but **not necessary**. On three
+bits take the implications `x → y → z → x`. Only `000` and `111`
+satisfy them. No equivalent clause can exclude either word, so each
+useful clause needs at least two distinct variables and rejects at
+most two of the six remaining words. Three rows, six occurrences
+and width two are therefore simultaneous minima. A private word
+violating `x → y` has `x=1,y=0`. Repair by changing `x` requires
+`z=0`, while repair by changing `y` requires `z=1`.
+
+The separate [truth-table census](research/maxsat/verify_truth_minima.py)
+groups all `2^27` simple three-variable clause sets by their 15,936
+inclusion-minimal families. Each family represents all choices of
+its strict supersets. The checker runs the compiler on both extremes
+of each group and computes the three minima independently over all
+256 truth functions. Weighted by group size, 67,758,867 inputs pass
+the condition, 2,048 attain all minima without it, and 66,456,813
+miss at least one minimum. Reproduce this finite check with
+`python -Bm np.research.maxsat.verify_truth_minima`.
+
+No claim covers arbitrary score thresholds, soft costs,
+auxiliary encodings or a change of prefix. Subsumption is standard.
+Publication priority for the combined comparison is unassessed.
+[Clause proof](research/maxsat/ClauseFrontier.lean) · [Endpoint proof](research/maxsat/ClauseMaxSat.lean) · [Compiler](research/maxsat/clause_frontier.py) · [Replay](results/maxsat-clause-frontier-lean.json).

@@ -270,6 +270,20 @@ this branch already compares with larger divisors. The core
 census handles cases left unsettled by the bound.
 [Known extremal theorem](https://arxiv.org/abs/math/0602191) · [Lean capacity](CliqueCapacity.lean) · [Attainment](CliqueColex.lean) · [Small frontiers](CliqueVerifiedLayouts.lean).
 
+For `R=15*2^e`, padding attains the order bound at **every** edge
+count below `choose(e+4,2)`. The capacity strictly increases, so a
+binary search finds the first order within the vertex budget. All
+remaining sparse sizes through the edge budget are Pareto optimal.
+This statement applies even when no complete graph of order `e+4`
+has the required count. If a threshold on that complete graph gives
+`R`, it supplies the final point and dominates the entire denser range.
+This happens for `e=3` at threshold two, giving 22 points for exact
+count 120 and strict count 60. The compiler does not need a core
+census in that case. The sparse search and the cost of constructing
+the requested output graphs are separate. Orders can grow exponentially
+in the exponent.
+[Proof](CliqueCompleteFrontier.lean) · [Sizes and scope](../../RESEARCH_RESULTS.md#rr095-sparse-clique-frontiers-and-the-complete-count-120-case).
+
 ## Verification
 
 Replay checks 18 choice-source profiles and six graph and tour ILP

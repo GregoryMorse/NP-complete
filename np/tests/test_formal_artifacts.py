@@ -1437,7 +1437,7 @@ class FormalArtifactTests(unittest.TestCase):
             endpoint: [route_frontier['id'],numeric_cube['id'] if endpoint!='partition' else four['id'],
                        mixed_portfolio['id'],'sat-mixed-radix-suffix']
             for endpoint in numeric_frontier.plans.TAILS
-        })
+        } | {t: ['maxsat-required-clause-frontier'] for t in ('maxsat', 'weighted-partial-maxsat')})
         deletion_scopes={(cell['source'],cell['target']) for cell in atlas['cells']
                          if 'deletion-signed-numeric-frontier' in cell.get('lean_scoped_route_components',[])}
         self.assertEqual(deletion_scopes,{
@@ -1568,8 +1568,22 @@ class FormalArtifactTests(unittest.TestCase):
         self.assertEqual({(c['source'],c['target']) for c in atlas['cells']
                           if clique_frontier['id'] in c.get('lean_scoped_route_components',())},
                          {(s,'clique') for s in (*CHOICE_IDS,*WALK_IDS)})
+        required = components['maxsat-required-clause-frontier']
+        audit = current_focused_receipt(required['verification'], required['theorems'])
+        self.assertIsNotNone(audit)
+        roster = audit['registered_consumers']
+        self.assertEqual(required['registered_suffix_consumers'], [r['id'] for r in roster])
+        self.assertEqual(sum(bool(r['prefix']) for r in roster), 94)
+        self.assertEqual(audit['replay']['prefix_inventories'], 98 * 2 * 2)
+        self.assertEqual(audit['replay']['two_variable_tapes'], 512)
+        self.assertGreater(audit['replay']['outside_semantic_minimum'], 0)
+        self.assertFalse(required['full_route_optimality'] or required['full_primitive_optimality'])
+        required_cells = {(c['source'],c['target']) for c in atlas['cells']
+                          if required['id'] in c.get('lean_scoped_route_components', ())}
+        self.assertEqual(required_cells, {(s,t) for s in atlas['selected_problems']
+                                          for t in ('maxsat','weighted-partial-maxsat') if s != t})
         self.assertEqual(atlas['scoped_route_optimality_cells'],
-                         len(mixed_cells | deletion_scopes | walk_cells | rank_cells | fifteen_cells | choice_cells | color_cells |
+                         len(required_cells | mixed_cells | deletion_scopes | walk_cells | rank_cells | fifteen_cells | choice_cells | color_cells |
                              subset_targets | {(numeric_frontier.plans.SOURCE,q) for q in scoped}))
         self.assertFalse(mixed['full_primitive_optimality'] or mixed['full_route_optimality'])
         for component in (route_frontier,numeric_cube,four,mixed_portfolio,deletion_portfolio):
@@ -1979,6 +1993,36 @@ class FormalArtifactTests(unittest.TestCase):
                 self.assertEqual(set(front), {'direct','compact','compactThree','directChain','compactChain'})
                 self.assertEqual({size_vector(endpoint, r.target) for r in front.values()}, expected)
 
+    def test_required_maxsat_clause_frontier(self):
+        from np.model import CNF
+        from np.reductions import identity, recover_count
+        from np.research.maxsat.clause_frontier import build, minimal_rows, through_prefix
+        from np.research.maxsat.verify_clause_frontier import inventory
+
+        p = CNF(3, ((1, 1), (2, 1), (-2, 2), (1,), (-2,)), width_bound=3)
+        words = [(True, False, x) for x in (False, True)]
+        for weighted in (False, True):
+            for mode, factor in (('exact', 1), ('strict_division', 2)):
+                prefix = identity(p, problem_id='3sat')
+                r = through_prefix(prefix, weighted=weighted, contract=mode)
+                self.assertEqual(r.target.cnf, CNF(2 + factor, ((-2,), (1,)), width_bound=3))
+                self.assertEqual(inventory(r, words), 2 * factor)
+                if factor == 2:
+                    with self.assertRaises(ValueError):
+                        recover_count(r, 3)
+                    with self.assertRaises(ValueError):
+                        through_prefix(r)
+        self.assertEqual(minimal_rows(CNF(1, ((1,), (), (-1,)))), ((),))
+        self.assertEqual(minimal_rows(CNF(1, ((1, -1),))), ())
+        # Resolution can beat subsumption alone when no critical words exist.
+        pair = CNF(2, ((1, 2), (1, -2)))
+        self.assertEqual(len(minimal_rows(pair)), 2)
+        self.assertEqual(inventory(build(pair), [(True, False), (True, True)]), 2)
+        with self.assertRaises(ValueError):
+            build(CNF(4, ((1, 2, 3, 4),)), source_id='3sat')
+        with self.assertRaises(ValueError):
+            build(p, contract='unknown')
+
     def test_mixed_radix_route_size_and_orientation_contracts(self):
         from itertools import product
 
@@ -2323,7 +2367,11 @@ class FormalArtifactTests(unittest.TestCase):
         self.assertEqual(clique_report['replay']['capacity_profiles'],len(verify_clique_frontier.CAPACITY_PROFILES))
         self.assertEqual(verify_clique_frontier.check_no_search(),9)
         self.assertEqual(clique_report['replay']['sixty_budget_profiles'],2440)
-        self.assertEqual(verify_clique_frontier.check_sixty_budgets(),2440)
+        self.assertEqual(verify_clique_frontier.check_budgets(verify_clique_frontier.SIXTY_ORDERS,2),2440)
+        self.assertEqual(clique_report['replay']['one_twenty_budget_profiles'],5808)
+        self.assertEqual(clique_report['replay']['one_twenty_lean_pairs'],5280)
+        self.assertEqual(verify_clique_frontier.check_budgets(verify_clique_frontier.ONE_TWENTY_ORDERS,3),5808)
+        self.assertLessEqual(verify_clique_frontier.check_sparse_search(),24)
         exact = fifteen_clique_frontier.build(cover(0),max_vertices=14,max_edges=6)
         self.assertEqual([[r.target.graph.nvertices,len(r.target.graph.edges)] for r in exact],
                          [[4,6],[7,5],[9,4],[10,3],[12,2],[13,1],[14,0]])

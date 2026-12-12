@@ -12,7 +12,7 @@ from np.research.lean_checked_replay import checked_build
 
 from . import fifteen_clique_frontier as frontier
 from .verify_subset_frontier import RECEIPT as PREVIOUS
-from .verify_subsets import CHOICE_IDS, LOCAL, ROOT, WALK_IDS, cases, target_packet
+from .verify_subsets import CHOICE_IDS, LOCAL, ROOT, WALK_IDS, cases, extra_case, target_packet
 
 
 NAMESPACE = 'AuditedCliqueFrontier'
@@ -43,17 +43,30 @@ DECLARATIONS = tuple('NPFormal.'+name for name in (
     'CliqueSixtyFrontier.exceptional_order','CliqueSixtyFrontier.exact_order','CliqueSixtyFrontier.strict_order',
     'CliqueSixtyFrontier.parameters','CliqueSixtyFrontier.decreasing','CliqueSixtyFrontier.dominates',
     'CliqueSixtyFrontier.optimal',
+    'CliqueCompleteFrontier.bound_next','CliqueCompleteFrontier.bound_strict',
+    'CliqueCompleteFrontier.sparse_separation','CliqueCompleteFrontier.sparse_parameters',
+    'CliqueCompleteFrontier.sparse_optimal','CliqueCompleteFrontier.sparse_fits',
+    'CliqueCompleteFrontier.sparse_suffix','CliqueCompleteFrontier.reference_parameters',
+    'CliqueCompleteFrontier.parameters','CliqueCompleteFrontier.decreasing',
+    'CliqueCompleteFrontier.lower_order','CliqueCompleteFrontier.order_rigidity',
+    'CliqueCompleteFrontier.dominates','CliqueCompleteFrontier.optimal',
+    'CliqueCompleteFrontier.complete_fifteen','CliqueCompleteFrontier.complete_one_twenty',
+    'CliqueCompleteFrontier.one_twenty_size','CliqueCompleteFrontier.code',
+    'CliqueCompleteFrontier.exact','CliqueCompleteFrontier.strict',
 ))
 PROFILES = ((0,3,6),(0,14,6),(0,29,6),(0,29,12),(0,6,15),(1,29,6),(1,29,12),
-            (1,6,15),(1,7,17),(1,59,17),(2,6,15),(2,7,17),(2,60,5),(2,59,17))
+            (1,6,15),(1,7,17),(1,59,17),(2,6,15),(2,7,17),(2,60,5),(2,59,17),
+            (2,119,21),(3,119,21))
 CAPACITY_PROFILES = ((0,15),(1,15),(3,15),(6,15),(7,30),(10,30),(11,45),(12,30),
                      (17,60),(20,120),(36,500),(65,17000),(400,1<<25))
 STRICT_FIFTEEN = ((6,12),(8,11),(10,10),(11,9),(15,8),(17,7),(18,6),
                   (22,5),(24,4),(25,3),(27,2),(28,1),(29,0))
 SIXTY_ORDERS = (59,58,57,55,54,52,48,47,45,41,33,32,30,26,18,17,15,7)
+ONE_TWENTY_ORDERS = (119,118,117,115,114,112,108,107,105,101,93,92,90,86,78,62,61,59,55,47,31,7)
 
 PROGRAM = '''
 import CliqueSixtyFrontier
+import CliqueCompleteFrontier
 import Lean.Data.Json
 set_option autoImplicit false
 set_option warningAsError true
@@ -119,6 +132,14 @@ def named : IO Unit := do
   let sixty := (List.finRange 18).map (fun i => graphData (CliqueSixtyFrontier.target i))
   IO.println (Json.mkObj [("fifteen",Json.arr pureTargets.toArray),("thirty",Json.arr thirty.toArray),
     ("sixty",Json.arr sixty.toArray)]).compress
+
+def completePoint (b : Nat) (strict : Bool) (m : Nat) : IO Unit := do
+  let e := CliqueCompleteFrontier.code b strict m
+  let g := CliqueCompleteFrontier.target b strict m
+  let pairs := (List.finRange (RankedFifteenBounds.amount (SubsetEdgeFrontier.exp b strict))).map fun i =>
+    let word := e.encode i
+    Json.arr #[toJson i.val,toJson (List.ofFn word.val),toJson (e.decode word).val]
+  IO.println (Json.mkObj [("target",graphData g),("pairs",Json.arr pairs.toArray)]).compress
 
 def capacityProbe (m required : Nat) : IO Unit := do
   let (a,r) := CliqueCapacity.coordinates m
@@ -256,8 +277,8 @@ def check_code(core,free,edges,k,row):
 
 def check_reductions():
     stats = dict(counted_targets=0, source_target_pairs=0)
-    for source,_,b,source_words,unrank in cases():
-        if b not in (0,1,2):
+    for source,_,b,source_words,unrank in (*cases(),extra_case()):
+        if b not in (0,1,2,3) or source_words is None:
             continue
         count = 15<<b
         assert len(source_words)==count and {unrank(i) for i in range(count)}==source_words
@@ -304,20 +325,56 @@ def check_no_search():
     return 9
 
 
-def check_sixty_budgets():
+def check_budgets(orders,exponent):
     """Cover both sides of every feasible vertex and edge boundary."""
     profiles = 0
     with patch.object(frontier,'_cores',side_effect=AssertionError('a settled budget used core enumeration')):
-        for b,strict in ((2,False),(1,True)):
-            for vertices in range(61):
-                for edges in range(20):
+        for b,strict in ((exponent,False),(exponent-1,True)):
+            for vertices in range(orders[0]+2):
+                for edges in range(len(orders)+2):
                     actual = frontier.layouts(b,vertices,edges,strict=strict)
-                    expected = [(n,m) for m,n in reversed(tuple(enumerate(SIXTY_ORDERS)))
+                    expected = [(n,m) for m,n in reversed(tuple(enumerate(orders)))
                                 if n<=vertices and m<=edges]
                     assert [(p.target.graph.nvertices,len(p.target.graph.edges)) for p in actual]==expected
                     assert all(p.factor==1+strict for p in actual)
                     profiles += 1
     return profiles
+
+
+def check_sparse_search():
+    """The sparse branch can reject huge budgets before computing any binomial tails."""
+    with patch.object(frontier.fifteen_subset,'_boundary',side_effect=AssertionError('unexpected tail scan')), \
+            patch.object(frontier,'_cores',side_effect=AssertionError('unexpected core search')), \
+            patch.object(frontier,'_capacity',wraps=frontier._capacity) as capacity:
+        e = 4096
+        last = (e+4)*(e+3)//2-1
+        assert not frontier.layouts(e,e+5,last)
+        assert 0<capacity.call_count<=(last+1).bit_length()
+        return capacity.call_count
+
+
+def check_complete(replay,prelude):
+    """Compare every rank in both count-120 modes with the formal target and inverse."""
+    pairs = 0
+    for b,strict in ((3,False),(2,True)):
+        points = frontier.layouts(b,119,21,strict=strict)
+        calls = [f'  completePoint {b} {str(strict).lower()} {m}' for m in range(22)]
+        for point,row in zip(reversed(points),replay(prelude,calls,6),strict=True):
+            assert row['target']==target_packet(point.target)
+            assert point.factor==1+strict
+            if point.reference:
+                unrank,rank = frontier.fifteen_subset._threshold_codec(7,2)
+            else:
+                unrank,rank = frontier._codec(point.target)
+            actual = set(_oracle(point.target))
+            assert len(actual)==len(row['pairs'])==120
+            for index,(i,word,back) in enumerate(row['pairs']):
+                w = tuple(word)
+                assert i==index==back==rank(w) and w==unrank(i)
+                actual.remove(w)
+                pairs += 1
+            assert not actual
+    return pairs
 
 
 def check_named(row):
@@ -357,7 +414,7 @@ def main():
         'clique_partitions',*LOCAL,'exact_cover_columns/formal',
     )))
     inputs = ('research/ranked_choices/fifteen_clique_frontier.py','research/ranked_choices/verify_clique_frontier.py')
-    with checked_build(ROOT,modules=('CliqueSixtyFrontier',),inputs=inputs,receipts=(PREVIOUS,),
+    with checked_build(ROOT,modules=('CliqueSixtyFrontier','CliqueCompleteFrontier'),inputs=inputs,receipts=(PREVIOUS,),
                        local_roots=roots,namespace=NAMESPACE,generated=PROGRAM,
                        declarations=DECLARATIONS) as (replay,metadata):
         prelude = f'import {NAMESPACE}\nopen {NAMESPACE}'
@@ -382,7 +439,10 @@ def main():
         stats.update(labeled_graphs_through_six=exhaustive_small(),raw_profiles=len(raw),
                      padded_profiles=len(padded),support_pairs=support_pairs,lean_pairs=target_pairs)
         stats['no_search_profiles'] = check_no_search()
-        stats['sixty_budget_profiles'] = check_sixty_budgets()
+        stats['sixty_budget_profiles'] = check_budgets(SIXTY_ORDERS,2)
+        stats['one_twenty_budget_profiles'] = check_budgets(ONE_TWENTY_ORDERS,3)
+        stats['one_twenty_lean_pairs'] = check_complete(replay,prelude)
+        stats['large_sparse_probes'] = check_sparse_search()
         stats['named_optimal_targets'] = check_named(replay(prelude,['  named'],1)[0])
         rows = replay(prelude,[f'  capacityProbe {m} {r}' for m,r in CAPACITY_PROFILES],8)
         for (m,r),row in zip(CAPACITY_PROFILES,rows,strict=True):
@@ -399,11 +459,15 @@ def main():
                   'the closed colex maximum and its attainment, the complete fronts at count 15 '
                   'and exact count 30. The verified eighteen-point count-60 frontier is complete '
                   'over all Clique graphs and signed thresholds for exact count 60 and strict '
-                  'multiples of 30. The '
+                  'multiples of 30. The general sparse prefix is optimal at every exponent. '
+                  'When a complete graph realizes the boundary count, this prefix plus the '
+                  'complete graph gives the whole frontier, including all 22 size points for '
+                  'exact count 120 and strict multiples of 60. The '
                   'Python compiler bypasses enumeration where the closed bound settles a layout.',
                   choice_ids=list(CHOICE_IDS),walk_ids=list(WALK_IDS),destinations=['clique'],
                   exact_count_15_frontier=q15,strict_count_15_frontier=strict15,
                   count_60_frontier=list(reversed(tuple((n,m) for m,n in enumerate(SIXTY_ORDERS)))),
+                  count_120_frontier=[(n,m) for m,n in reversed(tuple(enumerate(ONE_TWENTY_ORDERS)))],
                   replay=stats,memory=memory,peak_job_commit_bytes=peak_memory(),**metadata)
     (ROOT/RECEIPT).write_text(json.dumps(report,indent=2,sort_keys=True)+'\n',encoding='utf-8')
     print(stats,flush=True)

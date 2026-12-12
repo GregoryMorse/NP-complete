@@ -1,5 +1,6 @@
 """Physical vertex and edge frontiers for guarded clique targets."""
 
+from bisect import bisect_left
 from dataclasses import dataclass
 from functools import lru_cache
 from itertools import combinations
@@ -129,11 +130,13 @@ def _capacity(a,r):
 
 
 def _colex_layouts(required, factor, max_vertices, last_edge):
-    for m in range(last_edge+1):
+    """Construct the sparse points whose colex cores fit the padded order."""
+    first = bisect_left(range(last_edge+1),required-max_vertices-1,
+                        key=lambda m: _capacity(*_coordinates(m)))
+    for m in range(first,last_edge+1):
         a,r = _coordinates(m)
         n = required-_capacity(a,r)-1
-        if n<=max_vertices:
-            yield Layout(VertexSubset(Graph(n,_colex_core(a,r),False),0,'clique'),factor)
+        yield Layout(VertexSubset(Graph(n,_colex_core(a,r),False),0,'clique'),factor)
 
 
 def _thirty_frontier(b, strict, max_vertices, max_edges):
@@ -166,11 +169,11 @@ def _sixty_frontier(strict, max_vertices, max_edges):
         yield Layout(VertexSubset(Graph(7,_colex_core(6,2),False),2,'clique'),factor)
 
 
-def _colex_representatives(required, factor, vertex_limit, max_edges, minimum_order):
+def _colex_representatives(required, factor, vertex_limit, max_edges, minimum_order, *, first_edge=0):
     """Settle edges whose universal order bound a colex graph attains."""
     proved = {}
     unresolved = set()
-    for m in range(max_edges+1):
+    for m in range(first_edge,max_edges+1):
         a,r = _coordinates(m)
         count = _capacity(a,r)
         core_order = a+bool(r)
@@ -194,27 +197,36 @@ def layouts(b, max_vertices, max_edges, *, strict=False):
         raise ValueError('exponent and search budgets must be nonnegative')
     if max_vertices<b+4+strict:
         return ()
-    if (b,strict) in ((0,True),(1,False)):
-        return tuple(reversed(tuple(_thirty_frontier(b,strict,max_vertices,max_edges))))
     exponent = b+strict
+    factor = 2 if strict else 1
+    q = 15 << b
+    vertex_limit = min(max_vertices,q*factor-1)
+    # Below the edge count of K_(exponent+4), padding attains every order bound.
+    sparse_limit = (exponent+4)*(exponent+3)//2-1
+    if max_edges<=sparse_limit:
+        return tuple(reversed(tuple(_colex_layouts(q*factor,factor,vertex_limit,max_edges))))
+    if exponent==1:
+        return tuple(reversed(tuple(_thirty_frontier(b,strict,max_vertices,max_edges))))
     if exponent==2:
         return tuple(reversed(tuple(_sixty_frontier(strict,max_vertices,max_edges))))
-    q = 15 << b
-    vertex_limit = min(max_vertices,q*(2 if strict else 1)-1)
     contract = 'strict_division' if strict else 'exact'
-    best = {}
     boundary = fifteen_subset._boundary(exponent)
     n0 = exponent+(5 if boundary is None else 4)
     m0 = n0*(n0-1)//2-(3 if boundary is None else 0)
     if vertex_limit<n0:
         return ()
-    factor = 2 if strict else 1
+    best = {}
     if m0 <= max_edges:
         reference, _, _, _ = fifteen_subset.codec(b,kind='clique',layout='order',contract=contract)
         best[m0] = Layout(reference,factor,True)
         max_edges = m0-1
     max_edges = min(max_edges,vertex_limit*(vertex_limit-1)//2)
-    proved, unresolved = _colex_representatives(q*factor,factor,vertex_limit,max_edges,n0)
+    sparse = _colex_layouts(q*factor,factor,vertex_limit,sparse_limit)
+    if boundary is not None:
+        return (*best.values(),*reversed(tuple(sparse)))
+    best.update((len(point.target.graph.edges),point) for point in sparse)
+    proved, unresolved = _colex_representatives(q*factor,factor,vertex_limit,max_edges,n0,
+                                                first_edge=sparse_limit+1)
     best.update(proved)
     if unresolved:
         largest = max(unresolved)

@@ -45,6 +45,94 @@
       "Quot.sound",
       "propext"
     ],
+    "NPFormal.CliqueCompleteFrontier.bound_next": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CliqueCompleteFrontier.bound_strict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CliqueCompleteFrontier.code": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CliqueCompleteFrontier.complete_fifteen": [],
+    "NPFormal.CliqueCompleteFrontier.complete_one_twenty": [],
+    "NPFormal.CliqueCompleteFrontier.decreasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CliqueCompleteFrontier.dominates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CliqueCompleteFrontier.exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CliqueCompleteFrontier.lower_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CliqueCompleteFrontier.one_twenty_size": [],
+    "NPFormal.CliqueCompleteFrontier.optimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CliqueCompleteFrontier.order_rigidity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CliqueCompleteFrontier.parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CliqueCompleteFrontier.reference_parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CliqueCompleteFrontier.sparse_fits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CliqueCompleteFrontier.sparse_optimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CliqueCompleteFrontier.sparse_parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CliqueCompleteFrontier.sparse_separation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CliqueCompleteFrontier.sparse_suffix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.CliqueCompleteFrontier.strict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "NPFormal.CliqueCoreFrontier.comparison_envelope": [
       "Classical.choice",
       "Quot.sound",
@@ -320,6 +408,96 @@
     "3-dimensional-matching",
     "exact-cover"
   ],
+  "count_120_frontier": [
+    [
+      7,
+      21
+    ],
+    [
+      31,
+      20
+    ],
+    [
+      47,
+      19
+    ],
+    [
+      55,
+      18
+    ],
+    [
+      59,
+      17
+    ],
+    [
+      61,
+      16
+    ],
+    [
+      62,
+      15
+    ],
+    [
+      78,
+      14
+    ],
+    [
+      86,
+      13
+    ],
+    [
+      90,
+      12
+    ],
+    [
+      92,
+      11
+    ],
+    [
+      93,
+      10
+    ],
+    [
+      101,
+      9
+    ],
+    [
+      105,
+      8
+    ],
+    [
+      107,
+      7
+    ],
+    [
+      108,
+      6
+    ],
+    [
+      112,
+      5
+    ],
+    [
+      114,
+      4
+    ],
+    [
+      115,
+      3
+    ],
+    [
+      117,
+      2
+    ],
+    [
+      118,
+      1
+    ],
+    [
+      119,
+      0
+    ]
+  ],
   "count_60_frontier": [
     [
       7,
@@ -431,21 +609,24 @@
     "hard_bytes": 1450000000,
     "kind": "Windows Job Object commit limit"
   },
-  "peak_job_commit_bytes": 1272856576,
+  "peak_job_commit_bytes": 1290903552,
   "replay": {
     "capacity_profiles": 13,
-    "counted_targets": 570,
+    "counted_targets": 1073,
     "labeled_graphs_through_six": 33868,
-    "lean_pairs": 1670,
+    "large_sparse_probes": 23,
+    "lean_pairs": 4310,
     "named_optimal_targets": 69,
     "no_search_profiles": 9,
-    "padded_profiles": 45,
+    "one_twenty_budget_profiles": 5808,
+    "one_twenty_lean_pairs": 5280,
+    "padded_profiles": 66,
     "raw_profiles": 39,
     "sixty_budget_profiles": 2440,
-    "source_target_pairs": 25200,
+    "source_target_pairs": 72720,
     "support_pairs": 111
   },
-  "scope": "Physical Clique vertex/edge comparisons using edge-endpoint cores, optimal low-threshold padding for each core, all admissible integer divisors, and typed exact and strict witness maps. The degree recurrence proves the closed colex maximum and its attainment, the complete fronts at count 15 and exact count 30. The verified eighteen-point count-60 frontier is complete over all Clique graphs and signed thresholds for exact count 60 and strict multiples of 30. The Python compiler bypasses enumeration where the closed bound settles a layout.",
+  "scope": "Physical Clique vertex/edge comparisons using edge-endpoint cores, optimal low-threshold padding for each core, all admissible integer divisors, and typed exact and strict witness maps. The degree recurrence proves the closed colex maximum and its attainment, the complete fronts at count 15 and exact count 30. The verified eighteen-point count-60 frontier is complete over all Clique graphs and signed thresholds for exact count 60 and strict multiples of 30. The general sparse prefix is optimal at every exponent. When a complete graph realizes the boundary count, this prefix plus the complete graph gives the whole frontier, including all 22 size points for exact count 120 and strict multiples of 60. The Python compiler bypasses enumeration where the closed bound settles a layout.",
   "sha256": {
     "circuits.py": "bed3d1003320e59c5be20038c641386bdae5080e7e80873a9a52c72d480b443b",
     "classic.py": "17ee6726d6cbc22a3c3728fbc7368ab1152f45abbd3354cdc01bfc0704318f8e",
@@ -1227,6 +1408,7 @@
     "research/ranked_choices/BlockRanks.lean": "f587707b6bd40cfd9cbe2328e19072b5c7ca879e994e1787c3f9eff76616ab80",
     "research/ranked_choices/CliqueCapacity.lean": "ebf8972180299fdd12fdbe9de8857c872be1fd13c22c1acfdebeb149becfac5d",
     "research/ranked_choices/CliqueColex.lean": "642eaf1c2a1af3f8b318065b2cb4c171424617c18d3364e04a636bc812def3e6",
+    "research/ranked_choices/CliqueCompleteFrontier.lean": "5c5a0d902c97583467f6f284f38ec40fb4ddc9c87094f40d0d98d9e3b3bb2be7",
     "research/ranked_choices/CliqueCoreFrontier.lean": "f4a70b296479eb1ead97189435a8611c5a7a4eb373b9b8e9452f4e147397134f",
     "research/ranked_choices/CliqueDegreeCounts.lean": "fd32433e56451990fe35ca32ffa73de5a407a1a9bf478bef873ea3a5664e0d13",
     "research/ranked_choices/CliqueIndexed.lean": "769fc12cc920f8afa76d48d6ba05335ed077c7a375bda3925b85f7c18f357f31",
@@ -1256,12 +1438,12 @@
     "research/ranked_choices/SubsetDensity.lean": "c267edd679905ddd73c5535b746e1cc27b86a89013367a91e66389d95e2e3aa5",
     "research/ranked_choices/SubsetEdgeFrontier.lean": "8860ab2607cd9b507aa4fdc025d501c7495e0d5f011e8087f58c460c56fb2684",
     "research/ranked_choices/fifteen.py": "d057991fb365a494d478dc0ecd855914dca34e2867579c97c76a91030f9e3456",
-    "research/ranked_choices/fifteen_clique_frontier.py": "cd355af91f7c7f465619f2c647c0af3f8f9a45c05e2a6110b2d8c5cef974753e",
+    "research/ranked_choices/fifteen_clique_frontier.py": "caec7e8066b85fcd230b60f6a51b1513d1d26dbf1758c393150fe6ddf3b6e5d6",
     "research/ranked_choices/fifteen_numeric.py": "ef1fe300bee6db0cd93083b16a46b61f6b797e73eb8fe3654fc390e3ace276ef",
     "research/ranked_choices/fifteen_subset.py": "1d2abd3c265ec71ff8765dee74b57a7949a4d9dd34bde4694ed7292c8f4d749d",
     "research/ranked_choices/fifteen_subset_frontier.py": "5f7c572c1b8005c14b7a1e18e6f2d8d2b0beadad36ff31234bb62d06f606544d",
     "research/ranked_choices/fifteen_subset_small.py": "9ceea3d49cf82e8a1ead95a2971ccb951d155d3cf71fcb6b854fb80c0a457a46",
-    "research/ranked_choices/verify_clique_frontier.py": "13121fd4d77438b2dd4411482079b591b63a7c9fe1f46cdda4cee53deac6b2cf",
+    "research/ranked_choices/verify_clique_frontier.py": "5cce4671b9ab11d54f9ed50cad963e7cdad2353a0e4ee91c651341ff50e66366",
     "research/ranked_choices/verify_fifteen.py": "268f5cf3676813ac9ebfeb2bf0d9119f64bc93ed6304c7c1f7eaa1ecb538fb73",
     "research/ranked_choices/verify_numeric.py": "4f9df1b32b82531e39aa2d95dafbeead15ba0aa99e26f83eaab6e41ecab8bbaf",
     "research/ranked_choices/verify_subset_frontier.py": "77541259491059d01886ae7b93238284e62d87a0e1a58a0ef2bc382089045666",

@@ -12511,7 +12511,27 @@
           "NPFormal.CliqueSixtyFrontier.parameters",
           "NPFormal.CliqueSixtyFrontier.decreasing",
           "NPFormal.CliqueSixtyFrontier.dominates",
-          "NPFormal.CliqueSixtyFrontier.optimal"
+          "NPFormal.CliqueSixtyFrontier.optimal",
+          "NPFormal.CliqueCompleteFrontier.bound_next",
+          "NPFormal.CliqueCompleteFrontier.bound_strict",
+          "NPFormal.CliqueCompleteFrontier.sparse_separation",
+          "NPFormal.CliqueCompleteFrontier.sparse_parameters",
+          "NPFormal.CliqueCompleteFrontier.sparse_optimal",
+          "NPFormal.CliqueCompleteFrontier.sparse_fits",
+          "NPFormal.CliqueCompleteFrontier.sparse_suffix",
+          "NPFormal.CliqueCompleteFrontier.reference_parameters",
+          "NPFormal.CliqueCompleteFrontier.parameters",
+          "NPFormal.CliqueCompleteFrontier.decreasing",
+          "NPFormal.CliqueCompleteFrontier.lower_order",
+          "NPFormal.CliqueCompleteFrontier.order_rigidity",
+          "NPFormal.CliqueCompleteFrontier.dominates",
+          "NPFormal.CliqueCompleteFrontier.optimal",
+          "NPFormal.CliqueCompleteFrontier.complete_fifteen",
+          "NPFormal.CliqueCompleteFrontier.complete_one_twenty",
+          "NPFormal.CliqueCompleteFrontier.one_twenty_size",
+          "NPFormal.CliqueCompleteFrontier.code",
+          "NPFormal.CliqueCompleteFrontier.exact",
+          "NPFormal.CliqueCompleteFrontier.strict"
         ],
         "primitive_consumers": [],
         "applicable_contracts": [
@@ -12567,7 +12587,7 @@
             "target": "clique"
           }
         ],
-        "scope": "For guarded count 15*2^b sources into Clique, physical-edge comparisons reduce to edge-endpoint cores, minimum padding at thresholds zero and one and the minimum-order reference. The Lean proof quantifies over all signed thresholds and strict divisors and verifies both counted maps. The colex capacity gives exact analytic pruning and attainment. Lean closes the exact and strict count-15 and count-30 frontiers and the exact count-60 frontier. The two count-60 contracts share all eighteen size points and each strict witness has a binary tag. The remaining census returns the size frontier within the stated vertex and edge budgets."
+        "scope": "For guarded count 15*2^b sources into Clique, physical-edge comparisons reduce to edge-endpoint cores, minimum padding at thresholds zero and one and the minimum-order reference. The Lean proof quantifies over all signed thresholds and strict divisors and verifies both counted maps. The colex capacity gives exact analytic pruning and attainment. Lean closes the exact and strict count-15 and count-30 frontiers and the exact count-60 frontier. The two count-60 contracts share all eighteen size points and each strict witness has a binary tag. For every exponent, Lean proves the whole sparse prefix Pareto optimal. When a complete graph attains the order floor, the frontier is complete, including 22 points at exact count 120 or strict count 60. The remaining census returns the size frontier within the stated vertex and edge budgets."
       },
       {
         "id": "exact-one-matching-witnesses",
@@ -21330,6 +21350,543 @@
         ],
         "full_primitive_optimality": false,
         "full_route_optimality": false
+      },
+      {
+        "id": "maxsat-required-clause-frontier",
+        "evidence": "kernel_checked_component",
+        "verification": "results/maxsat-clause-frontier-lean.json",
+        "theorems": [
+          "NPFormal.ClauseFrontier.reduce_spec",
+          "NPFormal.ClauseFrontier.clean",
+          "NPFormal.ClauseFrontier.agree",
+          "NPFormal.ClauseFrontier.reduction",
+          "NPFormal.ClauseFrontier.allocation",
+          "NPFormal.ClauseFrontier.local_minimum",
+          "NPFormal.ClauseFrontier.attained",
+          "NPFormal.ClauseFrontier.raw_dominance",
+          "NPFormal.ClauseFrontier.forced_literal",
+          "NPFormal.ClauseFrontier.semantic_minimum",
+          "NPFormal.ClauseFrontier.unate_critical",
+          "NPFormal.ClauseMaxSat.forgetWidth",
+          "NPFormal.ClauseMaxSat.exactRoute",
+          "NPFormal.ClauseMaxSat.tagged",
+          "NPFormal.ClauseMaxSat.tag_lengths",
+          "NPFormal.ClauseMaxSat.endpoints",
+          "NPFormal.ClauseMaxSat.local_optimum",
+          "NPFormal.ClauseMaxSat.semantic_optimum",
+          "NPFormal.ClauseMaxSat.fixed_prefix",
+          "NPFormal.MaxSatBridge.sat",
+          "NPFormal.MaxSatBridge.weightedSat",
+          "NPFormal.MaxSatBridge.weighted_parameters",
+          "NPFormal.MaxSatBridge.unweighted_parameters",
+          "NPFormal.CNFIndependentTag.lift",
+          "NPFormal.CNFIndependentTag.size_add"
+        ],
+        "primitive_consumers": [],
+        "registered_suffix_consumers": [
+          "K25-maxsat-sat",
+          "K25-maxsat-sat-weighted",
+          "K25-maxsat-3sat",
+          "K25-maxsat-3sat-weighted",
+          "C10-directed-hamiltonian-cycle-maxsat",
+          "C10-directed-hamiltonian-cycle-weighted-partial-maxsat",
+          "C10-undirected-hamiltonian-cycle-maxsat",
+          "C10-undirected-hamiltonian-cycle-weighted-partial-maxsat",
+          "C10-tsp-maxsat",
+          "C10-tsp-weighted-partial-maxsat",
+          "C10-binary-ilp-maxsat",
+          "C10-binary-ilp-weighted-partial-maxsat",
+          "C10-vertex-cover-maxsat",
+          "C10-vertex-cover-weighted-partial-maxsat",
+          "C10-independent-set-maxsat",
+          "C10-independent-set-weighted-partial-maxsat",
+          "C10-clique-maxsat",
+          "C10-clique-weighted-partial-maxsat",
+          "C10-exact-cover-maxsat",
+          "C10-exact-cover-weighted-partial-maxsat",
+          "C10-set-cover-maxsat",
+          "C10-set-cover-weighted-partial-maxsat",
+          "C10-hitting-set-maxsat",
+          "C10-hitting-set-weighted-partial-maxsat",
+          "C10-graph-coloring-maxsat",
+          "C10-graph-coloring-weighted-partial-maxsat",
+          "C10-3-coloring-maxsat",
+          "C10-3-coloring-weighted-partial-maxsat",
+          "C10-subset-sum-maxsat",
+          "C10-subset-sum-weighted-partial-maxsat",
+          "C10-knapsack-maxsat",
+          "C10-knapsack-weighted-partial-maxsat",
+          "C10-partition-maxsat",
+          "C10-partition-weighted-partial-maxsat",
+          "C10-max-cut-maxsat",
+          "C10-max-cut-weighted-partial-maxsat",
+          "C10-maxsat-weighted-partial-maxsat",
+          "C10-weighted-partial-maxsat-maxsat",
+          "C10-directed-hamiltonian-path-maxsat",
+          "C10-directed-hamiltonian-path-weighted-partial-maxsat",
+          "C10-undirected-hamiltonian-path-maxsat",
+          "C10-undirected-hamiltonian-path-weighted-partial-maxsat",
+          "C10-st-directed-hamiltonian-path-maxsat",
+          "C10-st-directed-hamiltonian-path-weighted-partial-maxsat",
+          "C10-steiner-tree-maxsat",
+          "C10-steiner-tree-weighted-partial-maxsat",
+          "C10-dominating-set-maxsat",
+          "C10-dominating-set-weighted-partial-maxsat",
+          "C10-set-packing-maxsat",
+          "C10-set-packing-weighted-partial-maxsat",
+          "C10-x3c-maxsat",
+          "C10-x3c-weighted-partial-maxsat",
+          "C10-3-dimensional-matching-maxsat",
+          "C10-3-dimensional-matching-weighted-partial-maxsat",
+          "C10-perfect-3-dimensional-matching-maxsat",
+          "C10-perfect-3-dimensional-matching-weighted-partial-maxsat",
+          "C10-positive-1-in-3sat-maxsat",
+          "C10-positive-1-in-3sat-weighted-partial-maxsat",
+          "C10-1-in-3sat-maxsat",
+          "C10-1-in-3sat-weighted-partial-maxsat",
+          "C10-nae-3sat-maxsat",
+          "C10-nae-3sat-weighted-partial-maxsat",
+          "C10-positive-nae-3sat-maxsat",
+          "C10-positive-nae-3sat-weighted-partial-maxsat",
+          "C10-circuit-sat-maxsat",
+          "C10-circuit-sat-weighted-partial-maxsat",
+          "C10-pseudo-boolean-sat-maxsat",
+          "C10-pseudo-boolean-sat-weighted-partial-maxsat",
+          "C10-qubo-threshold-maxsat",
+          "C10-qubo-threshold-weighted-partial-maxsat",
+          "C10-finite-csp-maxsat",
+          "C10-finite-csp-weighted-partial-maxsat",
+          "C10-binary-csp-maxsat",
+          "C10-binary-csp-weighted-partial-maxsat",
+          "C10-list-3-coloring-maxsat",
+          "C10-list-3-coloring-weighted-partial-maxsat",
+          "C10-precoloring-extension-3-maxsat",
+          "C10-precoloring-extension-3-weighted-partial-maxsat",
+          "C10-graph-homomorphism-maxsat",
+          "C10-graph-homomorphism-weighted-partial-maxsat",
+          "C10-subgraph-isomorphism-maxsat",
+          "C10-subgraph-isomorphism-weighted-partial-maxsat",
+          "C10-induced-subgraph-isomorphism-maxsat",
+          "C10-induced-subgraph-isomorphism-weighted-partial-maxsat",
+          "C10-feedback-vertex-set-maxsat",
+          "C10-feedback-vertex-set-weighted-partial-maxsat",
+          "C10-directed-feedback-vertex-set-maxsat",
+          "C10-directed-feedback-vertex-set-weighted-partial-maxsat",
+          "C10-directed-feedback-arc-set-maxsat",
+          "C10-directed-feedback-arc-set-weighted-partial-maxsat",
+          "C10-odd-cycle-transversal-maxsat",
+          "C10-odd-cycle-transversal-weighted-partial-maxsat",
+          "C10-vertex-clique-partition-maxsat",
+          "C10-vertex-clique-partition-weighted-partial-maxsat",
+          "C10-longest-path-maxsat",
+          "C10-longest-path-weighted-partial-maxsat",
+          "C10-longest-cycle-maxsat",
+          "C10-longest-cycle-weighted-partial-maxsat"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "1-in-3sat",
+            "target": "maxsat"
+          },
+          {
+            "source": "1-in-3sat",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "3-coloring",
+            "target": "maxsat"
+          },
+          {
+            "source": "3-coloring",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "maxsat"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "3sat",
+            "target": "maxsat"
+          },
+          {
+            "source": "3sat",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "binary-csp",
+            "target": "maxsat"
+          },
+          {
+            "source": "binary-csp",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "maxsat"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "maxsat"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "clique",
+            "target": "maxsat"
+          },
+          {
+            "source": "clique",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "maxsat"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "maxsat"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "maxsat"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "maxsat"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "dominating-set",
+            "target": "maxsat"
+          },
+          {
+            "source": "dominating-set",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "exact-cover",
+            "target": "maxsat"
+          },
+          {
+            "source": "exact-cover",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "maxsat"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "finite-csp",
+            "target": "maxsat"
+          },
+          {
+            "source": "finite-csp",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "maxsat"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "maxsat"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "hitting-set",
+            "target": "maxsat"
+          },
+          {
+            "source": "hitting-set",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "independent-set",
+            "target": "maxsat"
+          },
+          {
+            "source": "independent-set",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "maxsat"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "knapsack",
+            "target": "maxsat"
+          },
+          {
+            "source": "knapsack",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "maxsat"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "maxsat"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "longest-path",
+            "target": "maxsat"
+          },
+          {
+            "source": "longest-path",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "max-cut",
+            "target": "maxsat"
+          },
+          {
+            "source": "max-cut",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "maxsat",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "maxsat"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "maxsat"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "partition",
+            "target": "maxsat"
+          },
+          {
+            "source": "partition",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "maxsat"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "maxsat"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "maxsat"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "maxsat"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "maxsat"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "maxsat"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "sat",
+            "target": "maxsat"
+          },
+          {
+            "source": "sat",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "set-cover",
+            "target": "maxsat"
+          },
+          {
+            "source": "set-cover",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "set-packing",
+            "target": "maxsat"
+          },
+          {
+            "source": "set-packing",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "maxsat"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "maxsat"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "maxsat"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "subset-sum",
+            "target": "maxsat"
+          },
+          {
+            "source": "subset-sum",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "tsp",
+            "target": "maxsat"
+          },
+          {
+            "source": "tsp",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "maxsat"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "maxsat"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "maxsat"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "maxsat"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "weighted-partial-maxsat"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "maxsat"
+          },
+          {
+            "source": "x3c",
+            "target": "maxsat"
+          },
+          {
+            "source": "x3c",
+            "target": "weighted-partial-maxsat"
+          }
+        ],
+        "applicable_contracts": [
+          "decision",
+          "exact",
+          "strict_division"
+        ],
+        "strict_factor": 2,
+        "scope": "Fix a bijective CNF prefix and require every row. The optional minimized suffix attains joint minima for clauses, occurrences, width and numeric field sizes under mutual single-row subsumption after normalization. With critical rejecting words this extends to all equivalent CNFs on those variables. Strict competitors use independent free tags. Other prefixes, arbitrary thresholds and soft rows are outside the class.",
+        "relative_reference_dominance": true,
+        "full_primitive_optimality": false,
+        "full_route_optimality": false
       }
     ],
     "reusable_modules": [
@@ -22183,7 +22740,7 @@
   "problem_count": 50,
   "ordered_cells": 2500,
   "globally_proven_cells": 0,
-  "scoped_route_optimality_cells": 220,
+  "scoped_route_optimality_cells": 318,
   "interpretation": "Unproved is not a claim of suboptimality or existence under each raw count contract. Normalized variants remain separately named.",
   "cells": [
     {
@@ -22358,14 +22915,20 @@
       "target": "maxsat",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
+      ]
     },
     {
       "source": "sat",
       "target": "weighted-partial-maxsat",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
+      ]
     },
     {
       "source": "sat",
@@ -22802,14 +23365,20 @@
       "target": "maxsat",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
+      ]
     },
     {
       "source": "3sat",
       "target": "weighted-partial-maxsat",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
+      ]
     },
     {
       "source": "3sat",
@@ -23258,6 +23827,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-cycle-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -23268,6 +23840,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-cycle-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -23769,6 +24344,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-cycle-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -23779,6 +24357,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-cycle-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -24292,6 +24873,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-tsp-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -24302,6 +24886,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-tsp-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -24792,6 +25379,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -24802,6 +25392,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -25300,6 +25893,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -25310,6 +25906,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -25814,6 +26413,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -25824,6 +26426,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -26328,6 +26933,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -26338,6 +26946,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -26851,6 +27462,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -26861,6 +27475,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -27348,6 +27965,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -27358,6 +27978,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -27848,6 +28471,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -27858,6 +28484,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -28348,6 +28977,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -28358,6 +28990,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -28845,6 +29480,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -28855,6 +29493,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -29333,6 +29974,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -29343,6 +29987,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -29833,6 +30480,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -29843,6 +30493,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -30327,6 +30980,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -30337,6 +30993,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -30863,6 +31522,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-max-cut-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -30873,6 +31535,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-max-cut-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -31406,6 +32071,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -31899,6 +32567,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -32396,6 +33067,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -32406,6 +33080,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -32919,6 +33596,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-path-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -32929,6 +33609,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-path-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -33413,6 +34096,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-st-directed-hamiltonian-path-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -33423,6 +34109,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-st-directed-hamiltonian-path-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -33913,6 +34602,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -33923,6 +34615,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -34416,6 +35111,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -34426,6 +35124,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -34942,6 +35643,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -34952,6 +35656,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -35436,6 +36143,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -35446,6 +36156,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -35962,6 +36675,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-dimensional-matching-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -35972,6 +36688,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-dimensional-matching-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -36462,6 +37181,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-perfect-3-dimensional-matching-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -36472,6 +37194,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-perfect-3-dimensional-matching-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -36953,6 +37678,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -36963,6 +37691,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -37447,6 +38178,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -37457,6 +38191,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -37941,6 +38678,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -37951,6 +38691,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -38438,6 +39181,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -38448,6 +39194,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -38935,6 +39684,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -38945,6 +39697,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -39438,6 +40193,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -39448,6 +40206,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -39941,6 +40702,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -39951,6 +40715,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -40441,6 +41208,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -40451,6 +41221,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -40929,6 +41702,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -40939,6 +41715,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -41423,6 +42202,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -41433,6 +42215,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -41923,6 +42708,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -41933,6 +42721,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -42417,6 +43208,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -42427,6 +43221,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -42914,6 +43711,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -42924,6 +43724,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -43411,6 +44214,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -43421,6 +44227,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -43914,6 +44723,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -43924,6 +44736,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -44420,6 +45235,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -44430,6 +45248,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -44926,6 +45747,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -44936,6 +45760,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -45432,6 +46259,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -45442,6 +46272,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -45941,6 +46774,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -45951,6 +46787,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -46473,6 +47312,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -46483,6 +47325,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -47005,6 +47850,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {
@@ -47015,6 +47863,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-weighted-partial-maxsat"
+      ],
+      "lean_scoped_route_components": [
+        "maxsat-required-clause-frontier"
       ]
     },
     {

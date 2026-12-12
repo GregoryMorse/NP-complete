@@ -20,7 +20,7 @@ The December 10 registration check covers all 2,500 selected cells for raw count
 | Parameters | Full destination vectors, bit widths, structural statistics and scenario assumptions | Executable formulas and tests exist; the fresh-prefix compiler vector is Lean-proved. |
 | Components | Complete template, every allowed gadget represented, lower bounds and matching upper constructions | Four all-helper constraint lower bounds; eight fixed-slot exclusions; exact-one/NAE helper bounds; and OR4 helper-coordinate bounds with matching exact/division constructions are checked by Lean. Complete isolated OR4/OR5/OR6 exact/strict size minima, OR4/OR5 decision elimination, the complete retained-port OR4 decision/exact/strict vectors and actual witness maps are checked. Other families remain open. |
 | Layouts/composition | Retained boundaries, disjoint private witnesses, shared references, arithmetic widths, exact cost accumulation | Generic composition/gluing and concrete private CNF flattening are proved. The actual OR4 compiler has independent-template exact/strict optima, decision bounds/attainment and one global division bit. Isolated/recursive compiler and remaining graph/numeric adapters remain open; the complete mixed-ILP arithmetic adapter is now proved. |
-| Route frontier | Compare compatible direct and fallback constructions over feasible parameter regions | The atlas has scoped route proofs in 220 cells. Guarded ranks share count-family optima in SAT, 3SAT, binary ILP, Knapsack, Subset Sum, labeled 3-coloring and the three graph-subset targets. Clique partition compares sixteen prefix/suffix combinations per numeric endpoint. Signed graph deletion compares 96 across four source kinds and three numeric endpoints. Other prefix portfolios and the full literature comparison remain open. |
+| Route frontier | Compare compatible direct and fallback constructions over feasible parameter regions | The atlas has scoped route proofs in 318 of 2,500 cells (12.72%). Of these, 98 compare all-required MaxSAT suffixes after a fixed exact prefix. Guarded ranks share count-family optima in SAT, 3SAT, binary ILP, Knapsack, Subset Sum, labeled 3-coloring and the three graph-subset targets. Clique partition compares sixteen prefix/suffix combinations per numeric endpoint. Signed graph deletion compares 96 across four source kinds and three numeric endpoints. Other prefix portfolios and the full literature comparison remain open. |
 | Unrestricted optimality | Lower bound over every polynomial algorithm/encoding, beyond a chosen gadget or route class | Unproved. A local gadget minimum or shortest registered route does not supply this theorem. |
 | Solver transfer | Sound partial-state deductions, compact explanations, count reconstruction and measured performance | Existing mechanisms provide a starting point. Full cross-domain technique coverage and performance gains remain research work. |
 
@@ -177,7 +177,11 @@ and bounds the relevant graph orders and edge counts. Source count
 small-edge degree bounds. Those thirteen graphs also give the
 complete exact count-30 frontier. Lean proves all eighteen Pareto
 points for exact count 60 and strict count 30 across all Clique
-graphs and thresholds. The compiler constructs each point directly.
+graphs and thresholds. It also proves all 22 points for exact count
+120 and strict count 60. For every required count `15*2^e`, all
+edge counts below `choose(e+4,2)` attain the order bound. The compiler
+uses binary search to skip the infeasible sparse points and constructs
+each remaining one directly. [General proof](research/ranked_choices/CliqueCompleteFrontier.lean).
 The closed clique capacity
 eliminates infeasible edge counts and gives optimal padding when
 its lower bound fits the core. The core census retains explicit
@@ -582,6 +586,26 @@ proves the metadata minimum for the all-hard weighted encoding on the
 fixed tape. The duplicate-row cutoff can reduce the signed MaxSAT field
 and attains the field minimum when a word misses exactly that many
 copies. [Scope and formulas](K25.md#sat-and-3sat-to-maxsat) · [Lean and Python replay](results/maxsat-routes-lean.json).
+
+### All-required MaxSAT suffixes
+
+The optional [clause compiler](research/maxsat/clause_frontier.py)
+applies to four direct and 94 composed exact routes into the two
+MaxSAT targets. The prefix stays fixed. Every retained clause must
+hold. Lean proves simultaneous minima for row count, occurrences,
+maximum width and numeric metadata under mutual single-clause
+subsumption after normalization. The comparison extends to arbitrary
+equivalent CNFs on the same variables under the critical assignment
+condition, including unate outputs. Decision and exact use the same
+map. Strict recovery adds one independent bit and doubles each fiber.
+This strict reference is larger and remains opt-in.
+
+The replay enumerates 392 target inventories across both contracts
+on positive and negative fixtures for all 98 cells. Another 751
+CNF profiles compare the emitted tapes with Lean, with complete
+inventories through five source bits. The proof leaves arbitrary soft
+objectives, thresholds, changes of prefix and general auxiliary
+encodings open. [Proof and scope](RESEARCH_RESULTS.md#rr096-fixed-prefix-maxsat-size-bounds-from-critical-assignments) · [Replay](results/maxsat-clause-frontier-lean.json).
 
 ### MaxSAT to SAT and 3-CNF
 
