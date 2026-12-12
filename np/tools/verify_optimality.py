@@ -24,6 +24,7 @@ def main():
         'np.tests.test_gadget_unfold','np.tests.test_or_recurrence','np.tests.test_hamiltonian_counting','np.tests.test_tsp_costs','np.tests.test_tsp','np.tests.test_subset_duality','np.tests.test_subset_ilp','np.tests.test_ilp_polarity','np.tests.test_checked_masks','np.tests.test_weighted_rows','np.tests.test_witness_cover','np.tests.test_functional_blocks','np.tests.test_arithmetic_circuits','np.tests.test_ilp_frontend','np.tests.test_cell_widths']
     modules.append('np.tests.test_seeded_rows')
     modules.append('np.tests.test_witness_width')
+    modules.append('np.tests.test_paired_cover')
     modules.append('np.tests.test_parity_sum_context')
     modules.append('np.tests.test_parity_slices')
     modules.append('np.tests.test_word_programs')
@@ -125,7 +126,8 @@ def main():
     files += [ROOT/'research/anchor_free_exact_one.md',ROOT/'research/or4_reencoding.md',ROOT/'research/or4_reencoding.py',ROOT/'tests/test_optimality_scope.py',ROOT/'research/or5_symbolic_proof.md',ROOT/'research/retained_or4_cores.md',ROOT/'research/or4_compiler_layout.md',ROOT/'research/hamiltonian_matrix_proof.md',ROOT/'research/hamiltonian_symmetry_proof.md',ROOT/'research/hamiltonian_split_proof.md',ROOT/'HAMILTONIAN.md']
     files += [ROOT/'rubin.py',ROOT/'tests/test_rubin.py',ROOT/'research/hamiltonian_path_attachment.md']
     files += [ROOT/'tests/test_witness_width.py', ROOT/'tests/test_formal_artifacts.py',
-              ROOT/'research/witness_width/README.md']
+              ROOT/'research/witness_width/README.md', ROOT/'tests/test_paired_cover.py',
+              ROOT/'research/paired_cover/README.md']
     files += [ROOT/'RESEARCH_RESULTS.md',ROOT/'PAPERS.md',ROOT/'research/ranked_choices/README.md',
               ROOT/'research/component_recoding.py',ROOT/'research/or4_optimality.py',ROOT/'research/or4_optimality.json',ROOT/'tests/test_component_recoding.py']
     files += [ROOT/p for p in research_sources]+[ROOT/'results/research_verification.json']
@@ -224,6 +226,7 @@ def main():
                  'cut-guarded-routes-lean.json', 'maxsat-routes-lean.json', 'maxsat-cnf-outgoing-lean.json',
                  'maxsat-clause-frontier-lean.json',
                  'terminal-hamiltonian-lean.json', 'optional-hamiltonian-lean.json', 'witness-width-lean.json',
+                 'paired-cover-lean.json',
                  'tsp-sorted-tour-lean.json', 'tsp-tour-decoder-lean.json', 'tsp-arithmetic-lean.json',
                  'tsp-cycle-frontier-lean.json', 'tsp-degree-rows-lean.json', 'tsp-registered-routes-lean.json',
                  'tsp-exact-two-minima-lean.json', 'tsp-compact-cnf-lean.json', 'ranked-counted-routes-lean.json',

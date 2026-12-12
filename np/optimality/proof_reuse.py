@@ -3135,6 +3135,54 @@ def ranked_choice_components():
     return result
 
 
+def paired_cover_components(data, components):
+    """Replace only the final domination suffix of a previously checked exact route."""
+    from np.research.paired_cover import verify as audit
+    from np.routing import route_registry
+
+    receipt = current_focused_receipt(audit.RECEIPT, audit.DECLARATIONS)
+    if receipt is None or receipt.get('generated_sha256') != audit.program_digest():
+        return []
+    roster = list(audit.routes.consumers(data, route_registry()))
+    if (roster != receipt.get('registered_consumers')
+            or receipt.get('prefixes', {}).get('inventories') != 6 * len(roster)
+            or not set(audit.INPUTS) <= receipt['sha256'].keys()):
+        return []
+    checked = [c for c in components if c['evidence'] == 'kernel_checked_component']
+    registered = {r for c in checked for r in c.get('exact_route_consumers', ())}
+    direct = {r for c in checked if c['id'] == 'domination-registered-exact-routes'
+              for r in c['primitive_consumers']}
+    result = []
+    for key, targets, scope in (
+        ('paired-literal-coverage', {audit.routes.COVER, audit.routes.HITTING},
+         'Use paired false/true slots with budget one per variable in total, including one independent '
+         'binary variable for strict division. Minimize obligations, incidences and largest support on '
+         'the fixed slots while preserving coverage before the budget. With private failures and repairs '
+         'the same minima hold for arbitrary matrices equivalent only within budget, including unate tapes. '
+         'Pairwise separation also bounds the number of obligations. Flexible inputs with an isolated '
+         'model force 2n obligations and 4n incidences or more. Implication cycles attain both bounds.'),
+        ('private-domination-frontier', {audit.routes.DOM},
+         'One block per variable with two singleton truth states and a private vertex, one test vertex '
+         'per clause, and simple literal wires. Decision allows extra singleton states. Exact forbids '
+         'them. Strict adds a detached single-pick component with at least two choices. Minimize vertices '
+         'and edges under mutual single-row implication, or equivalent CNF with critical rejecting words.'),
+    ):
+        active = [r for r in roster if r['target'] in targets and r['suffix'][0] in direct
+                  and (r['id'] in registered or r['id'] in direct)]
+        if not active:
+            continue
+        cells = sorted({(r['source'], r['target']) for r in active})
+        result.append(dict(
+            id=key, verification=audit.RECEIPT, evidence='kernel_checked_component',
+            theorems=list(audit.DECLARATIONS), primitive_consumers=[],
+            registered_suffix_consumers=[r['id'] for r in active],
+            scoped_route_cells=[dict(source=s, target=t) for s, t in cells],
+            applicable_contracts=['decision', 'exact', 'strict_division'], strict_factor=2,
+            scope='Fix a bijective CNF prefix. ' + scope,
+            full_primitive_optimality=False, full_route_optimality=False))
+    return result
+
+
 def witness_width_components(data):
     """Only attach the precise plans whose typed statements and replays were checked."""
     from np.research.witness_width import plans, verify
@@ -4674,4 +4722,5 @@ def formal_components(data):
     result['components'].extend(maxsat_frontier_components(data, result['components']))
     result['components'].extend(terminal_port_components(data, result['components']))
     result['components'].extend(witness_width_components(data))
+    result['components'].extend(paired_cover_components(data, result['components']))
     return result

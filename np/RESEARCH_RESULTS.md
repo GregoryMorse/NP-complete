@@ -2484,3 +2484,67 @@ ordinary witness dimension and leaves the encoded size and decision
 contract open.
 
 [Proof and reproduction](research/witness_width/README.md) · [Plan list and evidence](results/witness-width-lean.json).
+
+## RR100. Repair certificates for paired coverage and three domination contracts
+
+**Status.** Lean checks the scoped minima and witness constructions.
+The paired assignment construction and triangle are standard ideas. The
+repair criterion, its unate specialization and their reuse across these
+suffixes are candidates for comparison with prior work. Priority is open.
+
+On the two signed choices per variable, let every surviving clause and
+every opposite-sign pair define an obligation. Keep only the minimal
+supports. A unit thereby absorbs its pair. The resulting Set Cover matrix
+and its Hitting Set transpose have the least number of obligations, total
+incidences and maximum obligation size among matrices on the same choices
+with the same coverage predicate before the budget.
+
+The stronger result allows arbitrary rewiring that agrees only on selections
+within budget. For every retained obligation exhibit a selection missing
+just that obligation and a repair for each member adding only that member.
+The competitor must contain distinct obligations paying at least the same
+costs. Every unate tape admits these witnesses. On two variables the
+65,536-matrix census found 311 of 512 tapes with certificates. These
+coincide exactly with the budgeted optima in this census. The coincidence
+is a finite observation. The mixed-sign formula (x ∨ y) ∧ (x ∨ ¬y) shows
+why dropping the certificate hypothesis can fail.
+
+For private domination blocks, decision admits three vertices and three
+edges per bit, exact counting requires four and five, and a detached
+single-pick tag adds just two vertices and one edge for strict division.
+The clause costs are one vertex per retained row and one edge per literal.
+On x ∨ y the three modes give 5, 3 and 6 solutions respectively.
+
+The fixed-prefix alternatives reach 132 previously uncovered pairs.
+One ternary clause takes 6 sets, 4 elements and 9 incidences via paired
+coverage, versus 13, 7 and 22 through the compact graph detour. The
+Python checks include 750 Lean output comparisons and 6,028 full witness
+inventories. Alternative prefixes, general graph encodings and full
+Python refinement remain open.
+
+[Constructions and proof scopes](research/paired_cover/README.md) · [Verification](results/paired-cover-lean.json).
+
+## RR101. Isolated SAT models force twice as many coverage tests as variables
+
+**Status.** Lean proves the lower bound and matching implication-cycle
+construction. It also checks a counterexample to necessity of the repair
+criterion from RR100. Literature priority is unassessed.
+
+Fix two choice slots per variable and budget n. Suppose some satisfying
+assignment has no satisfying one-bit neighbor, and each variable takes
+both values across the solution set. Every equivalent coverage system
+on these slots needs at least 2n tests and 4n incidences. Removing each
+selected slot must break two separate tests. Otherwise one alternative
+slot could repair the selection, producing either a forbidden neighbor
+or a selection missing a variable. No test can be charged to two removed
+slots. For each n ≥ 2 a cycle of binary implications attains both bounds.
+This result concerns ordinary exact choices and does not apply directly
+to a formula padded with a free tag bit.
+
+For (¬x ∨ ¬z) ∧ (¬x ∨ ¬y) ∧ (x ∨ y), a private failure cannot be
+repaired in one of the required directions. Six pairwise incompatible
+rejections prove the three optima anyway. The independent census finds
+56 such gaps in repair coverage among 284 optimal three-variable
+antichains. This resolves the apparent coincidence at two variables.
+
+[Proof and census details](research/paired_cover/README.md#beyond-single-slot-repairs) · [Isolated assignment](research/paired_cover/IsolatedAssignment.lean) · [Implication cycle](research/paired_cover/CycleMinimum.lean) · [Packing counterexample](research/paired_cover/PackingExample.lean).

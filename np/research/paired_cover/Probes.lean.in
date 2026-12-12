@@ -1,0 +1,51 @@
+namespace NPFormal.PairedProbes
+open Lean PairedCover
+
+def setJson (p : SetInstance) : Json := Json.arr #[
+  toJson p.elements, toJson p.rows, toJson p.bound, toJson
+    ((List.finRange p.rows).map fun i =>
+      ((List.finRange p.elements).filter fun j => p.incidence j i).map Fin.val)]
+
+def graphJson (p : SubsetDuality.Instance) : Json := Json.arr #[
+  toJson p.graph.n, toJson p.bound,
+  toJson ((FiniteGraphCounts.edges p.graph.adjacent).map fun e => [e.1.val,e.2.val])]
+
+def bits {n : Nat} (w : Fin n → Bool) : Json := toJson (List.ofFn w)
+
+def run (p : CNF) : IO Unit := do
+  let id := ParsimoniousReduction.refl satProblem
+  let a := direct
+  let b := hitting
+  let c := tagged id direct
+  let d := tagged id hitting
+  let e := DominationTag.exact
+  let f := DominationTag.strict
+  let q := ClauseFrontier.output p
+  let x := DecisionTriangle.reduction
+  let mut pairs : Array Json := #[]
+  if p.n ≤ 5 then
+    for i in [:2^p.n] do
+      let w := fun j : Fin p.n => Nat.testBit i j.val
+      if yes : p.clauses.all (MaxSatBridge.hit w)=true then
+        let v : Solutions satProblem p := ⟨w,(MaxSatBridge.all_hits p w).mpr (List.all_eq_true.mp yes)⟩
+        let r := (a.witnesses p).encode v
+        let s := (b.witnesses p).encode v
+        let t := (e.witnesses p).encode v
+        let u := DecisionTriangle.lift q w
+        for tag in List.finRange 2 do
+          let i1 := (c.witnesses p).decode (v,tag)
+          let i2 := (d.witnesses p).decode (v,tag)
+          let i3 := (f.witnesses p).decode (v,tag)
+          let back1 := (c.witnesses p).encode i1
+          let back2 := (d.witnesses p).encode i2
+          let back3 := (f.witnesses p).encode i3
+          pairs := pairs.push (Json.arr #[bits w,toJson tag.val,bits r.val,bits s.val,bits t.val,
+             bits u,bits i1.val,bits i2.val,bits i3.val,
+             bits ((a.witnesses p).decode r).val,bits ((b.witnesses p).decode s).val,
+             bits ((e.witnesses p).decode t).val,bits (DecisionTriangle.decode q u),
+             bits back1.1.val,toJson back1.2.val,bits back2.1.val,toJson back2.2.val,
+             bits back3.1.val,toJson back3.2.val])
+  IO.println (Json.arr #[setJson (a.map p),setJson (b.map p),setJson (c.map p),setJson (d.map p),
+    graphJson (e.map p),graphJson (f.map p),graphJson (x.map p),Json.arr pairs]).compress
+
+end NPFormal.PairedProbes

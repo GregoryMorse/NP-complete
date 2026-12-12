@@ -20,12 +20,30 @@ The December 10 registration check covers all 2,500 selected cells for raw count
 | Parameters | Full destination vectors, bit widths, structural statistics and scenario assumptions | Executable formulas and tests exist; the fresh-prefix compiler vector is Lean-proved. |
 | Components | Complete template, every allowed gadget represented, lower bounds and matching upper constructions | Four all-helper constraint lower bounds; eight fixed-slot exclusions; exact-one/NAE helper bounds; and OR4 helper-coordinate bounds with matching exact/division constructions are checked by Lean. Complete isolated OR4/OR5/OR6 exact/strict size minima, OR4/OR5 decision elimination, the complete retained-port OR4 decision/exact/strict vectors and actual witness maps are checked. Other families remain open. |
 | Layouts/composition | Retained boundaries, disjoint private witnesses, shared references, arithmetic widths, exact cost accumulation | Generic composition/gluing and concrete private CNF flattening are proved. The actual OR4 compiler has independent-template exact/strict optima, decision bounds/attainment and one global division bit. Isolated/recursive compiler and remaining graph/numeric adapters remain open; the complete mixed-ILP arithmetic adapter is now proved. |
-| Route frontier | Compare compatible direct and fallback constructions over feasible parameter regions | **768 of 2,500 ordered pairs (30.72%)** have at least one scoped route optimum. The earlier 729 comprise 220 other comparisons, 363 guarded Hamiltonian layouts and suffixes, 48 signed exact-one layouts and 98 all-required MaxSAT suffixes. The last three groups fix an exact CNF prefix. The 56 witness-width pairs overlap 17 of those 729, adding 39. There are 1,732 pairs without a scoped route optimum. |
+| Route frontier | Compare compatible direct and fallback constructions over feasible parameter regions | **900 of 2,500 ordered pairs (36%)** have at least one scoped route optimum. The earlier 729 comprise 220 other comparisons, 363 guarded Hamiltonian layouts and suffixes, 48 signed exact-one layouts and 98 all-required MaxSAT suffixes. The 56 witness-width pairs overlap 17 of those 729, adding 39. The new [paired coverage and domination suffixes](research/paired_cover/README.md) add 132 disjoint pairs, with 42 for Set Cover, 41 for Hitting Set and 49 for Dominating Set. There are 1,600 pairs without a scoped route optimum. |
 | Worst-case ordinary witness bits | Compare all target instances under a count requirement | [Lean proves](research/witness_width/README.md) the exact minimum n on 56 pairs and the strict-division minimum n+1 on 30 of those pairs. The divisor may depend on the input and must be at least two on every positive instance. |
 | Whole-cell optimality | Cover every size objective and all three contracts for the full reduction | Zero cells have this proof. A minimum for one coordinate leaves other coordinates and their tradeoffs open. |
 | Solver transfer | Sound partial-state deductions, compact explanations, count reconstruction and measured performance | Existing mechanisms provide a starting point. Full cross-domain technique coverage and performance gains remain research work. |
 
 ## Reuse unit
+
+The [paired coverage batch](research/paired_cover/README.md) reuses the
+clause antichain, critical assignments and distinct-row allocation lemmas.
+Its exact and factor-two coverage alternatives replace the registered
+graph detour after the same bijective CNF prefix. The domination alternatives
+use a triangle for decision, a diamond for exact counting, and a single
+detached edge for strict division. Their minima fix the block and clause
+interfaces. The coverage minima fix the selection coordinates, with a
+separate repair hypothesis when only selections within budget must agree.
+The [receipt](results/paired-cover-lean.json) tracks 66 checked declarations
+and 792 complete boundary inventories across the 132 paths. The original
+registry remains unchanged.
+
+The [three-variable follow-up](research/paired_cover/README.md#beyond-single-slot-repairs)
+proves that the repair criterion is sufficient and incomplete. Pairwise
+separation and an isolated-assignment argument extend the scope of the
+same cells. A directed cycle of implications attains both 2n obligations
+and 4n incidences for every n ≥ 2 within the paired representation.
 
 A reusable family description needs its boundary relation/decoder, finite or symbolic witness domain, three count contracts, parameter vector, allowed constraint signature, closure under substitution, layout/gluing assumptions, and component cost objectives. Proof evidence must state which of these hypotheses it discharges. Primitive and route records consume shared components; they must not copy or silently widen their scopes.
 

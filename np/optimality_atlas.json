@@ -25566,6 +25566,840 @@
         "scope": "Minimum worst-case ordinary target witness bits for n source witness bits. The lower bound admits any target with at least the required count. Every strict integer divisor must be at least two on each positive input. Free-bit plans are comparison witnesses only.",
         "full_primitive_optimality": false,
         "full_route_optimality": false
+      },
+      {
+        "id": "paired-literal-coverage",
+        "verification": "results/paired-cover-lean.json",
+        "evidence": "kernel_checked_component",
+        "theorems": [
+          "NPFormal.PairedCover.interpreted",
+          "NPFormal.PairedCover.reduced",
+          "NPFormal.PairedCover.rigid",
+          "NPFormal.PairedCover.on_source",
+          "NPFormal.PairedCover.direct",
+          "NPFormal.PairedCover.hitting",
+          "NPFormal.PairedCover.predicate_optimum",
+          "NPFormal.PairedCover.semantic_optimum",
+          "NPFormal.PairedCover.clause_failure",
+          "NPFormal.PairedCover.pair_failure",
+          "NPFormal.PairedCover.unate",
+          "NPFormal.PairedCover.physical_width",
+          "NPFormal.PairedCover.physical_cost",
+          "NPFormal.PairedCover.profile",
+          "NPFormal.PairedCover.budget_minimum",
+          "NPFormal.PairedCover.tag",
+          "NPFormal.PairedCover.tagged",
+          "NPFormal.PairedCover.factor_two",
+          "NPFormal.PairedCover.strict_profile",
+          "NPFormal.PairedCover.packing_bound",
+          "NPFormal.PairedCover.binary_floor",
+          "NPFormal.PairedCover.binary_costs",
+          "NPFormal.PairedCover.hole_strict",
+          "NPFormal.PairedCover.put_cost",
+          "NPFormal.PairedCover.selected_iff",
+          "NPFormal.PairedCover.cannot_replace",
+          "NPFormal.PairedCover.isolated_bound",
+          "NPFormal.PairedCover.raw_bound",
+          "NPFormal.PairedCover.narrow",
+          "NPFormal.PairedCover.isolated_optimum",
+          "NPFormal.PairedCover.Example.emitted",
+          "NPFormal.PairedCover.Example.separated",
+          "NPFormal.PairedCover.Example.optimum",
+          "NPFormal.PairedCover.Example.unrepaired",
+          "NPFormal.PairedCover.Cycle.different",
+          "NPFormal.PairedCover.Cycle.constants",
+          "NPFormal.PairedCover.Cycle.flexible",
+          "NPFormal.PairedCover.Cycle.isolated",
+          "NPFormal.PairedCover.Cycle.minimum",
+          "NPFormal.ClauseFrontier.agree",
+          "NPFormal.ClauseFrontier.reduce_spec",
+          "NPFormal.ClauseFrontier.local_minimum",
+          "NPFormal.ClauseFrontier.semantic_minimum",
+          "NPFormal.ClauseFrontier.unate_critical",
+          "NPFormal.DominationBlock.order_minimum",
+          "NPFormal.DominationBlock.edge_minimum",
+          "NPFormal.DominationBlock.diamond_size",
+          "NPFormal.DominationTag.dom_iff",
+          "NPFormal.DominationTag.tight",
+          "NPFormal.DominationTag.split",
+          "NPFormal.DominationTag.prod",
+          "NPFormal.DominationTag.exact",
+          "NPFormal.DominationTag.strict",
+          "NPFormal.DominationTag.one_edge",
+          "NPFormal.DominationTag.normalized_edges",
+          "NPFormal.DominationTag.profile",
+          "NPFormal.DominationTag.tag_minimum",
+          "NPFormal.DominationTag.minimum",
+          "NPFormal.DecisionTriangle.rigid",
+          "NPFormal.DecisionTriangle.builds",
+          "NPFormal.DecisionTriangle.recovers",
+          "NPFormal.DecisionTriangle.reduction",
+          "NPFormal.DecisionTriangle.edge_count",
+          "NPFormal.DecisionTriangle.block_minimum",
+          "NPFormal.DecisionTriangle.normalized_edges",
+          "NPFormal.DecisionTriangle.minimum"
+        ],
+        "primitive_consumers": [],
+        "registered_suffix_consumers": [
+          "C10-sat-set-cover",
+          "C10-sat-hitting-set",
+          "C10-3sat-set-cover",
+          "C10-3sat-hitting-set",
+          "C10-directed-hamiltonian-cycle-set-cover",
+          "C10-directed-hamiltonian-cycle-hitting-set",
+          "C10-undirected-hamiltonian-cycle-set-cover",
+          "C10-undirected-hamiltonian-cycle-hitting-set",
+          "C10-tsp-set-cover",
+          "C10-tsp-hitting-set",
+          "C10-binary-ilp-set-cover",
+          "C10-binary-ilp-hitting-set",
+          "C10-exact-cover-set-cover",
+          "C10-exact-cover-hitting-set",
+          "C10-graph-coloring-set-cover",
+          "C10-graph-coloring-hitting-set",
+          "C10-3-coloring-set-cover",
+          "C10-3-coloring-hitting-set",
+          "C10-subset-sum-set-cover",
+          "C10-subset-sum-hitting-set",
+          "C10-knapsack-set-cover",
+          "C10-knapsack-hitting-set",
+          "C10-partition-set-cover",
+          "C10-partition-hitting-set",
+          "C10-max-cut-set-cover",
+          "C10-max-cut-hitting-set",
+          "C10-maxsat-set-cover",
+          "C10-maxsat-hitting-set",
+          "C10-weighted-partial-maxsat-set-cover",
+          "C10-weighted-partial-maxsat-hitting-set",
+          "C10-directed-hamiltonian-path-set-cover",
+          "C10-directed-hamiltonian-path-hitting-set",
+          "C10-undirected-hamiltonian-path-set-cover",
+          "C10-undirected-hamiltonian-path-hitting-set",
+          "C10-st-directed-hamiltonian-path-set-cover",
+          "C10-st-directed-hamiltonian-path-hitting-set",
+          "C10-steiner-tree-set-cover",
+          "C10-steiner-tree-hitting-set",
+          "C10-x3c-set-cover",
+          "C10-x3c-hitting-set",
+          "C10-perfect-3-dimensional-matching-set-cover",
+          "C10-positive-1-in-3sat-set-cover",
+          "C10-positive-1-in-3sat-hitting-set",
+          "C10-1-in-3sat-set-cover",
+          "C10-1-in-3sat-hitting-set",
+          "C10-nae-3sat-set-cover",
+          "C10-nae-3sat-hitting-set",
+          "C10-positive-nae-3sat-set-cover",
+          "C10-positive-nae-3sat-hitting-set",
+          "C10-circuit-sat-set-cover",
+          "C10-circuit-sat-hitting-set",
+          "C10-pseudo-boolean-sat-set-cover",
+          "C10-pseudo-boolean-sat-hitting-set",
+          "C10-qubo-threshold-set-cover",
+          "C10-qubo-threshold-hitting-set",
+          "C10-finite-csp-set-cover",
+          "C10-finite-csp-hitting-set",
+          "C10-binary-csp-set-cover",
+          "C10-binary-csp-hitting-set",
+          "C10-list-3-coloring-set-cover",
+          "C10-list-3-coloring-hitting-set",
+          "C10-precoloring-extension-3-set-cover",
+          "C10-precoloring-extension-3-hitting-set",
+          "C10-graph-homomorphism-set-cover",
+          "C10-graph-homomorphism-hitting-set",
+          "C10-subgraph-isomorphism-set-cover",
+          "C10-subgraph-isomorphism-hitting-set",
+          "C10-induced-subgraph-isomorphism-set-cover",
+          "C10-induced-subgraph-isomorphism-hitting-set",
+          "C10-feedback-vertex-set-set-cover",
+          "C10-feedback-vertex-set-hitting-set",
+          "C10-directed-feedback-vertex-set-set-cover",
+          "C10-directed-feedback-vertex-set-hitting-set",
+          "C10-directed-feedback-arc-set-set-cover",
+          "C10-directed-feedback-arc-set-hitting-set",
+          "C10-odd-cycle-transversal-set-cover",
+          "C10-odd-cycle-transversal-hitting-set",
+          "C10-vertex-clique-partition-set-cover",
+          "C10-vertex-clique-partition-hitting-set",
+          "C10-longest-path-set-cover",
+          "C10-longest-path-hitting-set",
+          "C10-longest-cycle-set-cover",
+          "C10-longest-cycle-hitting-set"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "1-in-3sat",
+            "target": "hitting-set"
+          },
+          {
+            "source": "1-in-3sat",
+            "target": "set-cover"
+          },
+          {
+            "source": "3-coloring",
+            "target": "hitting-set"
+          },
+          {
+            "source": "3-coloring",
+            "target": "set-cover"
+          },
+          {
+            "source": "3sat",
+            "target": "hitting-set"
+          },
+          {
+            "source": "3sat",
+            "target": "set-cover"
+          },
+          {
+            "source": "binary-csp",
+            "target": "hitting-set"
+          },
+          {
+            "source": "binary-csp",
+            "target": "set-cover"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "hitting-set"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "set-cover"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "hitting-set"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "set-cover"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "hitting-set"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "set-cover"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "hitting-set"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "set-cover"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "hitting-set"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "set-cover"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "hitting-set"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "set-cover"
+          },
+          {
+            "source": "exact-cover",
+            "target": "hitting-set"
+          },
+          {
+            "source": "exact-cover",
+            "target": "set-cover"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "hitting-set"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "set-cover"
+          },
+          {
+            "source": "finite-csp",
+            "target": "hitting-set"
+          },
+          {
+            "source": "finite-csp",
+            "target": "set-cover"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "hitting-set"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "set-cover"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "hitting-set"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "set-cover"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "hitting-set"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "set-cover"
+          },
+          {
+            "source": "knapsack",
+            "target": "hitting-set"
+          },
+          {
+            "source": "knapsack",
+            "target": "set-cover"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "hitting-set"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "set-cover"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "hitting-set"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "set-cover"
+          },
+          {
+            "source": "longest-path",
+            "target": "hitting-set"
+          },
+          {
+            "source": "longest-path",
+            "target": "set-cover"
+          },
+          {
+            "source": "max-cut",
+            "target": "hitting-set"
+          },
+          {
+            "source": "max-cut",
+            "target": "set-cover"
+          },
+          {
+            "source": "maxsat",
+            "target": "hitting-set"
+          },
+          {
+            "source": "maxsat",
+            "target": "set-cover"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "hitting-set"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "set-cover"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "hitting-set"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "set-cover"
+          },
+          {
+            "source": "partition",
+            "target": "hitting-set"
+          },
+          {
+            "source": "partition",
+            "target": "set-cover"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "set-cover"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "hitting-set"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "set-cover"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "hitting-set"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "set-cover"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "hitting-set"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "set-cover"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "hitting-set"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "set-cover"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "hitting-set"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "set-cover"
+          },
+          {
+            "source": "sat",
+            "target": "hitting-set"
+          },
+          {
+            "source": "sat",
+            "target": "set-cover"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "hitting-set"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "set-cover"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "hitting-set"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "set-cover"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "hitting-set"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "set-cover"
+          },
+          {
+            "source": "subset-sum",
+            "target": "hitting-set"
+          },
+          {
+            "source": "subset-sum",
+            "target": "set-cover"
+          },
+          {
+            "source": "tsp",
+            "target": "hitting-set"
+          },
+          {
+            "source": "tsp",
+            "target": "set-cover"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "hitting-set"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "set-cover"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "hitting-set"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "set-cover"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "hitting-set"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "set-cover"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "hitting-set"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "set-cover"
+          },
+          {
+            "source": "x3c",
+            "target": "hitting-set"
+          },
+          {
+            "source": "x3c",
+            "target": "set-cover"
+          }
+        ],
+        "applicable_contracts": [
+          "decision",
+          "exact",
+          "strict_division"
+        ],
+        "strict_factor": 2,
+        "scope": "Fix a bijective CNF prefix. Use paired false/true slots with budget one per variable in total, including one independent binary variable for strict division. Minimize obligations, incidences and largest support on the fixed slots while preserving coverage before the budget. With private failures and repairs the same minima hold for arbitrary matrices equivalent only within budget, including unate tapes. Pairwise separation also bounds the number of obligations. Flexible inputs with an isolated model force 2n obligations and 4n incidences or more. Implication cycles attain both bounds.",
+        "full_primitive_optimality": false,
+        "full_route_optimality": false
+      },
+      {
+        "id": "private-domination-frontier",
+        "verification": "results/paired-cover-lean.json",
+        "evidence": "kernel_checked_component",
+        "theorems": [
+          "NPFormal.PairedCover.interpreted",
+          "NPFormal.PairedCover.reduced",
+          "NPFormal.PairedCover.rigid",
+          "NPFormal.PairedCover.on_source",
+          "NPFormal.PairedCover.direct",
+          "NPFormal.PairedCover.hitting",
+          "NPFormal.PairedCover.predicate_optimum",
+          "NPFormal.PairedCover.semantic_optimum",
+          "NPFormal.PairedCover.clause_failure",
+          "NPFormal.PairedCover.pair_failure",
+          "NPFormal.PairedCover.unate",
+          "NPFormal.PairedCover.physical_width",
+          "NPFormal.PairedCover.physical_cost",
+          "NPFormal.PairedCover.profile",
+          "NPFormal.PairedCover.budget_minimum",
+          "NPFormal.PairedCover.tag",
+          "NPFormal.PairedCover.tagged",
+          "NPFormal.PairedCover.factor_two",
+          "NPFormal.PairedCover.strict_profile",
+          "NPFormal.PairedCover.packing_bound",
+          "NPFormal.PairedCover.binary_floor",
+          "NPFormal.PairedCover.binary_costs",
+          "NPFormal.PairedCover.hole_strict",
+          "NPFormal.PairedCover.put_cost",
+          "NPFormal.PairedCover.selected_iff",
+          "NPFormal.PairedCover.cannot_replace",
+          "NPFormal.PairedCover.isolated_bound",
+          "NPFormal.PairedCover.raw_bound",
+          "NPFormal.PairedCover.narrow",
+          "NPFormal.PairedCover.isolated_optimum",
+          "NPFormal.PairedCover.Example.emitted",
+          "NPFormal.PairedCover.Example.separated",
+          "NPFormal.PairedCover.Example.optimum",
+          "NPFormal.PairedCover.Example.unrepaired",
+          "NPFormal.PairedCover.Cycle.different",
+          "NPFormal.PairedCover.Cycle.constants",
+          "NPFormal.PairedCover.Cycle.flexible",
+          "NPFormal.PairedCover.Cycle.isolated",
+          "NPFormal.PairedCover.Cycle.minimum",
+          "NPFormal.ClauseFrontier.agree",
+          "NPFormal.ClauseFrontier.reduce_spec",
+          "NPFormal.ClauseFrontier.local_minimum",
+          "NPFormal.ClauseFrontier.semantic_minimum",
+          "NPFormal.ClauseFrontier.unate_critical",
+          "NPFormal.DominationBlock.order_minimum",
+          "NPFormal.DominationBlock.edge_minimum",
+          "NPFormal.DominationBlock.diamond_size",
+          "NPFormal.DominationTag.dom_iff",
+          "NPFormal.DominationTag.tight",
+          "NPFormal.DominationTag.split",
+          "NPFormal.DominationTag.prod",
+          "NPFormal.DominationTag.exact",
+          "NPFormal.DominationTag.strict",
+          "NPFormal.DominationTag.one_edge",
+          "NPFormal.DominationTag.normalized_edges",
+          "NPFormal.DominationTag.profile",
+          "NPFormal.DominationTag.tag_minimum",
+          "NPFormal.DominationTag.minimum",
+          "NPFormal.DecisionTriangle.rigid",
+          "NPFormal.DecisionTriangle.builds",
+          "NPFormal.DecisionTriangle.recovers",
+          "NPFormal.DecisionTriangle.reduction",
+          "NPFormal.DecisionTriangle.edge_count",
+          "NPFormal.DecisionTriangle.block_minimum",
+          "NPFormal.DecisionTriangle.normalized_edges",
+          "NPFormal.DecisionTriangle.minimum"
+        ],
+        "primitive_consumers": [],
+        "registered_suffix_consumers": [
+          "K25-dom-sat",
+          "K25-dom-3sat",
+          "C10-directed-hamiltonian-cycle-dominating-set",
+          "C10-undirected-hamiltonian-cycle-dominating-set",
+          "C10-tsp-dominating-set",
+          "C10-binary-ilp-dominating-set",
+          "C10-vertex-cover-dominating-set",
+          "C10-independent-set-dominating-set",
+          "C10-clique-dominating-set",
+          "C10-exact-cover-dominating-set",
+          "C10-set-cover-dominating-set",
+          "C10-hitting-set-dominating-set",
+          "C10-graph-coloring-dominating-set",
+          "C10-3-coloring-dominating-set",
+          "C10-subset-sum-dominating-set",
+          "C10-knapsack-dominating-set",
+          "C10-partition-dominating-set",
+          "C10-max-cut-dominating-set",
+          "C10-maxsat-dominating-set",
+          "C10-weighted-partial-maxsat-dominating-set",
+          "C10-directed-hamiltonian-path-dominating-set",
+          "C10-undirected-hamiltonian-path-dominating-set",
+          "C10-st-directed-hamiltonian-path-dominating-set",
+          "C10-steiner-tree-dominating-set",
+          "C10-set-packing-dominating-set",
+          "C10-x3c-dominating-set",
+          "C10-3-dimensional-matching-dominating-set",
+          "C10-perfect-3-dimensional-matching-dominating-set",
+          "C10-positive-1-in-3sat-dominating-set",
+          "C10-1-in-3sat-dominating-set",
+          "C10-nae-3sat-dominating-set",
+          "C10-positive-nae-3sat-dominating-set",
+          "C10-circuit-sat-dominating-set",
+          "C10-pseudo-boolean-sat-dominating-set",
+          "C10-qubo-threshold-dominating-set",
+          "C10-finite-csp-dominating-set",
+          "C10-binary-csp-dominating-set",
+          "C10-list-3-coloring-dominating-set",
+          "C10-precoloring-extension-3-dominating-set",
+          "C10-graph-homomorphism-dominating-set",
+          "C10-subgraph-isomorphism-dominating-set",
+          "C10-induced-subgraph-isomorphism-dominating-set",
+          "C10-feedback-vertex-set-dominating-set",
+          "C10-directed-feedback-vertex-set-dominating-set",
+          "C10-directed-feedback-arc-set-dominating-set",
+          "C10-odd-cycle-transversal-dominating-set",
+          "C10-vertex-clique-partition-dominating-set",
+          "C10-longest-path-dominating-set",
+          "C10-longest-cycle-dominating-set"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "1-in-3sat",
+            "target": "dominating-set"
+          },
+          {
+            "source": "3-coloring",
+            "target": "dominating-set"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "dominating-set"
+          },
+          {
+            "source": "3sat",
+            "target": "dominating-set"
+          },
+          {
+            "source": "binary-csp",
+            "target": "dominating-set"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "dominating-set"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "dominating-set"
+          },
+          {
+            "source": "clique",
+            "target": "dominating-set"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "dominating-set"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "dominating-set"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "dominating-set"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "dominating-set"
+          },
+          {
+            "source": "exact-cover",
+            "target": "dominating-set"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "dominating-set"
+          },
+          {
+            "source": "finite-csp",
+            "target": "dominating-set"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "dominating-set"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "dominating-set"
+          },
+          {
+            "source": "hitting-set",
+            "target": "dominating-set"
+          },
+          {
+            "source": "independent-set",
+            "target": "dominating-set"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "dominating-set"
+          },
+          {
+            "source": "knapsack",
+            "target": "dominating-set"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "dominating-set"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "dominating-set"
+          },
+          {
+            "source": "longest-path",
+            "target": "dominating-set"
+          },
+          {
+            "source": "max-cut",
+            "target": "dominating-set"
+          },
+          {
+            "source": "maxsat",
+            "target": "dominating-set"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "dominating-set"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "dominating-set"
+          },
+          {
+            "source": "partition",
+            "target": "dominating-set"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "dominating-set"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "dominating-set"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "dominating-set"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "dominating-set"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "dominating-set"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "dominating-set"
+          },
+          {
+            "source": "sat",
+            "target": "dominating-set"
+          },
+          {
+            "source": "set-cover",
+            "target": "dominating-set"
+          },
+          {
+            "source": "set-packing",
+            "target": "dominating-set"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "dominating-set"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "dominating-set"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "dominating-set"
+          },
+          {
+            "source": "subset-sum",
+            "target": "dominating-set"
+          },
+          {
+            "source": "tsp",
+            "target": "dominating-set"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "dominating-set"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "dominating-set"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "dominating-set"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "dominating-set"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "dominating-set"
+          },
+          {
+            "source": "x3c",
+            "target": "dominating-set"
+          }
+        ],
+        "applicable_contracts": [
+          "decision",
+          "exact",
+          "strict_division"
+        ],
+        "strict_factor": 2,
+        "scope": "Fix a bijective CNF prefix. One block per variable with two singleton truth states and a private vertex, one test vertex per clause, and simple literal wires. Decision allows extra singleton states. Exact forbids them. Strict adds a detached single-pick component with at least two choices. Minimize vertices and edges under mutual single-row implication, or equivalent CNF with critical rejecting words.",
+        "full_primitive_optimality": false,
+        "full_route_optimality": false
       }
     ],
     "reusable_modules": [
@@ -26420,7 +27254,7 @@
   "ordered_cells": 2500,
   "globally_proven_cells": 0,
   "witness_width_optimality_cells": 56,
-  "scoped_route_optimality_cells": 768,
+  "scoped_route_optimality_cells": 900,
   "interpretation": "Unproved is not a claim of suboptimality or existence under each raw count contract. Normalized variants remain separately named.",
   "cells": [
     {
@@ -26553,6 +27387,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-sat-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -26563,6 +27400,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-sat-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -26738,7 +27578,10 @@
       "target": "dominating-set",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
+      ]
     },
     {
       "source": "sat",
@@ -27164,6 +28007,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3sat-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -27174,6 +28020,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3sat-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -27351,7 +28200,10 @@
       "target": "dominating-set",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
+      ]
     },
     {
       "source": "3sat",
@@ -27721,6 +28573,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-cycle-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -27731,6 +28586,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-cycle-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -27867,6 +28725,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-cycle-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -28236,6 +29097,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-cycle-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -28246,6 +29110,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-cycle-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -28396,6 +29263,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-cycle-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -28774,6 +29644,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-tsp-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -28784,6 +29657,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-tsp-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -28943,6 +29819,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-tsp-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -29312,6 +30191,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -29322,6 +30204,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -29476,6 +30361,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -30117,6 +31005,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -30795,6 +31686,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -31473,6 +32367,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -31913,6 +32810,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -31923,6 +32823,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -32079,6 +32982,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -32648,6 +33554,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -33242,6 +34151,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -33639,6 +34551,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -33649,6 +34564,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -33800,6 +34718,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -34172,6 +35093,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -34182,6 +35106,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -34330,6 +35257,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -34728,6 +35658,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -34738,6 +35671,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -34897,6 +35833,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -35320,6 +36259,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -35330,6 +36272,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -35478,6 +36423,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -35881,6 +36829,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -35891,6 +36842,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -36030,6 +36984,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -36426,6 +37383,9 @@
       ],
       "lean_verified_conditional_count_routes": [
         "odd-clique-division-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -36439,6 +37399,9 @@
       ],
       "lean_verified_conditional_count_routes": [
         "odd-clique-division-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -36602,6 +37565,9 @@
       ],
       "lean_verified_conditional_count_routes": [
         "odd-clique-division-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -37004,6 +37970,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -37014,6 +37983,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -37162,6 +38134,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -37534,6 +38509,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -37544,6 +38522,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -37692,6 +38673,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -38058,6 +39042,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -38068,6 +39055,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -38210,6 +39200,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -38591,6 +39584,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-path-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -38601,6 +39597,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-path-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -38754,6 +39753,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-path-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -39105,6 +40107,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-st-directed-hamiltonian-path-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -39115,6 +40120,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-st-directed-hamiltonian-path-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -39257,6 +40265,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-st-directed-hamiltonian-path-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -39623,6 +40634,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -39633,6 +40647,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -39784,6 +40801,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -40968,6 +41988,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -41371,6 +42394,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -41381,6 +42407,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -41535,6 +42564,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -42094,6 +43126,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-dimensional-matching-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -42463,6 +43498,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-perfect-3-dimensional-matching-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -42627,6 +43665,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-perfect-3-dimensional-matching-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -42987,6 +44028,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -42997,6 +44041,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -43151,6 +44198,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -43511,6 +44561,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -43521,6 +44574,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -43675,6 +44731,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -44035,6 +45094,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -44045,6 +45107,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -44199,6 +45264,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -44565,6 +45633,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -44575,6 +45646,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -44729,6 +45803,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -45095,6 +46172,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -45105,6 +46185,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -45259,6 +46342,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -45654,6 +46740,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -45664,6 +46753,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -45818,6 +46910,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -46190,6 +47285,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -46200,6 +47298,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -46354,6 +47455,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -46723,6 +47827,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -46733,6 +47840,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -46887,6 +47997,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -47244,6 +48357,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -47254,6 +48370,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -47408,6 +48527,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -47771,6 +48893,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -47781,6 +48906,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -47935,6 +49063,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -48304,6 +49435,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -48314,6 +49448,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -48468,6 +49605,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -48831,6 +49971,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -48841,6 +49984,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -48995,6 +50141,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -49361,6 +50510,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -49371,6 +50523,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -49525,6 +50680,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -49891,6 +51049,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -49901,6 +51062,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -50055,6 +51219,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -50421,6 +51588,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -50431,6 +51601,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -50591,6 +51764,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -50960,6 +52136,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -50970,6 +52149,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -51130,6 +52312,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -51499,6 +52684,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -51509,6 +52697,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -51669,6 +52860,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -52038,6 +53232,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -52048,6 +53245,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -52208,6 +53408,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -52577,6 +53780,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -52587,6 +53793,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -52750,6 +53959,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -53143,6 +54355,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -53153,6 +54368,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -53315,6 +54533,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
@@ -53705,6 +54926,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-set-cover"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -53715,6 +54939,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-hitting-set"
+      ],
+      "lean_scoped_route_components": [
+        "paired-literal-coverage"
       ]
     },
     {
@@ -53877,6 +55104,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-dominating-set"
+      ],
+      "lean_scoped_route_components": [
+        "private-domination-frontier"
       ]
     },
     {
