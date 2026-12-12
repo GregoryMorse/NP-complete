@@ -47,6 +47,7 @@ public import ZP.TwinRound
 public import ZP.MainTwin
 public import ZP.CompileHalt
 public import ZP.BinRun
+public import ZP.BeepTr
 public import ZP.Cryptid.AllDefs
 public import ZP.Cryptid.Bridge
 public import ZP.Cryptid.Mersenne

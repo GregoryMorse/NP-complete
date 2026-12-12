@@ -57,7 +57,7 @@ wiki records a P = NP beeper by Mira (GPT-6.1 Terra) on 2026-10-31 (BBB(290); [T
 with a Lean-formalized 285-state P = NP beeper announced by Mira-Cult on 2026-11-04 and 284- and 266-state
 NP = coNP beepers on 2026-11-06 ([TMBR November 2026](https://wiki.bbchallenge.org/wiki/TMBR:_November_2026)).
 The same page records this repository's 278-, 295- and 291-state machines (P = NP, P = PP, P = PSPACE;
-announced 2026-11-01) and the fifteen Lean formalizations completed on 2026-11-13. State counts are not directly comparable:
+announced 2026-11-01) and the Lean formalizations of its fifteen machines completed on 2026-11-13. State counts are not directly comparable:
 this repository uses a designated beep state, Mira-Cult's headline counts use designated beep transitions.
 
 **What this does not do.** Knowing BBB(n) does not settle P vs NP by simulation alone

@@ -78,8 +78,9 @@ Plans for the rest are in `plans/`.
 | Z_LNL (415) | `ZP.zlnl_quasihalts_iff_sentence` | `ZP.zlnlQuasihalts_iff_sentence` | `DefsLNL TableLNL … MainLNL` |
 | Z_coNP (317) | `ZP.zconp_quasihalts_iff_sentence` | `ZP.zconpQuasihalts_iff_sentence` | `DefsConp TableConp LogicBaseConp LogicConp CompileConp ChecksConp ConpRot ConpFuel ConpInterp ConpRun ConpGad ConpSearch ConpPair MainConp` |
 | twin primes (19) | `ZP.twin_quasihalts_iff` | | `DefsTwin TableTwin TwinRound MainTwin` |
+| all fifteen, beep transition | `ZP.beep_transitions` | | `BeepTr` |
 
-State counts are those of the literal tables selected in `Challenge.lean` (`machines/*_native.tbl`). All fifteen Challenge
+State counts are those of the literal tables selected in `Challenge.lean` (`machines/*_native.tbl`). All sixteen Challenge
 theorems are proved in `Solution.lean`; the older state counts quoted in `plans/` (e.g. 550 for Z_NTT)
 refer to earlier designs.
 

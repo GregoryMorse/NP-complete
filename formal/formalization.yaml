@@ -52,16 +52,18 @@ related_formalizations:
     note: "Records Mira's (GPT-6.1 Terra) P = NP beeper (BBB(290)) and NP = coNP beeper (BBB(284)) of 2026-10-31, initially unformalized. Parallel, independent work on the same problem; this repository does not build on it."
   - id: "https://wiki.bbchallenge.org/wiki/TMBR:_November_2026"
     relationship: "independent"
-    note: "Records Mira-Cult's Lean formalization of a 285-state P = NP beeper (2026-11-04) and 284-/266-state NP = coNP beepers (2026-11-06; the 284-state table is Lean-formalized), parallel to this repository's 278-state P = NP, P = PP and P = PSPACE machines (announced 2026-11-01) and its fifteen Lean formalizations (completed 2026-11-13). State counts differ in convention: designated beep state here, designated beep transition there. The prior-art relationship was checked against the bbchallenge Discord and wiki by the author."
+    note: "Records Mira-Cult's Lean formalization of a 285-state P = NP beeper (2026-11-04) and 284-/266-state NP = coNP beepers (2026-11-06; the 284-state table is Lean-formalized), parallel to this repository's 278-state P = NP, P = PP and P = PSPACE machines (announced 2026-11-01) and its Lean formalizations of fifteen machines (completed 2026-11-13). State counts differ in convention: designated beep state here, designated beep transition there. The prior-art relationship was checked against the bbchallenge Discord and wiki by the author."
 
 status:
   scope: >-
     Formalized and proved, with no remaining sorry outside the deliberate Challenge
     placeholders: the definitions of the machines, quasihalting, the guest semantics
-    and the sentences (ZP/Defs*.lean, tables in ZP/Table*.lean); for each of the fifteen
-    advertised machines, quasihalting of the literal table is equivalent to its
+    and the sentences (ZP/Defs*.lean, tables in ZP/Table*.lean); for every machine of
+    the original fifteen, quasihalting of the literal table is equivalent to its
     sentence (abstract program, logical-machine macro simulation, compilation to the
-    table); and Sentence iff P = NP for the flagship machine (ZP/Hard.lean). The
+    table); the same fifteen tables with the beep on one marked instruction instead of
+    the beep state quasihalt in that sense iff in the beep-state sense
+    (ZP.beep_transitions, ZP/BeepTr.lean); and Sentence iff P = NP for the flagship machine (ZP/Hard.lean). The
     equivalence of the other sentences with natural complexity-theoretic statements
     is stated informally in the docs and is not formalized. The existence of primes
     1 + n i used by the NTT machine is proved in core Lean (ZP/Cyclo.lean).
@@ -145,6 +147,11 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Proved in Solution.lean from the development; the machine is the literal table in ZP/Table*.lean."
+    - source: "Beep transitions (ZP/BeepTr.lean)"
+      lean: "ZP.beep_transitions"
+      module: "Challenge"
+      status: "proved"
+      note: "The fifteen tables, each with the beep on one marked instruction (state q reading b) quasihalts in that sense iff in the beep-state sense: the beep state's other instruction halts, or one instruction enters it (decided on the table)."
     - source: "docs/native.md and the Lean development (zbpp)"
       lean: "ZP.zbpp_quasihalts_iff_sentence"
       module: "Challenge"

@@ -34,6 +34,10 @@ def TM.conf (M : TM) : Nat → Option Conf
 /-- The machine is in its beep state at only finitely many times. -/
 def Quasihalts (M : TM) : Prop :=
   ∃ N, ∀ k, N ≤ k → ∀ c, M.conf k = some c → c.q ≠ M.beep
+/-- Beep transition instead of beep state: the machine is in state `q` reading `b` (about to run that
+instruction) at only finitely many times. -/
+def QuasihaltsAt (M : TM) (q : Nat) (b : Bool) : Prop :=
+  ∃ N, ∀ k, N ≤ k → ∀ c, M.conf k = some c → ¬ (c.q = q ∧ c.tape c.head = b)
 /-- Cyclic bit `i` of `R`. -/
 def cyc (R : List Bool) (i : Nat) : Bool := R.getD (i % R.length) false
 /-- Length of the run of 1s in `R` starting at cyclic position `i`, capped at `f`. -/
