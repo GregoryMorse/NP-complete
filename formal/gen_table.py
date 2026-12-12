@@ -15,6 +15,9 @@ def lean_table(name, ident):
     if nobeep:       # a BB machine: no beep state; record one past the table (never visited)
         beep = n
     meta = json.load(open(os.path.join(ROOT, 'machines', name + '.json')))
+    tr = 'beep_transition' in meta   # beep on an instruction: the header's second field is its state
+    if tr:
+        nobeep, beep = True, n
     rows = []
     for q in range(n):
         f = list(map(int, lines[1 + q].split()))
@@ -27,12 +30,16 @@ def lean_table(name, ident):
     out = []
     for c, ch in enumerate(chunks):
         out.append(f'def {ident}Rows{c} : List (Nat × Nat) :=\n  [' + ',\n   '.join(ch) + ']\n')
-    what = 'no beep state' if nobeep else f'beep state {beep}'
+    bit = lambda t: f'state {t[0]} reading {t[1]}'
+    what = ('beep transition ' + bit(meta['beep_transition']) +
+            (', boop transition ' + bit(meta['boop_transition']) if 'boop_transition' in meta else '')
+            if tr else 'no beep state' if nobeep else f'beep state {beep}')
     out.append(f'/-- `machines/{name}.txt` ({n} states, {what}, SHA-256 of the')
     out.append(f'standard text {meta["sha256"]}). Row q is (code on 0, code on 1). -/')
     out.append(f'def {ident}Table : List (Nat × Nat) :=')
     out.append('  ' + ' ++\n  '.join(f'{ident}Rows{c}' for c in range(len(chunks))))
-    out.append(f'\n/-- {name} as a machine' + (' (its beep field is unused).' if nobeep
+    out.append(f'\n/-- {name} as a machine' + (' (its beep field is unused: it beeps on an instruction).' if tr
+               else ' (its beep field is unused).' if nobeep
                else ' with its designated beep state.') + ' -/')
     out.append(f'def {ident} : TM := ⟨{ident}Table, {beep}⟩\n')
     if 'boop' in meta:   # a BBBB machine: its boop state
@@ -74,6 +81,11 @@ CTABLES = {
     'gilbreath_native': ('gilbreathMachine', 'Gilbreath'),
     'singmaster_native': ('singmasterMachine', 'Singmaster'),
     'abc_native': ('abcMachine', 'ABC'),
+    # beep transitions (cryptids/beeptr.py)
+    'mersenne_tr_native': ('mersenneTrMachine', 'MersenneTr'),
+    'twinprime_tr_native': ('twinTrMachine', 'TwinTr'),
+    'singmaster_tr_native': ('singmasterTrMachine', 'SingmasterTr'),
+    'abc_tr_native': ('abcTrMachine', 'ABCTr'),
 }
 
 

@@ -11,6 +11,7 @@ public import ZP.Cryptid.Graceful
 public import ZP.Cryptid.Gilbreath
 public import ZP.Cryptid.Singmaster
 public import ZP.Cryptid.ABC
+public import ZP.Cryptid.BeepTr
 
 public section
 
@@ -53,3 +54,19 @@ theorem ZC.singmaster_quasihalts_iff : ZC.Quasihalts ZC.singmasterMachine ↔ ZC
 
 theorem ZC.abc_pseudoquasihalts_iff : ZC.Pseudoquasihalts ZC.abcMachine ZC.abcBoop ↔ ¬ ZC.ABC :=
   ZC.abcPseudoquasihalts_iff
+
+theorem ZC.mersenne_tr_quasihalts_iff :
+    ZC.QuasihaltsAt ZC.mersenneTrMachine 9 false ↔ ¬ ZC.MersennePrimes :=
+  ZC.mersenneTr_quasihalts_iff
+
+theorem ZC.twin_tr_quasihalts_iff :
+    ZC.QuasihaltsAt ZC.twinTrMachine 4 false ↔ ¬ ZC.TwinPrimes :=
+  ZC.twinTr_quasihalts_iff
+
+theorem ZC.singmaster_tr_quasihalts_iff :
+    ZC.QuasihaltsAt ZC.singmasterTrMachine 121 false ↔ ZC.Singmaster :=
+  ZC.singmasterTr_quasihalts_iff
+
+theorem ZC.abc_tr_pseudoquasihalts_iff :
+    ZC.PseudoquasihaltsAt ZC.abcTrMachine (288, true) (286, false) ↔ ¬ ZC.ABC :=
+  ZC.abcTr_pseudoquasihalts_iff

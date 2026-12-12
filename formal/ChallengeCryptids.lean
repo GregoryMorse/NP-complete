@@ -36,6 +36,10 @@ def Halts (M : TM) : Prop := ∃ k, M.conf k = none
 /-- The machine is in its beep state at only finitely many times. -/
 def Quasihalts (M : TM) : Prop :=
   ∃ N, ∀ k, N ≤ k → ∀ c, M.conf k = some c → c.q ≠ M.beep
+/-- Beep transition instead of beep state: the machine is in state `q` reading `b` (about to run that
+instruction) at only finitely many times. -/
+def QuasihaltsAt (M : TM) (q : Nat) (b : Bool) : Prop :=
+  ∃ N, ∀ k, N ≤ k → ∀ c, M.conf k = some c → ¬ (c.q = q ∧ c.tape c.head = b)
 /-- `p` is prime (core Lean has no `Nat.Prime`). -/
 def IsPrime (p : Nat) : Prop := 2 ≤ p ∧ ∀ d, d < p → 2 ≤ d → p % d ≠ 0
 /-- There are infinitely many Mersenne primes `2 ^ p - 1`. -/
@@ -145,6 +149,16 @@ there are consecutive boops with exactly `v` beeps between them. -/
 def Pseudoquasihalts (M : TM) (boop : Nat) : Prop :=
   ∃ v, ∀ N, ∃ i j, N ≤ i ∧ i < j ∧ M.stateAt i = some boop ∧ M.stateAt j = some boop ∧
     (∀ k, i < k → k < j → M.stateAt k ≠ some boop) ∧ M.beepsBetween i j = v
+/-- The instruction about to run `k` steps from the blank tape: its state and the symbol read
+(`none` once halted). -/
+def TM.instrAt (M : TM) (k : Nat) : Option (Nat × Bool) := (M.conf k).map fun c => (c.q, c.tape c.head)
+/-- BBBB with a beep transition and a boop transition, each an instruction `(state, symbol read)`:
+at each boop the machine outputs the number of beeps since the previous boop, and it
+pseudoquasihalts iff some output recurs forever. -/
+def PseudoquasihaltsAt (M : TM) (beep boop : Nat × Bool) : Prop :=
+  ∃ v, ∀ N, ∃ i j, N ≤ i ∧ i < j ∧ M.instrAt i = some boop ∧ M.instrAt j = some boop ∧
+    (∀ k, i < k → k < j → M.instrAt k ≠ some boop) ∧
+    ((List.range (j - i - 1)).filter fun t => M.instrAt (i + 1 + t) == some beep).length = v
 open Classical in
 /-- The radical of `n`: the product of the distinct primes dividing it. -/
 noncomputable def rad (n : Nat) : Nat :=
@@ -154,6 +168,8 @@ noncomputable def rad (n : Nat) : Nat :=
 def ABC : Prop :=
   ∀ n, 1 ≤ n → ∃ C, ∀ a b, 1 ≤ a → 1 ≤ b → Nat.gcd a b = 1 →
     rad (a * b * (a + b)) ^ (n + 1) < (a + b) ^ n → a + b ≤ C
+/-- There are infinitely many twin primes. -/
+def TwinPrimes : Prop := ∀ n, ∃ p, n ≤ p ∧ IsPrime p ∧ IsPrime (p + 2)
 def mersenneMachineRows0 : List (Nat × Nat) := [(8,35),(30,8),(23,15),(19,16),(24,20),(26,4),(29,26),(11,30),(0,39),(41,49),(77,0),(73,49),(53,50),(60,54),(61,67),(59,62),(71,68),(48,72),(77,74),(8,82),(88,82),(35,88)]
 /-- `machines/mersenne_native.txt` (22 states, beep state 10, SHA-256 of the
 standard text 27d040128694474b8138c9e973889d9ca69db40fdd3b90ea355d699cd0c9d0af). Row q is (code on 0, code on 1). -/
@@ -343,6 +359,60 @@ def abcMachineTable : List (Nat × Nat) :=
 def abcMachine : TM := ⟨abcMachineTable, 2⟩
 /-- The designated boop state of `abcMachine`. -/
 def abcBoop : Nat := 3
+def mersenneTrMachineRows0 : List (Nat × Nat) := [(8,35),(30,8),(23,15),(19,16),(24,20),(26,4),(29,26),(11,30),(73,39),(33,45),(69,45),(49,46),(56,50),(57,63),(55,58),(67,64),(44,68),(73,70),(8,78),(84,78),(35,84)]
+/-- `machines/mersenne_tr_native.txt` (21 states, beep transition state 9 reading 0, SHA-256 of the
+standard text f5161eb3d908ab045f0415d5876226614d6a7395fb1430add1e8754294e02eb0). Row q is (code on 0, code on 1). -/
+def mersenneTrMachineTable : List (Nat × Nat) :=
+  mersenneTrMachineRows0
+/-- mersenne_tr_native as a machine (its beep field is unused: it beeps on an instruction). -/
+def mersenneTrMachine : TM := ⟨mersenneTrMachineTable, 21⟩
+def twinTrMachineRows0 : List (Nat × Nat) := [(8,2),(12,15),(2,12),(53,19),(13,25),(49,25),(29,26),(36,30),(37,43),(35,38),(47,44),(24,48),(53,50),(12,58),(72,62),(12,66),(72,66),(15,72)]
+/-- `machines/twinprime_tr_native.txt` (18 states, beep transition state 4 reading 0, SHA-256 of the
+standard text ead0dbb2de41f943a7d6cae58606ae33fe4297b745303a3e2b948eaec8237c7e). Row q is (code on 0, code on 1). -/
+def twinTrMachineTable : List (Nat × Nat) :=
+  twinTrMachineRows0
+/-- twinprime_tr_native as a machine (its beep field is unused: it beeps on an instruction). -/
+def twinTrMachine : TM := ⟨twinTrMachineTable, 18⟩
+def singmasterTrMachineRows0 : List (Nat × Nat) := [(228,48),(231,236),(239,244),(25,248),(251,256),(259,264),(240,268),(269,276),(37,11),(438,286),(481,278),(47,148),(57,282),(287,360),(36,106),(337,290),(360,294),(297,225),(301,132),(307,36),(315,311),(255,268),(89,42),(319,324),(327,100),(331,336),(61,336),(341,338),(347,360),(351,144),(353,84),(59,362)]
+def singmasterTrMachineRows1 : List (Nat × Nat) := [(361,368),(361,372),(374,144),(347,120),(143,36),(379,336),(223,384),(385,392),(393,398),(287,224),(401,406),(409,418),(47,414),(121,424),(190,426),(190,430),(433,438),(441,434),(447,452),(69,456),(459,332),(73,464),(155,376),(39,168),(88,270),(398,8),(7,8),(466,12),(11,12),(15,16),(470,20),(80,20)]
+def singmasterTrMachineRows2 : List (Nat × Nat) := [(27,24),(23,24),(247,28),(29,30),(103,226),(3,50),(41,50),(49,56),(65,62),(173,66),(475,70),(479,74),(68,8),(87,83),(426,89),(99,42),(486,486),(33,100),(211,212),(108,203),(109,110),(423,110),(128,152),(84,120),(488,122),(116,56),(133,134),(132,132),(374,126),(220,138),(83,152),(155,156)]
+def singmasterTrMachineRows3 : List (Nat × Nat) := [(157,158),(79,470),(161,122),(161,162),(169,174),(169,170),(379,174),(177,178),(475,480),(183,155),(185,186),(189,360),(197,198),(193,194),(147,198),(207,204),(203,204),(207,208),(215,212),(215,216),(386,170),(178,386),(131,220),(107,23),(93,94),(155,482)]
+/-- `machines/singmaster_tr_native.txt` (122 states, beep transition state 121 reading 0, SHA-256 of the
+standard text 02411cb39ff842f035436feaa96b69af37a3ebb56e989a6dc71dac0ed0b49581). Row q is (code on 0, code on 1). -/
+def singmasterTrMachineTable : List (Nat × Nat) :=
+  singmasterTrMachineRows0 ++
+  singmasterTrMachineRows1 ++
+  singmasterTrMachineRows2 ++
+  singmasterTrMachineRows3
+/-- singmaster_tr_native as a machine (its beep field is unused: it beeps on an instruction). -/
+def singmasterTrMachine : TM := ⟨singmasterTrMachineTable, 122⟩
+def abcTrMachineRows0 : List (Nat × Nat) := [(579,697),(11,530),(579,560),(583,588),(591,596),(19,187),(597,862),(51,602),(607,632),(611,616),(619,624),(33,628),(635,288),(3,564),(637,642),(647,651),(653,658),(661,666),(77,266),(84,670),(675,620),(713,678),(683,688),(691,696),(703,292),(707,712),(24,871),(717,722),(725,730),(735,739),(743,747),(751,755)]
+def abcTrMachineRows1 : List (Nat × Nat) := [(759,763),(765,1006),(771,776),(779,784),(787,792),(795,796),(361,798),(801,806),(461,468),(810,816),(819,824),(828,868),(831,836),(839,592),(843,848),(852,876),(856,880),(857,858),(884,270),(251,886),(891,896),(899,904),(907,711),(909,914),(917,922),(201,800),(927,520),(931,936),(939,244),(943,940),(899,952),(953,958)]
+def abcTrMachineRows2 : List (Nat × Nat) := [(963,260),(453,968),(1289,970),(1303,202),(5,372),(973,128),(1146,978),(51,99),(948,100),(983,988),(313,984),(989,994),(997,1002),(1005,1010),(1013,1018),(167,1024),(1025,1030),(1035,1038),(335,1042),(417,1046),(343,1050),(1174,1055),(1057,1062),(355,1066),(353,450),(363,1070),(153,1056),(1073,1078),(687,276),(377,648),(1323,378),(383,1084)]
+def abcTrMachineRows3 : List (Nat × Nat) := [(1087,388),(1091,1096),(695,396),(1099,1103),(755,1099),(437,1108),(421,1110),(419,1114),(333,410),(1117,428),(1123,424),(965,442),(1125,140),(1131,1134),(433,1138),(216,446),(357,371),(1209,1142),(1262,1150),(480,1156),(1159,164),(471,1163),(477,1163),(1166,52),(341,1171),(1178,536),(1182,962),(545,1186),(1190,990),(993,1194),(1199,1204),(509,1206)]
+def abcTrMachineRows4 : List (Nat × Nat) := [(1213,1218),(523,236),(435,524),(1221,1222),(5,6),(1227,488),(537,1014),(1231,1236),(1239,1244),(497,1248),(11,556),(489,1252),(485,1256),(551,1258),(1265,140),(1269,120),(192,16),(108,1276),(15,171),(714,184),(19,171),(25,26),(1331,30),(35,40),(196,44),(39,179),(530,84),(43,179),(47,48),(627,99),(1262,508),(57,57)]
+def abcTrMachineRows5 : List (Nat × Nat) := [(651,3),(1025,1057),(1025,1025),(588,65),(759,647),(69,69),(1277,759),(157,86),(1182,997),(687,86),(1282,862),(376,92),(95,1086),(408,96),(57,1107),(954,104),(103,1146),(103,1285),(85,74),(109,110),(113,110),(113,114),(435,114),(119,123),(119,119),(123,537),(123,123),(127,131),(127,127),(131,661),(131,131),(133,134)]
+def abcTrMachineRows6 : List (Nat × Nat) := [(139,152),(139,143),(143,148),(143,144),(147,362),(147,717),(151,1294),(457,239),(157,158),(161,158),(166,166),(207,208),(1158,172),(171,172),(1074,108),(1178,180),(179,180),(1190,184),(176,188),(187,188),(40,203),(44,204),(25,198),(29,26),(176,176),(192,192),(195,195),(196,196),(52,452),(1299,168),(211,484),(175,175)]
+def abcTrMachineRows7 : List (Nat × Nat) := [(219,216),(215,216),(219,235),(221,936),(221,222),(225,1300),(225,226),(235,100),(243,240),(239,240),(243,248),(247,292),(922,44),(252,215),(253,1304),(253,254),(525,264),(429,429),(282,270),(277,278),(1307,282),(1013,300),(295,296),(529,302),(1311,1316),(1277,306),(301,306),(309,574),(313,310),(1037,314),(321,676),(320,320)]
+def abcTrMachineRows8 : List (Nat × Nat) := [(1337,322),(1311,1024),(35,1014),(325,326),(329,330),(337,78),(1119,338),(1146,391),(65,346),(1065,346),(349,350),(1319,358),(1319,366),(365,366),(387,802),(1,1328),(391,384),(391,396),(403,403),(399,399),(75,329),(1113,464),(413,414),(421,344),(427,74),(433,684),(451,452),(1139,438),(445,1132),(281,454),(1341,154),(1111,458)]
+def abcTrMachineRows9 : List (Nat × Nat) := [(810,627),(366,472),(475,475),(1300,162),(483,483),(134,422),(1038,486),(493,490),(493,494),(501,498),(501,502),(507,510),(508,508),(453,510),(513,1308),(513,904),(513,514),(55,526),(1336,536),(1322,544),(543,544),(1343,552),(1186,548),(551,543),(559,547),(563,555),(565,566),(197,570),(569,569),(735,278),(23,24),(73,74)]
+def abcTrMachineRows10 : List (Nat × Nat) := [(696,434),(221,26),(209,210),(133,430),(232,212),(259,252),(1142,480),(1347,400),(1194,295),(11,364),(566,376),(335,336),(0,392),(67,68),(61,62),(55,56),(235,236)]
+/-- `machines/abc_tr_native.txt` (337 states, beep transition state 288 reading 1, boop transition state 286 reading 0, SHA-256 of the
+standard text d4f00671ad816915f412904aefbb9d8e32f6b5a27231d81ac76a9798f17de3a0). Row q is (code on 0, code on 1). -/
+def abcTrMachineTable : List (Nat × Nat) :=
+  abcTrMachineRows0 ++
+  abcTrMachineRows1 ++
+  abcTrMachineRows2 ++
+  abcTrMachineRows3 ++
+  abcTrMachineRows4 ++
+  abcTrMachineRows5 ++
+  abcTrMachineRows6 ++
+  abcTrMachineRows7 ++
+  abcTrMachineRows8 ++
+  abcTrMachineRows9 ++
+  abcTrMachineRows10
+/-- abc_tr_native as a machine (its beep field is unused: it beeps on an instruction). -/
+def abcTrMachine : TM := ⟨abcTrMachineTable, 337⟩
 end ZC
 
 /-!
@@ -408,4 +478,34 @@ theorem ZC.graceful_halts_iff : ZC.Halts ZC.gracefulMachine ↔ ¬ ZC.Graceful :
 `k ≥ 1` of the primes (row `k + 1` the absolute differences of consecutive entries of row `k`)
 starts with something other than `1`. -/
 theorem ZC.gilbreath_halts_iff : ZC.Halts ZC.gilbreathMachine ↔ ¬ ZC.Gilbreath := by
+  sorry
+
+/-! ## Beep transitions
+
+The beepers above again, with the beep (and boop) on one instruction (a state and the symbol it
+reads) instead of on a state (`ZC.QuasihaltsAt`, `ZC.PseudoquasihaltsAt`); merging states the
+marked instruction no longer needs apart saves one or two states. -/
+
+/-- The Mersenne-prime beeper with a beep transition (21 states, beep on state 9 reading 0) beeps
+infinitely often iff there are infinitely many Mersenne primes. -/
+theorem ZC.mersenne_tr_quasihalts_iff :
+    ZC.QuasihaltsAt ZC.mersenneTrMachine 9 false ↔ ¬ ZC.MersennePrimes := by
+  sorry
+
+/-- The twin-prime beeper with a beep transition (18 states, beep on state 4 reading 0) beeps
+infinitely often iff there are infinitely many twin primes. -/
+theorem ZC.twin_tr_quasihalts_iff :
+    ZC.QuasihaltsAt ZC.twinTrMachine 4 false ↔ ¬ ZC.TwinPrimes := by
+  sorry
+
+/-- The Singmaster beeper with a beep transition (122 states, beep on state 121 reading 0) beeps
+infinitely often iff Singmaster's conjecture fails. -/
+theorem ZC.singmaster_tr_quasihalts_iff :
+    ZC.QuasihaltsAt ZC.singmasterTrMachine 121 false ↔ ZC.Singmaster := by
+  sorry
+
+/-- The abc machine with a beep transition and a boop transition (337 states, beep on state 288
+reading 1, boop on state 286 reading 0): some output recurs forever iff the abc conjecture fails. -/
+theorem ZC.abc_tr_pseudoquasihalts_iff :
+    ZC.PseudoquasihaltsAt ZC.abcTrMachine (288, true) (286, false) ↔ ¬ ZC.ABC := by
   sorry
