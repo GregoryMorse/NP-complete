@@ -1,0 +1,577 @@
+{
+  "audited_declarations": {
+    "TernaryColor.CheckFive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.CheckFour": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Decision.canonical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Decision.peel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Uniform.canonical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Uniform.decision": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Uniform.shrink": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.always_open": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.available": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.back": [],
+    "TernaryColor.bit_compatible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.bit_possible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.bit_words": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.bounded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.canonical": [],
+    "TernaryColor.code_size": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.core_as_subset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.decision_optimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.decision_solution": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.decision_table": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.degree_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.dense_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.eight_degrees": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.exact_solution": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.exact_table": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.exact_vertex_optimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.exists_color": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.extend_perm": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.extend_unique": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.finite_cutoff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.fits_three": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.four_patterns": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.fresh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.full_port": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.impossible_three": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.injection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.inventory_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.legal_put": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.liftFive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.liftFour": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.mask_impossible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.movable": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.move_laws": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.names": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.nine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.nine_four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.nonuniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.oriented": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.paint_inside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.peel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.pinned": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.port_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.project_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.recode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.shade_free": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.simple_clean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.size_clean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.sparse_or_dense": [],
+    "TernaryColor.strict_solution": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.strip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.sum_parts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.supplied": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.switch_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.third_color": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.three0": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.three1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.uniform_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.vertex_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "graphs": {
+    "decision": {
+      "counts": [
+        0,
+        1,
+        1,
+        4,
+        1,
+        2,
+        3,
+        5
+      ],
+      "edges": 9,
+      "forbidden": [
+        0,
+        0,
+        0
+      ],
+      "private": 4
+    },
+    "exact": {
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "edges": 11,
+      "forbidden": [
+        0,
+        0,
+        1
+      ],
+      "private": 4
+    },
+    "strict_division": {
+      "counts": [
+        3,
+        0,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "edges": 11,
+      "forbidden": [
+        0,
+        0,
+        1
+      ],
+      "private": 5
+    }
+  },
+  "independent_checks": {
+    "census": {
+      "1-000": {},
+      "1-001": {},
+      "2-000": {},
+      "2-001": {
+        "examined": 4
+      },
+      "3-000": {
+        "examined": 174
+      },
+      "3-001": {
+        "examined": 830
+      },
+      "4-000": {
+        "augmentations": 756,
+        "decision": 36,
+        "examined": 27294
+      },
+      "4-001": {
+        "augmentations": 1848,
+        "decision": 88,
+        "examined": 98406
+      },
+      "5-000": {
+        "decision": 246,
+        "examined": 1446
+      },
+      "5-001": {
+        "decision": 36,
+        "examined": 1802
+      }
+    },
+    "nonuniform_five_vertex_graphs": [
+      {
+        "forbidden": [
+          0,
+          0,
+          0
+        ],
+        "labeled": 3240,
+        "orbits": 27
+      },
+      {
+        "forbidden": [
+          0,
+          0,
+          1
+        ],
+        "labeled": 1800,
+        "orbits": 15
+      }
+    ],
+    "python_sat": "1.9.dev5",
+    "solver": "cadical195",
+    "unsatisfiable": [
+      {
+        "budget": null,
+        "forbidden": [
+          0,
+          0,
+          0
+        ],
+        "mode": "decision",
+        "private": 3
+      },
+      {
+        "budget": null,
+        "forbidden": [
+          0,
+          0,
+          1
+        ],
+        "mode": "decision",
+        "private": 3
+      },
+      {
+        "budget": 8,
+        "forbidden": [
+          0,
+          0,
+          0
+        ],
+        "mode": "decision",
+        "private": 4
+      },
+      {
+        "budget": 8,
+        "forbidden": [
+          0,
+          0,
+          1
+        ],
+        "mode": "decision",
+        "private": 4
+      },
+      {
+        "budget": null,
+        "forbidden": [
+          0,
+          0,
+          0
+        ],
+        "mode": "strict",
+        "private": 4
+      },
+      {
+        "budget": null,
+        "forbidden": [
+          0,
+          0,
+          1
+        ],
+        "mode": "strict",
+        "private": 4
+      },
+      {
+        "budget": 10,
+        "forbidden": [
+          0,
+          0,
+          0
+        ],
+        "mode": "exact",
+        "private": 4
+      },
+      {
+        "budget": 10,
+        "forbidden": [
+          0,
+          0,
+          1
+        ],
+        "mode": "exact",
+        "private": 4
+      }
+    ]
+  },
+  "kernel_minima": {
+    "decision": {
+      "edges": 9,
+      "private": 4
+    },
+    "exact": {
+      "private": 4
+    }
+  },
+  "kernel_open": [
+    "TernaryColor.CheckFour",
+    "TernaryColor.CheckFive"
+  ],
+  "memory": {
+    "hard_bytes": 1500000000,
+    "kind": "Windows Job Object commit limit"
+  },
+  "peak_job_commit_bytes": 1152987136,
+  "scope": "One ternary clause with three distinct Boolean ports, one orientation per port, three fixed pins and arbitrary private wiring.",
+  "sha256": {
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "optimality/memory.py": "7b6e2379566e9dce19063bbb9a7e48e5203dd50707c1c573b333cf5033fb09de",
+    "research/color_path/TerminalCanonical.lean": "3246358f687122a71ee6501add748c3b99f44b4429759d67abcbf6f3966f7671",
+    "research/color_path/TerminalCutoff.lean": "8821da5c738f9d66903140642223bc42594e0606f396c7391a674b90850d666e",
+    "research/color_path/TerminalDegree.lean": "30d2e760138d30e248302648757d57c3a81b3f0857a0c5138e0695968e45ec91",
+    "research/color_path/TerminalDelete.lean": "7098aff2744fe9104083f2550303e0cac9ee2c785cb4a9781001025c559a2a65",
+    "research/color_path/TerminalFinite.lean": "d81cab07cb5c5904dcbad00d91e4e8830d92df9fac064fa6c1fc0ea38977ba57",
+    "research/color_path/TerminalInventory.lean": "78af4debb720b3fe5bc42322bd37fd0ab8fb5ecdcfc0ebf6a2e770bd04f44b3c",
+    "research/color_path/TerminalMask.lean": "3cec963396c43de6dbf8f85629acf40b1a5440a1d0b0d1d5a47923f76cc955a6",
+    "research/color_path/TerminalNine.lean": "6287be7ffeac955b3309ec1eb2215aef4b9e9375be08984f4be454191c96d8d4",
+    "research/color_path/TerminalRename.lean": "a2f4af6b25ea0979811939c5dd57af019eef3fa1b8011addb07bf9a963895ee1",
+    "research/color_path/TerminalShapes.lean": "8e9738136af0a3e4d2457bdf4f7d825ec8159f841b75478eaf4033041b863bcf",
+    "research/color_path/TerminalTables.lean": "ec9ec14691d3dcf067a33229d719a09d36eb607e165058f68ee4f005f5824642",
+    "research/color_path/TerminalWords.lean": "1d28b04800752afbbbf966cb09312030cb5cf017b24d0d8ba6126c3268276105",
+    "research/color_path/terminal.py": "ad42df197586f359178a0ad452b63757930a5adf5add431d8a5848a9e20e2895",
+    "research/color_path/terminal_crosscheck.py": "20117b95adf4c3420cdf8ca61d0cd8fedbb5990d5b6e29eebece778ae9c7f202",
+    "research/color_path/verify_terminal.py": "5edf8537bc7e4cee28b90c55bede3a8cd11ac2d99d56d5577a50a494b2952e76",
+    "research/graph_deletion/lean_replay.py": "0229cab919cf7ac063e0d491e68bb9910a4da52420f58675555cf703394b405f",
+    "research/graph_deletion/verify_fan.py": "548c42a725ad19dcd2151c16687d832dc9ed7b0a7816f6154a615a3ca1927d1e",
+    "research/lean_checked_replay.py": "732ca98b2891287e0f997e645351ec0a7a16bb3abefbadf17376bae7f50057d7",
+    "research/lean_route_build.py": "548909cc996e1c0e2f949b77210f728554461d2133429d9783d39bef700d5876"
+  },
+  "successful": true,
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

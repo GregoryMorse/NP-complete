@@ -2820,11 +2820,15 @@ bijection fixed.
 
 ## RR111. Three literal ports separate decision and uniform coloring costs
 
-**Status.** A [standalone exhaustive check](research/color_path/terminal.py)
-and a [size cutoff argument](research/color_path/TERMINAL.md) cover arbitrary
-private graphs on three independent Boolean ports and three pins. The
-orientation of each port may vary. Each variable supplies only one port.
-Lean verification of this broader comparison and a priority check remain open.
+**Status.** [Lean proves](research/color_path/TerminalInventory.lean)
+the decision minima and the exact vertex minimum for arbitrary private
+graphs on three independent Boolean ports and three pins. The orientation
+of each port may vary. Each variable supplies only one port. Lean checks
+all three constructions, their counts and a [finite cutoff](research/color_path/TerminalFinite.lean).
+The counting edge minimum and the strict vertex minimum still use
+two finite hypotheses supported by [two independent searches](research/color_path/TERMINAL.md).
+Lean verification of those hypotheses and a priority check remain open.
+[Audit record](results/color-terminal-lean.json).
 
 A decision gadget needs at least four private vertices and nine edges.
 One such graph has between one and five extensions on the seven accepted

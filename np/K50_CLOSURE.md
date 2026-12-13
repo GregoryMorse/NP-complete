@@ -1111,3 +1111,13 @@ admit exact counts and a strict factor of three. The two labeled coloring
 targets use divisor six, with separate normalized exact companions.
 The [replay](results/color-path-lean.json) checks 1,158 inventories
 over 96 pinned or list routes and 97 labeled routes.
+
+For a single ternary clause, the [private graph comparison](research/color_path/TERMINAL.md)
+removes the independent-update restriction. One Boolean port per
+variable and three pins are supplied. Lean proves both decision minima
+(four private vertices and nine edges), the four-vertex exact minimum
+and the three witness tables. It reduces the eleven-edge uniform bound
+and the five-vertex strict minimum to two finite statements. Both have
+independent search evidence. They remain open in Lean. This strengthens
+a local result without changing the route total.
+[Proof and replay record](results/color-terminal-lean.json).

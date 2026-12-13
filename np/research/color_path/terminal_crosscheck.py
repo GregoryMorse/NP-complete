@@ -47,12 +47,17 @@ def check(n, bad, mode, budget=None):
                     solver.add_clause([z for z in accepted if z != y])
 
         if mode != 'cores':
-            if solver.solve():
+            if solver.solve() is not False:
                 raise AssertionError((n, bad, mode, budget, solver.get_model()))
             return
 
         representatives = labeled = 0
-        while solver.solve():
+        while True:
+            status = solver.solve()
+            if status is False:
+                break
+            if status is not True:
+                raise RuntimeError('Incomplete graph enumeration')
             model = set(solver.get_model())
             graph = tuple(k for k in edges if edges[k] in model)
             counts = inventory(n, graph)

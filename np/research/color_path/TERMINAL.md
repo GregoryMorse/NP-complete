@@ -2,9 +2,12 @@
 
 For one ternary clause, the best decision and counting graphs differ.
 The following bounds allow **any finite private graph** at the specified
-interface. The proof combines a size cutoff with a [finite Python
-search](terminal.py). This extension of the [running OR result](README.md)
-has yet to be verified in Lean.
+interface. [Lean proves both decision minima and the exact vertex
+minimum](TerminalInventory.lean). It checks the three constructions,
+their exact extension counts, and a reduction of the remaining lower
+bounds to two finite statements. An [exhaustive search](terminal.py)
+and an [independent SAT check](terminal_crosscheck.py) support those
+two statements. Their Lean proofs remain open.
 
 | Contract | Minimum private vertices | Minimum edges | Extensions on accepted rows |
 |---|---:|---:|---|
@@ -33,7 +36,64 @@ word to 000 or 001. Edges between supplied vertices cannot help. Edges
 that fail on some accepted word are impossible, and any remaining ones
 also hold on the forbidden word. Parallel edges can be discarded.
 
-## Finite cutoff
+## What Lean checks
+
+[The witness enumeration](TerminalWords.lean) assigns each private
+vertex one of three colors. [The inventory theorem](TerminalInventory.lean)
+proves that the list of legal words is exhaustive and duplicate free.
+It therefore counts actual private extensions. [The tables](TerminalTables.lean)
+give the counts on all eight rows, including the orientation change
+that complements the first literal for exact and strict counting.
+
+[Relabeling](TerminalRename.lean) handles all eight forbidden words.
+[Normalization](TerminalCanonical.lean) removes redundant edges and
+packs arbitrary private labels into consecutive slots. It preserves
+the count on every corresponding assignment and never increases cost.
+
+For three private vertices there are 21 available edges. The
+[bit mask proof](TerminalMask.lean) represents all 2,097,152 edge
+subsets simultaneously. Each bit records whether its graph can
+extend a given input. For each of the two canonical forbidden words,
+the intersection of the seven other masks lies inside its mask.
+Any graph accepting all seven must accept the eighth. Padding with
+isolated vertices rules out every smaller order as well.
+
+Every vertex of a four-vertex decision gadget must have degree at
+least three, since [deleting a lower-degree vertex](TerminalDelete.lean)
+would preserve the decision relation. All three ports must occur and
+at least one edge must reach pin 0 or 1. The [degree sum](TerminalDegree.lean)
+forces eight edges or more. At eight edges all private degrees equal
+three, exactly four edges are internal and none reaches pin 2.
+Consequently color 2 is available at every private vertex. At internal
+degree two, at least one Boolean color is available as well. At degree
+three, every color is available. [Lean checks all fifteen internal
+graphs and all sixteen choices of available Boolean colors](TerminalShapes.lean).
+In each case there is a coloring even on the forbidden input.
+[The nine-edge theorem](TerminalNine.lean) extends this exclusion to
+arbitrary numbers of private vertices by peeling low-degree vertices
+and bounding the degree sum.
+
+For uniform counts, the [cutoff theorem](TerminalFinite.lean) needs
+two finite hypotheses, `CheckFour` and `CheckFive`. Deleting a
+degree-zero or degree-one vertex divides all counts by three or two
+respectively. A degree-two vertex in a graph of at most ten edges would
+give a decision gadget of at most eight edges upon deletion. Otherwise
+`3h + 4 ≤ 2e` leaves at most five private vertices. After normalization
+the four-vertex case needs the singleton and exact-count exclusions.
+At five vertices only graphs of minimum private degree three with at
+most ten edges need checking. Normalization can lower degrees, so the
+proof checks that case again after normalization.
+
+Run `python -X utf8 -Bum np.research.color_path.verify_terminal` to
+rebuild the [audit record](../../results/color-terminal-lean.json)
+with both searches. The verifier uses the pinned Lean installation
+and the optional Python SAT backend. It compares all 45 accepted
+private words across the three graphs, including every value of the
+free color. The [regression tests](../../tests/test_color_terminal.py)
+also compare the running OR implementation to the exact and strict
+graphs for all 48 ordered, signed clauses with three distinct variables.
+
+## Independent finite cutoff for the Python search
 
 Take a graph solving the decision problem. Keep an inclusion-minimal
 set of edges still excluding the forbidden word. This preserves the
