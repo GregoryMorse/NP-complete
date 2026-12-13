@@ -1,5 +1,7 @@
 # NP problems, reductions, counting, and native solvers
 
+**[Reduction Atlas and converter](atlas/README.md)** · Save [the standalone HTML page](../docs/atlas/index.html) and open it locally. Compare counting guarantees, inspect Lean evidence, import your own instances and export transformed instances or complete traces for the selected 50 problems.
+
 Research snapshot: **2026-11-05**. This study grows out of [`../sat.py`](../sat.py).
 
 **Current priority: [optimality proofs and gadget synthesis](OPTIMALITY.md) before further square expansion.** A bounded Gurobi backend and independent exact checker now certify small decision, bijective and uniform-factor projection gadgets. The whole 50-by-50 grid is not globally optimality-certified; [every cell has an explicit audit state](optimality_atlas.json). Local optima have named template scopes and a Lean handoff plan.

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Reduction Atlas · NP-complete</title>
+<style>/*STYLES*/</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="#" id="home" aria-label="Reduction Atlas home">
+    <svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true">
+      <g fill="none" stroke="#4846bc" stroke-width="2.6"><path d="M7 27 14 7 34 14 27 35Z M14 7 27 35 M7 27 34 14"/></g>
+      <circle cx="7" cy="27" r="5.6" fill="#534cdf"/><circle cx="14" cy="7" r="5.6" fill="#202155"/>
+      <circle cx="34" cy="14" r="5.6" fill="#13a589"/><circle cx="27" cy="35" r="5.6" fill="#ef8266"/>
+    </svg>Reduction Atlas</a>
+  <span id="coverage"></span>
+  <nav>
+    <button id="proofMapBtn" data-icon="proof">Proof map</button>
+    <button id="guideBtn" data-icon="help">Guide</button>
+    <a class="button" href="https://github.com/GregoryMorse/NP-complete/tree/main/np" target="_blank" rel="noopener" data-icon="out">Repository</a>
+    <button class="outlined" id="link" data-icon="link">Copy link</button>
+  </nav>
+</div></header>
+<main class="wrap">
+<div id="loading" role="status">Opening the reduction library…</div>
+<section id="explorer" hidden>
+  <div class="config">
+    <label class="picker">Source problem<select id="source"></select></label>
+    <button class="swap" id="swap" title="Reverse direction" aria-label="Reverse direction" data-icon="swap"></button>
+    <label class="picker">Target problem<select id="target"></select></label>
+    <label class="picker">Counting guarantee<select id="contract"></select></label>
+  </div>
+  <div class="options">
+    <div class="selectGroup"><label for="example">Example</label><select id="example"></select>
+      <button id="importBtn" class="outlined" data-icon="upload">Import</button>
+    </div>
+    <div class="selectGroup" id="variants"><label id="variantLabel" for="variant">Construction</label><select id="variant"></select></div>
+    <button id="proofBadge" title="Inspect optimality and Lean evidence" aria-controls="proofs"></button>
+    <div id="pager"></div>
+  </div>
+  <div class="pair">
+    <article id="left"></article><article id="right"></article>
+  </div>
+  <section class="law panel" id="law" aria-live="polite"></section>
+  <section class="panel steps">
+    <div class="sectionHead"><h2>Construction</h2><span id="kind"></span><button id="saveTrace" data-icon="download">Trace JSON</button></div>
+    <div id="path"></div><div id="stage"></div>
+  </section>
+  <section class="panel steps" id="proofs" tabindex="-1">
+    <div class="sectionHead"><h2>Optimality &amp; Lean proofs</h2><button class="outlined" id="allProofs" data-icon="proof">Proof map</button></div>
+    <div id="proofSummary"></div>
+    <div id="proofList"></div>
+    <div class="refs" id="manifest"></div>
+  </section>
+  <footer><span>NP-complete · Counted reduction library</span><button data-icon="help" id="about">About the examples</button></footer>
+</section>
+</main>
+<dialog id="proofMap">
+  <form method="dialog"><button class="close" aria-label="Close proof map" data-icon="close"></button></form>
+  <h2>Proof map</h2>
+  <p id="proofTotals"></p>
+  <p class="note">This map tracks route comparisons for the original target relations. Local gadget bounds appear separately on each construction. Normalized targets have their own counting convention.</p>
+  <div class="mapFilters">
+    <label class="picker">Source<select id="proofSource"></select></label>
+    <label class="picker">Route evidence<select id="proofFilter">
+      <option value="all">All targets</option><option value="scoped">Scoped result</option>
+      <option value="width">Witness-width bound</option><option value="open">No route result</option>
+    </select></label>
+  </div>
+  <p class="note" id="matched"></p><div id="proofRows"></div>
+</dialog>
+<dialog id="importDialog">
+  <form method="dialog"><button class="close" aria-label="Close import" data-icon="close"></button></form>
+  <h2>Import and convert</h2>
+  <p id="importRoute"></p>
+  <p id="importHint" class="note"></p>
+  <div class="tools importTools">
+    <label for="upload" class="button outlined">Choose file</label>
+    <input type="file" id="upload" hidden>
+    <button id="useExample">Load current example</button>
+    <label hidden id="kLabel">k <input type="number" min="0" max="10000" id="graphK" step="1"></label>
+  </div>
+  <textarea id="inputText" spellcheck="false" aria-label="Source instance" placeholder="Paste an instance or choose a file"></textarea>
+  <p class="note">Conversion runs in your browser. The first conversion loads Pyodide from jsDelivr. Your input stays on this device. Small inputs may include counts. A dash means the count is unknown.</p>
+  <div id="importStatus" role="status"></div>
+  <div class="tools"><button id="dismissImport">Cancel</button><button class="primary" id="convertBtn">Convert</button></div>
+</dialog>
+<dialog id="guide">
+  <form method="dialog"><button class="close" aria-label="Close guide" data-icon="close"></button></form>
+  <h2>Reading the atlas</h2>
+  <p>Pick a source and target. The menu shows the guarantees available for that direction. A single construction appears once under its strongest registered guarantee.</p>
+  <p>Changes to the example apply where available. Each construction remembers its own selection when alternatives require a fallback. For SAT cycle gadgets, Tour rows shows the traversal direction of each row and the constraints visited there. Graph switches to the actual emitted edges.</p>
+  <h3>What is preserved?</h3>
+  <p><b>Exact</b> gives a bijection between witnesses. <b>Scaled</b> gives a known number of target witnesses for each source witness. Divide the target count by that factor. Both preserve the yes/no answer.</p>
+  <p><b>Decision only</b> preserves existence. Counts may differ by an unpredictable amount. <b>Normalized</b> uses a separate relation that fixes a symmetry, such as a color permutation or the first NAE bit.</p>
+  <h3>Where the examples come from</h3>
+  <p>The Python constructors produced these examples offline. The source counts are enumerated. The atlas computes exact and scaled target counts from their witness contracts. Decision-only targets are enumerated and grouped by their decoded source witness.</p>
+  <p>Use the witness arrows to follow each source solution into the target. Use Extension to cycle through decision witnesses with the same decoding. For a scaled construction you see a representative, with all six palette permutations available for the 3-coloring gadget. Hover over a literal or focus it to see its connections on supported direct maps.</p>
+  <h3>Converting your own inputs</h3>
+  <p>Select the pair and construction first. Import a file, paste data or edit the current example. Export on the right copies or downloads the converted instance. Changing routes returns to the gallery. Select Import again to reuse the text with the new route. A local import cannot be shared by link. Save its Trace JSON instead.</p>
+  <h3>Copy and reuse</h3>
+  <p>Instance JSON uses the repository’s portable fixture format. Trace JSON also includes every intermediate instance, its relation ID, parameters, example witnesses and scale factors. Some steps also include the gadget wiring. Standard text formats may omit thresholds, pins or counting conventions. The export panel flags those limits.</p>
+  <p>The library covers the selected 50 problems. Larger transformations can have only boundary examples. Each link stores the selected pair, construction, example and witness in the address. When opened from disk the link points to a local file.</p>
+</dialog>
+<dialog id="export">
+  <form method="dialog"><button class="close" aria-label="Close export" data-icon="close"></button></form>
+  <h2 id="exportName"></h2>
+  <label class="picker">File format<select id="format"></select></label>
+  <p class="note" id="formatNote"></p>
+  <textarea id="code" readonly aria-label="Export text" spellcheck="false"></textarea>
+  <div class="tools"><button id="download" data-icon="download">Download</button><button id="copy" class="primary" data-icon="copy">Copy text</button></div>
+</dialog>
+<div id="toast" role="status"></div>
+<script id="bundle" type="application/octet-stream">DATA_PAYLOAD</script>
+<script>
+'use strict';
+/*APP*/
+</script>
+</body></html>

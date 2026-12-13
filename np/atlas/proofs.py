@@ -1,0 +1,132 @@
+"""Index the existing Lean audits without upgrading a component to a route proof."""
+
+from collections import defaultdict
+from pathlib import Path
+import json
+import re
+
+NP = Path(__file__).resolve().parents[1]
+NAME = r"[\w'.]+"
+BLOCK = re.compile(rf"^(namespace|section|end)(?:\s+({NAME}))?\s*(?:--.*)?$")
+DECL = re.compile(rf"^(?:@\[.*?\]\s*)*(?:(?:noncomputable|protected|private)\s+)*"
+                  rf"(theorem|lemma|def|abbrev|structure|inductive)\s+({NAME})")
+PRIORITY = re.compile(r"optim|attain|minimum|lower|least|sharp|domin|frontier|bound|tight|_min\b", re.I)
+
+
+def declarations():
+    """Find source anchors for names already recorded by the Lean checks.
+
+    This is just a source locator. Only use unambiguous, fully qualified names.
+    The manifest supplies the proof status.
+    """
+    found = defaultdict(list)
+    for folder in (NP / 'formal' / 'NPFormal', NP / 'research'):
+        for file in sorted(folder.rglob('*.lean')):
+            stack = []
+            path = file.relative_to(NP).as_posix()
+            for line, text in enumerate(file.read_text(encoding='utf-8-sig').splitlines(), 1):
+                text = text.strip()
+                block = BLOCK.fullmatch(text)
+                if block:
+                    tag, name = block.groups()
+                    if tag == 'end':
+                        if stack:
+                            stack.pop()
+                    else:
+                        stack.append(name if tag == 'namespace' else '')
+                    continue
+                decl = DECL.match(text)
+                if decl:
+                    kind, name = decl.groups()
+                    full = '.'.join(x for x in [*stack, name] if x)
+                    found[full].append((path, line, kind))
+    # Some research modules are mirrored under NPFormal with different
+    # imports. Prefer that copy when both files have the same declaration.
+    result = {}
+    for name, matches in found.items():
+        formal = [m for m in matches if m[0].startswith('formal/')]
+        if len(matches) == 1:
+            result[name] = matches[0]
+        elif len(formal) == 1 and len({Path(m[0]).name for m in matches}) == 1:
+            result[name] = formal[0]
+    return result
+
+
+def proof_links(component, anchors):
+    names = component.get('theorems') or component['lean_theorems']
+    resolved = [name for name in names if name in anchors]
+    resolved.sort(key=lambda name: (anchors[name][2] not in ('theorem', 'lemma'),
+                                    not PRIORITY.search(name.split('.')[-1])))
+    # Surface a range of files even when generated route families have hundreds
+    # of declarations. The linked report retains the complete declaration list.
+    by_file = {}
+    for name in resolved:
+        by_file.setdefault(anchors[name][0], name)
+    optima = [name for name in resolved if name.endswith(('_size_optimum', '.optimal', '.minimum'))]
+    chosen = dict.fromkeys([*optima[:4], *by_file.values(), *resolved])
+    return [[name, *anchors[name][:2]] for name in list(chosen)[:10]]
+
+
+def projection_example(route, nodes, component):
+    """Match the four-port lower bound to the displayed instance, by truth table."""
+    from np.lab import oracle_models
+    from np.testing.fixtures import decode_instance
+
+    if route['id'] not in ('R02P', 'R02D'):
+        return None
+    kind = 'exact' if route['counting'] == 'bijective' else 'decision'
+    trace = route['examples']['wide']
+    p, q = (decode_instance(json.loads(nodes[i]['instance'])) for i in trace['path'])
+    if (p.nvars != 4 or len(p.clauses) != 1 or len(p.clauses[0]) != 4
+            or set(map(abs, p.clauses[0])) != {1, 2, 3, 4} or not q.is_3cnf):
+        return None
+    cost = [q.nvars, len(q.clauses), sum(map(len, q.clauses))]
+    if cost != component['lower_bounds'][kind]:
+        return None
+    outputs = [w[:4] for w in oracle_models(q)]
+    if set(outputs) != set(oracle_models(p)) or (kind == 'exact' and len(outputs) != 15):
+        raise AssertionError('four-port projection changed')
+    return dict(example='wide', cost=cost, theorem=kind+'_size_optimum')
+
+
+def evidence(atlas, routes, nodes):
+    """Keep ordered-pair, named comparison and primitive evidence distinct."""
+    anchors = declarations()
+    records, related = {}, defaultdict(list)
+    cells = {(c['source'], c['target']): c for c in atlas['cells']}
+    steps = {p['id']: p['lean_scoped_components'] for p in atlas['primitives']}
+    plans = defaultdict(list)
+    components = {c['id']: c for c in atlas['shared_formal_components']['components']}
+    for c in components.values():
+        if c['evidence'] != 'kernel_checked_component':
+            continue
+        key = c['id']
+        links = proof_links(c, anchors)
+        if c.get('scoped_route_cells') and not links:
+            raise ValueError(f'no Lean source for {key}')
+        report = c.get('verification')
+        if report and not json.loads((NP / report).read_bytes())['successful']:
+            raise ValueError(f'unsuccessful audit for {key}')
+        records[key] = dict(scope=c['scope'], contracts=c['applicable_contracts'],
+                            links=links, report=report,
+                            localBound=bool(c.get('lower_bounds') or any(
+                                c[k] and ('optimal' in k or 'minimum_proved' in k)
+                                for k in c)))
+        for route_id in c.get('registered_suffix_consumers', []):
+            related[route_id].append(key)
+        for plan in c.get('witness_width_plans', []):
+            plans[plan['source'], plan['target']].append((key, plan['steps']))
+
+    # A registry ID in a comparison may denote a baseline, not its minimizer.
+    indexed = []
+    for r in routes:
+        pair = r['source'], r['target']
+        cell = cells.get(pair, {})
+        scope = cell.get('lean_scoped_route_components', [])
+        matched = [k for k in related[r['id']] if k in scope]
+        matched += [k for k, path in plans[pair] if path == r['steps'] and k in scope]
+        attained = projection_example(r, nodes, components['or4-projection-helpers'])
+        indexed.append(dict(r, scope=scope, compared=matched, attained=attained))
+    proofs = dict(records=records, steps=steps, scoped=atlas['scoped_route_optimality_cells'],
+                  globalCount=atlas['globally_proven_cells'], width=atlas['witness_width_optimality_cells'])
+    return indexed, proofs

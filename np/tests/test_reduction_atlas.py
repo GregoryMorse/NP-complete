@@ -1,0 +1,240 @@
+"""Check the actual offline artifact, including counts, rather than a mock graph."""
+
+import base64
+import gzip
+from itertools import product
+import json
+import unittest
+
+from np.atlas.build import HERE, OUTPUT, VERSION, descriptors
+from np.lab import oracle_models
+from np.registry import build_reduction, registry
+from np.testing.fixtures import decode_instance, encode_instance
+
+
+class ReductionAtlasTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.page = OUTPUT.read_text(encoding="utf-8")
+        payload = cls.page.split('<script id="bundle" type="application/octet-stream">', 1)[1]
+        cls.db = json.loads(gzip.decompress(base64.b64decode(payload.split("</script>", 1)[0])))
+        cls.nodes = cls.db["nodes"]
+        cls.routes = {r["id"]: r for r in cls.db["routes"]}
+
+    def example(self, key, name):
+        return [self.nodes[i] for i in self.routes[key]["examples"][name]["path"]]
+
+    def test_artifact_contains_current_ui_and_all_registered_choices(self):
+        self.assertEqual(self.db["schema"], VERSION)
+        for file in ("style.css", "render.js", "proofs.js", "import.js", "app.js"):
+            self.assertIn((HERE / file).read_text(encoding="utf-8").strip(), self.page)
+        data = registry()
+        selected = data["frontier"]["implemented_problem_ids"]
+        self.assertEqual(set(selected), set(self.db["problems"]))
+        self.assertEqual(len(self.routes), len(self.db["routes"]))
+        self.assertEqual(list(descriptors(data, selected)), [
+            {k: r[k] for k in ("id", "source", "target", "counting", "steps")}
+            for r in self.routes.values()
+        ])
+        pairs = {(r["source"], r["target"]) for r in self.routes.values()}
+        self.assertFalse(set(product(selected, repeat=2)) - pairs)
+
+    def test_scopes_and_proof_anchors(self):
+        from np.atlas.proofs import declarations
+
+        manifest = json.loads((HERE.parent / "optimality_atlas.json").read_bytes())
+        cells = {(c["source"], c["target"]): c for c in manifest["cells"]}
+        proofs = self.db["proofs"]
+        self.assertEqual(proofs["scoped"], manifest["scoped_route_optimality_cells"])
+        self.assertEqual(proofs["globalCount"], manifest["globally_proven_cells"])
+        self.assertEqual(proofs["width"], manifest["witness_width_optimality_cells"])
+        anchors = declarations()
+        for c in manifest["shared_formal_components"]["components"]:
+            record = proofs["records"][c["id"]]
+            self.assertEqual(record["scope"], c["scope"])
+            self.assertTrue(record["links"] or record["report"])
+            if c.get("scoped_route_cells"):
+                self.assertTrue(record["links"], c["id"])
+            if record["report"]:
+                self.assertTrue(json.loads((HERE.parent / record["report"]).read_bytes())["successful"])
+            for name, file, line in record["links"]:
+                self.assertIn(name, c.get("theorems") or c["lean_theorems"])
+                self.assertEqual(anchors[name][:2], (file, line))
+        for r in self.routes.values():
+            cell = cells.get((r["source"], r["target"]), {})
+            self.assertEqual(r["scope"], cell.get("lean_scoped_route_components", []))
+            self.assertFalse(set(r["compared"]) - set(r["scope"]))
+        self.assertIn("terminal-hamiltonian-ports", self.routes["H06-sat"]["compared"])
+        self.assertNotIn("terminal-hamiltonian-ports", self.routes["H06D-sat"]["compared"])
+        for key, cost in (("R02P", [5, 4, 10]), ("R02D", [5, 2, 6])):
+            attained = self.routes[key]["attained"]
+            self.assertEqual(attained["cost"], cost)
+            names = [name.split(".")[-1] for name, _, _ in proofs["records"]["or4-projection-helpers"]["links"]]
+            self.assertIn(attained["theorem"], names)
+
+    def test_sat_tour_examples_and_row_directions(self):
+        direct = self.routes["H06-sat"]
+        for key in ("CREF-sat-dhc-uhc", "CREF-sat-3sat-dhc-uhc"):
+            self.assertEqual(set(direct["examples"]), set(self.routes[key]["examples"]))
+            for example in ("binary", "equivalent", "signed", "wide"):
+                a, b = self.example("H06-sat", example)
+                reference = self.example(key, example)
+                self.assertEqual(a["instance"], reference[0]["instance"])
+                if example == "wide" and "3sat" in key:
+                    # Splitting a long clause adds a variable and changes the graph.
+                    self.assertNotEqual(b["instance"], reference[-1]["instance"])
+                    self.assertEqual(b["count"], reference[-1]["count"])
+                    continue
+                self.assertEqual(b["instance"], reference[-1]["instance"])
+                t = self.routes[key]["examples"][example]
+                self.assertEqual(t["ports"][str(len(t["path"])-2)], direct["examples"][example]["ports"]["0"])
+        for key in ("H06-sat", "H03-sat", "H06D-sat", "H03D-sat"):
+            for name, t in self.routes[key]["examples"].items():
+                a, b = self.example(key, name)
+                layout = t["ports"].get("0")
+                if not layout:
+                    continue
+                stride = layout["stride"]
+                for bits, cycle in zip(a["witnesses"], b["witnesses"]):
+                    if stride == 3 and cycle[1] != 1:
+                        cycle = cycle[:1] + cycle[:0:-1]
+                    logical = [v // stride for v in cycle[::stride]]
+                    for x, left, right in layout["spans"]:
+                        if x <= layout["inputs"]:
+                            self.assertEqual(logical.index(left) < logical.index(right), bits[x-1])
+        a, b = self.example("H06-sat", "equivalent")
+        self.assertEqual(a["witnesses"], [[False, False], [True, True]])
+        self.assertEqual(a["count"], b["count"])
+
+    def test_import_reproduces_registered_outputs(self):
+        from np.atlas.convert import convert
+        from np.atlas.build import converter_archive
+        import io
+        import zipfile
+
+        with zipfile.ZipFile(io.BytesIO(base64.b64decode(self.db['converter']))) as bundled, \
+             zipfile.ZipFile(io.BytesIO(base64.b64decode(converter_archive()))) as expected:
+            self.assertEqual(bundled.namelist(), expected.namelist())
+            for path in expected.namelist():
+                self.assertEqual(bundled.read(path), expected.read(path), path)
+
+        covered = set()
+        for r in self.routes.values():
+            if len(r["steps"]) > 1:
+                continue
+            covered.add(r["source"])
+            a, *rest = self.example(r["id"], "fixture" if "fixture" in r["examples"] else "positive")
+            result = json.loads(convert(dict(r, text=a["instance"])))
+            self.assertEqual(json.loads(result["stages"][-1]["instance"]),
+                             json.loads((rest or [a])[-1]["instance"]), r["id"])
+        self.assertEqual(covered, set(self.db["problems"]))
+
+    def test_custom_conversion_and_format_errors(self):
+        from np.atlas.convert import convert, parse_instance
+
+        def run(key, text):
+            return json.loads(convert(dict(self.routes[key], text=text)))
+
+        text = "c signed clause\np cnf 4 1\n1 2\n-3 4 0"
+        self.assertEqual(run("R02P", text)["stages"][-1]["count"], "15")
+        decision = run("R02D", text)
+        self.assertEqual(decision["factors"], [None])
+        self.assertEqual(decision["stages"][-1]["count"], "24")
+        self.assertEqual(run("R02P", "p cnf 0 1\n0")["stages"][-1]["count"], "0")
+        self.assertEqual(run("R02P", "p cnf 0 0")["stages"][-1]["count"], "1")
+        self.assertIsNone(run("R02P", "p cnf 100 0")["stages"][-1]["count"])
+        self.assertEqual(run("CREF-sat-dhc-uhc", text)["ports"]["1"]["stride"], 3)
+        graph = "p edge 3 2\ne 1 2\ne 2 3"
+        self.assertEqual(parse_instance(graph, "vertex-cover", "1").threshold, 1)
+        for payload, kind in [(text, "3sat"), ("p cnf 1 1\n1", "sat"),
+                              ("p cnf 1 1\n2 0", "sat"), ("p cnf 0 1", "sat"),
+                              (graph, "vertex-cover"), (graph + "\ne 1 3", "3-coloring"),
+                              ("p edge 2 2\ne 1 2\ne 2 1", "3-coloring"),
+                              ('{"model":"Other","fields":{}}', "sat"),
+                              (" " * 262145, "sat")]:
+            with self.assertRaises(ValueError):
+                parse_instance(payload, kind)
+        with self.assertRaises(ValueError):
+            run("R02P", "p cnf 100001 0")
+
+    def test_paths_and_count_contracts(self):
+        for r in self.routes.values():
+            examples = r["examples"]
+            for name in ("positive", "negative"):
+                self.assertEqual(int(self.example(r["id"], name)[0]["count"]) > 0, name == "positive")
+            for t in examples.values():
+                path = [self.nodes[i] for i in t["path"]]
+                self.assertEqual(len(path), len(r["steps"]) + 1)
+                self.assertEqual(path[0]["relation"], r["source"])
+                self.assertEqual(path[-1]["relation"], r["target"])
+                self.assertEqual(len(t["factors"]), len(r["steps"]))
+                self.assertEqual(len(path[0]["witnesses"]), int(path[0]["count"]))
+                self.assertEqual(None in t["factors"], r["counting"] == "decision_only")
+                for i, key in enumerate(r["steps"]):
+                    step = self.db["steps"][key]
+                    a, b = path[i:i+2]
+                    self.assertEqual((a["relation"], b["relation"]), (step["source"], step["target"]))
+                    self.assertEqual(len(a["witnesses"]), len(b["witnesses"]))
+                    factor = t["factors"][i]
+                    if step["counting"] == "decision_only":
+                        self.assertIsNone(factor)
+                        self.assertEqual(int(a["count"]) > 0, int(b["count"]) > 0)
+                    else:
+                        self.assertGreaterEqual(int(factor), 1)
+                        if r["counting"] == "bijective" or step["counting"] == "bijective":
+                            self.assertEqual(factor, "1")
+                        self.assertEqual(int(a["count"]) * int(factor), int(b["count"]))
+
+    def test_portable_instances_and_witnesses(self):
+        for node in self.nodes:
+            if "full" in node:
+                # The builder round-trips the full object. Check the compressed
+                # archive integrity without constructing a huge dense matrix here.
+                full = gzip.decompress(base64.b64decode(node["full"]))
+                self.assertTrue(full.startswith(b'{"model"'))
+                self.assertGreater(len(full), len(node["instance"]))
+                continue
+            encoded = json.loads(node["instance"])
+            p = decode_instance(encoded)
+            self.assertEqual(encode_instance(p), encoded)
+            self.assertEqual(json.loads(json.dumps(p.parameters)), json.loads(node["parameters"]))
+            for word in node["witnesses"]:
+                self.assertTrue(p.accepts(tuple(word)), node["relation"])
+
+    def test_decision_only_multiplicities(self):
+        for r in self.routes.values():
+            if r["counting"] != "decision_only":
+                continue
+            strict = False
+            for name in r["examples"]:
+                a, b = self.example(r["id"], name)
+                reduction = build_reduction(r["steps"][0], decode_instance(json.loads(a["instance"])))
+                groups = b["extensions"]
+                self.assertEqual(len(groups), int(a["count"]))
+                self.assertTrue(all(groups))
+                self.assertEqual([g[0] for g in groups], b["witnesses"])
+                words = {tuple(y) for group in groups for y in group}
+                self.assertEqual(sum(map(len, groups)), len(words))
+                self.assertEqual(len(words), int(b["count"]))
+                for x, group in zip(a["witnesses"], groups):
+                    for y in group:
+                        self.assertTrue(reduction.target.accepts(tuple(y)))
+                        self.assertEqual(reduction.decode(tuple(y)), tuple(x))
+                strict |= len(words) > len(groups)
+            self.assertTrue(strict, r["id"])
+
+    def test_known_comparisons_by_independent_count(self):
+        for key, name, counts in (
+            ("K25-color-3sat-3-coloring", "binary", [3, 18]),
+            ("K25-color-3sat-normalized-3-coloring", "binary", [3, 3]),
+            ("R02P", "wide", [15, 15]), ("R02D", "wide", [15, 24]),
+            ("R02D", "eight", [0, 0]), ("R02P", "unused", [2, 2]),
+        ):
+            nodes = self.example(key, name)
+            self.assertEqual([int(n["count"]) for n in nodes], counts)
+            for n in nodes:
+                p = decode_instance(json.loads(n["instance"]))
+                self.assertEqual(sum(1 for _ in oracle_models(p, max_vertices=10)), int(n["count"]))
+        wiring = self.routes["K25-color-3sat-3-coloring"]["examples"]["binary"]["ports"]["0"]
+        self.assertEqual(wiring["literals"], {"1": 3, "2": 4, "-2": 5})
+        self.assertEqual(wiring["gates"][0]["inputs"], [3, 5])

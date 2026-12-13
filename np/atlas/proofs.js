@@ -1,0 +1,99 @@
+// A scoped comparison can include the registered construction as a baseline.
+// Keep it separate from bounds on a single step and evidence for another route.
+const repoFile = path => 'https://github.com/GregoryMorse/NP-complete/blob/main/np/'+path;
+const proofLink = (path,label) => `<a href="${esc(repoFile(path))}" target="_blank" rel="noopener">${esc(label)} ${icon('out')}</a>`;
+const niceName = id => id.replace(/[-_]/g,' ').replace(/\b(cnf|sat|nae|ilp|tsp|or4|or5)\b/g,s=>s.toUpperCase()).replace(/^./,s=>s.toUpperCase());
+const contractLabels = {decision:'Decision',exact:'Exact',positive_uniform:'Uniform factor',strict_division:'Factor > 1',conditional_raw_division:'Conditional factor'};
+
+function componentHTML(id,steps=[]){
+  const c=db.proofs.records[id];
+  const refs=c.links.map(([name,file,line])=>proofLink(file+'#L'+line,name));
+  const links=refs.length?refs[0]+(refs.length>1?
+    `<details><summary>More Lean declarations</summary><div class="refs">${refs.slice(1).join('')}</div></details>`:''):
+    '<span>Generated Lean declarations are listed in the audit.</span>';
+  return `<div class="component">
+    <h3>${esc(niceName(id))}</h3>
+    <div class="note">${steps.length?'Used by '+esc(steps.join(', '))+' · ':''}${esc(c.contracts.map(k=>contractLabels[k]||niceName(k)).join(' · '))}</div>
+    <p>${esc(c.scope)}</p>
+    <div class="refs">${links}${c.report?proofLink(c.report,'Audit report'):''}</div>
+  </div>`;
+}
+function showProofs(){
+  const local=new Map(), other=current.scope.filter(k=>!current.compared.includes(k));
+  for(const key of current.steps){
+    for(const id of db.proofs.steps[key]||[]){
+      if(current.scope.includes(id))continue;
+      if(!local.has(id))local.set(id,[]);
+      local.get(id).push(key);
+    }
+  }
+  const bounds=[...local.keys()].filter(k=>db.proofs.records[k].localBound);
+  const rest=[...local.keys()].filter(k=>!db.proofs.records[k].localBound);
+  const optimum=current.attained?.example===$('example').value?current.attained:null;
+  const status=optimum?'OR4 scoped optimum':current.compared.length?'Scoped comparison':bounds.length?'Local bound':other.length?'Pair research':'No size proof listed';
+  const badge=$('proofBadge');
+  badge.textContent=status;
+  badge.classList.toggle('supported',!!(current.compared.length||bounds.length));
+  const group=(label,ids,lead,open=false)=>ids.length?
+    `<details class="proofGroup" ${open?'open':''}><summary>${label} (${ids.length})</summary>
+      <p class="note">${lead}</p>${ids.map(id=>componentHTML(id,local.get(id))).join('')}</details>`:'';
+  const message=optimum?
+    'This example attains the three lower bounds for a single four-input OR with retained input ports and CNF width at most three. Negating an input just exchanges its two truth values. The result is local to this gadget.':
+    current.compared.length?
+    'This construction appears in a scoped comparison. It may be a baseline. The hypotheses and cost measures below determine what is optimal.':
+    bounds.length?'Some steps have local bounds. The complete construction remains open.':
+    'No scoped size result is attached to this construction. An open question does not imply a smaller construction exists.';
+  $('proofSummary').innerHTML=`<h3>${status}</h3><p>${message}</p>`;
+  if(optimum){
+    const [n,m,l]=optimum.cost;
+    const [name,file,line]=db.proofs.records['or4-projection-helpers'].links.find(([n])=>n.endsWith('.'+optimum.theorem));
+    $('proofSummary').innerHTML+=`<div class="refs"><b>${n} variables · ${m} clauses · ${l} literal occurrences</b>${proofLink(file+'#L'+line,name)}</div>`;
+  }
+  $('proofList').innerHTML=
+    group('Comparisons naming this construction',current.compared,'Check the counting convention and the fixed parts of the construction.',true)+
+    group('Local bounds on steps',bounds,'These results concern individual components. Check which contracts and input restrictions apply.',!current.compared.length)+
+    group('Other results for this ordered pair',other,'A separate plan, restricted family or different counting convention may be involved. The selected route has no explicit match to these results.',!current.compared.length&&!bounds.length)+
+    group('Further Lean evidence by step',rest,'These records can establish correctness, counting or a restricted bound. They do not establish end-to-end optimality.');
+}
+
+function initProofMap(options){
+  const info=db.proofs;
+  $('proofTotals').textContent=`${info.scoped.toLocaleString('en-US')} of ${(options.length**2).toLocaleString('en-US')} ordered pairs have scoped results, including ${info.width} with witness-width results. Global optima recorded for ${info.globalCount} pairs.`;
+  $('manifest').innerHTML=proofLink('optimality_atlas.json','Full audit JSON')+proofLink('OPTIMALITY.md','Research notes');
+  const pairs=new Map();
+  for(const route of db.routes){
+    if(strip(route.target)!==route.target)continue;
+    const id=route.source+'/'+route.target, old=pairs.get(id);
+    if(!old||route.compared.length>old.compared.length)pairs.set(id,route);
+  }
+  const list=()=>{
+    const source=$('proofSource').value, filter=$('proofFilter').value;
+    const rows=[];
+    for(const [target,label] of options){
+      const route=pairs.get(source+'/'+target), keys=route.scope;
+      const width=keys.some(id=>id.startsWith('witness-width-'));
+      if((filter==='scoped'&&!keys.length)||(filter==='open'&&keys.length)||(filter==='width'&&!width))continue;
+      rows.push(`<button data-route="${esc(route.id)}"><span>${esc(label)}</span><span class="badge ${keys.length?'supported':'neutral'}">${width?'Width bound':keys.length?'Scoped result':'No route result'}</span>${icon('next')}</button>`);
+    }
+    $('proofRows').innerHTML=rows.join('')||'<p class="note">No targets match this filter for the selected source.</p>';
+    $('proofRows').scrollTop=0;
+    $('matched').textContent=rows.length+' of '+options.length+' targets';
+  };
+  optionList('proofSource',options);
+  $('proofFilter').onchange=$('proofSource').onchange=list;
+  $('proofMapBtn').onclick=$('allProofs').onclick=()=>{
+    $('proofSource').value=current.source;
+    $('proofFilter').value='all';
+    list();$('proofMap').showModal();
+  };
+  $('proofRows').onclick=e=>{
+    const route=e.target.closest('[data-route]')?.dataset.route;
+    if(!route)return;
+    $('proofMap').close();
+    const r=db.routes.find(r=>r.id===route);
+    $('source').value=r.source;$('target').value=r.target;
+    selectPair(r);
+    $('proofs').focus();
+  };
+  $('proofBadge').onclick=()=>$('proofs').focus();
+}

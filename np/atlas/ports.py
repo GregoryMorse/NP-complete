@@ -1,0 +1,69 @@
+"""Optional local wiring for a trace edge. All indices use model coordinates."""
+
+from np.graphs import Graph
+from np.model import CNF
+from np.transforms.coloring import OR_EDGES
+
+
+def _palette(p, graph):
+    """Match the emitted OR blocks, including shared negative literal vertices."""
+    if any(not c for c in p.clauses):  # The contradiction shortcut emits K4.
+        return None
+    literals = {i: i + 2 for i in range(1, p.nvars + 1)}
+    next_node = 3 + p.nvars
+    for i in sorted({-x for c in p.clauses for x in c if x < 0}):
+        literals[-i] = next_node
+        next_node += 1
+    gates = []
+    edges = set(graph.edges)
+    for row in p.clauses:
+        left = literals[row[0]]
+        for x in row[1:]:
+            right = literals[x]
+            out, *helpers = range(next_node, next_node + 4)
+            block = (0, 1, 2, left, right, out, *helpers)
+            if any(tuple(sorted((block[i], block[j]))) not in edges for i, j in OR_EDGES):
+                raise AssertionError('palette OR block no longer matches constructor')
+            gates.append(dict(inputs=[left, right], output=out, helpers=helpers))
+            left = out
+            next_node += 4
+    if next_node != graph.nvertices:
+        raise AssertionError('palette layout changed')
+    return dict(kind='palette', palette=['false', 'true', 'base'],
+                literals=literals, gates=gates)
+
+
+def wiring(reduction):
+    p, q = reduction.source, reduction.target
+    if not isinstance(p, CNF):
+        return None
+    if reduction.id in ('R02P', 'R02D'):
+        return dict(kind='prefix', shared_variables=p.nvars,
+                    helpers=list(range(p.nvars + 1, q.nvars + 1)))
+    if reduction.target_id.removeprefix('normalized-') in ('3-coloring', 'graph-coloring'):
+        return _palette(p, q.graph)
+    layout = reduction.metadata or {}
+    if isinstance(q, Graph) and 'rows' in layout:
+        stride = 3 if layout.get('undirected_triples') else 1
+        rows = {i: [stride * v + offset for v in row for offset in range(stride)]
+                for i, row in layout['rows'].items() if 1 <= i <= p.nvars}
+        if any(v < 0 or v >= q.nvertices for row in rows.values() for v in row):
+            raise AssertionError('Hamiltonian row outside target graph')
+        if rows:
+            # Describe the entire traversal in logical coordinates, including
+            # auxiliary rows. A forced in/middle/out triple has one logical ID.
+            return dict(kind='rows', rows=rows, stride=stride, inputs=p.nvars,
+                        spans=[(i, row[0], row[-1]) for i, row in layout['rows'].items()],
+                        clauses=layout['clause_vertices'])
+    return None
+
+
+def record_wiring(ports, index, key, links):
+    """Transport a directed row layout through the registered triple split."""
+    previous = ports.get(index - 1)
+    if key == 'H02' and previous and previous['kind'] == 'rows':
+        rows = {x: [3*v + j for v in row for j in range(3)]
+                for x, row in previous['rows'].items()}
+        links = dict(previous, stride=3, rows=rows)
+    if links:
+        ports[index] = links
