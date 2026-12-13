@@ -1625,11 +1625,16 @@ class FormalArtifactTests(unittest.TestCase):
                               ('positive-exact-one-polarity-bank', 49), ('layered-graph-maps', 147),
                               ('shifted-pinned-color-path', 96), ('shifted-labelled-color-path', 97),
                               ('first-true-subset-choices', 172), ('signed-clause-tables', 86),
-                              ('semijoin-table-support', 100), ('three-port-exact-cover', 47)):
+                              ('semijoin-table-support', 100), ('three-port-exact-cover', 47),
+                              ('rank-steiner-penalty', 49)):
             part = components[key]
             actual = {(c['source'], c['target']) for c in atlas['cells']
                       if key in c.get('lean_scoped_route_components', ())}
             self.assertEqual(len(actual), expected)
+            if key == 'rank-steiner-penalty':
+                self.assertEqual(actual, {(s, 'steiner-tree') for s in atlas['selected_problems']
+                                          if s != 'steiner-tree'})
+                self.assertEqual(part['strict_factor'], 2)
             if key == 'three-port-exact-cover':
                 excluded = {'exact-cover', 'x3c', 'perfect-3-dimensional-matching'}
                 self.assertEqual(actual, {(s, 'exact-cover') for s in atlas['selected_problems']

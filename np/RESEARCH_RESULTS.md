@@ -3057,3 +3057,28 @@ priority remains open.
 [Strict lower bound](research/exact_cover_columns/tiles/TileStrict.lean) ·
 [Assembly and minima](research/exact_cover_columns/tiles/TileMinimum.lean) ·
 [Membership and attainment](research/exact_cover_columns/tiles/TileRealize.lean).
+
+## RR118. Sharp rank-dependent incidence weights for Steiner trees
+
+Keep the indexed Exact Cover graph of RR053 with root weights equal
+to row sizes. Let the incidence cost and budget depend on both universe
+size $u$ and maximum row size $d$. On inputs covering the universe
+the minimum exact penalty is $d$, with minimum budget $u(d+1)$.
+Decision has the same minima for $1<d<u$. At the other ranks it admits
+zero penalty and budget $u$. Missing elements allow immediate rejection.
+
+A disjoint partition fixes the multiplicity on the entire parameter
+profile. Adding one extra incidence then produces a tree outside the
+cover image for every smaller penalty. This excludes even arbitrary
+witness permutations with a fixed divisor and independent tags.
+Strict division in this class needs an additional binary choice on
+profiles admitting covers. A single optional empty row attains it.
+RR053's one-element codec uses a more detailed, instance-dependent
+divisor and remains useful.
+
+The known overlapping-pairs obstruction (P136) and the $d+1$ correction
+(P137) are prior work. The candidate contribution is the threshold,
+its decision exceptions and the profile-wide counting lower bound.
+Publication priority remains open. The proof leaves the prior route
+fixed for all 49 incoming pairs. [Formulas and proof](research/steiner/rank/README.md)
+· [Lean audit and exhaustive mask tests](results/steiner-rank-lean.json).

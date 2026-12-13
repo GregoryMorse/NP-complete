@@ -3198,6 +3198,26 @@ def checked_suffix_component(data, components, audit, *, key, direct_proofs, exp
         full_primitive_optimality=False, full_route_optimality=False)]
 
 
+def steiner_rank_components(data, formal):
+    """Use the verified rank rule after a fixed exact prefix ending in Exact Cover."""
+    from np.research.steiner.rank import verify as audit
+
+    return checked_suffix_component(
+        data, formal['components'], audit, key='rank-steiner-penalty',
+        direct_proofs=('steiner-registered-exact-routes',), family_routes=family_exact_routes(formal),
+        expected_replay=dict(profiles=214, negative=115, layouts=642, round_trips=688),
+        expected_profiles=dict(decision_words=49, exact_words=49, strict_division_words=98),
+        expected_fields=dict(tests_run=6, census=dict(profiles=214, covers=172, negative=115,
+            decision_masks=39222, decision_trees=2158, decision_surplus=59,
+            exact_masks=39222, exact_trees=172, smaller_on_supported=5,
+            strict_division_masks=78345, strict_division_trees=344, sparse=99)),
+        scope='Fix the incoming exact conversion and indexed incidence graph with row-size '
+              'root weights. Reject isolated elements first. For fixed universe size and rank '
+              'minimize uniform nonnegative incidence weight, budget and shared unsigned fields. '
+              'Strict division allows independent tag choices with a fixed divisor per profile. '
+              'An extra binary edge is necessary on profiles admitting covers.')
+
+
 def cover_tile_components(data, formal):
     """Replace only X01 after an independently checked bijective prefix."""
     from np.research.exact_cover_columns.tiles import verify as audit
@@ -5006,4 +5026,5 @@ def formal_components(data):
     result['components'].extend(clause_table_components(data, result))
     result['components'].extend(table_support_components(data, result))
     result['components'].extend(cover_tile_components(data, result))
+    result['components'].extend(steiner_rank_components(data, result))
     return result

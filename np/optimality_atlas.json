@@ -33099,6 +33099,345 @@
         "scope": "Fix the incoming 3SAT conversion, normalized clauses and paired variable rows. Use independent positive exact-cover blocks. For each ternary clause designate one element per port with at least two helper marks apiece. Extra elements have degree at least three. Minimize rows, elements and incidences simultaneously. Strict counting can use uniform local multiplicities or a detached tag. The explicit empty-clause branch uses a minimal impossible instance.",
         "full_primitive_optimality": false,
         "full_route_optimality": false
+      },
+      {
+        "id": "rank-steiner-penalty",
+        "verification": "results/steiner-rank-lean.json",
+        "evidence": "kernel_checked_component",
+        "theorems": [
+          "CoverRank.maxBound",
+          "CoverRank.rankBound",
+          "CoverRank.sizeLe",
+          "CoverRank.rankLe",
+          "CoverRank.maximal",
+          "CoverRank.total",
+          "CoverRank.degreeLe",
+          "CoverRank.localCharge",
+          "CoverRank.charge",
+          "CoverRank.tight",
+          "CoverRank.forward",
+          "CoverRank.backward",
+          "CoverRank.exactReduction",
+          "CoverRank.found",
+          "CoverRank.fullValid",
+          "CoverRank.supported",
+          "CoverRank.singleton",
+          "CoverRank.unitsValid",
+          "CoverRank.projectValid",
+          "CoverRank.decision",
+          "CoverRank.Family.mem",
+          "CoverRank.Family.firstSize",
+          "CoverRank.Family.tailBound",
+          "CoverRank.Family.rankEq",
+          "CoverRank.Family.one",
+          "CoverRank.Family.partition",
+          "CoverRank.Family.yes",
+          "CoverRank.Family.allEdges",
+          "CoverRank.Family.no",
+          "CoverRank.Family.on",
+          "CoverRank.Family.touches",
+          "CoverRank.Family.reach",
+          "CoverRank.Family.degrees",
+          "CoverRank.Family.incidenceTotal",
+          "CoverRank.Family.rootTotal",
+          "CoverRank.Family.spanning",
+          "CoverRank.Family.affordable",
+          "CoverRank.Family.outside",
+          "CoverRank.impliesDecision",
+          "CoverRank.budgetFloor",
+          "CoverRank.decisionMin",
+          "CoverRank.allSources",
+          "CoverRank.onto",
+          "CoverRank.slotCount",
+          "CoverRank.cheapImage",
+          "CoverRank.rigid",
+          "CoverRank.tagMinimum",
+          "CoverRank.exactMinimum",
+          "CoverRank.firstSize",
+          "CoverRank.nextSize",
+          "CoverRank.rankPad",
+          "CoverRank.validPad",
+          "CoverRank.splitPad",
+          "CoverRank.doubled",
+          "CoverRank.volume",
+          "CoverRank.tape",
+          "CoverRank.tapePad",
+          "CoverRank.tagCost",
+          "CoverRank.fits",
+          "CoverRank.widthFloor",
+          "CoverRank.payloadFloor",
+          "CoverRank.none",
+          "CoverRank.isolated",
+          "CoverRank.noTree",
+          "CoverRank.extendDecision",
+          "CoverRank.extendAccounts",
+          "CoverRank.solve",
+          "CoverRank.exactPath",
+          "CoverRank.twice",
+          "CoverRank.through",
+          "CoverRank.decisionPath",
+          "CoverRank.exactCount",
+          "CoverRank.twiceCount"
+        ],
+        "primitive_consumers": [],
+        "registered_suffix_consumers": [
+          "K25-exact-steiner",
+          "C10-sat-steiner-tree",
+          "C10-3sat-steiner-tree",
+          "C10-directed-hamiltonian-cycle-steiner-tree",
+          "C10-undirected-hamiltonian-cycle-steiner-tree",
+          "C10-tsp-steiner-tree",
+          "C10-binary-ilp-steiner-tree",
+          "C10-vertex-cover-steiner-tree",
+          "C10-independent-set-steiner-tree",
+          "C10-clique-steiner-tree",
+          "C10-set-cover-steiner-tree",
+          "C10-hitting-set-steiner-tree",
+          "C10-graph-coloring-steiner-tree",
+          "C10-3-coloring-steiner-tree",
+          "C10-subset-sum-steiner-tree",
+          "C10-knapsack-steiner-tree",
+          "C10-partition-steiner-tree",
+          "C10-max-cut-steiner-tree",
+          "C10-maxsat-steiner-tree",
+          "C10-weighted-partial-maxsat-steiner-tree",
+          "C10-directed-hamiltonian-path-steiner-tree",
+          "C10-undirected-hamiltonian-path-steiner-tree",
+          "C10-st-directed-hamiltonian-path-steiner-tree",
+          "C10-dominating-set-steiner-tree",
+          "C10-set-packing-steiner-tree",
+          "C10-x3c-steiner-tree",
+          "C10-3-dimensional-matching-steiner-tree",
+          "C10-perfect-3-dimensional-matching-steiner-tree",
+          "C10-positive-1-in-3sat-steiner-tree",
+          "C10-1-in-3sat-steiner-tree",
+          "C10-nae-3sat-steiner-tree",
+          "C10-positive-nae-3sat-steiner-tree",
+          "C10-circuit-sat-steiner-tree",
+          "C10-pseudo-boolean-sat-steiner-tree",
+          "C10-qubo-threshold-steiner-tree",
+          "C10-finite-csp-steiner-tree",
+          "C10-binary-csp-steiner-tree",
+          "C10-list-3-coloring-steiner-tree",
+          "C10-precoloring-extension-3-steiner-tree",
+          "C10-graph-homomorphism-steiner-tree",
+          "C10-subgraph-isomorphism-steiner-tree",
+          "C10-induced-subgraph-isomorphism-steiner-tree",
+          "C10-feedback-vertex-set-steiner-tree",
+          "C10-directed-feedback-vertex-set-steiner-tree",
+          "C10-directed-feedback-arc-set-steiner-tree",
+          "C10-odd-cycle-transversal-steiner-tree",
+          "C10-vertex-clique-partition-steiner-tree",
+          "C10-longest-path-steiner-tree",
+          "C10-longest-cycle-steiner-tree"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "1-in-3sat",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "3-coloring",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "3sat",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "binary-csp",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "clique",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "dominating-set",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "exact-cover",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "finite-csp",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "hitting-set",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "independent-set",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "knapsack",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "longest-path",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "max-cut",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "maxsat",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "partition",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "sat",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "set-cover",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "set-packing",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "subset-sum",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "tsp",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "steiner-tree"
+          },
+          {
+            "source": "x3c",
+            "target": "steiner-tree"
+          }
+        ],
+        "applicable_contracts": [
+          "decision",
+          "exact",
+          "strict_division"
+        ],
+        "strict_factor": 2,
+        "scope": "Fix the incoming exact conversion and indexed incidence graph with row-size root weights. Reject isolated elements first. For fixed universe size and rank minimize uniform nonnegative incidence weight, budget and shared unsigned fields. Strict division allows independent tag choices with a fixed divisor per profile. An extra binary edge is necessary on profiles admitting covers.",
+        "full_primitive_optimality": false,
+        "full_route_optimality": false
       }
     ],
     "reusable_modules": [
@@ -33953,7 +34292,7 @@
   "ordered_cells": 2500,
   "globally_proven_cells": 0,
   "witness_width_optimality_cells": 56,
-  "scoped_route_optimality_cells": 1919,
+  "scoped_route_optimality_cells": 1968,
   "interpretation": "Unproved is not a claim of suboptimality or existence under each raw count contract. Normalized variants remain separately named.",
   "cells": [
     {
@@ -34288,6 +34627,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-sat-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -34978,6 +35320,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3sat-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -35568,6 +35913,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-cycle-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -36166,6 +36514,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-cycle-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -36782,6 +37133,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-tsp-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -37392,6 +37746,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -38093,6 +38450,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -38825,6 +39185,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -39557,6 +39920,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -40223,7 +40589,10 @@
       "target": "steiner-tree",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
+      ]
     },
     {
       "source": "exact-cover",
@@ -40863,6 +41232,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -41528,6 +41900,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -42160,6 +42535,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -42761,6 +43139,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -43405,6 +43786,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -44063,6 +44447,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -44692,6 +45079,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -45338,6 +45728,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-max-cut-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -45978,6 +46371,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -46585,6 +46981,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -47180,6 +47579,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -47793,6 +48195,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-path-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -48373,6 +48778,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-st-directed-hamiltonian-path-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -49587,6 +49995,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -50289,6 +50700,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -50924,6 +51338,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -51537,6 +51954,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-dimensional-matching-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -52126,6 +52546,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-perfect-3-dimensional-matching-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -52715,6 +53138,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -53313,6 +53739,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -53914,6 +54343,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -54521,6 +54953,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -55128,6 +55563,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -55764,6 +56202,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -56377,6 +56818,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -56987,6 +57431,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -57583,6 +58030,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -58185,6 +58635,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -58787,6 +59240,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -59383,6 +59839,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -59985,6 +60444,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -60587,6 +61049,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -61195,6 +61660,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -61808,6 +62276,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -62421,6 +62892,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -63034,6 +63508,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -63650,6 +64127,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -64284,6 +64764,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
@@ -64915,6 +65398,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-steiner-tree"
+      ],
+      "lean_scoped_route_components": [
+        "rank-steiner-penalty"
       ]
     },
     {
