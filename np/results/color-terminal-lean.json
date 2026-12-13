@@ -20,6 +20,199 @@
       "Quot.sound",
       "propext"
     ],
+    "TernaryColor.Packed.Five.checked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.Five.counts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.Five.exclude": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.Five.frontOk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.Five.owners": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.Five.pick_core": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.Five.port_bit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.Five.port_length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.Five.profile": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.Five.proved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.Five.roll_bit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.Five.uneven": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.allowed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.at_least_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.bit_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.bit_column": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.bit_covered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.blocks_bounded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.choose_contacts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.classify": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.complete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.consequence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.counts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.exact_optimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.four_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.geom": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.link_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.linked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.open_color": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.proved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.repeat_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.strict_optimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.strict_vertex_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.test_blocks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.test_stripe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.test_tile": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.uniform_edges": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.variable_color": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TernaryColor.Packed.verified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "TernaryColor.Uniform.canonical": [
       "Classical.choice",
       "Quot.sound",
@@ -536,22 +729,36 @@
       "private": 4
     },
     "exact": {
+      "edges": 11,
       "private": 4
+    },
+    "strict_division": {
+      "edges": 11,
+      "private": 5
     }
   },
-  "kernel_open": [
-    "TernaryColor.CheckFour",
-    "TernaryColor.CheckFive"
-  ],
+  "kernel_open": [],
   "memory": {
-    "hard_bytes": 1500000000,
+    "hard_bytes": 1700000000,
     "kind": "Windows Job Object commit limit"
   },
-  "peak_job_commit_bytes": 1152987136,
+  "peak_job_commit_bytes": 1436299264,
   "scope": "One ternary clause with three distinct Boolean ports, one orientation per port, three fixed pins and arbitrary private wiring.",
   "sha256": {
     "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "optimality/memory.py": "7b6e2379566e9dce19063bbb9a7e48e5203dd50707c1c573b333cf5033fb09de",
+    "research/color_path/PackBits.lean": "42fedbf527d3f00399013b6abdacc71f07a96a0ae351530fd02d92e21d39c4cf",
+    "research/color_path/PackContacts.lean": "318b5fab53defa852178b72395ca5b054f1cbe2b1df540dafd91b8ff2f46d3f0",
+    "research/color_path/PackFive.lean": "b1fcc6e7582ab006a04c2dc0ae83138960b56c61f6b076d15eb931bd5e387b4f",
+    "research/color_path/PackFiveChecks.lean": "940e3287ab7d68e129f029ab36c856680118b2f34839d00a88a4a50efee894af",
+    "research/color_path/PackFiveMinimum.lean": "5b636783a056601999e5a9f832d4417052107d63f5f9cecfe5af1308fcac4f53",
+    "research/color_path/PackFiveShapes.lean": "e10e80fe2e3a9c20a30f786abd7b73ba60c0fac42396ef38f16e0bae7fdb05d8",
+    "research/color_path/PackFiveSound.lean": "7f65ddf101eb82acbd006851b67db9df0d0c50975c4c1f0969ec4154ad1a1cc3",
+    "research/color_path/PackFour.lean": "f0922104864c4005c46df4623a3d7067d815e401a2e1310ae86efdfcd157423b",
+    "research/color_path/PackFourChecks.lean": "a1f4238992df4c84d32da03407a6863ad1cb3367dc5fb2db584abb6cebd840b8",
+    "research/color_path/PackFourMinimum.lean": "51179534f04dec6ae47d78e76dc4c576907fb2748ed714196e329704aeff2118",
+    "research/color_path/PackFourSound.lean": "46fbb8a63b82e3d8a0880723a2e2a58eed74b58b0fc6691b69fafdacad8e82ab",
+    "research/color_path/PackGraph.lean": "ba5ee86b42f8ace8ddf17f2cdb758a0700a1ee2f607acd1b3f472a4926073496",
     "research/color_path/TerminalCanonical.lean": "3246358f687122a71ee6501add748c3b99f44b4429759d67abcbf6f3966f7671",
     "research/color_path/TerminalCutoff.lean": "8821da5c738f9d66903140642223bc42594e0606f396c7391a674b90850d666e",
     "research/color_path/TerminalDegree.lean": "30d2e760138d30e248302648757d57c3a81b3f0857a0c5138e0695968e45ec91",
@@ -566,7 +773,7 @@
     "research/color_path/TerminalWords.lean": "1d28b04800752afbbbf966cb09312030cb5cf017b24d0d8ba6126c3268276105",
     "research/color_path/terminal.py": "ad42df197586f359178a0ad452b63757930a5adf5add431d8a5848a9e20e2895",
     "research/color_path/terminal_crosscheck.py": "20117b95adf4c3420cdf8ca61d0cd8fedbb5990d5b6e29eebece778ae9c7f202",
-    "research/color_path/verify_terminal.py": "5edf8537bc7e4cee28b90c55bede3a8cd11ac2d99d56d5577a50a494b2952e76",
+    "research/color_path/verify_terminal.py": "ab63c2624f896ba96430ef40f9e8889f0ed9cb157f5687d226e039b0c1aafcc4",
     "research/graph_deletion/lean_replay.py": "0229cab919cf7ac063e0d491e68bb9910a4da52420f58675555cf703394b405f",
     "research/graph_deletion/verify_fan.py": "548c42a725ad19dcd2151c16687d832dc9ed7b0a7816f6154a615a3ca1927d1e",
     "research/lean_checked_replay.py": "732ca98b2891287e0f997e645351ec0a7a16bb3abefbadf17376bae7f50057d7",

@@ -52,12 +52,35 @@ class TerminalTests(unittest.TestCase):
                 self.assertEqual(set(r.target.graph.edges), mapped | {(2, i) for i in (3, 4, 5)})
                 inventory(r, sources(p), factor)
 
+    def test_ten_edge_count_separation(self):
+        # Both canonical orientations have dense ten-edge realizations.
+        # The five-vertex exclusion proves small and large positive fibers.
+        skeleton = ((6, 7), (6, 8), (6, 9), (7, 8), (9, 10))
+        for bad, contacts in zip(terminal.BAD, (
+                ((3, 7), (4, 8), (1, 9), (5, 10), (1, 10)),
+                ((0, 7), (3, 8), (5, 9), (4, 10), (1, 10)),
+        ), strict=True):
+            graph = skeleton + contacts
+            self.assertEqual(len(set(graph)), 10)
+            self.assertTrue(all(sum(i in e for e in graph) == 3 for i in range(6, 11)))
+            counts = terminal.inventory(5, graph)
+            self.assertEqual([r for r, k in zip(terminal.ROWS, counts) if not k], [bad])
+            self.assertLess(min(c for c in counts if c), 3)
+            self.assertGreater(max(counts), 2)
+
     def test_certificate_scope(self):
         receipt = current_focused_receipt(audit.RECEIPT, audit.DECLARATIONS)
         self.assertIsNotNone(receipt)
         self.assertEqual(receipt['kernel_minima'],
-                         dict(decision=dict(private=4, edges=9), exact=dict(private=4)))
-        self.assertEqual(receipt['kernel_open'], ['TernaryColor.CheckFour', 'TernaryColor.CheckFive'])
+                         dict(decision=dict(private=4, edges=9), exact=dict(private=4, edges=11),
+                              strict_division=dict(private=5, edges=11)))
+        self.assertEqual(receipt['kernel_open'], [])
+        checked = receipt['audited_declarations']
+        for name in ('proved', 'Five.proved', 'complete', 'strict_optimum', 'exact_optimum'):
+            self.assertLessEqual(set(checked['TernaryColor.Packed.' + name]),
+                                 {'Classical.choice', 'propext', 'Quot.sound'})
+        self.assertTrue(all('research/color_path/' + name + '.lean' in receipt['sha256']
+                            for name in ('PackFourChecks', 'PackFiveChecks', 'PackFiveMinimum')))
         checks = receipt['independent_checks']
         self.assertEqual(len(checks['unsatisfiable']), 8)
         self.assertEqual([(g['orbits'], g['labeled']) for g in checks['nonuniform_five_vertex_graphs']],

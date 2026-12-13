@@ -2,12 +2,12 @@
 
 For one ternary clause, the best decision and counting graphs differ.
 The following bounds allow **any finite private graph** at the specified
-interface. [Lean proves both decision minima and the exact vertex
-minimum](TerminalInventory.lean). It checks the three constructions,
-their exact extension counts, and a reduction of the remaining lower
-bounds to two finite statements. An [exhaustive search](terminal.py)
-and an [independent SAT check](terminal_crosscheck.py) support those
-two statements. Their Lean proofs remain open.
+interface. Lean proves the [decision minima](TerminalInventory.lean)
+and the [exact and strict counting minima](PackFiveMinimum.lean).
+The proof covers every allowed orientation, including mixed signs.
+It checks both finite exclusions inside the kernel. An [exhaustive
+search](terminal.py) and a [SAT check](terminal_crosscheck.py) give
+independent regression evidence.
 
 | Contract | Minimum private vertices | Minimum edges | Extensions on accepted rows |
 |---|---:|---:|---|
@@ -82,7 +82,57 @@ give a decision gadget of at most eight edges upon deletion. Otherwise
 the four-vertex case needs the singleton and exact-count exclusions.
 At five vertices only graphs of minimum private degree three with at
 most ten edges need checking. Normalization can lower degrees, so the
-proof checks that case again after normalization.
+proof checks that case again after normalization. Both finite
+hypotheses are discharged by the kernel proofs below.
+
+### Four private vertices
+
+At four vertices any private vertex with a fixed color across all
+legal words could be replaced by its pin, contradicting the vertex
+minimum. This rules out contact with two pins. A vertex adjacent
+to pin 2 and two input ports would have no available color on some
+accepted word. [Lean verifies the resulting list](PackContacts.lean)
+of 28 possible sets of supplied neighbors. There are 24 choices
+using any subset of the three inputs and at most one of pins 0 and
+1. The other four choices use pin 2 with zero or one input.
+
+Every such set leaves a color available on every word. Thus a private
+vertex with no private neighbor could be deleted, which is impossible
+at the minimum. The internal graph needs at least two of the six
+possible edges. The [four-vertex checks](PackFourChecks.lean) cover
+all 57 remaining internal graphs and both canonical forbidden words.
+
+For each graph, one bit represents each of the 28⁴ = 614,656 contact
+choices. [Bit indexing](PackBits.lean) and [the recurrence](PackFourSound.lean)
+prove which choices have at least one or at least two extensions on
+each input. Another mask bounds the number of external edges. The
+[graph correspondence](PackFourMinimum.lean) proves that a graph
+accepting exactly the seven required inputs has a singleton fiber on
+at least one of them. Even a variable multiplier of at least two on
+all seven inputs would require a fifth vertex. With exactly one
+extension everywhere, at least eleven edges are necessary.
+
+### Five private vertices
+
+For five private vertices of degree at least three, a budget of ten
+edges leaves [two possibilities](PackFiveShapes.lean). Either there
+are five internal edges, five contacts and five degrees of three, or
+there are six internal edges, four contacts and one degree of four
+with the remaining degrees three. In each case the internal graph and
+private degrees determine how many contacts each vertex needs.
+
+Use one base-six digit per contact to choose its supplied endpoint.
+[The checks](PackFiveChecks.lean) cover all subsets of the ten internal
+pairs, filtering them by those two degree profiles. A bit represents
+one assignment of contact endpoints. Four-contact cases ignore the
+fifth digit. [The counter](PackFiveSound.lean) records at least one,
+two and three extensions. The [final proof](PackFiveMinimum.lean)
+finds an accepted input with at most two extensions and another with
+at least three for every eligible decision graph. This rules out
+every positive uniform multiplier at once. The construction with
+one isolated vertex achieves divisor three at eleven edges.
+
+### Reproduce the audit
 
 Run `python -X utf8 -Bum np.research.color_path.verify_terminal` to
 rebuild the [audit record](../../results/color-terminal-lean.json)
@@ -128,7 +178,7 @@ no private vertices cannot exclude just one word.
 ## Replaying the search
 
 Run `python -X utf8 -Bum np.research.color_path.terminal` from the
-repository root. The worker limits memory to 256 MB. It takes one
+repository root. This standalone worker limits memory to 256 MB. It takes one
 internal graph from each orbit under permutations of private vertices,
 then tries all permitted contacts to the supplied vertices. It counts
 proper private words by intersecting bit sets for each edge. The upper

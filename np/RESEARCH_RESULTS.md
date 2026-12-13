@@ -2820,14 +2820,13 @@ bijection fixed.
 
 ## RR111. Three literal ports separate decision and uniform coloring costs
 
-**Status.** [Lean proves](research/color_path/TerminalInventory.lean)
-the decision minima and the exact vertex minimum for arbitrary private
-graphs on three independent Boolean ports and three pins. The orientation
-of each port may vary. Each variable supplies only one port. Lean checks
-all three constructions, their counts and a [finite cutoff](research/color_path/TerminalFinite.lean).
-The counting edge minimum and the strict vertex minimum still use
-two finite hypotheses supported by [two independent searches](research/color_path/TERMINAL.md).
-Lean verification of those hypotheses and a priority check remain open.
+**Status.** Lean proves the [decision minima](research/color_path/TerminalInventory.lean)
+and [both counting minima](research/color_path/PackFiveMinimum.lean)
+for arbitrary private graphs on three independent Boolean ports and
+three pins. Each variable supplies one port in either orientation.
+The kernel checks the constructions, their counts, the finite cutoff
+and both remaining graph exclusions. Priority remains open.
+[Scope and independent searches](research/color_path/TERMINAL.md) ·
 [Audit record](results/color-terminal-lean.json).
 
 A decision gadget needs at least four private vertices and nine edges.
@@ -2839,3 +2838,10 @@ accepted word with only one extension. Thus strict uniform division
 needs at least five vertices. One free color achieves five vertices and
 eleven edges with divisor three. The nine-edge decision example cannot
 recover counts by a fixed divisor.
+
+The five-vertex exclusion gives a stronger separation. With private
+degrees at least three and at most ten edges, every decision gadget
+in this class has one positive row with at most two extensions and
+another with at least three. The [packed table proof](research/color_path/PackBits.lean)
+uses one bit per choice of supplied neighbors. It also checks the
+four-vertex case with 614,656 choices at a time.

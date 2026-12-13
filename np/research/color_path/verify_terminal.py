@@ -1,7 +1,8 @@
 """Audit the ternary coloring bounds and replay both finite searches.
 
 The optional SAT backend is required to regenerate the complete record.
-The two finite counting hypotheses remain explicit in Lean.
+Lean proves both finite counting exclusions. The external searches provide
+independent regression evidence.
 """
 
 from itertools import product
@@ -33,7 +34,16 @@ DECLARATIONS = tuple('TernaryColor.' + name for name in (
     'eight_degrees four_patterns paint_inside shade_free always_open nine_four nine '
     'CheckFour CheckFive liftFour liftFive uniform_minimum finite_cutoff '
     'fits_three decision_table exact_table third_color decision_solution exact_solution '
-    'strict_solution oriented nonuniform upper decision_optimum exact_vertex_optimum'
+    'strict_solution oriented nonuniform upper decision_optimum exact_vertex_optimum '
+    'Packed.geom Packed.repeat_eq Packed.test_tile Packed.blocks_bounded Packed.test_blocks '
+    'Packed.test_stripe Packed.bit_column Packed.bit_covered Packed.bit_budget Packed.consequence '
+    'Packed.variable_color Packed.classify Packed.open_color Packed.allowed Packed.linked '
+    'Packed.at_least_two Packed.choose_contacts Packed.link_cost Packed.verified Packed.counts '
+    'Packed.proved Packed.strict_vertex_minimum Packed.four_exact '
+    'Packed.Five.port_bit Packed.Five.roll_bit Packed.Five.exclude Packed.Five.frontOk '
+    'Packed.Five.checked Packed.Five.pick_core Packed.Five.profile Packed.Five.port_length '
+    'Packed.Five.owners Packed.Five.counts Packed.Five.uneven Packed.Five.proved '
+    'Packed.complete Packed.uniform_edges Packed.strict_optimum Packed.exact_optimum'
 ).split())
 CASES = (
     ('decision', 'fourNodes decisionEdges', (0, 1, 1, 4, 1, 2, 3, 5)),
@@ -90,9 +100,9 @@ def searches():
 def main():
     if not __debug__:
         raise RuntimeError('Assertions required for complete terminal checks')
-    memory = limit_memory(1500)
-    with checked_build(ROOT, modules=('TerminalInventory',), inputs=INPUTS, receipts=(),
-                       local_roots=(HERE,), namespace=MODULE, generated='import TerminalInventory\n',
+    memory = limit_memory(1700)
+    with checked_build(ROOT, modules=('PackFiveMinimum',), inputs=INPUTS, receipts=(),
+                       local_roots=(HERE,), namespace=MODULE, generated='import PackFiveMinimum\n',
                        declarations=DECLARATIONS) as (replay, metadata):
         graphs = replay_graphs(replay)
         print(graphs, flush=True)
@@ -100,8 +110,9 @@ def main():
         print(checks['nonuniform_five_vertex_graphs'], flush=True)
     report = dict(successful=True, scope='One ternary clause with three distinct Boolean ports, '
                   'one orientation per port, three fixed pins and arbitrary private wiring.',
-                  kernel_minima=dict(decision=dict(private=4, edges=9), exact=dict(private=4)),
-                  kernel_open=['TernaryColor.CheckFour', 'TernaryColor.CheckFive'],
+                  kernel_minima=dict(decision=dict(private=4, edges=9), exact=dict(private=4, edges=11),
+                                     strict_division=dict(private=5, edges=11)),
+                  kernel_open=[],
                   graphs=graphs, independent_checks=checks, memory=memory,
                   peak_job_commit_bytes=peak_memory(), **metadata)
     (ROOT / RECEIPT).write_text(json.dumps(report, indent=2, sort_keys=True)+'\n', encoding='utf-8')
