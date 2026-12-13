@@ -214,6 +214,18 @@ The [audit](results/nae-fibers-lean.json) compares the decision,
 pinned exact and raw factor-two tapes. The two-row decision compiler
 is now available through `np.research.nae_reverse.fibers.routes.build`.
 
+## Uniform counting needs two more triples than decision
+
+For $k≥3$ distinct retained arguments and one reference, any positive
+uniform fiber size requires at least $k+1$ signed NAE triples and
+$3(k+1)$ occurrences. This strengthens the earlier gap below. It
+holds without constraining the clause layout. The [proof](research/nae_reverse/width/README.md)
+uses a collision among parity and coordinate checks at a maximizing
+boundary assignment. The pinned and raw bounds are both verified in
+[Lean](results/nae-width-lean.json). At $k=3$ the compact compiler
+meets the lower bound. For $k>3$ its $3k-5$ triples give an upper
+bound, and the minimum between these bounds remains open.
+
 ## Decision optimum for isolated OR of any width
 
 For $k\ge 2$ distinct retained inputs and a pinned reference, the minimum

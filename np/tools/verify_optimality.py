@@ -40,6 +40,7 @@ def main():
     modules.extend(('np.tests.test_cover_tiles', 'np.tests.test_cover_tiles_context'))
     modules.extend(('np.tests.test_steiner_rank', 'np.tests.test_steiner_rank_context'))
     modules.extend(('np.tests.test_nae_fibers', 'np.tests.test_nae_fibers_context'))
+    modules.append('np.tests.test_nae_width')
     modules.append('np.tests.test_parity_sum_context')
     modules.append('np.tests.test_parity_slices')
     modules.append('np.tests.test_word_programs')
@@ -162,7 +163,8 @@ def main():
               ROOT/'tests/test_steiner_rank.py', ROOT/'tests/test_steiner_rank_context.py',
               ROOT/'research/steiner/rank/README.md',
               ROOT/'tests/test_nae_fibers.py', ROOT/'tests/test_nae_fibers_context.py',
-              ROOT/'research/nae_reverse/fibers/README.md']
+              ROOT/'research/nae_reverse/fibers/README.md',
+              ROOT/'research/nae_reverse/width/README.md', ROOT/'tests/test_nae_width.py']
     files += [ROOT/'RESEARCH_RESULTS.md',ROOT/'PAPERS.md',ROOT/'research/ranked_choices/README.md',
               ROOT/'research/component_recoding.py',ROOT/'research/or4_optimality.py',ROOT/'research/or4_optimality.json',ROOT/'tests/test_component_recoding.py']
     files += [ROOT/p for p in research_sources]+[ROOT/'results/research_verification.json']
@@ -278,7 +280,7 @@ def main():
                  'color-table-routes-lean.json', 'list-precolor-lean.json', 'sat-palette-lean.json', 'sat-palette-layout-lean.json',
                  'sat-palette-count-routes-lean.json', 'triple-routes-lean.json',
                  'triple-width-lean.json', 'triple-compact-lean.json', 'nae-reverse-routes-lean.json',
-                 'nae-terminal-lean.json', 'nae-terminal-uniform.json',
+                 'nae-terminal-lean.json', 'nae-terminal-uniform.json', 'nae-width-lean.json',
                  'nae-positive-routes-lean.json', 'nae-positive-anchor-lean.json',
                  'exact-one-terminals-lean.json', 'exact-one-reverse-routes-lean.json',
                  'exact-one-positive-index-lean.json', 'exact-one-positive-minimum-lean.json',

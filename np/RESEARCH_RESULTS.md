@@ -3106,3 +3106,30 @@ gadget signatures. Publication priority remains open. The
 [formula theorem](research/nae_reverse/fibers/README.md) fixes the
 prefix of clauses wider than three and applies to 48 incoming paths.
 [Kernel and Python audit](results/nae-fibers-lean.json).
+
+## RR120. Two extra NAE triples for uniform counting at every width
+
+For $k≥3$ distinct retained inputs and one reference, the decision
+minimum is $k-1$ signed NAE triples. Any positive uniform count
+requires **at least $k+1$ triples**. This improves the $k$ lower bound
+in RR057 without fixing a chain, helper budget or decomposition of
+the isolated clause. Both the pinned and raw interpretations are
+covered. Raw multiplicities must be even.
+
+Maximize the number of two-port rows whose signed inputs differ.
+Use one parity or coordinate check per row. Fewer rows than boundary
+bits give a nonzero direction by pigeonhole. On the resulting subcube
+a central word accepts every private state accepted at any other
+word. Equality of positive counts would make every central witness
+pass even after setting two moved ports to falsify one row. Two spare
+ports let this word stay mixed. This explains the threshold $k≥3$.
+
+The lower bound is tight if the private alphabet may consist of
+exactly the mixed boundary words. Ordinary Boolean helpers cannot
+assume this restriction for free. Width three is sharp by P130 and
+RR119. At width four the range here is five through seven triples.
+The candidate contribution is the all-width lower bound and its
+direction argument. Publication priority remains open.
+
+[Proof, sharpness and limits](research/nae_reverse/width/README.md)
+· [Lean audit and cross-language replay](results/nae-width-lean.json).

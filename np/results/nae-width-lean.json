@@ -1,0 +1,279 @@
+{
+  "audited_declarations": {
+    "NaeWidth.arbitrarySignals": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NaeWidth.choosePair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NaeWidth.collide": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NaeWidth.direction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NaeWidth.dominate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NaeWidth.edgeLaw": [],
+    "NaeWidth.fill": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NaeWidth.flipAccept": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NaeWidth.flipAtom": [],
+    "NaeWidth.flipCount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NaeWidth.fresh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NaeWidth.inhabited": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NaeWidth.invInv": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NaeWidth.literalSigned": [],
+    "NaeWidth.localLaw": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NaeWidth.lowerLaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NaeWidth.member": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NaeWidth.minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NaeWidth.mixedInv": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NaeWidth.mixedPin": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NaeWidth.pairLocal": [],
+    "NaeWidth.peak": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NaeWidth.phases": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NaeWidth.pinned": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NaeWidth.points": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NaeWidth.raw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NaeWidth.reverse": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NaeWidth.sharpCount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NaeWidth.sharpSound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NaeWidth.size": [
+      "propext"
+    ]
+  },
+  "four": {
+    "additive": 1050,
+    "missing": 19425,
+    "shapes": 20475
+  },
+  "memory": {
+    "hard_bytes": 1500000000,
+    "kind": "Windows Job Object commit limit"
+  },
+  "peak_job_commit_bytes": 889716736,
+  "replay": {
+    "accepted": 3200,
+    "boundary_fibers": 1240,
+    "full_words": 22872,
+    "profiles": 28
+  },
+  "scope": "At least k+1 signed triples for every uniform isolated OR of k distinct retained inputs and one reference, k >= 3. Attainment for arbitrary private alphabets. No ordinary Boolean upper bound claimed.",
+  "sha256": {
+    "classic.py": "17ee6726d6cbc22a3c3728fbc7368ab1152f45abbd3354cdc01bfc0704318f8e",
+    "classic_sizes.py": "c106cf4ae8ff09c9a3e16c835986667c651bc7bf6e7116638cea12c40a8dfab5",
+    "encodings/__init__.py": "c0cf189db562c7b8a67b397ad7d8c12300e1ceb0f9c9bd5d758211f87ac3c529",
+    "encodings/binary_domains.py": "06998583c8cecba1512bea76a4d81417c1cf5e62974ff4f0632a6489893c9cbb",
+    "encodings/boolean_sizes.py": "6ba524edd5052e5f259841721bbd96f7f4529adccd850e56032425744f973fb1",
+    "encodings/cardinality.py": "c6cd076869620297dd50921ad1e5809c4a04972c49a3a93186fa65e3779927d9",
+    "encodings/cell_inputs.py": "272152eb8ff2b876535962a9318ee972f4c656c60eb063ee69126fa779fc1a79",
+    "encodings/cnf_slices.py": "b46828f1b2296325b368ecfbf6b0fc659b978e6273488935147cf060697be2a9",
+    "encodings/constraint_sizes.py": "1f6da1687ee11181aef352b85903f42f7c24960c75a606dd5f95b823bd4b4f0b",
+    "encodings/cover_ilp.py": "0d6283efc08d4e3a00b14840a160d7e2feac1110e81767366ad32a7660cf5991",
+    "encodings/cover_incidence.py": "dd3ec5fdec6e6fe11ba4cbd9414da7207c989765b2c50600d81d5a0c9fb08cc9",
+    "encodings/deletion_cnf.py": "deee7ef5e8cbf408023963ccf0c0d0cc0b2868fa3197b5eab81bbfc487bff02e",
+    "encodings/deletion_layout.py": "f869e5b28aff9500ae252a7a9136778fb74b0eb03fd12d085588e04f06c18829",
+    "encodings/deletion_sizes.py": "6a40fcf42d40429dd2ac8211d8c5044b8706b56729f6b335a31c8ad86a39a365",
+    "encodings/division.py": "bb62df98b4ef191c43ed369523b920816b91bd0459d00f9f5352e054c4a25f25",
+    "encodings/exact_one.py": "0c07647e6f3b2072919998dbde3ca649ab7a5bf4c4812f4c7f3ed1ddd69b3dc8",
+    "encodings/factorization.py": "7b249aa8d933bcbe9e8315cbbf35885d20739b85f80d1e24e45ccd92b883bc8d",
+    "encodings/full_adder.py": "5355b5f603396bd03ed96c9fac2760fbb19d67727f20f6d77e583e27d37aad58",
+    "encodings/functional.py": "b999141c66be5d2a14883e9f4a1d9570c4e9af226399fff4455a52173a48bb8b",
+    "encodings/graph_anchors.py": "96340594a4e58bd8b94d75887d41d9f1e3790e0214bb731a18feaf65d01d1277",
+    "encodings/graph_map_cnf.py": "51c59d9d8e55d787d17c57dba513f5b44b3f84a02c00f7a09a10bc4c6ef826cd",
+    "encodings/graph_map_sizes.py": "597874a687ca98bc726eaa43fc2f9a10dd4fe96a888c59f02b4af6260048e83e",
+    "encodings/half_adder.py": "1724846f66a87c97b67d9f45af5329e759cb3ad4e7ecb540b5bd9034a9d2a1a0",
+    "encodings/ilp_polarity.py": "0bc18f7358cf802babd780e9358692d72a90399eadb847df0d0ce9cc6eab3ac9",
+    "encodings/linear_equality.py": "207bc285d8fe0e3ce3dcd45e5a8271cbe5ea7c02334af284ecdc29c81a6b1129",
+    "encodings/local_tuples.py": "85fa8bb017a0046ba87aedf63faff7a6b9dad933c1eccb1aefc81d1dff30a9c7",
+    "encodings/logic.py": "ca5528b2614c7cdc8dfb25f8188d44f56505e0353cc138158241e33dbe0a2d03",
+    "encodings/modular_words.py": "ff280658a404360355a0fe7471cb2f54b94b7706d4d54ebf2f3ef7948bcfa3c1",
+    "encodings/multiplication.py": "ca02bc432cda7634fe8727c943b20c712baa92c23f22f2cc56da96dbc763ed0b",
+    "encodings/normalization.py": "fa4c938e070e3c014b46607948f569899becbbf917b4e9106ad15caf3735c204",
+    "encodings/ntt.py": "f25136ed0d635b958c228e2d7bdc090737637332644ea23da1abf3530f7f9954",
+    "encodings/partition_cnf.py": "187b2c953a9f095d5bd647bb3af3d525184910e9c7e3f04128e65ddc00ec2788",
+    "encodings/partition_forward.py": "6b32db5849378db34d63c288bece13a0ba6540b56acf9efc12911cbaea201021",
+    "encodings/partition_sizes.py": "b0d5ea64000a957bf512e56795691cd93d3dde78b33d94f661d3b50b91d1c91b",
+    "encodings/rank_encodings.py": "ec258ddafae118ea0c2a176dc35bcd8470870a781ad996c848f5112d91ca3109",
+    "encodings/recipe_sizes.py": "9eccdede7b72c58f062826f65ed78fc32d3f0293a733223c39b3793a22cac103",
+    "encodings/set_cnf.py": "cd269519e11a462b1c376ac0144f31afcfdd1ea09319b6d77586263bbfe509da",
+    "encodings/set_matching_sizes.py": "6e6fe4651f330936343c7bcfa49ba6e2ae9494482c474b771c0de2f464eaf638",
+    "encodings/size_maps.py": "669027ef5fbf096aecdc235876995c732ec91fec14970ef0ab90628cf016b685",
+    "encodings/subset_masks.py": "57e6b31deece3e426b2c0a3876efef4949e03c6e751b1e9196aedbe21599cbb7",
+    "encodings/subset_policy.py": "64160c8efa21555de26020db918eb9f355e4315538b30309e72625d889e61cd5",
+    "encodings/subset_sum.py": "933dab95e0c1dd2025589d93858588262556f64ab475b1346e798797d7ef26cd",
+    "encodings/sum_bit.py": "b2e4d29454bf01ba50eb249ed8ff68c5c6d87327eb03e5c56a6ce94da915991a",
+    "encodings/value_precedence.py": "0b4499b271469097818c4cfa6c96c7f7fb2cf7a8671b3f910457f8f558ff1331",
+    "encodings/walk_cnf.py": "82d0abcfacdba55aac9c54aca88673861f0419a5e6e07f38f792f04ada3a82fb",
+    "encodings/walk_sizes.py": "0396f66ed0b1d0f760e16f6dfcf11807e13a6ce89fc4940b45768bc163618cf7",
+    "encodings/weighted_rows.py": "6002ef3a1180bb26b2eaabaca93d9b19ae272796a4d7e30f7f08d283f45bd96d",
+    "encodings/weighted_words.py": "183c5f5160947ed7bd0de996e2f3d1b6929452f61ac7ac21308c2bb6ae008805",
+    "families/__init__.py": "13fa73b587e2927844de1cbb9f910c6a39ea19baae7e5813b10396d46fc2e6f6",
+    "families/all_different.py": "654fd50c4b3e9b50e817b8ac2de439a79b5f64c0172b283f8360039c2358555e",
+    "families/boolean.py": "5060379ce6a6b2de0246ae2b30120ff1d6fd1e771d6031eb019100cf69f21d4e",
+    "families/boolean_gadgets.py": "10d4689859b05ad42e013334c4e389cbab8efa7457178a0a7b5bf29af4e10026",
+    "families/clique_counts.py": "d5bce69776df3bbefd577c3051fa07857adaeb57e31e5eab0868aa9bff83a4f5",
+    "families/color_lists.py": "9d51fb9d8088cf564d29f034510accf0efef1697c7e624cea34780230b48a5eb",
+    "families/coloring.py": "ef0a7bf59886bb14f0fb97c4e062fb3b8a57f4525c863d2ab5b6ba28ac4cb3c0",
+    "families/common.py": "69989200325dc03e0915583b636da0a9d6dc0f124a2cc68ffce843ba77a7f1bc",
+    "families/cover_tables.py": "d071e2bb38d03884fc6d9c0452cbd8f4c7ad9b9129071fbf3677d18d4f22d79b",
+    "families/csp.py": "51ae559eeaad6c416bdcd13e13d3b93d66203d6c68f5b3c1161fdc229ef6b58c",
+    "families/cut_elimination.py": "bdf01323fd712e4454f65e35a360396aefc487709eeb7a0cb6f3af3908ecb4ed",
+    "families/cut_paths.py": "0982f1a0578960994ebad8cd8dcd54208e9917e002add1dd0b8b62b47134f917",
+    "families/cuts.py": "40c240764b792c6d96127b58ff588cebeec7d97b7a288bd906bee39060a1240d",
+    "families/cycle_maps.py": "d10d55162b5982e3a2f223747f8f0f46e655c9c23d2d9fd30e4a29cfb25810e2",
+    "families/deletion_search.py": "fa8cc18e1f9a44a0463fecede273f771b118951184b5e75513fa4238bc152416",
+    "families/deletion_views.py": "82f52b1da9e9a6bbe51cf77ab21897091965e11ff09ea5ae7c449513e82db702",
+    "families/deletions.py": "32a92c29b7134579c2c01453d804b72fdc166e8cc2594ffc753b999e56d0bf2a",
+    "families/dispatch.py": "7c8debba52754ee7d4594ea4634cd2bb4179762c610136a8bbd7922151ae7b99",
+    "families/domination.py": "2b9ac7e111f936dd4d4940b4a64075d536aa35cfe158fa23d119b0ce2275c294",
+    "families/exact_cover.py": "58a2421e6452e3ce380d214ca5d0993aaf2e3a8f390a2b953d1e0e89deb3e43b",
+    "families/factor_engine.py": "9df267cc2cfb7b0322ca1b41105fc6f6a6ad9af8ac8f77b6c28b0e5c8c4d729c",
+    "families/graph_maps.py": "fd43527f12ce0852c3915072401dd3c31e922158af2ba4b4ac7086d7a627ad24",
+    "families/independent_sets.py": "a1552ae1d587f9e086bfdf299c9039bafe17c8c4bc5d5f58c48afd66aa3438f9",
+    "families/linear.py": "ae5ca20e3e11a138789e307a783c35679cd7bd8d5ca168e238ff64ee9a312dd6",
+    "families/maxsat.py": "4372ffb773d78d68ae5e9fe7d026174c2a51c6274d39bcfa3bcd15ba124abfdf",
+    "families/models.py": "e165170c77ebeff6a075c0e36d93bc215d4c3f70905a85fdc88083357dfdeb9f",
+    "families/numeric.py": "08d4c8be1355907b00880d1323e4ea3d9f9e519c7d3194955e00490b3ef4429f",
+    "families/obstructions.py": "17f2b2be8ee8a61e9f1eb3cf7dc4c3d58f409b7e3d4eb684508e7201439c458b",
+    "families/partitions.py": "9cf00d2caf08c408ab9287f07644130113c5edd1e9627883e781bc402ad8a2b6",
+    "families/paths.py": "28f7c7109d339e0529da2db9ce43c207e84c724e67f52f06978b947abcaca43f",
+    "families/quadratic.py": "f60b9eebe9d9d1dabcc68666c8927feed2978eed8e205db4d9a0044385915a6a",
+    "families/set_matching.py": "96ba539a034d71894639254c55f85aed2d7a6dc369f4aacdbe8ba7f04a8dc82d",
+    "families/steiner.py": "7f32eb11b74dd5d1597634b41264886f3123679622c9290884a6c17a316f8002",
+    "families/table_engine.py": "951d26bdc06a408281ab56277ead02dcf354b75dc17f5ada2dbdf699b8c771cd",
+    "families/walks.py": "d6b12a9c601c5b8ce92eb605af44a6eaafa0363905953b36296cdbb0b1a14020",
+    "formal/NPFormal/BooleanGadgets.lean": "b7e7cb4ae333bc9551a4047ee05813d3c84ddeac90b6c70022856fe044d6b3ed",
+    "formal/NPFormal/CanonicalColumns.lean": "6a4da5bc5894ada585b86466e944f455240a10eb5a1dc3aa58e3e769efba28c1",
+    "formal/NPFormal/CountContracts.lean": "5ea9824974fe2dbc7e014390081e21f4b48b7168b2e757c95188e70ac67535d6",
+    "formal/NPFormal/CountCubes.lean": "fb7dad305b5896be6c449ca30179e3577a1d22f0f13e5616a1970b85fb8bcb1f",
+    "formal/NPFormal/Counting.lean": "e6cf73b918175940af34e58b27a3b0bdc13114fc75b3f669cc9a97f27c990cac",
+    "formal/NPFormal/FiniteRegions.lean": "14c0badb0fa0682cdc338d7cd82fe05771d457bef9be95755cdac13c3de5f525",
+    "formal/NPFormal/GadgetSubstitution.lean": "131056bc03e3ba312893ecdf85528cea777d395f81eaf1b87f6a943f9e55c223",
+    "formal/NPFormal/Witness.lean": "fdc6283432d55a391e29dbdf5499eecfac57ae3695959599f51f288a5e0e9fbe",
+    "formal/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "formulas.py": "4aded3b267596655f74346639d6bfa966f53a0406ff6c5f7194760673386cbf8",
+    "graphs.py": "a7f7c58d90fc79f593c0b955821f1b6ecdccfcf3901dc57b4d1b9755ff6bccf6",
+    "lab.py": "4c217a0b69e822a63800db0be8362599ae4649053bd6442cf956380651a28a96",
+    "model.py": "22a1bf4f8749270ecd1e7ffa60c4f3c3143f3b035d186043485dbe1c5af506c1",
+    "optimality/memory.py": "7b6e2379566e9dce19063bbb9a7e48e5203dd50707c1c573b333cf5033fb09de",
+    "reductions.py": "ebaf184eaaa8930e160989c1369acab943d795a73f9e853a6d3c358c539f96e4",
+    "research/bijective_context.py": "504dd9cb3ca5ba438e6f0b44dfc12df06b6247d0de163c5d61ac550e806acb72",
+    "research/graph_deletion/lean_replay.py": "0229cab919cf7ac063e0d491e68bb9910a4da52420f58675555cf703394b405f",
+    "research/graph_deletion/verify_fan.py": "548c42a725ad19dcd2151c16687d832dc9ed7b0a7816f6154a615a3ca1927d1e",
+    "research/lean_checked_replay.py": "732ca98b2891287e0f997e645351ec0a7a16bb3abefbadf17376bae7f50057d7",
+    "research/lean_route_build.py": "548909cc996e1c0e2f949b77210f728554461d2133429d9783d39bef700d5876",
+    "research/nae_reverse/compact.py": "3e9d1fd141502e959451cf7f0ce0ef38762ec134ec67a4a5b077b831cb40b143",
+    "research/nae_reverse/fibers/routes.py": "2708b80a2adcb9430f31f54b2dc159f8266b6743e9585531324a1a7d75c5ca64",
+    "research/nae_reverse/width/WidthAtoms.lean": "52a709c742f813d2ade329166317ae04bb8f390e70e377e196b9841fe01da48b",
+    "research/nae_reverse/width/WidthBound.lean": "f6f1c4931882657a0861d88560239747ad503f3b77df654cfa8ef8fe7a27ac7e",
+    "research/nae_reverse/width/WidthDirection.lean": "c138651b97e7a0faa338040ebb831c1ca1ebab42d5c16ba543cf02fa9c425df6",
+    "research/nae_reverse/width/WidthPinned.lean": "e24eab1124a985e775df432bacf9696964c92108e13c8ac6cdb9178bf9fafdcb",
+    "research/nae_reverse/width/WidthProbe.lean": "d985ea03fbc4ac7db61d73812e1fbfa347da9bd0ed4d89179e84d396e1d4e4b9",
+    "research/nae_reverse/width/WidthSharp.lean": "de5334fc7e1b3404b0bd6de5e54a431240f3590eb6ef7c5da3a4ed17c1f28c59",
+    "research/nae_reverse/width/verify.py": "e78e3c1382246e0987a032bed3f594219d5d832acb1bf29d422b879b6f5b6a17",
+    "routing.py": "383828f6efe265e70d6f48c1c0599c2ac7ea4efad8073443246f09812862284f",
+    "tests/test_nae_width.py": "432c3849c271b701ffdbf13966df74b03c7323c46eef40bf8615c4906f9f1b73",
+    "transforms/__init__.py": "de550503d2915193c4efe01dfd53042df25f7fae2ce17a0bcbbaa5614684c253",
+    "transforms/boolean.py": "f87e2fa6d7db4a3ab5830ad52bc93b8cc20602c14e7c80e258c3e7ab62082faa",
+    "transforms/coloring.py": "e45109a54228cbb252f3631c4a0e25e5492b9725152daa9dda07cf4dcb7a7765",
+    "transforms/constraints.py": "fed164a3f8f6fdf8da0b9168d4ddb6542bbcea07d141fb9466b61414560de073",
+    "transforms/cuts.py": "85fdb753919a727bc997804e8948f6c371693eade4cd5e0f4abe0e01f01d0330",
+    "transforms/deletions.py": "7c97fcbe22ce59485352364bb824e350c9501c9ac91887a9d907dc802b70e902",
+    "transforms/domination.py": "9ff56268130cb91a7e4b2af4b1fd424c12d71342011127a57d588d3068abdc9e",
+    "transforms/graph_maps.py": "40ea8da28808a47d261f9d5eadecbb351efcfc781fb7be2d8f7d5588b6633061",
+    "transforms/ilp_cnf.py": "cdc73cac514dd6670555cc34151ef30f14f25c5d8a671b3ecebac99c6d3c3a1f",
+    "transforms/maxsat.py": "aa282ef5b2e52d03a7a0674d19cecd4ed6c595f7bd55191ea182c879e90b2077",
+    "transforms/numeric.py": "c480da2db3fc626442b1f15d8e8b51b3ebc1b89e96d7bca9ea2ecafae143bc9d",
+    "transforms/partitions.py": "dcb2baf3667138dd0caa0df9e4bb2bda894f932320ed3de71f6a637b871aca55",
+    "transforms/paths.py": "de0fcb45c1f269c126b0ed128b7de3a0ace37c6cb07f8c919837ee67b7ebc9c4",
+    "transforms/set_matching.py": "80c47459b3c1c2ada586a22caae53e56e3c86dbbfffe82831e155a6d06e91ab2",
+    "transforms/steiner.py": "b5c1a4314538d704e17460f3e5fef104826b23557b39d30c9d02570a7e312d77",
+    "transforms/subset_ilp.py": "151af090a1f83113881b9aaab6f975f31e9b6260405201ab9301877aa0da4f89",
+    "transforms/walks.py": "03de2ef77a8738b0bc9f0c16ed854b4469bb8811a949309e2d2dcfc51c8a6275"
+  },
+  "successful": true,
+  "tests_run": 3,
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

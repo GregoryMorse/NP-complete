@@ -1214,6 +1214,13 @@ class FormalArtifactTests(unittest.TestCase):
             for path,digest in terminal['sha256'].items():
                 self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),digest,path)
         self.assertIn('NPFormal.NaeExactMinimum.four_triples_minimum',terminal_lean['audited_declarations'])
+        all_width = components['nae-uniform-width-bound']
+        self.assertEqual(all_width['lower_bounds']['uniform_triples_for_k_at_least_three'], 'k+1')
+        self.assertEqual(all_width['applicable_contracts'], ['exact', 'strict_division'])
+        self.assertFalse(all_width['full_primitive_optimality'] or all_width['full_route_optimality'])
+        self.assertNotIn('scoped_route_cells', all_width)
+        for name in ('direction', 'minimum', 'arbitrarySignals', 'pinned', 'raw', 'sharpCount'):
+            self.assertIn('NaeWidth.' + name, all_width['theorems'])
         isolated_nae=components['nae-retained-or-minimum']
         self.assertIn('NPFormal.NaeWidthMinimum.uniform_lower_bound',isolated_nae['theorems'])
         self.assertTrue(set(isolated_nae['theorems']) <= terminal_lean['audited_declarations'].keys())

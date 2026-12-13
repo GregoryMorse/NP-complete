@@ -20366,6 +20366,59 @@
         "full_route_optimality": false
       },
       {
+        "id": "nae-uniform-width-bound",
+        "evidence": "kernel_checked_component",
+        "verification": "results/nae-width-lean.json",
+        "theorems": [
+          "NaeWidth.pairLocal",
+          "NaeWidth.localLaw",
+          "NaeWidth.peak",
+          "NaeWidth.collide",
+          "NaeWidth.direction",
+          "NaeWidth.fresh",
+          "NaeWidth.inhabited",
+          "NaeWidth.choosePair",
+          "NaeWidth.dominate",
+          "NaeWidth.reverse",
+          "NaeWidth.minimum",
+          "NaeWidth.edgeLaw",
+          "NaeWidth.fill",
+          "NaeWidth.lowerLaw",
+          "NaeWidth.arbitrarySignals",
+          "NaeWidth.invInv",
+          "NaeWidth.literalSigned",
+          "NaeWidth.flipAtom",
+          "NaeWidth.flipAccept",
+          "NaeWidth.flipCount",
+          "NaeWidth.mixedPin",
+          "NaeWidth.mixedInv",
+          "NaeWidth.phases",
+          "NaeWidth.pinned",
+          "NaeWidth.raw",
+          "NaeWidth.member",
+          "NaeWidth.size",
+          "NaeWidth.points",
+          "NaeWidth.sharpSound",
+          "NaeWidth.sharpCount"
+        ],
+        "primitive_consumers": [
+          "B03-sat-normalized-nae-3sat",
+          "B03-3sat-normalized-nae-3sat",
+          "B03-sat-nae-3sat",
+          "B03-3sat-nae-3sat"
+        ],
+        "applicable_contracts": [
+          "exact",
+          "strict_division"
+        ],
+        "lower_bounds": {
+          "uniform_triples_for_k_at_least_three": "k+1"
+        },
+        "scope": "Isolated OR on k distinct retained ports and one reference. For k at least three any positive uniform multiplicity needs k+1 signed triples or more. Free phase requires even multiplicity. Attainment for all widths uses a restricted private alphabet. Ordinary Boolean helper minima above width three remain open.",
+        "full_primitive_optimality": false,
+        "full_route_optimality": false
+      },
+      {
         "id": "nae-retained-or-minimum",
         "evidence": "kernel_checked_component",
         "verification": "results/nae-terminal-lean.json",
@@ -67006,6 +67059,7 @@
         "nae_terminal/raw-uniform-two.json"
       ],
       "lean_scoped_components": [
+        "nae-uniform-width-bound",
         "nae-retained-or-minimum",
         "nae-reverse-registered-routes",
         "nae-short-terminal-emission"
@@ -67023,6 +67077,7 @@
         "nae_terminal/anchored-exact.json"
       ],
       "lean_scoped_components": [
+        "nae-uniform-width-bound",
         "nae-retained-or-minimum",
         "nae-reverse-registered-routes",
         "nae-short-terminal-emission"
@@ -67073,6 +67128,7 @@
       ],
       "lean_scoped_components": [
         "ranked-registered-strict-count-routes",
+        "nae-uniform-width-bound",
         "nae-retained-or-minimum",
         "nae-reverse-registered-routes",
         "nae-short-terminal-emission"
@@ -67090,6 +67146,7 @@
         "nae_terminal/anchored-exact.json"
       ],
       "lean_scoped_components": [
+        "nae-uniform-width-bound",
         "nae-retained-or-minimum",
         "nae-reverse-registered-routes",
         "nae-short-terminal-emission"

@@ -1201,3 +1201,12 @@ two. The separately tested pinned endpoint retains exact counts and
 receives no raw exact credit. The [audit](results/nae-fibers-lean.json)
 checks 68 Lean declarations, 816 emitted tapes, 4,532 round trips and
 288 route inventories.
+
+For an isolated clause with $k≥3$ distinct retained inputs the
+[all-width proof](research/nae_reverse/width/README.md) raises the
+minimum required for any positive uniform multiplicity to **at least
+$k+1$ signed NAE triples**. It allows arbitrary organization of the
+clause. The ordinary Boolean construction meets the bound at width
+three. For larger widths the restricted-alphabet construction in the
+proof does not settle the ordinary minimum. This lower bound adds no
+route credit. [Lean and phase-count audit](results/nae-width-lean.json).

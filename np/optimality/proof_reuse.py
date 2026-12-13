@@ -2755,9 +2755,27 @@ def nae_reverse_components(data):
     from np.research.nae_reverse.routes import EXACT, NAMESPACE, RAW, generate, selected, selected_counted
     from np.research.nae_reverse.verify import BOUNDS, BRIDGES
     from np.research.nae_reverse.verify_terminal import THEOREMS as TERMINAL_THEOREMS
+    from np.research.nae_reverse.width import verify as width
     from np.routing import route_registry
 
     components = []
+    proof = current_focused_receipt(width.RECEIPT, width.DECLARATIONS)
+    if (proof is not None and set(width.INPUTS) <= proof['sha256'].keys()
+            and proof.get('tests_run') == 3
+            and proof.get('replay') == dict(profiles=28, full_words=22872, boundary_fibers=1240, accepted=3200)
+            and proof.get('four') == dict(shapes=20475, missing=19425, additive=1050)):
+        components.append(dict(
+            id='nae-uniform-width-bound', evidence='kernel_checked_component', verification=width.RECEIPT,
+            theorems=list(width.DECLARATIONS), primitive_consumers=[*EXACT,*RAW],
+            applicable_contracts=['exact','strict_division'],
+            lower_bounds={'uniform_triples_for_k_at_least_three': 'k+1'},
+            scope='Isolated OR on k distinct retained ports and one reference. For k at least '
+                  'three any positive uniform multiplicity needs k+1 signed triples or more. '
+                  'Free phase requires even multiplicity. Attainment for all widths uses a '
+                  'restricted private alphabet. Ordinary Boolean helper minima above width '
+                  'three remain open.',
+            full_primitive_optimality=False, full_route_optimality=False,
+        ))
     terminal_path = 'results/nae-terminal-lean.json'
     if current_focused_receipt(terminal_path, TERMINAL_THEOREMS) is not None:
         components.append(dict(
