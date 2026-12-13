@@ -2874,9 +2874,10 @@ This is a scoped result with priority unassessed.
 
 ## RR113. Singleton and pair weights minimize compatibility edges for Clique
 
-**Paper proof, pending Lean verification.** This separate argument uses
-the RR112 interface after graph complementation. It does not change the
-atlas. Priority is unassessed.
+**Lean checked.** This separate argument uses the RR112 interface
+after graph complementation. [The proof](research/subset_choices/CliqueGlobal.lean)
+counts compatibility edges in the actual graph. The atlas strengthens
+the same 44 Clique routes. Priority is unassessed.
 
 Take a normalized clause of width d ≥ 1 on n ≥ d variables. Any allowed
 partial assignment rejects the all-false word and thus fixes at least
@@ -2916,3 +2917,37 @@ either cost. Compare the free pair and all single-block doublings, then
 remove dominated points. This comparison fixes a free pair for the
 external tag option. For a single ternary clause at n = 3, doubling
 that clause adds (3,12) while the free pair adds (2,18).
+
+## RR114. A shortest clause determines the entire strict Clique frontier
+
+**Candidate result, Lean checked.** In the RR113 class, the only
+costs that can survive are the free pair and a single doubling of
+a shortest clause. This reduces candidate selection to a pass over
+the normalized widths. Priority is unassessed.
+
+Fix the exact graph order V. For width d, the extra Clique edge
+cost of a doubled block is F(d) = dV − (3d² + d)/2. Any clause of
+width d requires at least d variable pairs and d choices, so 3d ≤ V.
+The difference F(d) − F(d − 1) = V − 3d + 1 is strictly positive
+on that range. [Lean proves monotonicity](research/subset_choices/CliqueFrontier.lean)
+for all feasible widths. The bounds in RR113 handle larger local
+multiplicities and noncanonical partial-assignment families.
+
+| Shortest width | Nondominated count-doubling layouts |
+|---|---|
+| 1 or 2 | Duplicate one shortest clause block. |
+| 3 | Use the free pair. Keep the doubled block as a lower-edge alternative exactly when V < 15. |
+| 4 | Use the free pair. Keep the doubled block exactly when V < 13. |
+| 5 or more, or no clauses | Use the free pair. |
+
+At a tie, the free pair has fewer vertices. The empty-clause branch
+uses the fixed impossible graph. A detached tag with t ≥ 2 vertices
+must join every old vertex and therefore pays at least tV edges.
+The free pair reaches the lower bound with t = 2. This also covers
+larger detached tags with their own internal edges. The proof assumes
+a complete join to the tag, or uniform multiplicities per clause.
+Tags correlated across overlapping clauses remain outside this class.
+
+[Proved selector](research/subset_choices/CliqueSelect.lean) ·
+[Compiler and exact divisor](research/subset_choices/CliqueCompiler.lean) ·
+[Tests](tests/test_clique_choices.py).

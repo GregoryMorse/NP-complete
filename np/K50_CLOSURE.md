@@ -1129,5 +1129,16 @@ Set Packing. Its [audit](results/subset-choices-lean.json) compares
 vertices and conflict edges under the retained variable and local clause
 rules. For strict division, a free pair adds two vertices and one edge.
 A unit clause permits the other tradeoff of one vertex and two edges.
-Only the vertex bound transfers to Clique. The fixed edge-incidence
-packing adapter transfers the bounds to rows, elements and incidences.
+The fixed edge-incidence packing adapter transfers the bounds to rows,
+elements and incidences.
+
+The separate [Clique proof](research/subset_choices/CliqueGlobal.lean)
+counts compatibility edges directly. First true gives simultaneous
+vertex and edge minima for decision and exact counts. For strict division,
+[Lean verifies the selector](research/subset_choices/CliqueSelect.lean)
+between the shortest duplicated clause block and a free pair. It proves
+that every allowed competitor is weakly dominated by one of the returned
+costs. Both preferences have ordinary witness maps and divisor two.
+The audit now also checks the edge preference on all 44 Clique routes,
+adding 88 inventories. This strengthens existing pairs. It does not
+change the 1,772-pair total.

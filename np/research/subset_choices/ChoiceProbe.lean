@@ -1,4 +1,4 @@
-import ChoiceUnit
+import CliqueCompiler
 import Lean.Data.Json
 set_option autoImplicit false
 set_option warningAsError true
@@ -16,6 +16,24 @@ def sources (p : CNF) : Enumeration (Solutions satProblem p) :=
 def image (q : SubsetDuality.Instance) :=
   Json.arr #[toJson q.graph.n,toJson q.bound,
     toJson ((SetPackingBridge.edgeList q.graph).map fun e => (e.1.val,e.2.val))]
+
+def cliqueImages (p : CNF) (xs : List (Solutions satProblem p)) : Json :=
+  let fixed := CliqueCost.exact.witnesses p
+  let exactWords := xs.map fun x =>
+    let y := fixed.encode x
+    toJson (List.ofFn x.val,List.ofFn y.val,List.ofFn (fixed.decode y).val)
+  let endpoint := fun b =>
+    let e := (CliqueCost.strict b).witnesses p
+    let pairs := xs.flatMap fun x => (List.finRange 2).map fun i =>
+      let y := e.decode (x,i)
+      let w := e.encode y
+      toJson (List.ofFn x.val,i.val,List.ofFn y.val,List.ofFn w.1.val,w.2.val)
+    Json.arr #[toJson ((CliqueCost.pick p b).map Fin.val),
+      image ((CliqueCost.strict b).map p),toJson pairs]
+  Json.arr #[image (CliqueCost.exact.map p),toJson exactWords,endpoint false,endpoint true]
+
+def cliqueProbe (p : CNF) : IO Unit := do
+  IO.println (cliqueImages p (sources p).values).compress
 
 def probe (p : CNF) : IO Unit := do
   let xs := (sources p).values
@@ -39,6 +57,6 @@ def probe (p : CNF) : IO Unit := do
       some (Json.arr #[toJson u.val,image (unitGraph p u h),toJson pairs])
     else none
   IO.println (Json.arr #[image (decision.map p),toJson loose,image (plain.map p),toJson fixed,
-    image (twice.map p),toJson tagged,toJson units]).compress
+    image (twice.map p),toJson tagged,toJson units,cliqueImages p xs]).compress
 
 end SubsetChoices

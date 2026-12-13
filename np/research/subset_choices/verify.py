@@ -15,6 +15,7 @@ from np.research.lean_checked_replay import checked_build
 from np.research.subset_choices import routes
 from np.routing import build_path, route_registry
 from np.testing.fixtures import boundary_examples
+from np.tests.test_clique_choices import CliqueChoiceTests, check_cube_weights, wide_examples
 from np.tests.test_subset_choices import ChoiceTests, examples, models, sources, variants
 
 HERE = Path(__file__).resolve().parent
@@ -23,7 +24,7 @@ MODULE = 'AuditedSubsetChoices'
 RECEIPT = 'results/subset-choices-lean.json'
 INPUTS = (
     'research/subset_choices/routes.py', 'research/subset_choices/verify.py',
-    'tests/test_subset_choices.py', 'research/local_clause_graphs/check_prefix_rows.py',
+    'tests/test_clique_choices.py', 'tests/test_subset_choices.py', 'research/local_clause_graphs/check_prefix_rows.py',
     'research/bijective_context.py',
     'research/lean_route_build.py', 'research/graph_deletion/lean_replay.py',
     'research/graph_deletion/verify_fan.py',
@@ -41,14 +42,51 @@ DECLARATIONS = tuple('SubsetChoices.' + name for name in (
     'competingNodes competingEdges accumulate decisionMinimum localMinimum exactMinimum '
     'tagMinimum plusTag strictMinimum oneExtra internalCost noUnit duplicateUnit '
     'graph packing coverVector cliqueVector packingVector viaDecision viaExact viaStrict exactCount '
-    'doubleCount Plan.clonePicks Plan.cloneSizes unitWitnesses unitVector unitDominates'
+    'doubleCount Plan.clonePicks Plan.copyMass Plan.cloneSizes copiedWitnesses rowPins singleTag '
+    'doubleWitnesses copyVector doubleVector unitWitnesses unitVector unitDominates '
+    'CliqueCost.countPairs CliqueCost.weight CliqueCost.fromUniform CliqueCost.fromSupport '
+    'CliqueCost.localBound CliqueCost.attained CliqueCost.localOptimal CliqueCost.width_le '
+    'CliqueCost.balance CliqueCost.compare CliqueCost.minimum CliqueCost.plainCost '
+    'CliqueCost.decisionMinimum CliqueCost.exactMinimum CliqueCost.copyCost '
+    'CliqueCost.uniformMinimum CliqueCost.internal CliqueCost.external CliqueCost.freeCost '
+    'CliqueCost.doubleCost CliqueCost.capacity CliqueCost.increasing CliqueCost.narrower '
+    'CliqueCost.narrowest CliqueCost.shortWins CliqueCost.three CliqueCost.four CliqueCost.wide '
+    'CliqueCost.planProof CliqueCost.endpoints CliqueCost.coverInternal CliqueCost.coverExternal '
+    'CliqueCost.minimize CliqueCost.rawEquiv CliqueCost.selectedEquiv CliqueCost.strict '
+    'CliqueCost.coordinates CliqueCost.internalMinimum CliqueCost.externalMinimum '
+    'CliqueCost.contradictionCase CliqueCost.plainMinimum CliqueCost.routeCount'
 ).split())
 
 
-def call(p):
+def call(p, name='probe'):
     def clause(c):
         return '[' + ','.join(f'⟨{abs(a)-1},{str(a > 0).lower()}⟩' for a in c) + ']'
-    return f'  SubsetChoices.probe ⟨{p.nvars},[{",".join(map(clause, p.clauses))}]⟩'
+    return f'  SubsetChoices.{name} ⟨{p.nvars},[{",".join(map(clause, p.clauses))}]⟩'
+
+
+def compare_clique(p, sample, stats):
+    xs = sources(p)
+    options = routes.clique_frontier(p)
+    graph, words, first, last = sample
+    stats['clique_inputs'] += 1
+    stats['clique_tradeoffs'] += len(options) == 2
+    for contract, b, fields in (('exact', False, [None, graph, words]),
+                                 ('strict_division', False, first), ('strict_division', True, last)):
+        k, view, expected = fields
+        r = routes.build(p, 'clique', source_id='sat', contract=contract, edges_first=b)
+        g = r.target.graph
+        assert view == [g.nvertices, r.target.threshold, list(map(list, g.edges))], p
+        if contract == 'exact':
+            pairs = [[x, [r.encode(x), r.decode(r.encode(x))]] for x in xs]
+        else:
+            assert k == r.metadata['clone'] == options[-1 if b else 0]
+            pairs = []
+            for x, t in product(xs, range(2)):
+                y = encode_with_tag(r, x, t)
+                pairs.append([x, [t, [y, decode_with_tag(r, y)]]])
+        assert sorted(expected) == sorted(json.loads(json.dumps(pairs))), (p, contract, b)
+        stats['clique_layouts'] += 1
+        stats['clique_round_trips'] += len(pairs)
 
 
 def compare(replay):
@@ -82,6 +120,11 @@ def compare(replay):
             stats['layouts'] += 1
             stats['round_trips'] += len(pairs)
         assert not units
+        compare_clique(p, sample[7], stats)
+    direct = list(wide_examples())
+    tests = replay(f'import {MODULE}', [call(p, 'cliqueProbe') for p in direct], 4)
+    for p, sample in zip(direct, tests, strict=True):
+        compare_clique(p, sample, stats)
     return dict(stats)
 
 
@@ -98,10 +141,10 @@ def check_prefixes(roster):
                 r = routes.through_prefix(prefix, row['target'], contract=mode)
                 assert (r.source_id, r.target_id) == (row['source'], row['target'])
                 assert r.predicted_size == r.target.size
-                actual = set(models(r.target, prefix.target, mode))
+                actual = set(models(r.target, prefix.target, mode, (r.metadata or {}).get('clone')))
                 assert bool(actual) == ok
                 assert all(r.target.accepts(y) for y in actual)
-                if mode == 'decision':
+                if mode == 'decision' and row['target'] != 'clique':
                     assert set(map(r.decode, actual)) == original
                     assert all(r.encode(x) in actual for x in original)
                     stats['decision_overcounts'] += len(actual) > len(original)
@@ -112,6 +155,13 @@ def check_prefixes(roster):
                     pairs = set(product(original, range(d)))
                     assert {encode_with_tag(r, w, t) for w, t in pairs} == actual
                     assert {decode_with_tag(r, y) for y in actual} == pairs
+                if row['target'] == 'clique' and mode == 'strict_division':
+                    other = routes.through_prefix(prefix, 'clique', contract=mode, edges_first=True)
+                    ys = set(models(other.target, prefix.target, mode, other.metadata['clone']))
+                    assert recover_count(other, len(ys)) == len(original)
+                    assert {encode_with_tag(other, w, t) for w, t in pairs} == ys
+                    assert {decode_with_tag(other, y) for y in ys} == pairs
+                    stats['clique_edge_first'] += 1
                 stats['complete_inventories'] += 1
                 stats[mode+'_'+('positive' if ok else 'negative')] += 1
                 stats[mode+'_words'] += len(actual)
@@ -131,15 +181,17 @@ def main():
         print(comparison, flush=True)
         profiles = check_prefixes(roster)
         print(profiles, flush=True)
-        suite = unittest.defaultTestLoader.loadTestsFromTestCase(ChoiceTests)
+        suite = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(t)
+                                   for t in (ChoiceTests, CliqueChoiceTests))
         result = unittest.TextTestRunner(verbosity=2).run(suite)
-        if not result.wasSuccessful() or result.testsRun != 5:
+        if not result.wasSuccessful() or result.testsRun != 11:
             raise RuntimeError('incomplete subset checks')
     report = dict(successful=True, scope='Retain Boolean pairs, per-clause cliques, and partial '
                   'assignment conflicts. Exact and decision compare local OR covers. Strict division '
                   'allows positive local multiplicities or an independent maximum-set tag component. '
-                  'Compare vertices and conflicts, and only vertices for the complement adapter. '
-                  'Python correspondence is finite.',
+                  'Clique directly minimizes vertices and compatibility edges. For strict Clique '
+                  'use the shortest clause or a free pair. Python correspondence is finite.',
+                  weights=check_cube_weights(),
                   registered_consumers=roster, prefixes=profiles, replay=comparison,
                   tests_run=result.testsRun, memory=memory,
                   peak_job_commit_bytes=peak_memory(), **metadata)

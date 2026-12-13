@@ -1,10 +1,223 @@
 {
   "audited_declarations": {
+    "SubsetChoices.CliqueCost.attained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.balance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.capacity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.compare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.contradictionCase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.coordinates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.copyCost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.countPairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.coverExternal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.coverInternal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.decisionMinimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.doubleCost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.endpoints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.exactMinimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.external": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.externalMinimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.freeCost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.fromSupport": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.fromUniform": [
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.increasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.internal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.internalMinimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.localBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.localOptimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.minimize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.narrower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.narrowest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.plainCost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.plainMinimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.planProof": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.rawEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.routeCount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.selectedEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.shortWins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.strict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.three": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.uniformMinimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.wide": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.CliqueCost.width_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "SubsetChoices.Plan.clonePicks": [
       "Quot.sound",
       "propext"
     ],
     "SubsetChoices.Plan.cloneSizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.Plan.copyMass": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -84,6 +297,16 @@
       "Quot.sound",
       "propext"
     ],
+    "SubsetChoices.copiedWitnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.copyVector": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "SubsetChoices.coverVector": [
       "Classical.choice",
       "Quot.sound",
@@ -100,6 +323,16 @@
       "propext"
     ],
     "SubsetChoices.doubleCount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.doubleVector": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.doubleWitnesses": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -219,8 +452,17 @@
       "Quot.sound",
       "propext"
     ],
+    "SubsetChoices.rowPins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "SubsetChoices.sat_iff": [
       "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SubsetChoices.singleTag": [
       "Quot.sound",
       "propext"
     ],
@@ -278,13 +520,14 @@
     "hard_bytes": 1480000000,
     "kind": "Windows Job Object commit limit"
   },
-  "peak_job_commit_bytes": 995893248,
+  "peak_job_commit_bytes": 1003704320,
   "prefixes": {
+    "clique_edge_first": 88,
     "complete_inventories": 1032,
     "decision_negative": 172,
-    "decision_overcounts": 8,
+    "decision_overcounts": 6,
     "decision_positive": 172,
-    "decision_words": 33444,
+    "decision_words": 25126,
     "exact_negative": 172,
     "exact_positive": 172,
     "exact_words": 172,
@@ -2359,13 +2602,17 @@
     }
   ],
   "replay": {
+    "clique_inputs": 113,
+    "clique_layouts": 339,
+    "clique_round_trips": 3375,
+    "clique_tradeoffs": 7,
     "layouts": 310,
     "negative": 4,
     "profiles": 97,
     "round_trips": 1510,
     "unit_layouts": 19
   },
-  "scope": "Retain Boolean pairs, per-clause cliques, and partial assignment conflicts. Exact and decision compare local OR covers. Strict division allows positive local multiplicities or an independent maximum-set tag component. Compare vertices and conflicts, and only vertices for the complement adapter. Python correspondence is finite.",
+  "scope": "Retain Boolean pairs, per-clause cliques, and partial assignment conflicts. Exact and decision compare local OR covers. Strict division allows positive local multiplicities or an independent maximum-set tag component. Clique directly minimizes vertices and compatibility edges. For strict Clique use the shortest clause or a free pair. Python correspondence is finite.",
   "sha256": {
     "classic.py": "17ee6726d6cbc22a3c3728fbc7368ab1152f45abbd3354cdc01bfc0704318f8e",
     "classic_sizes.py": "c106cf4ae8ff09c9a3e16c835986667c651bc7bf6e7116638cea12c40a8dfab5",
@@ -2692,21 +2939,30 @@
     "research/lean_checked_replay.py": "732ca98b2891287e0f997e645351ec0a7a16bb3abefbadf17376bae7f50057d7",
     "research/lean_route_build.py": "548909cc996e1c0e2f949b77210f728554461d2133429d9783d39bef700d5876",
     "research/local_clause_graphs/check_prefix_rows.py": "827a855174210fbe9e5be6883b6679b51bb96b62ded7641cbc558f7fd87f1edf",
+    "research/subset_choices/ChoiceCopies.lean": "ed50633cc10ec9d4cceca9509eb22f95208472a2e9a094134375a54ffed3637f",
     "research/subset_choices/ChoiceCounts.lean": "f8982e0304663e29c68131af8a91d50f37ee0a246ac619c859af6cdbd0a10135",
     "research/subset_choices/ChoiceGraph.lean": "bf3bc76d4ef1df02de61bed0bf1a27224c840a7180abb0a900151083af6d5382",
     "research/subset_choices/ChoiceMinimum.lean": "0cd0280525e2edccba13a4f2386f347ad193519ca15af8dca981f58856a2fd40",
-    "research/subset_choices/ChoiceProbe.lean": "03e310da0dc60f75c4f74231afdadb4b29c60b73147149665e8db164bbabd87e",
+    "research/subset_choices/ChoiceProbe.lean": "3d34dfb377fef78c4b6dbef2339466592ff62d3c7602656c243e113fecb1f7e0",
     "research/subset_choices/ChoiceRoutes.lean": "d7cdb696e1c7d5379b00511ac190591b5c5f2c3c211afb63d5e838c01523538b",
     "research/subset_choices/ChoiceSAT.lean": "c5cde8776be09024f0c474288da576897ca8e4bbd622759e49ac68eba8ec75e2",
     "research/subset_choices/ChoiceSizes.lean": "74640602fdf688ece9429f075c2e730c2b281c892f56315c720776780abfffb0",
     "research/subset_choices/ChoiceTradeoff.lean": "438d049fa1495047070f8d2dc1276e1556e700899c155014d56a677f6aef050c",
-    "research/subset_choices/ChoiceUnit.lean": "08128746483c0c5aad7d782c09974a59c531264ce29615448c61ac902031f18c",
-    "research/subset_choices/routes.py": "5501c95ad951eded5759474ba787b6cacca0dbaddf3b135ae9e8f7d886c49ab2",
-    "research/subset_choices/verify.py": "f82489c1e62d2e0045c3b503b8b29341720eeb2cf768f2184e3a4b0dcd422184",
+    "research/subset_choices/ChoiceUnit.lean": "bad87aedd5cbb2c47b5b4ea8126340223702e8e7d2b3c82068ff0c96406720f5",
+    "research/subset_choices/CliqueCompiler.lean": "0339e6e3804fb951831909ddcb3308b58f704a38d2a9d358f1b30a34262e3bd9",
+    "research/subset_choices/CliqueFrontier.lean": "753e929efc152f82a29a41529b1e195a9fb8653402b120a7ff201ec20b17fbab",
+    "research/subset_choices/CliqueGlobal.lean": "fc9c4e57f3c1a76bfa511f22897a87d498c30702272c7adc292e997cea6ea47b",
+    "research/subset_choices/CliqueLocal.lean": "64d06b06e47e8ba73beb20f6f0034955160987ddc706a65e0e617a2cbb63d4c3",
+    "research/subset_choices/CliqueSelect.lean": "68edfd1a8058aec96d355b3351c49563c15c4ebb5cefca32a3b2647c01e115d7",
+    "research/subset_choices/CliqueStrict.lean": "1440c067837b576443c761d0d48dbc373d8976b859f085f5c5cab38fa84426e1",
+    "research/subset_choices/CliqueWeights.lean": "a8edc769c3f1ea806bd5bc23aa4a635ed3b882fe2b6bfe6d30d14c0c124ecaf0",
+    "research/subset_choices/routes.py": "08824c38e37d655c1eb379067db5e92b757e0af9250b573917227524f730712c",
+    "research/subset_choices/verify.py": "681c4a12c5b50e1feecb0415eb3bcd1516bd2c8954c87538d3f351579f1524e0",
     "routes.json": "89e34e235ca505308efcbab9c84d7b4b6090f319297f0f0942290e4f4166965d",
     "routing.py": "383828f6efe265e70d6f48c1c0599c2ac7ea4efad8073443246f09812862284f",
     "testing/fixtures.py": "8056129fb6e721fed33dad6f9682d94540e5495f25c6b9a47c2f134482ef06ec",
-    "tests/test_subset_choices.py": "89227a67f46f8e8821a948e8d1ae3f5c36c6192408480237737fc4972754b76c",
+    "tests/test_clique_choices.py": "946fdd07320b3c770fc84923322c2e44d48b74e0c451e97fe1ca7f49c42d4c5f",
+    "tests/test_subset_choices.py": "08d33c02d6103b84d818f707308cd654ed45cae3319f4a866c71568389e8ad51",
     "transforms/__init__.py": "de550503d2915193c4efe01dfd53042df25f7fae2ce17a0bcbbaa5614684c253",
     "transforms/boolean.py": "f87e2fa6d7db4a3ab5830ad52bc93b8cc20602c14e7c80e258c3e7ab62082faa",
     "transforms/coloring.py": "e45109a54228cbb252f3631c4a0e25e5492b9725152daa9dda07cf4dcb7a7765",
@@ -2726,6 +2982,11 @@
     "transforms/walks.py": "03de2ef77a8738b0bc9f0c16ed854b4469bb8811a949309e2d2dcfc51c8a6275"
   },
   "successful": true,
-  "tests_run": 5,
-  "toolchain": "leanprover/lean4:v4.35.0"
+  "tests_run": 11,
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "weights": {
+    "cubes": 9330,
+    "max_width": 8,
+    "tight": 1793
+  }
 }

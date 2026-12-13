@@ -32,7 +32,7 @@ assert recover_count(r, 14) == 7
 
 ## What is optimized
 
-Fix the incoming bijection to 3SAT. Keep both values of every variable,
+Fix the incoming bijection to 3SAT, or start with an arbitrary-width SAT formula. Keep both values of every variable,
 including unused variables. Delete tautologies and repeated literals and
 clauses, using the same order as S01. Each variable pair and each private
 clause block is a clique. A choice vertex specifies a partial assignment
@@ -99,12 +99,72 @@ has \(V\) indexed sets, \(E\) elements, \(2E\) incidences and threshold
 \(K\). The vertex and conflict minima transfer to these coordinates.
 
 Clique has \(V\) vertices, \(\binom V2-E\) edges and threshold \(K\).
-Only the vertex minimum transfers. On the example above, the exact
-Clique has 24 edges while the decision Clique has 27. Either graph
-answers the decision question. No minimum on Clique edges follows from
-minimizing conflicts. Other packing adapters, globally correlated
-choices, reductions that remove variables and different incoming paths
-are also outside the comparison.
+Complementation reverses the comparison of edge counts at fixed order.
+The separate [Clique lower bound](CliqueGlobal.lean) makes first true
+optimal even for decision. The compiler uses it for both contracts.
+In the example above the Clique has 24 edges. The complement of the
+ordinary decision graph would have 27.
+
+## Minimizing Clique edges
+
+Consider a partial assignment on a width-\(d\) clause. Let \(S,D\)
+count accepted local words with one and two true literals respectively.
+If it has \(u\) unspecified coordinates, its vertex has exactly
+\(B+u\) neighbors in the variable blocks, with \(B=2n-d\).
+[The weight proof](CliqueWeights.lean) shows \(BS+D\le B+u\).
+A choice accepting a singleton can accept a pair only by leaving the
+other coordinate free. Otherwise every accepted pair still contains
+a fixed positive literal and there are at most \(d\le B\) such pairs.
+
+[Summation](CliqueLocal.lean) forces at least \(dB+\binom d2\)
+variable edges for decision or exact counting, even with extra choice
+vertices. Multiply by \(c\) for local multiplicity \(c\). The
+first-true construction meets that bound. The complete links between
+clause blocks increase monotonically with their sizes.
+
+[Copying a block](ChoiceCopies.lean) works for any number of copies per
+choice, uniform within each block. The ordinary witnesses are precisely
+source solutions paired with one tag for each block. For strict division
+[the compiler](CliqueCompiler.lean) uses one binary tag. Duplicating the
+choices of one width-\(d\) clause adds \(d\) vertices and
+\(dV-(3d^2+d)/2\) Clique edges. Larger multiplicities and multiple
+duplicated blocks cannot improve both costs. The increment increases
+strictly with \(d\) on the feasible range \(3d\le V\). This leaves
+one shortest clause and the free pair, which adds two vertices and
+\(2V\) edges. A detached tag of at least two vertices must join every
+vertex of the original graph and cannot do better.
+
+| Shortest normalized width | Minimum vertices | Minimum edges |
+|---|---|---|
+| 1 or 2 | Duplicate shortest block | Duplicate shortest block |
+| 3 | Free pair | Duplicate shortest block if \(V<15\), else free pair |
+| 4 | Free pair | Duplicate shortest block if \(V<13\), else free pair |
+| At least 5, or no clauses | Free pair | Free pair |
+
+The [thresholds](CliqueFrontier.lean) are proved for arbitrary widths.
+The [selector](CliqueSelect.lean) keeps a single representative of each
+nondominated cost, preferring fewer vertices on edge ties. The fixed
+impossible branch still takes precedence if an empty clause survives.
+For one positive ternary clause the two strict endpoint vectors
+\((V,E,K)\) are \((11,42,5)\) and \((12,36,4)\). Both count 14
+witnesses. The code below starts with the same \(p\) as above.
+
+```python
+from np.research.subset_choices.routes import clique_frontier, vector
+
+assert clique_frontier(p) == (None, 0)  # Free pair, then clause zero
+small = build(p, 'clique', contract='strict_division')
+sparse = build(p, 'clique', contract='strict_division', edges_first=True)
+assert vector(small.target) == (11, 42, 5)
+assert vector(sparse.target) == (12, 36, 4)
+wide = build(CNF(4, ((1, -2, 3, 4),)), 'clique', source_id='sat')
+assert wide.target.graph.nvertices == 12
+```
+
+With `source_id='sat'`, the opt-in compiler handles arbitrary widths
+directly. The atlas still measures the original fixed incoming prefixes.
+Other packing adapters, globally correlated choices, reductions that
+remove variables and different incoming paths are outside the comparison.
 
 ## Reproduction
 
@@ -112,14 +172,19 @@ Run from the repository root with the checked Lean library built.
 
 ```text
 python -m np.research.subset_choices.verify
-python -m unittest np.tests.test_subset_choices np.tests.test_subset_choices_context
+python -m unittest np.tests.test_subset_choices np.tests.test_subset_choices_context np.tests.test_clique_choices
 ```
 
-The [audit record](../../results/subset-choices-lean.json) covers 55
-declarations and compares 310 layouts and 1,510 round trips on 97 inputs.
+The [audit record](../../results/subset-choices-lean.json) covers 104
+declarations. The replay compares 310 conflict graphs and 1,510 round
+trips on 97 inputs, plus 339 Clique outputs and 3,375 round trips on
+113 inputs. The [Clique tests](../../tests/test_clique_choices.py) check
+all 9,330 zero-rejecting cubes through width eight and every subset of
+the eight signed ternary clauses.
 The [tests](../../tests/test_subset_choices.py) independently enumerate
 the accepted selections on 760 raw profiles, including all eight
 ternary clauses together. The verifier checks 1,032 inventories on 172
-routes, with positive and negative inputs in each mode. Python and Lean
+routes, with positive and negative inputs in each mode. It repeats 88
+inventories for the second preference on all 44 Clique routes. Python and Lean
 are compared on finite data. The general theorems concern the Lean
 definitions. No claim of historical priority is made.

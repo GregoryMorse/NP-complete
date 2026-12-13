@@ -3145,7 +3145,8 @@ def family_exact_routes(formal):
 
 
 def checked_suffix_component(data, components, audit, *, key, direct_proofs, expected_replay,
-                             expected_fields, scope, family_routes=(), strict_factor=2, labelled=False):
+                             expected_fields, scope, family_routes=(), strict_factor=2, labelled=False,
+                             expected_profiles=None):
     """Reuse audited substitutions on exact prefixes, including labelled palette endpoints.
 
     Match every signature and input hash, require both boundary polarities
@@ -3172,6 +3173,7 @@ def checked_suffix_component(data, components, audit, *, key, direct_proofs, exp
     if (roster != recorded
             or any(receipt.get(k) != v for k, v in expected_fields.items())
             or any(replay.get(k) != v for k, v in expected_replay.items())
+            or any(profiles.get(k) != v for k, v in (expected_profiles or {}).items())
             or profiles.get('complete_inventories') != 2 * len(modes) * len(roster)
             or any(profiles.get(mode+'_'+outcome) != len(roster) for mode in modes
                    for outcome in ('positive', 'negative'))):
@@ -3203,14 +3205,18 @@ def subset_choice_components(data, formal):
         data, formal['components'], audit, key='first-true-subset-choices',
         direct_proofs=('sat-to-independent-tuples', 'graph-subset-duality-semantics',
                        'independent-to-indexed-packing'), family_routes=family_exact_routes(formal),
-        expected_replay=dict(profiles=97, negative=4, layouts=310, round_trips=1510, unit_layouts=19),
-        expected_fields=dict(tests_run=5),
+        expected_replay=dict(profiles=97, negative=4, layouts=310, round_trips=1510, unit_layouts=19,
+                             clique_inputs=113, clique_tradeoffs=7, clique_layouts=339, clique_round_trips=3375),
+        expected_profiles=dict(clique_edge_first=88),
+        expected_fields=dict(tests_run=11, weights=dict(cubes=9330, tight=1793, max_width=8)),
         scope='Fix the bijective prefix, normalized clauses, variable pairs and one private clique '
               'of partial assignments per clause. Compare vertex and conflict counts. Use local OR '
               'support or uniform fibers. Strict division allows internal multiplicity or a disjoint '
               'tag with two distinct maximal independent sets. A unit clone trades one vertex for '
               'one more edge relative to the free pair. Keep the existing cover and edge-incidence '
-              'packing adapters. For Clique claim only vertex minima. Fix the empty-clause branch.')
+              'packing adapters. For Clique directly minimize vertices and compatibility edges. '
+              'Use first true even for decision. Only a shortest block or a fully joined free pair '
+              'can give a new strict cost. Fix the empty-clause branch.')
 
 
 def color_path_components(data, formal):

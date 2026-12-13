@@ -38,7 +38,7 @@ def variants(p):
                 yield 'strict_division', i
 
 
-def models(q, p, mode, unit=None):
+def models(q, p, mode, clone=None):
     """Check that the partition forces transversals, then enumerate all of them."""
     if q.kind == 'set-packing':
         n = len(q.sets)
@@ -53,9 +53,10 @@ def models(q, p, mode, unit=None):
     k = n-q.threshold if flip else q.threshold
     if n < k:
         return
-    variable_blocks = p.nvars + int(mode == 'strict_division' and unit is None)
+    variable_blocks = p.nvars + int(mode == 'strict_division' and clone is None)
     widths = [2]*variable_blocks
-    widths.extend(len(row)+int(i == unit) for i, row in enumerate(normalized_clauses(p)))
+    rows = normalized_clauses(p) if p.is_3cnf else routes.clauses(p)
+    widths.extend(len(row)*(1+int(i == clone)) for i, row in enumerate(rows))
     assert sum(widths) == n and len(widths) == k
     masks = [0]*n
     for a, b in edges:
@@ -98,13 +99,13 @@ class ChoiceTests(unittest.TestCase):
                 n = routes.vector(r.target)[0]
                 ys = {y for y in product((False, True), repeat=n) if r.target.accepts(y)}
                 self.assertEqual(ys, set(models(r.target, p, mode)))
-                self.assertEqual(len(ys), count)
-                if mode == 'decision':
+                self.assertEqual(len(ys), 7 if mode == 'decision' and t == 'clique' else count)
+                if mode == 'decision' and t != 'clique':
                     self.assertEqual(set(Counter(map(r.decode, ys)).values()), {1, 2, 3})
                     with self.assertRaises(ValueError):
                         recover_count(r, count)
                 else:
-                    self.assertEqual(recover_count(r, count), 7)
+                    self.assertEqual(recover_count(r, len(ys)), 7)
 
     def test_raw_profiles(self):
         for p in cases():
@@ -133,7 +134,7 @@ class ChoiceTests(unittest.TestCase):
             for t, (mode, unit) in product(routes.TARGETS, variants(p)):
                 r = routes.build(p, t, contract=mode, unit=unit)
                 self.assertEqual(r.predicted_size, r.target.size)
-                ys = set(models(r.target, p, mode, unit))
+                ys = set(models(r.target, p, mode, (r.metadata or {}).get('clone')))
                 self.assertEqual(set(map(r.decode, ys)), set(xs))
                 self.assertTrue(all(r.target.accepts(y) for y in ys))
                 if mode == 'decision':
@@ -155,7 +156,7 @@ class ChoiceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 recover_count(r, 1)
         self.assertEqual(routes.dimensions(CNF(3, ((1, 2, 3),)), 'clique', 'exact'), (9, 24, 4))
-        self.assertEqual(routes.dimensions(CNF(3, ((1, 2, 3),)), 'clique', 'decision'), (9, 27, 4))
+        self.assertEqual(routes.dimensions(CNF(3, ((1, 2, 3),)), 'clique', 'decision'), (9, 24, 4))
 
     def test_invalid_requests(self):
         p = CNF(2, ((1,), (1, 2)))

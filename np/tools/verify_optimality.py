@@ -33,7 +33,8 @@ def main():
     modules.extend(('np.tests.test_layered_maps', 'np.tests.test_layered_maps_context'))
     modules.extend(('np.tests.test_color_path', 'np.tests.test_color_path_context'))
     modules.append('np.tests.test_color_terminal')
-    modules.extend(('np.tests.test_subset_choices', 'np.tests.test_subset_choices_context'))
+    modules.extend(('np.tests.test_subset_choices', 'np.tests.test_subset_choices_context',
+                    'np.tests.test_clique_choices'))
     modules.append('np.tests.test_parity_sum_context')
     modules.append('np.tests.test_parity_slices')
     modules.append('np.tests.test_word_programs')
@@ -147,7 +148,7 @@ def main():
               ROOT/'tests/test_color_path_context.py', ROOT/'research/color_path/README.md',
               ROOT/'tests/test_color_terminal.py', ROOT/'research/color_path/TERMINAL.md',
               ROOT/'tests/test_subset_choices.py', ROOT/'tests/test_subset_choices_context.py',
-              ROOT/'research/subset_choices/README.md']
+              ROOT/'research/subset_choices/README.md', ROOT/'tests/test_clique_choices.py']
     files += [ROOT/'RESEARCH_RESULTS.md',ROOT/'PAPERS.md',ROOT/'research/ranked_choices/README.md',
               ROOT/'research/component_recoding.py',ROOT/'research/or4_optimality.py',ROOT/'research/or4_optimality.json',ROOT/'tests/test_component_recoding.py']
     files += [ROOT/p for p in research_sources]+[ROOT/'results/research_verification.json']

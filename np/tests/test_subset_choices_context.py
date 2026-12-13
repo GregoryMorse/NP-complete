@@ -20,7 +20,7 @@ class SubsetContextTests(unittest.TestCase):
         for t in routes.TARGETS:
             for mode, unit in verify.variants(before.target):
                 r = routes.through_prefix(before, t, contract=mode, unit=unit)
-                ys = set(verify.models(r.target, before.target, mode, unit))
+                ys = set(verify.models(r.target, before.target, mode, (r.metadata or {}).get('clone')))
                 self.assertEqual(set(map(r.decode, ys)), set(xs))
                 if mode != 'decision':
                     for y in ys:
@@ -55,7 +55,11 @@ class SubsetContextTests(unittest.TestCase):
         changed = dict(data, implementations=[dict(s, options={}) if s['id'] == row['suffix'][-1]
                                               else s for s in data['implementations']])
         self.assertFalse(subset_choice_components(changed, formal))
-        for mode in routes.CONTRACTS:
-            short = dict(receipt, prefixes=dict(receipt['prefixes'], **{mode+'_negative': 171}))
+        for key in ('clique_edge_first', *(m+'_negative' for m in routes.CONTRACTS)):
+            short = dict(receipt, prefixes=dict(receipt['prefixes'], **{key: receipt['prefixes'][key]-1}))
+            with patch('np.optimality.proof_reuse.current_focused_receipt', return_value=short):
+                self.assertFalse(subset_choice_components(data, formal))
+        for key in ('clique_inputs', 'clique_tradeoffs', 'clique_layouts', 'clique_round_trips'):
+            short = dict(receipt, replay=dict(receipt['replay'], **{key: receipt['replay'][key]-1}))
             with patch('np.optimality.proof_reuse.current_focused_receipt', return_value=short):
                 self.assertFalse(subset_choice_components(data, formal))
