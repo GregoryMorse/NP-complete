@@ -2670,3 +2670,27 @@ and 888 complete target inventories on the routes. Correspondence with
 Python for arbitrary inputs remains open.
 
 [Construction and independent enumeration](research/matching_choices/README.md) · [Count laws](research/matching_choices/CompactContracts.lean) · [Product minimum](research/matching_choices/CompactMinimum.lean) · [Replay](results/matching-choices-lean.json).
+
+## RR106. When one extra triple suffices to double the matching count
+
+**Status.** Lean proves a sharp condition for products of matching
+tables on an arbitrary nonempty set of allowed one-true patterns.
+Literature priority is open.
+
+Keep the local exact-one relation at each clause and the same
+unused-bit blocks. Ask for the multiplier only on patterns realized
+jointly. For m > 0 clauses, the minimum clause cost
+is 7m+1 if some clause always has the same true position. It is
+7m+2 otherwise. The lower bound allows every solution to have any
+multiplicity above one. The constructions attain a constant two.
+
+An eight-triple table can double only one pattern because two distinct
+patterns share just one port, while each needs two ports with choices.
+Thus a budget of one extra triple forces a constant position across all
+solutions. In the converse direction, removing one unused triple
+from the nine-triple table at that position gives the desired factor.
+The proof assumes the set of possible patterns. Efficient discovery
+of a forced position and universal verification of the Python row
+deletion remain open.
+
+[Example and test scope](research/matching_choices/README.md#when-clauses-constrain-each-other) · [Lean proof](research/matching_choices/CompactCorrelations.lean) · [Verification](results/matching-correlations-lean.json).

@@ -178,3 +178,50 @@ on paths with checked exact identities or prefixes and the recorded
 adapter signatures. The original SM10 registry entries remain available.
 The audit exhausts the target witness sets on positive and negative
 boundary examples across the three modes and all 148 paths.
+
+## When clauses constrain each other
+
+Suppose there is at least one clause and at least one source solution.
+Keep the same local validity test on all eight patterns of each clause.
+Fix the unused-bit blocks. Require a strict multiplier only on the joint
+patterns that actually occur in solutions. For m clauses the
+[Lean product theorem](CompactCorrelations.lean) gives sharp costs
+for the clause tables alone.
+
+| True positions across solutions | Minimum triples with a strict multiplier | Attained factor |
+| --- | ---: | ---: |
+| Some clause always has the same true position | 7m + 1 | 2 |
+| Every clause has at least two possible true positions | 7m + 2 | 2 |
+
+For the first line use a selective table at a forced position. True
+literals still take 0. When false, that position can only take 1.
+The other two positions can each take either 1 or 2 when false.
+The table doubles precisely the selected pattern. It has eight rows.
+The seven-row table suffices everywhere else.
+
+For necessity, two different permutations disagree at two or more
+positions. Giving a pattern more than one extension therefore needs
+two of its three ports to have extra choices. Two different one-true
+patterns share just one port. Doubling both needs at least three
+extra choices above the six mandatory entries. A budget of 7m+1
+can afford just one eight-row table and no nine-row table. That single
+table must double the same position in every solution. The argument
+even covers competitors that merely promise more than one extension
+on each solution, without requiring that number to be constant.
+
+For example, the positive clauses (a,b,c), (a,b,d), (c,d,e) force
+c = d. The last clause then forces both false and e true. There are
+two solutions, one with a true and one with b true. The 21-triple
+exact construction has two matchings. A selective table at e gives
+four matchings with 22 triples. Selecting a instead gives three
+matchings, so division by two would be wrong.
+
+The theorem takes the support of allowed patterns as a parameter.
+It leaves open how to find forced positions efficiently. The ordinary
+strict compiler keeps the unconditional 7m+2 rule. The selective
+construction is checked at the table level in Lean. Its physical row
+deletion is tested in Python on all candidate positions in 25,626
+layouts plus the nine choices in the example. The independent census
+also checks all 511 nonempty sets of joint patterns for two clauses.
+Run `python -Bum np.research.matching_choices.verify_correlations`
+to rebuild the [focused verification](../../results/matching-correlations-lean.json).

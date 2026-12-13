@@ -19,6 +19,8 @@ The [atlas](optimality_atlas.json) tracks 331 primitives and 2,500 ordered pairs
 
 The first two rows explain why port choices matter. Write R for exactly one true literal. The reusable gate emits R(a, ¬z, u), R(b, ¬z, v) and R(u, v, w). The first two force u = z − a and v = z − b. The third excludes z = 1 when a = b = 0 and uniquely determines w otherwise. At the end of a clause the compiler only needs to enforce truth, so it can use the smaller terminal.
 
+The matching row assumes independent clause patterns. Requiring a strict multiplier only on a [nonempty set of jointly possible patterns](research/matching_choices/README.md#when-clauses-constrain-each-other) reduces the overhead to one triple exactly when some clause has a fixed true position. The result uses the same local validity requirements and fixed unused-bit blocks.
+
 The atlas fields `lean_scoped_route_components` and `unrestricted_witness_width` identify the applicable results per pair. The latter fixes the objective and count contract while allowing any competing construction. The complete encoded size and decision-only lower bounds remain open for these width comparisons.
 
 ## K=50 reusable proof program

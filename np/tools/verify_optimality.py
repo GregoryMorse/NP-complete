@@ -26,7 +26,8 @@ def main():
     modules.append('np.tests.test_witness_width')
     modules.append('np.tests.test_paired_cover')
     modules.append('np.tests.test_deletion_choices')
-    modules.extend(('np.tests.test_matching_choices', 'np.tests.test_matching_context'))
+    modules.extend(('np.tests.test_matching_choices', 'np.tests.test_matching_context',
+                    'np.tests.test_matching_correlations'))
     modules.append('np.tests.test_parity_sum_context')
     modules.append('np.tests.test_parity_slices')
     modules.append('np.tests.test_word_programs')
@@ -231,6 +232,7 @@ def main():
                  'maxsat-clause-frontier-lean.json',
                  'terminal-hamiltonian-lean.json', 'optional-hamiltonian-lean.json', 'witness-width-lean.json',
                  'paired-cover-lean.json', 'deletion-choices-lean.json', 'matching-choices-lean.json',
+                 'matching-correlations-lean.json',
                  'tsp-sorted-tour-lean.json', 'tsp-tour-decoder-lean.json', 'tsp-arithmetic-lean.json',
                  'tsp-cycle-frontier-lean.json', 'tsp-degree-rows-lean.json', 'tsp-registered-routes-lean.json',
                  'tsp-exact-two-minima-lean.json', 'tsp-compact-cnf-lean.json', 'ranked-counted-routes-lean.json',
