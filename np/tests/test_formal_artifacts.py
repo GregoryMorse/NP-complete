@@ -1623,7 +1623,8 @@ class FormalArtifactTests(unittest.TestCase):
         for key, expected in (('paired-literal-coverage', 83), ('private-domination-frontier', 49),
                               ('deletion-singleton-choices', 192), ('compact-exact-one-matching', 148),
                               ('positive-exact-one-polarity-bank', 49), ('layered-graph-maps', 147),
-                              ('shifted-pinned-color-path', 96), ('shifted-labelled-color-path', 97)):
+                              ('shifted-pinned-color-path', 96), ('shifted-labelled-color-path', 97),
+                              ('first-true-subset-choices', 172)):
             part = components[key]
             actual = {(c['source'], c['target']) for c in atlas['cells']
                       if key in c.get('lean_scoped_route_components', ())}

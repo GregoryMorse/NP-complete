@@ -2845,3 +2845,74 @@ in this class has one positive row with at most two extensions and
 another with at least three. The [packed table proof](research/color_path/PackBits.lean)
 uses one bit per choice of supplied neighbors. It also checks the
 four-vertex case with 614,656 choices at a time.
+
+## RR112. When a unit clause beats a free bit on vertex count
+
+**Candidate result.** The [choice graph compiler](research/subset_choices/README.md)
+connects RR039's local OR bounds to a complete Independent Set instance.
+Retain two vertices per variable and a private clique of partial
+assignments per normalized clause. Require the local counts on every
+Boolean word. Decision and exact both need one choice vertex per
+literal. A width-d clause contributes d(d+1)/2 edges for decision and
+d² for exact, including the pins to the variable pairs.
+
+A strict count tag can come from independent local multiplicities or
+a disjoint component chosen at its maximum independent set size. With
+no unit clause and no empty clause, adding a single edge on two fresh
+vertices minimizes both costs. If there is a unit clause, doubling
+its sole choice adds just one vertex at a cost of two edges. These
+are the two nondominated increments. Either construction doubles the
+ordinary count. The [cloning equivalence](research/subset_choices/ChoiceUnit.lean)
+also works on an arbitrary one-choice block with arbitrary conflicts
+to the variable pairs.
+
+The [audit](results/subset-choices-lean.json) includes a proof of
+distinct edge counts, the competing partial-assignment graphs and
+both strict witness maps. Vertex Cover and edge-incidence Set Packing
+inherit the corresponding minima. Clique inherits the vertex minimum.
+This is a scoped result with priority unassessed.
+
+## RR113. Singleton and pair weights minimize compatibility edges for Clique
+
+**Paper proof, pending Lean verification.** This separate argument uses
+the RR112 interface after graph complementation. It does not change the
+atlas. Priority is unassessed.
+
+Take a normalized clause of width d ≥ 1 on n ≥ d variables. Any allowed
+partial assignment rejects the all-false word and thus fixes at least
+one literal true. Let u count its unspecified coordinates. Let S and D
+count the accepted local words of Hamming weight one and two. Its
+vertex has precisely B + u neighbors in the retained variable blocks,
+where B = 2n − d. The key inequality is
+
+    B + u ≥ B S + D.
+
+With exactly one true pin, S = 1 and D = u. With at least two true pins,
+S = 0 and D ≤ 1, so B ≥ 1 suffices. This argument is independent of
+the width. A separate enumeration checked all 9,330 partial assignments
+rejecting zero at widths one through eight with n = d. Larger n only
+increases the slack by 2(n − d)(1 − S).
+
+Summing gives at least dB + d(d − 1)/2 edges to variable blocks for
+decision. Uniform multiplicity c multiplies that bound by c. There
+are at least d choices for decision and cd for uniform multiplicity,
+by the singleton words. First true, with each choice copied c times
+if needed, meets both bounds simultaneously. Each pair of different
+clause blocks is completely joined and the variable blocks contribute
+a fixed number of edges. Consequently first true simultaneously
+minimizes vertices and edges for decision and exact counting in this
+Clique class, even against competitors with more choices. For one
+ternary clause on three variables the attained vector is (9,24).
+Using any true literal would give (9,27).
+
+For strict division, write V for the exact graph order. A free pair
+adds (2, 2V) in vertices and Clique edges. Doubling a width-d clause
+adds (d, d(V − d) − d(d + 1)/2). The first term in the edge difference
+counts all possible links from the new choices outside their block,
+and the subtracted term counts forbidden pins. For fixed local
+multiplicities the preceding bounds are tight. Decreasing any local
+multiplicity while retaining at least one doubled block cannot increase
+either cost. Compare the free pair and all single-block doublings, then
+remove dominated points. This comparison fixes a free pair for the
+external tag option. For a single ternary clause at n = 3, doubling
+that clause adds (3,12) while the free pair adds (2,18).

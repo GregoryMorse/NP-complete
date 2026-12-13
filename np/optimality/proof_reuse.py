@@ -3196,6 +3196,23 @@ def checked_suffix_component(data, components, audit, *, key, direct_proofs, exp
         full_primitive_optimality=False, full_route_optimality=False)]
 
 
+def subset_choice_components(data, formal):
+    from np.research.subset_choices import verify as audit
+
+    return checked_suffix_component(
+        data, formal['components'], audit, key='first-true-subset-choices',
+        direct_proofs=('sat-to-independent-tuples', 'graph-subset-duality-semantics',
+                       'independent-to-indexed-packing'), family_routes=family_exact_routes(formal),
+        expected_replay=dict(profiles=97, negative=4, layouts=310, round_trips=1510, unit_layouts=19),
+        expected_fields=dict(tests_run=5),
+        scope='Fix the bijective prefix, normalized clauses, variable pairs and one private clique '
+              'of partial assignments per clause. Compare vertex and conflict counts. Use local OR '
+              'support or uniform fibers. Strict division allows internal multiplicity or a disjoint '
+              'tag with two distinct maximal independent sets. A unit clone trades one vertex for '
+              'one more edge relative to the free pair. Keep the existing cover and edge-incidence '
+              'packing adapters. For Clique claim only vertex minima. Fix the empty-clause branch.')
+
+
 def color_path_components(data, formal):
     from np.research.color_path import verify as audit
 
@@ -4905,4 +4922,5 @@ def formal_components(data):
     result['components'].extend(positive_bank_components(data, result['components']))
     result['components'].extend(layered_map_components(data, result))
     result['components'].extend(color_path_components(data, result))
+    result['components'].extend(subset_choice_components(data, result))
     return result

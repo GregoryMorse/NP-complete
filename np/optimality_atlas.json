@@ -30629,6 +30629,942 @@
         "scope": "Hold the certified SAT prefix, first comparison literal, pin policy and shared signed input layout fixed. Choose variable phases and arbitrary independent graph cells with the specified state and input colors. Minimize vertices and edge requests before deduplication. Use the fixed contradiction branch for empty clauses. Keep the leading palette triangle. Six permutations give the raw divisor. The separately tested exact companion uses normalized colors.",
         "full_primitive_optimality": false,
         "full_route_optimality": false
+      },
+      {
+        "id": "first-true-subset-choices",
+        "verification": "results/subset-choices-lean.json",
+        "evidence": "kernel_checked_component",
+        "theorems": [
+          "SubsetChoices.Plan.ids",
+          "SubsetChoices.Plan.within",
+          "SubsetChoices.Plan.restore",
+          "SubsetChoices.Plan.sections",
+          "SubsetChoices.Plan.legal_iff",
+          "SubsetChoices.Plan.witnesses",
+          "SubsetChoices.Plan.diagonalSum",
+          "SubsetChoices.Plan.total",
+          "SubsetChoices.Plan.edges",
+          "SubsetChoices.sat_iff",
+          "SubsetChoices.accepts_iff",
+          "SubsetChoices.legal_iff",
+          "SubsetChoices.extend",
+          "SubsetChoices.recover",
+          "SubsetChoices.uniquePicks",
+          "SubsetChoices.live",
+          "SubsetChoices.forward",
+          "SubsetChoices.back",
+          "SubsetChoices.decision",
+          "SubsetChoices.plain",
+          "SubsetChoices.twice",
+          "SubsetChoices.pin_inj",
+          "SubsetChoices.pinTally",
+          "SubsetChoices.rowCost",
+          "SubsetChoices.order",
+          "SubsetChoices.edges",
+          "SubsetChoices.emitted",
+          "SubsetChoices.competingNodes",
+          "SubsetChoices.competingEdges",
+          "SubsetChoices.accumulate",
+          "SubsetChoices.decisionMinimum",
+          "SubsetChoices.localMinimum",
+          "SubsetChoices.exactMinimum",
+          "SubsetChoices.tagMinimum",
+          "SubsetChoices.plusTag",
+          "SubsetChoices.strictMinimum",
+          "SubsetChoices.oneExtra",
+          "SubsetChoices.internalCost",
+          "SubsetChoices.noUnit",
+          "SubsetChoices.duplicateUnit",
+          "SubsetChoices.graph",
+          "SubsetChoices.packing",
+          "SubsetChoices.coverVector",
+          "SubsetChoices.cliqueVector",
+          "SubsetChoices.packingVector",
+          "SubsetChoices.viaDecision",
+          "SubsetChoices.viaExact",
+          "SubsetChoices.viaStrict",
+          "SubsetChoices.exactCount",
+          "SubsetChoices.doubleCount",
+          "SubsetChoices.Plan.clonePicks",
+          "SubsetChoices.Plan.cloneSizes",
+          "SubsetChoices.unitWitnesses",
+          "SubsetChoices.unitVector",
+          "SubsetChoices.unitDominates"
+        ],
+        "primitive_consumers": [],
+        "registered_suffix_consumers": [
+          "S01",
+          "C10-sat-vertex-cover",
+          "C10-sat-independent-set",
+          "C10-sat-clique",
+          "C10-3sat-vertex-cover",
+          "C10-3sat-clique",
+          "C10-3sat-set-packing",
+          "C10-directed-hamiltonian-cycle-vertex-cover",
+          "C10-directed-hamiltonian-cycle-independent-set",
+          "C10-directed-hamiltonian-cycle-clique",
+          "C10-directed-hamiltonian-cycle-set-packing",
+          "C10-undirected-hamiltonian-cycle-vertex-cover",
+          "C10-undirected-hamiltonian-cycle-independent-set",
+          "C10-undirected-hamiltonian-cycle-clique",
+          "C10-undirected-hamiltonian-cycle-set-packing",
+          "C10-tsp-vertex-cover",
+          "C10-tsp-independent-set",
+          "C10-tsp-clique",
+          "C10-tsp-set-packing",
+          "C10-binary-ilp-vertex-cover",
+          "C10-binary-ilp-independent-set",
+          "C10-binary-ilp-clique",
+          "C10-binary-ilp-set-packing",
+          "C10-exact-cover-vertex-cover",
+          "C10-exact-cover-independent-set",
+          "C10-exact-cover-clique",
+          "C10-exact-cover-set-packing",
+          "C10-set-cover-vertex-cover",
+          "C10-set-cover-independent-set",
+          "C10-set-cover-clique",
+          "C10-set-cover-set-packing",
+          "C10-hitting-set-vertex-cover",
+          "C10-hitting-set-independent-set",
+          "C10-hitting-set-clique",
+          "C10-hitting-set-set-packing",
+          "C10-graph-coloring-vertex-cover",
+          "C10-graph-coloring-independent-set",
+          "C10-graph-coloring-clique",
+          "C10-graph-coloring-set-packing",
+          "C10-3-coloring-vertex-cover",
+          "C10-3-coloring-independent-set",
+          "C10-3-coloring-clique",
+          "C10-3-coloring-set-packing",
+          "C10-subset-sum-vertex-cover",
+          "C10-subset-sum-independent-set",
+          "C10-subset-sum-clique",
+          "C10-subset-sum-set-packing",
+          "C10-knapsack-vertex-cover",
+          "C10-knapsack-independent-set",
+          "C10-knapsack-clique",
+          "C10-knapsack-set-packing",
+          "C10-partition-vertex-cover",
+          "C10-partition-independent-set",
+          "C10-partition-clique",
+          "C10-partition-set-packing",
+          "C10-max-cut-vertex-cover",
+          "C10-max-cut-independent-set",
+          "C10-max-cut-clique",
+          "C10-max-cut-set-packing",
+          "C10-maxsat-vertex-cover",
+          "C10-maxsat-independent-set",
+          "C10-maxsat-clique",
+          "C10-maxsat-set-packing",
+          "C10-weighted-partial-maxsat-vertex-cover",
+          "C10-weighted-partial-maxsat-independent-set",
+          "C10-weighted-partial-maxsat-clique",
+          "C10-weighted-partial-maxsat-set-packing",
+          "C10-directed-hamiltonian-path-vertex-cover",
+          "C10-directed-hamiltonian-path-independent-set",
+          "C10-directed-hamiltonian-path-clique",
+          "C10-directed-hamiltonian-path-set-packing",
+          "C10-undirected-hamiltonian-path-vertex-cover",
+          "C10-undirected-hamiltonian-path-independent-set",
+          "C10-undirected-hamiltonian-path-clique",
+          "C10-undirected-hamiltonian-path-set-packing",
+          "C10-st-directed-hamiltonian-path-vertex-cover",
+          "C10-st-directed-hamiltonian-path-independent-set",
+          "C10-st-directed-hamiltonian-path-clique",
+          "C10-st-directed-hamiltonian-path-set-packing",
+          "C10-steiner-tree-vertex-cover",
+          "C10-steiner-tree-independent-set",
+          "C10-steiner-tree-clique",
+          "C10-steiner-tree-set-packing",
+          "C10-dominating-set-vertex-cover",
+          "C10-dominating-set-independent-set",
+          "C10-dominating-set-clique",
+          "C10-dominating-set-set-packing",
+          "C10-x3c-vertex-cover",
+          "C10-x3c-independent-set",
+          "C10-x3c-clique",
+          "C10-positive-1-in-3sat-vertex-cover",
+          "C10-positive-1-in-3sat-independent-set",
+          "C10-positive-1-in-3sat-clique",
+          "C10-1-in-3sat-vertex-cover",
+          "C10-1-in-3sat-independent-set",
+          "C10-1-in-3sat-clique",
+          "C10-nae-3sat-vertex-cover",
+          "C10-nae-3sat-independent-set",
+          "C10-nae-3sat-clique",
+          "C10-nae-3sat-set-packing",
+          "C10-positive-nae-3sat-vertex-cover",
+          "C10-positive-nae-3sat-independent-set",
+          "C10-positive-nae-3sat-clique",
+          "C10-positive-nae-3sat-set-packing",
+          "C10-circuit-sat-vertex-cover",
+          "C10-circuit-sat-independent-set",
+          "C10-circuit-sat-clique",
+          "C10-circuit-sat-set-packing",
+          "C10-pseudo-boolean-sat-vertex-cover",
+          "C10-pseudo-boolean-sat-independent-set",
+          "C10-pseudo-boolean-sat-clique",
+          "C10-pseudo-boolean-sat-set-packing",
+          "C10-qubo-threshold-vertex-cover",
+          "C10-qubo-threshold-independent-set",
+          "C10-qubo-threshold-clique",
+          "C10-qubo-threshold-set-packing",
+          "C10-finite-csp-vertex-cover",
+          "C10-finite-csp-independent-set",
+          "C10-finite-csp-clique",
+          "C10-finite-csp-set-packing",
+          "C10-binary-csp-vertex-cover",
+          "C10-binary-csp-independent-set",
+          "C10-binary-csp-clique",
+          "C10-binary-csp-set-packing",
+          "C10-list-3-coloring-vertex-cover",
+          "C10-list-3-coloring-independent-set",
+          "C10-list-3-coloring-clique",
+          "C10-list-3-coloring-set-packing",
+          "C10-precoloring-extension-3-vertex-cover",
+          "C10-precoloring-extension-3-independent-set",
+          "C10-precoloring-extension-3-clique",
+          "C10-precoloring-extension-3-set-packing",
+          "C10-graph-homomorphism-vertex-cover",
+          "C10-graph-homomorphism-independent-set",
+          "C10-graph-homomorphism-clique",
+          "C10-graph-homomorphism-set-packing",
+          "C10-subgraph-isomorphism-vertex-cover",
+          "C10-subgraph-isomorphism-independent-set",
+          "C10-subgraph-isomorphism-clique",
+          "C10-subgraph-isomorphism-set-packing",
+          "C10-induced-subgraph-isomorphism-vertex-cover",
+          "C10-induced-subgraph-isomorphism-independent-set",
+          "C10-induced-subgraph-isomorphism-clique",
+          "C10-induced-subgraph-isomorphism-set-packing",
+          "C10-feedback-vertex-set-vertex-cover",
+          "C10-feedback-vertex-set-independent-set",
+          "C10-feedback-vertex-set-clique",
+          "C10-feedback-vertex-set-set-packing",
+          "C10-directed-feedback-vertex-set-vertex-cover",
+          "C10-directed-feedback-vertex-set-independent-set",
+          "C10-directed-feedback-vertex-set-clique",
+          "C10-directed-feedback-vertex-set-set-packing",
+          "C10-directed-feedback-arc-set-vertex-cover",
+          "C10-directed-feedback-arc-set-independent-set",
+          "C10-directed-feedback-arc-set-clique",
+          "C10-directed-feedback-arc-set-set-packing",
+          "C10-odd-cycle-transversal-vertex-cover",
+          "C10-odd-cycle-transversal-independent-set",
+          "C10-odd-cycle-transversal-clique",
+          "C10-odd-cycle-transversal-set-packing",
+          "C10-vertex-clique-partition-vertex-cover",
+          "C10-vertex-clique-partition-independent-set",
+          "C10-vertex-clique-partition-clique",
+          "C10-vertex-clique-partition-set-packing",
+          "C10-longest-path-vertex-cover",
+          "C10-longest-path-independent-set",
+          "C10-longest-path-clique",
+          "C10-longest-path-set-packing",
+          "C10-longest-cycle-vertex-cover",
+          "C10-longest-cycle-independent-set",
+          "C10-longest-cycle-clique",
+          "C10-longest-cycle-set-packing"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "1-in-3sat",
+            "target": "clique"
+          },
+          {
+            "source": "1-in-3sat",
+            "target": "independent-set"
+          },
+          {
+            "source": "1-in-3sat",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "3-coloring",
+            "target": "clique"
+          },
+          {
+            "source": "3-coloring",
+            "target": "independent-set"
+          },
+          {
+            "source": "3-coloring",
+            "target": "set-packing"
+          },
+          {
+            "source": "3-coloring",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "3sat",
+            "target": "clique"
+          },
+          {
+            "source": "3sat",
+            "target": "independent-set"
+          },
+          {
+            "source": "3sat",
+            "target": "set-packing"
+          },
+          {
+            "source": "3sat",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "binary-csp",
+            "target": "clique"
+          },
+          {
+            "source": "binary-csp",
+            "target": "independent-set"
+          },
+          {
+            "source": "binary-csp",
+            "target": "set-packing"
+          },
+          {
+            "source": "binary-csp",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "clique"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "independent-set"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "set-packing"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "clique"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "independent-set"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "set-packing"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "clique"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "independent-set"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "set-packing"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "clique"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "independent-set"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "set-packing"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "clique"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "independent-set"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "set-packing"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "clique"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "independent-set"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "set-packing"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "dominating-set",
+            "target": "clique"
+          },
+          {
+            "source": "dominating-set",
+            "target": "independent-set"
+          },
+          {
+            "source": "dominating-set",
+            "target": "set-packing"
+          },
+          {
+            "source": "dominating-set",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "exact-cover",
+            "target": "clique"
+          },
+          {
+            "source": "exact-cover",
+            "target": "independent-set"
+          },
+          {
+            "source": "exact-cover",
+            "target": "set-packing"
+          },
+          {
+            "source": "exact-cover",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "clique"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "independent-set"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "set-packing"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "finite-csp",
+            "target": "clique"
+          },
+          {
+            "source": "finite-csp",
+            "target": "independent-set"
+          },
+          {
+            "source": "finite-csp",
+            "target": "set-packing"
+          },
+          {
+            "source": "finite-csp",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "clique"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "independent-set"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "set-packing"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "clique"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "independent-set"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "set-packing"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "hitting-set",
+            "target": "clique"
+          },
+          {
+            "source": "hitting-set",
+            "target": "independent-set"
+          },
+          {
+            "source": "hitting-set",
+            "target": "set-packing"
+          },
+          {
+            "source": "hitting-set",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "clique"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "independent-set"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "set-packing"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "knapsack",
+            "target": "clique"
+          },
+          {
+            "source": "knapsack",
+            "target": "independent-set"
+          },
+          {
+            "source": "knapsack",
+            "target": "set-packing"
+          },
+          {
+            "source": "knapsack",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "clique"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "independent-set"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "set-packing"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "clique"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "independent-set"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "set-packing"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "longest-path",
+            "target": "clique"
+          },
+          {
+            "source": "longest-path",
+            "target": "independent-set"
+          },
+          {
+            "source": "longest-path",
+            "target": "set-packing"
+          },
+          {
+            "source": "longest-path",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "max-cut",
+            "target": "clique"
+          },
+          {
+            "source": "max-cut",
+            "target": "independent-set"
+          },
+          {
+            "source": "max-cut",
+            "target": "set-packing"
+          },
+          {
+            "source": "max-cut",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "maxsat",
+            "target": "clique"
+          },
+          {
+            "source": "maxsat",
+            "target": "independent-set"
+          },
+          {
+            "source": "maxsat",
+            "target": "set-packing"
+          },
+          {
+            "source": "maxsat",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "clique"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "independent-set"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "set-packing"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "clique"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "independent-set"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "set-packing"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "partition",
+            "target": "clique"
+          },
+          {
+            "source": "partition",
+            "target": "independent-set"
+          },
+          {
+            "source": "partition",
+            "target": "set-packing"
+          },
+          {
+            "source": "partition",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "clique"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "independent-set"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "clique"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "independent-set"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "set-packing"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "clique"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "independent-set"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "set-packing"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "clique"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "independent-set"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "set-packing"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "clique"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "independent-set"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "set-packing"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "sat",
+            "target": "clique"
+          },
+          {
+            "source": "sat",
+            "target": "independent-set"
+          },
+          {
+            "source": "sat",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "set-cover",
+            "target": "clique"
+          },
+          {
+            "source": "set-cover",
+            "target": "independent-set"
+          },
+          {
+            "source": "set-cover",
+            "target": "set-packing"
+          },
+          {
+            "source": "set-cover",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "clique"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "independent-set"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "set-packing"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "clique"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "independent-set"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "set-packing"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "clique"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "independent-set"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "set-packing"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "subset-sum",
+            "target": "clique"
+          },
+          {
+            "source": "subset-sum",
+            "target": "independent-set"
+          },
+          {
+            "source": "subset-sum",
+            "target": "set-packing"
+          },
+          {
+            "source": "subset-sum",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "tsp",
+            "target": "clique"
+          },
+          {
+            "source": "tsp",
+            "target": "independent-set"
+          },
+          {
+            "source": "tsp",
+            "target": "set-packing"
+          },
+          {
+            "source": "tsp",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "clique"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "independent-set"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "set-packing"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "clique"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "independent-set"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "set-packing"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "clique"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "independent-set"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "set-packing"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "clique"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "independent-set"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "set-packing"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "vertex-cover"
+          },
+          {
+            "source": "x3c",
+            "target": "clique"
+          },
+          {
+            "source": "x3c",
+            "target": "independent-set"
+          },
+          {
+            "source": "x3c",
+            "target": "vertex-cover"
+          }
+        ],
+        "applicable_contracts": [
+          "decision",
+          "exact",
+          "strict_division"
+        ],
+        "strict_factor": 2,
+        "scope": "Fix the bijective prefix, normalized clauses, variable pairs and one private clique of partial assignments per clause. Compare vertex and conflict counts. Use local OR support or uniform fibers. Strict division allows internal multiplicity or a disjoint tag with two distinct maximal independent sets. A unit clone trades one vertex for one more edge relative to the free pair. Keep the existing cover and edge-incidence packing adapters. For Clique claim only vertex minima. Fix the empty-clause branch.",
+        "full_primitive_optimality": false,
+        "full_route_optimality": false
       }
     ],
     "reusable_modules": [
@@ -31483,7 +32419,7 @@
   "ordered_cells": 2500,
   "globally_proven_cells": 0,
   "witness_width_optimality_cells": 56,
-  "scoped_route_optimality_cells": 1618,
+  "scoped_route_optimality_cells": 1772,
   "interpretation": "Unproved is not a claim of suboptimality or existence under each raw count contract. Normalized variants remain separately named.",
   "cells": [
     {
@@ -31576,6 +32512,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-sat-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -31586,6 +32525,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-sat-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -31596,6 +32538,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-sat-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -32250,6 +33195,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3sat-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -32257,7 +33205,10 @@
       "target": "independent-set",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
+      ]
     },
     {
       "source": "3sat",
@@ -32267,6 +33218,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3sat-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -32496,6 +33450,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3sat-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -32855,6 +33812,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-cycle-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -32865,6 +33825,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-cycle-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -32875,6 +33838,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-cycle-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -33066,6 +34032,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-cycle-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -33415,7 +34384,8 @@
       ],
       "lean_scoped_route_components": [
         "ranked-choice-fifteen-subsets",
-        "ranked-choice-fifteen-subset-edge-frontier"
+        "ranked-choice-fifteen-subset-edge-frontier",
+        "first-true-subset-choices"
       ]
     },
     {
@@ -33429,7 +34399,8 @@
       ],
       "lean_scoped_route_components": [
         "ranked-choice-fifteen-subsets",
-        "ranked-choice-fifteen-subset-edge-frontier"
+        "ranked-choice-fifteen-subset-edge-frontier",
+        "first-true-subset-choices"
       ]
     },
     {
@@ -33443,7 +34414,8 @@
       ],
       "lean_scoped_route_components": [
         "ranked-choice-fifteen-subsets",
-        "ranked-choice-fifteen-clique-edge-frontier"
+        "ranked-choice-fifteen-clique-edge-frontier",
+        "first-true-subset-choices"
       ]
     },
     {
@@ -33647,6 +34619,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-cycle-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -34005,7 +34980,8 @@
       ],
       "lean_scoped_route_components": [
         "ranked-choice-fifteen-subsets",
-        "ranked-choice-fifteen-subset-edge-frontier"
+        "ranked-choice-fifteen-subset-edge-frontier",
+        "first-true-subset-choices"
       ]
     },
     {
@@ -34019,7 +34995,8 @@
       ],
       "lean_scoped_route_components": [
         "ranked-choice-fifteen-subsets",
-        "ranked-choice-fifteen-subset-edge-frontier"
+        "ranked-choice-fifteen-subset-edge-frontier",
+        "first-true-subset-choices"
       ]
     },
     {
@@ -34033,7 +35010,8 @@
       ],
       "lean_scoped_route_components": [
         "ranked-choice-fifteen-subsets",
-        "ranked-choice-fifteen-clique-edge-frontier"
+        "ranked-choice-fifteen-clique-edge-frontier",
+        "first-true-subset-choices"
       ]
     },
     {
@@ -34246,6 +35224,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-tsp-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -34604,6 +35585,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -34614,6 +35598,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -34624,6 +35611,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -34833,6 +35823,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -37382,7 +38375,8 @@
       ],
       "lean_scoped_route_components": [
         "ranked-choice-fifteen-subsets",
-        "ranked-choice-fifteen-subset-edge-frontier"
+        "ranked-choice-fifteen-subset-edge-frontier",
+        "first-true-subset-choices"
       ]
     },
     {
@@ -37396,7 +38390,8 @@
       ],
       "lean_scoped_route_components": [
         "ranked-choice-fifteen-subsets",
-        "ranked-choice-fifteen-subset-edge-frontier"
+        "ranked-choice-fifteen-subset-edge-frontier",
+        "first-true-subset-choices"
       ]
     },
     {
@@ -37410,7 +38405,8 @@
       ],
       "lean_scoped_route_components": [
         "ranked-choice-fifteen-subsets",
-        "ranked-choice-fifteen-clique-edge-frontier"
+        "ranked-choice-fifteen-clique-edge-frontier",
+        "first-true-subset-choices"
       ]
     },
     {
@@ -37617,6 +38613,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -38004,6 +39003,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -38014,6 +39016,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -38024,6 +39029,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -38234,6 +39242,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -38646,6 +39657,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -38656,6 +39670,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -38666,6 +39683,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -38876,6 +39896,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -39262,6 +40285,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -39272,6 +40298,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -39282,6 +40311,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -39485,6 +40517,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -39846,6 +40881,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -39856,6 +40894,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -39866,6 +40907,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -40063,6 +41107,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -40450,6 +41497,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -40460,6 +41510,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -40470,6 +41523,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -40684,6 +41740,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -41096,6 +42155,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -41106,6 +42168,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -41116,6 +42181,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -41319,6 +42387,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -41711,6 +42782,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -41721,6 +42795,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -41731,6 +42808,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -41925,6 +43005,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -42298,6 +43381,9 @@
       ],
       "lean_verified_conditional_count_routes": [
         "odd-clique-division-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -42311,6 +43397,9 @@
       ],
       "lean_verified_conditional_count_routes": [
         "odd-clique-division-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -42324,6 +43413,9 @@
       ],
       "lean_verified_conditional_count_routes": [
         "odd-clique-division-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -42554,6 +43646,9 @@
       ],
       "lean_verified_conditional_count_routes": [
         "odd-clique-division-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -42942,6 +44037,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -42952,6 +44050,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -42962,6 +44063,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -43165,6 +44269,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -43526,6 +44633,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -43536,6 +44646,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -43546,6 +44659,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -43749,6 +44865,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -44104,6 +45223,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -44114,6 +45236,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -44124,6 +45249,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -44321,6 +45449,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -44682,7 +45813,8 @@
       ],
       "lean_scoped_route_components": [
         "ranked-choice-fifteen-subsets",
-        "ranked-choice-fifteen-subset-edge-frontier"
+        "ranked-choice-fifteen-subset-edge-frontier",
+        "first-true-subset-choices"
       ]
     },
     {
@@ -44696,7 +45828,8 @@
       ],
       "lean_scoped_route_components": [
         "ranked-choice-fifteen-subsets",
-        "ranked-choice-fifteen-subset-edge-frontier"
+        "ranked-choice-fifteen-subset-edge-frontier",
+        "first-true-subset-choices"
       ]
     },
     {
@@ -44710,7 +45843,8 @@
       ],
       "lean_scoped_route_components": [
         "ranked-choice-fifteen-subsets",
-        "ranked-choice-fifteen-clique-edge-frontier"
+        "ranked-choice-fifteen-clique-edge-frontier",
+        "first-true-subset-choices"
       ]
     },
     {
@@ -44917,6 +46051,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-path-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -45257,6 +46394,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-st-directed-hamiltonian-path-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -45267,6 +46407,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-st-directed-hamiltonian-path-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -45277,6 +46420,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-st-directed-hamiltonian-path-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -45474,6 +46620,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-st-directed-hamiltonian-path-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -45829,6 +46978,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -45839,6 +46991,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -45849,6 +47004,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -46055,6 +47213,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -46422,6 +47583,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -46432,6 +47596,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -46442,6 +47609,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -46636,6 +47806,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -47722,6 +48895,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -47732,6 +48908,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -47742,6 +48921,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -49471,6 +50653,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -49481,6 +50666,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -49491,6 +50679,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -50049,6 +51240,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -50059,6 +51253,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -50069,6 +51266,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -50630,6 +51830,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -50640,6 +51843,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -50650,6 +51856,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -50859,6 +52068,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -51214,6 +52426,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -51224,6 +52439,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -51234,6 +52452,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -51443,6 +52664,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -51798,6 +53022,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -51808,6 +53035,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -51818,6 +53048,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -52027,6 +53260,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -52411,6 +53647,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -52421,6 +53660,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -52431,6 +53673,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -52640,6 +53885,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -53001,6 +54249,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -53011,6 +54262,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -53021,6 +54275,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -53230,6 +54487,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -53588,6 +54848,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -53598,6 +54861,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -53608,6 +54874,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -53817,6 +55086,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -54163,6 +55435,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -54173,6 +55448,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -54183,6 +55461,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -54392,6 +55673,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -54744,6 +56028,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -54754,6 +56041,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -54764,6 +56054,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -54973,6 +56266,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -55325,6 +56621,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -55335,6 +56634,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -55345,6 +56647,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -55554,6 +56859,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -55900,6 +57208,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -55910,6 +57221,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -55920,6 +57234,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -56129,6 +57446,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -56481,6 +57801,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -56491,6 +57814,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -56501,6 +57827,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -56710,6 +58039,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -57062,6 +58394,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -57072,6 +58407,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -57082,6 +58420,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -57291,6 +58632,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -57643,6 +58987,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -57653,6 +59000,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -57663,6 +59013,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -57878,6 +59231,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -58233,6 +59589,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -58243,6 +59602,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -58253,6 +59615,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -58468,6 +59833,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -58823,6 +60191,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -58833,6 +60204,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -58843,6 +60217,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -59058,6 +60435,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -59413,6 +60793,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -59423,6 +60806,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -59433,6 +60819,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -59648,6 +61037,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -60003,6 +61395,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-vertex-cover"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -60013,6 +61408,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-independent-set"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -60023,6 +61421,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-clique"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -60241,6 +61642,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -60614,7 +62018,8 @@
       ],
       "lean_scoped_route_components": [
         "ranked-choice-fifteen-subsets",
-        "ranked-choice-fifteen-subset-edge-frontier"
+        "ranked-choice-fifteen-subset-edge-frontier",
+        "first-true-subset-choices"
       ]
     },
     {
@@ -60628,7 +62033,8 @@
       ],
       "lean_scoped_route_components": [
         "ranked-choice-fifteen-subsets",
-        "ranked-choice-fifteen-subset-edge-frontier"
+        "ranked-choice-fifteen-subset-edge-frontier",
+        "first-true-subset-choices"
       ]
     },
     {
@@ -60642,7 +62048,8 @@
       ],
       "lean_scoped_route_components": [
         "ranked-choice-fifteen-subsets",
-        "ranked-choice-fifteen-clique-edge-frontier"
+        "ranked-choice-fifteen-clique-edge-frontier",
+        "first-true-subset-choices"
       ]
     },
     {
@@ -60858,6 +62265,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
@@ -61228,7 +62638,8 @@
       ],
       "lean_scoped_route_components": [
         "ranked-choice-fifteen-subsets",
-        "ranked-choice-fifteen-subset-edge-frontier"
+        "ranked-choice-fifteen-subset-edge-frontier",
+        "first-true-subset-choices"
       ]
     },
     {
@@ -61242,7 +62653,8 @@
       ],
       "lean_scoped_route_components": [
         "ranked-choice-fifteen-subsets",
-        "ranked-choice-fifteen-subset-edge-frontier"
+        "ranked-choice-fifteen-subset-edge-frontier",
+        "first-true-subset-choices"
       ]
     },
     {
@@ -61256,7 +62668,8 @@
       ],
       "lean_scoped_route_components": [
         "ranked-choice-fifteen-subsets",
-        "ranked-choice-fifteen-clique-edge-frontier"
+        "ranked-choice-fifteen-clique-edge-frontier",
+        "first-true-subset-choices"
       ]
     },
     {
@@ -61472,6 +62885,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-set-packing"
+      ],
+      "lean_scoped_route_components": [
+        "first-true-subset-choices"
       ]
     },
     {
