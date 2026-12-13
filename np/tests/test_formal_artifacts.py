@@ -1624,11 +1624,17 @@ class FormalArtifactTests(unittest.TestCase):
                               ('deletion-singleton-choices', 192), ('compact-exact-one-matching', 148),
                               ('positive-exact-one-polarity-bank', 49), ('layered-graph-maps', 147),
                               ('shifted-pinned-color-path', 96), ('shifted-labelled-color-path', 97),
-                              ('first-true-subset-choices', 172), ('signed-clause-tables', 86)):
+                              ('first-true-subset-choices', 172), ('signed-clause-tables', 86),
+                              ('semijoin-table-support', 100)):
             part = components[key]
             actual = {(c['source'], c['target']) for c in atlas['cells']
                       if key in c.get('lean_scoped_route_components', ())}
             self.assertEqual(len(actual), expected)
+            if key == 'semijoin-table-support':
+                self.assertEqual(len(part['registered_suffix_consumers']), 98)
+                self.assertEqual(set(part['identity_inputs']), {'binary-csp', 'finite-csp'})
+                self.assertEqual(actual, {(s, t) for s in atlas['selected_problems']
+                                          for t in ('finite-csp', 'binary-csp')})
             if key == 'shifted-labelled-color-path':
                 self.assertEqual(part['applicable_contracts'], ['decision', 'strict_division'])
                 self.assertEqual(part['strict_factor'], 6)

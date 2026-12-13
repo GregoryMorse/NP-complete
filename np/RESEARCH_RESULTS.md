@@ -2987,3 +2987,35 @@ and the registered circuit takes 18 using an extra variable.
 [Product lower bound](research/finite_tables/compiled/TableMinimum.lean) ·
 [Strict selector](research/finite_tables/compiled/TableFrontier.lean) ·
 [Typed count laws](research/finite_tables/compiled/TableCompiler.lean).
+
+## RR116. Simultaneous size minima for equivalent binary forest tables
+
+**Candidate result.** On a satisfiable binary forest, keep the same
+variables and allow any conjunction of positive tables on subsets of
+the original scopes. Require equality of complete assignment sets.
+Lean proves that pruning unsupported rows and values and deleting
+vacuous tables minimizes variables, total domain values, table count,
+scope incidences, tuples and tuple entries simultaneously. A detached
+component with at least two solutions costs at least one variable and
+two values. A free bit attains this bound and doubles the count.
+
+Every surviving value and pair extends to a solution. This alone
+forces every competing representation to keep those values and
+accept the surviving rows. For each missing pair on surviving values,
+place the pair at the root and grow consistent rows on the other
+edges. Every other edge sees a row that occurs in a genuine solution.
+Only a test on the root edge can reject this assignment. Unary tests
+cannot distinguish the missing pair, so a full binary table is necessary
+and it must pay for every surviving pair.
+
+The [acyclic consistency theorem](https://s3.us.cloud-object-storage.appdomain.cloud/res-files/500-jacm83a.pdf#page=8)
+and [tuple extension criterion](https://arxiv.org/abs/1103.1604v6) are
+established background. The candidate contribution is the six size
+bounds under the specified comparison, including the independent tag.
+Publication priority is open. The stronger argument requires a solution
+and the forest ordering. The tests include cyclic counterexamples.
+
+[Scope, example and formulas](research/finite_tables/support/README.md) ·
+[Forest extension](research/finite_tables/support/SupportForest.lean) ·
+[Size lower bounds](research/finite_tables/support/SupportEquivalent.lean) ·
+[Replay](results/table-support-lean.json).

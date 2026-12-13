@@ -20,7 +20,7 @@ The December 10 registration check covers all 2,500 selected cells for raw count
 | Parameters | Full destination vectors, bit widths, structural statistics and scenario assumptions | Executable formulas and tests exist; the fresh-prefix compiler vector is Lean-proved. |
 | Components | Complete template, every allowed gadget represented, lower bounds and matching upper constructions | Four all-helper constraint lower bounds; eight fixed-slot exclusions; exact-one/NAE helper bounds; and OR4 helper-coordinate bounds with matching exact/division constructions are checked by Lean. Complete isolated OR4/OR5/OR6 exact/strict size minima, OR4/OR5 decision elimination, the complete retained-port OR4 decision/exact/strict vectors and actual witness maps are checked. Other families remain open. |
 | Layouts/composition | Retained boundaries, disjoint private witnesses, shared references, arithmetic widths, exact cost accumulation | Generic composition/gluing and concrete private CNF flattening are proved. The actual OR4 compiler has independent-template exact/strict optima, decision bounds/attainment and one global division bit. Isolated/recursive compiler and remaining graph/numeric adapters remain open; the complete mixed-ILP arithmetic adapter is now proved. |
-| Route frontier | Compare compatible direct and fallback constructions over feasible parameter regions | **1,858 of 2,500 ordered pairs (74.32%)** have at least one scoped route optimum. The earlier 729 comprise 220 other comparisons, 363 guarded Hamiltonian layouts and suffixes, 48 signed exact-one layouts and 98 all-required MaxSAT suffixes. The 56 witness-width pairs overlap 17 of those 729, adding 39. The [paired coverage and domination suffixes](research/paired_cover/README.md) add 132 disjoint pairs, with 42 for Set Cover, 41 for Hitting Set and 49 for Dominating Set. The [graph deletion choices](research/deletion_choices/README.md) add 192 more, including 49 each for FVS, OCT and directed feedback arc set and 45 for directed feedback vertex set. The [seven-triple matching compiler](research/matching_choices/README.md) adds 148, including 49 for perfect 3DM, 48 each for threshold 3DM and X3C and three for Set Packing. The [positive exact-one polarity proof](research/positive_bank/README.md) adds 49. The [directed path construction](research/layered_maps/README.md) adds 147, with 49 per graph mapping problem. The [shifted coloring path](research/color_path/README.md) applies to 193 pairs. Eleven overlap, adding 182. The [clause choice graphs](research/subset_choices/README.md) apply to 172 pairs. Eighteen overlap, adding 154. The [signed clause tables](research/finite_tables/compiled/README.md) add 86 disjoint pairs, with 43 each for finite and binary CSP. There are 642 pairs without a scoped route optimum. |
+| Route frontier | Compare compatible direct and fallback constructions over feasible parameter regions | **1,872 of 2,500 ordered pairs (74.88%)** have at least one scoped route optimum. The earlier 729 comprise 220 other comparisons, 363 guarded Hamiltonian layouts and suffixes, 48 signed exact-one layouts and 98 all-required MaxSAT suffixes. The 56 witness-width pairs overlap 17 of those 729, adding 39. The [paired coverage and domination suffixes](research/paired_cover/README.md) add 132 disjoint pairs, with 42 for Set Cover, 41 for Hitting Set and 49 for Dominating Set. The [graph deletion choices](research/deletion_choices/README.md) add 192 more, including 49 each for FVS, OCT and directed feedback arc set and 45 for directed feedback vertex set. The [seven-triple matching compiler](research/matching_choices/README.md) adds 148, including 49 for perfect 3DM, 48 each for threshold 3DM and X3C and three for Set Packing. The [positive exact-one polarity proof](research/positive_bank/README.md) adds 49. The [directed path construction](research/layered_maps/README.md) adds 147, with 49 per graph mapping problem. The [shifted coloring path](research/color_path/README.md) applies to 193 pairs. Eleven overlap, adding 182. The [clause choice graphs](research/subset_choices/README.md) apply to 172 pairs. Eighteen overlap, adding 154. The [signed clause tables](research/finite_tables/compiled/README.md) add 86 disjoint pairs, with 43 each for finite and binary CSP. The [table support compiler](research/finite_tables/support/README.md) applies to 100 pairs. The 86 signed-clause pairs overlap, adding 14. There are 628 pairs without a scoped route optimum. |
 | Worst-case ordinary witness bits | Compare all target instances under a count requirement | [Lean proves](research/witness_width/README.md) the exact minimum n on 56 pairs and the strict-division minimum n+1 on 30 of those pairs. The divisor may depend on the input and must be at least two on every positive instance. |
 | Whole-cell optimality | Cover every size objective and all three contracts for the full reduction | Zero cells have this proof. A minimum for one coordinate leaves other coordinates and their tradeoffs open. |
 | Solver transfer | Sound partial-state deductions, compact explanations, count reconstruction and measured performance | Existing mechanisms provide a starting point. Full cross-domain technique coverage and performance gains remain research work. |
@@ -1149,7 +1149,21 @@ allow arbitrary helper-free conjunctions. Wide clauses use one private
 star apiece. A free Boolean tag and a shortest wide clause carry the
 two strict tradeoffs, each with a certified divisor of two. The
 [audit](results/clause-tables-lean.json) compares 624 outputs, 5,280
-round trips and 688 route inventories. The seven remaining sources
-for each target are the two table problems, List 3-Coloring,
-Precoloring Extension, Graph Homomorphism and both subgraph variants.
-Their registered conversions have different interfaces.
+round trips and 688 route inventories.
+
+The [table support compiler](research/finite_tables/support/README.md)
+applies after a fixed table conversion. The [audit](results/table-support-lean.json)
+checks 87 Lean declarations, 102 concrete Python and Lean outputs and
+600 witness inventories across 98 registered routes and two direct
+inputs. The 14 new pairs come from the two table problems, List
+3-Coloring, Precoloring Extension, Graph Homomorphism and both
+subgraph variants, each with two CSP targets. The other 86 pairs
+already had a separate independent clause optimum.
+
+The proof minimizes six size measures for pruning schedules and for
+local positive tests with explicit support requirements. On satisfiable
+binary forests, [RR116](research/finite_tables/support/SupportEquivalent.lean)
+derives those requirements from equality of complete assignment sets.
+The competitors keep the original variables and use only subsets of
+the original scopes. A detached tag with two values attains the strict
+division bound. These comparisons leave the incoming conversion fixed.

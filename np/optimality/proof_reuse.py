@@ -3198,6 +3198,40 @@ def checked_suffix_component(data, components, audit, *, key, direct_proofs, exp
         full_primitive_optimality=False, full_route_optimality=False)]
 
 
+def table_support_components(data, formal):
+    """Fixed table inputs include direct same-problem calls with no registry route ID."""
+    from np.research.finite_tables.support import verify as audit
+
+    diagonal = list(audit.routes.identities(data))
+    if len(diagonal) != 2:
+        return []
+    identities = dict(complete_inventories=12, decision_words=2, exact_words=2, strict_division_words=4)
+    for mode in audit.routes.CONTRACTS:
+        identities[mode+'_positive'] = identities[mode+'_negative'] = 2
+    parts = checked_suffix_component(
+        data, formal['components'], audit, key='semijoin-table-support',
+        direct_proofs=('typed-sat-to-table-prefix', 'typed-binary-table-endpoints',
+                       'typed-graph-maps-to-binary-csp', 'color-table-registered-exact-routes'),
+        family_routes=family_exact_routes(formal),
+        expected_replay=dict(composed=20, profiles=102, negative=22, shorter=73, round_trips=492,
+                             removed_values=179, removed_tuples=227),
+        expected_profiles=dict(decision_words=98, exact_words=98, strict_division_words=196),
+        expected_fields=dict(tests_run=7, identity_inputs=diagonal, identities=identities,
+                             census=dict(forests=8192, negative=2666, positive=5526, splices=4272)),
+        scope='Fix the incoming table conversion. Keep each declared coordinate, all live values '
+              'and all semijoin-supported tuples. Each constraint gets its own positive tests '
+              'on subscopes, rejecting every original miss on the reduced domains. For higher '
+              'arities allow constants, unary and complete scopes, or arbitrary subsets when '
+              'one miss has support on every proper projection. Satisfiable binary forests need '
+              'only global assignment equivalence on the original edge scopes and subsets. '
+              'Minimize six counts. Strict division allows any disjoint tag with at least two solutions.')
+    for part in parts:
+        part['identity_inputs'] = [r['source'] for r in diagonal]
+        part['scoped_route_cells'].extend(dict(source=r['source'], target=r['target']) for r in diagonal)
+        part['scoped_route_cells'].sort(key=lambda row: (row['source'], row['target']))
+    return parts
+
+
 def clause_table_components(data, formal):
     from np.research.finite_tables.compiled import verify as audit
 
@@ -4952,4 +4986,5 @@ def formal_components(data):
     result['components'].extend(color_path_components(data, result))
     result['components'].extend(subset_choice_components(data, result))
     result['components'].extend(clause_table_components(data, result))
+    result['components'].extend(table_support_components(data, result))
     return result

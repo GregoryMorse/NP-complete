@@ -32130,6 +32130,616 @@
         "scope": "Fix the bijective prefix, normalized clauses and retained Boolean coordinates. Use arity cap two for binary and three for finite CSP. Short clauses permit any local helper-free conjunction. Each wider clause has one private star with arbitrary labels and allowed pairs. Compare variables, domain entries, tables, scope incidences, tuples and tuple entries. Require local OR support and strict multiplicity on all combinations of independently positive local words or a free bit. The first-true compiler uses a free bit or doubles one shortest wide clause. Registered C06 and C07 remain unchanged.",
         "full_primitive_optimality": false,
         "full_route_optimality": false
+      },
+      {
+        "id": "semijoin-table-support",
+        "verification": "results/table-support-lean.json",
+        "evidence": "kernel_checked_component",
+        "theorems": [
+          "TableSupport.Network.trans",
+          "TableSupport.Network.step",
+          "TableSupport.Network.smaller",
+          "TableSupport.Network.mono",
+          "TableSupport.Network.upper",
+          "TableSupport.Network.keep",
+          "TableSupport.Network.decreases",
+          "TableSupport.Network.fixed",
+          "TableSupport.Network.reachable",
+          "TableSupport.Network.least",
+          "TableSupport.Network.stable",
+          "TableSupport.agrees",
+          "TableSupport.computed",
+          "TableSupport.contained",
+          "TableSupport.supported",
+          "TableSupport.simple",
+          "TableSupport.lookup",
+          "TableSupport.preserve",
+          "TableSupport.present",
+          "TableSupport.dom_mono",
+          "TableSupport.keep_domains",
+          "TableSupport.fits_iff",
+          "TableSupport.row_injective",
+          "TableSupport.full_iff",
+          "TableSupport.active_mono",
+          "TableSupport.semantics",
+          "TableSupport.normalized",
+          "TableSupport.liveLegal",
+          "TableSupport.typed",
+          "TableSupport.binary",
+          "TableSupport.exactMap",
+          "TableSupport.finite",
+          "TableSupport.bounded",
+          "TableSupport.missing",
+          "TableSupport.restore",
+          "TableSupport.supportedValue",
+          "TableSupport.rejection",
+          "TableSupport.binaryScopes",
+          "TableSupport.forced",
+          "TableSupport.concatenated",
+          "TableSupport.realize",
+          "TableSupport.localMinimum",
+          "TableSupport.charge",
+          "TableSupport.attained",
+          "TableSupport.minimum",
+          "TableSupport.binaryMinimum",
+          "TableSupport.scheduleMinimum",
+          "TableSupport.liftNorm",
+          "TableSupport.liftBinary",
+          "TableSupport.liftTyped",
+          "TableSupport.tagValid",
+          "TableSupport.tagMap",
+          "TableSupport.paid",
+          "TableSupport.twoChoices",
+          "TableSupport.strictMinimum",
+          "TableSupport.overWord",
+          "TableSupport.overDomain",
+          "TableSupport.compatibleRow",
+          "TableSupport.extend",
+          "TableSupport.complete",
+          "TableSupport.valuesComplete",
+          "TableSupport.Alternative.size",
+          "TableSupport.Alternative.keyLaw",
+          "TableSupport.Alternative.containsValues",
+          "TableSupport.Alternative.containsRows",
+          "TableSupport.Alternative.separates",
+          "TableSupport.Alternative.minimumCost",
+          "TableSupport.Alternative.binaryCost",
+          "TableSupport.Alternative.divisionCost",
+          "TableSupport.tagFinite",
+          "TableSupport.tagBinary",
+          "TableSupport.Programs.decision",
+          "TableSupport.Programs.plainCount",
+          "TableSupport.Programs.doubleCount",
+          "TableSupport.intoBinary",
+          "TableSupport.intoFinite",
+          "TableSupport.both",
+          "TableSupport.afterCNF",
+          "TableSupport.sat",
+          "TableSupport.threeSat",
+          "TableSupport.graph",
+          "TableSupport.lists",
+          "TableSupport.pins",
+          "TableSupport.fromFinite",
+          "TableSupport.fromBinary",
+          "TableSupport.binaryLayout",
+          "TableSupport.finiteLayout"
+        ],
+        "primitive_consumers": [],
+        "registered_suffix_consumers": [
+          "GM06-graph-homomorphism",
+          "GM06-subgraph-isomorphism",
+          "GM06-induced-subgraph-isomorphism",
+          "GM04-precoloring-extension-3",
+          "GM04-list-3-coloring",
+          "C06-sat",
+          "C06-3sat",
+          "C10-sat-binary-csp",
+          "C10-3sat-binary-csp",
+          "C10-directed-hamiltonian-cycle-finite-csp",
+          "C10-directed-hamiltonian-cycle-binary-csp",
+          "C10-undirected-hamiltonian-cycle-finite-csp",
+          "C10-undirected-hamiltonian-cycle-binary-csp",
+          "C10-tsp-finite-csp",
+          "C10-tsp-binary-csp",
+          "C10-binary-ilp-finite-csp",
+          "C10-binary-ilp-binary-csp",
+          "C10-vertex-cover-finite-csp",
+          "C10-vertex-cover-binary-csp",
+          "C10-independent-set-finite-csp",
+          "C10-independent-set-binary-csp",
+          "C10-clique-finite-csp",
+          "C10-clique-binary-csp",
+          "C10-exact-cover-finite-csp",
+          "C10-exact-cover-binary-csp",
+          "C10-set-cover-finite-csp",
+          "C10-set-cover-binary-csp",
+          "C10-hitting-set-finite-csp",
+          "C10-hitting-set-binary-csp",
+          "C10-graph-coloring-finite-csp",
+          "C10-graph-coloring-binary-csp",
+          "C10-3-coloring-finite-csp",
+          "C10-3-coloring-binary-csp",
+          "C10-subset-sum-finite-csp",
+          "C10-subset-sum-binary-csp",
+          "C10-knapsack-finite-csp",
+          "C10-knapsack-binary-csp",
+          "C10-partition-finite-csp",
+          "C10-partition-binary-csp",
+          "C10-max-cut-finite-csp",
+          "C10-max-cut-binary-csp",
+          "C10-maxsat-finite-csp",
+          "C10-maxsat-binary-csp",
+          "C10-weighted-partial-maxsat-finite-csp",
+          "C10-weighted-partial-maxsat-binary-csp",
+          "C10-directed-hamiltonian-path-finite-csp",
+          "C10-directed-hamiltonian-path-binary-csp",
+          "C10-undirected-hamiltonian-path-finite-csp",
+          "C10-undirected-hamiltonian-path-binary-csp",
+          "C10-st-directed-hamiltonian-path-finite-csp",
+          "C10-st-directed-hamiltonian-path-binary-csp",
+          "C10-steiner-tree-finite-csp",
+          "C10-steiner-tree-binary-csp",
+          "C10-dominating-set-finite-csp",
+          "C10-dominating-set-binary-csp",
+          "C10-set-packing-finite-csp",
+          "C10-set-packing-binary-csp",
+          "C10-x3c-finite-csp",
+          "C10-x3c-binary-csp",
+          "C10-3-dimensional-matching-finite-csp",
+          "C10-3-dimensional-matching-binary-csp",
+          "C10-perfect-3-dimensional-matching-finite-csp",
+          "C10-perfect-3-dimensional-matching-binary-csp",
+          "C10-positive-1-in-3sat-finite-csp",
+          "C10-positive-1-in-3sat-binary-csp",
+          "C10-1-in-3sat-finite-csp",
+          "C10-1-in-3sat-binary-csp",
+          "C10-nae-3sat-finite-csp",
+          "C10-nae-3sat-binary-csp",
+          "C10-positive-nae-3sat-finite-csp",
+          "C10-positive-nae-3sat-binary-csp",
+          "C10-circuit-sat-finite-csp",
+          "C10-circuit-sat-binary-csp",
+          "C10-pseudo-boolean-sat-finite-csp",
+          "C10-pseudo-boolean-sat-binary-csp",
+          "C10-qubo-threshold-finite-csp",
+          "C10-qubo-threshold-binary-csp",
+          "C10-list-3-coloring-finite-csp",
+          "C10-precoloring-extension-3-finite-csp",
+          "C10-graph-homomorphism-finite-csp",
+          "C10-subgraph-isomorphism-finite-csp",
+          "C10-induced-subgraph-isomorphism-finite-csp",
+          "C10-feedback-vertex-set-finite-csp",
+          "C10-feedback-vertex-set-binary-csp",
+          "C10-directed-feedback-vertex-set-finite-csp",
+          "C10-directed-feedback-vertex-set-binary-csp",
+          "C10-directed-feedback-arc-set-finite-csp",
+          "C10-directed-feedback-arc-set-binary-csp",
+          "C10-odd-cycle-transversal-finite-csp",
+          "C10-odd-cycle-transversal-binary-csp",
+          "C10-vertex-clique-partition-finite-csp",
+          "C10-vertex-clique-partition-binary-csp",
+          "C10-longest-path-finite-csp",
+          "C10-longest-path-binary-csp",
+          "C10-longest-cycle-finite-csp",
+          "C10-longest-cycle-binary-csp",
+          "C07",
+          "C08"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "1-in-3sat",
+            "target": "binary-csp"
+          },
+          {
+            "source": "1-in-3sat",
+            "target": "finite-csp"
+          },
+          {
+            "source": "3-coloring",
+            "target": "binary-csp"
+          },
+          {
+            "source": "3-coloring",
+            "target": "finite-csp"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "binary-csp"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "finite-csp"
+          },
+          {
+            "source": "3sat",
+            "target": "binary-csp"
+          },
+          {
+            "source": "3sat",
+            "target": "finite-csp"
+          },
+          {
+            "source": "binary-csp",
+            "target": "binary-csp"
+          },
+          {
+            "source": "binary-csp",
+            "target": "finite-csp"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "binary-csp"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "finite-csp"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "binary-csp"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "finite-csp"
+          },
+          {
+            "source": "clique",
+            "target": "binary-csp"
+          },
+          {
+            "source": "clique",
+            "target": "finite-csp"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "binary-csp"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "finite-csp"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "binary-csp"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "finite-csp"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "binary-csp"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "finite-csp"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "binary-csp"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "finite-csp"
+          },
+          {
+            "source": "dominating-set",
+            "target": "binary-csp"
+          },
+          {
+            "source": "dominating-set",
+            "target": "finite-csp"
+          },
+          {
+            "source": "exact-cover",
+            "target": "binary-csp"
+          },
+          {
+            "source": "exact-cover",
+            "target": "finite-csp"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "binary-csp"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "finite-csp"
+          },
+          {
+            "source": "finite-csp",
+            "target": "binary-csp"
+          },
+          {
+            "source": "finite-csp",
+            "target": "finite-csp"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "binary-csp"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "finite-csp"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "binary-csp"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "finite-csp"
+          },
+          {
+            "source": "hitting-set",
+            "target": "binary-csp"
+          },
+          {
+            "source": "hitting-set",
+            "target": "finite-csp"
+          },
+          {
+            "source": "independent-set",
+            "target": "binary-csp"
+          },
+          {
+            "source": "independent-set",
+            "target": "finite-csp"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "binary-csp"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "finite-csp"
+          },
+          {
+            "source": "knapsack",
+            "target": "binary-csp"
+          },
+          {
+            "source": "knapsack",
+            "target": "finite-csp"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "binary-csp"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "finite-csp"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "binary-csp"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "finite-csp"
+          },
+          {
+            "source": "longest-path",
+            "target": "binary-csp"
+          },
+          {
+            "source": "longest-path",
+            "target": "finite-csp"
+          },
+          {
+            "source": "max-cut",
+            "target": "binary-csp"
+          },
+          {
+            "source": "max-cut",
+            "target": "finite-csp"
+          },
+          {
+            "source": "maxsat",
+            "target": "binary-csp"
+          },
+          {
+            "source": "maxsat",
+            "target": "finite-csp"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "binary-csp"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "finite-csp"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "binary-csp"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "finite-csp"
+          },
+          {
+            "source": "partition",
+            "target": "binary-csp"
+          },
+          {
+            "source": "partition",
+            "target": "finite-csp"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "binary-csp"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "finite-csp"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "binary-csp"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "finite-csp"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "binary-csp"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "finite-csp"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "binary-csp"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "finite-csp"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "binary-csp"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "finite-csp"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "binary-csp"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "finite-csp"
+          },
+          {
+            "source": "sat",
+            "target": "binary-csp"
+          },
+          {
+            "source": "sat",
+            "target": "finite-csp"
+          },
+          {
+            "source": "set-cover",
+            "target": "binary-csp"
+          },
+          {
+            "source": "set-cover",
+            "target": "finite-csp"
+          },
+          {
+            "source": "set-packing",
+            "target": "binary-csp"
+          },
+          {
+            "source": "set-packing",
+            "target": "finite-csp"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "binary-csp"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "finite-csp"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "binary-csp"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "finite-csp"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "binary-csp"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "finite-csp"
+          },
+          {
+            "source": "subset-sum",
+            "target": "binary-csp"
+          },
+          {
+            "source": "subset-sum",
+            "target": "finite-csp"
+          },
+          {
+            "source": "tsp",
+            "target": "binary-csp"
+          },
+          {
+            "source": "tsp",
+            "target": "finite-csp"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "binary-csp"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "finite-csp"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "binary-csp"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "finite-csp"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "binary-csp"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "finite-csp"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "binary-csp"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "finite-csp"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "binary-csp"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "finite-csp"
+          },
+          {
+            "source": "x3c",
+            "target": "binary-csp"
+          },
+          {
+            "source": "x3c",
+            "target": "finite-csp"
+          }
+        ],
+        "applicable_contracts": [
+          "decision",
+          "exact",
+          "strict_division"
+        ],
+        "strict_factor": 2,
+        "scope": "Fix the incoming table conversion. Keep each declared coordinate, all live values and all semijoin-supported tuples. Each constraint gets its own positive tests on subscopes, rejecting every original miss on the reduced domains. For higher arities allow constants, unary and complete scopes, or arbitrary subsets when one miss has support on every proper projection. Satisfiable binary forests need only global assignment equivalence on the original edge scopes and subsets. Minimize six counts. Strict division allows any disjoint tag with at least two solutions.",
+        "full_primitive_optimality": false,
+        "full_route_optimality": false,
+        "identity_inputs": [
+          "binary-csp",
+          "finite-csp"
+        ]
       }
     ],
     "reusable_modules": [
@@ -32984,7 +33594,7 @@
   "ordered_cells": 2500,
   "globally_proven_cells": 0,
   "witness_width_optimality_cells": 56,
-  "scoped_route_optimality_cells": 1858,
+  "scoped_route_optimality_cells": 1872,
   "interpretation": "Unproved is not a claim of suboptimality or existence under each raw count contract. Normalized variants remain separately named.",
   "cells": [
     {
@@ -33494,7 +34104,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -33507,7 +34118,8 @@
         "C10-sat-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -34181,7 +34793,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -34194,7 +34807,8 @@
         "C10-3sat-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -34739,7 +35353,8 @@
         "C10-directed-hamiltonian-cycle-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -34752,7 +35367,8 @@
         "C10-directed-hamiltonian-cycle-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -35332,7 +35948,8 @@
         "C10-undirected-hamiltonian-cycle-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -35345,7 +35962,8 @@
         "C10-undirected-hamiltonian-cycle-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -35943,7 +36561,8 @@
         "C10-tsp-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -35956,7 +36575,8 @@
         "C10-tsp-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -36568,7 +37188,8 @@
         "C10-binary-ilp-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -36581,7 +37202,8 @@
         "C10-binary-ilp-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -37280,7 +37902,8 @@
         "C10-vertex-cover-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -37293,7 +37916,8 @@
         "C10-vertex-cover-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -38003,7 +38627,8 @@
         "C10-independent-set-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -38016,7 +38641,8 @@
         "C10-independent-set-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -38734,7 +39360,8 @@
         "C10-clique-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -38747,7 +39374,8 @@
         "C10-clique-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -39362,7 +39990,8 @@
         "C10-exact-cover-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -39375,7 +40004,8 @@
         "C10-exact-cover-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -40022,7 +40652,8 @@
         "C10-set-cover-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -40035,7 +40666,8 @@
         "C10-set-cover-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -40682,7 +41314,8 @@
         "C10-hitting-set-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -40695,7 +41328,8 @@
         "C10-hitting-set-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -41284,7 +41918,8 @@
         "C10-graph-coloring-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -41297,7 +41932,8 @@
         "C10-graph-coloring-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -41880,7 +42516,8 @@
         "C10-3-coloring-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -41893,7 +42530,8 @@
         "C10-3-coloring-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -42544,7 +43182,8 @@
         "C10-subset-sum-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -42557,7 +43196,8 @@
         "C10-subset-sum-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -43197,7 +43837,8 @@
         "C10-knapsack-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -43210,7 +43851,8 @@
         "C10-knapsack-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -43796,7 +44438,8 @@
         "C10-partition-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -43809,7 +44452,8 @@
         "C10-partition-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -44449,7 +45093,8 @@
         "odd-clique-division-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -44465,7 +45110,8 @@
         "odd-clique-division-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -45072,7 +45718,8 @@
         "C10-maxsat-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -45085,7 +45732,8 @@
         "C10-maxsat-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -45674,7 +46322,8 @@
         "C10-weighted-partial-maxsat-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -45687,7 +46336,8 @@
         "C10-weighted-partial-maxsat-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -46264,7 +46914,8 @@
         "C10-directed-hamiltonian-path-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -46277,7 +46928,8 @@
         "C10-directed-hamiltonian-path-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -46872,7 +47524,8 @@
         "C10-undirected-hamiltonian-path-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -46885,7 +47538,8 @@
         "C10-undirected-hamiltonian-path-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -47447,7 +48101,8 @@
         "C10-st-directed-hamiltonian-path-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -47460,7 +48115,8 @@
         "C10-st-directed-hamiltonian-path-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -48046,7 +48702,8 @@
         "C10-steiner-tree-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -48059,7 +48716,8 @@
         "C10-steiner-tree-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -48645,7 +49303,8 @@
         "C10-dominating-set-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -48658,7 +49317,8 @@
         "C10-dominating-set-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -49367,7 +50027,8 @@
         "C10-set-packing-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -49380,7 +50041,8 @@
         "C10-set-packing-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -49969,7 +50631,8 @@
         "C10-x3c-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -49982,7 +50645,8 @@
         "C10-x3c-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -50577,7 +51241,8 @@
         "C10-3-dimensional-matching-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -50590,7 +51255,8 @@
         "C10-3-dimensional-matching-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -51152,7 +51818,8 @@
         "C10-perfect-3-dimensional-matching-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -51165,7 +51832,8 @@
         "C10-perfect-3-dimensional-matching-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -51745,7 +52413,8 @@
         "C10-positive-1-in-3sat-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -51758,7 +52427,8 @@
         "C10-positive-1-in-3sat-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -52341,7 +53011,8 @@
         "C10-1-in-3sat-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -52354,7 +53025,8 @@
         "C10-1-in-3sat-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -52943,7 +53615,8 @@
         "C10-nae-3sat-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -52956,7 +53629,8 @@
         "C10-nae-3sat-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -53545,7 +54219,8 @@
         "C10-positive-nae-3sat-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -53558,7 +54233,8 @@
         "C10-positive-nae-3sat-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -54150,7 +54826,8 @@
         "C10-circuit-sat-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -54163,7 +54840,8 @@
         "C10-circuit-sat-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -54781,7 +55459,8 @@
         "C10-pseudo-boolean-sat-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -54794,7 +55473,8 @@
         "C10-pseudo-boolean-sat-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -55389,7 +56069,8 @@
         "C10-qubo-threshold-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -55402,7 +56083,8 @@
         "C10-qubo-threshold-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -55992,14 +56674,20 @@
       "target": "finite-csp",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "semijoin-table-support"
+      ]
     },
     {
       "source": "finite-csp",
       "target": "binary-csp",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "semijoin-table-support"
+      ]
     },
     {
       "source": "finite-csp",
@@ -56579,14 +57267,20 @@
       "target": "finite-csp",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "semijoin-table-support"
+      ]
     },
     {
       "source": "binary-csp",
       "target": "binary-csp",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "semijoin-table-support"
+      ]
     },
     {
       "source": "binary-csp",
@@ -57175,6 +57869,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-finite-csp"
+      ],
+      "lean_scoped_route_components": [
+        "semijoin-table-support"
       ]
     },
     {
@@ -57182,7 +57879,10 @@
       "target": "binary-csp",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "semijoin-table-support"
+      ]
     },
     {
       "source": "list-3-coloring",
@@ -57768,6 +58468,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-finite-csp"
+      ],
+      "lean_scoped_route_components": [
+        "semijoin-table-support"
       ]
     },
     {
@@ -57775,7 +58478,10 @@
       "target": "binary-csp",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "semijoin-table-support"
+      ]
     },
     {
       "source": "precoloring-extension-3",
@@ -58355,6 +59061,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-finite-csp"
+      ],
+      "lean_scoped_route_components": [
+        "semijoin-table-support"
       ]
     },
     {
@@ -58362,7 +59071,10 @@
       "target": "binary-csp",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "semijoin-table-support"
+      ]
     },
     {
       "source": "graph-homomorphism",
@@ -58948,6 +59660,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-finite-csp"
+      ],
+      "lean_scoped_route_components": [
+        "semijoin-table-support"
       ]
     },
     {
@@ -58955,7 +59670,10 @@
       "target": "binary-csp",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "semijoin-table-support"
+      ]
     },
     {
       "source": "subgraph-isomorphism",
@@ -59541,6 +60259,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-finite-csp"
+      ],
+      "lean_scoped_route_components": [
+        "semijoin-table-support"
       ]
     },
     {
@@ -59548,7 +60269,10 @@
       "target": "binary-csp",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "semijoin-table-support"
+      ]
     },
     {
       "source": "induced-subgraph-isomorphism",
@@ -60142,7 +60866,8 @@
         "C10-feedback-vertex-set-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -60155,7 +60880,8 @@
         "C10-feedback-vertex-set-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -60750,7 +61476,8 @@
         "C10-directed-feedback-vertex-set-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -60763,7 +61490,8 @@
         "C10-directed-feedback-vertex-set-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -61358,7 +62086,8 @@
         "C10-directed-feedback-arc-set-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -61371,7 +62100,8 @@
         "C10-directed-feedback-arc-set-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -61966,7 +62696,8 @@
         "C10-odd-cycle-transversal-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -61979,7 +62710,8 @@
         "C10-odd-cycle-transversal-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -62577,7 +63309,8 @@
         "C10-vertex-clique-partition-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -62590,7 +63323,8 @@
         "C10-vertex-clique-partition-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -63206,7 +63940,8 @@
         "C10-longest-path-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -63219,7 +63954,8 @@
         "C10-longest-path-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -63832,7 +64568,8 @@
         "C10-longest-cycle-finite-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
@@ -63845,7 +64582,8 @@
         "C10-longest-cycle-binary-csp"
       ],
       "lean_scoped_route_components": [
-        "signed-clause-tables"
+        "signed-clause-tables",
+        "semijoin-table-support"
       ]
     },
     {
