@@ -43,6 +43,9 @@ def wiring(reduction):
     if reduction.target_id.removeprefix('normalized-') in ('3-coloring', 'graph-coloring'):
         return _palette(p, q.graph)
     layout = reduction.metadata or {}
+    if layout.get('strategy') in ('rings', 'constant'):
+        return dict(kind=layout['strategy'], sizes=layout.get('sizes'), variables=layout.get('variables'))
+    q = getattr(q, 'graph', q)
     if isinstance(q, Graph) and 'rows' in layout:
         stride = 3 if layout.get('undirected_triples') else 1
         rows = {i: [stride * v + offset for v in row for offset in range(stride)]
@@ -52,7 +55,8 @@ def wiring(reduction):
         if rows:
             # Describe the entire traversal in logical coordinates, including
             # auxiliary rows. A forced in/middle/out triple has one logical ID.
-            return dict(kind='rows', rows=rows, stride=stride, inputs=p.nvars,
+            strategy = layout.get('strategy', 'pinned' if reduction.counting == 'bijective' else 'optional')
+            return dict(kind='rows', strategy=strategy, rows=rows, stride=stride, inputs=p.nvars,
                         spans=[(i, row[0], row[-1]) for i, row in layout['rows'].items()],
                         clauses=layout['clause_vertices'])
     return None
@@ -65,5 +69,7 @@ def record_wiring(ports, index, key, links):
         rows = {x: [3*v + j for v in row for j in range(3)]
                 for x, row in previous['rows'].items()}
         links = dict(previous, stride=3, rows=rows)
+    if key in ('K25-dhc-dhp', 'K25-dhc-st') and previous and previous['kind'] == 'rows':
+        links = previous
     if links:
         ports[index] = links

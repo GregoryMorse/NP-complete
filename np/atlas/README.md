@@ -9,12 +9,35 @@ Open [`docs/atlas/index.html`](../../docs/atlas/index.html) in a recent browser.
 - **3SAT → 3-Coloring** opens on `(x₁ ∨ ¬x₂)`. Hover over x₂ to find both literal vertices. Step through its three satisfying assignments and the six permutations of the palette. The same 10-vertex, 18-edge graph has 18 labeled solutions and 3 solutions with normalized colors.
 - **SAT → 3SAT** opens on a four-literal clause with 15 satisfying assignments. The exact construction has 15 target assignments. Select **Decision only** to see a smaller encoding with 24. Click **Extension** on a witness with two possible helper values. The construction panel lists all multiplicities.
 - **3SAT → Feedback Vertex Set** has a useful boundary example with one free Boolean variable. The two source assignments yield three deletion witnesses under the decision construction. Try its exact counterpart on the same input.
+- **3SAT → Directed Hamiltonian Cycle** opens on a four-vertex graph. The three possible starts after vertex 0 represent 00, 10 and 11. Change witnesses to see the selected start and arcs. Choose **Compact terminals** or **Pinned gates · H03** to compare uniform exact encodings on the same formula.
+- **3SAT → Directed Hamiltonian Path** offers nine examples, from a single unit clause to all eight signed ternary clauses. The construction menu includes a general terminal encoding and the original split-root route.
+- **SAT → Undirected Hamiltonian Cycle** starts with a 12-vertex graph for the two-literal example. Select **Direct · H06** for the original tour overview. The eight rows show how a 225-vertex tour encodes two inputs and six auxiliaries. Switch to **Graph** for the vertices and edges. Try the two reference constructions on the same input. Each construction remembers its own example and witness when you return.
 
-- **SAT → Undirected Hamiltonian Cycle** opens on a tour overview. The eight rows show how a 225-vertex tour encodes two inputs and six auxiliaries. Switch to **Graph** for the vertices and edges. Try the two reference constructions on the same input. Each construction remembers its own example and witness when you return.
-
-Select a source, a target and a counting guarantee. Reverse direction with the swap button. A construction is offered once under its strongest registered guarantee. Distinct implementations with the same guarantee appear in a construction menu. The step buttons open intermediate instances, the registered size formulas and, where available, local wiring. Some routes use several direct reductions. A scoped optimality result for a component makes no claim about the full route.
+Select a source, a target and a counting guarantee. Reverse direction with the swap button. A construction is offered once under its strongest guarantee. Distinct implementations with the same guarantee appear in a construction menu. The step buttons open intermediate instances, the registered size formulas and, where available, local wiring. Some routes use several direct reductions. A scoped optimality result for a component makes no claim about the full route.
 
 **Copy link** saves the construction, example, witness, extension or palette choice and selected step in the URL fragment. A local link includes a machine-specific file path. Share the fragment with another copy of the same version, or use the full link when hosted.
+
+## Why the tour sizes differ
+
+Here 3SAT means width **at most** three. The two-literal example is `x₁ ∨ ¬x₂`. The three-literal example uses three distinct variables. Each number below is **vertices / arcs** for the exact directed target.
+
+| Source and target | Small components | Compact terminals | Pinned gates, then split for paths |
+|---|---:|---:|---:|
+| Two literals → cycle | 4 / 9 | 20 / 40 | 75 / 154 |
+| Two literals → path | 3 / 3 | 20 / 39 | 76 / 154 |
+| Unit clause → path | 1 / 0 | 14 / 27 | 31 / 61 |
+
+**Small components** uses the [bounded local tables and directed rings](../research/hamiltonian_ports/components.py). Connect variables that occur together in a clause. For each independent component of at most three variables, enumerate at most eight local assignments in variable order, including choices for unused variables. If any component is larger, the entire formula uses compact terminals. The construction never enumerates the Cartesian product. This specialization can effectively solve a tiny instance during conversion.
+
+A block with `qᵢ` satisfying assignments has a directed ring of that many vertices, with no loop for a singleton. Connect every vertex in each block to every vertex in the next. Arcs between blocks only point forward, so a Hamiltonian path must finish each block before moving on. Its entry determines the traversal and hence the local assignment. Conversely every tuple of local choices gives one path. For cycles add vertex 0 with arcs to all first-block vertices and from all last-block vertices. Removing 0 recovers the path. Rooting at 0 quotients rotations and retains reversal.
+
+For positive block sizes, paths use `Σqᵢ` vertices and `Σ(qᵢ for qᵢ > 1) + Σ(qᵢ qᵢ₊₁)` arcs. Cycles add one vertex and `q_first + q_last` arcs. With no variables and no clauses there is a singleton block for the empty assignment. A contradiction detected by an empty clause or an empty table emits zero vertices for cycles and two isolated vertices for paths. The repository counts one empty path.
+
+**Compact terminals** uses the [signed exact-one compiler](../research/exact_one_reverse/compact.py). For a binary disjunction the triple `ExactlyOne(¬a, ¬b, t)` forces `t = a ∧ b` on satisfying inputs. A unit uses `ExactlyOne(a, ¬a, ¬a)`. With `g = Σ max(0, width − 2)` internal OR gates and `t` clauses of width at least two, the graph has `r = n + 4g + t` variable rows and `T = m + 3g` triples. For paths, deleting the sole return arc forces both endpoints.
+
+**Pinned gates** uses `g = Σ(width − 1)` gates and `p = 1` when there are clauses, otherwise zero. It has `r = n + 4g + 2p` rows and `T = m + 3g + p` triples. For the two-literal example two inputs, four helper bits and two fixed bits give eight rows. Three gate constraints, one pin constraint and one output constraint give five triples. Both row encodings use `3r + 10T + 1` vertices and `6r + 21T + 1` arcs for a cycle. The old path route splits the root, adding a vertex and keeping the arc count. These formulas cover positive variable counts and no empty clause. Constant cases use separate graphs.
+
+The **Instance minimum** badge uses [exhaustive Python enumeration](../research/hamiltonian_ports/tiny.py) of loopless simple directed graphs. Exactly three cycles require four vertices and at least nine arcs at that vertex count. Exactly three paths require three vertices and at least three arcs there. This is a lexicographic lower bound for the displayed binary example. It does not establish optimality of the general compiler.
 
 ## Import and convert
 
@@ -32,13 +55,13 @@ Conversion does not require solving the instance. Small inputs use bounded enume
 
 **Proof map** in the header filters the 50 targets for any source by recorded scope, witness-width bounds or missing route evidence. Select a row to open the corresponding pair. The badge beside the example controls jumps to **Optimality & Lean proofs**. This section separates comparisons naming this construction, local step bounds, other results for the same pair and further Lean evidence.
 
-The [audit manifest](../optimality_atlas.json) records 2,065 of 2,500 raw pairs with scoped comparisons, including 56 with witness-width results. The remaining 435 pairs have no recorded route scope. They can still have local results. No global optimum is recorded. A registered construction can serve as a baseline for a better gadget. The counting contract alone says nothing about size optimality.
+The [audit manifest](../optimality_atlas.json) records 2,065 of 2,500 raw pairs with scoped comparisons, including 56 with witness-width results. The atlas adds the [Lean identity theorem](../research/atlas/IdentityCost.lean) for all 50 diagonal pairs. Five overlap the audit, giving 2,110 distinct pairs with scoped evidence and 390 without. Identity retains every counted position with no additions. Competitors must retain distinct output positions for each original position of each kind. For 3SAT these are variables, clauses and literal occurrences. Simplification that removes positions is outside that class. No global optimum is recorded. A registered construction can serve as a baseline for a better gadget. The counting contract alone says nothing about size optimality.
 
 Try SAT → 3SAT on the four-literal example. The exact and decision constructions attain different triples of lower bounds. The build compares their sizes and truth tables with the four-port projection model before displaying the scoped optimum. Follow the links to [the exact lower bound](../formal/NPFormal/OR4Occurrence.lean#L97) and [the decision lower bound](../formal/NPFormal/OR4CoreBounds.lean#L48).
 
 ## Scope and evidence
 
-This is a gallery generated by the Python registry for the selected 50 relations. This snapshot has 2,827 choices across 2,500 ordered pairs, including identities. It displays 8,026 built-in examples. The [900-record inventory](../inventory.csv) remains separate. Only sources and targets with implemented conversions appear in the menus. The build always includes a positive and a negative example for every choice. Additional examples are limited by intermediate and output size. The largest TSP example has 5,190 cities. Large previews are labeled, and their full JSON is decompressed on export.
+The gallery combines the Python registry with [14 additional atlas routes](constructions.py) for the selected 50 relations. The `AT-` IDs are local to the gallery and importer. They do not inherit proofs from the registry. This snapshot has 2,841 choices across 2,500 ordered pairs, including identities. It displays 8,288 built-in examples. The [900-record inventory](../inventory.csv) remains separate. Only sources and targets with implemented conversions appear in the menus. The build always includes a positive and a negative example for every choice. Additional examples are limited by intermediate and output size. The largest TSP example has 5,190 cities. Large previews are labeled, and their full JSON is decompressed on export.
 
 - **Exact** means a bijection. This implies decision preservation and counting with divisor 1.
 - **Scaled** means a known uniform multiplicity for the instance. Divide the target count by the displayed factor. Across a chain these factors multiply. The factor may change with the input.
@@ -65,7 +88,7 @@ Each panel offers **Export** for copying or downloading the displayed instance. 
 
 `np.atlas.trace/v1` has a construction ID, source and target relation IDs, counting contract, overall factor, example name, ordered step IDs and `stages`. The first stage contains the source. Each subsequent stage contains the output of one step, its parameters, selected witness, count and incoming factor. Counts and factors are decimal strings. A null factor on a reduction step means no certified divisor. A null witness means no selected solution. The empty list can be a valid witness.
 
-Optional `wiring` describes a shared SAT variable prefix, a palette with signed literal vertices and OR blocks, or Hamiltonian variable rows. It uses one-based SAT variable IDs and zero-based vertices. Decision examples include the alternative extensions of the selected source witness. The common representation works even where no local port description exists.
+Optional `wiring` describes a shared SAT variable prefix, a palette with signed literal vertices and OR blocks, Hamiltonian variable rows or ring block sizes and variable lists. It uses one-based SAT variable IDs and zero-based vertices. Decision examples include the alternative extensions of the selected source witness. The common representation works even where no local port description exists.
 
 Read a downloaded trace in Python from the repository root. This example checks the displayed witness in each stage.
 
@@ -89,12 +112,12 @@ Run from the repository root with the project's Python environment. The build se
 
 ```shell
 python -m np.atlas.build
-python -m unittest -v np.tests.test_reduction_atlas
+python -m unittest -v np.tests.test_reduction_atlas np.tests.test_sat_tours
 ```
 
 Edit the templates and scripts in `np/atlas`. The file under `docs/atlas` is generated. During UI work `--cache np/tmp/atlas.json` saves a snapshot and `--from-cache np/tmp/atlas.json` reuses it. Rebuild from the registry after changing constructors, fixtures, formulas or the data schema.
 
-[The browser test](test_browser.js) is a standalone async expression for a freshly opened atlas page. It checks every construction choice, exercises all stored models and export menus, and tests navigation, witness switching, division, normalized counting and decision extensions. The test intercepts the download function in memory and restores the starting selection. [The online import test](test_import.js) loads the runtime and compares all 318 direct browser conversions against the gallery.
+[The browser test](test_browser.js) is a standalone async expression for a freshly opened atlas page. It checks every construction choice, exercises all stored models and export menus, and tests navigation, witness switching, division, normalized counting and decision extensions. The test intercepts the download function in memory and restores the starting selection. [The online import test](test_import.js) loads the runtime and compares all 326 direct browser conversions against the gallery.
 
 ## Sharing on GitHub
 

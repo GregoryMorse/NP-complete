@@ -30,10 +30,11 @@ function showProofs(){
   const bounds=[...local.keys()].filter(k=>db.proofs.records[k].localBound);
   const rest=[...local.keys()].filter(k=>!db.proofs.records[k].localBound);
   const optimum=current.attained?.example===$('example').value?current.attained:null;
-  const status=optimum?'OR4 scoped optimum':current.compared.length?'Scoped comparison':bounds.length?'Local bound':other.length?'Pair research':'No size proof listed';
+  const tiny=current.tiny?.example===$('example').value?current.tiny:null;
+  const status=tiny?'Instance minimum':current.identity?'Identity optimum':optimum?'OR4 scoped optimum':current.compared.length?'Scoped comparison':bounds.length?'Local bound':other.length?'Pair research':'No size proof listed';
   const badge=$('proofBadge');
   badge.textContent=status;
-  badge.classList.toggle('supported',!!(current.compared.length||bounds.length));
+  badge.classList.toggle('supported',!!(tiny||current.identity||optimum||current.compared.length||bounds.length));
   const group=(label,ids,lead,open=false)=>ids.length?
     `<details class="proofGroup" ${open?'open':''}><summary>${label} (${ids.length})</summary>
       <p class="note">${lead}</p>${ids.map(id=>componentHTML(id,local.get(id))).join('')}</details>`:'';
@@ -44,7 +45,19 @@ function showProofs(){
     bounds.length?'Some steps have local bounds. The complete construction remains open.':
     'No scoped size result is attached to this construction. An open question does not imply a smaller construction exists.';
   $('proofSummary').innerHTML=`<h3>${status}</h3><p>${message}</p>`;
-  if(optimum){
+  if(current.identity){
+    const sat=current.source==='3sat';
+    const [name,file,line]=db.proofs.identity[sat?'three_sat_optimal':'identity_optimal'];
+    const scope=sat?'each variable, clause and literal occurrence':'each counted position of each kind';
+    $('proofSummary').innerHTML=`<h3>Identity optimum · scoped</h3>
+      <p>The identity preserves every solution and adds nothing. It minimizes each size measure among maps that retain ${scope} in a distinct output position of the same kind. Simplifications that discard positions fall outside this scope.</p>
+      <div class="refs">${proofLink(file+'#L'+line,name)}</div>`;
+  }else if(tiny){
+    const kind=current.target.endsWith('cycle')?'cycles, counting rotations once':'paths';
+    $('proofSummary').innerHTML=`<h3>Minimum for this example · exhaustive check</h3>
+      <p>Exactly three Hamiltonian ${kind} require at least ${tiny.vertices} vertices, and at that vertex count at least ${tiny.arcs} arcs. The check enumerated all ${tiny.checked.toLocaleString('en-US')} labeled simple directed graphs without loops on zero through ${tiny.vertices} vertices. This bound applies only to this witness count and size order.</p>
+      <div class="refs">${proofLink('research/hamiltonian_ports/tiny.py','Python enumeration')}</div>`;
+  }else if(optimum){
     const [n,m,l]=optimum.cost;
     const [name,file,line]=db.proofs.records['or4-projection-helpers'].links.find(([n])=>n.endsWith('.'+optimum.theorem));
     $('proofSummary').innerHTML+=`<div class="refs"><b>${n} variables · ${m} clauses · ${l} literal occurrences</b>${proofLink(file+'#L'+line,name)}</div>`;
@@ -58,7 +71,6 @@ function showProofs(){
 
 function initProofMap(options){
   const info=db.proofs;
-  $('proofTotals').textContent=`${info.scoped.toLocaleString('en-US')} of ${(options.length**2).toLocaleString('en-US')} ordered pairs have scoped results, including ${info.width} with witness-width results. Global optima recorded for ${info.globalCount} pairs.`;
   $('manifest').innerHTML=proofLink('optimality_atlas.json','Full audit JSON')+proofLink('OPTIMALITY.md','Research notes');
   const pairs=new Map();
   for(const route of db.routes){
@@ -66,14 +78,17 @@ function initProofMap(options){
     const id=route.source+'/'+route.target, old=pairs.get(id);
     if(!old||route.compared.length>old.compared.length)pairs.set(id,route);
   }
+  const diagonal=[...pairs.values()].filter(r=>r.identity);
+  const covered=[...pairs.values()].filter(r=>r.scope.length||r.identity).length;
+  $('proofTotals').textContent=`${covered.toLocaleString('en-US')} of ${pairs.size.toLocaleString('en-US')} pairs have scoped results. This combines ${info.scoped.toLocaleString('en-US')} audited pairs (including ${info.width} witness-width results) and ${diagonal.length} identity optima, counting overlaps once. Global optima recorded for ${info.globalCount} pairs.`;
   const list=()=>{
     const source=$('proofSource').value, filter=$('proofFilter').value;
     const rows=[];
     for(const [target,label] of options){
       const route=pairs.get(source+'/'+target), keys=route.scope;
-      const width=keys.some(id=>id.startsWith('witness-width-'));
-      if((filter==='scoped'&&!keys.length)||(filter==='open'&&keys.length)||(filter==='width'&&!width))continue;
-      rows.push(`<button data-route="${esc(route.id)}"><span>${esc(label)}</span><span class="badge ${keys.length?'supported':'neutral'}">${width?'Width bound':keys.length?'Scoped result':'No route result'}</span>${icon('next')}</button>`);
+      const scoped=route.identity||keys.length>0, width=keys.some(id=>id.startsWith('witness-width-'));
+      if((filter==='scoped'&&!scoped)||(filter==='open'&&scoped)||(filter==='identity'&&!route.identity)||(filter==='width'&&!width))continue;
+      rows.push(`<button data-route="${esc(route.id)}"><span>${esc(label)}</span><span class="badge ${scoped?'supported':'neutral'}">${route.identity?'Identity optimum':width?'Width bound':keys.length?'Scoped result':'No route result'}</span>${icon('next')}</button>`);
     }
     $('proofRows').innerHTML=rows.join('')||'<p class="note">No targets match this filter for the selected source.</p>';
     $('proofRows').scrollTop=0;

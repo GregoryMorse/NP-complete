@@ -38,6 +38,15 @@
     await run('p cnf 2 1\n1 -2 0');
     check(trace.path.length===3&&getNode(trace.path.at(-1)).params.n_v===225,'composed graph');
     check(!!$('right').querySelector('.tour'),'imported split traversal');
+    pick('target','directed-hamiltonian-cycle');
+    const small=await run('p cnf 2 1\n1 -2 0');
+    check(small.params.n_v===4&&small.params.m_a===9&&small.count==='3','three local solutions');
+    check(!$('proofSummary').querySelector('a'),'built-in check does not apply to imports');
+    pick('target','directed-hamiltonian-path');
+    const general=await run('p cnf 4 1\n1 -2 3 4 0');
+    check(general.params.n_v===110&&general.params.m_a===225&&general.count==='15','general path fallback');
+    const single=await run('p cnf 1 1\n1 0');
+    check(single.params.n_v===1&&single.params.m_a===0&&single.count==='1','singleton path');
     let tested=0;
     for(const route of db.routes){
       if(route.steps.length!==1)continue;

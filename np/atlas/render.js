@@ -119,6 +119,20 @@ function tourRows({spans,clauses,stride,inputs},word){
   </svg>`;
 }
 
+// Keep starts fixed across witnesses. A single block is a ring with
+// a central root for cycles and no root for paths.
+function ringPositions(n,cycle){
+  if(n<=2)return positions(n,[],null,false);
+  if(cycle&&n===3)return [[270,53],[430,245],[110,245]];
+  const q=n-Number(cycle);
+  const pts=cycle?[[270,165]]:[];
+  for(let i=0;i<q;i++){
+    const angle=2*Math.PI*i/q-Math.PI/2;
+    pts.push([270+192*Math.cos(angle),165+111*Math.sin(angle)]);
+  }
+  return pts;
+}
+
 function network(graph,model,p,word,options={}){
   const {nvertices:total,edges,directed}=graph;
   if(!total)return empty('Empty graph · no vertices');
@@ -134,7 +148,7 @@ function network(graph,model,p,word,options={}){
   const edgeBits=model==='SteinerTree'||p.kind==='directed-feedback-arc-set';
   const subset=!edgeBits&&!color&&!path&&model!=='GraphMapping';
   const tour=path&&word&&word.length&&total===n?word:null;
-  const pos=positions(n,visible,tour,binary);
+  const pos=options.starts?ringPositions(n,model==='Graph'):positions(n,visible,tour,binary);
   const r=n>120?Math.max(.5,270/n):n<=12?18:n<22?13:n<40?9:n<75?6:4;
   const label=binary?['F','T','B','x₁','x₂','¬x₂','z','a','b','c']:[];
   const ports=new Map();
@@ -170,11 +184,18 @@ function network(graph,model,p,word,options={}){
     let fill=word&&color?colors[val%colors.length]:subset&&val?'#008671':'#fff';
     if(model==='MaxCut'&&word)fill=colors[Number(val)];
     if(tour?.includes(i)||options.image?.includes(i))fill='#008671';
+    if(options.starts&&i===tour?.[Number(model==='Graph')])fill='#5047cd';
     const pin=p.fixed?.find(([v])=>v===i);
     const fixed=pin||(p.terminals||[]).includes(i)||[p.start,p.end].includes(i);
     if(!word&&pin)fill=colors[pin[1]%colors.length];
     const printed=label[i]??(palette&&i<3?['F','T','B'][i]:i);
     const hint=`Vertex ${i}${label[i]?' · '+label[i]:''}${word&&color?' · color '+val:''}${p.lists?' · allowed '+p.lists[i].join(', '):''}${pin?' · fixed '+pin[1]:''}${options.ports?.kind==='rows'&&ports.has(i)?' · '+scaleVariable(ports.get(i)):''}`;
+    const bits=options.starts?.get(i);
+    if(bits){
+      const offsetX=Math.abs(x-270)<45?0:42*Math.sign(x-270);
+      const offsetY=offsetX?0:(y<165?-32:32);
+      dots+=`<text x="${x+offsetX}" y="${y+offsetY+4}" text-anchor="middle" fill="${fill}" font-family="monospace" font-size="15" font-weight="600">${esc(bits)}</text>`;
+    }
     const port=ports.get(i);
     dots+=`<g data-node="${i}" ${port?'data-lit="'+port+'"':''} tabindex="${n<25?0:-1}" transform="translate(${x},${y})"><title>${esc(hint)}</title>${fixed?`<circle r="${r+4}" fill="none" stroke="#181852" stroke-width="2"/>`:''}<circle r="${r}" fill="${fill}" stroke="${fill==='#fff'?'#5659a2':'#fff'}" stroke-width="${r<3?.45:2.4}"/>${r>=8?`<text y=".34em" text-anchor="middle" fill="${fill==='#fff'?'#25295b':'#fff'}" font-size="${r>=17?15:r>=13?12:9}" font-weight="650">${printed}</text>`:''}</g>`;
   });
@@ -187,7 +208,7 @@ function network(graph,model,p,word,options={}){
 function facts({model,fields:p},params){
   const g=p.graph?.fields||(model==='Graph'?p:null), list=[];
   if(g){
-    list.push(plural(g.nvertices,'vertex'),plural(params.m_e??g.edges.length,g.directed?'arc':'edge'));
+    list.push(plural(g.nvertices,'vertex'),plural(params.m_a??params.m_e??g.edges.length,g.directed?'arc':'edge'));
     if(p.colors!=null)list.push(plural(p.colors,'color'));
     if(p.threshold!=null)list.push('k = '+p.threshold);
     if(p.budget!=null)list.push('Budget '+p.budget);

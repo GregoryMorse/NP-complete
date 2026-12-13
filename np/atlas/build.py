@@ -7,6 +7,7 @@ import gzip
 import json
 from pathlib import Path
 
+from np.atlas.constructions import EXTRA, alternatives, formula, make_step
 from np.atlas.ports import record_wiring, wiring
 from np.atlas.proofs import evidence
 from np.families.deletions import GraphDeletion, models as deletion_models
@@ -16,7 +17,7 @@ from np.lab import oracle_models
 from np.model import CNF
 from np.optimality.memory import limit_memory, peak_memory
 from np.reductions import count_factor
-from np.registry import build_reduction, catalog, registry
+from np.registry import catalog, registry
 from np.routing import route_registry
 from np.testing.fixtures import cases, decode_instance, encode_instance
 
@@ -32,7 +33,7 @@ def compact(value):
 
 
 def descriptors(data, selected):
-    entries = data['implementations'] + route_registry()['routes']
+    entries = list(alternatives()) + data['implementations'] + route_registry()['routes']
     ids = set()
     for e in entries:
         s, t = e['source'], e['target']
@@ -51,6 +52,7 @@ def descriptors(data, selected):
 def illustrations():
     for key in ('3sat', 'sat'):
         yield key, 'binary', CNF(2, ((1, -2),))
+        yield key, 'ternary', CNF(3, ((1, -2, 3),))
         yield key, 'equivalent', CNF(2, ((1, -2), (-1, 2)))
         yield key, 'unused', CNF(1, ())
         yield key, 'signed', CNF(3, ((1, -2, 3), (-1, 2)))
@@ -115,7 +117,7 @@ class Pool:
             return self.edges[idx, key]
         node = self.nodes[idx]
         instance = decode_instance(json.loads(node['instance']))
-        r = build_reduction(key, instance)
+        r = make_step(key, instance)
         if r.source_id != node['relation']:
             raise AssertionError(f'wrong path before {key}')
         factor = None if r.counting == 'decision_only' else count_factor(r)
@@ -141,9 +143,9 @@ class Pool:
     def trace(self, route, start, required):
         path, factors, ports = [start], [], {}
         for key in route['steps']:
-            # H02 expands a directed graph linearly. Let the reference
-            # chains show the same SAT inputs as the direct H06 construction.
-            if not required and key != 'H02':
+            # Linear splits can display the same SAT inputs as their directed cycle prefix.
+            split = route['source'] in ('sat', '3sat') and key in ('K25-dhc-dhp', 'K25-dhc-st', 'K25-dhc-uhp')
+            if not required and key != 'H02' and not split:
                 node = self.nodes[path[-1]]
                 sizes = json.loads(node['parameters'])
                 if len(node['instance']) > 2000 or max((v for k, v in sizes.items()
@@ -167,8 +169,8 @@ def snapshot():
     problems = {s: dict(question=info[s]['question'], rank=int(info[s]['rank'])) for s in selected}
     routes = list(descriptors(data, selected))
     steps = {}
-    for entry in data['implementations']:
-        spec = formula_spec(entry)
+    for entry in [*EXTRA.values(), *data['implementations']]:
+        spec = formula(entry) if entry['id'] in EXTRA else formula_spec(entry)
         steps[entry['id']] = dict(source=entry['source'], target=entry['target'],
             function=entry['function'], counting=entry['counting'], formula=spec)
     pool = Pool()
@@ -229,7 +231,8 @@ def converter_archive():
     modules = """__init__ model reductions solvers graphs hamiltonian tsp rubin formulas
         routing circuits classic set_cover competitive_sat lab registry oracles classic_sizes
         set_sizes counting_contracts tsp_sizes testing/__init__ testing/fixtures
-        atlas/__init__ atlas/ports atlas/convert""".split()
+        atlas/__init__ atlas/ports atlas/convert atlas/constructions
+        research/hamiltonian_ports/components research/exact_one_reverse/compact""".split()
     files = [NP/'reductions.json', *(NP/(m+'.py') for m in modules)]
     for package in ('encodings', 'families', 'transforms', 'preprocessing'):
         files.extend(sorted((NP/package).glob('*.py')))

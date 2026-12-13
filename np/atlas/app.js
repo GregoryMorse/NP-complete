@@ -1,5 +1,5 @@
 let db, current, available, trace, witness=0, stepIndex=0, permutation=0, extension=0;
-const names={imported:'Imported instance',binary:'Two literals',unused:'One free variable',signed:'Signed clauses',wide:'Four-literal clause',eight:'All eight clauses',fixture:'Worked example',positive:'Yes boundary',negative:'No boundary'};
+const names={imported:'Imported instance',binary:'Two literals',ternary:'Three-literal clause',unused:'One free variable',signed:'Signed clauses',wide:'Four-literal clause',eight:'All eight clauses',fixture:'Worked example',positive:'Yes boundary',negative:'No boundary'};
 const six=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
 const mode=r=>r.target!==strip(r.target)?'normalized':r.counting;
 const modeNames={bijective:'Exact parsimonious',constant_factor:'Scaled parsimonious',normalized:'Exact · normalized target',decision_only:'Decision only'};
@@ -52,10 +52,14 @@ function defaultExample(r){
   const has=k=>Object.hasOwn(r.examples,k);
   if(r.source==='sat'&&r.target==='3sat'&&has('wide'))return 'wide';
   if(/^GD02[DF]-/.test(r.id)&&has('unused'))return 'unused';
-  if(/coloring|hamiltonian-cycle/.test(r.target)&&has('binary'))return 'binary';
+  if(/coloring|hamiltonian-(cycle|path)/.test(r.target)&&has('binary'))return 'binary';
   return ['equivalent','binary','fixture','unused','positive'].find(has);
 }
 function variantLabel(r){
+  if(r.id.startsWith('AT-rings-'))return 'Small components';
+  if(r.id.startsWith('AT-port-'))return 'Compact terminals';
+  if(r.id.startsWith('H03-'))return 'Pinned gates · H03';
+  if(r.steps[0]?.startsWith('H03-')&&r.steps[1]?.startsWith('K25-dhc-'))return 'Pinned gates + root split';
   const names={
     'H06':'Direct · H06', 'H06D':'Decision · H06D',
     'CREF-dhc-uhc':'Via directed cycle', 'CREF-3sat-dhc-uhc':'Via 3SAT and directed cycle'
@@ -129,14 +133,19 @@ function showPanel(el,i){
   const before=palette?getNode(trace.path[i-1]).object.fields:null;
   const opts={palette,small:palette&&JSON.stringify(before.clauses)==='[[1,-2]]',ports:trace.ports[i-1],
     uncounted:n.count===null,none:getNode(trace.path[0]).count==='0',trimmed:!!n.full,params:n.params};
+  if(opts.ports?.kind==='rings'&&opts.ports.sizes.length===1){
+    const cycle=obj.model==='Graph', source=getNode(trace.path[i-1]);
+    opts.starts=new Map(n.witnesses.map((tour,j)=>[tour[Number(cycle)],source.witnesses[j].map(Number).join('')]));
+  }
+  const width=n.relation==='3sat'?'<span>Width ≤ 3</span>':'';
   const action=`<button class="outlined" data-export="${i}" aria-label="Export ${esc(title(n.relation))}">${icon('copy')}Export</button>`;
   const group=n.extensions?.[witness];
   const choose=group?.length>1?'<button id="extension" class="selected" title="Next target solution for this source witness">'+icon('swap')+' Extension '+(extension+1)+'/'+group.length+'</button>':'';
   const permute=palette&&i===trace.path.length-1&&mode(current)==='constant_factor'&&w;
-  const toggle=i===trace.path.length-1&&w&&opts.ports?.spans?.length<=14&&obj.fields.nvertices>20;
+  const toggle=i===trace.path.length-1&&w&&opts.ports?.spans?.length<=14&&(obj.fields.nvertices??obj.fields.graph?.fields.nvertices)>20;
   const rows=toggle&&!graphView;
   const view=toggle?`<button class="outlined switchView" id="viewMode">${rows?'Graph':'Tour rows'}</button>`:'';
-  el.innerHTML=`<div class="topline"><div><h2>${esc(title(n.relation))}</h2><div class="facts">${facts(obj,n.params)}</div></div>${view}${action}</div>
+  el.innerHTML=`<div class="topline"><div><h2>${esc(title(n.relation))}</h2><div class="facts">${facts(obj,n.params)}${width}</div></div>${view}${action}</div>
     <div class="canvas">${rows?tourRows(opts.ports,w):renderModel(obj,w,opts)}</div>
     <div class="witness">${rows?'Tour rows · arrows point right for 1 and left for 0':caption(obj,w,opts)}${choose}${permute?`<button id="permute" title="Cycle through the six color permutations" class="selected" style="margin-left:auto">${icon('swap')} Palette ${permutation+1}/6</button>`:''}</div>`;
   el.querySelectorAll('.plot:not(.tour)').forEach(activateGraph);
@@ -157,6 +166,60 @@ function activateGraph(svg){
   };
   svg.onpointerup=svg.onlostpointercapture=svg.onpointercancel=()=>{drag=null};
 }
+// Derive the explanation from the emitted layout. Keep the actual graph
+// available even when the row overview is easier to read.
+function tourExplanation(a){
+  const layout=trace.ports[0];
+  if(!satSource(current)||!current.target.includes('hamiltonian')||!layout)return '';
+  const directPath=current.steps[0].endsWith('-dhp'), undirected=current.target.startsWith('undirected');
+  const split=current.steps.at(-1)?.startsWith('K25-dhc-');
+  let why='',cost='';
+  if(layout.kind==='rings'){
+    const sizes=layout.sizes, sum=sizes.reduce((a,b)=>a+b,0);
+    const first=getNode(trace.path[1]), tour=first.witnesses[witness];
+    why='We test at most eight assignments per component of up to three variables.';
+    if(!a.object.fields.nvars)why='The empty formula has one empty assignment.'+(directPath?' A single vertex represents it.':' A single vertex and the root form a two-vertex cycle.');
+    else if(sizes.length===1){
+      why+=sum===1?' Its only solution gives a one-vertex path.':
+        ` Each of its ${sum} solutions picks a different start on the directed ring.`;
+      if(!directPath)why+=' Vertex 0 connects to each start and receives the return arc.';
+      if(tour&&sum>1)why+=` The bits next to each start show the assignment. This one starts at ${tour[directPath?0:1]}.`;
+    }else{
+      why+=` Each of the ${sizes.length} blocks has one vertex per local solution. Arcs between consecutive blocks go only forward.${directPath?'':' Vertex 0 closes the cycle.'}`;
+    }
+    cost=`${plural(sum,'local choice')}${directPath?'':' + 1 root'} give${sum===1&&directPath?'s':''} ${plural(first.params.n_v,'vertex')} and ${plural(first.params.m_a,'arc')}.`;
+  }else if(layout.kind==='constant'){
+    why=getNode(trace.path[1]).params.m_a===0&&getNode(trace.path[1]).params.n_v!==1?'A contradictory input uses a graph with no tour.':'The empty assignment is the unique solution.';
+  }else if(layout.kind==='rows'){
+    const r=layout.spans.length,t=layout.clauses.length,n=layout.inputs;
+    const terminal=layout.strategy==='terminal', optional=layout.strategy==='optional';
+    if(!t){
+      why='Free variables still need rows so that every assignment has its own tour.';
+    }else if(optional){
+      why='A true literal can take a detour through its clause. More than one true literal can give the same assignment several tours.';
+    }else{
+      const gates=(r-n-(terminal?a.object.fields.clauses.filter(c=>c.length>=2).length:t?2:0))/4;
+      if(terminal){
+        why=(current.id.startsWith('AT-rings-')?'A component exceeds three variables. ':'')+
+          'The final one or two literals use a single exact-one constraint. Only earlier OR gates need four helper bits each.';
+      }else{
+        why=`The pinned construction uses ${plural(n,'input row')}, two fixed bits${gates?` and ${4*gates} helper bits for ${plural(gates,'OR gate')}`:''}. One constraint fixes the bits, each gate uses three, and each clause uses one.`;
+      }
+    }
+    const l=optional?a.object.fields.clauses.reduce((acc,c)=>acc+c.length,0):3*t;
+    const vertices=3*r+3*l+t+1, arcs=6*r+(optional?8:7)*l+Number(!directPath);
+    const vParts=optional?`3×${r} + 3×${l} + ${t} + 1`:`3×${r} + 10×${t} + 1`;
+    const aParts=optional?`6×${r} + 8×${l} + 1`:`6×${r} + 21×${t}${directPath?'':' + 1'}`;
+    cost=`${plural(r,'row')}, ${plural(t,'constraint')}${optional?', '+plural(l,'literal occurrence'):''}. ${vParts} = ${vertices} vertices. ${aParts} = ${arcs} arcs.`;
+    if(directPath)cost+=' Removing the return arc forces both endpoints.';
+  }else return '';
+  if(layout.kind!=='constant'){
+    if(undirected)cost+=' Each directed vertex becomes a three-vertex chain with two internal edges.';
+    if(split)cost+=' Splitting the root adds one vertex for the path endpoint.';
+  }
+  return `<div class="explain tourCost"><h3>How the graph is built</h3><p>${esc(why)}</p><p>${esc(cost)}</p></div>`;
+}
+
 function showLaw(a,b){
   const factor=scale(trace);
   const exact=current.counting==='bijective',norm=mode(current)==='normalized';
@@ -201,7 +264,7 @@ function showLaw(a,b){
   $('law').innerHTML=`<div class="eq"><div class="stat"><b>${a.count??'—'}</b><span>Source solutions</span></div>
   <div class="factor">${factor===null?'':`× ${factor}`}${icon('arrow')}</div>
   <div class="stat"><b>${b.count??'—'}</b><span>Target solutions</span></div></div>
-  <div class="explain"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`;
+  <div class="explain"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>${tourExplanation(a)}`;
 }
 function sameStructure(a,b){
   const f=a.object.fields,g=b.object.fields;
@@ -227,7 +290,7 @@ function draw(){
   showPanel($('left'),0);showPanel($('right'),last);
   showLaw(a,b);
   showProofs();
-  $('kind').innerHTML=`<span class="badge">${last===0?'Identity':last===1?'Direct':last+' steps'}</span>`;
+  $('kind').innerHTML=`<span class="badge">${current.identity?'Identity':last===1?'Direct':last+' steps'}</span>`;
   $('path').innerHTML=current.steps.length?current.steps.map((key,i)=>{
     const r=db.steps[key];
     return `<button data-step="${i}" class="${i===stepIndex?'selected':''}" aria-pressed="${i===stepIndex}">${i+1}. ${esc(title(r.source))} ${icon('arrow')} ${esc(title(r.target))}</button>`;

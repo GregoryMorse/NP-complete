@@ -86,6 +86,8 @@ th{color:var(--sub);font:600 12px var(--text);background:#f0f2f8}
 .stat span{font-size:12px;color:var(--sub)}
 .factor{display:flex;align-items:center;gap:4px;font:600 15px var(--text);color:var(--blue)}
 .law .explain{flex:1;min-width:215px;padding-left:22px;border-left:1px solid var(--line)}
+.law .tourCost{flex:1.55;min-width:min(100%,290px)}
+.tourCost p+p{margin-top:5px;font-weight:550;color:var(--ink);font-variant-numeric:tabular-nums}
 .explain h3{font-size:15px;margin-bottom:3px}
 .explain p,details,.stageSummary{font-size:13px;color:var(--sub)}
 .steps{margin-top:18px;padding:18px 22px}

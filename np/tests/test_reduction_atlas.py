@@ -64,6 +64,17 @@ class ReductionAtlasTests(unittest.TestCase):
             cell = cells.get((r["source"], r["target"]), {})
             self.assertEqual(r["scope"], cell.get("lean_scoped_route_components", []))
             self.assertFalse(set(r["compared"]) - set(r["scope"]))
+        diagonal = [r for r in self.routes.values() if r['identity']]
+        self.assertEqual(len(diagonal), 50)
+        self.assertEqual({r['source'] for r in diagonal}, set(self.db['problems']))
+        for r in diagonal:
+            self.assertEqual(r['source'], r['target'])
+            for t in r['examples'].values():
+                self.assertEqual(t['path'][0], t['path'][-1])
+        for key in ('identity_optimal', 'three_sat_optimal'):
+            name, file, line = proofs['identity'][key]
+            self.assertEqual(name, 'NPFormal.AtlasIdentity.' + key)
+            self.assertEqual(anchors[name][:2], (file, line))
         self.assertIn("terminal-hamiltonian-ports", self.routes["H06-sat"]["compared"])
         self.assertNotIn("terminal-hamiltonian-ports", self.routes["H06D-sat"]["compared"])
         for key, cost in (("R02P", [5, 4, 10]), ("R02D", [5, 2, 6])):
@@ -71,6 +82,43 @@ class ReductionAtlasTests(unittest.TestCase):
             self.assertEqual(attained["cost"], cost)
             names = [name.split(".")[-1] for name, _, _ in proofs["records"]["or4-projection-helpers"]["links"]]
             self.assertIn(attained["theorem"], names)
+
+    def test_directed_tour_choices_and_sizes(self):
+        for src in ('3sat', 'sat'):
+            for key, name, size in (
+                (f'AT-rings-{src}-dhc', 'binary', (4, 9)),
+                (f'AT-port-{src}-dhc', 'binary', (20, 40)),
+                (f'H03-{src}', 'binary', (75, 154)),
+                (f'AT-rings-{src}-dhp', 'fixture', (1, 0)),
+                (f'AT-port-{src}-dhp', 'fixture', (14, 27)),
+                (f'C10-{src}-directed-hamiltonian-path', 'fixture', (31, 61)),
+            ):
+                route = self.routes[key]
+                self.assertEqual(set(route['examples']), set(self.routes[f'H03-{src}']['examples']))
+                a, *_, b = self.example(key, name)
+                params = json.loads(b['parameters'])
+                self.assertEqual((params['n_v'], params['m_a']), size)
+                self.assertEqual(a['count'], b['count'])
+                self.assertEqual(bool(route['tiny']), key.startswith('AT-rings-'))
+                if key.startswith('AT-'):
+                    self.assertFalse(route['compared'])
+            self.assertEqual(self.routes[f'AT-rings-{src}-dhc']['tiny']['checked'], 4166)
+            self.assertEqual(self.routes[f'AT-rings-{src}-dhp']['tiny']['checked'], 70)
+
+    def test_count_directed_examples_without_using_the_contract(self):
+        from np.graphs import Graph, cycles
+        from np.rubin import paths
+
+        for key in ('AT-rings-3sat-dhc', 'AT-port-3sat-dhc', 'H03-3sat', 'H03D-3sat',
+                    'AT-rings-3sat-dhp', 'AT-port-3sat-dhp', 'C10-3sat-directed-hamiltonian-path'):
+            for name in ('binary', 'fixture'):
+                a, *_, b = self.example(key, name)
+                p = decode_instance(json.loads(b['instance']))
+                tours = set(cycles(p) if isinstance(p, Graph) else paths(p))
+                words = b.get('extensions', [[y] for y in b['witnesses']])
+                self.assertEqual(tours, {tuple(y) for group in words for y in group})
+                self.assertEqual(int(b['count']), len(tours))
+                self.assertEqual(len(tours) - int(a['count']), int(key == 'H03D-3sat' and name == 'binary'))
 
     def test_sat_tour_examples_and_row_directions(self):
         direct = self.routes["H06-sat"]

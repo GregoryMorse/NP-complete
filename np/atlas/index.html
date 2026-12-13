@@ -66,6 +66,7 @@
     <label class="picker">Source<select id="proofSource"></select></label>
     <label class="picker">Route evidence<select id="proofFilter">
       <option value="all">All targets</option><option value="scoped">Scoped result</option>
+      <option value="identity">Identity optimum</option>
       <option value="width">Witness-width bound</option><option value="open">No route result</option>
     </select></label>
   </div>
@@ -90,7 +91,7 @@
 <dialog id="guide">
   <form method="dialog"><button class="close" aria-label="Close guide" data-icon="close"></button></form>
   <h2>Reading the atlas</h2>
-  <p>Pick a source and target. The menu shows the guarantees available for that direction. A single construction appears once under its strongest registered guarantee.</p>
+  <p>Pick a source and target. The menu shows the guarantees available for that direction. A single construction appears once under its strongest guarantee. Here 3SAT allows clauses with at most three literals.</p>
   <p>Changes to the example apply where available. Each construction remembers its own selection when alternatives require a fallback. For SAT cycle gadgets, Tour rows shows the traversal direction of each row and the constraints visited there. Graph switches to the actual emitted edges.</p>
   <h3>What is preserved?</h3>
   <p><b>Exact</b> gives a bijection between witnesses. <b>Scaled</b> gives a known number of target witnesses for each source witness. Divide the target count by that factor. Both preserve the yes/no answer.</p>

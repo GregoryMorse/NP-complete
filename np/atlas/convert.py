@@ -3,6 +3,7 @@
 from io import StringIO
 import json
 
+from np.atlas.constructions import EXTRA, make_step, predict_tour
 from np.atlas.ports import record_wiring, wiring
 from np.model import CNF
 from np.competitive_sat import read_dimacs
@@ -10,12 +11,12 @@ from np.formulas import predict_parameters
 from np.graphs import Graph
 from np.lab import oracle_models, relation_ids
 from np.reductions import count_factor
-from np.registry import build_reduction, registry
+from np.registry import registry
 from np.testing.fixtures import decode_instance, encode_instance
 
 MAX_INPUT = 256 * 1024
 MAX_OUTPUT = 4 * 1024 * 1024
-ENTRIES = {r['id']: r for r in registry()['implementations']}
+ENTRIES = {r['id']: r for r in registry()['implementations']} | EXTRA
 
 
 def compact(value):
@@ -137,8 +138,9 @@ def convert(request):
         entry = ENTRIES[key]
         if entry['source'] != relation:
             raise ValueError('Mismatched conversion step.')
-        check_size(predict_parameters(entry, p), key)
-        r = build_reduction(key, p)
+        predicted = predict_tour(entry, p) if key in EXTRA else predict_parameters(entry, p)
+        check_size(predicted, key)
+        r = make_step(key, p)
         factor = None if r.counting == 'decision_only' else count_factor(r)
         factors.append(None if factor is None else str(factor))
         record_wiring(ports, i, key, wiring(r))

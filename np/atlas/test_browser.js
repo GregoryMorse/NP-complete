@@ -6,6 +6,8 @@
   const pick=(key,value)=>{const s=$(key);s.value=value;s.onchange()};
   try {
     pick('source','sat');pick('target','undirected-hamiltonian-cycle');
+    check(current.id==='AT-rings-sat-dhc-H02'&&getNode(trace.path.at(-1)).params.n_v===12,'compact undirected default');
+    pick('variant','H06-sat');
     check(current.id==='H06-sat'&&$('right').querySelector('.tour'),'H06 tour overview');
     check($('example').selectedOptions[0].value==='binary','H06 default');
     pick('example','equivalent');
@@ -30,6 +32,41 @@
     check($('proofSummary').querySelector('a').href.includes('OR4CoreBounds.lean#L'),'decision scope anchor');
     pick('example','binary');
     check(!$('proofSummary').querySelector('a'),'bound applies only to wide clause');
+    pick('source','3sat');pick('target','3sat');
+    check($('proofBadge').textContent==='Identity optimum','3SAT scoped identity');
+    check($('proofSummary').querySelector('a').href.includes('IdentityCost.lean#L'),'identity source link');
+    $('proofMapBtn').click();pick('proofFilter','identity');
+    check($('proofRows').children.length===1&&$('proofRows').querySelector('[data-route="R01-3sat"]'),'diagonal filter');
+    pick('proofFilter','open');
+    check(!$('proofRows').querySelector('[data-route="R01-3sat"]'),'identity excluded from open pairs');
+    $('proofMap').close();
+    const sizes=(n,m,count)=>{
+      const out=getNode(trace.path.at(-1));
+      check(out.params.n_v===n&&out.params.m_a===m&&out.count===String(count),'size '+current.id);
+    };
+    pick('target','directed-hamiltonian-cycle');
+    sizes(4,9,3);
+    check($('proofSummary').querySelector('a').href.endsWith('tiny.py'),'small graph minimum');
+    const ringNodes=()=>[...$('right').querySelectorAll('g[data-node]')].map(n=>n.getAttribute('transform')).join();
+    const ring=ringNodes();
+    check($('right').textContent.includes('00')&&$('right').textContent.includes('11'),'assignment labels');
+    document.querySelector('[data-pick="1"]').click();
+    check(ringNodes()===ring&&$('law').textContent.includes('starts at 2'),'stable graph changes selected start');
+    pick('example','ternary');sizes(8,21,7);
+    check(!$('proofSummary').querySelector('a'),'bound restricted to binary example');
+    pick('example','binary');pick('variant','AT-port-3sat-dhc');sizes(20,40,3);
+    pick('variant','H03-3sat');sizes(75,154,3);
+    check($('law').textContent.includes('3×8 + 10×5 + 1 = 75'),'gate explanation');
+    pick('contract','decision_only');sizes(14,29,4);
+    pick('target','directed-hamiltonian-path');sizes(3,3,3);
+    check($('example').length===9,'path example count');
+    pick('example','fixture');sizes(1,0,1);
+    check($('right').querySelectorAll('g[data-node]').length===1,'singleton visible');
+    pick('variant','AT-port-3sat-dhp');sizes(14,27,1);
+    pick('variant','C10-3sat-directed-hamiltonian-path');sizes(31,61,1);
+    check($('law').textContent.includes('Splitting the root')&&$('right').querySelector('.tour'),'root split overview');
+    pick('example','binary');sizes(76,154,3);
+    pick('example','eight');check(getNode(trace.path.at(-1)).count==='0','contradiction on original path');
     $('home').click();
     pick('source','3sat');pick('target','3-coloring');pick('contract','constant_factor');pick('example','binary');
     check($('contract').length===2 && $('right').querySelectorAll('g[data-node]').length===10,'color graph');
@@ -104,6 +141,7 @@
       $('target').value=strip(route.target);
       selectPair(route);
       check(current.id===route.id,'route '+route.id);
+      if(route.identity)check($('proofSummary').querySelector('a').href.includes('IdentityCost.lean#L'),'identity '+route.id);
       if(route.compared.length)check($('proofList').querySelector('a[href*=".lean#L"]'),'proof link '+route.id);
       check($('path').querySelectorAll('[data-step]').length===current.steps.length,'steps '+route.id);
       check(!/NaN|undefined|Infinity/.test($('law').textContent),'law '+route.id);

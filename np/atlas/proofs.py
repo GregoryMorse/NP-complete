@@ -91,6 +91,9 @@ def projection_example(route, nodes, component):
 
 def evidence(atlas, routes, nodes):
     """Keep ordered-pair, named comparison and primitive evidence distinct."""
+    from np.research.hamiltonian_ports.tiny import check_three
+    from np.testing.fixtures import decode_instance
+
     anchors = declarations()
     records, related = {}, defaultdict(list)
     cells = {(c['source'], c['target']): c for c in atlas['cells']}
@@ -126,7 +129,25 @@ def evidence(atlas, routes, nodes):
         matched = [k for k in related[r['id']] if k in scope]
         matched += [k for k, path in plans[pair] if path == r['steps'] and k in scope]
         attained = projection_example(r, nodes, components['or4-projection-helpers'])
-        indexed.append(dict(r, scope=scope, compared=matched, attained=attained))
+        identity = pair[0] == pair[1] and (not r['steps'] or r['steps'] in (
+            ['R01-sat'], ['R01-3sat'], ['H00-dhc'], ['H00-uhc']))
+        if identity:
+            for t in r['examples'].values():
+                if t['path'][0] != t['path'][-1]:
+                    raise AssertionError(f'identity changed instance or witnesses at {pair}')
+        tiny = None
+        if r['id'] in ('AT-rings-sat-dhc', 'AT-rings-sat-dhp', 'AT-rings-3sat-dhc', 'AT-rings-3sat-dhp'):
+            a, b = [nodes[i] for i in r['examples']['binary']['path']]
+            if a['count'] != '3' or b['count'] != '3':
+                raise AssertionError('Expected exactly three solutions')
+            out = decode_instance(json.loads(b['instance']))
+            cycle = r['id'].endswith('-dhc')
+            tiny = check_three(out if cycle else out.graph, cycle)
+        indexed.append(dict(r, scope=scope, compared=matched, attained=attained, identity=identity, tiny=tiny))
     proofs = dict(records=records, steps=steps, scoped=atlas['scoped_route_optimality_cells'],
                   globalCount=atlas['globally_proven_cells'], width=atlas['witness_width_optimality_cells'])
+    proofs['identity'] = {}
+    for key in ('identity_optimal', 'three_sat_optimal'):
+        name = 'NPFormal.AtlasIdentity.' + key
+        proofs['identity'][key] = [name, *anchors[name][:2]]
     return indexed, proofs
