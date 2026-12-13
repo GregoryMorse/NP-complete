@@ -2786,3 +2786,52 @@ hold their incoming bijections fixed. Other orders and representations
 remain open.
 
 [Formulas and examples](research/layered_maps/README.md) · [Path criterion](research/layered_maps/LayerWalk.lean) · [Size comparison](research/layered_maps/LayerMinimum.lean) · [Checked cases](results/layered-maps-lean.json).
+
+## RR110. A five-edge running OR for parsimonious SAT to 3-coloring
+
+**Status.** Lean verifies the local vertex and edge minima, witness
+maps and the aggregate bounds for independent reusable updates.
+Priority for this construction and argument remains open.
+
+Give literals colors 0 and 1 and the running OR colors 1 and 2.
+Use a triangle on the literal, helper and output, connect the previous
+state to the helper and pin zero to the output. Every input pair has
+a unique extension. A weighted set of six forbidden colorings forces
+at least five edges for any number of helpers. The argument groups
+helpers by their colors in just two legal extensions.
+
+Start at color 1, fold the tail of each clause and compare to the
+complement of its first literal. This takes four private vertices for
+a ternary clause. Choose the orientation of each variable once across
+all clauses. Only variables requested in both polarities after the
+first-literal change need a second vertex. For a single positive
+ternary clause this reduces the precolored graph from 14 vertices and
+24 edges to 10 vertices and 14 edges. Both give exactly seven colorings.
+The labeled triangle version gives 42 and recovers seven by division.
+
+The fixed-order minimum concerns vertices and edge requests before
+deduplication. It permits arbitrary private helper counts. The different
+color alphabets matter when comparing to the same-alphabet circuit
+construction in [Doerner's exposition](https://jackdoerner.net/exposition/2026/05/CSAT2G3C/).
+The construction and proof apply to 193 ranked routes with the incoming
+bijection fixed.
+
+[Formulas and scope](research/color_path/README.md) · [Edge bound](research/color_path/ShiftBounds.lean) · [Layout minimum](research/color_path/ShiftMinimum.lean) · [Replay](results/color-path-lean.json).
+
+## RR111. Three literal ports separate decision and uniform coloring costs
+
+**Status.** A [standalone exhaustive check](research/color_path/terminal.py)
+and a [size cutoff argument](research/color_path/TERMINAL.md) cover arbitrary
+private graphs on three independent Boolean ports and three pins. The
+orientation of each port may vary. Each variable supplies only one port.
+Lean verification of this broader comparison and a priority check remain open.
+
+A decision gadget needs at least four private vertices and nine edges.
+One such graph has between one and five extensions on the seven accepted
+words. Requiring the same positive number of extensions on every accepted
+word raises the edge minimum to eleven. The four-vertex exact gadget in
+RR110 attains that bound. Every four-vertex decision gadget has some
+accepted word with only one extension. Thus strict uniform division
+needs at least five vertices. One free color achieves five vertices and
+eleven edges with divisor three. The nine-edge decision example cannot
+recover counts by a fixed divisor.

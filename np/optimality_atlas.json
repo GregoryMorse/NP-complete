@@ -29517,6 +29517,1118 @@
         "scope": "Fix the bijective prefix, block order, retained candidates and all incidences. Require strict increase alone to force each layer and all locally compatible pairs on selected links. The path union the incidences minimizes both vertex and arc counts in each graph. For uniform copies within each layer, every strict layout is weakly dominated by doubling one layer. This optional compiler leaves registered primitives unchanged.",
         "full_primitive_optimality": false,
         "full_route_optimality": false
+      },
+      {
+        "id": "shifted-pinned-color-path",
+        "verification": "results/color-path-lean.json",
+        "evidence": "kernel_checked_component",
+        "theorems": [
+          "ColorPath.transition",
+          "ColorPath.Cell.localBound",
+          "ColorPath.Cell.bound",
+          "ColorPath.Cell.cap",
+          "ColorPath.Cell.minimum",
+          "ColorPath.Cell.incident",
+          "ColorPath.Cell.needsHelper",
+          "ColorPath.Cell.unique",
+          "ColorPath.Cell.attained",
+          "ColorPath.localLaw",
+          "ColorPath.path_spec",
+          "ColorPath.checkLast",
+          "ColorPath.finish_spec",
+          "ColorPath.emit_spec",
+          "ColorPath.labels",
+          "ColorPath.attained",
+          "ColorPath.phaseMinimum",
+          "ColorPath.involution",
+          "ColorPath.converted",
+          "ColorPath.hitRow",
+          "ColorPath.semantics",
+          "ColorPath.liveCodec",
+          "ColorPath.frameCodec",
+          "ColorPath.raw",
+          "ColorPath.normalized",
+          "ColorPath.addFree",
+          "ColorPath.noColor",
+          "ColorPath.pre",
+          "ColorPath.strict",
+          "ColorPath.three",
+          "ColorPath.threeStrict",
+          "ColorPath.lists",
+          "ColorPath.listsStrict",
+          "ColorPath.threeLists",
+          "ColorPath.threeListsStrict",
+          "ColorPath.counts",
+          "ColorPath.path_size",
+          "ColorPath.emit_size",
+          "ColorPath.gate_count",
+          "ColorPath.plan_size",
+          "ColorPath.plan_use",
+          "ColorPath.retained",
+          "ColorPath.orders",
+          "ColorPath.splitNeedsTwo",
+          "ColorPath.private_cost",
+          "ColorPath.split_of_two",
+          "ColorPath.minimum",
+          "ColorPath.reaches",
+          "ColorPath.triangle_minimum",
+          "NPFormal.PalettePermutations.factorSix",
+          "NPFormal.PalettePermutations.normalizedCodec",
+          "NPFormal.PaletteTrim.witnesses",
+          "NPFormal.ColorTableBridge.preToLists"
+        ],
+        "primitive_consumers": [],
+        "registered_suffix_consumers": [
+          "GM01-sat",
+          "GM01-3sat",
+          "C10-sat-list-3-coloring",
+          "C10-3sat-list-3-coloring",
+          "C10-directed-hamiltonian-cycle-list-3-coloring",
+          "C10-directed-hamiltonian-cycle-precoloring-extension-3",
+          "C10-undirected-hamiltonian-cycle-list-3-coloring",
+          "C10-undirected-hamiltonian-cycle-precoloring-extension-3",
+          "C10-tsp-list-3-coloring",
+          "C10-tsp-precoloring-extension-3",
+          "C10-binary-ilp-list-3-coloring",
+          "C10-binary-ilp-precoloring-extension-3",
+          "C10-vertex-cover-list-3-coloring",
+          "C10-vertex-cover-precoloring-extension-3",
+          "C10-independent-set-list-3-coloring",
+          "C10-independent-set-precoloring-extension-3",
+          "C10-clique-list-3-coloring",
+          "C10-clique-precoloring-extension-3",
+          "C10-exact-cover-list-3-coloring",
+          "C10-exact-cover-precoloring-extension-3",
+          "C10-set-cover-list-3-coloring",
+          "C10-set-cover-precoloring-extension-3",
+          "C10-hitting-set-list-3-coloring",
+          "C10-hitting-set-precoloring-extension-3",
+          "C10-graph-coloring-list-3-coloring",
+          "C10-graph-coloring-precoloring-extension-3",
+          "C10-3-coloring-list-3-coloring",
+          "C10-3-coloring-precoloring-extension-3",
+          "C10-subset-sum-list-3-coloring",
+          "C10-subset-sum-precoloring-extension-3",
+          "C10-knapsack-list-3-coloring",
+          "C10-knapsack-precoloring-extension-3",
+          "C10-partition-list-3-coloring",
+          "C10-partition-precoloring-extension-3",
+          "C10-max-cut-list-3-coloring",
+          "C10-max-cut-precoloring-extension-3",
+          "C10-maxsat-list-3-coloring",
+          "C10-maxsat-precoloring-extension-3",
+          "C10-weighted-partial-maxsat-list-3-coloring",
+          "C10-weighted-partial-maxsat-precoloring-extension-3",
+          "C10-directed-hamiltonian-path-list-3-coloring",
+          "C10-directed-hamiltonian-path-precoloring-extension-3",
+          "C10-undirected-hamiltonian-path-list-3-coloring",
+          "C10-undirected-hamiltonian-path-precoloring-extension-3",
+          "C10-st-directed-hamiltonian-path-list-3-coloring",
+          "C10-st-directed-hamiltonian-path-precoloring-extension-3",
+          "C10-steiner-tree-list-3-coloring",
+          "C10-steiner-tree-precoloring-extension-3",
+          "C10-dominating-set-list-3-coloring",
+          "C10-dominating-set-precoloring-extension-3",
+          "C10-set-packing-list-3-coloring",
+          "C10-set-packing-precoloring-extension-3",
+          "C10-x3c-list-3-coloring",
+          "C10-x3c-precoloring-extension-3",
+          "C10-3-dimensional-matching-list-3-coloring",
+          "C10-3-dimensional-matching-precoloring-extension-3",
+          "C10-perfect-3-dimensional-matching-list-3-coloring",
+          "C10-perfect-3-dimensional-matching-precoloring-extension-3",
+          "C10-positive-1-in-3sat-list-3-coloring",
+          "C10-positive-1-in-3sat-precoloring-extension-3",
+          "C10-1-in-3sat-list-3-coloring",
+          "C10-1-in-3sat-precoloring-extension-3",
+          "C10-nae-3sat-list-3-coloring",
+          "C10-nae-3sat-precoloring-extension-3",
+          "C10-positive-nae-3sat-list-3-coloring",
+          "C10-positive-nae-3sat-precoloring-extension-3",
+          "C10-circuit-sat-list-3-coloring",
+          "C10-circuit-sat-precoloring-extension-3",
+          "C10-pseudo-boolean-sat-list-3-coloring",
+          "C10-pseudo-boolean-sat-precoloring-extension-3",
+          "C10-qubo-threshold-list-3-coloring",
+          "C10-qubo-threshold-precoloring-extension-3",
+          "C10-finite-csp-list-3-coloring",
+          "C10-finite-csp-precoloring-extension-3",
+          "C10-binary-csp-list-3-coloring",
+          "C10-binary-csp-precoloring-extension-3",
+          "C10-graph-homomorphism-list-3-coloring",
+          "C10-graph-homomorphism-precoloring-extension-3",
+          "C10-subgraph-isomorphism-list-3-coloring",
+          "C10-subgraph-isomorphism-precoloring-extension-3",
+          "C10-induced-subgraph-isomorphism-list-3-coloring",
+          "C10-induced-subgraph-isomorphism-precoloring-extension-3",
+          "C10-feedback-vertex-set-list-3-coloring",
+          "C10-feedback-vertex-set-precoloring-extension-3",
+          "C10-directed-feedback-vertex-set-list-3-coloring",
+          "C10-directed-feedback-vertex-set-precoloring-extension-3",
+          "C10-directed-feedback-arc-set-list-3-coloring",
+          "C10-directed-feedback-arc-set-precoloring-extension-3",
+          "C10-odd-cycle-transversal-list-3-coloring",
+          "C10-odd-cycle-transversal-precoloring-extension-3",
+          "C10-vertex-clique-partition-list-3-coloring",
+          "C10-vertex-clique-partition-precoloring-extension-3",
+          "C10-longest-path-list-3-coloring",
+          "C10-longest-path-precoloring-extension-3",
+          "C10-longest-cycle-list-3-coloring",
+          "C10-longest-cycle-precoloring-extension-3"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "1-in-3sat",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "1-in-3sat",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "3-coloring",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "3-coloring",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "3sat",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "3sat",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "binary-csp",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "binary-csp",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "clique",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "clique",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "dominating-set",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "dominating-set",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "exact-cover",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "exact-cover",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "finite-csp",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "finite-csp",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "hitting-set",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "hitting-set",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "independent-set",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "independent-set",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "knapsack",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "knapsack",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "longest-path",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "longest-path",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "max-cut",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "max-cut",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "maxsat",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "maxsat",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "partition",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "partition",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "sat",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "sat",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "set-cover",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "set-cover",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "set-packing",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "set-packing",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "subset-sum",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "subset-sum",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "tsp",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "tsp",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "precoloring-extension-3"
+          },
+          {
+            "source": "x3c",
+            "target": "list-3-coloring"
+          },
+          {
+            "source": "x3c",
+            "target": "precoloring-extension-3"
+          }
+        ],
+        "applicable_contracts": [
+          "decision",
+          "exact",
+          "strict_division"
+        ],
+        "strict_factor": 3,
+        "scope": "Hold the certified SAT prefix, first comparison literal, pin policy and shared signed input layout fixed. Choose variable phases and arbitrary independent graph cells with the specified state and input colors. Minimize vertices and edge requests before deduplication. Use the fixed contradiction branch for empty clauses. Use precoloring or the fixed singleton-list adapter. One isolated vertex attains the strict optimum with three extensions.",
+        "full_primitive_optimality": false,
+        "full_route_optimality": false
+      },
+      {
+        "id": "shifted-labelled-color-path",
+        "verification": "results/color-path-lean.json",
+        "evidence": "kernel_checked_component",
+        "theorems": [
+          "ColorPath.transition",
+          "ColorPath.Cell.localBound",
+          "ColorPath.Cell.bound",
+          "ColorPath.Cell.cap",
+          "ColorPath.Cell.minimum",
+          "ColorPath.Cell.incident",
+          "ColorPath.Cell.needsHelper",
+          "ColorPath.Cell.unique",
+          "ColorPath.Cell.attained",
+          "ColorPath.localLaw",
+          "ColorPath.path_spec",
+          "ColorPath.checkLast",
+          "ColorPath.finish_spec",
+          "ColorPath.emit_spec",
+          "ColorPath.labels",
+          "ColorPath.attained",
+          "ColorPath.phaseMinimum",
+          "ColorPath.involution",
+          "ColorPath.converted",
+          "ColorPath.hitRow",
+          "ColorPath.semantics",
+          "ColorPath.liveCodec",
+          "ColorPath.frameCodec",
+          "ColorPath.raw",
+          "ColorPath.normalized",
+          "ColorPath.addFree",
+          "ColorPath.noColor",
+          "ColorPath.pre",
+          "ColorPath.strict",
+          "ColorPath.three",
+          "ColorPath.threeStrict",
+          "ColorPath.lists",
+          "ColorPath.listsStrict",
+          "ColorPath.threeLists",
+          "ColorPath.threeListsStrict",
+          "ColorPath.counts",
+          "ColorPath.path_size",
+          "ColorPath.emit_size",
+          "ColorPath.gate_count",
+          "ColorPath.plan_size",
+          "ColorPath.plan_use",
+          "ColorPath.retained",
+          "ColorPath.orders",
+          "ColorPath.splitNeedsTwo",
+          "ColorPath.private_cost",
+          "ColorPath.split_of_two",
+          "ColorPath.minimum",
+          "ColorPath.reaches",
+          "ColorPath.triangle_minimum",
+          "NPFormal.PalettePermutations.factorSix",
+          "NPFormal.PalettePermutations.normalizedCodec",
+          "NPFormal.PaletteTrim.witnesses",
+          "NPFormal.ColorTableBridge.preToLists"
+        ],
+        "primitive_consumers": [],
+        "registered_suffix_consumers": [
+          "K25-color-sat-3-coloring",
+          "K25-color-sat-graph-coloring",
+          "K25-color-3sat-3-coloring",
+          "K25-color-3sat-graph-coloring",
+          "C25-factor-directed-hamiltonian-cycle-graph-coloring",
+          "C25-factor-directed-hamiltonian-cycle-3-coloring",
+          "C25-factor-undirected-hamiltonian-cycle-graph-coloring",
+          "C25-factor-undirected-hamiltonian-cycle-3-coloring",
+          "C25-factor-tsp-graph-coloring",
+          "C25-factor-tsp-3-coloring",
+          "C25-factor-binary-ilp-graph-coloring",
+          "C25-factor-binary-ilp-3-coloring",
+          "C25-factor-vertex-cover-graph-coloring",
+          "C25-factor-vertex-cover-3-coloring",
+          "C25-factor-independent-set-graph-coloring",
+          "C25-factor-independent-set-3-coloring",
+          "C25-factor-clique-graph-coloring",
+          "C25-factor-clique-3-coloring",
+          "C25-factor-exact-cover-graph-coloring",
+          "C25-factor-exact-cover-3-coloring",
+          "C25-factor-set-cover-graph-coloring",
+          "C25-factor-set-cover-3-coloring",
+          "C25-factor-hitting-set-graph-coloring",
+          "C25-factor-hitting-set-3-coloring",
+          "C25-factor-graph-coloring-3-coloring",
+          "C25-factor-subset-sum-graph-coloring",
+          "C25-factor-subset-sum-3-coloring",
+          "C25-factor-knapsack-graph-coloring",
+          "C25-factor-knapsack-3-coloring",
+          "C25-factor-partition-graph-coloring",
+          "C25-factor-partition-3-coloring",
+          "C25-factor-max-cut-graph-coloring",
+          "C25-factor-max-cut-3-coloring",
+          "C25-factor-maxsat-graph-coloring",
+          "C25-factor-maxsat-3-coloring",
+          "C25-factor-weighted-partial-maxsat-graph-coloring",
+          "C25-factor-weighted-partial-maxsat-3-coloring",
+          "C25-factor-directed-hamiltonian-path-graph-coloring",
+          "C25-factor-directed-hamiltonian-path-3-coloring",
+          "C25-factor-undirected-hamiltonian-path-graph-coloring",
+          "C25-factor-undirected-hamiltonian-path-3-coloring",
+          "C25-factor-st-directed-hamiltonian-path-graph-coloring",
+          "C25-factor-st-directed-hamiltonian-path-3-coloring",
+          "C25-factor-steiner-tree-graph-coloring",
+          "C25-factor-steiner-tree-3-coloring",
+          "C25-factor-dominating-set-graph-coloring",
+          "C25-factor-dominating-set-3-coloring",
+          "C25-factor-set-packing-graph-coloring",
+          "C25-factor-set-packing-3-coloring",
+          "C25-factor-x3c-graph-coloring",
+          "C25-factor-x3c-3-coloring",
+          "C25-factor-3-dimensional-matching-graph-coloring",
+          "C25-factor-3-dimensional-matching-3-coloring",
+          "C25-factor-perfect-3-dimensional-matching-graph-coloring",
+          "C25-factor-perfect-3-dimensional-matching-3-coloring",
+          "C25-factor-positive-1-in-3sat-graph-coloring",
+          "C25-factor-positive-1-in-3sat-3-coloring",
+          "C25-factor-1-in-3sat-graph-coloring",
+          "C25-factor-1-in-3sat-3-coloring",
+          "C25-factor-nae-3sat-graph-coloring",
+          "C25-factor-nae-3sat-3-coloring",
+          "C25-factor-positive-nae-3sat-graph-coloring",
+          "C25-factor-positive-nae-3sat-3-coloring",
+          "C25-factor-circuit-sat-graph-coloring",
+          "C25-factor-circuit-sat-3-coloring",
+          "C25-factor-pseudo-boolean-sat-graph-coloring",
+          "C25-factor-pseudo-boolean-sat-3-coloring",
+          "C25-factor-qubo-threshold-graph-coloring",
+          "C25-factor-qubo-threshold-3-coloring",
+          "C25-factor-finite-csp-graph-coloring",
+          "C25-factor-finite-csp-3-coloring",
+          "C25-factor-binary-csp-graph-coloring",
+          "C25-factor-binary-csp-3-coloring",
+          "C25-factor-list-3-coloring-graph-coloring",
+          "C25-factor-list-3-coloring-3-coloring",
+          "C25-factor-precoloring-extension-3-graph-coloring",
+          "C25-factor-precoloring-extension-3-3-coloring",
+          "C25-factor-graph-homomorphism-graph-coloring",
+          "C25-factor-graph-homomorphism-3-coloring",
+          "C25-factor-subgraph-isomorphism-graph-coloring",
+          "C25-factor-subgraph-isomorphism-3-coloring",
+          "C25-factor-induced-subgraph-isomorphism-graph-coloring",
+          "C25-factor-induced-subgraph-isomorphism-3-coloring",
+          "C25-factor-feedback-vertex-set-graph-coloring",
+          "C25-factor-feedback-vertex-set-3-coloring",
+          "C25-factor-directed-feedback-vertex-set-graph-coloring",
+          "C25-factor-directed-feedback-vertex-set-3-coloring",
+          "C25-factor-directed-feedback-arc-set-graph-coloring",
+          "C25-factor-directed-feedback-arc-set-3-coloring",
+          "C25-factor-odd-cycle-transversal-graph-coloring",
+          "C25-factor-odd-cycle-transversal-3-coloring",
+          "C25-factor-vertex-clique-partition-graph-coloring",
+          "C25-factor-vertex-clique-partition-3-coloring",
+          "C25-factor-longest-path-graph-coloring",
+          "C25-factor-longest-path-3-coloring",
+          "C25-factor-longest-cycle-graph-coloring",
+          "C25-factor-longest-cycle-3-coloring"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "1-in-3sat",
+            "target": "3-coloring"
+          },
+          {
+            "source": "1-in-3sat",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "3-coloring"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "3sat",
+            "target": "3-coloring"
+          },
+          {
+            "source": "3sat",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "binary-csp",
+            "target": "3-coloring"
+          },
+          {
+            "source": "binary-csp",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "3-coloring"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "3-coloring"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "clique",
+            "target": "3-coloring"
+          },
+          {
+            "source": "clique",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "3-coloring"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "3-coloring"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "3-coloring"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "3-coloring"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "dominating-set",
+            "target": "3-coloring"
+          },
+          {
+            "source": "dominating-set",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "exact-cover",
+            "target": "3-coloring"
+          },
+          {
+            "source": "exact-cover",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "3-coloring"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "finite-csp",
+            "target": "3-coloring"
+          },
+          {
+            "source": "finite-csp",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "3-coloring"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "3-coloring"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "hitting-set",
+            "target": "3-coloring"
+          },
+          {
+            "source": "hitting-set",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "independent-set",
+            "target": "3-coloring"
+          },
+          {
+            "source": "independent-set",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "3-coloring"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "knapsack",
+            "target": "3-coloring"
+          },
+          {
+            "source": "knapsack",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "3-coloring"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "3-coloring"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "longest-path",
+            "target": "3-coloring"
+          },
+          {
+            "source": "longest-path",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "max-cut",
+            "target": "3-coloring"
+          },
+          {
+            "source": "max-cut",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "maxsat",
+            "target": "3-coloring"
+          },
+          {
+            "source": "maxsat",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "3-coloring"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "3-coloring"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "partition",
+            "target": "3-coloring"
+          },
+          {
+            "source": "partition",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "3-coloring"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "3-coloring"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "3-coloring"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "3-coloring"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "3-coloring"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "3-coloring"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "sat",
+            "target": "3-coloring"
+          },
+          {
+            "source": "sat",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "set-cover",
+            "target": "3-coloring"
+          },
+          {
+            "source": "set-cover",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "set-packing",
+            "target": "3-coloring"
+          },
+          {
+            "source": "set-packing",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "3-coloring"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "3-coloring"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "3-coloring"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "subset-sum",
+            "target": "3-coloring"
+          },
+          {
+            "source": "subset-sum",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "tsp",
+            "target": "3-coloring"
+          },
+          {
+            "source": "tsp",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "3-coloring"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "3-coloring"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "3-coloring"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "3-coloring"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "3-coloring"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "graph-coloring"
+          },
+          {
+            "source": "x3c",
+            "target": "3-coloring"
+          },
+          {
+            "source": "x3c",
+            "target": "graph-coloring"
+          }
+        ],
+        "applicable_contracts": [
+          "decision",
+          "strict_division"
+        ],
+        "strict_factor": 6,
+        "scope": "Hold the certified SAT prefix, first comparison literal, pin policy and shared signed input layout fixed. Choose variable phases and arbitrary independent graph cells with the specified state and input colors. Minimize vertices and edge requests before deduplication. Use the fixed contradiction branch for empty clauses. Keep the leading palette triangle. Six permutations give the raw divisor. The separately tested exact companion uses normalized colors.",
+        "full_primitive_optimality": false,
+        "full_route_optimality": false
       }
     ],
     "reusable_modules": [
@@ -30371,7 +31483,7 @@
   "ordered_cells": 2500,
   "globally_proven_cells": 0,
   "witness_width_optimality_cells": 56,
-  "scoped_route_optimality_cells": 1436,
+  "scoped_route_optimality_cells": 1618,
   "interpretation": "Unproved is not a claim of suboptimality or existence under each raw count contract. Normalized variants remain separately named.",
   "cells": [
     {
@@ -30527,14 +31639,20 @@
       "target": "graph-coloring",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
+      ]
     },
     {
       "source": "sat",
       "target": "3-coloring",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
+      ]
     },
     {
       "source": "sat",
@@ -30884,6 +32002,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-sat-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -30891,7 +32012,10 @@
       "target": "precoloring-extension-3",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
+      ]
     },
     {
       "source": "sat",
@@ -31183,14 +32307,20 @@
       "target": "graph-coloring",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
+      ]
     },
     {
       "source": "3sat",
       "target": "3-coloring",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
+      ]
     },
     {
       "source": "3sat",
@@ -31541,6 +32671,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3sat-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -31548,7 +32681,10 @@
       "target": "precoloring-extension-3",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
+      ]
     },
     {
       "source": "3sat",
@@ -31785,6 +32921,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-directed-hamiltonian-cycle-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -31795,6 +32934,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-directed-hamiltonian-cycle-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -32069,6 +33211,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-cycle-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -32079,6 +33224,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-cycle-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -32342,6 +33490,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-undirected-hamiltonian-cycle-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -32354,7 +33505,8 @@
         "C25-factor-undirected-hamiltonian-cycle-3-coloring"
       ],
       "lean_scoped_route_components": [
-        "ranked-choice-fifteen-coloring"
+        "ranked-choice-fifteen-coloring",
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -32640,6 +33792,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-cycle-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -32650,6 +33805,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-cycle-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -32922,6 +34080,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-tsp-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -32934,7 +34095,8 @@
         "C25-factor-tsp-3-coloring"
       ],
       "lean_scoped_route_components": [
-        "ranked-choice-fifteen-coloring"
+        "ranked-choice-fifteen-coloring",
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -33229,6 +34391,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-tsp-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -33239,6 +34404,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-tsp-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -33502,6 +34670,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-binary-ilp-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -33512,6 +34683,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-binary-ilp-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -33824,6 +34998,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -33834,6 +35011,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -34174,6 +35354,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-vertex-cover-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -34186,7 +35369,8 @@
         "C25-factor-vertex-cover-3-coloring"
       ],
       "lean_scoped_route_components": [
-        "ranked-choice-fifteen-coloring"
+        "ranked-choice-fifteen-coloring",
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -34520,6 +35704,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -34530,6 +35717,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -34885,6 +36075,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-independent-set-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -34897,7 +36090,8 @@
         "C25-factor-independent-set-3-coloring"
       ],
       "lean_scoped_route_components": [
-        "ranked-choice-fifteen-coloring"
+        "ranked-choice-fifteen-coloring",
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -35227,6 +36421,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -35237,6 +36434,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -35596,6 +36796,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-clique-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -35608,7 +36811,8 @@
         "C25-factor-clique-3-coloring"
       ],
       "lean_scoped_route_components": [
-        "ranked-choice-fifteen-coloring"
+        "ranked-choice-fifteen-coloring",
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -35942,6 +37146,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -35952,6 +37159,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -36244,6 +37454,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-exact-cover-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -36256,7 +37469,8 @@
         "C25-factor-exact-cover-3-coloring"
       ],
       "lean_scoped_route_components": [
-        "ranked-choice-fifteen-coloring"
+        "ranked-choice-fifteen-coloring",
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -36548,6 +37762,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -36558,6 +37775,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -36851,6 +38071,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-set-cover-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -36861,6 +38084,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-set-cover-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -37178,6 +38404,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -37188,6 +38417,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -37481,6 +38713,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-hitting-set-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -37491,6 +38726,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-hitting-set-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -37808,6 +39046,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -37818,6 +39059,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -38091,6 +39335,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-graph-coloring-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -38383,6 +39630,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -38393,6 +39643,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -38955,6 +40208,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -38965,6 +40221,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -39257,6 +40516,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-subset-sum-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -39267,6 +40529,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-subset-sum-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -39589,6 +40854,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -39599,6 +40867,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -39891,6 +41162,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-knapsack-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -39901,6 +41175,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-knapsack-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -40212,6 +41489,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -40222,6 +41502,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -40494,6 +41777,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-partition-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -40504,6 +41790,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-partition-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -40781,6 +42070,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -40791,6 +42083,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -41084,6 +42379,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-max-cut-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -41094,6 +42392,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-max-cut-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -41407,6 +42708,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-max-cut-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -41417,6 +42721,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-max-cut-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -41701,6 +43008,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-maxsat-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -41711,6 +43021,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-maxsat-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -41997,6 +43310,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -42007,6 +43323,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -42273,6 +43592,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-weighted-partial-maxsat-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -42283,6 +43605,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-weighted-partial-maxsat-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -42569,6 +43894,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -42579,6 +43907,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -42839,6 +44170,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-directed-hamiltonian-path-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -42849,6 +44183,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-directed-hamiltonian-path-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -43129,6 +44466,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -43139,6 +44479,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -43414,6 +44757,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-undirected-hamiltonian-path-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -43426,7 +44772,8 @@
         "C25-factor-undirected-hamiltonian-path-3-coloring"
       ],
       "lean_scoped_route_components": [
-        "ranked-choice-fifteen-coloring"
+        "ranked-choice-fifteen-coloring",
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -43715,6 +45062,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-path-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -43725,6 +45075,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-path-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -43970,6 +45323,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-st-directed-hamiltonian-path-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -43980,6 +45336,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-st-directed-hamiltonian-path-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -44260,6 +45619,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-st-directed-hamiltonian-path-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -44270,6 +45632,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-st-directed-hamiltonian-path-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -44530,6 +45895,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-steiner-tree-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -44540,6 +45908,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-steiner-tree-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -44829,6 +46200,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -44839,6 +46213,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -45102,6 +46479,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-dominating-set-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -45112,6 +46492,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-dominating-set-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -45398,6 +46781,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -45408,6 +46794,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -45775,6 +47164,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-set-packing-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -45787,7 +47179,8 @@
         "C25-factor-set-packing-3-coloring"
       ],
       "lean_scoped_route_components": [
-        "ranked-choice-fifteen-coloring"
+        "ranked-choice-fifteen-coloring",
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -46104,6 +47497,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -46114,6 +47510,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -46386,6 +47785,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-x3c-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -46396,6 +47798,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-x3c-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -46679,6 +48084,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -46689,6 +48097,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -46973,6 +48384,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-3-dimensional-matching-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -46985,7 +48399,8 @@
         "C25-factor-3-dimensional-matching-3-coloring"
       ],
       "lean_scoped_route_components": [
-        "ranked-choice-fifteen-coloring"
+        "ranked-choice-fifteen-coloring",
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -47271,6 +48686,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-dimensional-matching-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -47281,6 +48699,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-dimensional-matching-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -47547,6 +48968,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-perfect-3-dimensional-matching-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -47557,6 +48981,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-perfect-3-dimensional-matching-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -47828,6 +49255,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-perfect-3-dimensional-matching-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -47838,6 +49268,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-perfect-3-dimensional-matching-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -48104,6 +49537,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-positive-1-in-3sat-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -48114,6 +49550,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-positive-1-in-3sat-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -48394,6 +49833,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -48404,6 +49846,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -48670,6 +50115,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-1-in-3sat-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -48680,6 +50128,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-1-in-3sat-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -48963,6 +50414,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -48973,6 +50427,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -49239,6 +50696,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-nae-3sat-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -49249,6 +50709,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-nae-3sat-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -49535,6 +50998,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -49545,6 +51011,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -49811,6 +51280,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-positive-nae-3sat-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -49821,6 +51293,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-positive-nae-3sat-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -50107,6 +51582,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -50117,6 +51595,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -50383,6 +51864,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-circuit-sat-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -50393,6 +51877,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-circuit-sat-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -50682,6 +52169,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -50692,6 +52182,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -50984,6 +52477,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-pseudo-boolean-sat-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -50994,6 +52490,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-pseudo-boolean-sat-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -51283,6 +52782,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -51293,6 +52795,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -51562,6 +53067,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-qubo-threshold-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -51572,6 +53080,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-qubo-threshold-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -51861,6 +53372,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -51871,6 +53385,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -52137,6 +53654,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-finite-csp-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -52147,6 +53667,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-finite-csp-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -52433,6 +53956,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -52443,6 +53969,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -52700,6 +54229,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-binary-csp-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -52710,6 +54242,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-binary-csp-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -52996,6 +54531,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -53006,6 +54544,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -53269,6 +54810,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-list-3-coloring-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -53279,6 +54823,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-list-3-coloring-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -53844,6 +55391,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-precoloring-extension-3-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -53854,6 +55404,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-precoloring-extension-3-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -54413,6 +55966,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-graph-homomorphism-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -54423,6 +55979,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-graph-homomorphism-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -54712,6 +56271,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -54722,6 +56284,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -54982,6 +56547,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-subgraph-isomorphism-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -54992,6 +56560,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-subgraph-isomorphism-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -55281,6 +56852,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -55291,6 +56865,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -55551,6 +57128,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-induced-subgraph-isomorphism-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -55561,6 +57141,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-induced-subgraph-isomorphism-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -55850,6 +57433,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -55860,6 +57446,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -56120,6 +57709,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-feedback-vertex-set-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -56130,6 +57722,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-feedback-vertex-set-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -56428,6 +58023,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -56438,6 +58036,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -56698,6 +58299,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-directed-feedback-vertex-set-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -56708,6 +58312,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-directed-feedback-vertex-set-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -57006,6 +58613,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -57016,6 +58626,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -57276,6 +58889,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-directed-feedback-arc-set-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -57286,6 +58902,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-directed-feedback-arc-set-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -57584,6 +59203,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -57594,6 +59216,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -57854,6 +59479,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-odd-cycle-transversal-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -57864,6 +59492,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-odd-cycle-transversal-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -58162,6 +59793,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -58172,6 +59806,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -58432,6 +60069,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-vertex-clique-partition-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -58442,6 +60082,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-vertex-clique-partition-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -58743,6 +60386,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -58753,6 +60399,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -59040,6 +60689,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-longest-path-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -59052,7 +60704,8 @@
         "C25-factor-longest-path-3-coloring"
       ],
       "lean_scoped_route_components": [
-        "ranked-choice-fifteen-coloring"
+        "ranked-choice-fifteen-coloring",
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -59350,6 +61003,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -59360,6 +61016,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -59644,6 +61303,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-longest-cycle-graph-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -59656,7 +61318,8 @@
         "C25-factor-longest-cycle-3-coloring"
       ],
       "lean_scoped_route_components": [
-        "ranked-choice-fifteen-coloring"
+        "ranked-choice-fifteen-coloring",
+        "shifted-labelled-color-path"
       ]
     },
     {
@@ -59954,6 +61617,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-list-3-coloring"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {
@@ -59964,6 +61630,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-precoloring-extension-3"
+      ],
+      "lean_scoped_route_components": [
+        "shifted-pinned-color-path"
       ]
     },
     {

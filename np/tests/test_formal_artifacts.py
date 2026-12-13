@@ -1622,12 +1622,17 @@ class FormalArtifactTests(unittest.TestCase):
         suffixes = set()
         for key, expected in (('paired-literal-coverage', 83), ('private-domination-frontier', 49),
                               ('deletion-singleton-choices', 192), ('compact-exact-one-matching', 148),
-                              ('positive-exact-one-polarity-bank', 49), ('layered-graph-maps', 147)):
+                              ('positive-exact-one-polarity-bank', 49), ('layered-graph-maps', 147),
+                              ('shifted-pinned-color-path', 96), ('shifted-labelled-color-path', 97)):
             part = components[key]
             actual = {(c['source'], c['target']) for c in atlas['cells']
                       if key in c.get('lean_scoped_route_components', ())}
             self.assertEqual(len(actual), expected)
-            self.assertEqual(part['applicable_contracts'], ['decision', 'exact', 'strict_division'])
+            if key == 'shifted-labelled-color-path':
+                self.assertEqual(part['applicable_contracts'], ['decision', 'strict_division'])
+                self.assertEqual(part['strict_factor'], 6)
+            else:
+                self.assertEqual(part['applicable_contracts'], ['decision', 'exact', 'strict_division'])
             self.assertFalse(part['full_route_optimality'] or part['full_primitive_optimality'])
             suffixes.update(actual)
         self.assertEqual(atlas['scoped_route_optimality_cells'],

@@ -3145,8 +3145,8 @@ def family_exact_routes(formal):
 
 
 def checked_suffix_component(data, components, audit, *, key, direct_proofs, expected_replay,
-                             expected_fields, scope, family_routes=()):
-    """Reuse an audited substitution only within checked bijective routes.
+                             expected_fields, scope, family_routes=(), strict_factor=2, labelled=False):
+    """Reuse audited substitutions on exact prefixes, including labelled palette endpoints.
 
     Match every signature and input hash, require both boundary polarities
     for each contract and intersect with the independently verified routes.
@@ -3157,11 +3157,19 @@ def checked_suffix_component(data, components, audit, *, key, direct_proofs, exp
     receipt = current_focused_receipt(audit.RECEIPT, audit.DECLARATIONS)
     if receipt is None or not set(audit.INPUTS) <= receipt['sha256'].keys():
         return []
-    roster = list(audit.routes.consumers(data, route_registry()))
-    profiles = receipt.get('prefixes', {})
+    if labelled:
+        roster = list(audit.routes.raw_consumers(data, route_registry()))
+        profiles = receipt.get('labelled', {})
+        recorded = receipt.get('raw_consumers')
+        if profiles.get('normalized_inventories') != 2 * len(roster):
+            return []
+    else:
+        roster = list(audit.routes.consumers(data, route_registry()))
+        profiles = receipt.get('prefixes', {})
+        recorded = receipt.get('registered_consumers')
     replay = receipt.get('replay', {})
     modes = audit.routes.CONTRACTS
-    if (roster != receipt.get('registered_consumers')
+    if (roster != recorded
             or any(receipt.get(k) != v for k, v in expected_fields.items())
             or any(replay.get(k) != v for k, v in expected_replay.items())
             or profiles.get('complete_inventories') != 2 * len(modes) * len(roster)
@@ -3169,8 +3177,10 @@ def checked_suffix_component(data, components, audit, *, key, direct_proofs, exp
                    for outcome in ('positive', 'negative'))):
         return []
     checked = [c for c in components if c['evidence'] == 'kernel_checked_component']
-    registered = {r for c in checked for r in c.get('exact_route_consumers', ())}
-    registered.update(family_routes)
+    route_key = 'uniform_count_route_consumers' if labelled else 'exact_route_consumers'
+    registered = {r for c in checked for r in c.get(route_key, ())}
+    if not labelled:
+        registered.update(family_routes)
     direct = {r for c in checked if c['id'] in direct_proofs for r in c['primitive_consumers']}
     active = [r for r in roster if set(r['suffix']) <= direct and (r['id'] in registered or r['id'] in direct)]
     if not active:
@@ -3181,8 +3191,32 @@ def checked_suffix_component(data, components, audit, *, key, direct_proofs, exp
         theorems=list(audit.DECLARATIONS), primitive_consumers=[],
         registered_suffix_consumers=[r['id'] for r in active],
         scoped_route_cells=[dict(source=s, target=t) for s, t in cells],
-        applicable_contracts=list(modes), strict_factor=2, scope=scope,
+        applicable_contracts=[m for m in modes if not (labelled and m == 'exact')],
+        strict_factor=strict_factor, scope=scope,
         full_primitive_optimality=False, full_route_optimality=False)]
+
+
+def color_path_components(data, formal):
+    from np.research.color_path import verify as audit
+
+    common = dict(
+        expected_replay=dict(profiles=56, assignments=354, target_words=3894),
+        expected_fields=dict(tests_run=5, census=dict(graphs=2048, valid=1, exact=1, edges=5)))
+    scope = ('Hold the certified SAT prefix, first comparison literal, pin policy and shared signed '
+             'input layout fixed. Choose variable phases and arbitrary independent graph cells with '
+             'the specified state and input colors. Minimize vertices and edge requests before '
+             'deduplication. Use the fixed contradiction branch for empty clauses. ')
+    pinned = checked_suffix_component(
+        data, formal['components'], audit, key='shifted-pinned-color-path',
+        direct_proofs=('sat-palette-registered-routes',), family_routes=family_exact_routes(formal),
+        strict_factor=3, scope=scope+'Use precoloring or the fixed singleton-list adapter. '
+        'One isolated vertex attains the strict optimum with three extensions.', **common)
+    palette = checked_suffix_component(
+        data, formal['components'], audit, key='shifted-labelled-color-path',
+        direct_proofs=('sat-palette-labeled-color-routes',), labelled=True, strict_factor=6,
+        scope=scope+'Keep the leading palette triangle. Six permutations give the raw divisor. '
+        'The separately tested exact companion uses normalized colors.', **common)
+    return pinned + palette
 
 
 def layered_map_components(data, formal):
@@ -4870,4 +4904,5 @@ def formal_components(data):
     result['components'].extend(matching_choice_components(data, result['components']))
     result['components'].extend(positive_bank_components(data, result['components']))
     result['components'].extend(layered_map_components(data, result))
+    result['components'].extend(color_path_components(data, result))
     return result
