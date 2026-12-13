@@ -2694,3 +2694,34 @@ of a forced position and universal verification of the Python row
 deletion remain open.
 
 [Example and test scope](research/matching_choices/README.md#when-clauses-constrain-each-other) · [Lean proof](research/matching_choices/CompactCorrelations.lean) · [Verification](results/matching-correlations-lean.json).
+
+## RR107. Positive exact-one guard minima with input-dependent auxiliaries
+
+**Status.** Lean proves the lower bounds, the polarity choice and the
+attaining compiler. The improvement over RR060 is that each input may
+choose different auxiliary values. Literature priority remains open.
+
+Allow either polarity on every retained input and keep the original
+triples after substitution. Each remaining negative label needs its
+own complement, enforced by independent positive exact-one guards.
+With r mixed-sign variables, flipping every negative-only label
+simultaneously minimizes the number of complement wires and guards.
+For r > 0, the optimum uses r complement wires, r+1 guard triples and
+two more variables. Requiring at least two guard extensions per input
+costs one additional variable. A free bit achieves exactly two. With
+no mixed variables the entire guard bank disappears.
+
+Both endpoints of a complement must occur. A guard accepting the
+all-zero and all-one input words has at most two data positions.
+Setting every input and complement to zero and every auxiliary to one
+satisfies every guard with two data positions. For a nonempty bank at
+least one guard must reject this assignment, giving the extra row.
+With at most two auxiliary labels such a rejecting guard admits at
+most one extension on at least one of the constant words.
+
+The optional compiler shrinks 1,440 of 4,455 test formulas. The
+result applies to the final step of 49 fixed paths. Exploiting
+constraints of the source formula to dispense with independent guards
+is outside this comparison.
+
+[Formulas and example](research/positive_bank/README.md) · [Guard capacity](research/positive_bank/BankCapacity.lean) · [Auxiliary minimum](research/positive_bank/BankReferences.lean) · [Attainment](research/positive_bank/BankMinimum.lean) · [Verification](results/positive-bank-lean.json).

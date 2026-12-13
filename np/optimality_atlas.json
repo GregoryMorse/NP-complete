@@ -28414,6 +28414,313 @@
         "scope": "Fix the exact-one prefix, variable occurrence cycles, three private coordinates per clause and the final matching, X3C or packing adapter. Minimize part order and triples, hence also the corresponding set universe and row count. Decision omits unused variables. Counting retains one independent binary block per unused bit. Strict division requires multiple extensions on every independent one-true input or additional detached blocks. The compact compiler is opt-in. The registered SM10 construction is unchanged.",
         "full_primitive_optimality": false,
         "full_route_optimality": false
+      },
+      {
+        "id": "positive-exact-one-polarity-bank",
+        "verification": "results/positive-bank-lean.json",
+        "evidence": "kernel_checked_component",
+        "theorems": [
+          "PositiveBank.obstruction",
+          "PositiveBank.capacity",
+          "PositiveBank.row_bound",
+          "PositiveBank.local_bound",
+          "PositiveBank.read",
+          "PositiveBank.observe",
+          "PositiveBank.trap_eq",
+          "PositiveBank.refs",
+          "PositiveBank.strict_refs",
+          "PositiveBank.free_ref",
+          "PositiveBank.involution",
+          "PositiveBank.literal_eval",
+          "PositiveBank.semantics",
+          "PositiveBank.labels",
+          "PositiveBank.mixed_labels",
+          "PositiveBank.least_labels",
+          "PositiveBank.unique_owners",
+          "PositiveBank.reverse_semantics",
+          "PositiveBank.phase",
+          "PositiveBank.compact",
+          "PositiveBank.size",
+          "PositiveBank.positive_pad",
+          "PositiveBank.split_word",
+          "PositiveBank.join_word",
+          "PositiveBank.padded_accepts",
+          "PositiveBank.tag",
+          "PositiveBank.divided",
+          "PositiveBank.tagged_size",
+          "PositiveBank.route",
+          "PositiveBank.taggedRoute",
+          "PositiveBank.decision",
+          "PositiveBank.exact_count",
+          "PositiveBank.divided_count",
+          "PositiveBank.extend",
+          "PositiveBank.attained",
+          "PositiveBank.lower",
+          "PositiveBank.optimal",
+          "NPFormal.ExactOnePositiveIndex.covered",
+          "NPFormal.ExactOnePositiveIndex.populated_witness",
+          "NPFormal.ExactOnePositiveIndex.exact",
+          "NPFormal.ExactOnePositiveIndex.target_size"
+        ],
+        "primitive_consumers": [],
+        "registered_suffix_consumers": [
+          "B04-exact-positive",
+          "C10-sat-positive-1-in-3sat",
+          "C10-3sat-positive-1-in-3sat",
+          "C10-directed-hamiltonian-cycle-positive-1-in-3sat",
+          "C10-undirected-hamiltonian-cycle-positive-1-in-3sat",
+          "C10-tsp-positive-1-in-3sat",
+          "C10-binary-ilp-positive-1-in-3sat",
+          "C10-vertex-cover-positive-1-in-3sat",
+          "C10-independent-set-positive-1-in-3sat",
+          "C10-clique-positive-1-in-3sat",
+          "C10-exact-cover-positive-1-in-3sat",
+          "C10-set-cover-positive-1-in-3sat",
+          "C10-hitting-set-positive-1-in-3sat",
+          "C10-graph-coloring-positive-1-in-3sat",
+          "C10-3-coloring-positive-1-in-3sat",
+          "C10-subset-sum-positive-1-in-3sat",
+          "C10-knapsack-positive-1-in-3sat",
+          "C10-partition-positive-1-in-3sat",
+          "C10-max-cut-positive-1-in-3sat",
+          "C10-maxsat-positive-1-in-3sat",
+          "C10-weighted-partial-maxsat-positive-1-in-3sat",
+          "C10-directed-hamiltonian-path-positive-1-in-3sat",
+          "C10-undirected-hamiltonian-path-positive-1-in-3sat",
+          "C10-st-directed-hamiltonian-path-positive-1-in-3sat",
+          "C10-steiner-tree-positive-1-in-3sat",
+          "C10-dominating-set-positive-1-in-3sat",
+          "C10-set-packing-positive-1-in-3sat",
+          "C10-x3c-positive-1-in-3sat",
+          "C10-3-dimensional-matching-positive-1-in-3sat",
+          "C10-perfect-3-dimensional-matching-positive-1-in-3sat",
+          "C10-nae-3sat-positive-1-in-3sat",
+          "C10-positive-nae-3sat-positive-1-in-3sat",
+          "C10-circuit-sat-positive-1-in-3sat",
+          "C10-pseudo-boolean-sat-positive-1-in-3sat",
+          "C10-qubo-threshold-positive-1-in-3sat",
+          "C10-finite-csp-positive-1-in-3sat",
+          "C10-binary-csp-positive-1-in-3sat",
+          "C10-list-3-coloring-positive-1-in-3sat",
+          "C10-precoloring-extension-3-positive-1-in-3sat",
+          "C10-graph-homomorphism-positive-1-in-3sat",
+          "C10-subgraph-isomorphism-positive-1-in-3sat",
+          "C10-induced-subgraph-isomorphism-positive-1-in-3sat",
+          "C10-feedback-vertex-set-positive-1-in-3sat",
+          "C10-directed-feedback-vertex-set-positive-1-in-3sat",
+          "C10-directed-feedback-arc-set-positive-1-in-3sat",
+          "C10-odd-cycle-transversal-positive-1-in-3sat",
+          "C10-vertex-clique-partition-positive-1-in-3sat",
+          "C10-longest-path-positive-1-in-3sat",
+          "C10-longest-cycle-positive-1-in-3sat"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "1-in-3sat",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "3-coloring",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "3sat",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "binary-csp",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "clique",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "dominating-set",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "exact-cover",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "finite-csp",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "hitting-set",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "independent-set",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "knapsack",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "longest-path",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "max-cut",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "maxsat",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "partition",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "sat",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "set-cover",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "set-packing",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "subset-sum",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "tsp",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "positive-1-in-3sat"
+          },
+          {
+            "source": "x3c",
+            "target": "positive-1-in-3sat"
+          }
+        ],
+        "applicable_contracts": [
+          "decision",
+          "exact",
+          "strict_division"
+        ],
+        "strict_factor": 2,
+        "scope": "Fix the bijective prefix, retain one label per input with free polarity and keep all source triples after literal substitution. Each remaining negative label uses a designated complement. Minimize declared variables and triples over arbitrary positive guards working on every input, including input-dependent helpers. Strict division requires multiple lifts on each input. The opt-in compiler keeps only mixed-sign complements and uses one free tag for strict division.",
+        "full_primitive_optimality": false,
+        "full_route_optimality": false
       }
     ],
     "reusable_modules": [
@@ -29268,7 +29575,7 @@
   "ordered_cells": 2500,
   "globally_proven_cells": 0,
   "witness_width_optimality_cells": 56,
-  "scoped_route_optimality_cells": 1240,
+  "scoped_route_optimality_cells": 1289,
   "interpretation": "Unproved is not a claim of suboptimality or existence under each raw count contract. Normalized variants remain separately named.",
   "cells": [
     {
@@ -29657,6 +29964,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-sat-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -30300,6 +30610,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3sat-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -30846,6 +31159,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-cycle-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -31405,6 +31721,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-cycle-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -31982,6 +32301,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-tsp-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -32545,6 +32867,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -33224,6 +33549,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -33919,6 +34247,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -34622,6 +34953,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -35241,6 +35575,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -35834,6 +36171,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -36452,6 +36792,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -37040,6 +37383,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -37600,6 +37946,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -38197,6 +38546,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -38808,6 +39160,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -39390,6 +39745,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -39995,6 +40353,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-max-cut-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -40582,6 +40943,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -41142,6 +41506,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -41690,6 +42057,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -42264,6 +42634,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-path-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -42797,6 +43170,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-st-directed-hamiltonian-path-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -43354,6 +43730,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -43911,6 +44290,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -44580,6 +44962,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -45168,6 +45553,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -45748,6 +46136,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-dimensional-matching-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -46293,6 +46684,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-perfect-3-dimensional-matching-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -47413,7 +47807,10 @@
       "target": "positive-1-in-3sat",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
+      ]
     },
     {
       "source": "1-in-3sat",
@@ -47973,6 +48370,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -48533,6 +48933,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -49093,6 +49496,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -49682,6 +50088,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -50248,6 +50657,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -50811,6 +51223,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -51362,6 +51777,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -51919,6 +52337,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -52482,6 +52903,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -53039,6 +53463,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -53599,6 +54026,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -54159,6 +54589,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -54725,6 +55158,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -55291,6 +55727,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -55857,6 +56296,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -56423,6 +56865,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -56992,6 +57437,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -57587,6 +58035,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {
@@ -58179,6 +58630,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-positive-1-in-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "positive-exact-one-polarity-bank"
       ]
     },
     {

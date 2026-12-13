@@ -3135,9 +3135,14 @@ def ranked_choice_components():
     return result
 
 
-def matching_choice_components(data, components):
-    """Reuse the compact exact-one compiler only inside checked bijective routes."""
-    from np.research.matching_choices import verify as audit
+def checked_suffix_component(data, components, audit, *, key, direct_proofs, expected_replay,
+                             expected_fields, scope):
+    """Reuse an audited substitution only within checked bijective routes.
+
+    Match every signature and input hash, require both boundary polarities
+    for each contract and intersect with the independently verified routes.
+    The opt-in replacement does not change any registered primitive.
+    """
     from np.routing import route_registry
 
     receipt = current_focused_receipt(audit.RECEIPT, audit.DECLARATIONS)
@@ -3146,33 +3151,58 @@ def matching_choice_components(data, components):
     roster = list(audit.routes.consumers(data, route_registry()))
     profiles = receipt.get('prefixes', {})
     replay = receipt.get('replay', {})
-    if (roster != receipt.get('registered_consumers') or receipt.get('tables') != 8**6
-            or replay.get('profiles') != 4383 or replay.get('layouts') != 3 * 4383
-            or profiles.get('complete_inventories') != 6 * len(roster)
-            or any(profiles.get(mode+'_'+outcome) != len(roster) for mode in audit.routes.CONTRACTS
+    modes = audit.routes.CONTRACTS
+    if (roster != receipt.get('registered_consumers')
+            or any(receipt.get(k) != v for k, v in expected_fields.items())
+            or any(replay.get(k) != v for k, v in expected_replay.items())
+            or profiles.get('complete_inventories') != 2 * len(modes) * len(roster)
+            or any(profiles.get(mode+'_'+outcome) != len(roster) for mode in modes
                    for outcome in ('positive', 'negative'))):
         return []
     checked = [c for c in components if c['evidence'] == 'kernel_checked_component']
     registered = {r for c in checked for r in c.get('exact_route_consumers', ())}
-    direct = {r for c in checked if c['id'] in ('exact-one-matching-witnesses', 'registered-matching-routes')
-              for r in c['primitive_consumers']}
+    direct = {r for c in checked if c['id'] in direct_proofs for r in c['primitive_consumers']}
     active = [r for r in roster if set(r['suffix']) <= direct and (r['id'] in registered or r['id'] in direct)]
     if not active:
         return []
     cells = sorted({(r['source'], r['target']) for r in active})
     return [dict(
-        id='compact-exact-one-matching', verification=audit.RECEIPT, evidence='kernel_checked_component',
+        id=key, verification=audit.RECEIPT, evidence='kernel_checked_component',
         theorems=list(audit.DECLARATIONS), primitive_consumers=[],
         registered_suffix_consumers=[r['id'] for r in active],
         scoped_route_cells=[dict(source=s, target=t) for s, t in cells],
-        applicable_contracts=list(audit.routes.CONTRACTS), strict_factor=2,
+        applicable_contracts=list(modes), strict_factor=2, scope=scope,
+        full_primitive_optimality=False, full_route_optimality=False)]
+
+
+def positive_bank_components(data, components):
+    from np.research.positive_bank import verify as audit
+
+    return checked_suffix_component(
+        data, components, audit, key='positive-exact-one-polarity-bank',
+        direct_proofs=('positive-exact-one-dense-layout',),
+        expected_replay=dict(profiles=4455, layouts=8910, strictly_smaller=1440),
+        expected_fields=dict(tests_run=4, census=dict(tried=140103, feasible=24, strict=18, exact=6, double=18)),
+        scope='Fix the bijective prefix, retain one label per input with free polarity and keep all source '
+              'triples after literal substitution. Each remaining negative label uses a designated complement. '
+              'Minimize declared variables and triples over arbitrary positive guards working on every input, '
+              'including input-dependent helpers. Strict division requires multiple lifts on each input. '
+              'The opt-in compiler keeps only mixed-sign complements and uses one free tag for strict division.')
+
+
+def matching_choice_components(data, components):
+    from np.research.matching_choices import verify as audit
+
+    return checked_suffix_component(
+        data, components, audit, key='compact-exact-one-matching',
+        direct_proofs=('exact-one-matching-witnesses', 'registered-matching-routes'),
+        expected_replay=dict(profiles=4383, layouts=3*4383), expected_fields=dict(tables=8**6),
         scope='Fix the exact-one prefix, variable occurrence cycles, three private coordinates per clause '
               'and the final matching, X3C or packing adapter. Minimize part order and triples, hence '
               'also the corresponding set universe and row count. Decision omits unused variables. '
               'Counting retains one independent binary block per unused bit. Strict division requires '
               'multiple extensions on every independent one-true input or additional detached blocks. '
-              'The compact compiler is opt-in. The registered SM10 construction is unchanged.',
-        full_primitive_optimality=False, full_route_optimality=False)]
+              'The compact compiler is opt-in. The registered SM10 construction is unchanged.')
 
 
 def deletion_choice_components(data, components):
@@ -4813,4 +4843,5 @@ def formal_components(data):
     result['components'].extend(paired_cover_components(data, result['components']))
     result['components'].extend(deletion_choice_components(data, result['components']))
     result['components'].extend(matching_choice_components(data, result['components']))
+    result['components'].extend(positive_bank_components(data, result['components']))
     return result
