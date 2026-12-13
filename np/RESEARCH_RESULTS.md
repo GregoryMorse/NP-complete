@@ -2725,3 +2725,35 @@ constraints of the source formula to dispense with independent guards
 is outside this comparison.
 
 [Formulas and example](research/positive_bank/README.md) · [Guard capacity](research/positive_bank/BankCapacity.lean) · [Auxiliary minimum](research/positive_bank/BankReferences.lean) · [Attainment](research/positive_bank/BankMinimum.lean) · [Verification](results/positive-bank-lean.json).
+
+## RR108. A joint SAT gadget size optimum equivalent to a second SAT instance
+
+**Status.** Lean proves the split-label criterion, the size floor and
+the indexed helper bijection in the stated template library. The
+individual blocks already appear in the signed exact-one study.
+Literature priority for the joint characterization remains open.
+
+For SAT clauses of exactly three signed occurrences, allow the four-row
+OR block with any one input occurrence negated. Alternatively also
+allow the four-row block with two occurrences negated. Each uses five
+private positive helpers. Apply the RR107 conversion. Its variable
+and triple overheads are both strictly increasing in the number of
+original labels that now appear with both signs.
+
+A layout can confine those mixed labels to a set D precisely when
+one can assign the other labels so that every clause can be completed
+locally to a valid mask. Occurrences of D may choose independently
+in this mask problem. With D empty the floor criterion is exactly
+1-in-3SAT for the three masks and NAE-3SAT for the six masks, on the
+same signed tape. This gives a direct decision reduction in each
+direction. A floor certificate yields the masks in one scan. Finding
+a certificate is a separate problem from emitting a chosen layout.
+
+The compiler preserves all ordinary SAT solutions, including ones
+unrelated to the layout certificate. The independent census checked
+the minimum number of mixed labels on 47,905 small formulas under
+each library. The numbered Python layout has finite correspondence
+evidence. The result is specific to these templates and adds no
+coverage to the ordered-pair total.
+
+[Example, sizes and census](research/positive_bank/TERMINALS.md) · [Layout theorem](research/positive_bank/TerminalChoice.lean) · [Witnesses and budget](research/positive_bank/TerminalPlan.lean) · [Audit](results/terminal-orientation-lean.json).

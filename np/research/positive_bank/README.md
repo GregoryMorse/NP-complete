@@ -1,5 +1,8 @@
 # Positive exact-one SAT with a choice of variable polarity
 
+For three-literal SAT as a starting point, the [clause layout study](TERMINALS.md)
+shows when a choice of four-row gadgets can eliminate the entire bank.
+
 The [optional compiler](routes.py) flips a variable precisely when it
 occurs only negated. It then uses the registered B04 allocator to turn
 the remaining negative occurrences into positive literals. An input
