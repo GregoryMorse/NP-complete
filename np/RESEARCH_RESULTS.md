@@ -2757,3 +2757,32 @@ evidence. The result is specific to these templates and adds no
 coverage to the ordered-pair total.
 
 [Example, sizes and census](research/positive_bank/TERMINALS.md) · [Layout theorem](research/positive_bank/TerminalChoice.lean) · [Witnesses and budget](research/positive_bank/TerminalPlan.lean) · [Audit](results/terminal-orientation-lean.json).
+
+## RR109. A directed path replaces type anchors in three CSP reductions
+
+**Status.** Lean verifies the witness bijection and the four count minima for
+fixed layers identified by strict increase. The argument is elementary.
+Priority for this formulation has not been established.
+
+Take one layer per variable or active table. Keep each incidence, add
+the missing consecutive links and include all locally compatible pairs.
+Every map of the path must traverse the layers in order. It is automatically
+injective and induced. Consequently the same graph pair preserves counts for
+homomorphism, subgraph isomorphism and induced subgraph isomorphism.
+Omitting any consecutive link allows two consecutive ranks to coincide.
+That proves necessity when strict increase alone must determine the layers.
+
+For two Boolean variables constrained to agree, the path gives two maps
+with size vector (3,3,6,8). The undirected clique at that size gives
+twelve maps and requires division by six. The registered exact anchors
+use (8,12,11,20). The path can also cost more arcs than the anchors
+because consecutive nonincidences use complete products.
+
+With uniform copies per layer, every strict layout is weakly dominated
+by doubling a single layer. On unconstrained domains of sizes (2,1,5)
+the resulting frontier consists of (3,2,9,14) and (3,2,10,9). Both
+recover ten assignments from twenty maps. The 147 ranked applications
+hold their incoming bijections fixed. Other orders and representations
+remain open.
+
+[Formulas and examples](research/layered_maps/README.md) · [Path criterion](research/layered_maps/LayerWalk.lean) · [Size comparison](research/layered_maps/LayerMinimum.lean) · [Checked cases](results/layered-maps-lean.json).

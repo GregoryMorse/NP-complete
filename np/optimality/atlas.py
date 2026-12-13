@@ -11,7 +11,7 @@ def manifest():
     selected = data['frontier']['implemented_problem_ids']
     if len(selected) != len(set(selected)):
         raise ValueError('duplicate selected problem IDs')
-    from .proof_reuse import formal_components
+    from .proof_reuse import formal_components, family_exact_routes
     formal = formal_components(data)
     proofs_by_primitive = defaultdict(list)
     for component in formal['components']:
@@ -44,10 +44,7 @@ def manifest():
     conditional_by_cell = defaultdict(list)
     scopes_by_cell = defaultdict(list)
     widths_by_cell = defaultdict(list)
-    exact_ids = {route for group in ('numeric_route_semantics', 'graph_route_semantics', 'csp_route_semantics',
-                                    'subset_route_semantics', 'subset_destination_route_semantics','exact_cover_route_semantics',
-                                    'graph_map_route_semantics')
-                 for route in formal.get(group, {}).get('exact_routes', [])}
+    exact_ids = family_exact_routes(formal)
     exact_ids.update(
         route for component in formal['components'] if component['evidence'] == 'kernel_checked_component'
         for route in component.get('exact_route_consumers', [])

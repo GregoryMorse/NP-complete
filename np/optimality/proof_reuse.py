@@ -3135,8 +3135,17 @@ def ranked_choice_components():
     return result
 
 
+def family_exact_routes(formal):
+    """Exact compositions checked in the family reports, outside individual components."""
+    groups = ('numeric_route_semantics', 'graph_route_semantics', 'csp_route_semantics',
+              'subset_route_semantics', 'subset_destination_route_semantics',
+              'exact_cover_route_semantics', 'graph_map_route_semantics')
+    return {route for name in groups if formal.get(name, {}).get('current')
+            for route in formal[name]['exact_routes']}
+
+
 def checked_suffix_component(data, components, audit, *, key, direct_proofs, expected_replay,
-                             expected_fields, scope):
+                             expected_fields, scope, family_routes=()):
     """Reuse an audited substitution only within checked bijective routes.
 
     Match every signature and input hash, require both boundary polarities
@@ -3161,6 +3170,7 @@ def checked_suffix_component(data, components, audit, *, key, direct_proofs, exp
         return []
     checked = [c for c in components if c['evidence'] == 'kernel_checked_component']
     registered = {r for c in checked for r in c.get('exact_route_consumers', ())}
+    registered.update(family_routes)
     direct = {r for c in checked if c['id'] in direct_proofs for r in c['primitive_consumers']}
     active = [r for r in roster if set(r['suffix']) <= direct and (r['id'] in registered or r['id'] in direct)]
     if not active:
@@ -3173,6 +3183,21 @@ def checked_suffix_component(data, components, audit, *, key, direct_proofs, exp
         scoped_route_cells=[dict(source=s, target=t) for s, t in cells],
         applicable_contracts=list(modes), strict_factor=2, scope=scope,
         full_primitive_optimality=False, full_route_optimality=False)]
+
+
+def layered_map_components(data, formal):
+    from np.research.layered_maps import verify as audit
+
+    return checked_suffix_component(
+        data, formal['components'], audit, key='layered-graph-maps',
+        direct_proofs=('typed-csp-to-graph-maps',), family_routes=family_exact_routes(formal),
+        expected_replay=dict(profiles=41, negative=12, exact_words=61, doubled_layouts=98, doubled_words=344),
+        expected_fields=dict(tests_run=4, census=dict(patterns=76, rigid=13)),
+        scope='Fix the bijective prefix, block order, retained candidates and all incidences. Require '
+              'strict increase alone to force each layer and all locally compatible pairs on selected links. '
+              'The path union the incidences minimizes both vertex and arc counts in each graph. '
+              'For uniform copies within each layer, every strict layout is weakly dominated by '
+              'doubling one layer. This optional compiler leaves registered primitives unchanged.')
 
 
 def positive_bank_components(data, components):
@@ -4844,4 +4869,5 @@ def formal_components(data):
     result['components'].extend(deletion_choice_components(data, result['components']))
     result['components'].extend(matching_choice_components(data, result['components']))
     result['components'].extend(positive_bank_components(data, result['components']))
+    result['components'].extend(layered_map_components(data, result))
     return result

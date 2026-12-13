@@ -28721,6 +28721,802 @@
         "scope": "Fix the bijective prefix, retain one label per input with free polarity and keep all source triples after literal substitution. Each remaining negative label uses a designated complement. Minimize declared variables and triples over arbitrary positive guards working on every input, including input-dependent helpers. Strict division requires multiple lifts on each input. The opt-in compiler keeps only mixed-sign complements and uses one free tag for strict division.",
         "full_primitive_optimality": false,
         "full_route_optimality": false
+      },
+      {
+        "id": "layered-graph-maps",
+        "verification": "results/layered-maps-lean.json",
+        "evidence": "kernel_checked_component",
+        "theorems": [
+          "Layered.path_iff",
+          "Layered.forward",
+          "Layered.rigidity",
+          "Layered.required",
+          "Layered.least",
+          "Layered.ids",
+          "Layered.linked_iff",
+          "Layered.graph",
+          "Layered.restore",
+          "Layered.unpack",
+          "Layered.choices",
+          "Layered.plain",
+          "Layered.bit",
+          "Layered.trivialPair",
+          "Layered.labels",
+          "Layered.finite",
+          "Layered.binary",
+          "Layered.twice",
+          "Layered.binaryTwice",
+          "Layered.counts",
+          "Layered.arcs_le",
+          "Layered.include_inj",
+          "Layered.monotone",
+          "Layered.exactMinimum",
+          "Layered.strictFrontier",
+          "Layered.exactEmitted",
+          "Layered.strictEmitted",
+          "Layered.patternCode",
+          "Layered.patternSize",
+          "Layered.asRaw",
+          "Layered.hostCode",
+          "Layered.hostSize",
+          "Layered.sizes",
+          "Layered.closed",
+          "Layered.badVector",
+          "Layered.nullVector",
+          "Layered.isolatedVector",
+          "Layered.needsCopy",
+          "Layered.floorFalse",
+          "Layered.floorTwo"
+        ],
+        "primitive_consumers": [],
+        "registered_suffix_consumers": [
+          "GM05E-binary-csp-graph-homomorphism",
+          "GM05E-binary-csp-subgraph-isomorphism",
+          "GM05E-binary-csp-induced-subgraph-isomorphism",
+          "GM05E-finite-csp-graph-homomorphism",
+          "GM05E-finite-csp-subgraph-isomorphism",
+          "GM05E-finite-csp-induced-subgraph-isomorphism",
+          "C10-sat-graph-homomorphism",
+          "C10-sat-subgraph-isomorphism",
+          "C10-sat-induced-subgraph-isomorphism",
+          "C10-3sat-graph-homomorphism",
+          "C10-3sat-subgraph-isomorphism",
+          "C10-3sat-induced-subgraph-isomorphism",
+          "C10-directed-hamiltonian-cycle-graph-homomorphism",
+          "C10-directed-hamiltonian-cycle-subgraph-isomorphism",
+          "C10-directed-hamiltonian-cycle-induced-subgraph-isomorphism",
+          "C10-undirected-hamiltonian-cycle-graph-homomorphism",
+          "C10-undirected-hamiltonian-cycle-subgraph-isomorphism",
+          "C10-undirected-hamiltonian-cycle-induced-subgraph-isomorphism",
+          "C10-tsp-graph-homomorphism",
+          "C10-tsp-subgraph-isomorphism",
+          "C10-tsp-induced-subgraph-isomorphism",
+          "C10-binary-ilp-graph-homomorphism",
+          "C10-binary-ilp-subgraph-isomorphism",
+          "C10-binary-ilp-induced-subgraph-isomorphism",
+          "C10-vertex-cover-graph-homomorphism",
+          "C10-vertex-cover-subgraph-isomorphism",
+          "C10-vertex-cover-induced-subgraph-isomorphism",
+          "C10-independent-set-graph-homomorphism",
+          "C10-independent-set-subgraph-isomorphism",
+          "C10-independent-set-induced-subgraph-isomorphism",
+          "C10-clique-graph-homomorphism",
+          "C10-clique-subgraph-isomorphism",
+          "C10-clique-induced-subgraph-isomorphism",
+          "C10-exact-cover-graph-homomorphism",
+          "C10-exact-cover-subgraph-isomorphism",
+          "C10-exact-cover-induced-subgraph-isomorphism",
+          "C10-set-cover-graph-homomorphism",
+          "C10-set-cover-subgraph-isomorphism",
+          "C10-set-cover-induced-subgraph-isomorphism",
+          "C10-hitting-set-graph-homomorphism",
+          "C10-hitting-set-subgraph-isomorphism",
+          "C10-hitting-set-induced-subgraph-isomorphism",
+          "C10-graph-coloring-graph-homomorphism",
+          "C10-graph-coloring-subgraph-isomorphism",
+          "C10-graph-coloring-induced-subgraph-isomorphism",
+          "C10-3-coloring-graph-homomorphism",
+          "C10-3-coloring-subgraph-isomorphism",
+          "C10-3-coloring-induced-subgraph-isomorphism",
+          "C10-subset-sum-graph-homomorphism",
+          "C10-subset-sum-subgraph-isomorphism",
+          "C10-subset-sum-induced-subgraph-isomorphism",
+          "C10-knapsack-graph-homomorphism",
+          "C10-knapsack-subgraph-isomorphism",
+          "C10-knapsack-induced-subgraph-isomorphism",
+          "C10-partition-graph-homomorphism",
+          "C10-partition-subgraph-isomorphism",
+          "C10-partition-induced-subgraph-isomorphism",
+          "C10-max-cut-graph-homomorphism",
+          "C10-max-cut-subgraph-isomorphism",
+          "C10-max-cut-induced-subgraph-isomorphism",
+          "C10-maxsat-graph-homomorphism",
+          "C10-maxsat-subgraph-isomorphism",
+          "C10-maxsat-induced-subgraph-isomorphism",
+          "C10-weighted-partial-maxsat-graph-homomorphism",
+          "C10-weighted-partial-maxsat-subgraph-isomorphism",
+          "C10-weighted-partial-maxsat-induced-subgraph-isomorphism",
+          "C10-directed-hamiltonian-path-graph-homomorphism",
+          "C10-directed-hamiltonian-path-subgraph-isomorphism",
+          "C10-directed-hamiltonian-path-induced-subgraph-isomorphism",
+          "C10-undirected-hamiltonian-path-graph-homomorphism",
+          "C10-undirected-hamiltonian-path-subgraph-isomorphism",
+          "C10-undirected-hamiltonian-path-induced-subgraph-isomorphism",
+          "C10-st-directed-hamiltonian-path-graph-homomorphism",
+          "C10-st-directed-hamiltonian-path-subgraph-isomorphism",
+          "C10-st-directed-hamiltonian-path-induced-subgraph-isomorphism",
+          "C10-steiner-tree-graph-homomorphism",
+          "C10-steiner-tree-subgraph-isomorphism",
+          "C10-steiner-tree-induced-subgraph-isomorphism",
+          "C10-dominating-set-graph-homomorphism",
+          "C10-dominating-set-subgraph-isomorphism",
+          "C10-dominating-set-induced-subgraph-isomorphism",
+          "C10-set-packing-graph-homomorphism",
+          "C10-set-packing-subgraph-isomorphism",
+          "C10-set-packing-induced-subgraph-isomorphism",
+          "C10-x3c-graph-homomorphism",
+          "C10-x3c-subgraph-isomorphism",
+          "C10-x3c-induced-subgraph-isomorphism",
+          "C10-3-dimensional-matching-graph-homomorphism",
+          "C10-3-dimensional-matching-subgraph-isomorphism",
+          "C10-3-dimensional-matching-induced-subgraph-isomorphism",
+          "C10-perfect-3-dimensional-matching-graph-homomorphism",
+          "C10-perfect-3-dimensional-matching-subgraph-isomorphism",
+          "C10-perfect-3-dimensional-matching-induced-subgraph-isomorphism",
+          "C10-positive-1-in-3sat-graph-homomorphism",
+          "C10-positive-1-in-3sat-subgraph-isomorphism",
+          "C10-positive-1-in-3sat-induced-subgraph-isomorphism",
+          "C10-1-in-3sat-graph-homomorphism",
+          "C10-1-in-3sat-subgraph-isomorphism",
+          "C10-1-in-3sat-induced-subgraph-isomorphism",
+          "C10-nae-3sat-graph-homomorphism",
+          "C10-nae-3sat-subgraph-isomorphism",
+          "C10-nae-3sat-induced-subgraph-isomorphism",
+          "C10-positive-nae-3sat-graph-homomorphism",
+          "C10-positive-nae-3sat-subgraph-isomorphism",
+          "C10-positive-nae-3sat-induced-subgraph-isomorphism",
+          "C10-circuit-sat-graph-homomorphism",
+          "C10-circuit-sat-subgraph-isomorphism",
+          "C10-circuit-sat-induced-subgraph-isomorphism",
+          "C10-pseudo-boolean-sat-graph-homomorphism",
+          "C10-pseudo-boolean-sat-subgraph-isomorphism",
+          "C10-pseudo-boolean-sat-induced-subgraph-isomorphism",
+          "C10-qubo-threshold-graph-homomorphism",
+          "C10-qubo-threshold-subgraph-isomorphism",
+          "C10-qubo-threshold-induced-subgraph-isomorphism",
+          "C10-list-3-coloring-graph-homomorphism",
+          "C10-list-3-coloring-subgraph-isomorphism",
+          "C10-list-3-coloring-induced-subgraph-isomorphism",
+          "C10-precoloring-extension-3-graph-homomorphism",
+          "C10-precoloring-extension-3-subgraph-isomorphism",
+          "C10-precoloring-extension-3-induced-subgraph-isomorphism",
+          "C10-graph-homomorphism-subgraph-isomorphism",
+          "C10-graph-homomorphism-induced-subgraph-isomorphism",
+          "C10-subgraph-isomorphism-graph-homomorphism",
+          "C10-subgraph-isomorphism-induced-subgraph-isomorphism",
+          "C10-induced-subgraph-isomorphism-graph-homomorphism",
+          "C10-induced-subgraph-isomorphism-subgraph-isomorphism",
+          "C10-feedback-vertex-set-graph-homomorphism",
+          "C10-feedback-vertex-set-subgraph-isomorphism",
+          "C10-feedback-vertex-set-induced-subgraph-isomorphism",
+          "C10-directed-feedback-vertex-set-graph-homomorphism",
+          "C10-directed-feedback-vertex-set-subgraph-isomorphism",
+          "C10-directed-feedback-vertex-set-induced-subgraph-isomorphism",
+          "C10-directed-feedback-arc-set-graph-homomorphism",
+          "C10-directed-feedback-arc-set-subgraph-isomorphism",
+          "C10-directed-feedback-arc-set-induced-subgraph-isomorphism",
+          "C10-odd-cycle-transversal-graph-homomorphism",
+          "C10-odd-cycle-transversal-subgraph-isomorphism",
+          "C10-odd-cycle-transversal-induced-subgraph-isomorphism",
+          "C10-vertex-clique-partition-graph-homomorphism",
+          "C10-vertex-clique-partition-subgraph-isomorphism",
+          "C10-vertex-clique-partition-induced-subgraph-isomorphism",
+          "C10-longest-path-graph-homomorphism",
+          "C10-longest-path-subgraph-isomorphism",
+          "C10-longest-path-induced-subgraph-isomorphism",
+          "C10-longest-cycle-graph-homomorphism",
+          "C10-longest-cycle-subgraph-isomorphism",
+          "C10-longest-cycle-induced-subgraph-isomorphism"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "1-in-3sat",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "1-in-3sat",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "1-in-3sat",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "3-coloring",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "3-coloring",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "3-coloring",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "3sat",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "3sat",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "3sat",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "binary-csp",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "binary-csp",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "binary-csp",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "clique",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "clique",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "clique",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "dominating-set",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "dominating-set",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "dominating-set",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "exact-cover",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "exact-cover",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "exact-cover",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "finite-csp",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "finite-csp",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "finite-csp",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "hitting-set",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "hitting-set",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "hitting-set",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "independent-set",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "independent-set",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "independent-set",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "knapsack",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "knapsack",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "knapsack",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "longest-path",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "longest-path",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "longest-path",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "max-cut",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "max-cut",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "max-cut",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "maxsat",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "maxsat",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "maxsat",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "partition",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "partition",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "partition",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "sat",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "sat",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "sat",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "set-cover",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "set-cover",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "set-cover",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "set-packing",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "set-packing",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "set-packing",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "subset-sum",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "subset-sum",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "subset-sum",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "tsp",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "tsp",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "tsp",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "subgraph-isomorphism"
+          },
+          {
+            "source": "x3c",
+            "target": "graph-homomorphism"
+          },
+          {
+            "source": "x3c",
+            "target": "induced-subgraph-isomorphism"
+          },
+          {
+            "source": "x3c",
+            "target": "subgraph-isomorphism"
+          }
+        ],
+        "applicable_contracts": [
+          "decision",
+          "exact",
+          "strict_division"
+        ],
+        "strict_factor": 2,
+        "scope": "Fix the bijective prefix, block order, retained candidates and all incidences. Require strict increase alone to force each layer and all locally compatible pairs on selected links. The path union the incidences minimizes both vertex and arc counts in each graph. For uniform copies within each layer, every strict layout is weakly dominated by doubling one layer. This optional compiler leaves registered primitives unchanged.",
+        "full_primitive_optimality": false,
+        "full_route_optimality": false
       }
     ],
     "reusable_modules": [
@@ -29575,7 +30371,7 @@
   "ordered_cells": 2500,
   "globally_proven_cells": 0,
   "witness_width_optimality_cells": 56,
-  "scoped_route_optimality_cells": 1289,
+  "scoped_route_optimality_cells": 1436,
   "interpretation": "Unproved is not a claim of suboptimality or existence under each raw count contract. Normalized variants remain separately named.",
   "cells": [
     {
@@ -30105,6 +30901,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-sat-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -30115,6 +30914,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-sat-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -30125,6 +30927,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-sat-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -30753,6 +31558,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3sat-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -30763,6 +31571,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3sat-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -30773,6 +31584,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3sat-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -31275,6 +32089,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-cycle-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -31285,6 +32102,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-cycle-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -31295,6 +32115,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-cycle-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -31837,6 +32660,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-cycle-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -31847,6 +32673,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-cycle-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -31857,6 +32686,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-cycle-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -32417,6 +33249,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-tsp-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -32427,6 +33262,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-tsp-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -32437,6 +33275,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-tsp-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -33003,6 +33844,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -33013,6 +33857,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -33023,6 +33870,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -33690,6 +34540,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -33700,6 +34553,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -33710,6 +34566,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -34388,6 +35247,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -34398,6 +35260,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -34408,6 +35273,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -35094,6 +35962,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -35104,6 +35975,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -35114,6 +35988,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -35691,6 +36568,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -35701,6 +36581,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -35711,6 +36594,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-exact-cover-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -36312,6 +37198,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -36322,6 +37211,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -36332,6 +37224,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -36933,6 +37828,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -36943,6 +37841,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -36953,6 +37854,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -37499,6 +38403,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -37509,6 +38416,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -37519,6 +38429,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -38062,6 +38975,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -38072,6 +38988,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -38082,6 +39001,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -38687,6 +39609,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -38697,6 +39622,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -38707,6 +39635,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -39301,6 +40232,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -39311,6 +40245,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -39321,6 +40258,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -39861,6 +40801,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -39871,6 +40814,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -39881,6 +40827,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -40481,6 +41430,9 @@
       ],
       "lean_verified_conditional_count_routes": [
         "odd-clique-division-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -40494,6 +41446,9 @@
       ],
       "lean_verified_conditional_count_routes": [
         "odd-clique-division-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -40507,6 +41462,9 @@
       ],
       "lean_verified_conditional_count_routes": [
         "odd-clique-division-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -41059,6 +42017,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -41069,6 +42030,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -41079,6 +42043,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -41622,6 +42589,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -41632,6 +42602,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -41642,6 +42615,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -42173,6 +43149,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -42183,6 +43162,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -42193,6 +43175,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -42750,6 +43735,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-path-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -42760,6 +43748,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-path-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -42770,6 +43761,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-path-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -43286,6 +44280,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-st-directed-hamiltonian-path-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -43296,6 +44293,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-st-directed-hamiltonian-path-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -43306,6 +44306,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-st-directed-hamiltonian-path-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -43846,6 +44849,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -43856,6 +44862,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -43866,6 +44875,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -44406,6 +45418,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -44416,6 +45431,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -44426,6 +45444,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -45103,6 +46124,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -45113,6 +46137,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -45123,6 +46150,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -45669,6 +46699,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -45679,6 +46712,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -45689,6 +46725,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-x3c-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -46252,6 +47291,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-dimensional-matching-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -46262,6 +47304,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-dimensional-matching-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -46272,6 +47317,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-dimensional-matching-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -46800,6 +47848,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-perfect-3-dimensional-matching-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -46810,6 +47861,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-perfect-3-dimensional-matching-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -46820,6 +47874,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-perfect-3-dimensional-matching-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -47357,6 +48414,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -47367,6 +48427,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -47377,6 +48440,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -47917,6 +48983,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -47927,6 +48996,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -47937,6 +49009,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -48480,6 +49555,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -48490,6 +49568,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -48500,6 +49581,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -49043,6 +50127,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -49053,6 +50140,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -49063,6 +50153,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -49609,6 +50702,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -49619,6 +50715,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -49629,6 +50728,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -50201,6 +51303,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -50211,6 +51316,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -50221,6 +51329,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -50770,6 +51881,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -50780,6 +51894,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -50790,6 +51907,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -51330,21 +52450,30 @@
       "target": "graph-homomorphism",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
+      ]
     },
     {
       "source": "finite-csp",
       "target": "subgraph-isomorphism",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
+      ]
     },
     {
       "source": "finite-csp",
       "target": "induced-subgraph-isomorphism",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
+      ]
     },
     {
       "source": "finite-csp",
@@ -51884,21 +53013,30 @@
       "target": "graph-homomorphism",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
+      ]
     },
     {
       "source": "binary-csp",
       "target": "subgraph-isomorphism",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
+      ]
     },
     {
       "source": "binary-csp",
       "target": "induced-subgraph-isomorphism",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
+      ]
     },
     {
       "source": "binary-csp",
@@ -52444,6 +53582,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -52454,6 +53595,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -52464,6 +53608,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -53010,6 +54157,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -53020,6 +54170,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -53030,6 +54183,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -53583,6 +54739,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -53593,6 +54752,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -54139,6 +55301,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -54156,6 +55321,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -54702,6 +55870,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -54712,6 +55883,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -55274,6 +56448,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -55284,6 +56461,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -55294,6 +56474,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -55843,6 +57026,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -55853,6 +57039,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -55863,6 +57052,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -56412,6 +57604,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -56422,6 +57617,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -56432,6 +57630,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -56981,6 +58182,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -56991,6 +58195,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -57001,6 +58208,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -57553,6 +58763,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -57563,6 +58776,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -57573,6 +58789,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -58151,6 +59370,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -58161,6 +59383,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -58171,6 +59396,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -58746,6 +59974,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-graph-homomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -58756,6 +59987,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
@@ -58766,6 +60000,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-induced-subgraph-isomorphism"
+      ],
+      "lean_scoped_route_components": [
+        "layered-graph-maps"
       ]
     },
     {
