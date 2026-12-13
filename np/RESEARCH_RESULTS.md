@@ -3019,3 +3019,41 @@ and the forest ordering. The tests include cyclic counterexamples.
 [Forest extension](research/finite_tables/support/SupportForest.lean) ·
 [Size lower bounds](research/finite_tables/support/SupportEquivalent.lean) ·
 [Replay](results/table-support-lean.json).
+
+## RR117. Three-port Exact Cover minima and a strict multiplier lower bound
+
+**Candidate result.** Lean proves the following simultaneous minima
+for a ternary OR at an indexed Exact Cover interface. Keep paired input
+rows. Each input has a designated element with one input contact and
+at least two helper contacts. Additional elements have at least three
+contacts. Rows and elements are private to the clause apart from the
+input rows. The strict lower bound allows any constant factor above one.
+
+| Contract on one clause | Helper rows | Elements | Incidences |
+| --- | ---: | ---: | ---: |
+| Decision | 4 | 3 | 9 |
+| Exact | 5 | 4 | 12 |
+| Strict uniform division | 6 | 4 | 12 |
+
+With at most five helpers, uniform multiplicity forces two covers
+of one input to differ on a single row. Linearity makes that row
+independently switchable in every cover. Deleting it would give a
+four-helper exact representation. The proof excludes such a
+representation by extending three corners of a square of input
+and helper words to its fourth corner. Across independent clauses,
+one free row suffices for the entire formula.
+
+[Pottonen, §4.1](https://pottonen.kapsi.fi/di.pdf#page=36) already gives
+a parsimonious occurrence-subset construction. The three-element
+decision pattern also appears in [Bura, Proposition 4.1](https://arxiv.org/pdf/1808.02821v6#page=9)
+and RR058. The candidate contribution concerns the size and uniform
+multiplicity bounds for positive incidence matrices, including tests
+of arbitrary higher degree. The signed exact-one comparison in RR058
+permits other helper polarities and has separate obligations. Publication
+priority remains open.
+
+[Compiler and formulas](research/exact_cover_columns/tiles/README.md) ·
+[Four-row obstruction](research/exact_cover_columns/tiles/TileFour.lean) ·
+[Strict lower bound](research/exact_cover_columns/tiles/TileStrict.lean) ·
+[Assembly and minima](research/exact_cover_columns/tiles/TileMinimum.lean) ·
+[Membership and attainment](research/exact_cover_columns/tiles/TileRealize.lean).

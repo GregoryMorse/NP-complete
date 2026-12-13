@@ -32740,6 +32740,365 @@
           "binary-csp",
           "finite-csp"
         ]
+      },
+      {
+        "id": "three-port-exact-cover",
+        "verification": "results/cover-tiles-lean.json",
+        "evidence": "kernel_checked_component",
+        "theorems": [
+          "CoverTiles.readPort",
+          "CoverTiles.wordSize",
+          "CoverTiles.five",
+          "CoverTiles.four",
+          "CoverTiles.localCodec",
+          "CoverTiles.portSmall",
+          "CoverTiles.blockClean",
+          "CoverTiles.atIndex",
+          "CoverTiles.ports",
+          "CoverTiles.first",
+          "CoverTiles.tail",
+          "CoverTiles.endBit",
+          "CoverTiles.complete",
+          "CoverTiles.restore",
+          "CoverTiles.decision",
+          "CoverTiles.plain",
+          "CoverTiles.doubled",
+          "CoverTiles.singleCount",
+          "CoverTiles.addOne",
+          "CoverTiles.join",
+          "CoverTiles.Projection.noAll",
+          "CoverTiles.Projection.extra",
+          "CoverTiles.complement",
+          "CoverTiles.affine",
+          "CoverTiles.addCount",
+          "CoverTiles.localClosed",
+          "CoverTiles.normalized",
+          "CoverTiles.trueClauses",
+          "CoverTiles.codeSize",
+          "CoverTiles.makeClean",
+          "CoverTiles.makeCodec",
+          "CoverTiles.markersClean",
+          "CoverTiles.markersOK",
+          "CoverTiles.allClean",
+          "CoverTiles.sound",
+          "CoverTiles.small",
+          "CoverTiles.exhaust",
+          "CoverTiles.calcFour",
+          "CoverTiles.second",
+          "CoverTiles.Projection.fourth",
+          "CoverTiles.Projection.triple",
+          "CoverTiles.Projection.fork",
+          "CoverTiles.Projection.decisionRows",
+          "CoverTiles.Projection.noPure",
+          "CoverTiles.Projection.noStar",
+          "CoverTiles.Projection.noFork",
+          "CoverTiles.Projection.exactRows",
+          "CoverTiles.support",
+          "CoverTiles.filtered",
+          "CoverTiles.actual",
+          "CoverTiles.entries",
+          "CoverTiles.appendOK",
+          "CoverTiles.appendGood",
+          "CoverTiles.fits_iff",
+          "CoverTiles.fits_append",
+          "CoverTiles.nine",
+          "CoverTiles.lower",
+          "CoverTiles.layout",
+          "CoverTiles.attained",
+          "CoverTiles.aggregate",
+          "CoverTiles.minimum",
+          "CoverTiles.countWitness",
+          "CoverTiles.countZero",
+          "CoverTiles.Projection.live",
+          "CoverTiles.Projection.needed",
+          "CoverTiles.Projection.missing",
+          "CoverTiles.forkLaw",
+          "CoverTiles.starLaw",
+          "CoverTiles.forkTruth",
+          "CoverTiles.starTruth",
+          "CoverTiles.forkShape",
+          "CoverTiles.starShape",
+          "CoverTiles.starUnique",
+          "CoverTiles.admissible",
+          "CoverTiles.member",
+          "CoverTiles.deadLower",
+          "CoverTiles.liveMinimum",
+          "CoverTiles.noWord",
+          "CoverTiles.solve",
+          "CoverTiles.exactReduction",
+          "CoverTiles.twice",
+          "CoverTiles.through",
+          "CoverTiles.decisionPath",
+          "CoverTiles.exactCount",
+          "CoverTiles.twiceCount",
+          "CoverTiles.parity",
+          "CoverTiles.flip",
+          "CoverTiles.binaryLower",
+          "CoverTiles.unitLower",
+          "CoverTiles.binaryStrict",
+          "CoverTiles.Projection.two",
+          "CoverTiles.Projection.spare",
+          "CoverTiles.Projection.sparsePair",
+          "CoverTiles.Projection.detach",
+          "CoverTiles.Projection.back",
+          "CoverTiles.Projection.taken",
+          "CoverTiles.Projection.removeCount",
+          "CoverTiles.Projection.empty",
+          "CoverTiles.Projection.trim",
+          "CoverTiles.Projection.oneB",
+          "CoverTiles.Projection.atMostTwo",
+          "CoverTiles.Projection.strictRows",
+          "CoverTiles.Projection.strictExtra"
+        ],
+        "primitive_consumers": [],
+        "registered_suffix_consumers": [
+          "X01",
+          "C10-sat-exact-cover",
+          "C10-directed-hamiltonian-cycle-exact-cover",
+          "C10-undirected-hamiltonian-cycle-exact-cover",
+          "C10-tsp-exact-cover",
+          "C10-binary-ilp-exact-cover",
+          "C10-vertex-cover-exact-cover",
+          "C10-independent-set-exact-cover",
+          "C10-clique-exact-cover",
+          "C10-set-cover-exact-cover",
+          "C10-hitting-set-exact-cover",
+          "C10-graph-coloring-exact-cover",
+          "C10-3-coloring-exact-cover",
+          "C10-subset-sum-exact-cover",
+          "C10-knapsack-exact-cover",
+          "C10-partition-exact-cover",
+          "C10-max-cut-exact-cover",
+          "C10-maxsat-exact-cover",
+          "C10-weighted-partial-maxsat-exact-cover",
+          "C10-directed-hamiltonian-path-exact-cover",
+          "C10-undirected-hamiltonian-path-exact-cover",
+          "C10-st-directed-hamiltonian-path-exact-cover",
+          "C10-steiner-tree-exact-cover",
+          "C10-dominating-set-exact-cover",
+          "C10-set-packing-exact-cover",
+          "C10-3-dimensional-matching-exact-cover",
+          "C10-positive-1-in-3sat-exact-cover",
+          "C10-1-in-3sat-exact-cover",
+          "C10-nae-3sat-exact-cover",
+          "C10-positive-nae-3sat-exact-cover",
+          "C10-circuit-sat-exact-cover",
+          "C10-pseudo-boolean-sat-exact-cover",
+          "C10-qubo-threshold-exact-cover",
+          "C10-finite-csp-exact-cover",
+          "C10-binary-csp-exact-cover",
+          "C10-list-3-coloring-exact-cover",
+          "C10-precoloring-extension-3-exact-cover",
+          "C10-graph-homomorphism-exact-cover",
+          "C10-subgraph-isomorphism-exact-cover",
+          "C10-induced-subgraph-isomorphism-exact-cover",
+          "C10-feedback-vertex-set-exact-cover",
+          "C10-directed-feedback-vertex-set-exact-cover",
+          "C10-directed-feedback-arc-set-exact-cover",
+          "C10-odd-cycle-transversal-exact-cover",
+          "C10-vertex-clique-partition-exact-cover",
+          "C10-longest-path-exact-cover",
+          "C10-longest-cycle-exact-cover"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "1-in-3sat",
+            "target": "exact-cover"
+          },
+          {
+            "source": "3-coloring",
+            "target": "exact-cover"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "exact-cover"
+          },
+          {
+            "source": "3sat",
+            "target": "exact-cover"
+          },
+          {
+            "source": "binary-csp",
+            "target": "exact-cover"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "exact-cover"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "exact-cover"
+          },
+          {
+            "source": "clique",
+            "target": "exact-cover"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "exact-cover"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "exact-cover"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "exact-cover"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "exact-cover"
+          },
+          {
+            "source": "dominating-set",
+            "target": "exact-cover"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "exact-cover"
+          },
+          {
+            "source": "finite-csp",
+            "target": "exact-cover"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "exact-cover"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "exact-cover"
+          },
+          {
+            "source": "hitting-set",
+            "target": "exact-cover"
+          },
+          {
+            "source": "independent-set",
+            "target": "exact-cover"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "exact-cover"
+          },
+          {
+            "source": "knapsack",
+            "target": "exact-cover"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "exact-cover"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "exact-cover"
+          },
+          {
+            "source": "longest-path",
+            "target": "exact-cover"
+          },
+          {
+            "source": "max-cut",
+            "target": "exact-cover"
+          },
+          {
+            "source": "maxsat",
+            "target": "exact-cover"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "exact-cover"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "exact-cover"
+          },
+          {
+            "source": "partition",
+            "target": "exact-cover"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "exact-cover"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "exact-cover"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "exact-cover"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "exact-cover"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "exact-cover"
+          },
+          {
+            "source": "sat",
+            "target": "exact-cover"
+          },
+          {
+            "source": "set-cover",
+            "target": "exact-cover"
+          },
+          {
+            "source": "set-packing",
+            "target": "exact-cover"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "exact-cover"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "exact-cover"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "exact-cover"
+          },
+          {
+            "source": "subset-sum",
+            "target": "exact-cover"
+          },
+          {
+            "source": "tsp",
+            "target": "exact-cover"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "exact-cover"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "exact-cover"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "exact-cover"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "exact-cover"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "exact-cover"
+          }
+        ],
+        "applicable_contracts": [
+          "decision",
+          "exact",
+          "strict_division"
+        ],
+        "strict_factor": 2,
+        "scope": "Fix the incoming 3SAT conversion, normalized clauses and paired variable rows. Use independent positive exact-cover blocks. For each ternary clause designate one element per port with at least two helper marks apiece. Extra elements have degree at least three. Minimize rows, elements and incidences simultaneously. Strict counting can use uniform local multiplicities or a detached tag. The explicit empty-clause branch uses a minimal impossible instance.",
+        "full_primitive_optimality": false,
+        "full_route_optimality": false
       }
     ],
     "reusable_modules": [
@@ -33594,7 +33953,7 @@
   "ordered_cells": 2500,
   "globally_proven_cells": 0,
   "witness_width_optimality_cells": 56,
-  "scoped_route_optimality_cells": 1872,
+  "scoped_route_optimality_cells": 1919,
   "interpretation": "Unproved is not a claim of suboptimality or existence under each raw count contract. Normalized variants remain separately named.",
   "cells": [
     {
@@ -33726,6 +34085,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-sat-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -34411,7 +34773,10 @@
       "target": "exact-cover",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
+      ]
     },
     {
       "source": "3sat",
@@ -35042,6 +35407,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-cycle-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -35625,6 +35993,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-cycle-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -36229,6 +36600,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-tsp-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -36839,6 +37213,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-ilp-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -37520,6 +37897,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-cover-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -38241,6 +38621,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-independent-set-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -38970,6 +39353,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-clique-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -40297,6 +40683,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-cover-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -40959,6 +41348,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-hitting-set-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -41595,6 +41987,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-coloring-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -42199,6 +42594,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-coloring-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -42823,6 +43221,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subset-sum-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -43489,6 +43890,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-knapsack-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -44124,6 +44528,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-partition-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -44740,6 +45147,9 @@
       ],
       "lean_verified_conditional_count_routes": [
         "odd-clique-division-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -45395,6 +45805,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-maxsat-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -45999,6 +46412,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-weighted-partial-maxsat-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -46597,6 +47013,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-hamiltonian-path-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -47198,6 +47617,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-undirected-hamiltonian-path-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -47784,6 +48206,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-st-directed-hamiltonian-path-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -48376,6 +48801,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-steiner-tree-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -48989,6 +49417,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-dominating-set-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -49652,6 +50083,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-set-packing-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -50927,6 +51361,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-3-dimensional-matching-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -52099,6 +52536,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-1-in-3sat-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -52694,6 +53134,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-1-in-3sat-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -53292,6 +53735,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-nae-3sat-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -53896,6 +54342,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-positive-nae-3sat-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -54500,6 +54949,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-circuit-sat-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -55133,6 +55585,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-pseudo-boolean-sat-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -55743,6 +56198,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-qubo-threshold-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -56350,6 +56808,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-finite-csp-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -56943,6 +57404,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-binary-csp-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -57542,6 +58006,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-list-3-coloring-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -58141,6 +58608,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-precoloring-extension-3-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -58734,6 +59204,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-graph-homomorphism-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -59333,6 +59806,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-subgraph-isomorphism-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -59932,6 +60408,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-induced-subgraph-isomorphism-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -60531,6 +61010,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-feedback-vertex-set-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -61141,6 +61623,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-vertex-set-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -61751,6 +62236,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-directed-feedback-arc-set-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -62361,6 +62849,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-odd-cycle-transversal-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -62971,6 +63462,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-vertex-clique-partition-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -63605,6 +64099,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-path-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {
@@ -64233,6 +64730,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_exact_routes": [
         "C10-longest-cycle-exact-cover"
+      ],
+      "lean_scoped_route_components": [
+        "three-port-exact-cover"
       ]
     },
     {

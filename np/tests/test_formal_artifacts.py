@@ -1625,11 +1625,15 @@ class FormalArtifactTests(unittest.TestCase):
                               ('positive-exact-one-polarity-bank', 49), ('layered-graph-maps', 147),
                               ('shifted-pinned-color-path', 96), ('shifted-labelled-color-path', 97),
                               ('first-true-subset-choices', 172), ('signed-clause-tables', 86),
-                              ('semijoin-table-support', 100)):
+                              ('semijoin-table-support', 100), ('three-port-exact-cover', 47)):
             part = components[key]
             actual = {(c['source'], c['target']) for c in atlas['cells']
                       if key in c.get('lean_scoped_route_components', ())}
             self.assertEqual(len(actual), expected)
+            if key == 'three-port-exact-cover':
+                excluded = {'exact-cover', 'x3c', 'perfect-3-dimensional-matching'}
+                self.assertEqual(actual, {(s, 'exact-cover') for s in atlas['selected_problems']
+                                          if s not in excluded})
             if key == 'semijoin-table-support':
                 self.assertEqual(len(part['registered_suffix_consumers']), 98)
                 self.assertEqual(set(part['identity_inputs']), {'binary-csp', 'finite-csp'})

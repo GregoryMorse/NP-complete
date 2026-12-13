@@ -3198,6 +3198,24 @@ def checked_suffix_component(data, components, audit, *, key, direct_proofs, exp
         full_primitive_optimality=False, full_route_optimality=False)]
 
 
+def cover_tile_components(data, formal):
+    """Replace only X01 after an independently checked bijective prefix."""
+    from np.research.exact_cover_columns.tiles import verify as audit
+
+    return checked_suffix_component(
+        data, formal['components'], audit, key='three-port-exact-cover',
+        direct_proofs=('exact-cover-private-agreement',), family_routes=family_exact_routes(formal),
+        expected_replay=dict(profiles=269, negative=4, layouts=807, round_trips=4332),
+        expected_profiles=dict(decision_words=47, exact_words=47, strict_division_words=94),
+        expected_fields=dict(tests_run=6, census=dict(shapes=1287, viable=39, fourth=6304)),
+        scope='Fix the incoming 3SAT conversion, normalized clauses and paired variable rows. '
+              'Use independent positive exact-cover blocks. For each ternary clause designate '
+              'one element per port with at least two helper marks apiece. Extra elements have '
+              'degree at least three. Minimize rows, elements and incidences simultaneously. '
+              'Strict counting can use uniform local multiplicities or a detached tag. '
+              'The explicit empty-clause branch uses a minimal impossible instance.')
+
+
 def table_support_components(data, formal):
     """Fixed table inputs include direct same-problem calls with no registry route ID."""
     from np.research.finite_tables.support import verify as audit
@@ -4987,4 +5005,5 @@ def formal_components(data):
     result['components'].extend(subset_choice_components(data, result))
     result['components'].extend(clause_table_components(data, result))
     result['components'].extend(table_support_components(data, result))
+    result['components'].extend(cover_tile_components(data, result))
     return result

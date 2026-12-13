@@ -37,6 +37,7 @@ def main():
                     'np.tests.test_clique_choices'))
     modules.extend(('np.tests.test_clause_tables', 'np.tests.test_clause_tables_context'))
     modules.extend(('np.tests.test_table_support', 'np.tests.test_table_support_context'))
+    modules.extend(('np.tests.test_cover_tiles', 'np.tests.test_cover_tiles_context'))
     modules.append('np.tests.test_parity_sum_context')
     modules.append('np.tests.test_parity_slices')
     modules.append('np.tests.test_word_programs')
@@ -153,7 +154,9 @@ def main():
               ROOT/'research/subset_choices/README.md', ROOT/'tests/test_clique_choices.py',
               ROOT/'research/finite_tables/compiled/README.md', ROOT/'tests/test_clause_tables.py',
               ROOT/'tests/test_clause_tables_context.py', ROOT/'tests/test_table_support.py',
-              ROOT/'tests/test_table_support_context.py', ROOT/'research/finite_tables/support/README.md']
+              ROOT/'tests/test_table_support_context.py', ROOT/'research/finite_tables/support/README.md',
+              ROOT/'tests/test_cover_tiles.py', ROOT/'tests/test_cover_tiles_context.py',
+              ROOT/'research/exact_cover_columns/tiles/README.md']
     files += [ROOT/'RESEARCH_RESULTS.md',ROOT/'PAPERS.md',ROOT/'research/ranked_choices/README.md',
               ROOT/'research/component_recoding.py',ROOT/'research/or4_optimality.py',ROOT/'research/or4_optimality.json',ROOT/'tests/test_component_recoding.py']
     files += [ROOT/p for p in research_sources]+[ROOT/'results/research_verification.json']
@@ -256,6 +259,7 @@ def main():
                  'matching-correlations-lean.json', 'positive-bank-lean.json', 'terminal-orientation-lean.json',
                  'layered-maps-lean.json', 'color-path-lean.json', 'color-terminal-lean.json',
                  'subset-choices-lean.json', 'clause-tables-lean.json', 'table-support-lean.json',
+                 'cover-tiles-lean.json',
                  'tsp-sorted-tour-lean.json', 'tsp-tour-decoder-lean.json', 'tsp-arithmetic-lean.json',
                  'tsp-cycle-frontier-lean.json', 'tsp-degree-rows-lean.json', 'tsp-registered-routes-lean.json',
                  'tsp-exact-two-minima-lean.json', 'tsp-compact-cnf-lean.json', 'ranked-counted-routes-lean.json',
