@@ -1633,7 +1633,8 @@ class FormalArtifactTests(unittest.TestCase):
                               ('shifted-pinned-color-path', 96), ('shifted-labelled-color-path', 97),
                               ('first-true-subset-choices', 172), ('signed-clause-tables', 86),
                               ('semijoin-table-support', 100), ('three-port-exact-cover', 47),
-                              ('rank-steiner-penalty', 49), ('signed-nae-fibers', 48)):
+                              ('rank-steiner-penalty', 49), ('signed-nae-fibers', 48),
+                              ('direct-positive-nae-aliases', 1), ('counted-positive-nae-aliases', 48)):
             part = components[key]
             actual = {(c['source'], c['target']) for c in atlas['cells']
                       if key in c.get('lean_scoped_route_components', ())}
@@ -1651,9 +1652,17 @@ class FormalArtifactTests(unittest.TestCase):
                 self.assertEqual(set(part['identity_inputs']), {'binary-csp', 'finite-csp'})
                 self.assertEqual(actual, {(s, t) for s in atlas['selected_problems']
                                           for t in ('finite-csp', 'binary-csp')})
+            if key == 'direct-positive-nae-aliases':
+                self.assertEqual(actual, {('nae-3sat', 'positive-nae-3sat')})
+                self.assertEqual(part['strict_factor'], 2)
             if key == 'shifted-labelled-color-path':
                 self.assertEqual(part['applicable_contracts'], ['decision', 'strict_division'])
                 self.assertEqual(part['strict_factor'], 6)
+            elif key == 'counted-positive-nae-aliases':
+                self.assertEqual(part['applicable_contracts'], ['decision', 'strict_division'])
+                self.assertEqual(part['strict_factor'], 2)
+                self.assertEqual(actual, {(s, 'positive-nae-3sat') for s in atlas['selected_problems']
+                                          if s not in {'nae-3sat', 'positive-nae-3sat'}})
             elif key == 'signed-nae-fibers':
                 self.assertEqual(part['applicable_contracts'], ['decision', 'strict_division'])
                 self.assertEqual(part['strict_factor'], 2)

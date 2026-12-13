@@ -3216,6 +3216,32 @@ def checked_suffix_component(data, components, audit, *, key, direct_proofs, exp
         full_primitive_optimality=False, full_route_optimality=False)]
 
 
+def nae_alias_components(data, formal):
+    """Distinguish B06's direct bijection from an incoming raw phase."""
+    from np.research.nae_reverse.aliases import verify as audit
+
+    shared = dict(
+        direct_proofs=('positive-nae-registered-routes',),
+        expected_replay=dict(profiles=479, layouts=1437, round_trips=6465),
+        expected_fields=dict(tests_run=6, census=dict(profiles=479, negative=88, smaller=343,
+                                                      saved_labels=613, saved_rows=985)))
+    scope = ('Keep the oriented input wires, separate mixed-sign ports, five-label phase '
+             'header and indexed independent tests. Compare labels, simple triples and '
+             'occurrences. Allow arbitrary helpers and shared rows within the complement '
+             'bank. Fix the contradiction and copy branches. ')
+    direct = checked_suffix_component(
+        data, formal['components'], audit, key='direct-positive-nae-aliases', **shared,
+        expected_profiles=dict(decision_words=1, exact_words=1, strict_division_words=2),
+        scope=scope + 'The direct raw map is bijective. Strict division requires a spare '
+                      'bit on positive instances. Use a single isolated tag for that control.')
+    counted = checked_suffix_component(
+        data, formal['components'], audit, key='counted-positive-nae-aliases', **shared, labelled=True,
+        expected_profiles=dict(decision_words=96, exact_words=48, strict_division_words=96),
+        scope=scope + 'Fix the incoming conversion to signed NAE for each contract. Its '
+                      'raw divisor two survives. Exact uses a different, pinned endpoint.')
+    return direct + counted
+
+
 def nae_fiber_components(data, formal):
     """The raw signed endpoint has even counts. The pinned control is separate."""
     from np.research.nae_reverse.fibers import verify as audit
@@ -5064,4 +5090,5 @@ def formal_components(data):
     result['components'].extend(cover_tile_components(data, result))
     result['components'].extend(steiner_rank_components(data, result))
     result['components'].extend(nae_fiber_components(data, result))
+    result['components'].extend(nae_alias_components(data, result))
     return result

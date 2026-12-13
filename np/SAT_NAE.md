@@ -90,6 +90,18 @@ row per label for arbitrary unique-phase layouts.
 [Minimum proof](research/nae_reverse/POSITIVE_ANCHOR.md) ·
 [Checked components and finite replay](results/nae-positive-anchor-lean.json).
 
+### Smaller positive instances by reusing the phase
+
+The opt-in [wire compiler](research/nae_reverse/aliases/README.md)
+orients variables used only negatively and uses an existing header
+vertex for the complement of the first label. Write $h$ for the
+number of mixed labels other than the first and $u$ for the binary
+rows omitting it. In the phase branch the new dimensions are
+$n+h+4$ labels and $9+2h+c+u$ triples. Without mixed labels or
+binaries, the output has $n$ labels and $c$ triples. The impossible
+branch stays fixed. The signed input and positive output have equal
+counts under either common pin convention. Registered B06 is unchanged.
+
 ## Optimal isolated ternary terminal
 
 Fix three distinct retained input labels and a false reference.

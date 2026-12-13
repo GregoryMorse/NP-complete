@@ -41,6 +41,7 @@ def main():
     modules.extend(('np.tests.test_steiner_rank', 'np.tests.test_steiner_rank_context'))
     modules.extend(('np.tests.test_nae_fibers', 'np.tests.test_nae_fibers_context'))
     modules.append('np.tests.test_nae_width')
+    modules.extend(('np.tests.test_nae_aliases', 'np.tests.test_nae_aliases_context'))
     modules.append('np.tests.test_parity_sum_context')
     modules.append('np.tests.test_parity_slices')
     modules.append('np.tests.test_word_programs')
@@ -164,6 +165,8 @@ def main():
               ROOT/'research/steiner/rank/README.md',
               ROOT/'tests/test_nae_fibers.py', ROOT/'tests/test_nae_fibers_context.py',
               ROOT/'research/nae_reverse/fibers/README.md',
+              ROOT/'tests/test_nae_aliases.py', ROOT/'tests/test_nae_aliases_context.py',
+              ROOT/'research/nae_reverse/aliases/README.md',
               ROOT/'research/nae_reverse/width/README.md', ROOT/'tests/test_nae_width.py']
     files += [ROOT/'RESEARCH_RESULTS.md',ROOT/'PAPERS.md',ROOT/'research/ranked_choices/README.md',
               ROOT/'research/component_recoding.py',ROOT/'research/or4_optimality.py',ROOT/'research/or4_optimality.json',ROOT/'tests/test_component_recoding.py']
@@ -268,6 +271,7 @@ def main():
                  'layered-maps-lean.json', 'color-path-lean.json', 'color-terminal-lean.json',
                  'subset-choices-lean.json', 'clause-tables-lean.json', 'table-support-lean.json',
                  'cover-tiles-lean.json', 'steiner-rank-lean.json', 'nae-fibers-lean.json',
+                 'nae-aliases-lean.json',
                  'tsp-sorted-tour-lean.json', 'tsp-tour-decoder-lean.json', 'tsp-arithmetic-lean.json',
                  'tsp-cycle-frontier-lean.json', 'tsp-degree-rows-lean.json', 'tsp-registered-routes-lean.json',
                  'tsp-exact-two-minima-lean.json', 'tsp-compact-cnf-lean.json', 'ranked-counted-routes-lean.json',

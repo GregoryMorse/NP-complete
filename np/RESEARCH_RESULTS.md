@@ -3133,3 +3133,28 @@ direction argument. Publication priority remains open.
 
 [Proof, sharpness and limits](research/nae_reverse/width/README.md)
 · [Lean audit and cross-language replay](results/nae-width-lean.json).
+
+## RR121. Reusing the NAE phase and pricing shared complement constraints
+
+The signed-to-positive compiler can use the existing opposite phase
+vertex for the first label and invert every variable used only
+negatively. A common color change keeps the first coordinate pinned
+when necessary. With $r$ mixed labels other than the first, $c$
+retained rows and $u$ binary rows missing the first, the active
+layout has $n+r+4$ labels and $9+2r+c+u$ simple triples.
+
+For an independent complement bank the $2r$ rows are sharp, even
+with shared helpers and rows touching different pairs. One valid
+word suffices. Flipping either endpoint of each pair must falsify a
+different triple. P139 gives the critical-edge observation. The
+candidate contribution is its application to shared complement
+constraints and the resulting count-preserving layout. Publication
+priority is open. The whole formula comparison fixes the orientation,
+five-label header and separate indexed tests.
+
+The [compiler and proof](research/nae_reverse/aliases/README.md)
+save 613 labels and 985 triples in aggregate over 479 test inputs
+relative to the earlier compact phase-pair version. The
+[audit](results/nae-aliases-lean.json) compares both witness maps
+in Lean and Python. Only the direct signed-to-positive path preserves
+raw counts one for one among these 49 new pairs.
