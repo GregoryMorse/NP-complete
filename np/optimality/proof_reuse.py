@@ -3198,6 +3198,24 @@ def checked_suffix_component(data, components, audit, *, key, direct_proofs, exp
         full_primitive_optimality=False, full_route_optimality=False)]
 
 
+def nae_fiber_components(data, formal):
+    """The raw signed endpoint has even counts. The pinned control is separate."""
+    from np.research.nae_reverse.fibers import verify as audit
+
+    return checked_suffix_component(
+        data, formal['components'], audit, key='signed-nae-fibers',
+        direct_proofs=('nae-reverse-registered-routes',), labelled=True, strict_factor=2,
+        expected_replay=dict(profiles=272, negative=4, layouts=816, round_trips=4532),
+        expected_profiles=dict(decision_words=96, exact_words=48, strict_division_words=96),
+        expected_fields=dict(tests_run=6, census=dict(shapes=816, missing=746, additive=70)),
+        scope='Fix the incoming SAT conversion, one phase and private clause blocks. '
+              'For long clauses keep the first k-3 prefix steps. Compare all signed ternary '
+              'terminals with independent formal inputs and arbitrary private signals, '
+              'requiring positive uniform multiplicity for counting. Minimize labels, rows '
+              'and occurrences. Raw signed NAE has divisor two. The exact companion pins '
+              'the reference and has a distinct target relation.')
+
+
 def steiner_rank_components(data, formal):
     """Use the verified rank rule after a fixed exact prefix ending in Exact Cover."""
     from np.research.steiner.rank import verify as audit
@@ -5027,4 +5045,5 @@ def formal_components(data):
     result['components'].extend(table_support_components(data, result))
     result['components'].extend(cover_tile_components(data, result))
     result['components'].extend(steiner_rank_components(data, result))
+    result['components'].extend(nae_fiber_components(data, result))
     return result

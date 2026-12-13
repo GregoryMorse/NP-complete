@@ -3082,3 +3082,27 @@ its decision exceptions and the profile-wide counting lower bound.
 Publication priority remains open. The proof leaves the prior route
 fixed for all 49 incoming pairs. [Formulas and proof](research/steiner/rank/README.md)
 · [Lean audit and exhaustive mask tests](results/steiner-rank-lean.json).
+
+## RR119. Three-row NAE identities for arbitrary private states
+
+Every three-row signed NAE gadget projecting ternary OR with a retained
+reference satisfies $N_i+N_j=N_k$ for some three positive boundary
+words. Here $N_x$ counts the extensions of word $x$. The identity
+holds on each private state and survives summation. Uniform positive
+counts would force $2q=q$. The argument even allows a private literal
+to read an arbitrary Boolean function of the shared hidden state when
+uniformity is required on all fourteen nonconstant boundary words.
+
+The proof reduces to sixteen response families. Of their 816 unordered
+triples, 746 miss a required input and 70 have an additive identity.
+Lean checks the masks, classification, equations and passage to any
+finite helper count. A complement argument covers pinned counts and
+raw multiplicities for ordinary signed literals.
+
+P130 gives the four-row construction. RR056 includes a finite-support
+exclusion. The candidate contribution is the pointwise identity and
+the stronger model of private signals. P138 provides background on
+gadget signatures. Publication priority remains open. The
+[formula theorem](research/nae_reverse/fibers/README.md) fixes the
+prefix of clauses wider than three and applies to 48 incoming paths.
+[Kernel and Python audit](results/nae-fibers-lean.json).

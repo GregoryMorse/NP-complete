@@ -33438,6 +33438,334 @@
         "scope": "Fix the incoming exact conversion and indexed incidence graph with row-size root weights. Reject isolated elements first. For fixed universe size and rank minimize uniform nonnegative incidence weight, budget and shared unsigned fields. Strict division allows independent tag choices with a fixed divisor per profile. An extra binary edge is necessary on profiles admitting covers.",
         "full_primitive_optimality": false,
         "full_route_optimality": false
+      },
+      {
+        "id": "signed-nae-fibers",
+        "verification": "results/nae-fibers-lean.json",
+        "evidence": "kernel_checked_component",
+        "theorems": [
+          "NaeFibers.keyRange",
+          "NaeFibers.checked",
+          "NaeFibers.sorted",
+          "NaeFibers.swap12",
+          "NaeFibers.swap23",
+          "NaeFibers.separate",
+          "NaeFibers.literalBits",
+          "NaeFibers.maskBits",
+          "NaeFibers.choice",
+          "NaeFibers.classes",
+          "NaeFibers.responseBit",
+          "NaeFibers.inClass",
+          "NaeFibers.rowClass",
+          "NaeFibers.omitted",
+          "NaeFibers.twoStates",
+          "NaeFibers.decisionBound",
+          "NaeFibers.combinedBit",
+          "NaeFibers.relation",
+          "NaeFibers.uniformBound",
+          "NaeFibers.fiberPos",
+          "NaeFibers.wideWant",
+          "NaeFibers.projectWide",
+          "NaeFibers.blockBound",
+          "NaeFibers.attained",
+          "NaeFibers.sizes",
+          "NaeFibers.priceOK",
+          "NaeFibers.priceMin",
+          "NaeFibers.bankMin",
+          "NaeFibers.twice",
+          "NaeFibers.flipInput",
+          "NaeFibers.flipResponse",
+          "NaeFibers.flipCount",
+          "NaeFibers.pinned",
+          "NaeFibers.rawMultiplier",
+          "NaeFibers.Split.subLinks",
+          "NaeFibers.Split.subEmit",
+          "NaeFibers.Split.linkLaw",
+          "NaeFibers.Split.soundLinks",
+          "NaeFibers.Split.soundPart",
+          "NaeFibers.Split.soundEmit",
+          "NaeFibers.Split.size",
+          "NaeFibers.Split.safe",
+          "NaeFibers.Split.push",
+          "NaeFibers.Split.pull",
+          "NaeFibers.Split.decision",
+          "NaeFibers.Split.decisionSize",
+          "NaeFibers.Split.through",
+          "NaeFibers.Split.decideThrough",
+          "NaeFibers.Split.normalizedCount",
+          "NaeFibers.Split.rawCount",
+          "NaeFibers.measure",
+          "NaeFibers.deadLower",
+          "NaeFibers.minCost",
+          "NaeFibers.bankOK",
+          "NaeFibers.sumRows",
+          "NaeFibers.member",
+          "NPFormal.NaeTape.relative_preserves",
+          "NPFormal.NaeTape.tape_iff",
+          "NPFormal.NaeEmission.pack_semantics",
+          "NPFormal.NaeWitnesses.build_tag",
+          "NPFormal.NaeWitnesses.build_decode",
+          "NPFormal.NaeWitnesses.recover_word",
+          "NPFormal.NaeWitnesses.normalized",
+          "NPFormal.NaeWitnesses.counted",
+          "NPFormal.NaeWitnesses.normalizedThree",
+          "NPFormal.NaeWitnesses.countedThree",
+          "NPFormal.NaeSizes.parameters",
+          "NPFormal.NaeSizes.raw_factor"
+        ],
+        "primitive_consumers": [],
+        "registered_suffix_consumers": [
+          "B03-sat-nae-3sat",
+          "B03-3sat-nae-3sat",
+          "C25-factor-directed-hamiltonian-cycle-nae-3sat",
+          "C25-factor-undirected-hamiltonian-cycle-nae-3sat",
+          "C25-factor-tsp-nae-3sat",
+          "C25-factor-binary-ilp-nae-3sat",
+          "C25-factor-vertex-cover-nae-3sat",
+          "C25-factor-independent-set-nae-3sat",
+          "C25-factor-clique-nae-3sat",
+          "C25-factor-exact-cover-nae-3sat",
+          "C25-factor-set-cover-nae-3sat",
+          "C25-factor-hitting-set-nae-3sat",
+          "C25-factor-graph-coloring-nae-3sat",
+          "C25-factor-3-coloring-nae-3sat",
+          "C25-factor-subset-sum-nae-3sat",
+          "C25-factor-knapsack-nae-3sat",
+          "C25-factor-partition-nae-3sat",
+          "C25-factor-max-cut-nae-3sat",
+          "C25-factor-maxsat-nae-3sat",
+          "C25-factor-weighted-partial-maxsat-nae-3sat",
+          "C25-factor-directed-hamiltonian-path-nae-3sat",
+          "C25-factor-undirected-hamiltonian-path-nae-3sat",
+          "C25-factor-st-directed-hamiltonian-path-nae-3sat",
+          "C25-factor-steiner-tree-nae-3sat",
+          "C25-factor-dominating-set-nae-3sat",
+          "C25-factor-set-packing-nae-3sat",
+          "C25-factor-x3c-nae-3sat",
+          "C25-factor-3-dimensional-matching-nae-3sat",
+          "C25-factor-perfect-3-dimensional-matching-nae-3sat",
+          "C25-factor-positive-1-in-3sat-nae-3sat",
+          "C25-factor-1-in-3sat-nae-3sat",
+          "C25-factor-circuit-sat-nae-3sat",
+          "C25-factor-pseudo-boolean-sat-nae-3sat",
+          "C25-factor-qubo-threshold-nae-3sat",
+          "C25-factor-finite-csp-nae-3sat",
+          "C25-factor-binary-csp-nae-3sat",
+          "C25-factor-list-3-coloring-nae-3sat",
+          "C25-factor-precoloring-extension-3-nae-3sat",
+          "C25-factor-graph-homomorphism-nae-3sat",
+          "C25-factor-subgraph-isomorphism-nae-3sat",
+          "C25-factor-induced-subgraph-isomorphism-nae-3sat",
+          "C25-factor-feedback-vertex-set-nae-3sat",
+          "C25-factor-directed-feedback-vertex-set-nae-3sat",
+          "C25-factor-directed-feedback-arc-set-nae-3sat",
+          "C25-factor-odd-cycle-transversal-nae-3sat",
+          "C25-factor-vertex-clique-partition-nae-3sat",
+          "C25-factor-longest-path-nae-3sat",
+          "C25-factor-longest-cycle-nae-3sat"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "1-in-3sat",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "3-coloring",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "3sat",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "binary-csp",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "clique",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "dominating-set",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "exact-cover",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "finite-csp",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "hitting-set",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "independent-set",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "knapsack",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "longest-path",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "max-cut",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "maxsat",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "partition",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "sat",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "set-cover",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "set-packing",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "subset-sum",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "tsp",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "nae-3sat"
+          },
+          {
+            "source": "x3c",
+            "target": "nae-3sat"
+          }
+        ],
+        "applicable_contracts": [
+          "decision",
+          "strict_division"
+        ],
+        "strict_factor": 2,
+        "scope": "Fix the incoming SAT conversion, one phase and private clause blocks. For long clauses keep the first k-3 prefix steps. Compare all signed ternary terminals with independent formal inputs and arbitrary private signals, requiring positive uniform multiplicity for counting. Minimize labels, rows and occurrences. Raw signed NAE has divisor two. The exact companion pins the reference and has a distinct target relation.",
+        "full_primitive_optimality": false,
+        "full_route_optimality": false
       }
     ],
     "reusable_modules": [
@@ -34292,7 +34620,7 @@
   "ordered_cells": 2500,
   "globally_proven_cells": 0,
   "witness_width_optimality_cells": 56,
-  "scoped_route_optimality_cells": 1968,
+  "scoped_route_optimality_cells": 2016,
   "interpretation": "Unproved is not a claim of suboptimality or existence under each raw count contract. Normalized variants remain separately named.",
   "cells": [
     {
@@ -34722,7 +35050,10 @@
       "target": "nae-3sat",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
+      ]
     },
     {
       "source": "sat",
@@ -35415,7 +35746,10 @@
       "target": "nae-3sat",
       "decision_global_optimality": "not_proven",
       "exact_global_optimality": "not_proven",
-      "uniform_division_global_optimality": "not_proven"
+      "uniform_division_global_optimality": "not_proven",
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
+      ]
     },
     {
       "source": "3sat",
@@ -36017,6 +36351,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-directed-hamiltonian-cycle-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -36618,6 +36955,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-undirected-hamiltonian-cycle-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -37237,6 +37577,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-tsp-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -37850,6 +38193,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-binary-ilp-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -38565,6 +38911,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-vertex-cover-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -39296,6 +39645,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-independent-set-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -40035,6 +40387,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-clique-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -40693,6 +41048,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-exact-cover-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -41336,6 +41694,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-set-cover-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -42004,6 +42365,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-hitting-set-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -42639,6 +43003,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-graph-coloring-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -43243,6 +43610,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-3-coloring-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -43890,6 +44260,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-subset-sum-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -44551,6 +44924,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-knapsack-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -45183,6 +45559,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-partition-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -45838,6 +46217,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-max-cut-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -46475,6 +46857,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-maxsat-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -47085,6 +47470,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-weighted-partial-maxsat-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -47683,6 +48071,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-directed-hamiltonian-path-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -48299,6 +48690,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-undirected-hamiltonian-path-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -48882,6 +49276,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-st-directed-hamiltonian-path-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -49486,6 +49883,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-steiner-tree-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -50093,6 +50493,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-dominating-set-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -50798,6 +51201,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-set-packing-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -51430,6 +51836,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-x3c-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -52046,6 +52455,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-3-dimensional-matching-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -52626,6 +53038,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-perfect-3-dimensional-matching-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -53227,6 +53642,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-positive-1-in-3sat-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -53831,6 +54249,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-1-in-3sat-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -55667,6 +56088,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-circuit-sat-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -56306,6 +56730,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-pseudo-boolean-sat-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -56922,6 +57349,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-qubo-threshold-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -57535,6 +57965,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-finite-csp-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -58134,6 +58567,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-binary-csp-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -58739,6 +59175,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-list-3-coloring-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -59344,6 +59783,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-precoloring-extension-3-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -59943,6 +60385,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-graph-homomorphism-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -60548,6 +60993,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-subgraph-isomorphism-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -61153,6 +61601,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-induced-subgraph-isomorphism-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -61764,6 +62215,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-feedback-vertex-set-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -62380,6 +62834,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-directed-feedback-vertex-set-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -62996,6 +63453,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-directed-feedback-arc-set-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -63612,6 +64072,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-odd-cycle-transversal-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -64231,6 +64694,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-vertex-clique-partition-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -64868,6 +65334,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-longest-path-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {
@@ -65502,6 +65971,9 @@
       "uniform_division_global_optimality": "not_proven",
       "lean_verified_uniform_count_routes": [
         "C25-factor-longest-cycle-nae-3sat"
+      ],
+      "lean_scoped_route_components": [
+        "signed-nae-fibers"
       ]
     },
     {

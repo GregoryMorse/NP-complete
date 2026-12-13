@@ -1626,7 +1626,7 @@ class FormalArtifactTests(unittest.TestCase):
                               ('shifted-pinned-color-path', 96), ('shifted-labelled-color-path', 97),
                               ('first-true-subset-choices', 172), ('signed-clause-tables', 86),
                               ('semijoin-table-support', 100), ('three-port-exact-cover', 47),
-                              ('rank-steiner-penalty', 49)):
+                              ('rank-steiner-penalty', 49), ('signed-nae-fibers', 48)):
             part = components[key]
             actual = {(c['source'], c['target']) for c in atlas['cells']
                       if key in c.get('lean_scoped_route_components', ())}
@@ -1647,6 +1647,11 @@ class FormalArtifactTests(unittest.TestCase):
             if key == 'shifted-labelled-color-path':
                 self.assertEqual(part['applicable_contracts'], ['decision', 'strict_division'])
                 self.assertEqual(part['strict_factor'], 6)
+            elif key == 'signed-nae-fibers':
+                self.assertEqual(part['applicable_contracts'], ['decision', 'strict_division'])
+                self.assertEqual(part['strict_factor'], 2)
+                self.assertEqual(actual, {(s, 'nae-3sat') for s in atlas['selected_problems']
+                                          if s not in {'nae-3sat', 'positive-nae-3sat'}})
             else:
                 self.assertEqual(part['applicable_contracts'], ['decision', 'exact', 'strict_division'])
             self.assertFalse(part['full_route_optimality'] or part['full_primitive_optimality'])

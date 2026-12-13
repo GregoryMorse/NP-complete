@@ -203,6 +203,17 @@ fibers and raw factor-two fibers. Free phase permits only even raw
 fiber sizes.
 [Exhaustive uniform-factor replay](results/nae-terminal-uniform.json).
 
+### A helper-independent identity proof
+
+The [new signed NAE proof](research/nae_reverse/fibers/README.md)
+checks the four-triple lower bound in Lean without padding private
+labels. It derives a linear identity on three positive fiber counts
+for every three-row candidate projecting OR. The proof also covers
+the raw divisor and passes the minimum to private formula blocks.
+The [audit](results/nae-fibers-lean.json) compares the decision,
+pinned exact and raw factor-two tapes. The two-row decision compiler
+is now available through `np.research.nae_reverse.fibers.routes.build`.
+
 ## Decision optimum for isolated OR of any width
 
 For $k\ge 2$ distinct retained inputs and a pinned reference, the minimum
