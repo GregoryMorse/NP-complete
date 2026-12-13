@@ -2951,3 +2951,39 @@ Tags correlated across overlapping clauses remain outside this class.
 [Proved selector](research/subset_choices/CliqueSelect.lean) ·
 [Compiler and exact divisor](research/subset_choices/CliqueCompiler.lean) ·
 [Tests](tests/test_clique_choices.py).
+
+## RR115. Two optimal ways to double signed clause table counts
+
+**Candidate result.** Lean proves the strict cost frontier for private
+clause tables with fixed Boolean ports. Arity is capped at two or
+three. Short clauses allow arbitrary conjunctions on those ports.
+Each wider clause has a private hidden label and a binary table per
+port. The proof minimizes variables, total domain values, table count,
+scope incidences, tuples and tuple entries. Priority remains open.
+
+The key lower bound allows rivals with nonuniform local fibers.
+Suppose the product must have two or more extensions for every
+independent combination of satisfying local words. If every star had
+a word with exactly one extension, those words together would violate
+the requirement. Thus at least one star must pay the full doubling
+cost. This argument also covers clauses whose inputs overlap because
+the condition explicitly requires independent local correctness.
+
+A free bit costs one variable and two domain values. Doubling a
+shortest wide clause of width d instead costs d domain values and
+H(d) extra tuples, where H(d) = d² + d(d−1)/2. Each tuple contains
+two entries. The other coordinates are unchanged. Both constructions
+give exactly twice the ordinary count. With no wide clause only the
+free bit remains. Correlated tags and different helper architectures
+are outside this result.
+
+For one ternary clause the binary compiler reduces the registered
+composition from five to four variables and from 15 to 12 tuples
+with the same seven solutions. The finite target illustrates the
+limit of the comparison. A helper-free table takes 21 tuple entries
+and the registered circuit takes 18 using an extra variable.
+
+[Scope and formulas](research/finite_tables/compiled/README.md) ·
+[Product lower bound](research/finite_tables/compiled/TableMinimum.lean) ·
+[Strict selector](research/finite_tables/compiled/TableFrontier.lean) ·
+[Typed count laws](research/finite_tables/compiled/TableCompiler.lean).

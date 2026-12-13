@@ -3198,6 +3198,28 @@ def checked_suffix_component(data, components, audit, *, key, direct_proofs, exp
         full_primitive_optimality=False, full_route_optimality=False)]
 
 
+def clause_table_components(data, formal):
+    from np.research.finite_tables.compiled import verify as audit
+
+    return checked_suffix_component(
+        data, formal['components'], audit, key='signed-clause-tables',
+        direct_proofs=('typed-sat-to-table-prefix', 'typed-binary-table-endpoints'),
+        family_routes=family_exact_routes(formal),
+        expected_replay=dict(profiles=104, negative=5, tradeoffs=22, layouts=624,
+                             round_trips=5280, tables=1062),
+        expected_profiles=dict(save_variable=172, decision_words=86, exact_words=86,
+                               strict_division_words=172),
+        expected_fields=dict(tests_run=6, census=10761),
+        scope='Fix the bijective prefix, normalized clauses and retained Boolean coordinates. '
+              'Use arity cap two for binary and three for finite CSP. Short clauses permit '
+              'any local helper-free conjunction. Each wider clause has one private star '
+              'with arbitrary labels and allowed pairs. Compare variables, domain entries, '
+              'tables, scope incidences, tuples and tuple entries. Require local OR support '
+              'and strict multiplicity on all combinations of independently positive local words '
+              'or a free bit. The first-true compiler uses a free bit or doubles one shortest '
+              'wide clause. Registered C06 and C07 remain unchanged.')
+
+
 def subset_choice_components(data, formal):
     from np.research.subset_choices import verify as audit
 
@@ -4929,4 +4951,5 @@ def formal_components(data):
     result['components'].extend(layered_map_components(data, result))
     result['components'].extend(color_path_components(data, result))
     result['components'].extend(subset_choice_components(data, result))
+    result['components'].extend(clause_table_components(data, result))
     return result

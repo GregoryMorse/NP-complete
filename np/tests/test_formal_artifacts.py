@@ -1624,7 +1624,7 @@ class FormalArtifactTests(unittest.TestCase):
                               ('deletion-singleton-choices', 192), ('compact-exact-one-matching', 148),
                               ('positive-exact-one-polarity-bank', 49), ('layered-graph-maps', 147),
                               ('shifted-pinned-color-path', 96), ('shifted-labelled-color-path', 97),
-                              ('first-true-subset-choices', 172)):
+                              ('first-true-subset-choices', 172), ('signed-clause-tables', 86)):
             part = components[key]
             actual = {(c['source'], c['target']) for c in atlas['cells']
                       if key in c.get('lean_scoped_route_components', ())}
