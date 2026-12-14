@@ -10,6 +10,10 @@
       "Quot.sound",
       "propext"
     ],
+    "NPFormal.RawCounts.digit_coprime": [
+      "Quot.sound",
+      "propext"
+    ],
     "NPFormal.RawCounts.edge_even": [
       "Classical.choice",
       "Quot.sound",
@@ -25,6 +29,24 @@
       "propext"
     ],
     "NPFormal.RawCounts.paired": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RawCounts.palette_divisor": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RawCounts.palette_dvd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RawCounts.palette_finish": [
+      "Quot.sound",
+      "propext"
+    ],
+    "NPFormal.RawCounts.palette_step": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -63,7 +85,7 @@
     "hard_bytes": 1650000000,
     "kind": "Windows Job Object commit limit"
   },
-  "peak_job_commit_bytes": 975454208,
+  "peak_job_commit_bytes": 971243520,
   "plans": [
     {
       "paths": [
@@ -53322,11 +53344,12 @@
   "raw": {
     "counts": {
       "impossible": 145,
-      "would_compute_SAT_count_in_FP": 46,
-      "would_imply_P_eq_NP": 2
+      "would_compute_SAT_count_in_FP": 48
     },
     "gaps": [
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "R01-sat"
         ],
@@ -53353,6 +53376,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "R02P"
         ],
@@ -53379,6 +53404,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "H03-sat"
         ],
@@ -53405,6 +53432,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "H06-sat"
         ],
@@ -53431,6 +53460,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "H06-sat",
           "H05Z"
@@ -53458,6 +53489,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "L01-sat"
         ],
@@ -53484,6 +53517,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "R02P",
           "S01",
@@ -53512,6 +53547,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "R02P",
           "S01"
@@ -53539,6 +53576,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "R02P",
           "S01",
@@ -53567,6 +53606,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "R02P",
           "X01"
@@ -53594,6 +53635,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "K25-dom-sat",
           "K25-dom-cover"
@@ -53621,6 +53664,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "K25-dom-sat",
           "K25-dom-cover",
@@ -53679,6 +53724,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "K25-sum-sat"
         ],
@@ -53705,6 +53752,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "K25-sum-sat",
           "K25-sum-knapsack"
@@ -53732,6 +53781,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "K25-sum-sat",
           "K25-sum-partition"
@@ -53759,6 +53810,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "K25-cut-sat"
         ],
@@ -53785,6 +53838,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "K25-maxsat-sat"
         ],
@@ -53811,6 +53866,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "K25-maxsat-sat-weighted"
         ],
@@ -53837,6 +53894,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "H03-sat",
           "K25-dhc-dhp"
@@ -53864,6 +53923,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "H03-sat",
           "K25-dhc-uhp"
@@ -53891,6 +53952,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "H03-sat",
           "K25-dhc-st"
@@ -53918,6 +53981,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "R02P",
           "X01",
@@ -53946,6 +54011,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "K25-dom-sat"
         ],
@@ -53972,6 +54039,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "B02-sat",
           "SM10-1-in-3sat",
@@ -54000,6 +54069,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "B02-sat",
           "SM10-1-in-3sat",
@@ -54028,6 +54099,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "B02-sat",
           "SM10-1-in-3sat",
@@ -54056,6 +54129,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "B02-sat",
           "SM10-1-in-3sat"
@@ -54083,6 +54158,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "B02-sat",
           "B04-exact-positive"
@@ -54110,6 +54187,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "B02-sat"
         ],
@@ -54136,11 +54215,13 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "adaptive_palette",
+        "sat_factor": 2,
         "sat_prefix": [
           "B03-sat-nae-3sat"
         ],
         "source": "nae-3sat",
-        "status": "would_imply_P_eq_NP",
+        "status": "would_compute_SAT_count_in_FP",
         "target": "graph-coloring"
       },
       {
@@ -54150,12 +54231,14 @@
         "target": "3-coloring"
       },
       {
+        "readout": "adaptive_palette",
+        "sat_factor": 2,
         "sat_prefix": [
           "B03-sat-nae-3sat",
           "B06-nae-3sat"
         ],
         "source": "positive-nae-3sat",
-        "status": "would_imply_P_eq_NP",
+        "status": "would_compute_SAT_count_in_FP",
         "target": "graph-coloring"
       },
       {
@@ -54165,6 +54248,8 @@
         "target": "3-coloring"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "B08-sat"
         ],
@@ -54191,6 +54276,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "C01-sat"
         ],
@@ -54217,6 +54304,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "C04-sat"
         ],
@@ -54243,6 +54332,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "C06-sat"
         ],
@@ -54269,6 +54360,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "C06-sat",
           "C07"
@@ -54296,6 +54389,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "GM01-sat",
           "GM02"
@@ -54323,6 +54418,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "GM01-sat"
         ],
@@ -54349,6 +54446,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "C06-sat",
           "GM05E-finite-csp-graph-homomorphism"
@@ -54376,6 +54475,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "C06-sat",
           "GM05E-finite-csp-subgraph-isomorphism"
@@ -54403,6 +54504,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "C06-sat",
           "GM05E-finite-csp-induced-subgraph-isomorphism"
@@ -54430,6 +54533,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "R02P",
           "GD02-feedback-vertex-set"
@@ -54457,6 +54562,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "R02P",
           "GD02-directed-feedback-vertex-set"
@@ -54484,6 +54591,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "R02P",
           "GD02-directed-feedback-arc-set"
@@ -54511,6 +54620,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "R02P",
           "GD02-odd-cycle-transversal"
@@ -54538,6 +54649,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "CP01-sat-palette"
         ],
@@ -54564,6 +54677,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "H03-sat",
           "K25-dhc-uhp",
@@ -54592,6 +54707,8 @@
         "target": "positive-nae-3sat"
       },
       {
+        "readout": "odd_edgeless",
+        "sat_factor": 1,
         "sat_prefix": [
           "H06-sat",
           "LW01-longest-cycle"
@@ -56951,8 +57068,8 @@
   "sha256": {
     "__init__.py": "3b157a6189efa565152521671420dcbf4d533688b87fea87152f6b3e3dd78058",
     "__main__.py": "be2e8545c36fea068a2af2abb036a9c62a78c650990566041dfc750453aa03b0",
-    "atlas/build.py": "cb0423e14840ef01c68d14411b318107a2cf6a59941b84430bcfee86b27794d1",
-    "atlas/constructions.py": "675d9c49f2d1be03ad8b2aaadb07dbf4a52b360a964cfc6d09209bf9b076635d",
+    "atlas/build.py": "c2a926f54ed02dbed433a79af1ab6fef95444ff17cbf2160d4d4f72c7885123b",
+    "atlas/constructions.py": "a45d21b69081ed75dd97590e4de8294f937a00b97148de890faacdbb043f047a",
     "circuits.py": "bed3d1003320e59c5be20038c641386bdae5080e7e80873a9a52c72d480b443b",
     "classic.py": "17ee6726d6cbc22a3c3728fbc7368ab1152f45abbd3354cdc01bfc0704318f8e",
     "classic_sizes.py": "c106cf4ae8ff09c9a3e16c835986667c651bc7bf6e7116638cea12c40a8dfab5",
@@ -57107,19 +57224,21 @@
     "registry.py": "b393592ea81ecab4a8f72a706522a9d1f628d4558ce2bcc3ee8a528f6a784710",
     "research/atlas/IdentityCost.lean": "cb066ca1731e3aeab94f816ad1d109bd4a9beb02b286d367802f17442b863759",
     "research/atlas/Portfolio.lean": "a34c42504b6df40adb6f357ea24295b768fcdc870661c1c6dd883476756deed4",
-    "research/atlas/RawCounts.lean": "f3209d0b71596f9e396ffd73d226ae3bf60f480d33d65f7df631328982142822",
+    "research/atlas/RawCounts.lean": "bd5e44a078d37a14921ce2afc30935456f9dc7c045f04b5ad47ca205d85ae3e9",
     "research/atlas/audit.py": "32d008b4bc080c9f4aa2372794a821aa6439143227a264d7195b124964d9691f",
     "research/atlas/comparisons.csv": "b858a24a9625b32fd93eaa48a116b49eeffc720ce474b28c6aaf05687fc4e1fc",
     "research/atlas/portfolio.py": "1fca85c37d33e51495d1e5fef1faa5ace93e48f8718a6dc857bd7c2e8969366c",
-    "research/atlas/raw.py": "d4a332d0e95fff6a247154afa0e7637920f03f223636d4d9f4e51b07c7b5b8b5",
+    "research/atlas/raw.py": "5fc3e395aaea7d47c9113d77f45071bf2f3ea1500bf9a59e07fefc4bfadfb6aa",
     "research/atlas/scopes.py": "851dbff87c1e3e2186a8815aa22083d4f128b18a507385cff0971a2cd88f5f24",
     "research/atlas/terminal.py": "e652d708fb44669123af0e6d2ba0e97a5fd0e79ffb6851a7614c21d8f2b7bac8",
-    "research/atlas/verify.py": "b86be96e35da7f2a5a32d6566c56923bed20204d2eaac7f0a6decb5f57df03b7",
+    "research/atlas/verify.py": "e2d783777870b8ac30b6a71c477f8a8765ec1999a20156d4d71fe7e148145d91",
+    "research/bijective_context.py": "504dd9cb3ca5ba438e6f0b44dfc12df06b6247d0de163c5d61ac550e806acb72",
     "research/circuits/asserted.py": "ef3f64652ca028f72b2ba686f264cce48d7c6adb7fb2e1c80fd3af7ff6fbe071",
     "research/graph_deletion/lean_replay.py": "0229cab919cf7ac063e0d491e68bb9910a4da52420f58675555cf703394b405f",
     "research/graph_deletion/verify_fan.py": "548c42a725ad19dcd2151c16687d832dc9ed7b0a7816f6154a615a3ca1927d1e",
     "research/lean_checked_replay.py": "732ca98b2891287e0f997e645351ec0a7a16bb3abefbadf17376bae7f50057d7",
     "research/lean_route_build.py": "548909cc996e1c0e2f949b77210f728554461d2133429d9783d39bef700d5876",
+    "research/subset_choices/routes.py": "08824c38e37d655c1eb379067db5e92b757e0af9250b573917227524f730712c",
     "routes.json": "89e34e235ca505308efcbab9c84d7b4b6090f319297f0f0942290e4f4166965d",
     "routing.py": "383828f6efe265e70d6f48c1c0599c2ac7ea4efad8073443246f09812862284f",
     "rubin.py": "edd1f6fd9a12fcfa6df7369b4d423283e322fcffe26615f648f21fa96f740984",

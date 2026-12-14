@@ -53,6 +53,12 @@
     pick('source','3sat');pick('target','max-cut');
     const cut=await run('p cnf 2 1\n1 -2 0');
     check(cut.params.n_v===28&&cut.params.m_e===43&&cut.count==='3','imported private squares');
+    pick('target','vertex-cover');pick('variant','AT-choice-exact-3sat-vertex-cover');
+    const cover=await run('p cnf 3 1\n1 -2 3 0');
+    check(cover.count==='7'&&cover.params.m_e===12,'exact clause gadget');
+    pick('contract','decision_only');pick('variant','AT-choice-decision-3sat-vertex-cover');
+    const loose=await run('p cnf 3 1\n1 -2 3 0');
+    check(loose.count==='12'&&loose.extensions.some(g=>g.length===3),'decision clause gadget');
     let tested=0;
     for(const route of db.routes){
       if(route.steps.length!==1)continue;

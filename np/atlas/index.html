@@ -17,6 +17,7 @@
     </svg>Reduction Atlas</a>
   <span id="coverage"></span>
   <nav>
+    <button id="galleryBtn" data-icon="gadget">Gadgets</button>
     <button id="proofMapBtn" data-icon="proof">Proof map</button>
     <button id="guideBtn" data-icon="help">Guide</button>
     <a class="button" href="https://github.com/GregoryMorse/NP-complete/tree/main/np" target="_blank" rel="noopener" data-icon="out">Repository</a>
@@ -40,6 +41,7 @@
     <button id="proofBadge" title="Inspect optimality and Lean evidence" aria-controls="proofs"></button>
     <div id="pager"></div>
   </div>
+  <section id="gadget" hidden aria-label="Explore the construction"></section>
   <div class="pair">
     <article id="left"></article><article id="right"></article>
   </div>
@@ -57,10 +59,19 @@
   <footer><span>NP-complete · Counted reduction library</span><button data-icon="help" id="about">About the examples</button></footer>
 </section>
 </main>
+<dialog id="gallery">
+  <form method="dialog"><button class="close" aria-label="Close gadget gallery" data-icon="close"></button></form>
+  <h2>Gadget gallery</h2>
+  <p class="note">Pick a construction to explore its parts. Change the witness to follow a different choice.</p>
+  <div class="galleryPicker"><label for="gadgetSource">Browse by source</label><select id="gadgetSource"></select><span id="gadgetCount"></span></div>
+  <div id="gadgetLinks"></div>
+  <p class="note">See the <a href="https://cs.bme.hu/thalg/np2.pdf" target="_blank" rel="noopener">textbook examples</a> for comparison. These diagrams follow the atlas implementations.</p>
+</dialog>
 <dialog id="proofMap">
   <form method="dialog"><button class="close" aria-label="Close proof map" data-icon="close"></button></form>
   <h2>Proof map</h2>
   <p id="proofTotals"></p>
+  <p id="rawTotals"></p>
   <p class="note">This map tracks route comparisons for the original target relations. Local gadget bounds appear separately on each construction. Normalized targets have their own counting convention.</p>
   <div class="mapFilters">
     <label class="picker">Source<select id="proofSource"></select></label>
@@ -69,6 +80,9 @@
       <option value="identity">Identity optimum</option>
       <option value="width">Witness-width bound</option><option value="terminal">Final-stage bound</option>
       <option value="portfolio">Exact route portfolio</option><option value="rawGap">Raw exact gaps</option>
+      <option value="impossible">Proven impossible · closed</option>
+      <option value="would_compute_SAT_count_in_FP">Would imply #SAT in FP</option>
+      <option value="would_imply_P_eq_NP">P = NP implication only</option>
     </select></label>
   </div>
   <p class="note" id="matched"></p><div id="proofRows"></div>
@@ -94,6 +108,7 @@
   <h2>Reading the atlas</h2>
   <p>Pick a source and target. The menu shows the guarantees available for that direction. A single construction appears once under its strongest guarantee. Here 3SAT allows clauses with at most three literals.</p>
   <p>Changes to the example apply where available. Each construction remembers its own selection when alternatives require a fallback. For SAT tour gadgets, Tour rows shows the direction of each row and the constraints visited there. Gadget layers and Tour order show the actual graph. For small circuits, Gates shows live wire values and Wire table lists each gate and its inputs.</p>
+  <p>Open <b>Gadgets</b> for a guided starting point. The <b>Gadget studies</b> group in Example finds illustrated parts for the selected pair, including other counting guarantees. Pick a tab above the source and target to inspect the current instance. The small arrows inside a diagram change the occurrence. The Witness arrows change the solution. Only supported steps and sizes offer these views.</p>
   <h3>What is preserved?</h3>
   <p><b>Exact</b> gives a bijection between witnesses. <b>Scaled</b> gives a known number of target witnesses for each source witness. Divide the target count by that factor. Both preserve the yes/no answer.</p>
   <p><b>Decision only</b> preserves existence. Counts may differ by an unpredictable amount. <b>Normalized</b> uses a separate relation that fixes a symmetry, such as a color permutation or the first NAE bit.</p>

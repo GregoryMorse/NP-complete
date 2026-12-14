@@ -135,6 +135,8 @@ def evidence(atlas, routes, nodes, terminal):
         cell = cells.get(pair, {})
         scope = cell.get('lean_scoped_route_components', [])
         matched = [k for k in related[r['id']] if k in scope]
+        if r['id'].startswith('AT-choice-') and 'first-true-subset-choices' in scope:
+            matched.append('first-true-subset-choices')
         matched += [k for k, path in plans[pair] if path == r['steps'] and k in scope]
         attained = projection_example(r, nodes, components['or4-projection-helpers'])
         identity = pair[0] == pair[1] and (not r['steps'] or r['steps'] in (
@@ -170,7 +172,13 @@ def evidence(atlas, routes, nodes, terminal):
         indexed.append(dict(r, terminal=plan['family'] if plan else None, scope=scope,
                             compared=matched, attained=attained, identity=identity, tiny=tiny,
                             programs=len(candidates), rawGap=cell.get('raw_exact_gap')))
+    raw = {(r['source'],r['target']) for r in indexed if r['counting']=='constant_factor'}
+    normalized = {(r['source'],r['target'].removeprefix('normalized-')) for r in indexed
+                  if r['target'].startswith('normalized-') and r['counting']=='bijective'}
+    if any(pair not in raw or pair not in normalized for pair,c in cells.items() if c.get('raw_exact_gap')):
+        raise ValueError('Missing scaled or normalized fallback')
     proofs = dict(records=records, steps=steps, scoped=atlas['scoped_route_optimality_cells'],
+                  raw=atlas['raw_exact_resolution'], gapCounts=atlas['classified_raw_gaps'],
                   globalCount=atlas['globally_proven_cells'], width=atlas['witness_width_optimality_cells'])
     proofs['identity'] = {}
     for key in ('identity_optimal', 'three_sat_optimal'):

@@ -102,6 +102,7 @@ def illustrations():
     for name, p in CIRCUITS.items():
         yield 'circuit-sat', name, p
     for key in ('3sat', 'sat'):
+        yield key, 'paired', CNF(3, ((1,-2,3),(-1,2,-3)))
         yield key, 'binary', CNF(2, ((1, -2),))
         yield key, 'ternary', CNF(3, ((1, -2, 3),))
         yield key, 'equivalent', CNF(2, ((1, -2), (-1, 2)))
@@ -118,7 +119,10 @@ def illustrations():
 
 def decision_fibers(r, inputs):
     """Enumerate the target independently and group it with the real decoder."""
-    if isinstance(r.target, Graph):
+    from np.classic import VertexSubset, subset_models
+    if isinstance(r.target, VertexSubset):
+        outputs = subset_models(r.target)
+    elif isinstance(r.target, Graph):
         outputs = cycles(r.target)
     elif isinstance(r.target, GraphDeletion):
         outputs = deletion_models(r.target)
@@ -251,6 +255,8 @@ def snapshot():
     for i, route in enumerate(routes):
         route['examples'] = {}
         for name, start in examples[route['source']].items():
+            if name=='paired' and not route['id'].startswith(('AT-choice-','K25-sum-','K25-color-')):
+                continue
             if name in CIRCUITS and route['target'] not in ('sat', '3sat', 'circuit-sat'):
                 continue
             required = name in ('positive', 'negative')
@@ -307,7 +313,8 @@ def converter_archive():
         routing circuits classic set_cover competitive_sat lab registry oracles classic_sizes
         set_sizes counting_contracts tsp_sizes testing/__init__ testing/fixtures
         atlas/__init__ atlas/ports atlas/convert atlas/constructions
-        research/atlas/terminal research/circuits/asserted research/hamiltonian_ports/components research/exact_one_reverse/compact""".split()
+        research/atlas/terminal research/circuits/asserted research/hamiltonian_ports/components research/exact_one_reverse/compact
+        research/bijective_context research/subset_choices/routes""".split()
     files = [NP/'reductions.json', *(NP/(m+'.py') for m in modules)]
     for package in ('encodings', 'families', 'transforms', 'preprocessing'):
         files.extend(sorted((NP/package).glob('*.py')))
@@ -329,7 +336,8 @@ def render(dataset):
     def read(name):
         return (HERE/name).read_text(encoding='utf-8')
     return (read('index.html').replace('/*STYLES*/', read('style.css'))
-            .replace('/*APP*/', read('layouts.js') + '\n' + read('render.js') + '\n' + read('proofs.js') + '\n' + read('import.js') + '\n' + read('app.js'))
+            .replace('/*APP*/', '\n'.join(read(name+'.js') for name in
+                     ('layouts','render','proofs','import','gadgets','app')))
             .replace('DATA_PAYLOAD', payload.decode('ascii')))
 
 

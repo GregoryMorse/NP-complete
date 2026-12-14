@@ -2,6 +2,7 @@
 const $ = id => document.getElementById(id);
 const esc = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const symbols = {
+  gadget:'M4 5h6v6H4zM14 13h6v6h-6zM7 11v5h7M17 13V8h-7',
   upload:'M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5',
   proof:'M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14M6 9h3M15 9h3M6 13h3M15 13h3',
   link:'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',
@@ -91,9 +92,12 @@ function positions(n,edges,tour,binary){
 
 // Read the actual tour in root order. In the undirected construction a
 // forced in/middle/out triple contracts to a single logical vertex.
-function tourRows({spans,clauses,stride,inputs},word){
+function logicalTour(stride,word){
   const cycle=stride===3&&word[1]!==1?[word[0],...word.slice(1).reverse()]:word;
-  const path=cycle.filter((_,i)=>i%stride===0).map(v=>Math.floor(v/stride));
+  return cycle.filter((_,i)=>i%stride===0).map(v=>Math.floor(v/stride));
+}
+function tourRows({spans,clauses,stride,inputs},word){
+  const path=logicalTour(stride,word);
   const ys=Math.min(35,244/spans.length);
   const items=spans.map(([id,left,right],i)=>{
     const start=path.indexOf(left),end=path.indexOf(right),forward=start<end;

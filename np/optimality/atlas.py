@@ -6,6 +6,20 @@ from np.registry import registry
 from np.routing import route_registry
 
 
+def raw_resolution(data,selected,gaps):
+    """Keep mathematical exclusions and conditional exceptions out of the route count."""
+    from np.routing import route_coverage
+    raw = route_coverage(len(selected), data=data, problem_ids=selected)
+    remaining = {(c['source'],c['target']) for c in raw['cells'] if c['status']=='missing'}
+    if not gaps.keys() <= remaining:
+        raise ValueError('A negative classification now has an implementation')
+    implemented = raw['covered_cells']
+    excluded = sum(status=='impossible' for status in gaps.values())
+    return dict(implemented=implemented, proved_impossible=excluded,
+                closed=implemented+excluded, deferred=len(gaps)-excluded,
+                unclassified=len(remaining)-len(gaps))
+
+
 def manifest():
     data = registry()
     selected = data['frontier']['implemented_problem_ids']
@@ -98,6 +112,7 @@ def manifest():
     return dict(schema_version=1, shared_formal_components=formal, selected_problems=selected, problem_count=len(selected),
                 ordered_cells=len(cells),
                 classified_raw_gaps=dict(Counter(gaps.values())),
+                raw_exact_resolution=raw_resolution(data,selected,gaps),
                 finite_portfolio_cells=sum('exact-route-portfolio' in v for v in scopes_by_cell.values()),
                 globally_proven_cells=sum(all(cell[key] == 'proven' for key in (
                     'decision_global_optimality', 'exact_global_optimality',

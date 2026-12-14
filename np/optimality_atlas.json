@@ -36402,7 +36402,12 @@
           "NPFormal.RawCounts.nae_even",
           "NPFormal.RawCounts.edge_even",
           "NPFormal.RawCounts.odd_readout",
-          "NPFormal.RawCounts.phase_test"
+          "NPFormal.RawCounts.phase_test",
+          "NPFormal.RawCounts.palette_dvd",
+          "NPFormal.RawCounts.palette_divisor",
+          "NPFormal.RawCounts.digit_coprime",
+          "NPFormal.RawCounts.palette_step",
+          "NPFormal.RawCounts.palette_finish"
         ],
         "raw_gaps": [
           {
@@ -36411,7 +36416,9 @@
             "status": "would_compute_SAT_count_in_FP",
             "sat_prefix": [
               "R01-sat"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "sat",
@@ -36437,7 +36444,9 @@
             "status": "would_compute_SAT_count_in_FP",
             "sat_prefix": [
               "R02P"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "3sat",
@@ -36463,7 +36472,9 @@
             "status": "would_compute_SAT_count_in_FP",
             "sat_prefix": [
               "H03-sat"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "directed-hamiltonian-cycle",
@@ -36489,7 +36500,9 @@
             "status": "would_compute_SAT_count_in_FP",
             "sat_prefix": [
               "H06-sat"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "undirected-hamiltonian-cycle",
@@ -36516,7 +36529,9 @@
             "sat_prefix": [
               "H06-sat",
               "H05Z"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "tsp",
@@ -36542,7 +36557,9 @@
             "status": "would_compute_SAT_count_in_FP",
             "sat_prefix": [
               "L01-sat"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "binary-ilp",
@@ -36570,7 +36587,9 @@
               "R02P",
               "S01",
               "V01-independent-set-vertex-cover"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "vertex-cover",
@@ -36597,7 +36616,9 @@
             "sat_prefix": [
               "R02P",
               "S01"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "independent-set",
@@ -36625,7 +36646,9 @@
               "R02P",
               "S01",
               "V01-independent-set-clique"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "clique",
@@ -36652,7 +36675,9 @@
             "sat_prefix": [
               "R02P",
               "X01"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "exact-cover",
@@ -36679,7 +36704,9 @@
             "sat_prefix": [
               "K25-dom-sat",
               "K25-dom-cover"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "set-cover",
@@ -36707,7 +36734,9 @@
               "K25-dom-sat",
               "K25-dom-cover",
               "SC01-set-cover"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "hitting-set",
@@ -36763,7 +36792,9 @@
             "status": "would_compute_SAT_count_in_FP",
             "sat_prefix": [
               "K25-sum-sat"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "subset-sum",
@@ -36790,7 +36821,9 @@
             "sat_prefix": [
               "K25-sum-sat",
               "K25-sum-knapsack"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "knapsack",
@@ -36817,7 +36850,9 @@
             "sat_prefix": [
               "K25-sum-sat",
               "K25-sum-partition"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "partition",
@@ -36843,7 +36878,9 @@
             "status": "would_compute_SAT_count_in_FP",
             "sat_prefix": [
               "K25-cut-sat"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "max-cut",
@@ -36869,7 +36906,9 @@
             "status": "would_compute_SAT_count_in_FP",
             "sat_prefix": [
               "K25-maxsat-sat"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "maxsat",
@@ -36895,7 +36934,9 @@
             "status": "would_compute_SAT_count_in_FP",
             "sat_prefix": [
               "K25-maxsat-sat-weighted"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "weighted-partial-maxsat",
@@ -36922,7 +36963,9 @@
             "sat_prefix": [
               "H03-sat",
               "K25-dhc-dhp"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "directed-hamiltonian-path",
@@ -36949,7 +36992,9 @@
             "sat_prefix": [
               "H03-sat",
               "K25-dhc-uhp"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "undirected-hamiltonian-path",
@@ -36976,7 +37021,9 @@
             "sat_prefix": [
               "H03-sat",
               "K25-dhc-st"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "st-directed-hamiltonian-path",
@@ -37004,7 +37051,9 @@
               "R02P",
               "X01",
               "K25-exact-steiner"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "steiner-tree",
@@ -37030,7 +37079,9 @@
             "status": "would_compute_SAT_count_in_FP",
             "sat_prefix": [
               "K25-dom-sat"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "dominating-set",
@@ -37058,7 +37109,9 @@
               "B02-sat",
               "SM10-1-in-3sat",
               "SM07-perfect-3-dimensional-matching"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "set-packing",
@@ -37086,7 +37139,9 @@
               "B02-sat",
               "SM10-1-in-3sat",
               "SM05"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "x3c",
@@ -37114,7 +37169,9 @@
               "B02-sat",
               "SM10-1-in-3sat",
               "SM06"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "3-dimensional-matching",
@@ -37141,7 +37198,9 @@
             "sat_prefix": [
               "B02-sat",
               "SM10-1-in-3sat"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "perfect-3-dimensional-matching",
@@ -37168,7 +37227,9 @@
             "sat_prefix": [
               "B02-sat",
               "B04-exact-positive"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "positive-1-in-3sat",
@@ -37194,7 +37255,9 @@
             "status": "would_compute_SAT_count_in_FP",
             "sat_prefix": [
               "B02-sat"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "1-in-3sat",
@@ -37217,10 +37280,12 @@
           {
             "source": "nae-3sat",
             "target": "graph-coloring",
-            "status": "would_imply_P_eq_NP",
+            "status": "would_compute_SAT_count_in_FP",
             "sat_prefix": [
               "B03-sat-nae-3sat"
-            ]
+            ],
+            "readout": "adaptive_palette",
+            "sat_factor": 2
           },
           {
             "source": "nae-3sat",
@@ -37231,11 +37296,13 @@
           {
             "source": "positive-nae-3sat",
             "target": "graph-coloring",
-            "status": "would_imply_P_eq_NP",
+            "status": "would_compute_SAT_count_in_FP",
             "sat_prefix": [
               "B03-sat-nae-3sat",
               "B06-nae-3sat"
-            ]
+            ],
+            "readout": "adaptive_palette",
+            "sat_factor": 2
           },
           {
             "source": "positive-nae-3sat",
@@ -37249,7 +37316,9 @@
             "status": "would_compute_SAT_count_in_FP",
             "sat_prefix": [
               "B08-sat"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "circuit-sat",
@@ -37275,7 +37344,9 @@
             "status": "would_compute_SAT_count_in_FP",
             "sat_prefix": [
               "C01-sat"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "pseudo-boolean-sat",
@@ -37301,7 +37372,9 @@
             "status": "would_compute_SAT_count_in_FP",
             "sat_prefix": [
               "C04-sat"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "qubo-threshold",
@@ -37327,7 +37400,9 @@
             "status": "would_compute_SAT_count_in_FP",
             "sat_prefix": [
               "C06-sat"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "finite-csp",
@@ -37354,7 +37429,9 @@
             "sat_prefix": [
               "C06-sat",
               "C07"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "binary-csp",
@@ -37381,7 +37458,9 @@
             "sat_prefix": [
               "GM01-sat",
               "GM02"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "list-3-coloring",
@@ -37407,7 +37486,9 @@
             "status": "would_compute_SAT_count_in_FP",
             "sat_prefix": [
               "GM01-sat"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "precoloring-extension-3",
@@ -37434,7 +37515,9 @@
             "sat_prefix": [
               "C06-sat",
               "GM05E-finite-csp-graph-homomorphism"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "graph-homomorphism",
@@ -37461,7 +37544,9 @@
             "sat_prefix": [
               "C06-sat",
               "GM05E-finite-csp-subgraph-isomorphism"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "subgraph-isomorphism",
@@ -37488,7 +37573,9 @@
             "sat_prefix": [
               "C06-sat",
               "GM05E-finite-csp-induced-subgraph-isomorphism"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "induced-subgraph-isomorphism",
@@ -37515,7 +37602,9 @@
             "sat_prefix": [
               "R02P",
               "GD02-feedback-vertex-set"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "feedback-vertex-set",
@@ -37542,7 +37631,9 @@
             "sat_prefix": [
               "R02P",
               "GD02-directed-feedback-vertex-set"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "directed-feedback-vertex-set",
@@ -37569,7 +37660,9 @@
             "sat_prefix": [
               "R02P",
               "GD02-directed-feedback-arc-set"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "directed-feedback-arc-set",
@@ -37596,7 +37689,9 @@
             "sat_prefix": [
               "R02P",
               "GD02-odd-cycle-transversal"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "odd-cycle-transversal",
@@ -37622,7 +37717,9 @@
             "status": "would_compute_SAT_count_in_FP",
             "sat_prefix": [
               "CP01-sat-palette"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "vertex-clique-partition",
@@ -37650,7 +37747,9 @@
               "H03-sat",
               "K25-dhc-uhp",
               "LW01-longest-path"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "longest-path",
@@ -37677,7 +37776,9 @@
             "sat_prefix": [
               "H06-sat",
               "LW01-longest-cycle"
-            ]
+            ],
+            "readout": "odd_edgeless",
+            "sat_factor": 1
           },
           {
             "source": "longest-cycle",
@@ -38552,9 +38653,15 @@
   "problem_count": 50,
   "ordered_cells": 2500,
   "classified_raw_gaps": {
-    "would_compute_SAT_count_in_FP": 46,
-    "impossible": 145,
-    "would_imply_P_eq_NP": 2
+    "would_compute_SAT_count_in_FP": 48,
+    "impossible": 145
+  },
+  "raw_exact_resolution": {
+    "implemented": 2307,
+    "proved_impossible": 145,
+    "closed": 2452,
+    "deferred": 48,
+    "unclassified": 0
   },
   "finite_portfolio_cells": 390,
   "globally_proven_cells": 0,
@@ -59615,7 +59722,7 @@
       "lean_scoped_route_components": [
         "shifted-labelled-color-path"
       ],
-      "raw_exact_gap": "would_imply_P_eq_NP"
+      "raw_exact_gap": "would_compute_SAT_count_in_FP"
     },
     {
       "source": "nae-3sat",
@@ -60257,7 +60364,7 @@
       "lean_scoped_route_components": [
         "shifted-labelled-color-path"
       ],
-      "raw_exact_gap": "would_imply_P_eq_NP"
+      "raw_exact_gap": "would_compute_SAT_count_in_FP"
     },
     {
       "source": "positive-nae-3sat",

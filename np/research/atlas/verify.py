@@ -30,7 +30,9 @@ DECLARATIONS = [
         'RoutePortfolio.price_minimum','RoutePortfolio.adaptive_minimum',
         'AtlasIdentity.identity_optimal','AtlasIdentity.three_sat_optimal',
         'no_bool_equiv_raw_three','RawCounts.paired','RawCounts.nae_even',
-        'RawCounts.edge_even','RawCounts.odd_readout','RawCounts.phase_test')]
+        'RawCounts.edge_even','RawCounts.odd_readout','RawCounts.phase_test',
+        'RawCounts.palette_dvd','RawCounts.palette_divisor','RawCounts.digit_coprime',
+        'RawCounts.palette_step','RawCounts.palette_finish')]
 
 
 def inputs():
@@ -39,6 +41,7 @@ def inputs():
              ROOT/'research/lean_route_build.py',ROOT/'research/graph_deletion/lean_replay.py',
              ROOT/'research/graph_deletion/verify_fan.py',ROOT/'optimality/memory.py',
              ROOT/'testing/fixtures.py',ROOT/'atlas/build.py',ROOT/'atlas/constructions.py',
+             ROOT/'research/subset_choices/routes.py',ROOT/'research/bijective_context.py',
              ROOT/'research/circuits/asserted.py', *sorted((ROOT/'fixtures').glob('*.json'))]
     for folder in (ROOT,HERE,ROOT/'transforms',ROOT/'encodings',ROOT/'families'):
         files.extend(sorted(folder.glob('*.py')))
@@ -123,7 +126,16 @@ def raw_cases(data):
             for p in (CNF(0,()),CNF(0,((),))):
                 x = build_path('sat',r['sat_prefix'],p)
                 assert x.target_id == r['source']
-                assert count_factor(x) == (2 if r['source'] in raw.NAE else 1)
+                assert count_factor(x) == r['sat_factor'] == (2 if r['source'] in raw.NAE else 1)
+            if r['readout']=='adaptive_palette':
+                # Exercise the actual SAT-to-NAE prefix. One isolated vertex
+                # realizes the count for a finite test, not a reduction.
+                for p in (CNF(0,((),)), CNF(0,()), CNF(1,())):
+                    def palette(q):
+                        x = build_path('sat',r['sat_prefix'],q)
+                        assert x.target_id == r['source'] and count_factor(x)==2
+                        return 2*len(list(oracle_models(q)))
+                    assert raw.recover_from_palettes(p,palette)==len(list(oracle_models(p)))
     return dict(gaps=gaps,probes=examples,counts=dict(Counter(r['status'] for r in gaps)))
 
 

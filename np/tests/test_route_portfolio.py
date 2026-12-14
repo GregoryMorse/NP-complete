@@ -22,8 +22,9 @@ class RawCoverageTests(unittest.TestCase):
         report = json.loads((ROOT/RECEIPT).read_bytes())['raw']
         self.assertEqual(live['covered_cells'],2307)
         self.assertEqual(report['gaps'],raw.classify(data))
-        self.assertEqual(report['counts'],dict(impossible=145,would_compute_SAT_count_in_FP=46,
-                                             would_imply_P_eq_NP=2))
+        self.assertEqual(report['counts'],dict(impossible=145,would_compute_SAT_count_in_FP=48))
+        self.assertEqual({r['source'] for r in report['gaps']
+                          if r.get('readout')=='adaptive_palette'},set(raw.NAE))
         missing = {(c['source'],c['target']) for c in live['cells'] if c['status']=='missing'}
         self.assertEqual(missing,{(r['source'],r['target']) for r in report['gaps']})
         for row in report['gaps']:
@@ -51,6 +52,33 @@ class RawCoverageTests(unittest.TestCase):
                 if r.target.nvars <= 14:
                     self.assertEqual(len(list(oracle_models(r.target))),2*len(padded))
 
+    def test_offset_branch_and_palette_digits(self):
+        # Truth tables with every count, including both extreme counts.
+        maximum = 0
+        for n in range(5):
+            rows = list(itertools.product(*[(i,-i) for i in range(1,n+1)]))
+            for count in range(1 + 2**n):
+                p = CNF(n,tuple(rows[count:]))
+                for t in (1, 2, 3, 4, 5, 7, 8, 9):
+                    self.assertEqual(len(list(oracle_models(raw.pad_offset(p,t)))),1+2*(count+t))
+                for scale in (1,2):
+                    queries = []
+                    def palette(q):
+                        # Exercise the weaker promise of ANY nonunit odd divisor
+                        # (or twice that divisor), without assuming realizability.
+                        odd = len(list(oracle_models(q)))
+                        self.assertGreater(odd,1)
+                        self.assertEqual(odd%2,1)
+                        queries.append(odd)
+                        return scale*next(d for d in range(3,odd+1,2) if odd%d==0)
+                    self.assertEqual(raw.recover_from_palettes(p,palette),count)
+                    self.assertLessEqual(len(queries),n+1)
+                    maximum = max(maximum,len(queries))
+        self.assertGreaterEqual(maximum,3)
+        for bad in (0,1,2,4,8):
+            with self.assertRaises(ValueError):
+                raw.recover_from_palettes(CNF(1,()),lambda _:bad)
+
     def test_variable_colors_all_small_graphs(self):
         for n in range(5):
             for g in all_graphs(n,False):
@@ -58,6 +86,11 @@ class RawCoverageTests(unittest.TestCase):
                     p = Coloring(g,k)
                     count = len(list(oracle_models(p)))
                     self.assertEqual(raw.exactly_two(p),count==2)
+                    if n and k:
+                        self.assertEqual(count%k,0)
+                    if count>2 and count%4==2:
+                        self.assertGreater(k,2)
+                        self.assertEqual((count//2)%(k if k%2 else k//2),0)
                     if g.edges:
                         self.assertEqual(count%2,0)
                     else:

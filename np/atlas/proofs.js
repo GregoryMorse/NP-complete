@@ -5,6 +5,7 @@ const proofLink = (path,label) => `<a href="${esc(repoFile(path))}" target="_bla
 const niceName = id => id.replace(/[-_]/g,' ').replace(/\b(cnf|sat|nae|ilp|tsp|or4|or5)\b/g,s=>s.toUpperCase()).replace(/^./,s=>s.toUpperCase());
 const contractLabels = {decision:'Decision',exact:'Exact',positive_uniform:'Uniform factor',strict_division:'Factor > 1',conditional_raw_division:'Conditional factor'};
 
+const gapLabels={impossible:'Proven impossible · closed',would_compute_SAT_count_in_FP:'Would put #SAT in FP',would_imply_P_eq_NP:'Would imply P = NP'};
 function componentHTML(id,steps=[]){
   const c=db.proofs.records[id];
   const refs=c.links.map(([name,file,line])=>proofLink(file+'#L'+line,name));
@@ -79,7 +80,20 @@ function showProofs(){
     const gap=current.rawGap==='impossible'?
       (current.target==='3-coloring'?'A source instance has two solutions. No graph has exactly two labeled three-colorings.':'A source instance has three solutions. Raw NAE assignments come in complement pairs, except for the empty universe.') :
       current.rawGap==='would_compute_SAT_count_in_FP'?'An exact reduction to labeled graph coloring would give a polynomial-time algorithm for counting SAT models.':'An exact reduction to labeled graph coloring would imply P = NP.';
-    $('proofSummary').innerHTML+=`<p><b>Raw exact counts</b> · ${gap} ${proofLink('PARSIMONY_LIMITS.md','Count argument')}</p>`;
+    const alt=available.find(r=>mode(r)==='normalized');
+    const adaptive=['nae-3sat','positive-nae-3sat'].includes(current.source)&&current.target==='graph-coloring';
+    const method=adaptive?' The adaptive argument uses at most n + 1 palette sizes for n SAT variables.':'';
+    $('proofSummary').innerHTML+=`<p><b>${gapLabels[current.rawGap]}</b> · ${gap}${method}
+      ${proofLink('PARSIMONY_LIMITS.md#all-193-raw-gaps-in-the-selected-fifty','Count argument')}
+      ${proofLink('research/atlas/RawCounts.lean','Lean lemmas')}</p>
+      <p>Keep the original target and divide by ${scale(trace)}, or use the normalized witness convention.</p>`;
+    if(alt){
+      const switcher=document.createElement('button');
+      switcher.className='outlined';
+      switcher.textContent='See exact normalized construction';
+      switcher.onclick=()=>selectPair(alt,comparisonInput());
+      $('proofSummary').appendChild(switcher);
+    }
   }
   if(related&&!final){
     const switcher=document.createElement('button');
@@ -107,6 +121,8 @@ function initProofMap(options){
   const diagonal=[...pairs.values()].filter(r=>r.identity);
   const terminal=[...pairs.values()].filter(r=>r.terminal).length;
   const portfolio=[...pairs.values()].filter(r=>r.programs).length;
+  const raw=info.raw, totals=info.gapCounts;
+  $('rawTotals').textContent=`Raw exact counts · ${raw.closed.toLocaleString('en-US')} closed (${raw.implemented.toLocaleString('en-US')} implemented, ${raw.proved_impossible} proven impossible). Of ${raw.deferred} deferred pairs, ${totals.would_compute_SAT_count_in_FP||0} would put #SAT in FP and ${totals.would_imply_P_eq_NP||0} have only a P = NP implication. Each gap offers scaled and normalized alternatives.`;
   $('proofTotals').textContent=`${info.scoped.toLocaleString('en-US')} pairs have scoped audits, including ${diagonal.length} identities and ${portfolio} finite route portfolios. ${terminal} pairs also have final-stage bounds. ${info.width} pairs have witness-width results. Global optima recorded for ${info.globalCount} pairs.`;
   const list=()=>{
     const source=$('proofSource').value, filter=$('proofFilter').value;
@@ -116,7 +132,8 @@ function initProofMap(options){
       if((filter==='portfolio'&&!route.programs)||(filter==='rawGap'&&!route.rawGap))continue;
       const scoped=route.identity||keys.length>0, width=keys.some(id=>id.startsWith('witness-width-'));
       if((filter==='terminal'&&!route.terminal)||(filter==='scoped'&&!keys.length)||(filter==='identity'&&!route.identity)||(filter==='width'&&!width))continue;
-      const badge=filter==='rawGap'?(route.rawGap==='impossible'?'Count excluded':'Conditional barrier'):
+      if(Object.hasOwn(gapLabels,filter)&&filter!==route.rawGap)continue;
+      const badge=filter==='rawGap'||Object.hasOwn(gapLabels,filter)?gapLabels[route.rawGap]:
         filter==='terminal'?'Final-stage bound':route.programs?'Finite portfolio':route.identity?'Identity optimum':width?'Width bound':keys.length?'Scoped result':'No route result';
       rows.push(`<button data-route="${esc(route.id)}"><span>${esc(label)}</span><span class="badge ${scoped||route.terminal?'supported':'neutral'}">${badge}</span>${icon('next')}</button>`);
     }

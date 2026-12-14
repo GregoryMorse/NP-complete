@@ -95,6 +95,48 @@ def pad(p):
                + tuple((sel, -i) for i in (*range(1,sel), sel+1)))
 
 
+def pad_offset(p, offset):
+    """Make 1 + 2*(#p + offset) models using a binary dummy branch."""
+    if type(offset) is not int or offset < 1:
+        raise ValueError('positive offset required')
+    sel = p.nvars + 1
+    width = (offset - 1).bit_length()
+    bits = range(sel + 1, sel + 1 + width)
+    rows = [(-sel, *c) for c in p.clauses]
+    rows.extend((-sel, -i) for i in bits)
+    rows.extend((sel, -i) for i in range(1,sel))
+    # On the dummy branch require the binary word to be at most offset-1.
+    # At every zero of the bound, forbid matching the prefix then writing 1.
+    different = []
+    for j in reversed(range(width)):
+        v = bits[j]
+        one = ((offset-1) >> j) & 1
+        if not one:
+            rows.append((sel, *different, -v))
+        different.append(-v if one else v)
+    return pad(CNF(sel + width, tuple(rows)))
+
+
+def recover_from_palettes(p, palette):
+    """Conditional #SAT algorithm. palette(q) must give the number of labels
+    of a raw graph with 2*#q colorings. No coloring oracle is used.
+    """
+    modulus, residue = 1, 0
+    limit = 1 << p.nvars
+    while modulus <= limit:
+        k = palette(pad_offset(p, modulus - residue))
+        if type(k) is not int or k < 3 or k % 4 == 0:
+            raise ValueError('incompatible palette for twice an odd count greater than one')
+        d = k if k % 2 else k//2
+        # #p = residue + modulus*q.  d divides 1 + 2*modulus*(q+1).
+        digit = (-1 - pow(2*modulus, -1, d)) % d
+        residue += modulus*digit
+        modulus *= d
+        if residue > limit:
+            raise ValueError('palette contradicts the assignment bound')
+    return residue
+
+
 def exactly_two(p):
     """Decide exactly two proper labeled colorings without counting arbitrary graphs."""
     if p.kind not in (FIXED, VARIABLE):
@@ -140,12 +182,14 @@ def classify(data):
                 path = ['B03-sat-nae-3sat']
                 if s == NAE[1]:
                     path = steps['C25-factor-sat-positive-nae-3sat']
-                row.update(status='would_imply_P_eq_NP', sat_prefix=path)
+                row.update(status='would_compute_SAT_count_in_FP', sat_prefix=path,
+                           readout='adaptive_palette', sat_factor=2)
             else:
                 r = sat[s]
                 path = ([r['direct_variants'][0]] if r['direct_variants']
                         else steps[r['composed_fallbacks'][0]])
-                row.update(status='would_compute_SAT_count_in_FP', sat_prefix=path)
+                row.update(status='would_compute_SAT_count_in_FP', sat_prefix=path,
+                           readout='odd_edgeless', sat_factor=1)
         else:
             raise ValueError((s,t))
         gaps.append(row)

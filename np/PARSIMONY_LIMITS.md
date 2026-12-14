@@ -50,12 +50,17 @@ kind of entry counts as an implemented reduction.
 | Signed NAE-3SAT | 48 | Each source admits exactly three witnesses. Global complement excludes three. |
 | Positive NAE-3SAT | 48 | The same three-witness probes apply. Restricting signs and triple syntax preserves complement symmetry. |
 | Variable number of labeled colors | 46 | An exact polynomial-time map would compute the number of SAT models in polynomial time. |
-| Variable number of labeled colors from either NAE problem | 2 | An exact polynomial-time map would imply P = NP. |
+| Variable number of labeled colors from either NAE problem | 2 | Adaptive palette queries would compute the number of SAT models in polynomial time, even with the NAE factor of two. |
 
-Thus 145 cases are unconditionally impossible. The other 48 remain open.
-There are 2,307 registered raw exact cells. Every one of the 2,500 cells
-also has a raw count-recovery route and a separately named exact-variant
-route where required.
+Under the original witness conventions **2,452 of 2,500 cases are closed**.
+There are 2,307 implemented exact maps and 145 impossibility proofs.
+The other 48 remain open. All 48 now have the stronger counting implication.
+We classify a case by its strongest known obstruction, so the category with
+only a P = NP implication currently has zero cases. Computing #SAT in FP
+also implies P = NP by testing whether the result is positive. Each of the
+193 gaps has a scaled route to the original target and an exact route to a
+separately named normalized variant. Changing the witness convention does
+not settle a raw question.
 
 ### Why the variable palette is different
 
@@ -90,12 +95,60 @@ an independent binary choice. A graph traversal thus decides this test
 in polynomial time. This establishes the conditional SAT decision
 consequence even though the odd-count argument no longer applies.
 
+### Recovering the full SAT count through the NAE factor
+
+Suppose either raw NAE problem has a polynomial-time exact reduction to
+unrestricted, unpinned, labeled Graph Coloring. Compose it with the
+corresponding factor-two SAT prefix. Given a CNF with n variables and
+unknown count m, we can compute m with at most n + 1 calls to this
+composition. We only read the palette sizes. The reduction can choose
+different graphs and palettes on every call.
+
+1. Maintain `m = r + Mq` with `0 ≤ r < M` and q nonnegative. Start with
+   `r = 0, M = 1`. If `M > 2^n`, return r.
+2. Set `t = M − r ≥ 1`. Use a selector to choose either the original CNF
+   or a fresh binary word strictly below t. Force all inactive variables to
+   zero. For the word compare against t − 1, forbidding each first difference
+   that would exceed the bound. The zero-bit word works for t = 1. This gives
+   m + t models. Apply the previous dummy and free-bit padding to get
+   `A = 1 + 2(m + t) = 1 + 2M(q + 1)`.
+3. The output graph has 2A colorings. This is greater than two and congruent
+   to two modulo four. Its vertex set is nonempty. Zero or one colors give
+   at most one coloring. Two colors give zero or a power of two by the
+   connected-component rule. Hence the reported palette size k is at least
+   three. On any nonempty graph all k possible labels of a fixed vertex
+   have equally many completions by label swaps. Thus k divides 2A.
+4. Take d = k for odd k and d = k/2 otherwise. Then d divides A, is odd
+   and is at least three. As `A ≡ 1 (mod 2M)`, d is coprime to 2M.
+   The next digit of the unknown count is
+   `z = q mod d = (−1 − (2M)⁻¹) mod d`. Update simultaneously to
+   `r' = r + Mz` and `M' = Md`. Writing q as z plus a multiple of d
+   proves the invariant and `0 ≤ r' < M'`. Repeat from step 1.
+
+Every step at least doubles M. Before a query, t is at most 2^n, so the
+binary comparison needs O(n) variables and O(n² + 1) literal occurrences.
+Also k ≤ 2A ≤ 2 + 8·2^n. All arithmetic has polynomial bit cost, including
+the modular inverse. This is a polynomial-time **adaptive counting argument**.
+It assumes an exact map and supplies no algorithm for finding such a map.
+The proof uses no witness decoder and no graph-coloring oracle.
+
+For example, consider n = 3 and m = 6. With t = 1 we have A = 15.
+A possible graph is one edge with six labels, giving 30 colorings.
+Then d = 3 and z = 0, so the next t is 3. Now A = 19. An isolated
+vertex with 38 labels gives d = 19, z = 2 and r' = 6. The new modulus
+57 exceeds eight. These are possible outputs for the illustration.
+The reconstruction works for every valid choice.
+
 [RawCounts.lean](research/atlas/RawCounts.lean) checks the finite pairing
 lemma, complement invariance for signed triples, evenness with a coloring
-edge and the two readout identities. [ColorObstruction.lean](formal/NPFormal/ColorObstruction.lean)
+edge, palette divisibility, coprimality, the digit update given its modular
+equation, and the final readout. [ColorObstruction.lean](formal/NPFormal/ColorObstruction.lean)
 excludes a two-element witness space for three-coloring.
 [Python](research/atlas/raw.py) enumerates the source probes and implements
-padding and the exactly-two test. The complete complexity implications
+padding, the exactly-two test and the adaptive readout. The
+[tests](tests/test_route_portfolio.py) include every possible model count
+through four variables, nontrivial divisors and multi-query transcripts.
+The complete complexity implications
 and executable correspondence are mathematical arguments with finite
 checks. They are outside the current Lean statements.
 

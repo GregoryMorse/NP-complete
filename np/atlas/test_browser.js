@@ -27,7 +27,7 @@
     $('proofMapBtn').click();
     check($('proofRows').children.length===50,'all raw target relations');
     pick('proofFilter','rawGap');
-    check($('proofRows').children.length===4&&$('proofRows').textContent.includes('Conditional barrier'),'four raw SAT gaps');
+    check($('proofRows').children.length===4&&$('proofRows').textContent.includes('#SAT in FP'),'four raw SAT gaps');
     pick('proofFilter','portfolio');
     check($('proofRows').querySelector('[data-route="AT-min-R02P"]'),'exact portfolio filter');
     pick('proofFilter','terminal');
@@ -67,7 +67,7 @@
     check($('law').textContent.includes('3×8 + 10×5 + 1 = 75'),'gate explanation');
     pick('contract','decision_only');sizes(14,29,4);
     pick('target','directed-hamiltonian-path');sizes(3,3,3);
-    check($('example').length===9,'path example count');
+    check(Object.keys(current.examples).length===9,'path example count');
     pick('example','fixture');sizes(1,0,1);
     check($('right').querySelectorAll('g[data-node]').length===1,'singleton visible');
     pick('variant','AT-port-3sat-dhp');sizes(14,27,1);
@@ -155,6 +155,44 @@
     pick('source','tsp');pick('target','tsp');pick('example','fixture');
     check($('left').querySelectorAll('g[data-node]').length===3,'TSP triangle');
     check(db.routes.filter(r=>r.terminal).length===390,'terminal plans');
+    check($('rawTotals').textContent.includes('2,452')&&!$('rawTotals').textContent.includes('undefined'),'count closure');
+    $('proofMapBtn').click();pick('proofSource','nae-3sat');pick('proofFilter','would_compute_SAT_count_in_FP');
+    check($('proofRows').children.length===1,'stronger NAE counting implication');
+    $('proofRows').querySelector('[data-route]').click();
+    check($('proofSummary').textContent.includes('adaptive')&&$('proofSummary').textContent.includes('divide by'),'factor fallback');
+    $('proofSummary').querySelector('button').click();
+    check(mode(current)==='normalized'&&!current.rawGap,'normalized fallback');
+    const study=i=>{$('galleryBtn').click();$('gadgetLinks').querySelector('[data-study="'+i+'"]').click()};
+    for(let i=0;i<$('gadgetLinks').children.length;i++){
+      study(i);
+      check(!$('gallery').open&&lesson&&$('gadget').querySelector('.gadgetFig'),'gallery entry '+i);
+    }
+    study(0);
+    check($('gadget').querySelectorAll('g[data-node]').length===9&&$('gadget').textContent.includes('12 total solutions'),'clause triangle');
+    check($('gadget').textContent.includes('2 local choices'),'two covers');
+    $('gadget').querySelector('[data-next-extension]').click();
+    check(extension===1,'same input, second cover');
+    $('gadget').querySelector('[data-compare]').click();
+    check(lesson==='priority'&&witness===6&&$('gadget').textContent.includes('7 total solutions'),'same witness in exact graph');
+    check($('gadget').querySelectorAll('[stroke-dasharray]').length===3,'three added edges');
+    download=(s,name)=>{saved=[s,name]};
+    $('gadget').querySelector('[data-figure]').click();
+    check(saved[1].endsWith('.svg')&&new DOMParser().parseFromString(saved[0],'image/svg+xml').querySelectorAll('circle').length===9,'save gadget');
+    pick('example','paired');$('gadget').querySelector('[data-lesson="clause"]').click();
+    $('gadget').querySelector('[data-piece="1"]').click();
+    readUrl();check(lesson==='clause'&&piece===1,'second clause deep link');
+    study(2);
+    const preset=[...$('example').options].find(o=>o.text==='Negation');
+    pick('example',preset.value);
+    check(lesson==='negation'&&$('gadget').querySelectorAll('circle').length===3,'gadget option');
+    study(3);$('gadget').querySelector('[data-piece="1"]').click();
+    check($('gadget').textContent.includes('Negative port'),'negative detour');
+    study(6);check($('gadget').querySelector('tfoot .focusDigit').textContent==='4','slack target');
+    study(10);check($('gadget').querySelectorAll('tbody tr').length===4&&$('gadget').textContent.includes('0 helper bits'),'assert gate truth table');
+    study(11);check($('gadget').textContent.includes('1 helper bit'),'defined gate truth table');
+    $('galleryBtn').click();pick('gadgetSource','3sat');
+    [...$('gadgetLinks').children].find(b=>b.querySelector('strong').textContent==='Vertex Cover').click();
+    check(current.source==='3sat'&&current.target==='vertex-cover'&&lesson==='priority','browse illustrated pairs');
     const models=new Set(),types=new Set();
     for(let i=0;i<db.nodes.length;i++){
       const n=getNode(i), w=n.witnesses[0], opts={params:n.params,trimmed:!!n.full};
@@ -168,6 +206,7 @@
       for(const f of list)types.add(f.ext);
     }
     writeUrl=()=>{}; // Avoid the browser's history update rate limit.
+    const studies=new Set(),illustrated=new Set();
     for(const route of db.routes){
       $('source').value=route.source;
       $('target').value=strip(route.target);
@@ -179,8 +218,30 @@
       check($('path').querySelectorAll('[data-step]').length===current.steps.length,'steps '+route.id);
       check(!/NaN|undefined|Infinity/.test($('law').textContent),'law '+route.id);
       check(new Set([...$('contract').options].map(o=>o.value)).size===$('contract').length,'duplicate choice');
+      for(const t of Object.values(route.examples)){
+        for(const item of partsFor(route,t)){
+          illustrated.add(route.source+'/'+strip(route.target));
+          const label=[route.steps[item.i],item.id,t.path[item.i],t.path[item.i+1]].join('/');
+          if(studies.has(label))continue;
+          studies.add(label);
+          trace=t;witness=extension=permutation=0;
+          for(piece of new Set([0,item.n-1])){
+            const text=detailFor(item).join('');
+            check(!/NaN|undefined|Infinity/.test(text),'diagram '+label);
+          }
+        }
+      }
     }
-    return {routes:db.routes.length,nodes:db.nodes.length,models:models.size,formats:[...types]};
+    const indexed=new Set();
+    for(const [src,group] of studyIndex()){
+      for(const [dst,{study:[route,id]}] of group){
+        const preset=preferred(db.routes.find(r=>r.id===route),id);
+        check(preset?.part.id===id&&illustrated.has(src+'/'+dst),'valid gallery preset '+route);
+        indexed.add(src+'/'+dst);
+      }
+    }
+    check(indexed.size===illustrated.size,'all illustrated pairs indexed');
+    return {routes:db.routes.length,nodes:db.nodes.length,models:models.size,formats:[...types],studies:studies.size,illustrated:illustrated.size};
   } finally {
     download=oldDownload;writeUrl=updateURL;
     if($('export').open)$('export').close();

@@ -8,7 +8,7 @@ import unittest
 
 from np.atlas.build import HERE, OUTPUT, VERSION, descriptors
 from np.lab import oracle_models
-from np.registry import build_reduction, registry
+from np.registry import registry
 from np.testing.fixtures import decode_instance, encode_instance
 
 
@@ -26,7 +26,7 @@ class ReductionAtlasTests(unittest.TestCase):
 
     def test_artifact_contains_current_ui_and_all_registered_choices(self):
         self.assertEqual(self.db["schema"], VERSION)
-        for file in ("style.css", "layouts.js", "render.js", "proofs.js", "import.js", "app.js"):
+        for file in ("style.css", "layouts.js", "render.js", "proofs.js", "import.js", "gadgets.js", "app.js"):
             self.assertIn((HERE / file).read_text(encoding="utf-8").strip(), self.page)
         data = registry()
         selected = data["frontier"]["implemented_problem_ids"]
@@ -84,6 +84,9 @@ class ReductionAtlasTests(unittest.TestCase):
         cells = {(c["source"], c["target"]): c for c in manifest["cells"]}
         proofs = self.db["proofs"]
         self.assertEqual(proofs["scoped"], manifest["scoped_route_optimality_cells"])
+        self.assertEqual(proofs["raw"],dict(implemented=2307,proved_impossible=145,
+                                            closed=2452,deferred=48,unclassified=0))
+        self.assertEqual(proofs["gapCounts"],dict(impossible=145,would_compute_SAT_count_in_FP=48))
         self.assertEqual(proofs["globalCount"], manifest["globally_proven_cells"])
         self.assertEqual(proofs["width"], manifest["witness_width_optimality_cells"])
         anchors = declarations()
@@ -193,6 +196,37 @@ class ReductionAtlasTests(unittest.TestCase):
         self.assertEqual(a["witnesses"], [[False, False], [True, True]])
         self.assertEqual(a["count"], b["count"])
 
+    def test_illustrated_diamonds_and_signed_detours_are_real_arcs(self):
+        checked = set()
+        for route in self.routes.values():
+            for trace in route['examples'].values():
+                for step, port in trace['ports'].items():
+                    target = trace['path'][int(step)+1]
+                    node = self.nodes[target]
+                    if port['kind'] != 'rows' or target in checked or node.get('full'):
+                        continue
+                    checked.add(target)
+                    instance = decode_instance(json.loads(node['instance']))
+                    graph = getattr(instance,'graph',instance)
+                    edges = set(graph.edges)
+
+                    def arc(a,b):
+                        if port['stride'] == 3:
+                            return tuple(sorted((3*a+2,3*b))) in edges
+                        return (a,b) in edges
+
+                    last = max([port['spans'][-1][-1], *port['clauses']])
+                    for j,(variable,start,end) in enumerate(port['spans']):
+                        for u in (start,end):
+                            self.assertTrue(arc(last+j if j else 0,u) and arc(u,last+j+1))
+                        for k,(ci,positive) in enumerate(port['occurrences'][str(variable)]):
+                            c = port['clauses'][ci]
+                            u = start+3*k+1
+                            a,b = (u,u+1) if positive else (u+1,u)
+                            self.assertTrue(arc(a,c) and arc(c,b) and arc(b,a))
+                            self.assertEqual(arc(a,b), port['strategy']=='optional')
+        self.assertTrue(checked)
+
     def test_import_reproduces_registered_outputs(self):
         from np.atlas.convert import convert
         from np.atlas.build import converter_archive
@@ -227,6 +261,8 @@ class ReductionAtlasTests(unittest.TestCase):
         decision = run("R02D", text)
         self.assertEqual(decision["factors"], [None])
         self.assertEqual(decision["stages"][-1]["count"], "24")
+        self.assertEqual(len(decision["stages"][-1]["extensions"]),8)
+        self.assertEqual(decision["stages"][0]["count"],"15")
         self.assertEqual(run("R02P", "p cnf 0 1\n0")["stages"][-1]["count"], "0")
         self.assertEqual(run("R02P", "p cnf 0 0")["stages"][-1]["count"], "1")
         self.assertIsNone(run("R02P", "p cnf 100 0")["stages"][-1]["count"])
@@ -295,7 +331,8 @@ class ReductionAtlasTests(unittest.TestCase):
             strict = False
             for name in r["examples"]:
                 a, b = self.example(r["id"], name)
-                reduction = build_reduction(r["steps"][0], decode_instance(json.loads(a["instance"])))
+                from np.atlas.constructions import make_step
+                reduction = make_step(r["steps"][0], decode_instance(json.loads(a["instance"])))
                 groups = b["extensions"]
                 self.assertEqual(len(groups), int(a["count"]))
                 self.assertTrue(all(groups))
@@ -312,6 +349,12 @@ class ReductionAtlasTests(unittest.TestCase):
 
     def test_known_comparisons_by_independent_count(self):
         for key, name, counts in (
+            ("AT-choice-exact-3sat-vertex-cover", "ternary", [7, 7]),
+            ("AT-choice-decision-3sat-vertex-cover", "ternary", [7, 12]),
+            ("AT-choice-exact-3sat-independent-set", "ternary", [7, 7]),
+            ("AT-choice-decision-3sat-independent-set", "ternary", [7, 12]),
+            ("AT-choice-exact-3sat-clique", "ternary", [7, 7]),
+            ("AT-choice-exact-3sat-set-packing", "ternary", [7, 7]),
             ("K25-color-3sat-3-coloring", "binary", [3, 18]),
             ("K25-color-3sat-normalized-3-coloring", "binary", [3, 3]),
             ("R02P", "wide", [15, 15]), ("R02D", "wide", [15, 24]),
@@ -325,3 +368,27 @@ class ReductionAtlasTests(unittest.TestCase):
         wiring = self.routes["K25-color-3sat-3-coloring"]["examples"]["binary"]["ports"]["0"]
         self.assertEqual(wiring["literals"], {"1": 3, "2": 4, "-2": 5})
         self.assertEqual(wiring["gates"][0]["inputs"], [3, 5])
+
+    def test_choice_edges_and_normalization(self):
+        from np.atlas.convert import convert
+        for kind in ('exact','decision'):
+            key = 'AT-choice-'+kind+'-3sat-vertex-cover'
+            route = self.routes[key]
+            a,b = self.example(key,'ternary')
+            self.assertEqual(route['examples']['ternary']['ports']['0']['rows'],[[1,-2,3]])
+            q = decode_instance(json.loads(b['instance']))
+            self.assertEqual((q.graph.nvertices,q.threshold),(9,5))
+            edges = {(0,1),(2,3),(4,5),(6,7),(6,8),(7,8),(0,6),(3,7),(4,8)}
+            if kind=='exact':
+                edges.update(((1,7),(1,8),(2,8)))
+            else:
+                self.assertEqual(sorted(map(len,b['extensions'])),[1,1,1,2,2,2,3])
+            self.assertEqual(set(q.graph.edges),edges)
+            for text,counts in (
+                ('p cnf 3 3\n3 -2 1 0\n1 -2 3 0\n1 -1 0',[7,7 if kind=='exact' else 12]),
+                ('p cnf 2 1\n1 1 0',[2,2]), ('p cnf 1 0',[2,2]),
+                ('p cnf 0 0',[1,1]), ('p cnf 0 1\n0',[0,0])):
+                result=json.loads(convert(dict(route,text=text)))
+                self.assertEqual([int(stage['count']) for stage in result['stages']],counts)
+                self.assertEqual([len(list(oracle_models(decode_instance(json.loads(s['instance'])))))
+                                  for s in result['stages']],counts)

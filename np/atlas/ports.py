@@ -16,7 +16,7 @@ def _palette(p, graph):
         next_node += 1
     gates = []
     edges = set(graph.edges)
-    for row in p.clauses:
+    for ci,row in enumerate(p.clauses):
         left = literals[row[0]]
         for x in row[1:]:
             right = literals[x]
@@ -24,13 +24,13 @@ def _palette(p, graph):
             block = (0, 1, 2, left, right, out, *helpers)
             if any(tuple(sorted((block[i], block[j]))) not in edges for i, j in OR_EDGES):
                 raise AssertionError('palette OR block no longer matches constructor')
-            gates.append(dict(inputs=[left, right], output=out, helpers=helpers))
+            gates.append(dict(inputs=[left, right], output=out, helpers=helpers, clause=ci))
             left = out
             next_node += 4
     if next_node != graph.nvertices:
         raise AssertionError('palette layout changed')
     return dict(kind='palette', palette=['false', 'true', 'base'],
-                literals=literals, gates=gates)
+                literals=literals, gates=gates, edges=OR_EDGES)
 
 
 def wiring(reduction):
@@ -42,6 +42,18 @@ def wiring(reduction):
         return dict(kind='circuit', inputs=q.ninputs)
     if not isinstance(p, CNF):
         return None
+    if '>clause-choices-' in reduction.id:
+        from np.research.subset_choices.routes import clauses
+        rows = clauses(p)
+        if () not in rows:
+            return dict(kind='choices', rows=rows, inputs=p.nvars,
+                        first=reduction.counting=='bijective')
+    if reduction.target_id == 'subset-sum':
+        from np.transforms.numeric import sat_sum_data
+        items,target,qbits,base = sat_sum_data(p)
+        if (items,target) != (q.items,q.target):
+            raise ValueError('Subset sum layout mismatch')
+        return dict(kind='digits', base=base, bits=qbits, inputs=p.nvars, clauses=len(p.clauses))
     if reduction.id == 'compact_cut':
         copies = reduction.metadata['copies']
         return dict(kind='square', copies=copies, base=q.graph.nvertices-3*copies,
@@ -67,7 +79,7 @@ def wiring(reduction):
             strategy = layout.get('strategy', 'pinned' if reduction.counting == 'bijective' else 'optional')
             return dict(kind='rows', strategy=strategy, rows=rows, stride=stride, inputs=p.nvars,
                         spans=[(i, row[0], row[-1]) for i, row in layout['rows'].items()],
-                        clauses=layout['clause_vertices'])
+                        clauses=layout['clause_vertices'],occurrences=layout['occurrences'])
     return None
 
 

@@ -1,12 +1,8 @@
 // Gate symbols follow the stored circuit, including explicit inversion nodes.
 // Values come from the selected input witness. Missing signals stay unknown.
-function gateDiagram(p,word){
+function gateSignals(p,word){
   const n=p.ninputs, gates=p.gates, levels=[Array.from({length:n},(_,i)=>i)];
   const depth=Array(n).fill(0), signal=Array.from({length:n},(_,i)=>word?.[i]);
-  const label=i=>i<n?scaleVariable(i+1):'g'+(i-n);
-  const bit=x=>x==null?'?':String(Number(x));
-  const color=x=>x==null?'#74809b':x?'#00846f':'#9a5860';
-  const constant=typeof p.output==='boolean';
   for(const [op,args] of gates){
     const inputs=args.map(v=>signal[v]), level=1+Math.max(0,...args.map(v=>depth[v]));
     (levels[level]??=[]).push(depth.length);
@@ -16,6 +12,15 @@ function gateDiagram(p,word){
       inputs.includes(undefined)?undefined:op==='and'?true:op==='or'?false:
       op==='not'?!inputs[0]:inputs[0]!==inputs[1]);
   }
+  return {signal,levels,depth};
+}
+function gateDiagram(p,word){
+  const {signal,levels,depth}=gateSignals(p,word);
+  const n=p.ninputs,gates=p.gates;
+  const label=i=>i<n?scaleVariable(i+1):'g'+(i-n);
+  const bit=x=>x==null?'?':String(Number(x));
+  const color=x=>x==null?'#74809b':x?'#00846f':'#9a5860';
+  const constant=typeof p.output==='boolean';
   const span=Math.max(2,levels.length), widest=Math.max(1,...levels.map(a=>a.length));
   const width=Math.max(540,198+132*(span-1)), height=Math.max(330,102*widest+56);
   const gap=(width-(span===2?310:212))/(span-1), pos=[];
@@ -141,6 +146,7 @@ function graphLevels(n,edges,directed){
 
 function viewChoices(obj,w,opts){
   const p=obj.fields;
+  if(opts.ports?.kind==='digits'&&fitsDigits(opts.ports))return [['digits','Digit columns'],['table','Items']];
   if(obj.model==='CircuitSAT'){
     const fits=p.ninputs+p.gates.length<=44&&p.gates.every(([,args])=>args.length<=8);
     return fits?[['gates','Gates'],['table','Wire table']]:[];
@@ -149,6 +155,8 @@ function viewChoices(obj,w,opts){
   if(!g||g.nvertices<3)return [];
   const n=g.nvertices, ports=opts.ports;
   const choices=[];
+  if(ports?.kind==='choices'&&p.kind!=='clique'&&ports.inputs<=4&&ports.rows.length<=3&&
+     ports.rows.every(r=>r.length<=3))choices.push(['choices','Variable & clause blocks']);
   if(ports?.kind==='square'&&ports.copies&&!opts.trimmed)choices.push(['square','Wire gadget']);
   if(ports?.kind==='rows'&&ports.spans.length<=14&&w&&n>20)choices.push(['rows','Tour rows']);
   if(ports?.kind==='rows'&&ports.spans.length<=28&&n<=800)choices.push(['levels','Gadget layers']);

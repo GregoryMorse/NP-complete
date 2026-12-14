@@ -4,6 +4,44 @@ Open [`docs/atlas/index.html`](../../docs/atlas/index.html) in a recent browser.
 
 [![3SAT to 3-coloring with a selected assignment and its six palette choices](../../docs/atlas/preview.png)](../../docs/atlas/index.html)
 
+## Explore one gadget at a time
+
+Open **Gadgets** for twelve starting points or browse illustrated targets
+by source. The gallery indexes 452 pairs with at least one illustrated step.
+Some are multi-step routes. The diagram names the step it explains.
+The **Gadget studies** section of **Example** opens a small input for a
+specific part. Its label indicates any change in counting guarantee.
+Use the tabs above the two instances to study the current input instead.
+The diagram arrows move among occurrences. The witness arrows change the
+assignment. **Save SVG** exports an individual drawing. **Copy link**
+includes the selected part and occurrence for a built-in example.
+
+The [textbook excerpts at BME](https://cs.bme.hu/thalg/np2.pdf) inspired
+the separate views of variable pairs, clause triangles, tour diamonds,
+literal detours, color gadgets and digit columns. The atlas draws its own
+constructions using the exported trace. For instance, the Subset Sum view
+uses the compiler's base and binary slack weights. Diagrams for a small
+part can omit shared links or abbreviate paths. The target export always
+contains the full instance.
+
+Try [the clause triangle](https://gregorymorse.github.io/NP-complete/atlas/#route=AT-choice-decision-3sat-vertex-cover&example=ternary&w=6&gadget=clause)
+for `x₁ ∨ ¬x₂ ∨ x₃`. A cover of budget five must take one endpoint of
+each variable edge and two corners of the triangle. With all inputs true
+the uncovered corner may stand for x₁ or x₃. Change **Extension** to see
+both. Across all seven satisfying assignments the graph has twelve covers.
+Click **Compare exact edges** to add the three dashed edges. They let a
+corner stay uncovered only if every earlier literal is false. The graph
+still has nine vertices, and now has seven covers. **Two linked clauses**
+shows how blocks reuse the same variables.
+
+For surviving widths d after normalization, the two [choice constructions](../research/subset_choices/routes.py)
+use `2n + ∑d` vertices. The decision graph has `n + ∑d(d+1)/2` edges
+and the exact graph has `n + ∑d²`. A surviving empty clause instead
+selects the contradiction shortcut. Independent Set uses the same conflict
+graph. The exact Clique and Set Packing diagrams show conflicts before
+the complement and incidence adapters. The [scope](../optimality_atlas.json)
+fixes the types of blocks that may be used.
+
 ## Comparisons to try
 
 - **Circuit SAT → 3SAT** opens on a two-input OR with one output clause. Try the mixed circuit to trace all four gate shapes and their signal values. Use **Wire table** to inspect topological node IDs. The implication family uses AND, OR and explicit NOT gates, with each direction shown in the example name. The **Define every gate** option retains the older four-clause OR encoding. The asserted OR has a [Lean minimum](../research/atlas/Scopes.lean) for the retained inputs, even with arbitrary helpers.
@@ -58,7 +96,14 @@ Conversion does not require solving the instance. Small inputs use bounded enume
 
 ## Finding an optimality result
 
-**Proof map** in the header filters the 50 targets for any source by recorded scope, witness-width bounds or missing route evidence. Select a row to open the corresponding pair. The badge beside the example controls jumps to **Optimality & Lean proofs**. This section separates comparisons naming this construction, local step bounds, other results for the same pair and further Lean evidence.
+**Proof map** in the header filters the 50 targets for any source by recorded scope, witness-width bounds or counting obstruction. Select a row to open the corresponding pair. The badge beside the example controls jumps to **Optimality & Lean proofs**. This section separates comparisons naming this construction, local step bounds, other results for the same pair and further Lean evidence.
+
+Under the original witness conventions 2,307 exact implementations and
+145 proved impossibilities close 2,452 questions. Each of the remaining
+48 exact maps [would put #SAT in FP](../PARSIMONY_LIMITS.md#recovering-the-full-sat-count-through-the-nae-factor).
+The weaker P = NP category is reserved for cases with only that implication.
+For every gap, use the displayed divisor with the raw target count or open
+the normalized construction for an exact map with a different witness rule.
 
 The [audit manifest](../optimality_atlas.json) records 2,500 scoped comparisons, including 56 witness-width results and all 50 [position-retaining identities](../research/atlas/IdentityCost.lean). The **Exact route portfolio** filter selects 390 pairs with a [finite program comparison](../research/atlas/PORTFOLIO.md) for final and cumulative JSON bytes. **Final-stage bound** shows the independent fixed-prefix comparison for the same pairs. **Raw exact gaps** distinguishes 145 [excluded counts](../PARSIMONY_LIMITS.md) from 48 conditional barriers. Each badge indicates the specific kind of evidence. A displayed construction can be a baseline. No global optimum is recorded.
 
@@ -66,7 +111,7 @@ Try SAT → 3SAT on the four-literal example. The exact and decision constructio
 
 ## Scope and evidence
 
-The gallery combines the Python registry with [395 additional atlas routes](constructions.py) for the selected 50 relations. The `AT-` IDs are local to the gallery and importer. They do not inherit proofs from the registry. This snapshot has 3,222 choices across 2,500 ordered pairs, including identities. It displays 9,522 built-in examples. The [900-record inventory](../inventory.csv) remains separate. Only sources and targets with implemented conversions appear in the menus. The build always includes a positive and a negative example for every choice. Additional examples are limited by intermediate and output size. The largest TSP example has 5,190 cities. Large previews are labeled, and their full JSON is decompressed on export.
+The gallery combines the Python registry with [407 additional atlas routes](constructions.py) for the selected 50 relations. The `AT-` IDs are local to the gallery and importer. They do not inherit proofs from the registry. This snapshot has 3,234 choices across 2,500 ordered pairs, including identities. It displays 9,658 built-in examples. The [900-record inventory](../inventory.csv) remains separate. Only sources and targets with implemented conversions appear in the menus. The build always includes a positive and a negative example for every choice. Additional examples are limited by intermediate and output size. The largest TSP example has 5,190 cities. Large previews are labeled, and their full JSON is decompressed on export.
 
 - **Exact** means a bijection. This implies decision preservation and counting with divisor 1.
 - **Scaled** means a known uniform multiplicity for the instance. Divide the target count by the displayed factor. Across a chain these factors multiply. The factor may change with the input.
@@ -123,7 +168,7 @@ python -m unittest -v np.tests.test_reduction_atlas np.tests.test_sat_tours np.t
 
 Edit the templates and scripts in `np/atlas`. The file under `docs/atlas` is generated. During UI work `--cache np/tmp/atlas.json` saves a snapshot and `--from-cache np/tmp/atlas.json` reuses it. Rebuild from the registry after changing constructors, fixtures, formulas or the data schema.
 
-[The browser test](test_browser.js) is a standalone async expression for a freshly opened atlas page. It checks every construction choice, exercises all stored models and export menus, and tests navigation, witness switching, division, normalized counting and decision extensions. The test intercepts the download function in memory and restores the starting selection. [The online import test](test_import.js) loads the runtime and compares all 409 direct browser conversions against the gallery.
+[The browser test](test_browser.js) is a standalone async expression for a freshly opened atlas page. It checks every construction choice, exercises all stored models and export menus, and tests navigation, witness switching, division, normalized counting and decision extensions. It renders first and last occurrences of each distinct illustrated step and checks the gallery index. Small circuit truth tables evaluate all input combinations and try every helper assignment. The test intercepts the download function in memory and restores the starting selection. [The online import test](test_import.js) loads the runtime and compares all 421 direct browser conversions against the gallery.
 
 ## Sharing on GitHub
 

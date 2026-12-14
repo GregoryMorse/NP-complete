@@ -3190,3 +3190,18 @@ count of exactly two suffices to decide SAT after a known phase factor.
 These are conditional implications. The [Lean lemmas](research/atlas/RawCounts.lean)
 cover the involutions and arithmetic. The argument uses elementary symmetry
 and padding. A literature comparison and any novelty claim remain open.
+
+## RR124. Recovering a SAT count from adaptively chosen palette queries
+
+The [adaptive readout](PARSIMONY_LIMITS.md#recovering-the-full-sat-count-through-the-nae-factor)
+strengthens RR123 for both raw NAE sources. Even a factor-two SAT prefix
+would suffice for polynomial-time SAT counting given an exact map to
+ordinary labeled Graph Coloring. The offset M − r makes the next odd
+divisor coprime to the current modulus M. The palette size alone reveals
+the next digit. At most n + 1 queries suffice for n SAT variables.
+
+[Lean](research/atlas/RawCounts.lean) proves palette divisibility and
+the arithmetic invariant. The [conditional algorithm](research/atlas/raw.py)
+and [tests](tests/test_route_portfolio.py) cover the padding and reconstruction.
+The full complexity argument is on paper. This is a conditional obstruction
+and a candidate for prior-art review. Novelty is unestablished.

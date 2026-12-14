@@ -6,6 +6,7 @@ from np.registry import build_reduction, registry
 from np.research.atlas.terminal import terminal, core
 from np.research.circuits.asserted import asserted_cnf
 from np.research.hamiltonian_ports.components import DHC, DHP, component_tables, sat_tour, tour_size
+from np.research.subset_choices import routes as choices
 
 
 def _direct():
@@ -14,6 +15,16 @@ def _direct():
         yield key, dict(id=key, source='circuit-sat', target=dst, counting='bijective',
                         status='tested', function='asserted_cnf')
     for src in ('sat', '3sat'):
+        for dst in choices.TARGETS:
+            for contract in ('exact','decision'):
+                # The clique decision endpoint uses the exact algorithm. The
+                # packing view here illustrates the exact incidence adapter.
+                if contract=='decision' and dst not in ('independent-set','vertex-cover'):
+                    continue
+                key = f'AT-choice-{contract}-{src}-{dst}'
+                yield key, dict(id=key, source=src, target=dst, contract=contract,
+                                counting='bijective' if contract=='exact' else 'decision_only',
+                                status='tested', function='clause_choices')
         for dst, short in ((DHC, 'dhc'), (DHP, 'dhp')):
             for kind in ('rings', 'port'):
                 key = f'AT-{kind}-{src}-{short}'
@@ -37,6 +48,16 @@ def alternatives():
 
 
 def formula(entry):
+    if entry['function'] == 'clause_choices':
+        return dict(normalization='Discard tautologies and duplicate literals and clauses. Sort each clause by variable ID. Let d be the surviving clause widths and s their count.',
+                    V='2n + ∑d choices', E='n + ∑d² conflicts' if entry['contract']=='exact' else 'n + ∑d(d+1)/2 conflicts',
+                    K='n + s selected choices', empty='Empty clause gives V = E = 0, K = 1 before the adapter.',
+                    output={'vertex-cover':'V vertices, E edges, budget V − K',
+                            'independent-set':'V vertices, E edges, threshold K',
+                            'clique':'V vertices, V(V−1)/2 − E edges, threshold K',
+                            'set-packing':'V sets, E elements, 2E incidences, threshold K'}[entry['target']],
+                    counting='One first true choice per clause.' if entry['contract']=='exact'
+                    else 'The product of true literal counts across surviving clauses gives the number of extensions of an assignment.')
     if entry['function'] == 'asserted_cnf':
         return dict(n='Primary inputs + the number of binary OR, XOR and wide-OR definitions',
                     m='3 per binary OR, 4 per XOR, d+1 per wide OR of arity d, plus asserted clauses',
@@ -77,6 +98,8 @@ def make_step(key, p):
     entry = EXTRA.get(key)
     if entry is None:
         return build_reduction(key, p)
+    if entry['function']=='clause_choices':
+        return choices.build(p,entry['target'],source_id=entry['source'],contract=entry['contract'])
     if entry['function'] == 'asserted_cnf':
         r = asserted_cnf(p, width_three=entry['target'] == '3sat')
         q = core(r.target)

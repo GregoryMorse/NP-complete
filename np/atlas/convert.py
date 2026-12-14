@@ -146,6 +146,14 @@ def convert(request):
                 n, m, _ = cut_dimensions(recipe)
                 check_size(dict(n_v=n, m_e=m), key)
             r = make_step(key, p)
+        elif entry['function']=='clause_choices':
+            from np.research.subset_choices.routes import dimensions
+            n,m,*_ = dimensions(p,entry['target'],entry['contract'])
+            check_size(dict(n_v=n,m_e=m),key)
+            # The complement constructor also builds a conflict graph first.
+            if entry['target']=='clique':
+                check_size(dict(m_e=n*(n-1)//2-m),key)
+            r = make_step(key,p)
         elif entry['function'] == 'asserted_cnf':
             # Linear in the capped input tape. Inspect the emitted CNF once.
             r = make_step(key, p)
@@ -168,8 +176,11 @@ def convert(request):
                 mapped.append(y)
         words = mapped
         extensions = None
-        if factor is None and isinstance(r.target, CNF) and r.target.nvars <= 9:
-            targets = list(oracle_models(r.target))
+        small_choice = entry['function']=='clause_choices' and r.target.parameters.get('n_v',99)<=14
+        if factor is None and (small_choice or isinstance(r.target, CNF) and r.target.nvars <= 9):
+            # Enumerate the entire small target. Only group extensions for
+            # displayed source witnesses, which can be a truncated sample.
+            targets = list(oracle_models(r.target, max_vertices=14))
             groups = {w: [] for w in stages[-1]['witnesses']}
             for y in targets:
                 original = r.decode(y)

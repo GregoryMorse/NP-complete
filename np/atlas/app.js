@@ -42,6 +42,7 @@ let panelViews={};
 const pairKey=()=>$('source').value+'/'+$('target').value;
 const satSource=r=>r.source==='sat'||r.source==='3sat';
 function exampleName(key,r){
+  if(key==='paired')return 'Two linked clauses';
   if(r.source==='circuit-sat'){
     const labels={fixture:'Two-input OR',and:'Two-input AND',xor:'Exclusive OR',imply:'Implication · x₁ → x₂',
       nimply:'Nonimplication · x₁ ∧ ¬x₂',cimply:'Converse · x₂ → x₁',cnimply:'Converse nonimplication · x₂ ∧ ¬x₁',
@@ -56,12 +57,15 @@ function exampleName(key,r){
 }
 function defaultExample(r){
   const has=k=>Object.hasOwn(r.examples,k);
+  if(r.id.startsWith('AT-choice-')&&has('ternary'))return 'ternary';
+  if(r.id.startsWith('K25-sum-')&&has('paired'))return 'paired';
   if(r.source==='sat'&&r.target==='3sat'&&has('wide'))return 'wide';
   if(/^GD02[DF]-/.test(r.id)&&has('unused'))return 'unused';
   if(/coloring|hamiltonian-(cycle|path)/.test(r.target)&&has('binary'))return 'binary';
   return ['equivalent','binary','compact','fixture','unused','positive'].find(has);
 }
 function variantLabel(r){
+  if(r.id.startsWith('AT-choice-'))return r.counting==='bijective'?'First true literal':'Any true literal';
   if(r.id.startsWith('AT-min-'))return db.proofs.terminal[r.terminal].label;
   if(r.id.startsWith('AT-assert-'))return 'Assert the output';
   if(r.id.startsWith('B07-'))return 'Define every gate · B07';
@@ -102,6 +106,9 @@ function selectRoute(qs,carry){
   const fallback=defaultExample(current),requested=qs.get('example');
   const present=Object.hasOwn(current.examples,requested);
   optionList('example',Object.keys(current.examples).map(k=>[k,exampleName(k,current)]),present?requested:fallback);
+  addGadgetOptions(current);
+  lesson=present?qs.get('gadget'):null;
+  piece=present?Math.max(0,Number.parseInt(qs.get('part'),10)||0):0;
   witness=present?Number(qs.get('w'))||0:0;
   permutation=present?Number(qs.get('color'))||0:0;
   extension=present?Number(qs.get('extension'))||0:0;
@@ -122,6 +129,8 @@ function writeUrl(){
   if(permutation)qs.set('color',permutation);
   if(extension)qs.set('extension',extension);
   if(stepIndex)qs.set('step',stepIndex);
+  if(lesson)qs.set('gadget',lesson);
+  if(lesson&&piece)qs.set('part',piece);
   for(const [id,key] of [['right','view'],['left','left'],['mid','mid']]){
     if(panelViews[id])qs.set(key,panelViews[id]);
   }
@@ -162,7 +171,7 @@ function showPanel(el,i){
   const view=choices.length>1?`<div class="viewChoices" role="group" aria-label="${esc(title(n.relation))} display">${choices.map(([key,label])=>
     `<button data-display="${key}" aria-pressed="${opts.view===key}">${label}</button>`).join('')}</div>`:'';
   el.innerHTML=`<div class="topline"><div><h2>${esc(title(n.relation))}</h2><div class="facts">${facts(obj,n.params)}${width}</div></div>${action}</div>${view}
-    <div class="canvas">${rows?tourRows(opts.ports,w):square?squareView(obj.fields.graph.fields,w,opts.ports,wire):renderModel(obj,w,opts)}</div>
+    <div class="canvas">${opts.view==='choices'?choiceGraph(opts.ports,obj.fields,w):opts.view==='digits'?digitTable(opts.ports,obj.fields,w):rows?tourRows(opts.ports,w):square?squareView(obj.fields.graph.fields,w,opts.ports,wire):renderModel(obj,w,opts)}</div>
     <div class="witness">${rows?'Tour rows · arrows point right for 1 and left for 0':caption(obj,w,opts)}${wireButton}${choose}${permute?`<button id="permute" title="Cycle through the six color permutations" class="selected" style="margin-left:auto">${icon('swap')} Palette ${permutation+1}/6</button>`:''}</div>`;
   el.querySelectorAll('.plot:not(.tour)').forEach(activateGraph);
 }
@@ -286,6 +295,7 @@ function showLaw(a,b){
     const sizes=b.extensions.map(g=>g.length),low=Math.min(...sizes),high=Math.max(...sizes);
     p=low===high?'Every source witness has '+low+' extension'+(low===1?'':'s')+' here. This equality is specific to the example.':
        'The number of extensions ranges from '+low+' to '+high+'. No single divisor works across these witnesses.';
+    if(sizes.length!==Number(a.count))p='Among the '+sizes.length+' displayed source witnesses the extension counts range from '+low+' to '+high+'.';
     p+=' The selected witness has '+sizes[witness]+(sizes[witness]===1?' extension.':' extensions.');
     if(a.object.model==='CNF'&&b.object.model==='CNF'&&a.instance===b.instance)
       p+=' The exact construction also leaves these short clauses unchanged.';
@@ -320,6 +330,7 @@ function draw(){
   showPanel($('left'),0);showPanel($('right'),last);
   showLaw(a,b);
   showProofs();
+  showGadgets();
   $('kind').innerHTML=`<span class="badge">${current.identity?'Identity':last===1?'Direct':last+' steps'}</span>`;
   $('path').innerHTML=current.steps.length?current.steps.map((key,i)=>{
     const r=db.steps[key];
@@ -351,7 +362,8 @@ function toast(message){
 }
 function download(text,name){
   const a=document.createElement('a');
-  const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+  const type=name.endsWith('.svg')?'image/svg+xml;charset=utf-8':'text/plain;charset=utf-8';
+  const url=URL.createObjectURL(new Blob([text],{type}));
   a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 async function clipboard(text){
@@ -471,7 +483,12 @@ function attach(){
   $('source').onchange=$('target').onchange=()=>selectPair();
   $('contract').onchange=()=>selectMode(null,null,comparisonInput());
   $('variant').onchange=()=>selectRoute(null,comparisonInput());
-  $('example').onchange=()=>{witness=permutation=extension=0;panelViews={};draw()};
+  initGadgets();
+  $('example').onchange=()=>{
+    const key=$('example').value;
+    if(key.startsWith('lesson-'))return openLesson(key.slice(7));
+    lesson=null;piece=stepIndex=witness=permutation=extension=0;panelViews={};draw();
+  };
   $('swap').onclick=()=>{
     const v=$('source').value;$('source').value=$('target').value;$('target').value=v;selectPair();
   };
@@ -518,9 +535,9 @@ function attach(){
   const highlight=(e,active)=>{
     const el=e.target.closest('[data-lit]');
     if(!el)return;
-    el.closest('article').querySelectorAll('[data-lit]').forEach(x=>x.classList.toggle('on',active&&x.dataset.lit===el.dataset.lit));
+    el.closest('article,#gadget')?.querySelectorAll('[data-lit]').forEach(x=>x.classList.toggle('on',active&&x.dataset.lit===el.dataset.lit));
     if(trace.ports[0]&&trace.path.length===2){
-      document.querySelectorAll('.pair [data-lit]').forEach(x=>x.classList.toggle('on',active&&x.dataset.lit===el.dataset.lit));
+      document.querySelectorAll('.pair [data-lit],#gadget [data-lit]').forEach(x=>x.classList.toggle('on',active&&x.dataset.lit===el.dataset.lit));
     }
   };
   for(const name of ['pointerover','pointerout','focusin','focusout'])$('explorer').addEventListener(name,e=>highlight(e,name==='pointerover'||name==='focusin'));
