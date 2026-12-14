@@ -3177,3 +3177,16 @@ from 182 vertices and 299 edges to 28 and 43, with three canonical cuts
 under both exact constructions. The atlas indexes 49 fixed-prefix clients.
 The full compiler correspondence, shared enforcement networks and prior-art
 comparison remain open. Novelty is unestablished.
+
+## RR123. Variable-palette coloring as a raw counting target
+
+The [raw count analysis](PARSIMONY_LIMITS.md#all-193-raw-gaps-in-the-selected-fifty)
+classifies the remaining 193 cells. A single isolated vertex realizes any
+count with a suitable palette. The relevant constraint is the ease of
+reading odd counts, since a graph with an edge has even count. Padding a
+SAT count m to 1 + 2m therefore makes 46 exact routes at least as hard
+as polynomial-time SAT counting. For the two NAE sources, detecting a
+count of exactly two suffices to decide SAT after a known phase factor.
+These are conditional implications. The [Lean lemmas](research/atlas/RawCounts.lean)
+cover the involutions and arithmetic. The argument uses elementary symmetry
+and padding. A literature comparison and any novelty claim remain open.

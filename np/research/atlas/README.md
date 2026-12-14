@@ -1,6 +1,6 @@
 # Atlas comparison classes
 
-The [comparison index](comparisons.csv) contains **390 ordered pairs** with an exact final-stage comparison. We hold the earlier compiler fixed and compare encodings at the indicated interface. This is separate from the [2,065 audited pairs](../../optimality_atlas.json) and the [identity theorem](IdentityCost.lean). Five identities overlap that audit. Together the three lists now give a named scope for each of the 2,500 pairs.
+The [comparison index](comparisons.csv) contains **390 ordered pairs** with an exact final-stage comparison. We hold the earlier compiler fixed and compare encodings at the indicated interface. A separate [finite portfolio audit](PORTFOLIO.md) compares complete programs for these same pairs. It combines with the original 2,065 pairs and 45 additional [identity optima](IdentityCost.lean) to give [2,500 scoped audits](../../optimality_atlas.json).
 
 The [Lean file](Scopes.lean) verifies mathematical bounds and some local witness maps. In particular it checks the asserted OR, the exhaustive local square calculation and the additive equality condition. Its general theorems assume facts about the compiler such as complete support, minimality of the retained records, path lengths or disjointness. The arguments below explain these facts for the [Python passes](terminal.py). Their executable correspondence to Lean remains open. The CSV identifies scope and the supporting lemma. It is not a certificate of a kernel-checked end-to-end implementation.
 

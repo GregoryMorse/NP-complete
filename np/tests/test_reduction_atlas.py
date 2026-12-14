@@ -55,7 +55,7 @@ class ReductionAtlasTests(unittest.TestCase):
         self.assertEqual(len(plans), 390)
         manifest = json.loads((HERE.parent / 'optimality_atlas.json').read_bytes())
         expected = {(c['source'],c['target']) for c in manifest['cells']
-                    if not c.get('lean_scoped_route_components') and c['source'] != c['target']}
+                    if 'exact-route-portfolio' in c.get('lean_scoped_route_components',())}
         bound = [r for r in self.routes.values() if r['terminal']]
         self.assertEqual({(r['source'],r['target']) for r in bound}, expected)
         self.assertEqual({r['id'] for r in bound}, set(plans))
@@ -63,7 +63,10 @@ class ReductionAtlasTests(unittest.TestCase):
         for name, file, line in links + self.db['proofs']['square'] + self.db['proofs']['orGate']:
             self.assertEqual(anchors[name][:2], (file, line))
         for r in bound:
-            self.assertFalse(r['scope'] or r['compared'] or r['identity'])
+            self.assertFalse(r['identity'])
+            self.assertGreaterEqual(r['programs'],2)
+            self.assertEqual(r['scope'],['exact-route-portfolio'])
+            self.assertEqual(r['compared'],r['scope'])
             self.assertEqual(r['counting'], 'bijective')
             self.assertIn(r['target'], FAMILIES[r['terminal']][0])
             self.assertEqual(r['steps'], plans[r['id']]['steps'])
@@ -98,6 +101,7 @@ class ReductionAtlasTests(unittest.TestCase):
         for r in self.routes.values():
             cell = cells.get((r["source"], r["target"]), {})
             self.assertEqual(r["scope"], cell.get("lean_scoped_route_components", []))
+            self.assertEqual(r['rawGap'],cell.get('raw_exact_gap'))
             self.assertFalse(set(r["compared"]) - set(r["scope"]))
         diagonal = [r for r in self.routes.values() if r['identity']]
         self.assertEqual(len(diagonal), 50)

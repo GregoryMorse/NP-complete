@@ -5091,4 +5091,6 @@ def formal_components(data):
     result['components'].extend(steiner_rank_components(data, result))
     result['components'].extend(nae_fiber_components(data, result))
     result['components'].extend(nae_alias_components(data, result))
+    from .atlas_routes import components as atlas_route_components
+    result['components'].extend(atlas_route_components(data))
     return result

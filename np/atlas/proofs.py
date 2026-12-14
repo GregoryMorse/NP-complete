@@ -100,6 +100,7 @@ def evidence(atlas, routes, nodes, terminal):
     cells = {(c['source'], c['target']): c for c in atlas['cells']}
     steps = {p['id']: p['lean_scoped_components'] for p in atlas['primitives']}
     plans = defaultdict(list)
+    portfolios = {}
     components = {c['id']: c for c in atlas['shared_formal_components']['components']}
     for c in components.values():
         if c['evidence'] != 'kernel_checked_component':
@@ -120,6 +121,9 @@ def evidence(atlas, routes, nodes, terminal):
             related[route_id].append(key)
         for plan in c.get('witness_width_plans', []):
             plans[plan['source'], plan['target']].append((key, plan['steps']))
+        if key == 'exact-route-portfolio':
+            for row in json.loads((NP / report).read_bytes())['plans']:
+                portfolios[row['source'],row['target']] = row['paths']
 
     # A registry ID in a comparison may denote a baseline, not its minimizer.
     finals = {r['id']: r for r in terminal['plans']}
@@ -136,6 +140,8 @@ def evidence(atlas, routes, nodes, terminal):
         identity = pair[0] == pair[1] and (not r['steps'] or r['steps'] in (
             ['R01-sat'], ['R01-3sat'], ['H00-dhc'], ['H00-uhc']))
         if identity:
+            if 'retained-identity' in scope:
+                matched.append('retained-identity')
             for t in r['examples'].values():
                 if t['path'][0] != t['path'][-1]:
                     raise AssertionError(f'identity changed instance or witnesses at {pair}')
@@ -153,11 +159,17 @@ def evidence(atlas, routes, nodes, terminal):
             if ((circuit.ninputs, circuit.gates, circuit.output) != (2, (('or', (0, 1)),), 2)
                     or cnf.nvars != 2 or cnf.clauses != ((1, 2),)):
                 raise AssertionError('the asserted OR ports changed')
+        candidates = portfolios.get(pair, [])
+        if r['steps'] in candidates:
+            matched.append('exact-route-portfolio')
         plan = finals.get(r['id'])
         if plan and (r['steps'] != plan['steps'] or r['counting'] != 'bijective' or
-                     pair != (plan['source'], plan['target']) or scope or identity):
+                     pair != (plan['source'], plan['target']) or identity or
+                     set(scope) - {'exact-route-portfolio'}):
             raise ValueError(f'wrong final-stage attachment for {pair}')
-        indexed.append(dict(r, terminal=plan['family'] if plan else None, scope=scope, compared=matched, attained=attained, identity=identity, tiny=tiny))
+        indexed.append(dict(r, terminal=plan['family'] if plan else None, scope=scope,
+                            compared=matched, attained=attained, identity=identity, tiny=tiny,
+                            programs=len(candidates), rawGap=cell.get('raw_exact_gap')))
     proofs = dict(records=records, steps=steps, scoped=atlas['scoped_route_optimality_cells'],
                   globalCount=atlas['globally_proven_cells'], width=atlas['witness_width_optimality_cells'])
     proofs['identity'] = {}

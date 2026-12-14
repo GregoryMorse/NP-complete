@@ -72,6 +72,15 @@ function showProofs(){
     const [name,file,line]=db.proofs.records['or4-projection-helpers'].links.find(([n])=>n.endsWith('.'+optimum.theorem));
     $('proofSummary').innerHTML+=`<div class="refs"><b>${n} variables · ${m} clauses · ${l} literal occurrences</b>${proofLink(file+'#L'+line,name)}</div>`;
   }
+  if(current.compared.includes('exact-route-portfolio')){
+    $('proofSummary').innerHTML+=`<p>For this pair the audit compares ${current.programs} exact programs by final and cumulative JSON bytes. Winners depend on the input. ${proofLink('research/atlas/PORTFOLIO.md','Route comparison')}</p>`;
+  }
+  if(current.rawGap){
+    const gap=current.rawGap==='impossible'?
+      (current.target==='3-coloring'?'A source instance has two solutions. No graph has exactly two labeled three-colorings.':'A source instance has three solutions. Raw NAE assignments come in complement pairs, except for the empty universe.') :
+      current.rawGap==='would_compute_SAT_count_in_FP'?'An exact reduction to labeled graph coloring would give a polynomial-time algorithm for counting SAT models.':'An exact reduction to labeled graph coloring would imply P = NP.';
+    $('proofSummary').innerHTML+=`<p><b>Raw exact counts</b> · ${gap} ${proofLink('PARSIMONY_LIMITS.md','Count argument')}</p>`;
+  }
   if(related&&!final){
     const switcher=document.createElement('button');
     switcher.className='outlined';
@@ -96,17 +105,20 @@ function initProofMap(options){
     if(!old||route.terminal||(!old.terminal&&route.compared.length>old.compared.length))pairs.set(id,route);
   }
   const diagonal=[...pairs.values()].filter(r=>r.identity);
-  const covered=[...pairs.values()].filter(r=>r.scope.length||r.identity).length;
   const terminal=[...pairs.values()].filter(r=>r.terminal).length;
-  $('proofTotals').textContent=`${info.scoped.toLocaleString('en-US')} audited pairs and ${diagonal.length} identity optima cover ${covered.toLocaleString('en-US')} distinct pairs. Another ${terminal} have separate final-stage bounds, with the earlier construction fixed. ${info.width} pairs have witness-width results. Global optima recorded for ${info.globalCount} pairs.`;
+  const portfolio=[...pairs.values()].filter(r=>r.programs).length;
+  $('proofTotals').textContent=`${info.scoped.toLocaleString('en-US')} pairs have scoped audits, including ${diagonal.length} identities and ${portfolio} finite route portfolios. ${terminal} pairs also have final-stage bounds. ${info.width} pairs have witness-width results. Global optima recorded for ${info.globalCount} pairs.`;
   const list=()=>{
     const source=$('proofSource').value, filter=$('proofFilter').value;
     const rows=[];
     for(const [target,label] of options){
       const route=pairs.get(source+'/'+target), keys=route.scope;
+      if((filter==='portfolio'&&!route.programs)||(filter==='rawGap'&&!route.rawGap))continue;
       const scoped=route.identity||keys.length>0, width=keys.some(id=>id.startsWith('witness-width-'));
       if((filter==='terminal'&&!route.terminal)||(filter==='scoped'&&!keys.length)||(filter==='identity'&&!route.identity)||(filter==='width'&&!width))continue;
-      rows.push(`<button data-route="${esc(route.id)}"><span>${esc(label)}</span><span class="badge ${scoped||route.terminal?'supported':'neutral'}">${route.terminal?'Final-stage bound':route.identity?'Identity optimum':width?'Width bound':keys.length?'Scoped result':'No route result'}</span>${icon('next')}</button>`);
+      const badge=filter==='rawGap'?(route.rawGap==='impossible'?'Count excluded':'Conditional barrier'):
+        filter==='terminal'?'Final-stage bound':route.programs?'Finite portfolio':route.identity?'Identity optimum':width?'Width bound':keys.length?'Scoped result':'No route result';
+      rows.push(`<button data-route="${esc(route.id)}"><span>${esc(label)}</span><span class="badge ${scoped||route.terminal?'supported':'neutral'}">${badge}</span>${icon('next')}</button>`);
     }
     $('proofRows').innerHTML=rows.join('')||'<p class="note">No targets match this filter for the selected source.</p>';
     $('proofRows').scrollTop=0;

@@ -2,6 +2,13 @@
 
 The [atlas](optimality_atlas.json) tracks 331 primitives and 2,500 ordered pairs. A gadget optimum specifies what may vary, what the interface must preserve and which cost is minimized. The [closure ledger](K50_CLOSURE.md) reports scoped route results separately from whole-cell optimality.
 
+Every pair has at least one scoped audit. For 390 pairs the comparison
+is a [finite portfolio](research/atlas/PORTFOLIO.md) of complete exact
+programs, priced by final and cumulative serialized instance size. The
+[raw witness limits](PARSIMONY_LIMITS.md) separately classify the 193
+missing exact reductions. A size result under one counting convention
+does not establish an exact map under another.
+
 ## Examples of proved cross-problem minima
 
 | Conversion | Fixed interface | Minimum and counting guarantee |

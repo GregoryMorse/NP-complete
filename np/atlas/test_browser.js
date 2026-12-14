@@ -26,6 +26,10 @@
     check(location.hash===beforeSwitch,'restore construction after unavailable input');
     $('proofMapBtn').click();
     check($('proofRows').children.length===50,'all raw target relations');
+    pick('proofFilter','rawGap');
+    check($('proofRows').children.length===4&&$('proofRows').textContent.includes('Conditional barrier'),'four raw SAT gaps');
+    pick('proofFilter','portfolio');
+    check($('proofRows').querySelector('[data-route="AT-min-R02P"]'),'exact portfolio filter');
     pick('proofFilter','terminal');
     check($('proofRows').querySelector('[data-route="AT-min-R02P"]'),'separate final-stage comparison');
     $('proofRows').querySelector('[data-route="AT-min-R02P"]').click();

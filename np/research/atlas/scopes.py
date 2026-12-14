@@ -57,10 +57,11 @@ UNCHANGED = {'capacity','conflicts','costs'}
 
 
 def plans(entries):
-    """Select exactly one exact baseline for each outstanding raw pair."""
+    """Keep the original comparison set when the full-program audit is added."""
     atlas = json.loads((Path(__file__).parents[2]/'optimality_atlas.json').read_bytes())
     pending = {(c['source'],c['target']) for c in atlas['cells']
-               if c['source'] != c['target'] and not c.get('lean_scoped_route_components')}
+               if c['source'] != c['target'] and
+               not set(c.get('lean_scoped_route_components', ())) - {'exact-route-portfolio'}}
     for e in entries:
         s, t = e['source'], e['target']
         if (s,t) not in pending or e['counting'] != 'bijective' or e['status'] != 'tested':

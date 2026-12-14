@@ -22,7 +22,8 @@ def comparison_index(db):
         if not r['terminal']:
             continue
         pair = r['source'], r['target']
-        if pair in seen or r['scope'] or r['identity'] or r['counting'] != 'bijective':
+        if (pair in seen or set(r['scope']) - {'exact-route-portfolio'}
+                or r['identity'] or r['counting'] != 'bijective'):
             raise ValueError(f'overlap or wrong contract at {pair}')
         seen.add(pair)
         theorem = db['proofs']['terminal'][r['terminal']]['link'][0]

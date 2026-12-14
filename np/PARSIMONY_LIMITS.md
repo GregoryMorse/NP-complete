@@ -36,6 +36,69 @@ Fixing an anchor value or quotienting global complementation changes the relatio
 
 These examples occur among the first 50 ranked families. Familiar decision reductions can be easy while an all-pairs ordinary-parsimonious square under every raw counting convention is mathematically impossible. We keep the raw nodes and document the obstruction; this does not silently waive the user's gate or substitute an anchored node. [Finite sanity checks](tests/test_parsimony_obstructions.py) accompany the group-action arguments; they are not the proofs themselves.
 
+## All 193 raw gaps in the selected fifty
+
+The [audit receipt](results/atlas-routes-lean.json) has a `raw` section with
+one entry per gap. For each excluded count it records the actual portable
+source instance in `raw.probes[source][count]`. For each conditional barrier
+it gives the SAT prefix as a sequence of executable registry IDs. Neither
+kind of entry counts as an implemented reduction.
+
+| Raw target | Incoming gaps | Evidence |
+|---|---:|---|
+| Three labeled colors | 49 | Each source admits exactly two witnesses on a recorded instance. Color rotation excludes two. |
+| Signed NAE-3SAT | 48 | Each source admits exactly three witnesses. Global complement excludes three. |
+| Positive NAE-3SAT | 48 | The same three-witness probes apply. Restricting signs and triple syntax preserves complement symmetry. |
+| Variable number of labeled colors | 46 | An exact polynomial-time map would compute the number of SAT models in polynomial time. |
+| Variable number of labeled colors from either NAE problem | 2 | An exact polynomial-time map would imply P = NP. |
+
+Thus 145 cases are unconditionally impossible. The other 48 remain open.
+There are 2,307 registered raw exact cells. Every one of the 2,500 cells
+also has a raw count-recovery route and a separately named exact-variant
+route where required.
+
+### Why the variable palette is different
+
+One isolated vertex with k labeled colors has exactly k colorings. A
+forbidden integer cannot settle this target. Instead, suppose there were a
+polynomial-time exact map into raw variable-palette coloring. Consider a
+SAT formula F with m models. Add a selector s and a free bit b. Guard
+each original clause C by (¬s ∨ C). For each original variable and b add
+(s ∨ ¬x). When s is false there is just one assignment. When s is true
+there are 2m. This also handles unused variables, zero variables, empty
+clauses and the empty conjunction.
+
+For each of 46 sources, compose this padding with its registered exact SAT
+prefix and the proposed raw coloring map. The graph must have 1 + 2m
+colorings. In a palette of size k, reversing labels by c ↦ k − 1 − c
+fixes at most one label. If the graph has an edge, no proper coloring is
+fixed and consequently the count is even. The output must therefore be
+edgeless. Its n vertices give kⁿ colorings, so read m as (kⁿ − 1)/2.
+This is polynomial-time arithmetic under the declared input and witness
+sizes. The promised answer has at most the original variable count plus
+two bits. The obstruction applies to count preservation alone, even
+without a supplied witness decoder.
+
+For either NAE source, the registered raw SAT prefix has factor two. It
+would yield a graph with 2(1 + 2m) colorings. The formula is unsatisfiable
+exactly when the graph has two colorings. A graph has exactly two proper
+labeled colorings precisely when k = 2 and it is nonempty, connected and
+bipartite. For k ≥ 3 the cyclic shifts of any coloring on a nonempty
+graph give at least three. Palettes of size zero or one and empty graphs
+give at most one. At k = 2 each connected bipartite component gives
+an independent binary choice. A graph traversal thus decides this test
+in polynomial time. This establishes the conditional SAT decision
+consequence even though the odd-count argument no longer applies.
+
+[RawCounts.lean](research/atlas/RawCounts.lean) checks the finite pairing
+lemma, complement invariance for signed triples, evenness with a coloring
+edge and the two readout identities. [ColorObstruction.lean](formal/NPFormal/ColorObstruction.lean)
+excludes a two-element witness space for three-coloring.
+[Python](research/atlas/raw.py) enumerates the source probes and implements
+padding and the exactly-two test. The complete complexity implications
+and executable correspondence are mathematical arguments with finite
+checks. They are outside the current Lean statements.
+
 ## Formal transfer and heuristics are compatible
 
 A witness bijection transports predicates exactly. What may grow is their representation and the cost of making useful deductions from partial information. This is an engineering/research question, not a reason to dismiss unfamiliar transferred patterns.

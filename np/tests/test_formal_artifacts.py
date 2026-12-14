@@ -1672,10 +1672,18 @@ class FormalArtifactTests(unittest.TestCase):
                 self.assertEqual(part['applicable_contracts'], ['decision', 'exact', 'strict_division'])
             self.assertFalse(part['full_route_optimality'] or part['full_primitive_optimality'])
             suffixes.update(actual)
-        self.assertEqual(atlas['scoped_route_optimality_cells'],
-                         len(suffixes | width_cells | terminal_cells | required_cells | mixed_cells | deletion_scopes | walk_cells | rank_cells |
-                             fifteen_cells | choice_cells | color_cells |
-                             subset_targets | {(numeric_frontier.plans.SOURCE,q) for q in scoped}))
+        previous = (suffixes | width_cells | terminal_cells | required_cells | mixed_cells |
+                    deletion_scopes | walk_cells | rank_cells | fifteen_cells | choice_cells |
+                    color_cells | subset_targets | {(numeric_frontier.plans.SOURCE,q) for q in scoped})
+        ids = atlas['selected_problems']
+        diagonal = {(s,s) for s in ids}
+        portfolios = {(c['source'],c['target']) for c in components['exact-route-portfolio']['scoped_route_cells']}
+        self.assertEqual(len(previous),2065)
+        self.assertEqual(len(diagonal & previous),5)
+        self.assertEqual(len(portfolios),390)
+        self.assertFalse(portfolios & (previous | diagonal))
+        self.assertEqual(previous | diagonal | portfolios,{(s,t) for s in ids for t in ids})
+        self.assertEqual(atlas['scoped_route_optimality_cells'],len(previous | diagonal | portfolios))
         self.assertFalse(mixed['full_primitive_optimality'] or mixed['full_route_optimality'])
         for component in (route_frontier,numeric_cube,four,mixed_portfolio,deletion_portfolio):
             self.assertFalse(component['full_primitive_optimality'] or component['full_route_optimality'])
