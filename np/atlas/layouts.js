@@ -146,6 +146,8 @@ function graphLevels(n,edges,directed){
 
 function viewChoices(obj,w,opts){
   const p=obj.fields;
+  if(!opts.trimmed&&isMatching(obj)&&smallMatching(p))return [['matching','Three parts'],['table','Triples']];
+  if(!opts.trimmed&&setModels.has(obj.model)&&smallSets(p))return [['incidence','Incidence'],['table','Sets']];
   if(opts.ports?.kind==='digits'&&fitsDigits(opts.ports))return [['digits','Digit columns'],['table','Items']];
   if(obj.model==='CircuitSAT'){
     const fits=p.ninputs+p.gates.length<=44&&p.gates.every(([,args])=>args.length<=8);

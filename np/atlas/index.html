@@ -5,16 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Reduction Atlas · NP-complete</title>
+<link rel="icon" type="image/svg+xml" href="ATLAS_MARK">
+<link rel="apple-touch-icon" href="touch.png">
+<meta name="theme-color" content="#222450">
+<meta name="description" content="Explore 2,500 reductions between 50 NP problems. Trace witnesses, inspect gadgets, compare counting guarantees and convert instances.">
+<meta property="og:title" content="Reduction Atlas · NP-complete">
+<meta property="og:description" content="Follow an assignment through a reduction and see which gadgets preserve the number of solutions.">
+<meta property="og:image" content="https://gregorymorse.github.io/NP-complete/atlas/preview.png">
 <style>/*STYLES*/</style>
 </head>
 <body>
 <header><div class="wrap bar">
   <a class="brand" href="#" id="home" aria-label="Reduction Atlas home">
-    <svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true">
-      <g fill="none" stroke="#4846bc" stroke-width="2.6"><path d="M7 27 14 7 34 14 27 35Z M14 7 27 35 M7 27 34 14"/></g>
-      <circle cx="7" cy="27" r="5.6" fill="#534cdf"/><circle cx="14" cy="7" r="5.6" fill="#202155"/>
-      <circle cx="34" cy="14" r="5.6" fill="#13a589"/><circle cx="27" cy="35" r="5.6" fill="#ef8266"/>
-    </svg>Reduction Atlas</a>
+    <img width="38" height="38" src="ATLAS_MARK" alt="">Reduction Atlas</a>
   <span id="coverage"></span>
   <nav>
     <button id="galleryBtn" data-icon="gadget">Gadgets</button>
@@ -59,13 +62,20 @@
   <footer><span>NP-complete · Counted reduction library</span><button data-icon="help" id="about">About the examples</button></footer>
 </section>
 </main>
-<dialog id="gallery">
+<dialog id="gallery" aria-labelledby="galleryTitle">
   <form method="dialog"><button class="close" aria-label="Close gadget gallery" data-icon="close"></button></form>
-  <h2>Gadget gallery</h2>
-  <p class="note">Pick a construction to explore its parts. Change the witness to follow a different choice.</p>
-  <div class="galleryPicker"><label for="gadgetSource">Browse by source</label><select id="gadgetSource"></select><span id="gadgetCount"></span></div>
+  <h2 id="galleryTitle">Gadget gallery</h2>
+  <div class="galleryPicker">
+    <select id="gadgetSource" aria-label="Browse by source"></select>
+    <input id="studySearch" type="search" aria-label="Filter visible gadgets" placeholder="Filter these examples">
+    <span id="gadgetCount" role="status"></span>
+  </div>
   <div id="gadgetLinks"></div>
   <p class="note">See the <a href="https://cs.bme.hu/thalg/np2.pdf" target="_blank" rel="noopener">textbook examples</a> for comparison. These diagrams follow the atlas implementations.</p>
+</dialog>
+<dialog id="detail" aria-labelledby="detailTitle">
+  <form method="dialog"><button class="close" aria-label="Close enlarged diagram" data-icon="close"></button></form>
+  <div id="detailContent"></div>
 </dialog>
 <dialog id="proofMap">
   <form method="dialog"><button class="close" aria-label="Close proof map" data-icon="close"></button></form>
@@ -108,7 +118,8 @@
   <h2>Reading the atlas</h2>
   <p>Pick a source and target. The menu shows the guarantees available for that direction. A single construction appears once under its strongest guarantee. Here 3SAT allows clauses with at most three literals.</p>
   <p>Changes to the example apply where available. Each construction remembers its own selection when alternatives require a fallback. For SAT tour gadgets, Tour rows shows the direction of each row and the constraints visited there. Gadget layers and Tour order show the actual graph. For small circuits, Gates shows live wire values and Wire table lists each gate and its inputs.</p>
-  <p>Open <b>Gadgets</b> for a guided starting point. The <b>Gadget studies</b> group in Example finds illustrated parts for the selected pair, including other counting guarantees. Pick a tab above the source and target to inspect the current instance. The small arrows inside a diagram change the occurrence. The Witness arrows change the solution. Only supported steps and sizes offer these views.</p>
+  <p>Open <b>Gadgets</b> to search featured examples or choose a source to browse its illustrated targets. Each preview opens the example it shows. A pair is listed when at least one step has a diagram. The <b>Gadget studies</b> group in Example also includes constructions with other counting guarantees.</p>
+  <p>Choose a gadget above the source and target to inspect the current instance. Select <b>Enlarge</b> to see the details. Use the left and right arrow keys to step through occurrences, or through witnesses for a single occurrence. The + and − controls zoom a drawing and the corner icon fits it back into view.</p>
   <h3>What is preserved?</h3>
   <p><b>Exact</b> gives a bijection between witnesses. <b>Scaled</b> gives a known number of target witnesses for each source witness. Divide the target count by that factor. Both preserve the yes/no answer.</p>
   <p><b>Decision only</b> preserves existence. Counts may differ by an unpredictable amount. <b>Normalized</b> uses a separate relation that fixes a symmetry, such as a color permutation or the first NAE bit.</p>

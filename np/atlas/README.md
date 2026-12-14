@@ -6,15 +6,33 @@ Open [`docs/atlas/index.html`](../../docs/atlas/index.html) in a recent browser.
 
 ## Explore one gadget at a time
 
-Open **Gadgets** for twelve starting points or browse illustrated targets
-by source. The gallery indexes 452 pairs with at least one illustrated step.
-Some are multi-step routes. The diagram names the step it explains.
+Open [**Gadgets**](https://gregorymorse.github.io/NP-complete/atlas/#gallery)
+to search 32 featured examples or choose a source to filter its illustrated
+targets. Each preview opens the example and witness it shows. The gallery
+indexes 2,062 of 2,500 ordered pairs with at least one illustrated step.
+Some routes have several steps. The diagram names the step it explains.
 The **Gadget studies** section of **Example** opens a small input for a
 specific part. Its label indicates any change in counting guarantee.
 Use the tabs above the two instances to study the current input instead.
 The diagram arrows move among occurrences. The witness arrows change the
-assignment. **Save SVG** exports an individual drawing. **Copy link**
-includes the selected part and occurrence for a built-in example.
+assignment. Select **Enlarge** to zoom or fit a drawing. The left and right
+arrow keys move between occurrences, or between witnesses if there is only
+one occurrence. **Save SVG** exports the drawing. **Copy link** includes
+the selected part and occurrence for a built-in example.
+
+Try these views with the witness arrows.
+
+- [Exactly-one OR](https://gregorymorse.github.io/NP-complete/atlas/#route=B02-3sat&example=binary&gadget=triple-or) shows the signed input literals, output bit and three constraints that fix the helper bits. The separate **OR in CNF** view recognizes one ternary clause and both reverse implications, even when they are far apart in the output.
+- [Perfect 3D matching → exact cover](https://gregorymorse.github.io/NP-complete/atlas/#route=SM05&example=fixture&gadget=matching) follows a triple into its column in the incidence matrix. The **Triples** and **Sets** tabs preserve the complete indexed lists.
+- [Hamiltonian cycle → 3SAT](https://gregorymorse.github.io/NP-complete/atlas/#route=H01-uhc-3sat&example=fixture&gadget=positions) highlights the variable for each visit. The cycle encoder numbers by vertex first. The path encoders number by position first.
+- [QUBO → binary ILP](https://gregorymorse.github.io/NP-complete/atlas/#route=C05&example=fixture&gadget=product) pairs a product truth table with the three inequalities in the generated matrix. Switch to **Weighted inequality** to see each coefficient and the slack.
+
+Diagrams are bounded to keep the browser responsive. For example, OR
+recognition scans at most 1,600 clauses per eligible CNF. Cycle deletion
+samples up to 40 cycles of length at most six. A highlighted pattern
+explains a local constraint and does not establish a size bound.
+The [SVG icon](../../docs/atlas/icon.svg) is embedded in the offline
+page and header. The hosted page also supplies a 180-pixel touch icon.
 
 The [textbook excerpts at BME](https://cs.bme.hu/thalg/np2.pdf) inspired
 the separate views of variable pairs, clause triangles, tour diamonds,

@@ -34,6 +34,7 @@ function readUrl(){
   $('source').value=route?.source||'3sat';
   $('target').value=route?strip(route.target):'3-coloring';
   selectPair(route,qs);
+  if(qs.has('gallery'))$('galleryBtn').click();
 }
 // Remember the exact selection per construction. A fallback on a smaller
 // comparison route must never overwrite the choice on the original route.

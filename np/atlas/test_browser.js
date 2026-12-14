@@ -163,14 +163,35 @@
     $('proofSummary').querySelector('button').click();
     check(mode(current)==='normalized'&&!current.rawGap,'normalized fallback');
     const study=i=>{$('galleryBtn').click();$('gadgetLinks').querySelector('[data-study="'+i+'"]').click()};
+    const mark=$('home').querySelector('img');
+    await mark.decode();
+    check(mark.naturalWidth&&mark.src===document.querySelector('link[rel=icon]').href,'shared offline mark');
+    check($('gadgetLinks').querySelectorAll('button .studyArt').length===32,'featured previews');
+    history.replaceState(null,'','#gallery');readUrl();
+    check($('gallery').open,'gallery link');
+    $('gallery').close();
     for(let i=0;i<$('gadgetLinks').children.length;i++){
+      const sample=$('gadgetLinks').children[i].querySelector('.studySample').textContent;
       study(i);
       check(!$('gallery').open&&lesson&&$('gadget').querySelector('.gadgetFig'),'gallery entry '+i);
+      check($('gadget').querySelector('.gadgetFig').textContent===sample,'preview matches diagram '+i);
     }
     study(0);
     check($('gadget').querySelectorAll('g[data-node]').length===9&&$('gadget').textContent.includes('12 total solutions'),'clause triangle');
     check($('gadget').textContent.includes('2 local choices'),'two covers');
-    $('gadget').querySelector('[data-next-extension]').click();
+    $('gadget').querySelector('[data-enlarge]').click();
+    const detail=s=>$('detailContent').querySelector(s);
+    check($('detail').open&&detail('.bigArt svg'),'enlarged diagram');
+    detail('[data-magnify="1"]').click();
+    check(detail('.bigArt svg').style.width==='150%','magnified diagram');
+    detail('[data-magnify="0"]').click();
+    check(detail('.bigArt svg').style.width==='100%','fit diagram');
+    detail('[data-pick="1"]').click();
+    check(witness===0,'next witness wraps');
+    detail('[data-pick="-1"]').click();
+    check(witness===6,'previous witness wraps');
+    detail('[data-next-extension]').click();
+    $('detail').close();
     check(extension===1,'same input, second cover');
     $('gadget').querySelector('[data-compare]').click();
     check(lesson==='priority'&&witness===6&&$('gadget').textContent.includes('7 total solutions'),'same witness in exact graph');
@@ -190,6 +211,17 @@
     study(6);check($('gadget').querySelector('tfoot .focusDigit').textContent==='4','slack target');
     study(10);check($('gadget').querySelectorAll('tbody tr').length===4&&$('gadget').textContent.includes('0 helper bits'),'assert gate truth table');
     study(11);check($('gadget').textContent.includes('1 helper bit'),'defined gate truth table');
+    study(23);
+    $('gadget').querySelector('[data-enlarge]').click();
+    $('detail').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight'}));
+    check(lesson==='positions'&&piece===1&&detail('.reading').textContent.includes('Position 1'),'next position');
+    $('detail').close();
+    $('galleryBtn').click();
+    $('studySearch').value='matching';$('studySearch').oninput();
+    check($('gadgetLinks').children.length===1,'filter previews');
+    $('gadgetLinks').firstElementChild.click();
+    check(lesson==='matching'&&$('left').querySelector('[data-display=matching][aria-pressed=true]')&&
+      $('right').querySelector('[data-display=incidence][aria-pressed=true]'),'matching to incidence');
     $('galleryBtn').click();pick('gadgetSource','3sat');
     [...$('gadgetLinks').children].find(b=>b.querySelector('strong').textContent==='Vertex Cover').click();
     check(current.source==='3sat'&&current.target==='vertex-cover'&&lesson==='priority','browse illustrated pairs');
@@ -224,6 +256,40 @@
           const label=[route.steps[item.i],item.id,t.path[item.i],t.path[item.i+1]].join('/');
           if(studies.has(label))continue;
           studies.add(label);
+          const src=getNode(t.path[item.i]),dst=getNode(t.path[item.i+1]),p=src.object.fields,q=dst.object.fields;
+          if(item.id==='positions'){
+            const cycle=src.object.model==='Graph',n=cycle?p.nvertices:p.graph.fields.nvertices;
+            src.witnesses.forEach((xs,h)=>{
+              for(let k=0;k<n;k++)for(let v=0;v<n;v++){
+                check(dst.witnesses[h][cycle?v*n+k:k*n+v]===(xs[k]===v),'position bit '+label);
+              }
+            });
+          }
+          if(item.id==='travel'&&src.object.model==='TSP'){
+            src.witnesses.forEach((xs,h)=>{
+              const n=p.weights.length;
+              let k=0;
+              for(let u=0;u<n;u++)for(let v=u+1;v<n;v++){
+                const delta=Math.abs(xs.indexOf(u)-xs.indexOf(v));
+                check(dst.witnesses[h][k++]===(delta===1||delta===n-1),'tour bit '+label);
+              }
+            });
+          }
+          if(item.id==='cnf-or'){
+            for(const {a,b,z,indices} of findOrBlocks(q))for(let mask=0;mask<8;mask++){
+              const value=x=>!!(mask&(1<<[a,b,z].map(Math.abs).indexOf(Math.abs(x))))===(x>0);
+              const sat=indices.every(i=>q.clauses[i].some(value));
+              check(sat===(value(z)===(value(a)||value(b))),'OR truth table '+label);
+            }
+          }
+          if(item.id==='deletion'){
+            const node=src.object.model==='GraphDeletion'?src:dst,f=node.object.fields;
+            for(const path of shortCycles(f))for(const xs of node.witnesses){
+              const broken=path.some((v,i)=>f.kind==='directed-feedback-arc-set'?
+                xs[f.graph.fields.edges.findIndex(([a,b])=>a===v&&b===path[(i+1)%path.length])]:xs[v]);
+              check(broken,'cycle hit '+label);
+            }
+          }
           trace=t;witness=extension=permutation=0;
           for(piece of new Set([0,item.n-1])){
             const text=detailFor(item).join('');
@@ -237,6 +303,7 @@
       for(const [dst,{study:[route,id]}] of group){
         const preset=preferred(db.routes.find(r=>r.id===route),id);
         check(preset?.part.id===id&&illustrated.has(src+'/'+dst),'valid gallery preset '+route);
+        check(!/NaN|undefined|Infinity/.test(thumbnail(preset)),'preview '+route);
         indexed.add(src+'/'+dst);
       }
     }
@@ -244,7 +311,7 @@
     return {routes:db.routes.length,nodes:db.nodes.length,models:models.size,formats:[...types],studies:studies.size,illustrated:illustrated.size};
   } finally {
     download=oldDownload;writeUrl=updateURL;
-    if($('export').open)$('export').close();
+    for(const id of ['export','detail','gallery'])if($(id).open)$(id).close();
     history.replaceState(null,'',original);readUrl();
   }
 })()

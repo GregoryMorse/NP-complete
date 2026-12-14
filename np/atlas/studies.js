@@ -1,0 +1,563 @@
+// Illustrations computed from the actual exported stages. An unsupported
+// shape falls back to the standard instance views.
+const rounded=(x,y,w,h,fill,stroke='none',radius=9)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${radius}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`;
+const tint='#edebff', mint='#dcf5ed', pale='#f0f3f9';
+const atBit=(w,a)=>w?Number(w[Math.abs(a)-1]===(a>0)):null;
+const bitInk=b=>b==null?ink:b?teal:orange;
+const sigName=(w,a)=>litName(a)+(w?' = '+atBit(w,a):'');
+const rowText=row=>row.map(litName).join(' ∨ ');
+function labelledBox(x,y,width,height,label,bg=tint,fg=violet,size=15){
+  return rounded(x-width/2,y-height/2,width,height,bg)+labelAt(x,y,label,fg,size);
+}
+
+// The three-term clauses and both reverse implications are a certificate
+// for a two-input OR, independent of how the CNF was generated.
+const cnfBlocks=new WeakMap();
+function findOrBlocks(p){
+  if(cnfBlocks.has(p))return cnfBlocks.get(p);
+  const pairs=new Map(),blocks=[];
+  const pair=(a,b)=>a<b?a+','+b:b+','+a;
+  p.clauses.forEach((c,i)=>{if(c.length===2)pairs.set(pair(...c),i)});
+  for(const [i,c] of p.clauses.entries()){
+    if(c.length!==3||new Set(c.map(Math.abs)).size!==3)continue;
+    for(let j=2;j>=0;j--){
+      const z=-c[j],a=c[(j+1)%3],b=c[(j+2)%3];
+      const u=pairs.get(pair(-a,z)),v=pairs.get(pair(-b,z));
+      if(u!=null&&v!=null){blocks.push({a,b,z,indices:[i,u,v]});break}
+    }
+  }
+  cnfBlocks.set(p,blocks);
+  return blocks;
+}
+
+function orDiagram(a,b,z,w,lines){
+  const stroke=(v)=>bitInk(atBit(w,v));
+  const port=(v,x,y)=>labelledBox(x,y,108,36,sigName(w,v),atBit(w,v)===1?mint:pale,stroke(v));
+  let body=port(a,73,36)+port(b,73,104)+port(z,463,70);
+  body+=`<g fill="none" stroke-width="3">
+    <path d="M127 36 H170 V54 H221" stroke="${stroke(a)}"/>
+    <path d="M127 104 H170 V86 H221" stroke="${stroke(b)}"/>
+    <path d="M329 70 H409" stroke="${stroke(z)}"/>
+    <path d="M206 25 Q262 25 278 30 Q310 38 329 70 Q310 102 278 110 Q262 115 206 115 Q240 70 206 25 Z" stroke="${violet}" fill="${tint}"/>
+    </g>`+labelAt(268,70,'OR',violet,19);
+  lines.forEach(([tag,text],i)=>{
+    const y=145+36*i;
+    body+=rounded(38,y-15,464,30,i===0?tint:pale)+labelAt(108,y,tag,i===0?violet:ink,13)+labelAt(326,y,text,ink,16);
+  });
+  return plate('Two-input OR and its three constraints',body);
+}
+function cnfBlock(q,block,w){
+  const {a,b,z,indices}=block;
+  const lines=indices.map(i=>['C'+subNum(i+1),rowText(q.clauses[i])]);
+  return [orDiagram(a,b,z,w,lines),'A gate inside the generated CNF',
+    `The first clause says that ${litName(z)} requires at least one input. Each of the next two clauses forces the output when its input is true. These three clauses alone fix the output.`,
+    `${litName(z)} = ${litName(a)} ∨ ${litName(b)}. This local identity follows from the displayed clauses. Other clauses may restrict the inputs.`];
+}
+
+// Read contiguous blocks of the two triple compilers, including signed
+// literal ports. Verify their shape before assigning a role to each row.
+function tripleBlocks(p,q,nae){
+  if(p.clauses.some(c=>!c.length))return [];
+  const shift=v=>nae?v+Math.sign(v):v;
+  const result=[];
+  let i=nae?0:1, next=p.nvars+(nae?2:3);
+  for(const c of p.clauses){
+    let a=shift(c[0]);
+    for(const v of c.slice(1)){
+      const b=shift(v),z=next;
+      const expected=nae?[[a,b,-z],[-a,z,1],[-b,z,1]]:[[a,-z,z+1],[b,-z,z+2],[z+1,z+2,z+3]];
+      if(JSON.stringify(expected)!==JSON.stringify(q.clauses.slice(i,i+3)))return [];
+      result.push({a,b,z,i});
+      i+=3;next+=nae?1:4;a=z;
+    }
+    i++;
+  }
+  return result;
+}
+function tripleOr(q,block,nae,w){
+  const {a,b,z,i}=block;
+  const lines=q.clauses.slice(i,i+3).map((c,k)=>[(nae?'NAE':'One')+subNum(i+k+1),c.map(litName).join(' , ')]);
+  const normalized=q.kind.startsWith('normalized-');
+  return [orDiagram(a,b,z,w,lines),nae?'OR relative to a reference bit':'OR with exactly one true position',
+    nae?'With x₁ fixed to zero, the first triple rules out a wrong output on equal inputs. The other two force the output high when either input is high.':
+      `The first two triples force ${litName(z)} high if an input is high. If both inputs are zero, a high output would put two true bits into the last triple.`,
+    nae?(normalized?'Pinning x₁ to zero keeps one solution per assignment.':'The displayed representative has x₁ = 0. Complement all bits, including x₁, for the other solution.'):
+      `All three helper bits are forced once the inputs are known.${w?' Here they are '+w.slice(z,z+3).map(Number).join('')+'.':''}`];
+}
+function expandTriple(p,q,j,x){
+  const c=p.clauses[j],nae=p.kind.includes('nae'),n=nae?2:4;
+  const rows=q.clauses.slice(j*n,j*n+n);
+  let body=c.map((a,i)=>labelledBox(110+160*i,31,124,39,sigName(x,a),atBit(x,a)===1?mint:pale,bitInk(atBit(x,a)))).join('');
+  const start=nae?111:84;
+  rows.forEach((row,i)=>{
+    const y=start+i*(nae?70:42);
+    body+=labelAt(82,y,'C'+subNum(j*n+i+1),violet)+labelledBox(303,y,340,35,rowText(row),i?tint:mint,i?violet:teal,17);
+  });
+  return [plate('Clauses for a single triple',body),nae?'Exclude both uniform patterns':'Require one and forbid pairs',
+    nae?'At least one literal must be true. The second clause also requires at least one false literal. The same three variables satisfy both constraints.':
+      'The first clause requires a true position. Each binary clause excludes one pair of true positions. Together they enforce exactly one.',
+    `Triple ${j+1} contributes ${n} clauses without helpers.`+(p.kind.startsWith('normalized-')?' The separate unit ¬x₁ fixes the reference.':'')];
+}
+
+function ilpRows(p){
+  const out=[];
+  for(const [j,row] of p.matrix.entries()){
+    const terms=row.flatMap((c,k)=>Number(c)===0?[]:[[k,c]]);
+    if(terms.length&&terms.length<=6&&terms.every(([,v])=>String(v).length<=5)&&String(p.rhs[j]).length<=6)
+      out.push({j,terms,rhs:p.rhs[j]});
+  }
+  return out;
+}
+function inequalityStudy(row,w,from,to){
+  const {j,terms,rhs}=row;
+  const sum=w?terms.reduce((s,[id,c])=>s+(w[id]?Number(c):0),0):null;
+  const positions=terms.map((_,k)=>270+(k-(terms.length-1)/2)*Math.min(116,512/terms.length));
+  let body=positions.map(x=>lineAt([x,99],[270,171],faint)).join('');
+  terms.forEach(([id,c],k)=>{
+    const x=positions[k],bit=w?Number(w[id]):null;
+    body+=labelAt(x,21,scaleVariable(id+1),ink,15)+labelledBox(x,56,60,35,bit??'?',bit?teal:pale,bit?'white':ink,17);
+    body+=labelledBox(x,102,76,30,'× '+c,tint,violet,14);
+  });
+  const formula=expression(terms.map(([id,c])=>[c,scaleVariable(id+1)]))+' ≤ '+rhs;
+  body+=labelledBox(270,175,207,48,(w?sum:'Σ')+' ≤ '+rhs,ink,'white',21)+labelAt(270,225,'Row '+(j+1)+(w?'   ·   slack '+(Number(rhs)-sum):''),teal,15);
+  const target=to==='binary-ilp';
+  const meaning={
+    'subset-sum':'The two opposite inequalities impose equality. Selecting an item adds its value in one row and subtracts it in the other.',
+    knapsack:'One row caps the weight. The other negates profits and the goal to enforce a minimum profit using the same ≤ comparison.',
+    'set-cover':'A negative row requires a selected set covering the element. A positive row limits the total number of chosen sets.',
+    'hitting-set':'A negative row requires a chosen element in the set. A positive row limits the total number of chosen elements.',
+    'max-cut':'The auxiliary bits record edge crossings. The rows enforce those values, fix a side for the reference vertex and impose the cut threshold.'
+  };
+  return [plate('Binary variables feeding a weighted inequality',body),'Weighted row '+(j+1),
+    target?(meaning[from]||'A selected bit contributes its signed coefficient to the sum. A zero bit contributes nothing. Every row must meet its bound.'):
+    'This source inequality must hold for an assignment to extend through the reduction. Zero coefficients have been omitted. Other rows can further restrict the same bits.',
+    formula+(w?'   ·   left side '+sum:'')];
+}
+
+function allowedStudy(p,j,w,from,to){
+  const [scope,allowed]=p.tables[j], domains=scope.map(v=>p.domains[v]);
+  let body='';
+  if(scope.length===2){
+    const links=[],dots=[];
+    domains.forEach((ds,k)=>{
+      const x=k?425:115;
+      dots.push(labelAt(x,19,'Variable '+scope[k],violet,15));
+      ds.forEach((v,i)=>{
+        const y=55+Math.min(49,168/Math.max(1,ds.length-1))*i;
+        const chosen=w?.[scope[k]]===v;
+        dots.push(labelledBox(x,y,82,34,v,chosen?teal:pale,chosen?'white':ink,16));
+      });
+    });
+    for(const pair of allowed){
+      const xy=pair.map((v,k)=>[k?384:156,55+Math.min(49,168/Math.max(1,domains[k].length-1))*domains[k].indexOf(v)]);
+      const active=pair.every((v,k)=>w?.[scope[k]]===v);
+      links[active?'push':'unshift'](lineAt(...xy,active?teal:faint,false,false,active?4:2));
+    }
+    body=links.join('')+dots.join('');
+  }else{
+    const dx=Math.min(120,460/scope.length);
+    scope.forEach((v,k)=>{
+      const x=270+(k-(scope.length-1)/2)*dx;
+      body+=labelAt(x,18,'Var '+v,violet,14);
+      allowed.forEach((tuple,i)=>{
+        const selected=tuple.every((n,u)=>w?.[scope[u]]===n);
+        body+=labelledBox(x,51+i*35,dx-8,30,tuple[k],selected?teal:pale,selected?'white':ink);
+      });
+    });
+  }
+  const total=domains.reduce((s,d)=>s*d.length,1);
+  const why=from==='list-3-coloring'||from==='precoloring-extension-3'?
+    'Each column lists the legal colors of a vertex. An edge allows exactly the pairs with unequal colors.':
+    to==='finite-csp'&&['sat','3sat'].includes(from)?
+    'A table lists the Boolean tuples admitted by one local condition. Longer clauses can share intermediate OR values across consecutive tables.':
+    ['sat','3sat'].includes(to)?
+    'Each domain value has a Boolean indicator. The encoding selects one per variable and enforces membership in the allowed table.':
+    'Only the listed tuples are permitted on these variables. Other constraints can eliminate additional choices.';
+  return [plate('Allowed tuples of a constraint table',body),'Allowed '+(scope.length===2?'pairs':'tuples')+' · table '+(j+1),why,
+    `${allowed.length} of ${total} local combinations are allowed.`+(w?' Green marks the tuple used by this witness.':'')];
+}
+
+const isMatching=o=>['PerfectThreeMatching','ThreeMatching'].includes(o.model);
+const matchSizes=p=>p.part_sizes||[p.part_size,p.part_size,p.part_size];
+const smallMatching=p=>p.triples.length>0&&p.triples.length<=16&&Math.max(...matchSizes(p))<=5;
+function matchingPicture(p,w,j=-1){
+  const sizes=matchSizes(p), groups=['X','Y','Z'];
+  const coords=(k,i)=>[85+k*185,125+(i-(sizes[k]-1)/2)*Math.min(72,158/Math.max(1,sizes[k]-1))];
+  const layers=['','',''];
+  p.triples.forEach((row,i)=>{
+    if(j>=0&&i!==j&&!w?.[i])return;
+    const pts=row.map((v,k)=>coords(k,v));
+    const level=i===j?2:w?.[i]?1:0;
+    const color=i===j&&!w?.[i]?violet:w?.[i]?teal:'#c7cedf';
+    layers[level]+=lineAt(pts[0],pts[1],color,false,false,[1.6,4,5][level])+lineAt(pts[1],pts[2],color,false,false,[1.6,4,5][level]);
+  });
+  let body=layers.join('');
+  sizes.forEach((n,k)=>{
+    body+=labelAt(85+185*k,14,groups[k],ink,15);
+    for(let i=0;i<n;i++){
+      const active=p.triples[j]?.[k]===i;
+      const used=p.triples.some((t,h)=>w?.[h]&&t[k]===i);
+      const [x,y]=coords(k,i);
+      if(active)body+=`<circle cx="${x}" cy="${y}" r="22" fill="white" stroke="${violet}" stroke-width="2"/>`;
+      body+=dotAt([x,y],groups[k]+i,i,used?teal:null,null,16);
+    }
+  });
+  if(j<0)body+=labelAt(270,236,'See Triples for the exact combinations at shared vertices.',ink,13);
+  return plate('Triples connecting three disjoint parts',body);
+}
+function matchingStudy(p,j,w,other){
+  const row=p.triples[j],sizes=matchSizes(p);
+  const label=row.map((v,k)=>'XYZ'[k]+subNum(v)).join(' · ');
+  const flat=row.map((v,k)=>v+sizes.slice(0,k).reduce((a,b)=>a+b,0));
+  const conversion=other.model==='ExactThreeCover'?'Offset the three parts into one universe. This triple becomes the set {'+flat.join(', ')+'}.':
+    other.model==='BinaryILP'?'An incidence row restricts how many chosen triples may use a coordinate. The highlighted triple contributes to three coordinates.':
+    p.part_size!=null?'A perfect matching has to use each coordinate exactly once.':'Selected triples cannot share any coordinate in the same part.';
+  return [matchingPicture(p,w,j),'Triple '+j+' across three parts',conversion,
+    label+' · The rings mark this triple.'+(w?' Green shows selected triples.':'')];
+}
+
+const setModels=new Set(['SetPacking','ExactThreeCover','ExactCover','BoundedSetSystem']);
+const smallSets=p=>p.sets.length>0&&p.universe>0&&p.sets.length<=11&&p.universe<=9;
+function incidencePicture(p,w,j=-1){
+  const n=p.sets.length, m=p.universe, hit=p.kind==='hitting-set';
+  const dx=Math.min(48,426/n),dy=Math.min(37,194/m);
+  const x=i=>283+(i-(n-1)/2)*dx, y=u=>141+(u-(m-1)/2)*dy;
+  const r=Math.min(9,dy*.36);
+  let body='';
+  for(let u=0;u<m;u++){
+    const active=hit?w?.[u]:u===j;
+    if(active)body+=rounded(x(0)-63,y(u)-dy/2+1,n*dx+72,dy-2,hit?mint:tint);
+    body+=labelAt(x(0)-40,y(u),'e'+subNum(u),active?(hit?teal:violet):ink);
+  }
+  p.sets.forEach((s,i)=>{
+    const selected=!hit&&w?.[i];
+    body+=labelledBox(x(i),21,dx-5,26,'S'+subNum(i),selected?teal:hit&&i===j?violet:pale,selected||hit&&i===j?'white':ink,13);
+    for(let u=0;u<m;u++){
+      const member=s.includes(u), on=member&&(hit?w?.[u]:selected);
+      body+=`<circle cx="${x(i)}" cy="${y(u)}" r="${member?r:2}" fill="${member?(on?teal:violet):'#cdd2df'}"/>`;
+    }
+  });
+  return plate('Incidence of indexed sets and elements',body);
+}
+function incidenceStudy(obj,j,w,other){
+  const p=obj.fields,hit=p.kind==='hitting-set', packing=obj.model==='SetPacking', exact=['ExactThreeCover','ExactCover'].includes(obj.model);
+  const count=hit?p.sets[j].filter(i=>w?.[i]).length:p.sets.filter((s,i)=>s.includes(j)&&w?.[i]).length;
+  const rule=hit?'Each set must contain a chosen element.':packing?'An element can belong to at most one chosen set.':exact?'Each element must belong to exactly one chosen set.':'Each element must belong to at least one chosen set.';
+  const link=packing&&other.model==='VertexSubset'?' Sets in this row form a conflict clique.':
+    other.model==='DominatingSet'?' A column corresponds to a vertex. The remaining coverage requirements come from closed neighborhoods.':
+    other.model==='CNF'&&exact?' Each set is a separate choice, even when two sets contain the same elements.':'';
+  return [incidencePicture(p,w,j),hit?'Hit set S'+subNum(j):'Cover element e'+subNum(j),rule+link,
+    'Large dots mark membership.'+(w?` Green marks the selection. ${hit?'Hits in this set':'Coverage of this row'} = ${count}.`:'')];
+}
+
+function dualPicture(p,q,x,w){
+  const n=p.graph.fields.nvertices;
+  let body=labelAt(270,119,'→',violet,26);
+  for(const [k,obj,bits] of [[0,p,x],[1,q,w]]){
+    const center=k?410:130;
+    const pos=Array.from({length:n},(_,i)=>{
+      const a=i*2*Math.PI/n-(n===2?0:Math.PI/2);
+      return [center+Math.cos(a)*86,119+Math.sin(a)*75];
+    });
+    body+=labelAt(center,13,title(obj.kind),ink,15);
+    obj.graph.fields.edges.forEach(([a,b])=>body+=lineAt(pos[a],pos[b],faint));
+    pos.forEach((xy,i)=>body+=dotAt(xy,i,i,bits?.[i]?teal:null,null,16));
+    body+=labelAt(center,227,(obj.kind==='vertex-cover'?'At most ':'At least ')+obj.threshold,violet);
+  }
+  const swap=(p.kind==='vertex-cover')!==(q.kind==='vertex-cover');
+  const complement=(p.kind==='clique')!==(q.kind==='clique');
+  return [plate('Two subset problems with corresponding vertex IDs',body),swap?'Complement the chosen vertices':'Keep the chosen vertices',
+    (complement?'Replace edges with nonedges between distinct vertices. A clique is independent in the complementary graph.':'Every edge has a covered endpoint exactly when the uncovered vertices form an independent set.'),
+    (swap?`Reverse membership and use ${n} − ${p.threshold} = ${q.threshold} as the new bound.`:'Keep the size bound and all membership bits.')+(w?' Green means selected.':'')];
+}
+function diamondStudy(p,q,w,j){
+  const base=4*j, coords=[[139,115],[401,115],[270,32],[270,199]];
+  let body='';
+  for(const [a,b] of q.graph.fields.edges){
+    if(a>=base&&b<base+4)body+=lineAt(coords[a-base],coords[b-base],ink);
+  }
+  for(const [k,xy] of coords.entries()){
+    body+=dotAt(xy,base+k,['F','T','a','b'][k],w?.[base+k]?teal:null);
+    body+=labelAt(xy[0]+(k===0?-49:48),xy[1],'v'+subNum(base+k),violet);
+  }
+  return [plate('The four vertices for a single variable',body),'Dominate both private vertices',
+    'The private vertices a and b are nonadjacent. Either F or T dominates both. Selecting neither would require spending two choices in this block.',
+    `The budget of ${p.nvars} allows one choice per variable. Clause vertices outside this view touch the literals that satisfy them.`];
+}
+function tupleStudy(p,q,j,w){
+  const n=p.nvars, id=2*n+j;
+  const neighbors=q.graph.fields.edges.filter(([a,b])=>a<2*n&&b===id).map(([v])=>v);
+  const xy=[270,175];
+  let body='';
+  neighbors.forEach((v,k)=>{
+    const x=270+(k-(neighbors.length-1)/2)*175;
+    const ends=[[x-38,64],[x+38,64]];
+    body+=lineAt(ends[0],ends[1],ink)+lineAt(ends[v%2],xy,violet);
+    body+=labelAt(x,21,scaleVariable(1+(v>>1)),violet);
+    for(let b=0;b<2;b++){
+      const u=v-v%2+b;
+      body+=dotAt(ends[b],u,b,w?.[u]?teal:null);
+    }
+  });
+  const tuple=neighbors.map(v=>1-v%2).join('');
+  body+=dotAt(xy,id,tuple,w?.[id]?teal:violet,null,25)+labelAt(270,225,'Tuple vertex '+id,ink);
+  return [plate('Conflicts of a local satisfying tuple',body),'One vertex per satisfying tuple',
+    'A tuple conflicts with the opposite variable value at each input. All tuples of this clause also form a clique, so at most one can be chosen.',
+    `Vertex ${id} requires ${tuple} in the variable order shown.`+(w?` It is ${w[id]?'selected':'excluded'} in this independent set.`:'')];
+}
+
+// Both compilers use an n by n permutation matrix. A Hamiltonian cycle
+// numbers its inputs by vertex first. A path numbers them by position.
+function orderStudy(n,cycle,j,w){
+  const pos=cycle?'vertex first':'position first', dx=Math.min(68,388/n), dy=Math.min(60,185/n);
+  const x0=284-(n-1)*dx/2, y0=132-(n-1)*dy/2;
+  let body=labelAt(270,11,'Position in the '+(cycle?'cycle':'path'),violet,14);
+  for(let col=0;col<n;col++)body+=labelAt(x0+col*dx,33,col,ink,13);
+  for(let v=0;v<n;v++){
+    const y=y0+dy*v;
+    body+=labelAt(x0-dx/2-26,y,'v'+subNum(v),ink);
+    for(let k=0;k<n;k++){
+      const index=cycle?v*n+k:k*n+v, selected=w?.[index];
+      body+=labelledBox(x0+k*dx,y,dx-5,dy-5,scaleVariable(index+1),selected?teal:k===j?tint:pale,selected?'white':k===j?violet:ink,15);
+    }
+  }
+  const assignment=w?Array.from({length:n},(_,v)=>v).find(v=>w[cycle?v*n+j:j*n+v]):null;
+  return [plate('Vertex and position indicators',body),'One vertex at each position',
+    'Each row and each column must contain one true bit. The other clauses exclude forbidden steps between successive positions.'+(cycle?' The last vertex also has to lead back to the first.':''),
+    `The compiler numbers bits ${pos}. `+(w?`Position ${j} holds vertex ${assignment}. Green marks true variables.`:'Each cell gives the corresponding CNF variable.')];
+}
+function splitRoot(p,j,w){
+  const last=p.nvertices, [u]=p.edges.filter(e=>e[1]===0)[j], on=w?.at(-2)===u;
+  const start=[80,161], finish=[460,161], prev=[270,161], color=on?teal:ink;
+  const back=p.edges.some(([a,b])=>a===0&&b===u);
+  const body=lineAt([348,61],[192,61],color,false,true,3)+
+    (back?lineAt([192,43],[348,43],violet,false,true,3):'')+
+    dotAt([192,52],0,'0',violet)+dotAt([348,52],u,u,on?teal:null)+
+    (back?lineAt(start,prev,violet,false,true,3):'')+lineAt(prev,finish,color,false,true,3)+
+    dotAt(start,0,'0',violet)+dotAt(finish,last,last,violet)+dotAt(prev,u,u,on?teal:null)+
+    labelAt(80,208,'Start',violet)+labelAt(460,208,'End',violet)+
+    labelAt(270,106,'Split vertex 0',ink,15);
+  return [plate('Redirect an incoming arc from the root to a fresh end vertex',body),'Open the cycle at its root',
+    `Retain every outgoing arc of vertex 0. Redirect each incoming arc to a new endpoint ${last}. Vertex 0 can only start a path and ${last} can only end it.`,
+    `${u} → 0 becomes ${u} → ${last}.`+(w?(on?' This is the last arc of the selected path.':' The selected path uses a different final arc.'):'')];
+}
+function weightedEdge(p,edge,k,w,bits,encoding){
+  const n=p.weights.length,[u,v]=edge;
+  const positions=Array.from({length:n},(_,j)=>[147+105*Math.sin(j*2*Math.PI/n),124-98*Math.cos(j*2*Math.PI/n)]);
+  const used=new Set((w||[]).map((a,i)=>linkKey(a,w[(i+1)%n])));
+  let lines='',dots='';
+  for(let i=0;i<n;i++){
+    for(let j=i+1;j<n;j++){
+      const selected=used.has(linkKey(i,j)),focus=i===u&&j===v;
+      lines+=lineAt(positions[i],positions[j],focus?violet:selected?teal:'#ced5e5',focus&&!selected,false,focus||selected?4:1.2);
+    }
+    dots+=dotAt(positions[i],i,i,i===u||i===v?violet:null,null,15);
+  }
+  const cost=p.weights[u][v], on=used.has(linkKey(u,v));
+  const price=w?w.reduce((s,a,i)=>s+BigInt(p.weights[a][w[(i+1)%n]]),0n):null;
+  const body=lines+dots+labelAt(391,46,'Edge '+u+' — '+v,ink,17)+
+    labelledBox(391,95,188,42,'Cost  '+cost,tint,violet,17)+
+    labelAt(391,154,encoding?scaleVariable(k+1)+(bits?' = '+Number(bits[k]):''):(w?on?'In tour':'Outside tour':'Candidate'),ink,18)+
+    labelAt(391,201,w?`${price} ≤ ${p.budget}`:'Budget '+p.budget,teal,16);
+  return [plate('Highlighted travel edge and its cost',body),encoding?'One Boolean per possible edge':'Penalize missing edges',
+    encoding?'The selected edges have degree two at each vertex and must form one connected tour within budget. The edge set forgets the starting point and direction.':
+    'Every edge in the original graph has the same low cost. All other pairs cost one more. The tour budget allows no extra cost.',
+    (encoding?`The indicator ${scaleVariable(k+1)} controls the cost of this edge.`:`The budget is ${p.budget} for ${n} visits.`)+(w?` Selected tour cost ${price}.`:'')];
+}
+
+// A binary clause is equivalent to both of its implications. Display both
+// directions and the actual truth values, including the vacuous direction.
+function implicationStudy(q,j,w){
+  const [a,b]=q.clauses[j];
+  let body=labelAt(270,26,'C'+subNum(j+1)+'   ·   '+rowText([a,b]),ink,20);
+  [[-a,b],[-b,a]].forEach(([u,v],k)=>{
+    const y=94+k*86, active=atBit(w,u);
+    body+=lineAt([152,y],[409,y],active?teal:faint,false,true,3);
+    body+=labelledBox(90,y,132,44,sigName(w,u),active?mint:pale,bitInk(active),17);
+    body+=labelledBox(455,y,132,44,sigName(w,v),atBit(w,v)?mint:pale,bitInk(atBit(w,v)),17);
+    body+=labelAt(270,y-19,w?(active?'forces':'inactive'):'implies',active?teal:ink,14);
+  });
+  return [plate('Both implication arcs of a binary clause',body),'Follow a binary clause',
+    'If either literal is false, the other must be true. The two arcs express the same clause. Each arc can propagate a forced value as soon as its premise holds.',
+    `Only ${litName(-a)} and ${litName(-b)} together violate this clause.`+(w?' Green arrows have true premises.':'')];
+}
+function tourParts(key,before,after,add){
+  const a=before.object,b=after.object,p=a.fields,q=b.fields;
+  const cycle=/^H01-/.test(key);
+  if(b.model==='CNF'&&(cycle||key.startsWith('K25-verifier-')&&['HamiltonianPath','STPath'].includes(a.model))){
+    const n=(cycle?p:p.graph.fields).nvertices;
+    if(n>=2&&n<=7&&q.nvars>=n*n)
+      add('positions','Visit matrix',n,(j,x,w)=>orderStudy(n,cycle,j,w));
+  }
+  if(['K25-dhc-st','K25-dhc-dhp'].includes(key)&&p.nvertices>=2){
+    add('root','Split the root',p.edges.filter(e=>e[1]===0).length,(j,x,w)=>splitRoot(p,j,w));
+  }
+  if(/^T01-/.test(key)||['H05','H05Z'].includes(key)){
+    const encoding=a.model==='TSP',f=encoding?p:q,n=f.weights.length;
+    if(n>=3&&n<=8&&String(f.budget).length<=9&&f.weights.every(r=>r.every(c=>String(c).length<=8))){
+      const edges=[];
+      for(let u=0;u<n;u++)for(let v=u+1;v<n;v++)edges.push([u,v]);
+      add('travel','Tour edges',edges.length,(j,x,w)=>weightedEdge(f,edges[j],j,encoding?x:w,w,encoding));
+    }
+  }
+}
+
+function seamStudy(n,w){
+  const body=lineAt([80,56],[460,56],ink)+lineAt([80,56],[270,56],orange,true,false,4)+
+    dotAt([80,56],0,'0',violet)+dotAt([270,56],1,'1',violet)+dotAt([460,56],2,'2',violet)+
+    labelAt(175,24,'Remove',orange)+labelAt(365,24,'Keep',ink)+
+    lineAt([58,163],[175,163],ink)+lineAt([175,163],[339,163],faint,true)+lineAt([339,163],[476,163],teal,false,false,4)+
+    dotAt([58,163],1,'1',violet)+dotAt([175,163],2,'2',violet)+dotAt([339,163],0,'0',violet)+dotAt([476,163],3*n,3*n,teal)+
+    labelAt(58,212,'Start',violet)+labelAt(255,136,'Other triples',ink)+labelAt(476,212,'New leaf',teal);
+  return [plate('Cut the root triple and attach a new leaf',body),'Turn a directed cycle into an undirected path',
+    'Split each vertex into three. Remove the edge between 0 and 1 and attach a new leaf to 0. Vertex 1 and the new leaf now have degree one. The dotted span stands for all intervening triples.',
+    `The ${n} vertices become ${3*n+1}.`+(w&&w.length<=13?' Path '+w.join(' → ')+'.':'')];
+}
+function pinStudy(f,j,w,lists){
+  const [v,c]=f.fixed[j], ns=f.graph.fields.edges.filter(e=>e.includes(v)).map(([a,b])=>a===v?b:a);
+  let body=labelledBox(96,36,140,35,'Vertex '+v,tint,violet);
+  if(lists){
+    const row=lists.lists[v];
+    body+=dotAt([96,132],v,v,colors[c])+lineAt([119,132],[230,132],violet,false,true);
+    for(let i=0;i<3;i++){
+      const y=54+73*i;
+      body+=labelledBox(361,y,219,47,'Color '+i+(row.includes(i)?'   ✓':'   ×'),row.includes(i)?colors[i]:pale,row.includes(i)?'white':ink,17);
+    }
+    return [plate('Convert a fixed color to a singleton domain',body),'A pin becomes a singleton list',
+      `Only color ${c} is allowed at vertex ${v}. Each free vertex starts with all three colors. The graph edges still forbid equal adjacent colors.`,
+      `The same vector of colors satisfies both representations. Vertex ${v} has list {${row.join(', ')}}.`];
+  }
+  const visible=ns.slice(0,5);
+  visible.forEach((u,i)=>{
+    const point=[401,124+(i-(visible.length-1)/2)*47];
+    body+=lineAt([96,129],point,faint)+dotAt(point,u,u,colors[w?.[u]]);
+  });
+  body+=dotAt([96,129],v,v,colors[c])+labelAt(96,185,'Fixed color '+c,ink);
+  return [plate('Fixed color and adjacent vertices',body),'Fix a palette color directly',
+    'The construction fixes the reference colors by name. This removes the permutation freedom. Edges between vertices pinned to distinct colors can be omitted.',
+    `Vertex ${v} rules out color ${c} at each of its ${ns.length} neighbors.`+(visible.length<ns.length?' First five shown.':'')];
+}
+
+function productStudy(p,q,j,w){
+  const [a,b,c]=p.quadratic[j], z=p.nvars+j;
+  const x=scaleVariable(a+1),y=scaleVariable(b+1),h=scaleVariable(z+1);
+  let body='';
+  for(let i=0;i<4;i++){
+    const u=i>>1,v=i%2,r=u*v,active=w&&Number(w[a])===u&&Number(w[b])===v;
+    const px=64+135*i;
+    body+=rounded(px-56,15,112,84,active?mint:pale,active?teal:'none');
+    body+=labelAt(px,39,`${u} × ${v}`,ink,16)+labelAt(px,73,`= ${r}`,active?teal:violet,20);
+  }
+  const rows=q.matrix.slice(3*j,3*j+3);
+  rows.forEach((row,i)=>{
+    const eq=expression(row.map((v,k)=>[v,scaleVariable(k+1)]))+' ≤ '+q.rhs[3*j+i];
+    body+=labelledBox(270,131+40*i,365,33,eq,tint,violet,16);
+  });
+  return [plate('Linear constraints for a binary product',body),'Replace a product with one bit',
+    `The first two inequalities force ${h} to zero when either input is zero. The third forces it to one when both are one. This defines ${h} = ${x} × ${y}.`,
+    `The quadratic term becomes ${c} × ${h}.`+(w?` The selected assignment has ${h} = ${Number(w[z])}.`:'')];
+}
+
+// Small actual cycles, not a reconstruction of the compiler's cycle list.
+// A fixed search budget prevents imported dense graphs monopolizing the UI.
+function shortCycles(p){
+  const {nvertices:n,edges,directed}=p.graph.fields;
+  if(n>128||edges.length>512)return [];
+  const adj=Array.from({length:n},()=>[]),cycles=[];
+  edges.forEach(([a,b])=>{adj[a].push(b);if(!directed)adj[b].push(a)});
+  let budget=6000;
+  function extend(start,path){
+    const v=path.at(-1);
+    for(const u of adj[v]){
+      if(--budget<0||cycles.length>=40)return;
+      if(u===start&&path.length>=(directed?2:3)){
+        if(!directed&&path[1]>v)continue;
+        if(p.kind==='odd-cycle-transversal'&&path.length%2===0)continue;
+        cycles.push(path);
+      }else if(u>start&&!path.includes(u)&&path.length<6)extend(start,[...path,u]);
+    }
+  }
+  for(let v=0;v<n&&budget>0&&cycles.length<40;v++)extend(v,[v]);
+  return cycles;
+}
+function deletionStudy(p,path,w){
+  const arc=p.kind==='directed-feedback-arc-set',directed=p.graph.fields.directed;
+  const n=path.length, pos=path.map((_,i)=>n===2?[118+i*304,122]:[270+126*Math.sin(i*2*Math.PI/n),123-95*Math.cos(i*2*Math.PI/n)]);
+  let body='',nodes='';
+  const removed=[];
+  path.forEach((v,i)=>{
+    const next=(i+1)%n,u=path[next];
+    const edge=arc?p.graph.fields.edges.findIndex(([a,b])=>v===a&&u===b):null;
+    const deleted=w?.[arc?edge:v];
+    if(deleted)removed.push(arc?`${v} → ${u}`:v);
+    const shift=n===2?(i?9:-9):0;
+    body+=lineAt([pos[i][0],pos[i][1]+shift],[pos[next][0],pos[next][1]+shift],
+      arc&&deleted?orange:ink,arc&&deleted,directed,2.7);
+    nodes+=dotAt(pos[i],v,v,!arc&&deleted?orange:violet);
+    if(!arc&&deleted){
+      const [x,y]=pos[i];
+      nodes+=`<circle cx="${x}" cy="${y}" r="24" fill="none" stroke="${orange}" stroke-width="2" stroke-dasharray="4 3"/>`;
+    }
+  });
+  const odd=p.kind==='odd-cycle-transversal';
+  return [plate('A cycle in the deletion instance',body+nodes),odd?'Break an odd cycle':'Break a '+n+'-cycle',
+    (odd?'A bipartite graph cannot contain this odd cycle.':'An acyclic graph cannot contain this cycle.')+
+    ` Every feasible deletion must remove at least one of its ${arc?'arcs':'vertices'}. The view samples cycles of length at most six.`,
+    w?'Removed on this cycle · '+removed.join(', '):'The cycle is shown before deletion.'];
+}
+
+// A study is tied to one immutable trace edge. Readers get the witness on
+// each side of that edge, including the selected decision extension.
+function familyParts(key,before,after,add){
+  const a=before.object,b=after.object,p=a.fields,q=b.fields;
+  const from=before.relation,to=after.relation;
+  tourParts(key,before,after,add);
+  if(key==='K25-dhc-uhp'&&p.nvertices>=2)add('seam','Cut the triple',1,(j,x,w)=>seamStudy(p.nvertices,w));
+  if(key.startsWith('GM01-'))add('pin','Fixed palette',q.fixed.length,(j,x,w)=>pinStudy(q,j,w,null));
+  if(key==='GM02')add('pin','Singleton list',p.fixed.length,(j,x)=>pinStudy(p,j,x,q));
+  if(key==='C05')add('product','Binary product',p.quadratic.length,(j,x,w)=>productStudy(p,q,j,w));
+  if(a.model==='GraphDeletion'||b.model==='GraphDeletion'){
+    const left=a.model==='GraphDeletion', f=left?p:q, cycles=shortCycles(f);
+    add('deletion','Cycle deletion',cycles.length,(j,x,w)=>deletionStudy(f,cycles[j],left?x:w));
+  }
+  if(b.model==='CNF'&&q.clauses.length<=1600&&q.nvars<=9999){
+    const gates=findOrBlocks(q);
+    add('cnf-or','OR in CNF',gates.length,(j,x,w)=>cnfBlock(q,gates[j],w));
+    const binary=q.clauses.flatMap((c,j)=>c.length===2&&Math.abs(c[0])!==Math.abs(c[1])?[j]:[]);
+    add('implication','Implication arcs',binary.length,(j,x,w)=>implicationStudy(q,binary[j],w));
+  }
+  if(key.startsWith('B01-')&&p.nvars===q.nvars&&p.nvars<=9999){
+    add('expand','Triple clauses',p.clauses.length,(j,x)=>expandTriple(p,q,j,x));
+  }
+  if(/^B0[23]-/.test(key)&&b.model==='TripleFormula'&&q.nvars<=9999){
+    const nae=q.kind.includes('nae'), gates=tripleBlocks(p,q,nae);
+    add('triple-or',nae?'NAE gate':'Exactly-one gate',gates.length,(j,x,w)=>tripleOr(q,gates[j],nae,w));
+  }
+  if(a.model==='BinaryILP'||b.model==='BinaryILP'){
+    const left=a.model==='BinaryILP', rows=ilpRows(left?p:q);
+    add('inequality','Weighted inequality',rows.length,(j,x,w)=>inequalityStudy(rows[j],left?x:w,from,to));
+  }
+  if(a.model==='FiniteCSP'||b.model==='FiniteCSP'){
+    const left=b.model!=='FiniteCSP', f=left?p:q;
+    const tables=f.tables.flatMap(([scope,rows],j)=>scope.length>0&&scope.length<=4&&rows.length>0&&
+      scope.every(v=>v<10000&&f.domains[v].length<=5&&f.domains[v].every(c=>String(c).length<=7))&&
+      (scope.length===2||rows.length<=6)?[j]:[]);
+    add('allowed','Allowed tuples',tables.length,(j,x,w)=>allowedStudy(f,tables[j],left?x:w,from,to));
+  }
+  if(isMatching(a)||isMatching(b)){
+    const left=isMatching(a), match=left?p:q;
+    if(smallMatching(match))add('matching','Triple matching',match.triples.length,
+      (j,x,w)=>matchingStudy(match,j,left?x:w,left?b:a));
+  }
+  if(setModels.has(a.model)||setModels.has(b.model)){
+    const left=setModels.has(a.model), sets=left?a:b, f=sets.fields;
+    if(smallSets(f))add('incidence','Set membership',f.kind==='hitting-set'?f.sets.length:f.universe,
+      (j,x,w)=>incidenceStudy(sets,j,left?x:w,left?b:a));
+  }
+  if(key.startsWith('V01-')&&p.graph.fields.nvertices>=2&&p.graph.fields.nvertices<=8)
+    add('dual','Subset duality',1,(j,x,w)=>dualPicture(p,q,x,w));
+  if(key.startsWith('K25-dom-')&&b.model==='DominatingSet')
+    add('diamond','Domination diamond',p.nvars,(j,x,w)=>diamondStudy(p,q,w,j));
+  if(key==='S01'&&q.graph.fields.nvertices<=180)
+    add('tuple','Tuple conflicts',q.graph.fields.nvertices-2*p.nvars,(j,x,w)=>tupleStudy(p,q,j,w));
+}

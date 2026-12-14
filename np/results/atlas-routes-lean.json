@@ -85,7 +85,7 @@
     "hard_bytes": 1650000000,
     "kind": "Windows Job Object commit limit"
   },
-  "peak_job_commit_bytes": 971243520,
+  "peak_job_commit_bytes": 971821056,
   "plans": [
     {
       "paths": [
@@ -57068,7 +57068,7 @@
   "sha256": {
     "__init__.py": "3b157a6189efa565152521671420dcbf4d533688b87fea87152f6b3e3dd78058",
     "__main__.py": "be2e8545c36fea068a2af2abb036a9c62a78c650990566041dfc750453aa03b0",
-    "atlas/build.py": "c2a926f54ed02dbed433a79af1ab6fef95444ff17cbf2160d4d4f72c7885123b",
+    "atlas/build.py": "f479b6d324a2dc7b5e28fca0d79de070c7dc321a04639587fb3c56ce7083ce44",
     "atlas/constructions.py": "a45d21b69081ed75dd97590e4de8294f937a00b97148de890faacdbb043f047a",
     "circuits.py": "bed3d1003320e59c5be20038c641386bdae5080e7e80873a9a52c72d480b443b",
     "classic.py": "17ee6726d6cbc22a3c3728fbc7368ab1152f45abbd3354cdc01bfc0704318f8e",

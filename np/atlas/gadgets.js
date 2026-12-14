@@ -221,11 +221,16 @@ function gateStudy(circuit,cnf,w){
 }
 
 // A preset points to a real trace, including the step that introduced the gadget.
+const traceStudies=new WeakMap();
 function partsFor(route,t){
+  if(traceStudies.has(t))return traceStudies.get(t);
   const out=[];
-  const add=(id,name,n,i)=>{if(n>0&&!out.some(x=>x.id===id))out.push({id,name,n,i})};
+  const add=(id,name,n,i,render)=>{if(n>0&&!out.some(x=>x.id===id))out.push({id,name,n,i,render})};
   route.steps.forEach((key,i)=>{
     const p=t.ports[i], node=db.nodes[t.path[i+1]];
+    if([t.path[i],t.path[i+1]].every(k=>!db.nodes[k].full&&db.nodes[k].instance.length<=80000)){
+      familyParts(key,getNode(t.path[i]),getNode(t.path[i+1]),(id,name,n,render)=>add(id,name,n,i,render));
+    }
     if(key==='H02'&&!node.full){
       const n=getNode(t.path[i+1]).params.n_v;
       if(n)add('triple','In · middle · out',n/3,i);
@@ -262,13 +267,15 @@ function partsFor(route,t){
     }
     if(p.kind==='rings'&&p.sizes.length===1&&p.sizes[0]>1&&p.sizes[0]<=8)add('ring','Ring start',1,i);
   });
+  traceStudies.set(t,out);
   return out;
 }
 
-function detailFor(item){
-  const {id,i}=item, p=trace.ports[i], j=piece;
-  const source=getNode(trace.path[i]), target=getNode(trace.path[i+1]);
-  const q=target.object.fields, w=renderedWord(i+1), x=renderedWord(i);
+function detailFor(item,t=trace,route=current,j=piece,word=renderedWord,selected=witness){
+  const {id,i}=item, p=t.ports[i];
+  const source=getNode(t.path[i]), target=getNode(t.path[i+1]);
+  const q=target.object.fields, w=word(i+1), x=word(i);
+  if(item.render)return item.render(j,x,w);
   if(id==='truth')return source.object.model==='CircuitSAT'?gateStudy(source.object.fields,q,x):gateStudy(q,source.object.fields,w);
   if(id==='triple')return tripleStudy(j,item.n);
   if(p.kind==='rows')return tourStudy(id,p,w,j);
@@ -302,7 +309,7 @@ function detailFor(item){
       `${c} true ${c===1?'occurrence':'occurrences'} + ${cap-c} slack = ${cap}. Binary slack weights make the completion unique.`];
   }
   if(id==='split'){
-    const exact=current.steps[i]==='R02P', [a,b]=source.object.fields.clauses[0];
+    const exact=route.steps[i]==='R02P', [a,b]=source.object.fields.clauses[0];
     const lines=q.clauses.map((row,k)=>`<div class="splitRow ${exact&&k>0&&k<3?'extraPin':''}">${row.map(litName).join(' ∨ ')}<small>${k===0?'forward':k===q.clauses.length-1?'tail':'reverse'}</small></div>`).join('');
     return [`<div class="splitTable">${lines}</div>`,exact?'Define the OR once':'A choice hidden in the split',
       `${scaleVariable(5)} stands for ${litName(a)} ∨ ${litName(b)}. `+(exact?'The two reverse implications force the helper to equal this OR, even when the tail is true.':'When both halves are true, either value of the helper works. One source assignment then gives two target assignments.'),
@@ -311,7 +318,7 @@ function detailFor(item){
   if(id==='ring'){
     const g=target.object.model==='Graph', first=Number(g);
     const rows=target.witnesses.map((ys,k)=>[source.witnesses[k].map(Number).join(''),ys[first],ys.join(' → ')]);
-    return [table(['Bits','Start','Visit order'],rows,rows.map((_,k)=>k===witness)),'Choose a starting vertex',
+    return [table(['Bits','Start','Visit order'],rows,rows.map((_,k)=>k===selected)),'Choose a starting vertex',
       'Each satisfying assignment of this small component gets its own vertex. The start fixes the entire order around the directed ring.',
       g?'Vertex 0 connects to each start and closes the cycle.':'For a path the first visited vertex is the start.'];
   }
@@ -349,7 +356,7 @@ function addGadgetOptions(r){
   }
   if(shortcuts.length)$('example').appendChild(group);
 }
-function visitPreset({route,key,part}){
+function presetState({route,key,part}){
   const qs=new URLSearchParams({example:key,gadget:part.id,step:part.i});
   const t=route.examples[key], a=getNode(t.path[0]);
   if(part.id==='priority'||part.id==='clause'){
@@ -360,6 +367,10 @@ function visitPreset({route,key,part}){
     const j=getNode(t.path.at(-1)).extensions?.findIndex(g=>g.length>1);
     if(j>=0)qs.set('w',j);
   }
+  return qs;
+}
+function visitPreset(preset){
+  const {route}=preset, qs=presetState(preset);
   $('source').value=route.source;
   $('target').value=strip(route.target);
   selectPair(route,qs);
@@ -382,7 +393,7 @@ function showGadgets(){
     const page=active.n>1?`<div class="gadgetPager">${mini('prev','Previous occurrence','data-piece="-1"')}<span>${piece+1} / ${active.n}</span>${mini('next','Next occurrence','data-piece="1"')}</div>`:'';
     body=`<div class="gadgetBody"><div class="gadgetFig${fig.startsWith('<table')?' worksheet':''}">${fig}</div><div class="gadgetText">
       ${step}<div class="gadgetTitle"><h3>${esc(heading)}</h3>${page}</div><p>${esc(why)}</p><p class="reading">${edgeCount}${esc(key)}</p>
-      <div class="gadgetActions">${fig.startsWith('<svg')?'<button data-figure>Save SVG</button>':''}
+      <div class="gadgetActions"><button data-enlarge>${icon('fit')} Enlarge</button>${fig.startsWith('<svg')?'<button data-figure>Save SVG</button>':''}
       ${extensions>1?`<button data-next-extension>Extension ${extension+1} / ${extensions} ${icon('next')}</button>`:''}
       ${current.steps.length>1?`<button data-step="${active.i}">Inspect step ${active.i+1}</button>`:''}
       ${$('example').value!=='imported'&&current.id.startsWith('AT-choice-')&&available.some(r=>r.id.startsWith('AT-choice-')&&r.counting!==current.counting)?`<button data-compare>Compare ${current.counting==='bijective'?'decision':'exact'} edges</button>`:''}
@@ -390,96 +401,4 @@ function showGadgets(){
   }
   el.innerHTML=`<div class="gadgetTabs"><span>Gadgets</span>${tabs}${active?mini('close','Close diagram','data-lesson=""'):''}</div>${body}`;
   el.dataset.count=active?.n||0;
-}
-
-// Index the steps that can actually be illustrated, including reused steps
-// in composed routes. Prefer a short route and a nontrivial local example.
-function studyIndex(){
-  const index=new Map(), rank=['priority','or','port','slack','split','truth'];
-  for(const route of db.routes){
-    const target=strip(route.target);
-    const group=index.get(route.source)||new Map();
-    const old=group.get(target);
-    if(old&&old.depth<route.steps.length)continue;
-    for(const t of Object.values(route.examples)){
-      for(const part of partsFor(route,t)){
-        const score=10*route.steps.length+(rank.includes(part.id)?rank.indexOf(part.id):8);
-        if((group.get(target)?.score??Infinity)<=score)continue;
-        group.set(target,{score,depth:route.steps.length,study:[route.id,part.id,title(target),part.name+' · '+modeNames[mode(route)]]});
-        index.set(route.source,group);
-      }
-    }
-  }
-  return index;
-}
-
-function initGadgets(){
-  const studies=[
-    ['AT-choice-decision-3sat-vertex-cover','clause','Vertex Cover','A clause triangle with two possible covers'],
-    ['AT-choice-exact-3sat-vertex-cover','priority','Vertex Cover','Three extra edges restore exact counts'],
-    ['K25-color-3sat-3-coloring','or','3-Coloring','Combine two inputs using a shared palette'],
-    ['H03D-3sat','port','Directed Hamiltonian Cycle','Take a detour through a clause'],
-    ['AT-port-3sat-dhp','row','Directed Hamiltonian Path','Read a bit from a diamond traversal'],
-    ['H02','triple','Undirected Hamiltonian Cycle','Replace a directed vertex with a path'],
-    ['K25-sum-3sat','slack','Subset Sum','Fill the missing digits without carries'],
-    ['R02D','split','3SAT','See when a helper has two values'],
-    ['AT-min-K25-cut-3sat','square','Max Cut','Protect a scoring edge with a square'],
-    ['AT-rings-3sat-dhc','ring','Directed Hamiltonian Cycle','Encode an assignment as a starting vertex'],
-    ['AT-assert-3sat','truth','Circuit SAT → 3SAT','Assert an OR without a helper bit'],
-    ['B07-3sat','truth','Circuit SAT → 3SAT','Give the output its own Boolean variable']
-  ];
-  const index=studyIndex();
-  const sources=[...index].map(([key,group])=>[key,title(key)+' ('+group.size+')']).sort((a,b)=>a[1].localeCompare(b[1],'en'));
-  const total=[...index.values()].reduce((s,group)=>s+group.size,0);
-  optionList('gadgetSource',[['','Featured examples'],...sources],'');
-  let visible;
-  const display=()=>{
-    const group=index.get($('gadgetSource').value);
-    visible=group?[...group.values()].map(item=>item.study).sort((a,b)=>a[2].localeCompare(b[2],'en')):studies;
-    $('gadgetCount').textContent=group?plural(group.size,'target'):total+' pairs with illustrated steps';
-    $('gadgetLinks').innerHTML=visible.map(([,id,label,caption],i)=>
-      `<button data-study="${i}"><strong>${esc(label)}</strong><span>${esc(caption)}</span>${icon('next')}</button>`).join('');
-  };
-  $('gadgetSource').onchange=display;
-  $('galleryBtn').onclick=()=>{
-    $('gadgetSource').value='';display();
-    $('gallery').showModal();$('gallery').scrollTop=0;
-  };
-  display();
-  $('gadgetLinks').onclick=e=>{
-    const button=e.target.closest('[data-study]');
-    if(!button)return;
-    const [route,id]=visible[button.dataset.study];
-    $('gallery').close();
-    visitPreset(preferred(db.routes.find(r=>r.id===route),id));
-    window.scrollTo(0,0);
-  };
-  $('gadget').onclick=e=>{
-    const btn=e.target.closest('button');
-    if(!btn)return;
-    const d=btn.dataset;
-    if(d.nextExtension!=null){
-      $('extension').click();
-      $('gadget').querySelector('[data-next-extension]')?.focus({preventScroll:true});
-    }else if(d.figure!=null){
-      const svg=$('gadget').querySelector('.gadgetFig svg[viewBox]').cloneNode(true);
-      const box=svg.viewBox.baseVal;
-      svg.setAttribute('width',box.width*2);svg.setAttribute('height',box.height*2);
-      download(new XMLSerializer().serializeToString(svg),`${current.steps[partsFor(current,trace).find(x=>x.id===lesson).i]}-${lesson}-${piece+1}.svg`);
-    }else if(d.compare!=null){
-      const alt=available.find(r=>r.id.startsWith('AT-choice-')&&r.counting!==current.counting);
-      const qs=comparisonInput();
-      qs.set('gadget',lesson==='variable'?lesson:alt.counting==='bijective'?'priority':'clause');
-      qs.set('part',piece);
-      selectPair(alt,qs);
-    }else if(d.piece!=null||d.lesson!=null){
-      if(d.piece!=null){
-        const n=Number($('gadget').dataset.count);
-        piece=(piece+Number(d.piece)+n)%n;
-      }else{lesson=d.lesson||null;piece=0}
-      showGadgets();writeUrl();
-      const selector=d.piece!=null?`[data-piece="${d.piece}"]`:'[data-lesson][aria-pressed=true]';
-      $('gadget').querySelector(selector)?.focus({preventScroll:true});
-    }
-  };
 }

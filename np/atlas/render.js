@@ -246,6 +246,8 @@ function expression(items){
 }
 function renderModel(instance,word,options){
   const {model,fields:p}=instance;
+  if(options.view==='matching')return '<div class="matrixView">'+matchingPicture(p,word)+'</div>';
+  if(options.view==='incidence')return '<div class="matrixView">'+incidencePicture(p,word)+'</div>';
   if(model==='CircuitSAT'&&options.view==='gates')return gateDiagram(p,word);
   if(p.graph||model==='Graph')return network(p.graph?.fields||p,model,p,word,options);
   if(p.clauses)return formula(p,model,word);

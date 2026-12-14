@@ -335,9 +335,10 @@ def render(dataset):
 
     def read(name):
         return (HERE/name).read_text(encoding='utf-8')
-    return (read('index.html').replace('/*STYLES*/', read('style.css'))
+    mark = 'data:image/svg+xml;base64,' + base64.b64encode(OUTPUT.with_name('icon.svg').read_bytes()).decode()
+    return (read('index.html').replace('ATLAS_MARK', mark).replace('/*STYLES*/', read('style.css'))
             .replace('/*APP*/', '\n'.join(read(name+'.js') for name in
-                     ('layouts','render','proofs','import','gadgets','app')))
+                     ('layouts','render','proofs','import','gadgets','studies','gallery','app')))
             .replace('DATA_PAYLOAD', payload.decode('ascii')))
 
 

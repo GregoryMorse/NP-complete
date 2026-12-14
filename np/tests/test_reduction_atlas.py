@@ -26,7 +26,14 @@ class ReductionAtlasTests(unittest.TestCase):
 
     def test_artifact_contains_current_ui_and_all_registered_choices(self):
         self.assertEqual(self.db["schema"], VERSION)
-        for file in ("style.css", "layouts.js", "render.js", "proofs.js", "import.js", "gadgets.js", "app.js"):
+        mark = base64.b64encode(OUTPUT.with_name("icon.svg").read_bytes()).decode()
+        self.assertEqual(self.page.count("data:image/svg+xml;base64," + mark), 2)
+        self.assertNotIn("ATLAS_MARK", self.page)
+        touch = OUTPUT.with_name("touch.png").read_bytes()
+        self.assertEqual(touch[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertEqual(touch[16:24], (180).to_bytes(4, "big") * 2)
+        for file in ("style.css", "layouts.js", "render.js", "proofs.js", "import.js",
+                     "gadgets.js", "studies.js", "gallery.js", "app.js"):
             self.assertIn((HERE / file).read_text(encoding="utf-8").strip(), self.page)
         data = registry()
         selected = data["frontier"]["implemented_problem_ids"]
