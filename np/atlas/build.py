@@ -10,6 +10,8 @@ from pathlib import Path
 from np.atlas.constructions import EXTRA, alternatives, formula, make_step
 from np.atlas.ports import record_wiring, wiring
 from np.atlas.proofs import evidence
+from np.research.atlas.scopes import FAMILIES, plans, summary
+from np.families.boolean import CircuitSAT
 from np.families.deletions import GraphDeletion, models as deletion_models
 from np.formulas import formula_spec
 from np.graphs import Graph, cycles
@@ -32,8 +34,14 @@ def compact(value):
     return json.dumps(value, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
 
 
-def descriptors(data, selected):
+def descriptors(data, selected, scopes=None):
     entries = list(alternatives()) + data['implementations'] + route_registry()['routes']
+    choices = list(plans(entries))
+    if scopes is not None:
+        scopes.update((e['id'], e) for e in choices)
+    extra = [e for e in choices if e['id'].startswith('AT-min-')]
+    entries = [e for e in extra if e['target'] not in ('3sat','sat')] + entries + [
+        e for e in extra if e['target'] in ('3sat','sat')]
     ids = set()
     for e in entries:
         s, t = e['source'], e['target']
@@ -49,7 +57,50 @@ def descriptors(data, selected):
             yield dict(id='identity:'+s, source=s, target=s, counting='bijective', steps=[])
 
 
+CIRCUITS = {
+    'and': CircuitSAT(2, (('and', (0, 1)),), 2),
+    'xor': CircuitSAT(2, (('xor', (0, 1)),), 2),
+    'imply': CircuitSAT(2, (('not', (0,)), ('or', (2, 1))), 3),
+    'nimply': CircuitSAT(2, (('not', (1,)), ('and', (0, 2))), 3),
+    'cimply': CircuitSAT(2, (('not', (1,)), ('or', (0, 2))), 3),
+    'cnimply': CircuitSAT(2, (('not', (0,)), ('and', (2, 1))), 3),
+    'shared': CircuitSAT(3, (('xor', (0, 1)), ('not', (2,)), ('or', (3, 4))), 5),
+    'mixed': CircuitSAT(3, (('not', (0,)), ('or', (3, 1)), ('xor', (1, 2)), ('and', (4, 5))), 6),
+    'wideOr': CircuitSAT(4, (('or', (0, 1, 2, 3)),), 4),
+}
+
+
+def smaller_cases():
+    """Shorter source tapes for routes whose full examples grow too large."""
+    from np.classic import VertexSubset
+    from np.families.color_lists import ListColoring3, Precoloring3
+    from np.families.models import MaxSAT, SteinerTree
+    from np.families.quadratic import QUBO
+    from np.families.set_matching import SetPacking
+    from np.families.walks import LongestWalk
+    from np.set_cover import BoundedSetSystem
+
+    pair = Graph(2, ((0, 1),), False)
+    triangle = Graph(3, ((0, 1), (0, 2), (1, 2)), False)
+    point = Graph(1, (), False)
+    return {
+        'vertex-cover': VertexSubset(pair, 2, 'vertex-cover'),
+        'independent-set': VertexSubset(pair, 0, 'independent-set'),
+        'clique': VertexSubset(Graph(2, (), False), 0, 'clique'),
+        'list-3-coloring': ListColoring3(point, ((0, 1),)),
+        'precoloring-extension-3': Precoloring3(point),
+        'maxsat': MaxSAT(CNF(2, ((1, -2),)), 1),
+        'qubo-threshold': QUBO(2, (-1, -1), (), 0, -1, 1, 1, 1),
+        'set-cover': BoundedSetSystem(1, ((0,), (0,)), 2, 'set-cover'),
+        'set-packing': SetPacking(1, ((0,), (0,)), 0),
+        'longest-cycle': LongestWalk(triangle, 3, 'longest-cycle'),
+        'steiner-tree': SteinerTree(Graph(3, ((0,1),(0,2)), False), (1,1), (0,), 1, 1, 1),
+    }
+
+
 def illustrations():
+    for name, p in CIRCUITS.items():
+        yield 'circuit-sat', name, p
     for key in ('3sat', 'sat'):
         yield key, 'binary', CNF(2, ((1, -2),))
         yield key, 'ternary', CNF(3, ((1, -2, 3),))
@@ -140,7 +191,7 @@ class Pool:
         self.edges[idx, key] = dest, factor, wiring(r)
         return self.edges[idx, key]
 
-    def trace(self, route, start, required):
+    def trace(self, route, start, required, worked=False):
         path, factors, ports = [start], [], {}
         for key in route['steps']:
             # Linear splits can display the same SAT inputs as their directed cycle prefix.
@@ -148,12 +199,16 @@ class Pool:
             if not required and key != 'H02' and not split:
                 node = self.nodes[path[-1]]
                 sizes = json.loads(node['parameters'])
-                if len(node['instance']) > 2000 or max((v for k, v in sizes.items()
-                        if k in ('n', 'n_v', 'm', 'm_e', 'witness_bits') and type(v) is int), default=0) > 40:
+                extended = worked and key.startswith('AT-min-') and route['target'] in (
+                    'circuit-sat', 'binary-ilp', 'pseudo-boolean-sat', 'vertex-clique-partition',
+                    'max-cut', 'qubo-threshold')
+                cap = (65 if route['target']=='vertex-clique-partition' else 240) if extended else 40
+                if len(node['instance']) > (6000 if extended else 2000) or max((v for k, v in sizes.items()
+                        if k in ('n', 'n_v', 'm', 'm_e', 'witness_bits') and type(v) is int), default=0) > cap:
                     return None
             dest, scale, links = self.step(path[-1], key)
             record_wiring(ports, len(factors), key, links)
-            if not required and len(self.nodes[dest]['instance']) > 26000:
+            if not required and len(self.nodes[dest]['instance']) > (240000 if worked else 26000):
                 return None
             path.append(dest)
             factors.append(None if scale is None else str(scale))
@@ -167,24 +222,44 @@ def snapshot():
     selected = data['frontier']['implemented_problem_ids']
     info = {r['id']: r for r in catalog()}
     problems = {s: dict(question=info[s]['question'], rank=int(info[s]['rank'])) for s in selected}
-    routes = list(descriptors(data, selected))
+    scopes = {}
+    routes = list(descriptors(data, selected, scopes))
     steps = {}
     for entry in [*EXTRA.values(), *data['implementations']]:
         spec = formula(entry) if entry['id'] in EXTRA else formula_spec(entry)
         steps[entry['id']] = dict(source=entry['source'], target=entry['target'],
             function=entry['function'], counting=entry['counting'], formula=spec)
+    for choice in scopes.values():
+        key = choice['steps'][-1]
+        if key.startswith('AT-min-'):
+            base = steps[key.removeprefix('AT-min-')]
+            steps[key] = dict(base, function='terminal / '+base['function'],
+                formula=dict(baseline=base['formula'], optimization=FAMILIES[choice['family']][3]))
+            if choice['family'] == 'square':
+                steps[key]['formula']['general'] = ('For the normalized polynomial, d positive pairs and '
+                    'c = sum(abs(weights)) - d copies. V = 1 + variables + 3c, E = d + 5c. '
+                    'Threshold = normalized soft threshold + 4c. Units and constants use the baseline.')
+            if choice['source']=='steiner-tree' and choice['target']=='3sat':
+                steps[key]['formula']['star'] = ('One terminal incident to every edge. If the total fits, n=m_e with no rows. '
+                    'If uniform cost equals budget and m_e <= 256, n=m_e with choose(n,2) binary clauses.')
     pool = Pool()
     examples = {s: {} for s in selected}
     for s, name, p in illustrations():
         if s in examples:
             examples[s][name] = pool.start(s, p)
+    small = smaller_cases()
     for i, route in enumerate(routes):
         route['examples'] = {}
         for name, start in examples[route['source']].items():
+            if name in CIRCUITS and route['target'] not in ('sat', '3sat', 'circuit-sat'):
+                continue
             required = name in ('positive', 'negative')
-            result = pool.trace(route, start, required)
+            result = pool.trace(route, start, required, worked=name=='fixture' and route['id'] in scopes)
             if result is not None:
                 route['examples'][name] = result
+        if route['id'] in scopes and 'fixture' not in route['examples']:
+            s = route['source']
+            route['examples']['compact'] = pool.trace(route, pool.start(s, small[s]), True)
         if i % 200 == 0:
             print(i, route['id'], len(pool.nodes), flush=True)
     # Large discarded examples should never be shipped in the page.
@@ -197,7 +272,7 @@ def snapshot():
     if not all((s,t) in pairs for s in selected for t in selected):
         raise AssertionError('missing selected raw pair')
     print(len(routes), 'routes', len(used), 'instances', Counter(k for r in routes for k in r['examples']))
-    return dict(schema=VERSION, problems=problems, steps=steps, routes=routes,
+    return dict(schema=VERSION, problems=problems, steps=steps, routes=routes, terminal=summary(scopes),
                 nodes=[pool.nodes[i] for i in used])
 
 
@@ -232,7 +307,7 @@ def converter_archive():
         routing circuits classic set_cover competitive_sat lab registry oracles classic_sizes
         set_sizes counting_contracts tsp_sizes testing/__init__ testing/fixtures
         atlas/__init__ atlas/ports atlas/convert atlas/constructions
-        research/hamiltonian_ports/components research/exact_one_reverse/compact""".split()
+        research/atlas/terminal research/circuits/asserted research/hamiltonian_ports/components research/exact_one_reverse/compact""".split()
     files = [NP/'reductions.json', *(NP/(m+'.py') for m in modules)]
     for package in ('encodings', 'families', 'transforms', 'preprocessing'):
         files.extend(sorted((NP/package).glob('*.py')))
@@ -247,14 +322,14 @@ def converter_archive():
 
 def render(dataset):
     atlas = json.loads((NP/'optimality_atlas.json').read_bytes())
-    routes, proofs = evidence(atlas, dataset['routes'], dataset['nodes'])
+    routes, proofs = evidence(atlas, dataset['routes'], dataset['nodes'], dataset['terminal'])
     dataset = dict(dataset, routes=routes, proofs=proofs, converter=converter_archive())
     payload = base64.b64encode(gzip.compress(compact(package(dataset)).encode(), compresslevel=6, mtime=0))
 
     def read(name):
         return (HERE/name).read_text(encoding='utf-8')
     return (read('index.html').replace('/*STYLES*/', read('style.css'))
-            .replace('/*APP*/', read('render.js') + '\n' + read('proofs.js') + '\n' + read('import.js') + '\n' + read('app.js'))
+            .replace('/*APP*/', read('layouts.js') + '\n' + read('render.js') + '\n' + read('proofs.js') + '\n' + read('import.js') + '\n' + read('app.js'))
             .replace('DATA_PAYLOAD', payload.decode('ascii')))
 
 

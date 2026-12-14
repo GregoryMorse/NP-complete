@@ -26,7 +26,7 @@ class ReductionAtlasTests(unittest.TestCase):
 
     def test_artifact_contains_current_ui_and_all_registered_choices(self):
         self.assertEqual(self.db["schema"], VERSION)
-        for file in ("style.css", "render.js", "proofs.js", "import.js", "app.js"):
+        for file in ("style.css", "layouts.js", "render.js", "proofs.js", "import.js", "app.js"):
             self.assertIn((HERE / file).read_text(encoding="utf-8").strip(), self.page)
         data = registry()
         selected = data["frontier"]["implemented_problem_ids"]
@@ -38,6 +38,41 @@ class ReductionAtlasTests(unittest.TestCase):
         ])
         pairs = {(r["source"], r["target"]) for r in self.routes.values()}
         self.assertFalse(set(product(selected, repeat=2)) - pairs)
+
+    def test_terminal_comparisons_and_worked_examples(self):
+        from np.atlas.proofs import declarations
+        from np.research.atlas.scopes import FAMILIES, summary
+        from np.research.atlas.audit import comparison_index, DEST
+
+        self.assertEqual(comparison_index(self.db), DEST.read_text(encoding='utf-8'))
+        from np.atlas.convert import convert
+
+        anchors = declarations()
+        data = registry()
+        plans = {}
+        list(descriptors(data, data['frontier']['implemented_problem_ids'], plans))
+        self.assertEqual(self.db['terminal'], summary(plans))
+        self.assertEqual(len(plans), 390)
+        manifest = json.loads((HERE.parent / 'optimality_atlas.json').read_bytes())
+        expected = {(c['source'],c['target']) for c in manifest['cells']
+                    if not c.get('lean_scoped_route_components') and c['source'] != c['target']}
+        bound = [r for r in self.routes.values() if r['terminal']]
+        self.assertEqual({(r['source'],r['target']) for r in bound}, expected)
+        self.assertEqual({r['id'] for r in bound}, set(plans))
+        links = [proof['link'] for proof in self.db['proofs']['terminal'].values()]
+        for name, file, line in links + self.db['proofs']['square'] + self.db['proofs']['orGate']:
+            self.assertEqual(anchors[name][:2], (file, line))
+        for r in bound:
+            self.assertFalse(r['scope'] or r['compared'] or r['identity'])
+            self.assertEqual(r['counting'], 'bijective')
+            self.assertIn(r['target'], FAMILIES[r['terminal']][0])
+            self.assertEqual(r['steps'], plans[r['id']]['steps'])
+            example = 'fixture' if 'fixture' in r['examples'] else 'compact'
+            a, *_, b = self.example(r['id'], example)
+            # Replay the importer, including multi-step plans.
+            actual = json.loads(convert(dict(r, text=a['instance'])))
+            self.assertEqual(json.loads(actual['stages'][-1]['instance']), json.loads(b['instance']), r['id'])
+            self.assertEqual(actual['factors'], ['1']*len(r['steps']))
 
     def test_scopes_and_proof_anchors(self):
         from np.atlas.proofs import declarations

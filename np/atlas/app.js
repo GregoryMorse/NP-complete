@@ -1,5 +1,5 @@
 let db, current, available, trace, witness=0, stepIndex=0, permutation=0, extension=0;
-const names={imported:'Imported instance',binary:'Two literals',ternary:'Three-literal clause',unused:'One free variable',signed:'Signed clauses',wide:'Four-literal clause',eight:'All eight clauses',fixture:'Worked example',positive:'Yes boundary',negative:'No boundary'};
+const names={compact:'Worked example · small',imported:'Imported instance',binary:'Two literals',ternary:'Three-literal clause',unused:'One free variable',signed:'Signed clauses',wide:'Four-literal clause',eight:'All eight clauses',fixture:'Worked example',positive:'Yes boundary',negative:'No boundary'};
 const six=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
 const mode=r=>r.target!==strip(r.target)?'normalized':r.counting;
 const modeNames={bijective:'Exact parsimonious',constant_factor:'Scaled parsimonious',normalized:'Exact · normalized target',decision_only:'Decision only'};
@@ -38,10 +38,16 @@ function readUrl(){
 // Remember the exact selection per construction. A fallback on a smaller
 // comparison route must never overwrite the choice on the original route.
 const views=new Map(), lastRoute=new Map();
-let graphView=false;
+let panelViews={};
 const pairKey=()=>$('source').value+'/'+$('target').value;
 const satSource=r=>r.source==='sat'||r.source==='3sat';
 function exampleName(key,r){
+  if(r.source==='circuit-sat'){
+    const labels={fixture:'Two-input OR',and:'Two-input AND',xor:'Exclusive OR',imply:'Implication · x₁ → x₂',
+      nimply:'Nonimplication · x₁ ∧ ¬x₂',cimply:'Converse · x₂ → x₁',cnimply:'Converse nonimplication · x₂ ∧ ¬x₁',
+      shared:'XOR feeding OR',mixed:'Four gates · mixed logic',wideOr:'Four-input OR'};
+    if(labels[key])return labels[key];
+  }
   if(satSource(r)){
     const labels={equivalent:'Worked example · x₁ ↔ x₂',fixture:'Single unit clause',positive:'No clauses or variables',negative:'Empty clause'};
     if(labels[key])return labels[key];
@@ -53,9 +59,12 @@ function defaultExample(r){
   if(r.source==='sat'&&r.target==='3sat'&&has('wide'))return 'wide';
   if(/^GD02[DF]-/.test(r.id)&&has('unused'))return 'unused';
   if(/coloring|hamiltonian-(cycle|path)/.test(r.target)&&has('binary'))return 'binary';
-  return ['equivalent','binary','fixture','unused','positive'].find(has);
+  return ['equivalent','binary','compact','fixture','unused','positive'].find(has);
 }
 function variantLabel(r){
+  if(r.id.startsWith('AT-min-'))return db.proofs.terminal[r.terminal].label;
+  if(r.id.startsWith('AT-assert-'))return 'Assert the output';
+  if(r.id.startsWith('B07-'))return 'Define every gate · B07';
   if(r.id.startsWith('AT-rings-'))return 'Small components';
   if(r.id.startsWith('AT-port-'))return 'Compact terminals';
   if(r.id.startsWith('H03-'))return 'Pinned gates · H03';
@@ -97,7 +106,7 @@ function selectRoute(qs,carry){
   permutation=present?Number(qs.get('color'))||0:0;
   extension=present?Number(qs.get('extension'))||0:0;
   stepIndex=present?Number(qs.get('step'))||0:0;
-  graphView=present&&qs.get('view')==='graph';
+  panelViews=present?{wire:Math.max(0,Number.parseInt(qs.get('wire'),10)||0),left:qs.get('left'),right:qs.get('view'),mid:qs.get('mid')}:{};
   draw();
 }
 function comparisonInput(){
@@ -109,10 +118,13 @@ function writeUrl(){
   $('link').disabled=custom;
   $('link').title=custom?'Save Trace JSON to share an imported instance':'Copy a link to this example';
   if(witness)qs.set('w',witness);
+  if(panelViews.wire)qs.set('wire',String(panelViews.wire));
   if(permutation)qs.set('color',permutation);
   if(extension)qs.set('extension',extension);
   if(stepIndex)qs.set('step',stepIndex);
-  if(graphView)qs.set('view','graph');
+  for(const [id,key] of [['right','view'],['left','left'],['mid','mid']]){
+    if(panelViews[id])qs.set(key,panelViews[id]);
+  }
   views.set(current.id,qs);
   lastRoute.set(pairKey(),current);
   lastRoute.set(pairKey()+'/'+mode(current),current);
@@ -142,21 +154,26 @@ function showPanel(el,i){
   const group=n.extensions?.[witness];
   const choose=group?.length>1?'<button id="extension" class="selected" title="Next target solution for this source witness">'+icon('swap')+' Extension '+(extension+1)+'/'+group.length+'</button>':'';
   const permute=palette&&i===trace.path.length-1&&mode(current)==='constant_factor'&&w;
-  const toggle=i===trace.path.length-1&&w&&opts.ports?.spans?.length<=14&&(obj.fields.nvertices??obj.fields.graph?.fields.nvertices)>20;
-  const rows=toggle&&!graphView;
-  const view=toggle?`<button class="outlined switchView" id="viewMode">${rows?'Graph':'Tour rows'}</button>`:'';
-  el.innerHTML=`<div class="topline"><div><h2>${esc(title(n.relation))}</h2><div class="facts">${facts(obj,n.params)}${width}</div></div>${view}${action}</div>
-    <div class="canvas">${rows?tourRows(opts.ports,w):renderModel(obj,w,opts)}</div>
-    <div class="witness">${rows?'Tour rows · arrows point right for 1 and left for 0':caption(obj,w,opts)}${choose}${permute?`<button id="permute" title="Cycle through the six color permutations" class="selected" style="margin-left:auto">${icon('swap')} Palette ${permutation+1}/6</button>`:''}</div>`;
+  const choices=viewChoices(obj,w,opts);
+  opts.view=choices.find(([id])=>id===panelViews[el.id])?.[0]??choices[0]?.[0];
+  const rows=opts.view==='rows',square=opts.view==='square';
+  const wire=square?(Number(panelViews.wire)||0)%opts.ports.copies:0;
+  const wireButton=square?`<button class="selected" data-wire="${(wire+1)%opts.ports.copies}">Square ${wire+1} of ${opts.ports.copies} ${icon('next')}</button>`:'';
+  const view=choices.length>1?`<div class="viewChoices" role="group" aria-label="${esc(title(n.relation))} display">${choices.map(([key,label])=>
+    `<button data-display="${key}" aria-pressed="${opts.view===key}">${label}</button>`).join('')}</div>`:'';
+  el.innerHTML=`<div class="topline"><div><h2>${esc(title(n.relation))}</h2><div class="facts">${facts(obj,n.params)}${width}</div></div>${action}</div>${view}
+    <div class="canvas">${rows?tourRows(opts.ports,w):square?squareView(obj.fields.graph.fields,w,opts.ports,wire):renderModel(obj,w,opts)}</div>
+    <div class="witness">${rows?'Tour rows · arrows point right for 1 and left for 0':caption(obj,w,opts)}${wireButton}${choose}${permute?`<button id="permute" title="Cycle through the six color permutations" class="selected" style="margin-left:auto">${icon('swap')} Palette ${permutation+1}/6</button>`:''}</div>`;
   el.querySelectorAll('.plot:not(.tour)').forEach(activateGraph);
 }
 function activateGraph(svg){
+  const {width,height}=svg.viewBox.baseVal;
   let x=0,y=0,z=1,drag=null;
-  const apply=()=>svg.setAttribute('viewBox',`${x} ${y} ${540/z} ${330/z}`);
+  const apply=()=>svg.setAttribute('viewBox',`${x} ${y} ${width/z} ${height/z}`);
   svg.parentElement.querySelectorAll('[data-zoom]').forEach(btn=>btn.onclick=()=>{
     const old=z, op=btn.dataset.zoom;
     z=op==='fit'?1:Math.max(.5,Math.min(12,z*(op==='in'?1.4:1/1.4)));
-    x=op==='fit'?0:x+270/old-270/z;y=op==='fit'?0:y+165/old-165/z;apply();
+    x=op==='fit'?0:x+width/2*(1/old-1/z);y=op==='fit'?0:y+height/2*(1/old-1/z);apply();
   });
   svg.onpointerdown=e=>{drag=[e.clientX,e.clientY,x,y];svg.setPointerCapture(e.pointerId)};
   svg.onpointermove=e=>{
@@ -250,6 +267,19 @@ function showLaw(a,b){
   if(exact)p+=' The same construction preserves the decision and gives a divisor of 1.';
   else if(factor===null&&a.count==='0')p+=' Only the decision is guaranteed.';
   else if(factor!==null)p+=' Decision is preserved.';
+  if(current.terminal==='square'&&trace.ports[trace.path.length-2]?.kind==='square'){
+    const {copies,base,positive}=trace.ports[trace.path.length-2];
+    h='One private square per extra unit';
+    p='Each clone has one scoring edge. Getting its polarity wrong loses at least two of the four square edges, so a wrong clone can never tie. ';
+    p+=base+' original vertices + 3 × '+copies+' = '+b.params.n_v+' vertices. '+positive+' direct edges + 5 × '+copies+' = '+b.params.m_e+' edges.';
+  }
+  if(current.id.startsWith('AT-assert-')){
+    const helpers=b.params.n-a.object.fields.ninputs;
+    h = helpers?'Only internal wires need definitions':'The output is already required to be true';
+    p='The compiler pushes the requirement through AND and NOT. An asserted OR becomes one clause and an asserted XOR becomes two. ';
+    p+=helpers?plural(helpers,'helper bit')+' determined uniquely by the inputs.':'All primary inputs are retained. No helper bits are needed.';
+  }
+  if(current.id.startsWith('B07-'))p+=' B07 gives the output its own wire and then asserts it. Compare “Assert the output” to remove that overhead.';
   if(current.id==='R02P'&&a.instance===b.instance)
     p+=' Both SAT splitting methods leave these short clauses unchanged.';
   if(b.extensions?.length){
@@ -441,7 +471,7 @@ function attach(){
   $('source').onchange=$('target').onchange=()=>selectPair();
   $('contract').onchange=()=>selectMode(null,null,comparisonInput());
   $('variant').onchange=()=>selectRoute(null,comparisonInput());
-  $('example').onchange=()=>{witness=permutation=extension=0;graphView=false;draw()};
+  $('example').onchange=()=>{witness=permutation=extension=0;panelViews={};draw()};
   $('swap').onclick=()=>{
     const v=$('source').value;$('source').value=$('target').value;$('target').value=v;selectPair();
   };
@@ -462,7 +492,17 @@ function attach(){
     const d=btn.dataset;
     if(d.export!=null)openExport(Number(d.export),btn.closest('article'));
     if(d.step!=null){stepIndex=Number(d.step);draw()}
-    if(btn.id==='viewMode'){graphView=!graphView;draw();$('viewMode').focus({preventScroll:true})}
+    if(d.wire!=null){
+      panelViews.wire=Number(d.wire);
+      draw();
+      document.querySelector('[data-wire]')?.focus({preventScroll:true});
+    }
+    if(d.display){
+      const panel=btn.closest('article');
+      panelViews[panel.id]=d.display;
+      draw();
+      panel.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+    }
     if(btn.id==='permute'){permutation=(permutation+1)%6;draw();$('permute').focus({preventScroll:true})}
     if(btn.id==='extension'){
       const group=getNode(trace.path.at(-1)).extensions[witness];

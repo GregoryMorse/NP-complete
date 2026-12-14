@@ -12,21 +12,25 @@
     check($('example').selectedOptions[0].value==='binary','H06 default');
     pick('example','equivalent');
     document.querySelector('[data-pick="1"]').click();
-    $('viewMode').click();
+    $('right').querySelector('[data-display=levels]').click();
+    check($('right').querySelectorAll('g[data-node]').length===getNode(trace.path.at(-1)).params.n_v,'layered H06 graph');
+    $('right').querySelector('[data-display=graph]').click();
     const beforeSwitch=location.hash;
     check($('right').querySelectorAll('g[data-node]').length===getNode(trace.path.at(-1)).params.n_v,'full H06 graph');
     pick('variant','CREF-sat-dhc-uhc');
     check($('example').value==='equivalent'&&witness===1,'carry input across constructions');
     pick('example','fixture');
     pick('variant','H06-sat');
-    check(location.hash===beforeSwitch&&graphView&&witness===1,'restore direct input, witness and view');
+    check(location.hash===beforeSwitch&&panelViews.right==='graph'&&witness===1,'restore direct input, witness and view');
     pick('contract','decision_only');pick('example','eight');pick('contract','bijective');
     check(location.hash===beforeSwitch,'restore construction after unavailable input');
     $('proofMapBtn').click();
     check($('proofRows').children.length===50,'all raw target relations');
-    pick('proofFilter','open');
-    check($('proofRows').querySelector('[data-route="R02P"]'),'local result has no route scope');
-    $('proofRows').querySelector('[data-route="R02P"]').click();
+    pick('proofFilter','terminal');
+    check($('proofRows').querySelector('[data-route="AT-min-R02P"]'),'separate final-stage comparison');
+    $('proofRows').querySelector('[data-route="AT-min-R02P"]').click();
+    check($('proofSummary').querySelector('a').href.includes('Scopes.lean#L'),'terminal bound');
+    pick('variant','R02P');
     check($('proofSummary').querySelector('a').href.includes('OR4Occurrence.lean#L'),'exact scope anchor');
     pick('contract','decision_only');
     check($('proofSummary').querySelector('a').href.includes('OR4CoreBounds.lean#L'),'decision scope anchor');
@@ -37,8 +41,8 @@
     check($('proofSummary').querySelector('a').href.includes('IdentityCost.lean#L'),'identity source link');
     $('proofMapBtn').click();pick('proofFilter','identity');
     check($('proofRows').children.length===1&&$('proofRows').querySelector('[data-route="R01-3sat"]'),'diagonal filter');
-    pick('proofFilter','open');
-    check(!$('proofRows').querySelector('[data-route="R01-3sat"]'),'identity excluded from open pairs');
+    pick('proofFilter','terminal');
+    check(!$('proofRows').querySelector('[data-route="R01-3sat"]'),'identity excluded from terminal-only pairs');
     $('proofMap').close();
     const sizes=(n,m,count)=>{
       const out=getNode(trace.path.at(-1));
@@ -117,12 +121,36 @@
     document.querySelector('[data-step="0"]').click();
     await saveTrace();
     check(saved.stages.length===multi.steps.length+1&&saved.id===multi.id,'multi-step trace');
+    pick('source','circuit-sat');pick('target','3sat');
+    check(current.id==='AT-assert-3sat'&&$('left').querySelector('[data-gate=or]'),'asserted circuit default');
+    check(getNode(trace.path[1]).params.n===2&&getNode(trace.path[1]).params.m===1,'asserted OR');
+    pick('variant','B07-3sat');check(getNode(trace.path[1]).params.m===4,'definitional gate');
+    pick('variant','AT-assert-3sat');pick('example','mixed');
+    for(const op of ['xor','and','or','not'])check($('left').querySelector('[data-gate='+op+']'),'gate '+op);
+    check(getNode(trace.path[1]).params.n===3&&getNode(trace.path[1]).params.m===3,'mixed formula');
+    $('left').querySelector('[data-display=table]').click();
+    check($('left').querySelector('table'),'wire table');
+    readUrl();check($('left').querySelector('table'),'remember wire table');
+    $('left').querySelector('[data-display=gates]').click();
+    pick('example','imply');check(getNode(trace.path[1]).count==='3','implication');
+    pick('example','nimply');check(getNode(trace.path[1]).count==='1','nonimplication');
+    pick('example','cimply');check(getNode(trace.path[1]).count==='3','converse implication');
+    pick('example','cnimply');check(getNode(trace.path[1]).count==='1','converse nonimplication');
+    pick('source','3sat');pick('target','max-cut');pick('example','binary');
+    check(getNode(trace.path[1]).params.n_v===28&&$('right').querySelector('[data-wire]'),'small cut');
+    for(let i=0;i<8;i++){
+      check($('right').querySelectorAll('g[data-node]').length===5,'one square and one contact');
+      $('right').querySelector('[data-wire]').click();
+    }
+    $('right').querySelector('[data-display=levels]').click();
+    check($('right').querySelectorAll('g[data-node]').length===28,'full cut graph');
     pick('source','weighted-partial-maxsat');pick('target','weighted-partial-maxsat');pick('example','fixture');
     const wcnf=getNode(trace.path[0]);
     const rows=textOptions(wcnf,wcnf.instance).find(f=>f.ext==='wcnf').text.trim().split('\n');
     check(rows[1]==='p wcnf 2 3 7'&&rows[3]==='7 -1 2 0','WCNF hard row');
     pick('source','tsp');pick('target','tsp');pick('example','fixture');
     check($('left').querySelectorAll('g[data-node]').length===3,'TSP triangle');
+    check(db.routes.filter(r=>r.terminal).length===390,'terminal plans');
     const models=new Set(),types=new Set();
     for(let i=0;i<db.nodes.length;i++){
       const n=getNode(i), w=n.witnesses[0], opts={params:n.params,trimmed:!!n.full};
@@ -141,6 +169,7 @@
       $('target').value=strip(route.target);
       selectPair(route);
       check(current.id===route.id,'route '+route.id);
+      if(route.terminal)check($('proofSummary').querySelector('a').href.includes('Scopes.lean#L'),'terminal '+route.id);
       if(route.identity)check($('proofSummary').querySelector('a').href.includes('IdentityCost.lean#L'),'identity '+route.id);
       if(route.compared.length)check($('proofList').querySelector('a[href*=".lean#L"]'),'proof link '+route.id);
       check($('path').querySelectorAll('[data-step]').length===current.steps.length,'steps '+route.id);

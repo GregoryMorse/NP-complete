@@ -148,8 +148,9 @@ function network(graph,model,p,word,options={}){
   const edgeBits=model==='SteinerTree'||p.kind==='directed-feedback-arc-set';
   const subset=!edgeBits&&!color&&!path&&model!=='GraphMapping';
   const tour=path&&word&&word.length&&total===n?word:null;
-  const pos=options.starts?ringPositions(n,model==='Graph'):positions(n,visible,tour,binary);
-  const r=n>120?Math.max(.5,270/n):n<=12?18:n<22?13:n<40?9:n<75?6:4;
+  const level=options.view==='levels'&&((options.ports?.kind==='rows'&&total===n&&portLevels(n,options.ports))||graphLevels(n,visible,directed));
+  const pos=level?level.pos:options.starts&&options.view!=='graph'?ringPositions(n,model==='Graph'):positions(n,visible,tour,binary&&options.view!=='graph');
+  const r=level?level.radius:n>120?Math.max(.5,270/n):n<=12?18:n<22?13:n<40?9:n<75?6:4;
   const label=binary?['F','T','B','x₁','x₂','¬x₂','z','a','b','c']:[];
   const ports=new Map();
   for(const [x,v] of Object.entries(options.ports?.literals||{})){
@@ -166,13 +167,19 @@ function network(graph,model,p,word,options={}){
     }
   }
   const pairs=new Set(visible.map(([a,b])=>a+','+b));
-  let lines='',dots='';
+  let lines=level?level.labels:'',dots='';
   for(const [a,b,i] of visible){
     let [x,y]=pos[a],[u,v]=pos[b];
     const len=Math.max(.01,Math.hypot(u-x,v-y)),dx=(u-x)/len,dy=(v-y)/len;
-    const curve=directed&&pairs.has(b+','+a)?Math.min(18,len*.18):0;
+    const sharedRow=level&&Math.abs(v-y)<r*2&&(level.names.has(a)||level.names.has(b));
+    const curve=sharedRow?(a<b?36:-42):directed&&pairs.has(b+','+a)?Math.min(18,len*.18):0;
     const highlight=walks.has(a+','+b)||(edgeBits&&word?.[i])||(model==='MaxCut'&&word&&word[a]!==word[b]);
     const ink=highlight?'#008671':visible.length>100?'#cfd5e5':'#9ba6c2';
+    if(level&&Math.min(a,b)===0&&Math.max(a,b)===level.seam){
+      lines+=`<path d="M221 288H34V18H${directed?215-r:221}" stroke="${ink}" stroke-width="${highlight?2.5:1.5}" fill="none" stroke-linejoin="round"/>`;
+      if(directed)lines+=`<path d="M${221-r} 18l-9 -4v8Z" fill="${ink}"/>`;
+      continue;
+    }
     const margin=directed?r+6:0;
     const ex=u-dx*margin,ey=v-dy*margin;
     lines+=`<path d="M${x} ${y} Q${(u+x)/2-dy*curve} ${(v+y)/2+dx*curve} ${ex} ${ey}" fill="none" stroke="${ink}" stroke-width="${highlight?3.2:n<24?1.9:1.1}"/>`;
@@ -184,13 +191,14 @@ function network(graph,model,p,word,options={}){
     let fill=word&&color?colors[val%colors.length]:subset&&val?'#008671':'#fff';
     if(model==='MaxCut'&&word)fill=colors[Number(val)];
     if(tour?.includes(i)||options.image?.includes(i))fill='#008671';
+    if(level&&level.names.has(i))fill='#ab600d';
     if(options.starts&&i===tour?.[Number(model==='Graph')])fill='#5047cd';
     const pin=p.fixed?.find(([v])=>v===i);
     const fixed=pin||(p.terminals||[]).includes(i)||[p.start,p.end].includes(i);
     if(!word&&pin)fill=colors[pin[1]%colors.length];
     const printed=label[i]??(palette&&i<3?['F','T','B'][i]:i);
-    const hint=`Vertex ${i}${label[i]?' · '+label[i]:''}${word&&color?' · color '+val:''}${p.lists?' · allowed '+p.lists[i].join(', '):''}${pin?' · fixed '+pin[1]:''}${options.ports?.kind==='rows'&&ports.has(i)?' · '+scaleVariable(ports.get(i)):''}`;
-    const bits=options.starts?.get(i);
+    const hint=`Vertex ${i}${level&&level.names.has(i)?' · '+level.names.get(i):''}${label[i]?' · '+label[i]:''}${word&&color?' · color '+val:''}${p.lists?' · allowed '+p.lists[i].join(', '):''}${pin?' · fixed '+pin[1]:''}${options.ports?.kind==='rows'&&ports.has(i)?' · '+scaleVariable(ports.get(i)):''}`;
+    const bits=options.view==='auto'&&options.starts?.get(i);
     if(bits){
       const offsetX=Math.abs(x-270)<45?0:42*Math.sign(x-270);
       const offsetY=offsetX?0:(y<165?-32:32);
@@ -202,7 +210,7 @@ function network(graph,model,p,word,options={}){
   const limited=total>n||visible.length<edges.length||options.trimmed;
   return (limited?`<div class="warning">Preview · ${n} of ${total} vertices and ${visible.length} edges drawn</div>`:'')+
     `<svg class="plot" role="img" aria-label="${directed?'Directed':'Undirected'} graph with ${n} displayed vertices" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 330" font-family="system-ui,sans-serif">${lines}${dots}</svg>`+
-    (options.pair?'':`<div class="zoom">${mini('minus','Zoom out','data-zoom="out"')}${mini('plus','Zoom in','data-zoom="in"')}${mini('fit','Reset view','data-zoom="fit"')}</div>`);
+    (options.pair?'':zoomTools());
 }
 
 function facts({model,fields:p},params){
@@ -234,6 +242,7 @@ function expression(items){
 }
 function renderModel(instance,word,options){
   const {model,fields:p}=instance;
+  if(model==='CircuitSAT'&&options.view==='gates')return gateDiagram(p,word);
   if(p.graph||model==='Graph')return network(p.graph?.fields||p,model,p,word,options);
   if(p.clauses)return formula(p,model,word);
   if(model==='TSP'&&p.weights.length>=3&&p.weights.length<=7){

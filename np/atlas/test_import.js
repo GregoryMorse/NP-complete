@@ -47,6 +47,12 @@
     check(general.params.n_v===110&&general.params.m_a===225&&general.count==='15','general path fallback');
     const single=await run('p cnf 1 1\n1 0');
     check(single.params.n_v===1&&single.params.m_a===0&&single.count==='1','singleton path');
+    pick('source','circuit-sat');pick('target','3sat');
+    const smallCircuit=await run('{"model":"CircuitSAT","fields":{"ninputs":2,"gates":[["or",[0,1]]],"output":2}}');
+    check(smallCircuit.params.m===1&&smallCircuit.count==='3','imported asserted OR');
+    pick('source','3sat');pick('target','max-cut');
+    const cut=await run('p cnf 2 1\n1 -2 0');
+    check(cut.params.n_v===28&&cut.params.m_e===43&&cut.count==='3','imported private squares');
     let tested=0;
     for(const route of db.routes){
       if(route.steps.length!==1)continue;

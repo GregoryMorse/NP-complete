@@ -35,8 +35,17 @@ def _palette(p, graph):
 
 def wiring(reduction):
     p, q = reduction.source, reduction.target
+    if reduction.source_id == 'circuit-sat' and isinstance(q, CNF):
+        return dict(kind='circuit', inputs=p.ninputs, defined=(reduction.metadata or {}).get('defined'),
+                    helpers=q.nvars-p.ninputs if q.nvars else 0)
+    if reduction.target_id == 'circuit-sat' and isinstance(p, CNF):
+        return dict(kind='circuit', inputs=q.ninputs)
     if not isinstance(p, CNF):
         return None
+    if reduction.id == 'compact_cut':
+        copies = reduction.metadata['copies']
+        return dict(kind='square', copies=copies, base=q.graph.nvertices-3*copies,
+                    positive=len(q.graph.edges)-5*copies)
     if reduction.id in ('R02P', 'R02D'):
         return dict(kind='prefix', shared_variables=p.nvars,
                     helpers=list(range(p.nvars + 1, q.nvars + 1)))

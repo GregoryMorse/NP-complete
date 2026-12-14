@@ -31,10 +31,13 @@ function showProofs(){
   const rest=[...local.keys()].filter(k=>!db.proofs.records[k].localBound);
   const optimum=current.attained?.example===$('example').value?current.attained:null;
   const tiny=current.tiny?.example===$('example').value?current.tiny:null;
-  const status=tiny?'Instance minimum':current.identity?'Identity optimum':optimum?'OR4 scoped optimum':current.compared.length?'Scoped comparison':bounds.length?'Local bound':other.length?'Pair research':'No size proof listed';
+  const final=db.proofs.terminal[current.terminal];
+  const gate=current.id.startsWith('AT-assert-')&&$('example').value==='fixture';
+  const related=available.find(r=>r.target===current.target&&r.terminal);
+  const status=gate?'OR minimum':final?'Final-stage bound':tiny?'Instance minimum':current.identity?'Identity optimum':optimum?'OR4 scoped optimum':current.compared.length?'Scoped comparison':bounds.length?'Local bound':other.length?'Pair research':'No size proof listed';
   const badge=$('proofBadge');
   badge.textContent=status;
-  badge.classList.toggle('supported',!!(tiny||current.identity||optimum||current.compared.length||bounds.length));
+  badge.classList.toggle('supported',!!(final||tiny||current.identity||optimum||current.compared.length||bounds.length));
   const group=(label,ids,lead,open=false)=>ids.length?
     `<details class="proofGroup" ${open?'open':''}><summary>${label} (${ids.length})</summary>
       <p class="note">${lead}</p>${ids.map(id=>componentHTML(id,local.get(id))).join('')}</details>`:'';
@@ -52,6 +55,13 @@ function showProofs(){
     $('proofSummary').innerHTML=`<h3>Identity optimum · scoped</h3>
       <p>The identity preserves every solution and adds nothing. It minimizes each size measure among maps that retain ${scope} in a distinct output position of the same kind. Simplifications that discard positions fall outside this scope.</p>
       <div class="refs">${proofLink(file+'#L'+line,name)}</div>`;
+  }else if(final){
+    const refs=[final.link,...(current.terminal==='square'?db.proofs.square:[]),...(gate?db.proofs.orGate:[])];
+    const gateText=gate?'<p>For this OR, two retained inputs, one clause and two literal occurrences attain the minimum among CNFs retaining these inputs, even with arbitrary existential helpers. The B07 output wire costs one additional bit and three more clauses.</p>':'';
+    $('proofSummary').innerHTML=`<h3>${gate?'Asserted OR · minimum':esc(final.label)}</h3>${gateText}
+      <p>${esc(final.scope)}</p>
+      <p class="note">This bound fixes the earlier steps. Lean verifies the mathematical bound under its stated hypotheses. The Python compiler and its correspondence to those hypotheses are tested separately.</p>
+      <div class="refs">${refs.map(([name,file,line])=>proofLink(file+'#L'+line,name)).join('')}${proofLink('research/atlas/README.md','Comparison classes')}</div>`;
   }else if(tiny){
     const kind=current.target.endsWith('cycle')?'cycles, counting rotations once':'paths';
     $('proofSummary').innerHTML=`<h3>Minimum for this example · exhaustive check</h3>
@@ -62,6 +72,13 @@ function showProofs(){
     const [name,file,line]=db.proofs.records['or4-projection-helpers'].links.find(([n])=>n.endsWith('.'+optimum.theorem));
     $('proofSummary').innerHTML+=`<div class="refs"><b>${n} variables · ${m} clauses · ${l} literal occurrences</b>${proofLink(file+'#L'+line,name)}</div>`;
   }
+  if(related&&!final){
+    const switcher=document.createElement('button');
+    switcher.className='outlined';
+    switcher.textContent='See '+db.proofs.terminal[related.terminal].label.toLowerCase();
+    switcher.onclick=()=>selectPair(related,comparisonInput());
+    $('proofSummary').appendChild(switcher);
+  }
   $('proofList').innerHTML=
     group('Comparisons naming this construction',current.compared,'Check the counting convention and the fixed parts of the construction.',true)+
     group('Local bounds on steps',bounds,'These results concern individual components. Check which contracts and input restrictions apply.',!current.compared.length)+
@@ -71,24 +88,25 @@ function showProofs(){
 
 function initProofMap(options){
   const info=db.proofs;
-  $('manifest').innerHTML=proofLink('optimality_atlas.json','Full audit JSON')+proofLink('OPTIMALITY.md','Research notes');
+  $('manifest').innerHTML=proofLink('optimality_atlas.json','Route audit JSON')+proofLink('research/atlas/comparisons.csv','Final stages CSV')+proofLink('OPTIMALITY.md','Research notes');
   const pairs=new Map();
   for(const route of db.routes){
     if(strip(route.target)!==route.target)continue;
     const id=route.source+'/'+route.target, old=pairs.get(id);
-    if(!old||route.compared.length>old.compared.length)pairs.set(id,route);
+    if(!old||route.terminal||(!old.terminal&&route.compared.length>old.compared.length))pairs.set(id,route);
   }
   const diagonal=[...pairs.values()].filter(r=>r.identity);
   const covered=[...pairs.values()].filter(r=>r.scope.length||r.identity).length;
-  $('proofTotals').textContent=`${covered.toLocaleString('en-US')} of ${pairs.size.toLocaleString('en-US')} pairs have scoped results. This combines ${info.scoped.toLocaleString('en-US')} audited pairs (including ${info.width} witness-width results) and ${diagonal.length} identity optima, counting overlaps once. Global optima recorded for ${info.globalCount} pairs.`;
+  const terminal=[...pairs.values()].filter(r=>r.terminal).length;
+  $('proofTotals').textContent=`${info.scoped.toLocaleString('en-US')} audited pairs and ${diagonal.length} identity optima cover ${covered.toLocaleString('en-US')} distinct pairs. Another ${terminal} have separate final-stage bounds, with the earlier construction fixed. ${info.width} pairs have witness-width results. Global optima recorded for ${info.globalCount} pairs.`;
   const list=()=>{
     const source=$('proofSource').value, filter=$('proofFilter').value;
     const rows=[];
     for(const [target,label] of options){
       const route=pairs.get(source+'/'+target), keys=route.scope;
       const scoped=route.identity||keys.length>0, width=keys.some(id=>id.startsWith('witness-width-'));
-      if((filter==='scoped'&&!scoped)||(filter==='open'&&scoped)||(filter==='identity'&&!route.identity)||(filter==='width'&&!width))continue;
-      rows.push(`<button data-route="${esc(route.id)}"><span>${esc(label)}</span><span class="badge ${scoped?'supported':'neutral'}">${route.identity?'Identity optimum':width?'Width bound':keys.length?'Scoped result':'No route result'}</span>${icon('next')}</button>`);
+      if((filter==='terminal'&&!route.terminal)||(filter==='scoped'&&!keys.length)||(filter==='identity'&&!route.identity)||(filter==='width'&&!width))continue;
+      rows.push(`<button data-route="${esc(route.id)}"><span>${esc(label)}</span><span class="badge ${scoped||route.terminal?'supported':'neutral'}">${route.terminal?'Final-stage bound':route.identity?'Identity optimum':width?'Width bound':keys.length?'Scoped result':'No route result'}</span>${icon('next')}</button>`);
     }
     $('proofRows').innerHTML=rows.join('')||'<p class="note">No targets match this filter for the selected source.</p>';
     $('proofRows').scrollTop=0;

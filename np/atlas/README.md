@@ -6,12 +6,17 @@ Open [`docs/atlas/index.html`](../../docs/atlas/index.html) in a recent browser.
 
 ## Comparisons to try
 
+- **Circuit SAT → 3SAT** opens on a two-input OR with one output clause. Try the mixed circuit to trace all four gate shapes and their signal values. Use **Wire table** to inspect topological node IDs. The implication family uses AND, OR and explicit NOT gates, with each direction shown in the example name. The **Define every gate** option retains the older four-clause OR encoding. The asserted OR has a [Lean minimum](../research/atlas/Scopes.lean) for the retained inputs, even with arbitrary helpers.
+- **3SAT → Max Cut** opens on a private square. Step through its copies, then select **Levels** or **Graph** for the full graph. The dashed contact scores one unit if its endpoints differ. The other four edges force the required polarity.
+
 - **3SAT → 3-Coloring** opens on `(x₁ ∨ ¬x₂)`. Hover over x₂ to find both literal vertices. Step through its three satisfying assignments and the six permutations of the palette. The same 10-vertex, 18-edge graph has 18 labeled solutions and 3 solutions with normalized colors.
 - **SAT → 3SAT** opens on a four-literal clause with 15 satisfying assignments. The exact construction has 15 target assignments. Select **Decision only** to see a smaller encoding with 24. Click **Extension** on a witness with two possible helper values. The construction panel lists all multiplicities.
 - **3SAT → Feedback Vertex Set** has a useful boundary example with one free Boolean variable. The two source assignments yield three deletion witnesses under the decision construction. Try its exact counterpart on the same input.
 - **3SAT → Directed Hamiltonian Cycle** opens on a four-vertex graph. The three possible starts after vertex 0 represent 00, 10 and 11. Change witnesses to see the selected start and arcs. Choose **Compact terminals** or **Pinned gates · H03** to compare uniform exact encodings on the same formula.
 - **3SAT → Directed Hamiltonian Path** offers nine examples, from a single unit clause to all eight signed ternary clauses. The construction menu includes a general terminal encoding and the original split-root route.
 - **SAT → Undirected Hamiltonian Cycle** starts with a 12-vertex graph for the two-literal example. Select **Direct · H06** for the original tour overview. The eight rows show how a 225-vertex tour encodes two inputs and six auxiliaries. Switch to **Graph** for the vertices and edges. Try the two reference constructions on the same input. Each construction remembers its own example and witness when you return.
+
+The graph controls include a stable level layout for small graphs, a row-by-row gadget layout for Hamiltonian ports and the previous tour ordering. More than 44 circuit nodes or fan-in above eight switches to the wire table. Large diagrams use zoom and bounded previews.
 
 Select a source, a target and a counting guarantee. Reverse direction with the swap button. A construction is offered once under its strongest guarantee. Distinct implementations with the same guarantee appear in a construction menu. The step buttons open intermediate instances, the registered size formulas and, where available, local wiring. Some routes use several direct reductions. A scoped optimality result for a component makes no claim about the full route.
 
@@ -55,20 +60,20 @@ Conversion does not require solving the instance. Small inputs use bounded enume
 
 **Proof map** in the header filters the 50 targets for any source by recorded scope, witness-width bounds or missing route evidence. Select a row to open the corresponding pair. The badge beside the example controls jumps to **Optimality & Lean proofs**. This section separates comparisons naming this construction, local step bounds, other results for the same pair and further Lean evidence.
 
-The [audit manifest](../optimality_atlas.json) records 2,065 of 2,500 raw pairs with scoped comparisons, including 56 with witness-width results. The atlas adds the [Lean identity theorem](../research/atlas/IdentityCost.lean) for all 50 diagonal pairs. Five overlap the audit, giving 2,110 distinct pairs with scoped evidence and 390 without. Identity retains every counted position with no additions. Competitors must retain distinct output positions for each original position of each kind. For 3SAT these are variables, clauses and literal occurrences. Simplification that removes positions is outside that class. No global optimum is recorded. A registered construction can serve as a baseline for a better gadget. The counting contract alone says nothing about size optimality.
+The [audit manifest](../optimality_atlas.json) records 2,065 of 2,500 raw pairs with scoped comparisons, including 56 with witness-width results. The atlas adds the [Lean identity theorem](../research/atlas/IdentityCost.lean) for all 50 diagonal pairs. Five overlap the audit, giving 2,110 distinct pairs in these two groups. The other 390 have [final-stage bounds](../research/atlas/README.md) with the earlier steps fixed. Use **Final stage only** in the proof map or consult the [390-pair CSV](../research/atlas/comparisons.csv). The abstract lemmas and Python tests are separate from a complete Lean verification of the executable route. Identity retains every counted position with no additions. Competitors must retain distinct output positions for each original position of each kind. For 3SAT these are variables, clauses and literal occurrences. Simplification that removes positions is outside that class. No global optimum is recorded. A registered construction can serve as a baseline for a better gadget. The counting contract alone says nothing about size optimality.
 
 Try SAT → 3SAT on the four-literal example. The exact and decision constructions attain different triples of lower bounds. The build compares their sizes and truth tables with the four-port projection model before displaying the scoped optimum. Follow the links to [the exact lower bound](../formal/NPFormal/OR4Occurrence.lean#L97) and [the decision lower bound](../formal/NPFormal/OR4CoreBounds.lean#L48).
 
 ## Scope and evidence
 
-The gallery combines the Python registry with [14 additional atlas routes](constructions.py) for the selected 50 relations. The `AT-` IDs are local to the gallery and importer. They do not inherit proofs from the registry. This snapshot has 2,841 choices across 2,500 ordered pairs, including identities. It displays 8,288 built-in examples. The [900-record inventory](../inventory.csv) remains separate. Only sources and targets with implemented conversions appear in the menus. The build always includes a positive and a negative example for every choice. Additional examples are limited by intermediate and output size. The largest TSP example has 5,190 cities. Large previews are labeled, and their full JSON is decompressed on export.
+The gallery combines the Python registry with [395 additional atlas routes](constructions.py) for the selected 50 relations. The `AT-` IDs are local to the gallery and importer. They do not inherit proofs from the registry. This snapshot has 3,222 choices across 2,500 ordered pairs, including identities. It displays 9,522 built-in examples. The [900-record inventory](../inventory.csv) remains separate. Only sources and targets with implemented conversions appear in the menus. The build always includes a positive and a negative example for every choice. Additional examples are limited by intermediate and output size. The largest TSP example has 5,190 cities. Large previews are labeled, and their full JSON is decompressed on export.
 
 - **Exact** means a bijection. This implies decision preservation and counting with divisor 1.
 - **Scaled** means a known uniform multiplicity for the instance. Divide the target count by the displayed factor. Across a chain these factors multiply. The factor may change with the input.
 - **Exact with a normalized target** uses a distinct witness convention. Canonicalizing a palette or fixing a phase changes what counts as a witness. Raw and normalized relations have separate IDs.
 - **Decision only** guarantees existence. Even matching counts for one example cannot establish a uniform multiplicity.
 
-Source counts are exhaustive. The builder checks displayed forward witnesses and their round trips for exact and scaled maps. Their target totals follow from the registered counting contracts. For decision-only maps the builder enumerates target solutions using the CNF oracle or the native graph enumerators and groups them with the decoder. Every decision-only choice has an example with strictly more target solutions. These finite checks supply regression evidence.
+Source counts are exhaustive. The builder checks displayed forward witnesses and their round trips for exact and scaled maps. Their target totals follow from the stated counting contracts. For decision-only maps the builder enumerates target solutions using the CNF oracle or the native graph enumerators and groups them with the decoder. Every decision-only choice has an example with strictly more target solutions. These finite checks supply regression evidence.
 
 ## Export and reuse
 
@@ -112,12 +117,13 @@ Run from the repository root with the project's Python environment. The build se
 
 ```shell
 python -m np.atlas.build
-python -m unittest -v np.tests.test_reduction_atlas np.tests.test_sat_tours
+python -m np.research.atlas.audit
+python -m unittest -v np.tests.test_reduction_atlas np.tests.test_sat_tours np.tests.test_atlas_terminal
 ```
 
 Edit the templates and scripts in `np/atlas`. The file under `docs/atlas` is generated. During UI work `--cache np/tmp/atlas.json` saves a snapshot and `--from-cache np/tmp/atlas.json` reuses it. Rebuild from the registry after changing constructors, fixtures, formulas or the data schema.
 
-[The browser test](test_browser.js) is a standalone async expression for a freshly opened atlas page. It checks every construction choice, exercises all stored models and export menus, and tests navigation, witness switching, division, normalized counting and decision extensions. The test intercepts the download function in memory and restores the starting selection. [The online import test](test_import.js) loads the runtime and compares all 326 direct browser conversions against the gallery.
+[The browser test](test_browser.js) is a standalone async expression for a freshly opened atlas page. It checks every construction choice, exercises all stored models and export menus, and tests navigation, witness switching, division, normalized counting and decision extensions. The test intercepts the download function in memory and restores the starting selection. [The online import test](test_import.js) loads the runtime and compares all 409 direct browser conversions against the gallery.
 
 ## Sharing on GitHub
 

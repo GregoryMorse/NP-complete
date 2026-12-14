@@ -65,9 +65,9 @@
   <div class="mapFilters">
     <label class="picker">Source<select id="proofSource"></select></label>
     <label class="picker">Route evidence<select id="proofFilter">
-      <option value="all">All targets</option><option value="scoped">Scoped result</option>
+      <option value="all">All targets</option><option value="scoped">Audited route comparison</option>
       <option value="identity">Identity optimum</option>
-      <option value="width">Witness-width bound</option><option value="open">No route result</option>
+      <option value="width">Witness-width bound</option><option value="terminal">Final stage only</option>
     </select></label>
   </div>
   <p class="note" id="matched"></p><div id="proofRows"></div>
@@ -92,7 +92,7 @@
   <form method="dialog"><button class="close" aria-label="Close guide" data-icon="close"></button></form>
   <h2>Reading the atlas</h2>
   <p>Pick a source and target. The menu shows the guarantees available for that direction. A single construction appears once under its strongest guarantee. Here 3SAT allows clauses with at most three literals.</p>
-  <p>Changes to the example apply where available. Each construction remembers its own selection when alternatives require a fallback. For SAT cycle gadgets, Tour rows shows the traversal direction of each row and the constraints visited there. Graph switches to the actual emitted edges.</p>
+  <p>Changes to the example apply where available. Each construction remembers its own selection when alternatives require a fallback. For SAT tour gadgets, Tour rows shows the direction of each row and the constraints visited there. Gadget layers and Tour order show the actual graph. For small circuits, Gates shows live wire values and Wire table lists each gate and its inputs.</p>
   <h3>What is preserved?</h3>
   <p><b>Exact</b> gives a bijection between witnesses. <b>Scaled</b> gives a known number of target witnesses for each source witness. Divide the target count by that factor. Both preserve the yes/no answer.</p>
   <p><b>Decision only</b> preserves existence. Counts may differ by an unpredictable amount. <b>Normalized</b> uses a separate relation that fixes a symmetry, such as a color permutation or the first NAE bit.</p>

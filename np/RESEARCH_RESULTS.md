@@ -3158,3 +3158,22 @@ relative to the earlier compact phase-pair version. The
 [audit](results/nae-aliases-lean.json) compares both witness maps
 in Lean and Python. Only the direct signed-to-positive path preserves
 raw counts one for one among these 49 new pairs.
+
+## RR122. Private four-cycles for exact signed unit contacts in Max Cut
+
+The [atlas implementation](research/atlas/terminal.py) replaces a priority
+depending on the whole soft score with a local two-edge loss. For a fixed
+signed polynomial, let U count unit contacts and D count distinct positive
+pairs. Use one direct edge per positive pair. Each of the U − D other units
+uses a clone and two private internal vertices, with four enforcement edges
+and one soft edge. A wrong clone loses at least two edges and can gain only
+one. The correct polarity has a unique maximizing extension.
+
+[Lean](research/atlas/Scopes.lean) checks the local truth table, equality
+condition for a sum, parity-path cost inequality and contact accounting.
+The [scope argument](research/atlas/README.md) requires private paths,
+simple graphs and strict local dominance. The two-literal example goes
+from 182 vertices and 299 edges to 28 and 43, with three canonical cuts
+under both exact constructions. The atlas indexes 49 fixed-prefix clients.
+The full compiler correspondence, shared enforcement networks and prior-art
+comparison remain open. Novelty is unestablished.

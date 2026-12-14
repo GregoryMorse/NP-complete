@@ -135,12 +135,27 @@ def convert(request):
 
     stages.append(stage())
     for i, key in enumerate(request['steps']):
-        entry = ENTRIES[key]
+        base = key.removeprefix('AT-min-')
+        entry = ENTRIES[base]
         if entry['source'] != relation:
             raise ValueError('Mismatched conversion step.')
-        predicted = predict_tour(entry, p) if key in EXTRA else predict_parameters(entry, p)
-        check_size(predicted, key)
-        r = make_step(key, p)
+        if base != key and entry['target']=='max-cut':
+            from np.research.atlas.terminal import cut_dimensions, cut_recipe
+            recipe = cut_recipe(p)
+            if recipe['case']=='general':
+                n, m, _ = cut_dimensions(recipe)
+                check_size(dict(n_v=n, m_e=m), key)
+            r = make_step(key, p)
+        elif entry['function'] == 'asserted_cnf':
+            # Linear in the capped input tape. Inspect the emitted CNF once.
+            r = make_step(key, p)
+            check_size(r.target.parameters, key)
+        else:
+            predicted = predict_tour(entry, p) if key in EXTRA else predict_parameters(entry, p)
+            check_size(predicted, key)
+            r = make_step(key, p)
+        if base != key:
+            check_size(r.target.parameters, key)
         factor = None if r.counting == 'decision_only' else count_factor(r)
         factors.append(None if factor is None else str(factor))
         record_wiring(ports, i, key, wiring(r))

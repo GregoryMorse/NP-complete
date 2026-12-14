@@ -1,0 +1,391 @@
+source,target,class,atlas_id,steps,bound_lemma,examples,worked_input,source_count,target_count
+1-in-3sat,3sat,clauses,AT-min-B01-1-in-3sat-3sat,AT-min-B01-1-in-3sat-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+1-in-3sat,binary-ilp,bounds,AT-min-C10-1-in-3sat-binary-ilp,B01-1-in-3sat-3sat AT-min-L01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+1-in-3sat,circuit-sat,gates,AT-min-C10-1-in-3sat-circuit-sat,B01-1-in-3sat-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+1-in-3sat,max-cut,square,AT-min-C10-1-in-3sat-max-cut,B01-1-in-3sat-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,3,3
+1-in-3sat,pseudo-boolean-sat,bounds,AT-min-C10-1-in-3sat-pseudo-boolean-sat,B01-1-in-3sat-3sat AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+1-in-3sat,qubo-threshold,penalties,AT-min-C10-1-in-3sat-qubo-threshold,B01-1-in-3sat-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+1-in-3sat,sat,clauses,AT-min-B01-1-in-3sat-sat,AT-min-B01-1-in-3sat-sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+1-in-3sat,vertex-clique-partition,palette,AT-min-C10-1-in-3sat-vertex-clique-partition,B01-1-in-3sat-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+3-coloring,3sat,clauses,AT-min-K25-verifier-3-coloring-3sat,AT-min-K25-verifier-3-coloring-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+3-coloring,binary-ilp,bounds,AT-min-C10-3-coloring-binary-ilp,K25-verifier-3-coloring-3sat AT-min-L01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+3-coloring,circuit-sat,gates,AT-min-C10-3-coloring-circuit-sat,K25-verifier-3-coloring-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+3-coloring,graph-coloring,colors,AT-min-K25-color-inclusion-raw,AT-min-K25-color-inclusion-raw,NPFormal.AtlasScopes.support_minimum,3,fixture,6,6
+3-coloring,max-cut,square,AT-min-C10-3-coloring-max-cut,K25-verifier-3-coloring-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,6,6
+3-coloring,pseudo-boolean-sat,bounds,AT-min-C10-3-coloring-pseudo-boolean-sat,K25-verifier-3-coloring-3sat AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+3-coloring,qubo-threshold,penalties,AT-min-C10-3-coloring-qubo-threshold,K25-verifier-3-coloring-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+3-coloring,sat,clauses,AT-min-K25-verifier-3-coloring-sat,AT-min-K25-verifier-3-coloring-sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+3-coloring,vertex-clique-partition,palette,AT-min-C10-3-coloring-vertex-clique-partition,K25-verifier-3-coloring-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+3-dimensional-matching,circuit-sat,gates,AT-min-C10-3-dimensional-matching-circuit-sat,SM09-3-dimensional-matching L02-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+3-dimensional-matching,hitting-set,sets,AT-min-C10-3-dimensional-matching-hitting-set,SM07-3-dimensional-matching SM01 V01-independent-set-vertex-cover AT-min-SC03-hitting-set,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+3-dimensional-matching,max-cut,square,AT-min-C10-3-dimensional-matching-max-cut,SM09-3-dimensional-matching L02-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,6,6
+3-dimensional-matching,pseudo-boolean-sat,bounds,AT-min-C10-3-dimensional-matching-pseudo-boolean-sat,SM09-3-dimensional-matching AT-min-C03,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+3-dimensional-matching,qubo-threshold,penalties,AT-min-C10-3-dimensional-matching-qubo-threshold,SM09-3-dimensional-matching L02-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+3-dimensional-matching,set-cover,sets,AT-min-C10-3-dimensional-matching-set-cover,SM07-3-dimensional-matching SM01 V01-independent-set-vertex-cover AT-min-SC03-set-cover,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+3-dimensional-matching,set-packing,sets,AT-min-SM07-3-dimensional-matching,AT-min-SM07-3-dimensional-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+3-dimensional-matching,vertex-clique-partition,palette,AT-min-C10-3-dimensional-matching-vertex-clique-partition,SM09-3-dimensional-matching L02-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+3sat,max-cut,square,AT-min-K25-cut-3sat,AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,9,fixture,1,1
+3sat,qubo-threshold,penalties,AT-min-C04-3sat,AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,9,fixture,1,1
+3sat,vertex-clique-partition,palette,AT-min-CP01-3sat-matching,AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,9,fixture,1,1
+binary-csp,3sat,clauses,AT-min-C09-binary-csp-3sat,AT-min-C09-binary-csp-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+binary-csp,binary-ilp,bounds,AT-min-C10-binary-csp-binary-ilp,C09-binary-csp-3sat AT-min-L01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+binary-csp,circuit-sat,gates,AT-min-C10-binary-csp-circuit-sat,C09-binary-csp-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+binary-csp,max-cut,square,AT-min-C10-binary-csp-max-cut,C09-binary-csp-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,2,2
+binary-csp,pseudo-boolean-sat,bounds,AT-min-C10-binary-csp-pseudo-boolean-sat,C09-binary-csp-3sat AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+binary-csp,qubo-threshold,penalties,AT-min-C10-binary-csp-qubo-threshold,C09-binary-csp-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+binary-csp,sat,clauses,AT-min-C09-binary-csp-sat,AT-min-C09-binary-csp-sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+binary-csp,vertex-clique-partition,palette,AT-min-C10-binary-csp-vertex-clique-partition,C09-binary-csp-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+binary-ilp,3sat,clauses,AT-min-L02-3sat,AT-min-L02-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+binary-ilp,circuit-sat,gates,AT-min-C10-binary-ilp-circuit-sat,L02-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+binary-ilp,max-cut,square,AT-min-C10-binary-ilp-max-cut,L02-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,3,3
+binary-ilp,qubo-threshold,penalties,AT-min-C10-binary-ilp-qubo-threshold,L02-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+binary-ilp,sat,clauses,AT-min-L02-sat,AT-min-L02-sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+binary-ilp,vertex-clique-partition,palette,AT-min-C10-binary-ilp-vertex-clique-partition,L02-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+circuit-sat,3sat,clauses,AT-assert-3sat,AT-assert-3sat,NPFormal.AtlasScopes.basis_minimum,12,fixture,3,3
+circuit-sat,binary-ilp,bounds,AT-min-C10-circuit-sat-binary-ilp,AT-assert-3sat AT-min-L01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+circuit-sat,max-cut,square,AT-min-C10-circuit-sat-max-cut,AT-assert-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,3,3
+circuit-sat,pseudo-boolean-sat,bounds,AT-min-C10-circuit-sat-pseudo-boolean-sat,AT-assert-3sat AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+circuit-sat,qubo-threshold,penalties,AT-min-C10-circuit-sat-qubo-threshold,AT-assert-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+circuit-sat,sat,clauses,AT-assert-sat,AT-assert-sat,NPFormal.AtlasScopes.basis_minimum,12,fixture,3,3
+circuit-sat,vertex-clique-partition,palette,AT-min-C10-circuit-sat-vertex-clique-partition,AT-assert-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+clique,circuit-sat,gates,AT-min-C10-clique-circuit-sat,V02-clique-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+clique,max-cut,square,AT-min-C10-clique-max-cut,V02-clique-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,3,3
+clique,qubo-threshold,penalties,AT-min-C10-clique-qubo-threshold,V02-clique-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+clique,vertex-clique-partition,palette,AT-min-C10-clique-vertex-clique-partition,V02-clique-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,compact,3,3
+directed-feedback-arc-set,3sat,clauses,AT-min-GD03-directed-feedback-arc-set-3sat-cycles-auto,AT-min-GD03-directed-feedback-arc-set-3sat-cycles-auto,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+directed-feedback-arc-set,binary-ilp,bounds,AT-min-C10-directed-feedback-arc-set-binary-ilp,GD03-directed-feedback-arc-set-3sat-cycles-auto AT-min-L01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+directed-feedback-arc-set,circuit-sat,gates,AT-min-C10-directed-feedback-arc-set-circuit-sat,GD03-directed-feedback-arc-set-3sat-cycles-auto AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+directed-feedback-arc-set,max-cut,square,AT-min-C10-directed-feedback-arc-set-max-cut,GD03-directed-feedback-arc-set-3sat-cycles-auto AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,3,3
+directed-feedback-arc-set,pseudo-boolean-sat,bounds,AT-min-C10-directed-feedback-arc-set-pseudo-boolean-sat,GD03-directed-feedback-arc-set-3sat-cycles-auto AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+directed-feedback-arc-set,qubo-threshold,penalties,AT-min-C10-directed-feedback-arc-set-qubo-threshold,GD03-directed-feedback-arc-set-3sat-cycles-auto AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+directed-feedback-arc-set,sat,clauses,AT-min-GD03-directed-feedback-arc-set-sat-cycles-auto,AT-min-GD03-directed-feedback-arc-set-sat-cycles-auto,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+directed-feedback-arc-set,vertex-clique-partition,palette,AT-min-C10-directed-feedback-arc-set-vertex-clique-partition,GD03-directed-feedback-arc-set-3sat-cycles-auto AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+directed-feedback-vertex-set,3sat,clauses,AT-min-GD03-directed-feedback-vertex-set-3sat-cycles-auto,AT-min-GD03-directed-feedback-vertex-set-3sat-cycles-auto,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+directed-feedback-vertex-set,binary-ilp,bounds,AT-min-C10-directed-feedback-vertex-set-binary-ilp,GD03-directed-feedback-vertex-set-3sat-cycles-auto AT-min-L01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+directed-feedback-vertex-set,circuit-sat,gates,AT-min-C10-directed-feedback-vertex-set-circuit-sat,GD03-directed-feedback-vertex-set-3sat-cycles-auto AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+directed-feedback-vertex-set,max-cut,square,AT-min-C10-directed-feedback-vertex-set-max-cut,GD03-directed-feedback-vertex-set-3sat-cycles-auto AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,3,3
+directed-feedback-vertex-set,pseudo-boolean-sat,bounds,AT-min-C10-directed-feedback-vertex-set-pseudo-boolean-sat,GD03-directed-feedback-vertex-set-3sat-cycles-auto AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+directed-feedback-vertex-set,qubo-threshold,penalties,AT-min-C10-directed-feedback-vertex-set-qubo-threshold,GD03-directed-feedback-vertex-set-3sat-cycles-auto AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+directed-feedback-vertex-set,sat,clauses,AT-min-GD03-directed-feedback-vertex-set-sat-cycles-auto,AT-min-GD03-directed-feedback-vertex-set-sat-cycles-auto,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+directed-feedback-vertex-set,vertex-clique-partition,palette,AT-min-C10-directed-feedback-vertex-set-vertex-clique-partition,GD03-directed-feedback-vertex-set-3sat-cycles-auto AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+directed-hamiltonian-cycle,3sat,clauses,AT-min-H01-dhc-3sat,AT-min-H01-dhc-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+directed-hamiltonian-cycle,binary-ilp,bounds,AT-min-C10-directed-hamiltonian-cycle-binary-ilp,H01-dhc-3sat AT-min-L01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+directed-hamiltonian-cycle,circuit-sat,gates,AT-min-C10-directed-hamiltonian-cycle-circuit-sat,H01-dhc-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+directed-hamiltonian-cycle,directed-hamiltonian-path,covers,AT-min-K25-dhc-dhp,AT-min-K25-dhc-dhp,NPFormal.AtlasScopes.support_minimum,3,fixture,1,1
+directed-hamiltonian-cycle,longest-cycle,covers,AT-min-C10-directed-hamiltonian-cycle-longest-cycle,H02 AT-min-LW01-longest-cycle,NPFormal.AtlasScopes.support_minimum,3,fixture,1,1
+directed-hamiltonian-cycle,longest-path,covers,AT-min-C10-directed-hamiltonian-cycle-longest-path,K25-dhc-uhp AT-min-LW01-longest-path,NPFormal.AtlasScopes.support_minimum,3,fixture,1,1
+directed-hamiltonian-cycle,max-cut,square,AT-min-C10-directed-hamiltonian-cycle-max-cut,H01-dhc-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,1,1
+directed-hamiltonian-cycle,pseudo-boolean-sat,bounds,AT-min-C10-directed-hamiltonian-cycle-pseudo-boolean-sat,H01-dhc-3sat AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+directed-hamiltonian-cycle,qubo-threshold,penalties,AT-min-C10-directed-hamiltonian-cycle-qubo-threshold,H01-dhc-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+directed-hamiltonian-cycle,sat,clauses,AT-min-H01-dhc-sat,AT-min-H01-dhc-sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+directed-hamiltonian-cycle,st-directed-hamiltonian-path,covers,AT-min-K25-dhc-st,AT-min-K25-dhc-st,NPFormal.AtlasScopes.support_minimum,3,fixture,1,1
+directed-hamiltonian-cycle,tsp,costs,C03-dhc-tsp,H02 H05Z,NPFormal.AtlasScopes.payload_minimum,3,fixture,1,1
+directed-hamiltonian-cycle,undirected-hamiltonian-cycle,covers,AT-min-H02,AT-min-H02,NPFormal.AtlasScopes.support_minimum,3,fixture,1,1
+directed-hamiltonian-cycle,undirected-hamiltonian-path,covers,AT-min-K25-dhc-uhp,AT-min-K25-dhc-uhp,NPFormal.AtlasScopes.support_minimum,3,fixture,1,1
+directed-hamiltonian-cycle,vertex-clique-partition,palette,AT-min-C10-directed-hamiltonian-cycle-vertex-clique-partition,H01-dhc-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+directed-hamiltonian-path,3sat,clauses,AT-min-K25-verifier-directed-hamiltonian-path-3sat,AT-min-K25-verifier-directed-hamiltonian-path-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+directed-hamiltonian-path,binary-ilp,bounds,AT-min-C10-directed-hamiltonian-path-binary-ilp,K25-verifier-directed-hamiltonian-path-3sat AT-min-L01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+directed-hamiltonian-path,circuit-sat,gates,AT-min-C10-directed-hamiltonian-path-circuit-sat,K25-verifier-directed-hamiltonian-path-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+directed-hamiltonian-path,directed-hamiltonian-cycle,covers,AT-min-RB01-dhp,AT-min-RB01-dhp,NPFormal.AtlasScopes.support_minimum,3,fixture,2,2
+directed-hamiltonian-path,longest-path,covers,AT-min-C10-directed-hamiltonian-path-longest-path,RB01-dhp K25-dhc-uhp AT-min-LW01-longest-path,NPFormal.AtlasScopes.support_minimum,3,fixture,2,2
+directed-hamiltonian-path,max-cut,square,AT-min-C10-directed-hamiltonian-path-max-cut,K25-verifier-directed-hamiltonian-path-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,2,2
+directed-hamiltonian-path,pseudo-boolean-sat,bounds,AT-min-C10-directed-hamiltonian-path-pseudo-boolean-sat,K25-verifier-directed-hamiltonian-path-3sat AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+directed-hamiltonian-path,qubo-threshold,penalties,AT-min-C10-directed-hamiltonian-path-qubo-threshold,K25-verifier-directed-hamiltonian-path-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+directed-hamiltonian-path,sat,clauses,AT-min-K25-verifier-directed-hamiltonian-path-sat,AT-min-K25-verifier-directed-hamiltonian-path-sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+directed-hamiltonian-path,st-directed-hamiltonian-path,covers,AT-min-C10-directed-hamiltonian-path-st-directed-hamiltonian-path,RB01-dhp AT-min-K25-dhc-st,NPFormal.AtlasScopes.support_minimum,3,fixture,2,2
+directed-hamiltonian-path,undirected-hamiltonian-path,covers,AT-min-C10-directed-hamiltonian-path-undirected-hamiltonian-path,RB01-dhp AT-min-K25-dhc-uhp,NPFormal.AtlasScopes.support_minimum,3,fixture,2,2
+directed-hamiltonian-path,vertex-clique-partition,palette,AT-min-C10-directed-hamiltonian-path-vertex-clique-partition,K25-verifier-directed-hamiltonian-path-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+dominating-set,3sat,clauses,AT-min-C10-dominating-set-3sat,K25-dom-cover SC02-set-cover AT-min-L02-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+dominating-set,binary-ilp,bounds,AT-min-C10-dominating-set-binary-ilp,K25-dom-cover AT-min-SC02-set-cover,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+dominating-set,circuit-sat,gates,AT-min-C10-dominating-set-circuit-sat,K25-dom-cover SC02-set-cover L02-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+dominating-set,hitting-set,sets,AT-min-C10-dominating-set-hitting-set,K25-dom-cover AT-min-SC01-set-cover,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+dominating-set,max-cut,square,AT-min-C10-dominating-set-max-cut,K25-dom-cover SC02-set-cover L02-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,2,2
+dominating-set,pseudo-boolean-sat,bounds,AT-min-C10-dominating-set-pseudo-boolean-sat,K25-dom-cover SC02-set-cover AT-min-C03,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+dominating-set,qubo-threshold,penalties,AT-min-C10-dominating-set-qubo-threshold,K25-dom-cover SC02-set-cover L02-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+dominating-set,sat,clauses,AT-min-C10-dominating-set-sat,K25-dom-cover SC02-set-cover AT-min-L02-sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+dominating-set,set-cover,sets,AT-min-K25-dom-cover,AT-min-K25-dom-cover,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+dominating-set,vertex-clique-partition,palette,AT-min-C10-dominating-set-vertex-clique-partition,K25-dom-cover SC02-set-cover L02-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+exact-cover,circuit-sat,gates,AT-min-C10-exact-cover-circuit-sat,X02-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+exact-cover,max-cut,square,AT-min-C10-exact-cover-max-cut,X02-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,4,4
+exact-cover,pseudo-boolean-sat,bounds,AT-min-C10-exact-cover-pseudo-boolean-sat,X02-3sat AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+exact-cover,qubo-threshold,penalties,AT-min-C10-exact-cover-qubo-threshold,X02-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+exact-cover,vertex-clique-partition,palette,AT-min-C10-exact-cover-vertex-clique-partition,X02-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+feedback-vertex-set,3sat,clauses,AT-min-GD03-feedback-vertex-set-3sat-cycles-auto,AT-min-GD03-feedback-vertex-set-3sat-cycles-auto,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+feedback-vertex-set,binary-ilp,bounds,AT-min-C10-feedback-vertex-set-binary-ilp,GD03-feedback-vertex-set-3sat-cycles-auto AT-min-L01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+feedback-vertex-set,circuit-sat,gates,AT-min-C10-feedback-vertex-set-circuit-sat,GD03-feedback-vertex-set-3sat-cycles-auto AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+feedback-vertex-set,max-cut,square,AT-min-C10-feedback-vertex-set-max-cut,GD03-feedback-vertex-set-3sat-cycles-auto AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,3,3
+feedback-vertex-set,pseudo-boolean-sat,bounds,AT-min-C10-feedback-vertex-set-pseudo-boolean-sat,GD03-feedback-vertex-set-3sat-cycles-auto AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+feedback-vertex-set,qubo-threshold,penalties,AT-min-C10-feedback-vertex-set-qubo-threshold,GD03-feedback-vertex-set-3sat-cycles-auto AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+feedback-vertex-set,sat,clauses,AT-min-GD03-feedback-vertex-set-sat-cycles-auto,AT-min-GD03-feedback-vertex-set-sat-cycles-auto,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+feedback-vertex-set,vertex-clique-partition,palette,AT-min-C10-feedback-vertex-set-vertex-clique-partition,GD03-feedback-vertex-set-3sat-cycles-auto AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+finite-csp,3sat,clauses,AT-min-C09-finite-csp-3sat,AT-min-C09-finite-csp-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+finite-csp,binary-ilp,bounds,AT-min-C10-finite-csp-binary-ilp,C09-finite-csp-3sat AT-min-L01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+finite-csp,circuit-sat,gates,AT-min-C10-finite-csp-circuit-sat,C09-finite-csp-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+finite-csp,max-cut,square,AT-min-C10-finite-csp-max-cut,C09-finite-csp-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,4,4
+finite-csp,pseudo-boolean-sat,bounds,AT-min-C10-finite-csp-pseudo-boolean-sat,C09-finite-csp-3sat AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+finite-csp,qubo-threshold,penalties,AT-min-C10-finite-csp-qubo-threshold,C09-finite-csp-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+finite-csp,sat,clauses,AT-min-C09-finite-csp-sat,AT-min-C09-finite-csp-sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+finite-csp,vertex-clique-partition,palette,AT-min-C10-finite-csp-vertex-clique-partition,C09-finite-csp-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+graph-coloring,3sat,clauses,AT-min-K25-verifier-graph-coloring-3sat,AT-min-K25-verifier-graph-coloring-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+graph-coloring,binary-ilp,bounds,AT-min-C10-graph-coloring-binary-ilp,K25-verifier-graph-coloring-3sat AT-min-L01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+graph-coloring,circuit-sat,gates,AT-min-C10-graph-coloring-circuit-sat,K25-verifier-graph-coloring-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+graph-coloring,max-cut,square,AT-min-C10-graph-coloring-max-cut,K25-verifier-graph-coloring-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,6,6
+graph-coloring,pseudo-boolean-sat,bounds,AT-min-C10-graph-coloring-pseudo-boolean-sat,K25-verifier-graph-coloring-3sat AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+graph-coloring,qubo-threshold,penalties,AT-min-C10-graph-coloring-qubo-threshold,K25-verifier-graph-coloring-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+graph-coloring,sat,clauses,AT-min-K25-verifier-graph-coloring-sat,AT-min-K25-verifier-graph-coloring-sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+graph-coloring,vertex-clique-partition,palette,AT-min-C10-graph-coloring-vertex-clique-partition,K25-verifier-graph-coloring-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+graph-homomorphism,3sat,clauses,AT-min-GM07-graph-homomorphism-3sat-compact-forbidden,AT-min-GM07-graph-homomorphism-3sat-compact-forbidden,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+graph-homomorphism,binary-ilp,bounds,AT-min-C10-graph-homomorphism-binary-ilp,GM07-graph-homomorphism-3sat-binary-forbidden AT-min-L01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+graph-homomorphism,circuit-sat,gates,AT-min-C10-graph-homomorphism-circuit-sat,GM07-graph-homomorphism-3sat-binary-forbidden AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+graph-homomorphism,max-cut,square,AT-min-C10-graph-homomorphism-max-cut,GM07-graph-homomorphism-3sat-binary-forbidden AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,6,6
+graph-homomorphism,pseudo-boolean-sat,bounds,AT-min-C10-graph-homomorphism-pseudo-boolean-sat,GM07-graph-homomorphism-3sat-binary-forbidden AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+graph-homomorphism,qubo-threshold,penalties,AT-min-C10-graph-homomorphism-qubo-threshold,GM07-graph-homomorphism-3sat-binary-forbidden AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+graph-homomorphism,sat,clauses,AT-min-GM07-graph-homomorphism-sat-direct-forbidden,AT-min-GM07-graph-homomorphism-sat-direct-forbidden,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+graph-homomorphism,vertex-clique-partition,palette,AT-min-C10-graph-homomorphism-vertex-clique-partition,GM07-graph-homomorphism-3sat-binary-forbidden AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+hitting-set,3sat,clauses,AT-min-C10-hitting-set-3sat,SC02-hitting-set AT-min-L02-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+hitting-set,circuit-sat,gates,AT-min-C10-hitting-set-circuit-sat,SC02-hitting-set L02-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+hitting-set,max-cut,square,AT-min-C10-hitting-set-max-cut,SC02-hitting-set L02-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,1,1
+hitting-set,qubo-threshold,penalties,AT-min-C10-hitting-set-qubo-threshold,SC02-hitting-set L02-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+hitting-set,sat,clauses,AT-min-C10-hitting-set-sat,SC02-hitting-set AT-min-L02-sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+hitting-set,vertex-clique-partition,palette,AT-min-C10-hitting-set-vertex-clique-partition,SC02-hitting-set L02-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+independent-set,circuit-sat,gates,AT-min-C10-independent-set-circuit-sat,V02-independent-set-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+independent-set,max-cut,square,AT-min-C10-independent-set-max-cut,V02-independent-set-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,2,2
+independent-set,qubo-threshold,penalties,AT-min-C10-independent-set-qubo-threshold,V02-independent-set-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+independent-set,vertex-clique-partition,palette,AT-min-C10-independent-set-vertex-clique-partition,V02-independent-set-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,compact,3,3
+induced-subgraph-isomorphism,3sat,clauses,AT-min-GM07-induced-subgraph-isomorphism-3sat-compact-forbidden,AT-min-GM07-induced-subgraph-isomorphism-3sat-compact-forbidden,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+induced-subgraph-isomorphism,binary-ilp,bounds,AT-min-C10-induced-subgraph-isomorphism-binary-ilp,GM07-induced-subgraph-isomorphism-3sat-binary-forbidden AT-min-L01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+induced-subgraph-isomorphism,circuit-sat,gates,AT-min-C10-induced-subgraph-isomorphism-circuit-sat,GM07-induced-subgraph-isomorphism-3sat-binary-forbidden AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+induced-subgraph-isomorphism,max-cut,square,AT-min-C10-induced-subgraph-isomorphism-max-cut,GM07-induced-subgraph-isomorphism-3sat-binary-forbidden AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,6,6
+induced-subgraph-isomorphism,pseudo-boolean-sat,bounds,AT-min-C10-induced-subgraph-isomorphism-pseudo-boolean-sat,GM07-induced-subgraph-isomorphism-3sat-binary-forbidden AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+induced-subgraph-isomorphism,qubo-threshold,penalties,AT-min-C10-induced-subgraph-isomorphism-qubo-threshold,GM07-induced-subgraph-isomorphism-3sat-binary-forbidden AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+induced-subgraph-isomorphism,sat,clauses,AT-min-GM07-induced-subgraph-isomorphism-sat-direct-forbidden,AT-min-GM07-induced-subgraph-isomorphism-sat-direct-forbidden,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+induced-subgraph-isomorphism,vertex-clique-partition,palette,AT-min-C10-induced-subgraph-isomorphism-vertex-clique-partition,GM07-induced-subgraph-isomorphism-3sat-binary-forbidden AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+knapsack,3sat,clauses,AT-min-C10-knapsack-3sat,K25-ilp-knapsack AT-min-L02-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+knapsack,circuit-sat,gates,AT-min-C10-knapsack-circuit-sat,K25-ilp-knapsack L02-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+knapsack,max-cut,square,AT-min-C10-knapsack-max-cut,K25-ilp-knapsack L02-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,2,2
+knapsack,qubo-threshold,penalties,AT-min-C10-knapsack-qubo-threshold,K25-ilp-knapsack L02-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+knapsack,sat,clauses,AT-min-C10-knapsack-sat,K25-ilp-knapsack AT-min-L02-sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+knapsack,vertex-clique-partition,palette,AT-min-C10-knapsack-vertex-clique-partition,K25-ilp-knapsack L02-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+list-3-coloring,3sat,clauses,AT-min-C10-list-3-coloring-3sat,GM04-list-3-coloring AT-min-C09-binary-csp-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,5,5
+list-3-coloring,binary-ilp,bounds,AT-min-C10-list-3-coloring-binary-ilp,GM04-list-3-coloring C09-binary-csp-3sat AT-min-L01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,5,5
+list-3-coloring,circuit-sat,gates,AT-min-C10-list-3-coloring-circuit-sat,GM04-list-3-coloring C09-binary-csp-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,5,5
+list-3-coloring,max-cut,square,AT-min-C10-list-3-coloring-max-cut,GM04-list-3-coloring C09-binary-csp-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,5,5
+list-3-coloring,precoloring-extension-3,colors,AT-min-GM03,AT-min-GM03,NPFormal.AtlasScopes.support_minimum,3,fixture,5,5
+list-3-coloring,pseudo-boolean-sat,bounds,AT-min-C10-list-3-coloring-pseudo-boolean-sat,GM04-list-3-coloring C09-binary-csp-3sat AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,5,5
+list-3-coloring,qubo-threshold,penalties,AT-min-C10-list-3-coloring-qubo-threshold,GM04-list-3-coloring C09-binary-csp-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,5,5
+list-3-coloring,sat,clauses,AT-min-C10-list-3-coloring-sat,GM04-list-3-coloring AT-min-C09-binary-csp-sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,5,5
+list-3-coloring,vertex-clique-partition,palette,AT-min-C10-list-3-coloring-vertex-clique-partition,GM04-list-3-coloring C09-binary-csp-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,compact,2,2
+longest-cycle,circuit-sat,gates,AT-min-C10-longest-cycle-circuit-sat,LW02-longest-cycle-3sat-compact AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,7,7
+longest-cycle,max-cut,square,AT-min-C10-longest-cycle-max-cut,LW02-longest-cycle-3sat-compact AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,7,7
+longest-cycle,pseudo-boolean-sat,bounds,AT-min-C10-longest-cycle-pseudo-boolean-sat,LW02-longest-cycle-3sat-compact AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,7,7
+longest-cycle,qubo-threshold,penalties,AT-min-C10-longest-cycle-qubo-threshold,LW02-longest-cycle-3sat-compact AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,7,7
+longest-cycle,vertex-clique-partition,palette,AT-min-C10-longest-cycle-vertex-clique-partition,LW02-longest-cycle-3sat-compact AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,compact,1,1
+longest-path,circuit-sat,gates,AT-min-C10-longest-path-circuit-sat,LW02-longest-path-3sat-compact AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+longest-path,max-cut,square,AT-min-C10-longest-path-max-cut,LW02-longest-path-3sat-compact AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,3,3
+longest-path,pseudo-boolean-sat,bounds,AT-min-C10-longest-path-pseudo-boolean-sat,LW02-longest-path-3sat-compact AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+longest-path,qubo-threshold,penalties,AT-min-C10-longest-path-qubo-threshold,LW02-longest-path-3sat-compact AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+longest-path,vertex-clique-partition,palette,AT-min-C10-longest-path-vertex-clique-partition,LW02-longest-path-3sat-compact AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+max-cut,3sat,clauses,AT-min-C10-max-cut-3sat,K25-cut-ilp AT-min-L02-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+max-cut,binary-ilp,bounds,AT-min-K25-cut-ilp,AT-min-K25-cut-ilp,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+max-cut,circuit-sat,gates,AT-min-C10-max-cut-circuit-sat,K25-cut-ilp L02-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+max-cut,pseudo-boolean-sat,bounds,AT-min-C10-max-cut-pseudo-boolean-sat,K25-cut-ilp AT-min-C03,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+max-cut,qubo-threshold,penalties,AT-min-C10-max-cut-qubo-threshold,K25-cut-ilp L02-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+max-cut,sat,clauses,AT-min-C10-max-cut-sat,K25-cut-ilp AT-min-L02-sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+max-cut,vertex-clique-partition,palette,AT-min-C10-max-cut-vertex-clique-partition,K25-cut-ilp L02-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+maxsat,3sat,clauses,AT-min-K25-verifier-maxsat-3sat,AT-min-K25-verifier-maxsat-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+maxsat,binary-ilp,bounds,AT-min-C10-maxsat-binary-ilp,K25-verifier-maxsat-3sat AT-min-L01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+maxsat,circuit-sat,gates,AT-min-C10-maxsat-circuit-sat,K25-verifier-maxsat-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+maxsat,max-cut,square,AT-min-C10-maxsat-max-cut,K25-verifier-maxsat-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,4,4
+maxsat,pseudo-boolean-sat,bounds,AT-min-C10-maxsat-pseudo-boolean-sat,K25-verifier-maxsat-3sat AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+maxsat,qubo-threshold,penalties,AT-min-C10-maxsat-qubo-threshold,K25-verifier-maxsat-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+maxsat,sat,clauses,AT-min-K25-verifier-maxsat-sat,AT-min-K25-verifier-maxsat-sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+maxsat,vertex-clique-partition,palette,AT-min-C10-maxsat-vertex-clique-partition,K25-verifier-maxsat-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,compact,3,3
+nae-3sat,3sat,clauses,AT-min-B01-nae-3sat-3sat,AT-min-B01-nae-3sat-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+nae-3sat,binary-ilp,bounds,AT-min-C10-nae-3sat-binary-ilp,B01-nae-3sat-3sat AT-min-L01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+nae-3sat,circuit-sat,gates,AT-min-C10-nae-3sat-circuit-sat,B01-nae-3sat-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+nae-3sat,max-cut,square,AT-min-C10-nae-3sat-max-cut,B01-nae-3sat-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,6,6
+nae-3sat,pseudo-boolean-sat,bounds,AT-min-C10-nae-3sat-pseudo-boolean-sat,B01-nae-3sat-3sat AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+nae-3sat,qubo-threshold,penalties,AT-min-C10-nae-3sat-qubo-threshold,B01-nae-3sat-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+nae-3sat,sat,clauses,AT-min-B01-nae-3sat-sat,AT-min-B01-nae-3sat-sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+nae-3sat,vertex-clique-partition,palette,AT-min-C10-nae-3sat-vertex-clique-partition,B01-nae-3sat-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+odd-cycle-transversal,3sat,clauses,AT-min-GD03-odd-cycle-transversal-3sat-cycles-auto,AT-min-GD03-odd-cycle-transversal-3sat-cycles-auto,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+odd-cycle-transversal,binary-ilp,bounds,AT-min-C10-odd-cycle-transversal-binary-ilp,GD03-odd-cycle-transversal-3sat-cycles-auto AT-min-L01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+odd-cycle-transversal,circuit-sat,gates,AT-min-C10-odd-cycle-transversal-circuit-sat,GD03-odd-cycle-transversal-3sat-cycles-auto AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+odd-cycle-transversal,max-cut,square,AT-min-C10-odd-cycle-transversal-max-cut,GD03-odd-cycle-transversal-3sat-cycles-auto AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,3,3
+odd-cycle-transversal,pseudo-boolean-sat,bounds,AT-min-C10-odd-cycle-transversal-pseudo-boolean-sat,GD03-odd-cycle-transversal-3sat-cycles-auto AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+odd-cycle-transversal,qubo-threshold,penalties,AT-min-C10-odd-cycle-transversal-qubo-threshold,GD03-odd-cycle-transversal-3sat-cycles-auto AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+odd-cycle-transversal,sat,clauses,AT-min-GD03-odd-cycle-transversal-sat-cycles-auto,AT-min-GD03-odd-cycle-transversal-sat-cycles-auto,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+odd-cycle-transversal,vertex-clique-partition,palette,AT-min-C10-odd-cycle-transversal-vertex-clique-partition,GD03-odd-cycle-transversal-3sat-cycles-auto AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+partition,3sat,clauses,AT-min-C10-partition-3sat,K25-partition-sum K25-ilp-subset-sum AT-min-L02-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+partition,binary-ilp,bounds,AT-min-C10-partition-binary-ilp,K25-partition-sum AT-min-K25-ilp-subset-sum,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+partition,circuit-sat,gates,AT-min-C10-partition-circuit-sat,K25-partition-sum K25-ilp-subset-sum L02-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+partition,knapsack,amounts,AT-min-C10-partition-knapsack,K25-partition-sum AT-min-K25-sum-knapsack,NPFormal.AtlasScopes.payload_minimum,3,fixture,1,1
+partition,max-cut,square,AT-min-C10-partition-max-cut,K25-partition-sum K25-ilp-subset-sum L02-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,1,1
+partition,pseudo-boolean-sat,bounds,AT-min-C10-partition-pseudo-boolean-sat,K25-partition-sum K25-ilp-subset-sum AT-min-C03,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+partition,qubo-threshold,penalties,AT-min-C10-partition-qubo-threshold,K25-partition-sum K25-ilp-subset-sum L02-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+partition,sat,clauses,AT-min-C10-partition-sat,K25-partition-sum K25-ilp-subset-sum AT-min-L02-sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+partition,subset-sum,amounts,AT-min-K25-partition-sum,AT-min-K25-partition-sum,NPFormal.AtlasScopes.payload_minimum,3,fixture,1,1
+partition,vertex-clique-partition,palette,AT-min-C10-partition-vertex-clique-partition,K25-partition-sum K25-ilp-subset-sum L02-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+perfect-3-dimensional-matching,3-dimensional-matching,capacity,SM06,SM06,NPFormal.AtlasScopes.triple_capacity,3,fixture,2,2
+perfect-3-dimensional-matching,3sat,clauses,AT-min-C10-perfect-3-dimensional-matching-3sat,SM05 AT-min-SM04-3sat-auto,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+perfect-3-dimensional-matching,binary-ilp,bounds,AT-min-SM09-perfect-3-dimensional-matching,AT-min-SM09-perfect-3-dimensional-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+perfect-3-dimensional-matching,circuit-sat,gates,AT-min-C10-perfect-3-dimensional-matching-circuit-sat,SM05 SM04-3sat-auto AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+perfect-3-dimensional-matching,clique,conflicts,C10-perfect-3-dimensional-matching-clique,SM07-perfect-3-dimensional-matching SM01 V01-independent-set-clique,NPFormal.AtlasScopes.support_minimum,3,fixture,2,2
+perfect-3-dimensional-matching,exact-cover,sets,AT-min-C10-perfect-3-dimensional-matching-exact-cover,SM05 AT-min-SM03,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+perfect-3-dimensional-matching,hitting-set,sets,AT-min-C10-perfect-3-dimensional-matching-hitting-set,SM07-perfect-3-dimensional-matching SM01 V01-independent-set-vertex-cover AT-min-SC03-hitting-set,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+perfect-3-dimensional-matching,independent-set,conflicts,C10-perfect-3-dimensional-matching-independent-set,SM07-perfect-3-dimensional-matching SM01,NPFormal.AtlasScopes.support_minimum,3,fixture,2,2
+perfect-3-dimensional-matching,max-cut,square,AT-min-C10-perfect-3-dimensional-matching-max-cut,SM05 SM04-3sat-auto AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,2,2
+perfect-3-dimensional-matching,pseudo-boolean-sat,bounds,AT-min-C10-perfect-3-dimensional-matching-pseudo-boolean-sat,SM09-perfect-3-dimensional-matching AT-min-C03,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+perfect-3-dimensional-matching,qubo-threshold,penalties,AT-min-C10-perfect-3-dimensional-matching-qubo-threshold,SM05 SM04-3sat-auto AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+perfect-3-dimensional-matching,sat,clauses,AT-min-C10-perfect-3-dimensional-matching-sat,SM05 AT-min-SM04-sat-auto,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+perfect-3-dimensional-matching,set-packing,sets,AT-min-SM07-perfect-3-dimensional-matching,AT-min-SM07-perfect-3-dimensional-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+perfect-3-dimensional-matching,vertex-clique-partition,palette,AT-min-C10-perfect-3-dimensional-matching-vertex-clique-partition,SM05 SM04-3sat-auto AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+perfect-3-dimensional-matching,vertex-cover,conflicts,C10-perfect-3-dimensional-matching-vertex-cover,SM07-perfect-3-dimensional-matching SM01 V01-independent-set-vertex-cover,NPFormal.AtlasScopes.support_minimum,3,fixture,2,2
+perfect-3-dimensional-matching,x3c,capacity,SM05,SM05,NPFormal.AtlasScopes.triple_capacity,3,fixture,2,2
+positive-1-in-3sat,1-in-3sat,triples,AT-min-B05-positive-1-in-3sat,AT-min-B05-positive-1-in-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+positive-1-in-3sat,3sat,clauses,AT-min-B01-positive-1-in-3sat-3sat,AT-min-B01-positive-1-in-3sat-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+positive-1-in-3sat,binary-ilp,bounds,AT-min-C10-positive-1-in-3sat-binary-ilp,B01-positive-1-in-3sat-3sat AT-min-L01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+positive-1-in-3sat,circuit-sat,gates,AT-min-C10-positive-1-in-3sat-circuit-sat,B01-positive-1-in-3sat-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+positive-1-in-3sat,max-cut,square,AT-min-C10-positive-1-in-3sat-max-cut,B01-positive-1-in-3sat-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,3,3
+positive-1-in-3sat,pseudo-boolean-sat,bounds,AT-min-C10-positive-1-in-3sat-pseudo-boolean-sat,B01-positive-1-in-3sat-3sat AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+positive-1-in-3sat,qubo-threshold,penalties,AT-min-C10-positive-1-in-3sat-qubo-threshold,B01-positive-1-in-3sat-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+positive-1-in-3sat,sat,clauses,AT-min-B01-positive-1-in-3sat-sat,AT-min-B01-positive-1-in-3sat-sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+positive-1-in-3sat,vertex-clique-partition,palette,AT-min-C10-positive-1-in-3sat-vertex-clique-partition,B01-positive-1-in-3sat-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+positive-nae-3sat,3sat,clauses,AT-min-B01-positive-nae-3sat-3sat,AT-min-B01-positive-nae-3sat-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+positive-nae-3sat,binary-ilp,bounds,AT-min-C10-positive-nae-3sat-binary-ilp,B01-positive-nae-3sat-3sat AT-min-L01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+positive-nae-3sat,circuit-sat,gates,AT-min-C10-positive-nae-3sat-circuit-sat,B01-positive-nae-3sat-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+positive-nae-3sat,max-cut,square,AT-min-C10-positive-nae-3sat-max-cut,B01-positive-nae-3sat-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,6,6
+positive-nae-3sat,nae-3sat,triples,AT-min-B05-positive-nae-3sat,AT-min-B05-positive-nae-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+positive-nae-3sat,pseudo-boolean-sat,bounds,AT-min-C10-positive-nae-3sat-pseudo-boolean-sat,B01-positive-nae-3sat-3sat AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+positive-nae-3sat,qubo-threshold,penalties,AT-min-C10-positive-nae-3sat-qubo-threshold,B01-positive-nae-3sat-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+positive-nae-3sat,sat,clauses,AT-min-B01-positive-nae-3sat-sat,AT-min-B01-positive-nae-3sat-sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+positive-nae-3sat,vertex-clique-partition,palette,AT-min-C10-positive-nae-3sat-vertex-clique-partition,B01-positive-nae-3sat-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+precoloring-extension-3,3sat,clauses,AT-min-C10-precoloring-extension-3-3sat,GM04-precoloring-extension-3 AT-min-C09-binary-csp-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+precoloring-extension-3,binary-ilp,bounds,AT-min-C10-precoloring-extension-3-binary-ilp,GM04-precoloring-extension-3 C09-binary-csp-3sat AT-min-L01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+precoloring-extension-3,circuit-sat,gates,AT-min-C10-precoloring-extension-3-circuit-sat,GM04-precoloring-extension-3 C09-binary-csp-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+precoloring-extension-3,list-3-coloring,colors,AT-min-GM02,AT-min-GM02,NPFormal.AtlasScopes.support_minimum,3,fixture,4,4
+precoloring-extension-3,max-cut,square,AT-min-C10-precoloring-extension-3-max-cut,GM04-precoloring-extension-3 C09-binary-csp-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,4,4
+precoloring-extension-3,pseudo-boolean-sat,bounds,AT-min-C10-precoloring-extension-3-pseudo-boolean-sat,GM04-precoloring-extension-3 C09-binary-csp-3sat AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+precoloring-extension-3,qubo-threshold,penalties,AT-min-C10-precoloring-extension-3-qubo-threshold,GM04-precoloring-extension-3 C09-binary-csp-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+precoloring-extension-3,sat,clauses,AT-min-C10-precoloring-extension-3-sat,GM04-precoloring-extension-3 AT-min-C09-binary-csp-sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+precoloring-extension-3,vertex-clique-partition,palette,AT-min-C10-precoloring-extension-3-vertex-clique-partition,GM04-precoloring-extension-3 C09-binary-csp-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,compact,3,3
+pseudo-boolean-sat,3sat,clauses,AT-min-C10-pseudo-boolean-sat-3sat,C02 AT-min-L02-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+pseudo-boolean-sat,circuit-sat,gates,AT-min-C10-pseudo-boolean-sat-circuit-sat,C02 L02-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+pseudo-boolean-sat,max-cut,square,AT-min-C10-pseudo-boolean-sat-max-cut,C02 L02-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,3,3
+pseudo-boolean-sat,qubo-threshold,penalties,AT-min-C10-pseudo-boolean-sat-qubo-threshold,C02 L02-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+pseudo-boolean-sat,sat,clauses,AT-min-C10-pseudo-boolean-sat-sat,C02 AT-min-L02-sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+pseudo-boolean-sat,vertex-clique-partition,palette,AT-min-C10-pseudo-boolean-sat-vertex-clique-partition,C02 L02-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,3,3
+qubo-threshold,3sat,clauses,AT-min-C10-qubo-threshold-3sat,C05 AT-min-L02-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+qubo-threshold,binary-ilp,bounds,AT-min-C05,AT-min-C05,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+qubo-threshold,circuit-sat,gates,AT-min-C10-qubo-threshold-circuit-sat,C05 L02-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+qubo-threshold,max-cut,square,AT-min-C10-qubo-threshold-max-cut,C05 L02-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,4,4
+qubo-threshold,pseudo-boolean-sat,bounds,AT-min-C10-qubo-threshold-pseudo-boolean-sat,C05 AT-min-C03,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+qubo-threshold,sat,clauses,AT-min-C10-qubo-threshold-sat,C05 AT-min-L02-sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+qubo-threshold,vertex-clique-partition,palette,AT-min-C10-qubo-threshold-vertex-clique-partition,C05 L02-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,compact,3,3
+sat,3sat,clauses,AT-min-R02P,AT-min-R02P,NPFormal.AtlasScopes.basis_minimum,10,fixture,1,1
+sat,max-cut,square,AT-min-K25-cut-sat,AT-min-K25-cut-sat,NPFormal.AtlasScopes.private_square_minimum,10,fixture,1,1
+sat,qubo-threshold,penalties,AT-min-C04-sat,AT-min-C04-sat,NPFormal.AtlasScopes.basis_minimum,10,fixture,1,1
+sat,vertex-clique-partition,palette,AT-min-CP01-sat-matching,AT-min-CP01-sat-matching,NPFormal.AtlasScopes.basis_minimum,10,fixture,1,1
+set-cover,3sat,clauses,AT-min-C10-set-cover-3sat,SC02-set-cover AT-min-L02-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,5,5
+set-cover,circuit-sat,gates,AT-min-C10-set-cover-circuit-sat,SC02-set-cover L02-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,5,5
+set-cover,max-cut,square,AT-min-C10-set-cover-max-cut,SC02-set-cover L02-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,5,5
+set-cover,qubo-threshold,penalties,AT-min-C10-set-cover-qubo-threshold,SC02-set-cover L02-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,5,5
+set-cover,sat,clauses,AT-min-C10-set-cover-sat,SC02-set-cover AT-min-L02-sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,5,5
+set-cover,vertex-clique-partition,palette,AT-min-C10-set-cover-vertex-clique-partition,SC02-set-cover L02-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,compact,3,3
+set-packing,circuit-sat,gates,AT-min-C10-set-packing-circuit-sat,SM01 V02-independent-set-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,7,7
+set-packing,max-cut,square,AT-min-C10-set-packing-max-cut,SM01 V02-independent-set-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,7,7
+set-packing,qubo-threshold,penalties,AT-min-C10-set-packing-qubo-threshold,SM01 V02-independent-set-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,7,7
+set-packing,vertex-clique-partition,palette,AT-min-C10-set-packing-vertex-clique-partition,SM01 V02-independent-set-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,compact,3,3
+st-directed-hamiltonian-path,3sat,clauses,AT-min-K25-verifier-st-directed-hamiltonian-path-3sat,AT-min-K25-verifier-st-directed-hamiltonian-path-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+st-directed-hamiltonian-path,binary-ilp,bounds,AT-min-C10-st-directed-hamiltonian-path-binary-ilp,K25-verifier-st-directed-hamiltonian-path-3sat AT-min-L01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+st-directed-hamiltonian-path,circuit-sat,gates,AT-min-C10-st-directed-hamiltonian-path-circuit-sat,K25-verifier-st-directed-hamiltonian-path-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+st-directed-hamiltonian-path,directed-hamiltonian-cycle,covers,AT-min-K25-st-dhc,AT-min-K25-st-dhc,NPFormal.AtlasScopes.support_minimum,3,fixture,1,1
+st-directed-hamiltonian-path,directed-hamiltonian-path,covers,AT-min-C10-st-directed-hamiltonian-path-directed-hamiltonian-path,K25-st-dhc AT-min-K25-dhc-dhp,NPFormal.AtlasScopes.support_minimum,3,fixture,1,1
+st-directed-hamiltonian-path,longest-cycle,covers,AT-min-C10-st-directed-hamiltonian-path-longest-cycle,K25-st-dhc H02 AT-min-LW01-longest-cycle,NPFormal.AtlasScopes.support_minimum,3,fixture,1,1
+st-directed-hamiltonian-path,longest-path,covers,AT-min-C10-st-directed-hamiltonian-path-longest-path,K25-st-dhc K25-dhc-uhp AT-min-LW01-longest-path,NPFormal.AtlasScopes.support_minimum,3,fixture,1,1
+st-directed-hamiltonian-path,max-cut,square,AT-min-C10-st-directed-hamiltonian-path-max-cut,K25-verifier-st-directed-hamiltonian-path-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,1,1
+st-directed-hamiltonian-path,pseudo-boolean-sat,bounds,AT-min-C10-st-directed-hamiltonian-path-pseudo-boolean-sat,K25-verifier-st-directed-hamiltonian-path-3sat AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+st-directed-hamiltonian-path,qubo-threshold,penalties,AT-min-C10-st-directed-hamiltonian-path-qubo-threshold,K25-verifier-st-directed-hamiltonian-path-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+st-directed-hamiltonian-path,sat,clauses,AT-min-K25-verifier-st-directed-hamiltonian-path-sat,AT-min-K25-verifier-st-directed-hamiltonian-path-sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+st-directed-hamiltonian-path,tsp,costs,C10-st-directed-hamiltonian-path-tsp,K25-st-dhc H02 H05Z,NPFormal.AtlasScopes.payload_minimum,3,fixture,1,1
+st-directed-hamiltonian-path,undirected-hamiltonian-cycle,covers,AT-min-C10-st-directed-hamiltonian-path-undirected-hamiltonian-cycle,K25-st-dhc AT-min-H02,NPFormal.AtlasScopes.support_minimum,3,fixture,1,1
+st-directed-hamiltonian-path,undirected-hamiltonian-path,covers,AT-min-C10-st-directed-hamiltonian-path-undirected-hamiltonian-path,K25-st-dhc AT-min-K25-dhc-uhp,NPFormal.AtlasScopes.support_minimum,3,fixture,1,1
+st-directed-hamiltonian-path,vertex-clique-partition,palette,AT-min-C10-st-directed-hamiltonian-path-vertex-clique-partition,K25-verifier-st-directed-hamiltonian-path-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+steiner-tree,3sat,clauses,AT-min-K25-verifier-steiner-tree-3sat,AT-min-K25-verifier-steiner-tree-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+steiner-tree,binary-ilp,bounds,AT-min-C10-steiner-tree-binary-ilp,AT-min-K25-verifier-steiner-tree-3sat AT-min-L01-3sat,NPFormal.AtlasScopes.basis_minimum,3,compact,3,3
+steiner-tree,circuit-sat,gates,AT-min-C10-steiner-tree-circuit-sat,AT-min-K25-verifier-steiner-tree-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,compact,3,3
+steiner-tree,max-cut,square,AT-min-C10-steiner-tree-max-cut,AT-min-K25-verifier-steiner-tree-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,compact,3,3
+steiner-tree,pseudo-boolean-sat,bounds,AT-min-C10-steiner-tree-pseudo-boolean-sat,AT-min-K25-verifier-steiner-tree-3sat AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,compact,3,3
+steiner-tree,qubo-threshold,penalties,AT-min-C10-steiner-tree-qubo-threshold,AT-min-K25-verifier-steiner-tree-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,compact,3,3
+steiner-tree,sat,clauses,AT-min-K25-verifier-steiner-tree-sat,AT-min-K25-verifier-steiner-tree-sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+steiner-tree,vertex-clique-partition,palette,AT-min-C10-steiner-tree-vertex-clique-partition,AT-min-K25-verifier-steiner-tree-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,compact,3,3
+subgraph-isomorphism,3sat,clauses,AT-min-GM07-subgraph-isomorphism-3sat-compact-forbidden,AT-min-GM07-subgraph-isomorphism-3sat-compact-forbidden,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+subgraph-isomorphism,binary-ilp,bounds,AT-min-C10-subgraph-isomorphism-binary-ilp,GM07-subgraph-isomorphism-3sat-binary-forbidden AT-min-L01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+subgraph-isomorphism,circuit-sat,gates,AT-min-C10-subgraph-isomorphism-circuit-sat,GM07-subgraph-isomorphism-3sat-binary-forbidden AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+subgraph-isomorphism,max-cut,square,AT-min-C10-subgraph-isomorphism-max-cut,GM07-subgraph-isomorphism-3sat-binary-forbidden AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,6,6
+subgraph-isomorphism,pseudo-boolean-sat,bounds,AT-min-C10-subgraph-isomorphism-pseudo-boolean-sat,GM07-subgraph-isomorphism-3sat-binary-forbidden AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+subgraph-isomorphism,qubo-threshold,penalties,AT-min-C10-subgraph-isomorphism-qubo-threshold,GM07-subgraph-isomorphism-3sat-binary-forbidden AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+subgraph-isomorphism,sat,clauses,AT-min-GM07-subgraph-isomorphism-sat-direct-forbidden,AT-min-GM07-subgraph-isomorphism-sat-direct-forbidden,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+subgraph-isomorphism,vertex-clique-partition,palette,AT-min-C10-subgraph-isomorphism-vertex-clique-partition,GM07-subgraph-isomorphism-3sat-binary-forbidden AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,6,6
+subset-sum,3sat,clauses,AT-min-C10-subset-sum-3sat,K25-ilp-subset-sum AT-min-L02-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+subset-sum,circuit-sat,gates,AT-min-C10-subset-sum-circuit-sat,K25-ilp-subset-sum L02-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+subset-sum,max-cut,square,AT-min-C10-subset-sum-max-cut,K25-ilp-subset-sum L02-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,4,4
+subset-sum,partition,amounts,AT-min-K25-sum-partition,AT-min-K25-sum-partition,NPFormal.AtlasScopes.payload_minimum,3,fixture,4,4
+subset-sum,qubo-threshold,penalties,AT-min-C10-subset-sum-qubo-threshold,K25-ilp-subset-sum L02-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+subset-sum,sat,clauses,AT-min-C10-subset-sum-sat,K25-ilp-subset-sum AT-min-L02-sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+subset-sum,vertex-clique-partition,palette,AT-min-C10-subset-sum-vertex-clique-partition,K25-ilp-subset-sum L02-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+tsp,circuit-sat,gates,AT-min-C10-tsp-circuit-sat,T01-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+tsp,max-cut,square,AT-min-C10-tsp-max-cut,T01-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,1,1
+tsp,pseudo-boolean-sat,bounds,AT-min-C10-tsp-pseudo-boolean-sat,T01-3sat AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+tsp,qubo-threshold,penalties,AT-min-C10-tsp-qubo-threshold,T01-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+tsp,vertex-clique-partition,palette,AT-min-C10-tsp-vertex-clique-partition,T01-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+undirected-hamiltonian-cycle,circuit-sat,gates,AT-min-C10-undirected-hamiltonian-cycle-circuit-sat,H01-uhc-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+undirected-hamiltonian-cycle,directed-hamiltonian-cycle,covers,AT-min-H07,AT-min-H07,NPFormal.AtlasScopes.support_minimum,3,fixture,1,1
+undirected-hamiltonian-cycle,directed-hamiltonian-path,covers,AT-min-C10-undirected-hamiltonian-cycle-directed-hamiltonian-path,H07 AT-min-K25-dhc-dhp,NPFormal.AtlasScopes.support_minimum,3,fixture,1,1
+undirected-hamiltonian-cycle,longest-cycle,covers,AT-min-LW01-longest-cycle,AT-min-LW01-longest-cycle,NPFormal.AtlasScopes.support_minimum,3,fixture,1,1
+undirected-hamiltonian-cycle,longest-path,covers,AT-min-C10-undirected-hamiltonian-cycle-longest-path,H07 K25-dhc-uhp AT-min-LW01-longest-path,NPFormal.AtlasScopes.support_minimum,3,fixture,1,1
+undirected-hamiltonian-cycle,max-cut,square,AT-min-C10-undirected-hamiltonian-cycle-max-cut,H01-uhc-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,1,1
+undirected-hamiltonian-cycle,pseudo-boolean-sat,bounds,AT-min-C10-undirected-hamiltonian-cycle-pseudo-boolean-sat,H01-uhc-3sat AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+undirected-hamiltonian-cycle,qubo-threshold,penalties,AT-min-C10-undirected-hamiltonian-cycle-qubo-threshold,H01-uhc-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+undirected-hamiltonian-cycle,st-directed-hamiltonian-path,covers,AT-min-C10-undirected-hamiltonian-cycle-st-directed-hamiltonian-path,H07 AT-min-K25-dhc-st,NPFormal.AtlasScopes.support_minimum,3,fixture,1,1
+undirected-hamiltonian-cycle,tsp,costs,H05Z,H05Z,NPFormal.AtlasScopes.payload_minimum,3,fixture,1,1
+undirected-hamiltonian-cycle,undirected-hamiltonian-path,covers,AT-min-C10-undirected-hamiltonian-cycle-undirected-hamiltonian-path,H07 AT-min-K25-dhc-uhp,NPFormal.AtlasScopes.support_minimum,3,fixture,1,1
+undirected-hamiltonian-cycle,vertex-clique-partition,palette,AT-min-C10-undirected-hamiltonian-cycle-vertex-clique-partition,H01-uhc-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+undirected-hamiltonian-path,circuit-sat,gates,AT-min-C10-undirected-hamiltonian-path-circuit-sat,K25-verifier-undirected-hamiltonian-path-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+undirected-hamiltonian-path,longest-cycle,covers,AT-min-C10-undirected-hamiltonian-path-longest-cycle,RB01-uhp AT-min-LW01-longest-cycle,NPFormal.AtlasScopes.support_minimum,3,fixture,1,1
+undirected-hamiltonian-path,longest-path,covers,AT-min-LW01-longest-path,AT-min-LW01-longest-path,NPFormal.AtlasScopes.support_minimum,3,fixture,1,1
+undirected-hamiltonian-path,max-cut,square,AT-min-C10-undirected-hamiltonian-path-max-cut,K25-verifier-undirected-hamiltonian-path-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,1,1
+undirected-hamiltonian-path,pseudo-boolean-sat,bounds,AT-min-C10-undirected-hamiltonian-path-pseudo-boolean-sat,K25-verifier-undirected-hamiltonian-path-3sat AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+undirected-hamiltonian-path,qubo-threshold,penalties,AT-min-C10-undirected-hamiltonian-path-qubo-threshold,K25-verifier-undirected-hamiltonian-path-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+undirected-hamiltonian-path,tsp,costs,C10-undirected-hamiltonian-path-tsp,RB01-uhp H05Z,NPFormal.AtlasScopes.payload_minimum,3,fixture,1,1
+undirected-hamiltonian-path,undirected-hamiltonian-cycle,covers,AT-min-RB01-uhp,AT-min-RB01-uhp,NPFormal.AtlasScopes.support_minimum,3,fixture,1,1
+undirected-hamiltonian-path,vertex-clique-partition,palette,AT-min-C10-undirected-hamiltonian-path-vertex-clique-partition,K25-verifier-undirected-hamiltonian-path-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+vertex-clique-partition,3sat,clauses,AT-min-CP04-3sat-compact,AT-min-CP04-3sat-compact,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+vertex-clique-partition,binary-ilp,bounds,AT-min-C10-vertex-clique-partition-binary-ilp,CP04-3sat-binary AT-min-L01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+vertex-clique-partition,circuit-sat,gates,AT-min-C10-vertex-clique-partition-circuit-sat,CP04-3sat-binary AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+vertex-clique-partition,max-cut,square,AT-min-C10-vertex-clique-partition-max-cut,CP04-3sat-binary AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,4,4
+vertex-clique-partition,pseudo-boolean-sat,bounds,AT-min-C10-vertex-clique-partition-pseudo-boolean-sat,CP04-3sat-binary AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+vertex-clique-partition,qubo-threshold,penalties,AT-min-C10-vertex-clique-partition-qubo-threshold,CP04-3sat-binary AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+vertex-clique-partition,sat,clauses,AT-min-CP04-sat-direct,AT-min-CP04-sat-direct,NPFormal.AtlasScopes.basis_minimum,3,fixture,4,4
+vertex-cover,circuit-sat,gates,AT-min-C10-vertex-cover-circuit-sat,V02-vertex-cover-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+vertex-cover,max-cut,square,AT-min-C10-vertex-cover-max-cut,V02-vertex-cover-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,2,2
+vertex-cover,qubo-threshold,penalties,AT-min-C10-vertex-cover-qubo-threshold,V02-vertex-cover-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+vertex-cover,vertex-clique-partition,palette,AT-min-C10-vertex-cover-vertex-clique-partition,V02-vertex-cover-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,compact,3,3
+weighted-partial-maxsat,3sat,clauses,AT-min-K25-verifier-weighted-partial-maxsat-3sat,AT-min-K25-verifier-weighted-partial-maxsat-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+weighted-partial-maxsat,binary-ilp,bounds,AT-min-C10-weighted-partial-maxsat-binary-ilp,K25-verifier-weighted-partial-maxsat-3sat AT-min-L01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+weighted-partial-maxsat,circuit-sat,gates,AT-min-C10-weighted-partial-maxsat-circuit-sat,K25-verifier-weighted-partial-maxsat-3sat AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+weighted-partial-maxsat,max-cut,square,AT-min-C10-weighted-partial-maxsat-max-cut,K25-verifier-weighted-partial-maxsat-3sat AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,1,1
+weighted-partial-maxsat,pseudo-boolean-sat,bounds,AT-min-C10-weighted-partial-maxsat-pseudo-boolean-sat,K25-verifier-weighted-partial-maxsat-3sat AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+weighted-partial-maxsat,qubo-threshold,penalties,AT-min-C10-weighted-partial-maxsat-qubo-threshold,K25-verifier-weighted-partial-maxsat-3sat AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+weighted-partial-maxsat,sat,clauses,AT-min-K25-verifier-weighted-partial-maxsat-sat,AT-min-K25-verifier-weighted-partial-maxsat-sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+weighted-partial-maxsat,vertex-clique-partition,palette,AT-min-C10-weighted-partial-maxsat-vertex-clique-partition,K25-verifier-weighted-partial-maxsat-3sat AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,1,1
+x3c,3sat,clauses,AT-min-SM04-3sat-auto,AT-min-SM04-3sat-auto,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+x3c,binary-ilp,bounds,AT-min-SM09-x3c,AT-min-SM09-x3c,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+x3c,circuit-sat,gates,AT-min-C10-x3c-circuit-sat,SM04-3sat-auto AT-min-B08-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+x3c,exact-cover,sets,AT-min-SM03,AT-min-SM03,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+x3c,max-cut,square,AT-min-C10-x3c-max-cut,SM04-3sat-auto AT-min-K25-cut-3sat,NPFormal.AtlasScopes.private_square_minimum,3,fixture,2,2
+x3c,pseudo-boolean-sat,bounds,AT-min-C10-x3c-pseudo-boolean-sat,SM04-3sat-auto AT-min-C01-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+x3c,qubo-threshold,penalties,AT-min-C10-x3c-qubo-threshold,SM04-3sat-auto AT-min-C04-3sat,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+x3c,sat,clauses,AT-min-SM04-sat-auto,AT-min-SM04-sat-auto,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+x3c,set-packing,sets,AT-min-SM08,AT-min-SM08,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2
+x3c,vertex-clique-partition,palette,AT-min-C10-x3c-vertex-clique-partition,SM04-3sat-auto AT-min-CP01-3sat-matching,NPFormal.AtlasScopes.basis_minimum,3,fixture,2,2

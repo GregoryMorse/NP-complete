@@ -89,8 +89,9 @@ def projection_example(route, nodes, component):
     return dict(example='wide', cost=cost, theorem=kind+'_size_optimum')
 
 
-def evidence(atlas, routes, nodes):
+def evidence(atlas, routes, nodes, terminal):
     """Keep ordered-pair, named comparison and primitive evidence distinct."""
+    from np.research.atlas.scopes import FAMILIES
     from np.research.hamiltonian_ports.tiny import check_three
     from np.testing.fixtures import decode_instance
 
@@ -121,6 +122,9 @@ def evidence(atlas, routes, nodes):
             plans[plan['source'], plan['target']].append((key, plan['steps']))
 
     # A registry ID in a comparison may denote a baseline, not its minimizer.
+    finals = {r['id']: r for r in terminal['plans']}
+    # Only the asserted two-input OR with its literal ports unchanged
+    # qualifies for the separate projection minimum.
     indexed = []
     for r in routes:
         pair = r['source'], r['target']
@@ -143,11 +147,29 @@ def evidence(atlas, routes, nodes):
             out = decode_instance(json.loads(b['instance']))
             cycle = r['id'].endswith('-dhc')
             tiny = check_three(out if cycle else out.graph, cycle)
-        indexed.append(dict(r, scope=scope, compared=matched, attained=attained, identity=identity, tiny=tiny))
+        if r['id'] in ('AT-assert-sat', 'AT-assert-3sat'):
+            circuit, cnf = (decode_instance(json.loads(nodes[i]['instance']))
+                            for i in r['examples']['fixture']['path'])
+            if ((circuit.ninputs, circuit.gates, circuit.output) != (2, (('or', (0, 1)),), 2)
+                    or cnf.nvars != 2 or cnf.clauses != ((1, 2),)):
+                raise AssertionError('the asserted OR ports changed')
+        plan = finals.get(r['id'])
+        if plan and (r['steps'] != plan['steps'] or r['counting'] != 'bijective' or
+                     pair != (plan['source'], plan['target']) or scope or identity):
+            raise ValueError(f'wrong final-stage attachment for {pair}')
+        indexed.append(dict(r, terminal=plan['family'] if plan else None, scope=scope, compared=matched, attained=attained, identity=identity, tiny=tiny))
     proofs = dict(records=records, steps=steps, scoped=atlas['scoped_route_optimality_cells'],
                   globalCount=atlas['globally_proven_cells'], width=atlas['witness_width_optimality_cells'])
     proofs['identity'] = {}
     for key in ('identity_optimal', 'three_sat_optimal'):
         name = 'NPFormal.AtlasIdentity.' + key
         proofs['identity'][key] = [name, *anchors[name][:2]]
+    def link(key):
+        name = 'NPFormal.AtlasScopes.' + key
+        return [name, *anchors[name][:2]]
+
+    proofs['terminal'] = {key: dict(label=label, scope=scope, link=link(theorem))
+                          for key, (_, label, theorem, scope) in FAMILIES.items()}
+    proofs['square'] = [link('square_fiber'), link('bank_fiber'), link('contact_bank_minimum')]
+    proofs['orGate'] = [link('asserted_or'), link('asserted_or_minimum')]
     return indexed, proofs
