@@ -89,6 +89,12 @@ class ReductionAtlasTests(unittest.TestCase):
                 proof = self.db['proofs']['records'][scope[-1]]
                 goal = 'size_minimum' if r['terminal'] == 'clauses' else 'frontend_minima'
                 self.assertIn('NPFormal.AtlasCNF.' + goal, [e[0] for e in proof['links']])
+            elif r['terminal'] == 'square':
+                scope.append('computed-square-contacts')
+                proof = self.db['proofs']['records'][scope[-1]]
+                for theorem in ('ContactGuards.minimum', 'SquareMinimum.optimum',
+                                'SquareMinimum.feasible', 'SquareCut.counts'):
+                    self.assertIn('NPFormal.' + theorem, [e[0] for e in proof['links']])
             elif r['terminal'] == 'bounds':
                 scope.append('computed-linear-bounds')
                 proof = self.db['proofs']['records'][scope[-1]]

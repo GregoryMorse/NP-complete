@@ -32,7 +32,8 @@
       const ids=[...$('proofSource').options].map(o=>o.value);
       return squares[ids.indexOf(source)*ids.length+ids.indexOf(target)];
     };
-    check(squares.length===2500&&countSquares('computed')===289&&countSquares('identity')===50,'scoped proof matrix');
+    check(squares.length===2500&&countSquares('computed')===289&&countSquares('square')===49&&
+      countSquares('terminal')===52&&countSquares('identity')===50,'scoped proof matrix');
     check(squares.at(-1).getBoundingClientRect().bottom<=$('mapKey').getBoundingClientRect().top&&
       $('mapKey').getBoundingClientRect().bottom<=grid.parentNode.getBoundingClientRect().bottom+1,'unclipped grid and key');
     check(grid.querySelector('[aria-selected]')===square('sat','undirected-hamiltonian-cycle'),'current pair on map');
@@ -54,6 +55,10 @@
     check(document.activeElement===squares[51]&&squares[51].getAttribute('aria-selected')==='true'&&
       squares.filter(c=>c.tabIndex===0).length===1,'keyboard navigation and edge clamping');
     square('sat','3sat').click();
+    pick('proofFilter','square');
+    check(square('sat','max-cut').getAttribute('aria-selected')==='true'&&
+      $('mapPair').textContent.endsWith('Max-Cut'),'preview follows the filter');
+    check($('proofRows').children.length===1&&$('proofRows').querySelector('[data-route="AT-min-K25-cut-sat"]'),'Max Cut minimum filter');
     pick('proofFilter','computed');
     check($('proofRows').querySelector('[data-route="AT-min-R02P"]'),'computed minimum filter');
     pick('proofFilter','rawGap');
@@ -172,9 +177,16 @@
     pick('example','cimply');check(getNode(trace.path[1]).count==='3','converse implication');
     pick('example','cnimply');check(getNode(trace.path[1]).count==='1','converse nonimplication');
     pick('source','3sat');pick('target','max-cut');pick('example','binary');
+    for(const file of ['ContactGuards','SquareMinimum','SquareCut']){
+      check($('proofSummary').querySelector('a[href*="'+file+'.lean#L"]'),'square proof '+file);
+    }
     check(getNode(trace.path[1]).params.n_v===28&&$('right').querySelector('[data-wire]'),'small cut');
     for(let i=0;i<8;i++){
       check($('right').querySelectorAll('g[data-node]').length===5,'one square and one contact');
+      const score=$('right').querySelector('[data-square-score]');
+      const [right,wrong]=score.querySelectorAll('[data-best]');
+      check(right.dataset.ways==='1'&&[[4,3],[5,2]].some(([x,y])=>x===+right.dataset.best&&y===+wrong.dataset.best),
+        'local maximum, unique helper word and strict margin');
       $('right').querySelector('[data-wire]').click();
     }
     $('right').querySelector('[data-display=levels]').click();

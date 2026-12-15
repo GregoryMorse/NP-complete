@@ -122,7 +122,7 @@ inspect the pair. The arrow keys move one square at a time. Home and End
 jump to the ends of the row. The source menu and target list offer the
 same pairs without requiring precise pointer placement.
 
-- **Scoped size** shows one category per pair. Its filter for [clause and linear minima](https://gregorymorse.github.io/NP-complete/atlas/#map=computed) identifies 289 final stages. The other comparisons remain available under **View evidence**.
+- **Scoped size** shows one category per pair. Its filter for [clause and linear minima](https://gregorymorse.github.io/NP-complete/atlas/#map=computed) identifies 289 final stages. [Max Cut minimum](https://gregorymorse.github.io/NP-complete/atlas/#map=square) selects 49 more. In the [square example](https://gregorymorse.github.io/NP-complete/atlas/#route=AT-min-K25-cut-3sat&example=binary&gadget=square), compare the best scores for the required and flipped clone. Both rows optimize over the two helper bits. The other comparisons remain available under **View evidence**.
 - [**Raw exact**](https://gregorymorse.github.io/NP-complete/atlas/#map=raw) uses the original solution counts. A scaled gadget can be available even when the exact reduction is impossible. The preview button identifies its counting convention.
 - [**Gadgets**](https://gregorymorse.github.io/NP-complete/atlas/#map=illustrated) distinguishes 171 pairs illustrated in a single step and 1,891 with a diagram inside a composition. The other 438 have no indexed illustration. The list opens the example that the preview shows. Some pairs have only boundary cases suitable for a small trace.
 

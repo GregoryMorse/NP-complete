@@ -18,6 +18,12 @@ charges a distinct clause to every forbidden pair. It permits arbitrary
 equivalent CNFs on the original variables. The Steiner star shortcut
 uses its complete-graph case.
 
+A further 49 [compact Max Cut stages](research/atlas/square/README.md)
+minimize vertices and edges simultaneously over arbitrary simple private
+guards with one soft edge per clone. The direct-edge budget and normalized
+signed polynomial are fixed. The resulting 338 stronger comparisons
+share the same 390 portfolio pairs.
+
 ## Examples of proved cross-problem minima
 
 | Conversion | Fixed interface | Minimum and counting guarantee |

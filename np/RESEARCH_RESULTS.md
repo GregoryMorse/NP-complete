@@ -3175,8 +3175,16 @@ The [scope argument](research/atlas/README.md) requires private paths,
 simple graphs and strict local dominance. The two-literal example goes
 from 182 vertices and 299 edges to 28 and 43, with three canonical cuts
 under both exact constructions. The atlas indexes 49 fixed-prefix clients.
-The full compiler correspondence, shared enforcement networks and prior-art
-comparison remain open. Novelty is unestablished.
+**December 15 extension.** [The private-guard bound](research/atlas/square/README.md)
+now permits every simple graph on the two terminals and private helpers,
+including non-path layouts. Even allowing multiple optimal helper words,
+the endpoint degree argument and the wrong-terminal test force four
+guard edges and two helpers. The [Lean compiler](research/atlas/square/SquareCut.lean)
+constructs the graph and proves both inverse maps and count equality.
+[Feasibility and both size minima](research/atlas/square/SquareMinimum.lean)
+include the unit and contradiction branches. The 49 clients share this
+final stage. Python refinement for all inputs, shared enforcement networks
+and prior-art comparison remain open. Novelty is unestablished.
 
 ## RR123. Variable-palette coloring as a raw counting target
 

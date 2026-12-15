@@ -13,6 +13,13 @@ Steiner star shortcut. Each result keeps the earlier stages fixed.
 The Python implementation is checked against the Lean computations
 on the recorded inputs.
 
+Another 49 pairs share the [compact Max Cut compiler](square/README.md).
+Its Lean implementation proves exact counts and vertex and edge minima
+under private enforcement, bringing the two groups to **338 of 390**.
+The [original index](comparisons.csv) keeps its earlier lemma names.
+The proof map links the additional theorems to the specific alternatives
+that attain their bounds.
+
 ## What may change
 
 All counts below refer to distinct ordered source and target pairs. The stated metric is a property of the final output. No lower bound is claimed for arbitrary changes to the earlier steps. In particular, a smaller variable count can trade off against coefficient widths or graph density.
@@ -54,7 +61,7 @@ The preceding [cut recipe](../../transforms/cuts.py) supplies an integer thresho
 
 Place the clone opposite the endpoint on a four-cycle for equality, adjacent for negation. Given both original bits there is exactly one way to cut all four hard edges. A wrong clone loses at least two edges and can gain at most one contact. The best score is four plus the desired unit score. Lean checks every local case with `square_fiber`. The lemma `bank_fiber` shows equality in a sum requires equality at every contact. As in the original recipe, the adjusted soft score is its threshold minus a nonnegative scaled penalty. Reaching the new threshold forces zero penalty and all contacts tight. The reference stays on side zero and no new multiplicity arises.
 
-Compare simple graphs with one independent contact per unit, at most one direct positive edge per pair, and internally disjoint private parity paths that must strictly defeat a one-edge gain. A wrong parity costs one edge per path, so at least two paths are necessary. Even paths have length at least two. Among odd paths at most one has length one and every other path has length at least three. Thus four hard edges and two internal vertices per clone are necessary. The square attains both. With B original vertices the optimum is **B + 3C vertices, D + 5C edges**. Add 4C to the adjusted soft threshold. Unit-only and constant branches are fixed. Shared wires, a new polynomial and instance-dependent enforcement remain open.
+The [stronger guard theorem](square/README.md) allows an arbitrary simple private graph per clone. A strict win against a one-edge gain needs at least four guard edges and two helpers. For B original vertices the optimum is **B + 3C vertices, D + 5C edges**. Add 4C to the adjusted soft threshold. Unit-only inputs use independent pins, and the empty-clause and conflicting-unit branches attain zero vertices and edges. Shared enforcement and changes to the signed polynomial remain open.
 
 ### Support, capacity and widths
 

@@ -178,6 +178,29 @@ function squareView(graph,word,ports,index){
   const links=edges.flat().filter(x=>x<ports.base);
   const a=links.find(x=>links.indexOf(x)===links.lastIndexOf(x));
   const b=links.find(x=>x!==a), opposite=edges.some(e=>e.includes(b)&&e.includes(c));
+  // Keep the outside bits fixed and optimize only the two private helpers.
+  // With no displayed witness, show the adverse case where flipping earns a point.
+  const ref=word?Number(word[b]):0, desired=ref^Number(opposite);
+  const contact=word?Number(word[a]):desired;
+  function best(clone){
+    let high=-1, ways=0;
+    for(let bits=0;bits<4;bits++){
+      const side={[a]:contact,[b]:ref,[c]:clone,[u]:bits&1,[v]:bits>>1};
+      const value=edges.reduce((s,[i,j])=>s+Number(side[i]!==side[j]),0);
+      if(value>high){high=value;ways=1}
+      else if(value===high)ways++;
+    }
+    return {high,ways};
+  }
+  const right=best(desired), wrong=best(1-desired);
+  const bar=(y,label,{high,ways},fill)=>`<g transform="translate(22,${y})" data-best="${high}" data-ways="${ways}">
+    <title>${label} · ${ways} maximizing helper ${ways===1?'assignment':'assignments'}</title>
+    <text x="0" y="4" text-anchor="start" fill="#404961">${label}</text>
+    ${Array.from({length:5},(_,i)=>`<rect x="${76+i*19}" y="-7" width="16" height="13" rx="3" fill="${i<high?fill:'#e5e9f4'}"/>`).join('')}
+    <text x="187" y="4" fill="#263250" font-weight="700">${high}</text></g>`;
+  const tally=`<g data-square-score="${right.high-wrong.high}">
+    <text x="22" y="34" text-anchor="start" font-weight="650" fill="#263250">${word?'Best local cut':'Adverse case'} · 5 edges</text>
+    ${bar(59,'Required',right,'#008671')}${bar(84,'Flipped',wrong,'#af4c87')}</g>`;
   const pos=new Map([[a,[68,163]],[c,[212,163]]]);
   pos.set(opposite?b:u,[330,70]);
   pos.set(opposite?v:b,[448,163]);
@@ -196,6 +219,6 @@ function squareView(graph,word,ports,index){
       <text y="5" fill="white" font-weight="650">${i}</text>
       <text y="${y===70?-28:39}" fill="#3c4561">${role}</text></g>`;
   }).join('');
-  return `<svg class="plot" role="img" aria-label="One private square and its contact edge" viewBox="0 0 540 330" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" text-anchor="middle" font-size="14">
-    ${lines}${dots}<text x="270" y="310" fill="#404961">Clone ${c} must ${opposite?'oppose':'match'} vertex ${b} · dashed edge scores if cut</text></svg>`;
+  return `<svg class="plot" role="img" aria-label="Private square and one contact edge. Best score ${right.high}, or ${wrong.high} with the clone flipped." viewBox="0 0 540 330" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" text-anchor="middle" font-size="14">
+    ${tally}${lines}${dots}<text x="270" y="310" fill="#404961">Clone ${c} must ${opposite?'oppose':'match'} vertex ${b} · dashed edge scores if cut</text></svg>`;
 }

@@ -38,6 +38,14 @@ of those 220 pairs. Its comparison permits any equivalent CNF over the
 same edge bits, without auxiliary variables. The [proof map](https://gregorymorse.github.io/NP-complete/atlas/#map=computed)
 links each comparison to its construction.
 
+The [private Max Cut proof](research/atlas/square/README.md) adds 49
+distinct final stages to these 289. The stronger coverage is **338 / 390**,
+leaving 52 with the earlier comparisons. Lean now constructs the compact
+graph and proves the inverse maps, simple edges and simultaneous vertex
+and edge minima for arbitrary simple private guards. The [replay](results/atlas-square-lean.json)
+compares all 147 route profiles and additional examples. These results
+strengthen existing cells and leave the count of scoped pairs at 2,500.
+
 The registry check covers typed composition. The atlas also includes
 specialized alternatives outside this registry. Further work includes
 proving that the Python encoders and their size and pricing functions

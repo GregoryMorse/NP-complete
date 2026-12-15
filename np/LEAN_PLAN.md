@@ -8,10 +8,14 @@ the [normalized coloring sources](research/color_tables/NORMALIZED_ROUTES.md).
 The [final-stage proofs](research/atlas/basis/README.md) implement the
 clause and linear optimizers in Lean and compare their outputs to Python.
 
-Next, address refinement of the Python fast paths and specialized atlas
-programs outside the registry. The remaining final-stage classes also
-need executable hypotheses, including complete support for permutation
-covers and the input to the signed-contact construction. Continue to
+The [compact Max Cut compiler](research/atlas/square/README.md) also
+checks all branches, including the signed-contact construction, from CNF
+through anchored cut witnesses. It supplies stronger results for 49 more
+final stages. The combined count is 338 of 390.
+
+Next, address the remaining 52 final stages, starting with the 25
+permutation-cover support comparisons. Python fast paths and specialized
+atlas programs still require refinement proofs. Continue to
 separate typed semantics, execution on concrete examples, and size
 bounds under explicit comparison classes.
 

@@ -40471,6 +40471,356 @@
           }
         ],
         "scope": "When a Steiner star permits all subsets or at most one edge, keep one Boolean variable per edge and no helpers. Lean proves the pairwise conflict clauses minimize both clauses and literal occurrences over every equivalent CNF of arbitrary width. The star recognition and reduction to this Boolean condition are tested separately."
+      },
+      {
+        "evidence": "kernel_checked_component",
+        "verification": "results/atlas-square-lean.json",
+        "applicable_contracts": [
+          "exact"
+        ],
+        "full_primitive_optimality": false,
+        "full_route_optimality": false,
+        "id": "computed-square-contacts",
+        "theorems": [
+          "NPFormal.ContactGuards.flip",
+          "NPFormal.ContactGuards.degree",
+          "NPFormal.ContactGuards.terminals_opposite",
+          "NPFormal.ContactGuards.minimum",
+          "NPFormal.ContactGuards.tight_shape",
+          "NPFormal.ContactGuards.attained",
+          "NPFormal.SquareBlock.take_fill",
+          "NPFormal.SquareBlock.complete",
+          "NPFormal.SquareBlock.local_score",
+          "NPFormal.SquareBlock.exact_block",
+          "NPFormal.SquareBlock.keep",
+          "NPFormal.SquareBlock.put",
+          "NPFormal.SquarePlan.costs",
+          "NPFormal.SquarePlan.maximum",
+          "NPFormal.SquarePlan.block_keys",
+          "NPFormal.SquarePlan.build_keys",
+          "NPFormal.SquarePlan.balance",
+          "NPFormal.SquarePlan.unit_value",
+          "NPFormal.SquarePlan.plan_score",
+          "NPFormal.SquarePlan.score_output",
+          "NPFormal.SquarePlan.anchor_retained",
+          "NPFormal.SquarePlan.accepted_iff",
+          "NPFormal.SquarePlan.witnesses",
+          "NPFormal.SquarePlan.simple",
+          "NPFormal.SquarePlan.dimensions",
+          "NPFormal.SquareCut.generalWitnesses",
+          "NPFormal.SquareCut.witnesses",
+          "NPFormal.SquareCut.sat",
+          "NPFormal.SquareCut.three",
+          "NPFormal.SquareCut.simple",
+          "NPFormal.SquareCut.counts",
+          "NPFormal.SquareMinimum.charge",
+          "NPFormal.SquareMinimum.minimum",
+          "NPFormal.SquareMinimum.sharp",
+          "NPFormal.SquareMinimum.pinned",
+          "NPFormal.SquareMinimum.unit_minimum",
+          "NPFormal.SquareMinimum.optimum",
+          "NPFormal.SquareMinimum.pin_ok",
+          "NPFormal.SquareMinimum.feasible",
+          "NPFormal.SquareProbes.packet",
+          "NPFormal.SquareProbes.trial"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "1-in-3sat",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-1-in-3sat-max-cut"
+          },
+          {
+            "source": "3-coloring",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-3-coloring-max-cut"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-3-dimensional-matching-max-cut"
+          },
+          {
+            "source": "3sat",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-K25-cut-3sat"
+          },
+          {
+            "source": "binary-csp",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-binary-csp-max-cut"
+          },
+          {
+            "source": "binary-ilp",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-binary-ilp-max-cut"
+          },
+          {
+            "source": "circuit-sat",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-circuit-sat-max-cut"
+          },
+          {
+            "source": "clique",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-clique-max-cut"
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-directed-feedback-arc-set-max-cut"
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-directed-feedback-vertex-set-max-cut"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-directed-hamiltonian-cycle-max-cut"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-directed-hamiltonian-path-max-cut"
+          },
+          {
+            "source": "dominating-set",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-dominating-set-max-cut"
+          },
+          {
+            "source": "exact-cover",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-exact-cover-max-cut"
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-feedback-vertex-set-max-cut"
+          },
+          {
+            "source": "finite-csp",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-finite-csp-max-cut"
+          },
+          {
+            "source": "graph-coloring",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-graph-coloring-max-cut"
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-graph-homomorphism-max-cut"
+          },
+          {
+            "source": "hitting-set",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-hitting-set-max-cut"
+          },
+          {
+            "source": "independent-set",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-independent-set-max-cut"
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-induced-subgraph-isomorphism-max-cut"
+          },
+          {
+            "source": "knapsack",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-knapsack-max-cut"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-list-3-coloring-max-cut"
+          },
+          {
+            "source": "longest-cycle",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-longest-cycle-max-cut"
+          },
+          {
+            "source": "longest-path",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-longest-path-max-cut"
+          },
+          {
+            "source": "maxsat",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-maxsat-max-cut"
+          },
+          {
+            "source": "nae-3sat",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-nae-3sat-max-cut"
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-odd-cycle-transversal-max-cut"
+          },
+          {
+            "source": "partition",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-partition-max-cut"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-perfect-3-dimensional-matching-max-cut"
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-positive-1-in-3sat-max-cut"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-positive-nae-3sat-max-cut"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-precoloring-extension-3-max-cut"
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-pseudo-boolean-sat-max-cut"
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-qubo-threshold-max-cut"
+          },
+          {
+            "source": "sat",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-K25-cut-sat"
+          },
+          {
+            "source": "set-cover",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-set-cover-max-cut"
+          },
+          {
+            "source": "set-packing",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-set-packing-max-cut"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-st-directed-hamiltonian-path-max-cut"
+          },
+          {
+            "source": "steiner-tree",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-steiner-tree-max-cut"
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-subgraph-isomorphism-max-cut"
+          },
+          {
+            "source": "subset-sum",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-subset-sum-max-cut"
+          },
+          {
+            "source": "tsp",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-tsp-max-cut"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-undirected-hamiltonian-cycle-max-cut"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-undirected-hamiltonian-path-max-cut"
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-vertex-clique-partition-max-cut"
+          },
+          {
+            "source": "vertex-cover",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-vertex-cover-max-cut"
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-weighted-partial-maxsat-max-cut"
+          },
+          {
+            "source": "x3c",
+            "target": "max-cut",
+            "family": "square",
+            "program": "AT-min-C10-x3c-max-cut"
+          }
+        ],
+        "scope": "Fix the CNF branches and normalized signed coefficients. Use one unit contact per weight unit, at most one direct edge per positive pair, and a private strict simple guard for each other contact. Both vertex and edge counts are minimal. Unit literals use private pins. Lean checks the graph, inverse witness maps and sizes. Sharing auxiliaries between contacts or changing the polynomial lies outside this class."
       }
     ],
     "reusable_modules": [
@@ -41588,7 +41938,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -42303,7 +42654,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -42994,7 +43346,8 @@
         "C10-directed-hamiltonian-cycle-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -43639,7 +43992,8 @@
         "C10-undirected-hamiltonian-cycle-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -44296,7 +44650,8 @@
         "C10-tsp-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -44949,7 +45304,8 @@
         "C10-binary-ilp-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -45679,7 +46035,8 @@
         "C10-vertex-cover-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -46440,7 +46797,8 @@
         "C10-independent-set-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -47201,7 +47559,8 @@
         "C10-clique-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -47901,7 +48260,8 @@
         "C10-exact-cover-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -48581,7 +48941,8 @@
         "C10-set-cover-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -49285,7 +49646,8 @@
         "C10-hitting-set-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -49959,7 +50321,8 @@
         "C10-graph-coloring-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -50608,7 +50971,8 @@
         "C10-3-coloring-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -51298,7 +51662,8 @@
         "C10-subset-sum-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -51995,7 +52360,8 @@
         "C10-knapsack-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -52673,7 +53039,8 @@
         "C10-partition-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -54053,7 +54420,8 @@
         "C10-maxsat-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -54707,7 +55075,8 @@
         "C10-weighted-partial-maxsat-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -55358,7 +55727,8 @@
         "C10-directed-hamiltonian-path-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -56015,7 +56385,8 @@
         "C10-undirected-hamiltonian-path-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -56663,7 +57034,8 @@
         "C10-st-directed-hamiltonian-path-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -57318,7 +57690,8 @@
         "C10-steiner-tree-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -57975,7 +58348,8 @@
         "C10-dominating-set-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -58712,7 +59086,8 @@
         "C10-set-packing-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -59393,7 +59768,8 @@
         "C10-x3c-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -60050,7 +60426,8 @@
         "C10-3-dimensional-matching-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -60704,7 +61081,8 @@
         "C10-perfect-3-dimensional-matching-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -61349,7 +61727,8 @@
         "C10-positive-1-in-3sat-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -61997,7 +62376,8 @@
         "C10-1-in-3sat-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -62645,7 +63025,8 @@
         "C10-nae-3sat-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -63294,7 +63675,8 @@
         "C10-positive-nae-3sat-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -63943,7 +64325,8 @@
         "C10-circuit-sat-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -64618,7 +65001,8 @@
         "C10-pseudo-boolean-sat-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -65274,7 +65658,8 @@
         "C10-qubo-threshold-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -65927,7 +66312,8 @@
         "C10-finite-csp-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -66568,7 +66954,8 @@
         "C10-binary-csp-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -67215,7 +67602,8 @@
         "C10-list-3-coloring-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -67867,7 +68255,8 @@
         "C10-precoloring-extension-3-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -68513,7 +68902,8 @@
         "C10-graph-homomorphism-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -69162,7 +69552,8 @@
         "C10-subgraph-isomorphism-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -69811,7 +70202,8 @@
         "C10-induced-subgraph-isomorphism-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -70466,7 +70858,8 @@
         "C10-feedback-vertex-set-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -71126,7 +71519,8 @@
         "C10-directed-feedback-vertex-set-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -71786,7 +72180,8 @@
         "C10-directed-feedback-arc-set-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -72446,7 +72841,8 @@
         "C10-odd-cycle-transversal-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -73109,7 +73505,8 @@
         "C10-vertex-clique-partition-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -73774,7 +74171,8 @@
         "C10-longest-path-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {
@@ -74440,7 +74838,8 @@
         "C10-longest-cycle-max-cut"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-square-contacts"
       ]
     },
     {

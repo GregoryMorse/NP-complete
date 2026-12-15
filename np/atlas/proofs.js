@@ -65,6 +65,13 @@ function showProofs(){
     if(current.compared.includes('computed-linear-bounds')){
       refs.push(db.proofs.records['computed-linear-bounds'].links.find(([name])=>name.endsWith('.minima')));
     }
+    const square=current.compared.includes('computed-square-contacts');
+    if(square){
+      const links=db.proofs.records['computed-square-contacts'].links;
+      for(const id of ['ContactGuards.minimum','SquareMinimum.optimum','SquareCut.counts']){
+        refs.push(links.find(([name])=>name.endsWith('.'+id)));
+      }
+    }
     const star=current.compared.includes('computed-star-conflicts');
     if(star){
       refs.push(db.proofs.records['computed-star-conflicts'].links.find(([name])=>name.endsWith('.amo_minimum')));
@@ -72,6 +79,7 @@ function showProofs(){
     const gateText=gate?'<p>For this OR, two retained inputs, one clause and two literal occurrences attain the minimum among CNFs retaining these inputs, even with arbitrary existential helpers. The B07 output wire costs one additional bit and three more clauses.</p>':'';
     $('proofSummary').innerHTML=`<h3>${gate?'Asserted OR · minimum':esc(final.label)}</h3>${gateText}
       <p>${esc(final.scope)}</p>
+      ${square?'<p>For each extra scoring edge, a private guard needs at least two helpers and four edges, even if its internal graph has any simple shape. One square meets both bounds. Lean also verifies the unit-clause and contradiction branches, and proves that every satisfying assignment gives exactly one cut with vertex 0 fixed.</p>':''}
       ${star?'<p>The special star branch bypasses subsumption. If every edge has the same positive weight and only one fits, any equivalent CNF with no helpers needs at least one clause per pair of edges. If all edges fit together, no clauses are needed.</p>':''}
       <p class="note">This bound fixes the earlier steps. Lean verifies the mathematical bound under its stated hypotheses. The Python compiler and its correspondence to those hypotheses are tested separately.</p>
       <div class="refs">${refs.map(([name,file,line])=>proofLink(file+'#L'+line,name)).join('')}${proofLink('research/atlas/README.md','Comparison classes')}</div>`;
@@ -157,7 +165,7 @@ function initProofMap(options){
 function initPairGrid(options,pairs,openProof){
   const grid=$('pairGrid'), n=options.length, studies=studyIndex();
   const labels={
-    identity:'Identity',computed:'Clause or linear minimum',terminal:'Other final stage',
+    identity:'Identity',computed:'Clause or linear minimum',square:'Max Cut minimum',terminal:'Other final stage',
     scoped:'Other scoped audit',open:'Open',implemented:'Exact reduction',
     impossible:'Proven impossible',would_compute_SAT_count_in_FP:'Would put #SAT in FP',
     would_imply_P_eq_NP:'P = NP implication only',direct:'Single step',composed:'Step in a route',none:'No diagram'
@@ -171,7 +179,8 @@ function initPairGrid(options,pairs,openProof){
     const route=pairs.get(source+'/'+target);
     const study=studies.get(source)?.get(target);
     const computed=route.compared.some(k=>k==='computed-cnf-subsumption'||k==='computed-linear-bounds');
-    const scoped=route.identity?'identity':computed?'computed':route.terminal?'terminal':route.scope.length?'scoped':'open';
+    const square=route.compared.includes('computed-square-contacts');
+    const scoped=route.identity?'identity':computed?'computed':square?'square':route.terminal?'terminal':route.scope.length?'scoped':'open';
     const raw=route.rawGap||'implemented', art=!study?'none':study.depth===1?'direct':'composed';
     const name=options[y][1]+' → '+options[x][1];
     items.push({source,target,route,study,scoped,raw,art,name,x,y});
@@ -248,6 +257,12 @@ function initPairGrid(options,pairs,openProof){
     box.scrollTop=active?active.offsetTop-box.clientHeight/2+active.offsetHeight/2:0;
     $('matched').textContent=rows.length+' of '+n+' targets';
   }
+  // A filter can hide the old selection. Prefer a matching column in
+  // the same source row. Explicit grid clicks still inspect any pair.
+  function chooseInRow(i){
+    const row=shown[items[i].y];
+    choose(row.includes(i)||!row.length?i:row[0]);
+  }
   function refresh(i){
     filter=$('proofFilter').value;
     view=filter==='illustrated'?'art':filter==='raw'||filter==='rawGap'||Object.hasOwn(gapLabels,filter)?'raw':'scoped';
@@ -268,7 +283,7 @@ function initPairGrid(options,pairs,openProof){
     }
     $('mapKey').innerHTML=Object.keys(labels).filter(k=>totals.has(k)).map(k=>
       `<span data-kind="${k}"><i></i>${esc(labels[k])} <b>${totals.get(k).toLocaleString('en-US')}</b></span>`).join('');
-    choose(i);
+    chooseInRow(i);
   }
   function visit(p){
     $('proofMap').close();
@@ -303,7 +318,7 @@ function initPairGrid(options,pairs,openProof){
     if(items[next])choose(next,true);
   };
   $('proofFilter').onchange=()=>refresh(selected);
-  $('proofSource').onchange=()=>choose($('proofSource').selectedIndex*n+items[selected].x);
+  $('proofSource').onchange=()=>chooseInRow($('proofSource').selectedIndex*n+items[selected].x);
   $('proofRows').onclick=e=>{
     const b=e.target.closest('[data-index]');
     if(b)open(Number(b.dataset.index));

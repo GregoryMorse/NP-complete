@@ -58,7 +58,54 @@ def components(data):
              raw_gaps=raw,scope='Raw coloring and NAE count obstructions. Lean checks the fixed palette '
                    'exclusion, involutions and readout arithmetic. The complexity implications for the '
                    'variable palette are mathematical arguments, not unconditional exclusions.'),
-    ] + basis_components()
+    ] + basis_components() + square_components()
+
+
+def square_components():
+    """Only the named private-contact compiler has the stronger graph theorem."""
+    from np.research.atlas.square import verify as square
+    from .proof_reuse import current_focused_receipt
+
+    report = current_focused_receipt(square.RECEIPT, square.DECLARATIONS)
+    required = {*inputs(), 'research/atlas/square/verify.py',
+                *(f'research/atlas/square/{module}.lean' for module in
+                  ('ContactGuards', 'SquareMinimum', 'SquareCut', 'SquareBlock', 'SquarePlan', 'SquareProbes'))}
+    if not report or not required <= report['sha256'].keys():
+        return []
+    if any(set(a) - {'propext', 'Quot.sound', 'Classical.choice'}
+           for a in report['audited_declarations'].values()):
+        return []
+    rows = square.entries()
+    plans = report.get('plans', {})
+    replay = report.get('replay', {})
+    if (len(rows) != 49 or len(plans) != len(rows)
+            or report.get('guards') != square.census()
+            or set(plans) != {r['atlas_id'] for r in rows}
+            or any(len(indices) != 3 for indices in plans.values())):
+        return []
+    cases = dict.fromkeys(square.examples())
+    expected = {key: [] for key in plans}
+    for r, p in square.terminal_inputs():
+        cases.setdefault(p, None)
+        expected[r['atlas_id']].append(p)
+    index = {p: i for i, p in enumerate(cases)}
+    if (plans != {k: [index[p] for p in ps] for k, ps in expected.items()}
+            or replay.get('cases') != len(cases)
+            or replay.get('trials') != sum(1 << p.nvars if p.nvars <= 4 else 2 for p in cases)
+            or replay.get('projected') != 250 or replay.get('exhaustive') != 299
+            or not all(replay.get(k) for k in ('roundtrips', 'projected_models', 'models', 'squares'))):
+        return []
+    return [dict(
+        evidence='kernel_checked_component', verification=square.RECEIPT, applicable_contracts=['exact'],
+        full_primitive_optimality=False, full_route_optimality=False, id='computed-square-contacts',
+        theorems=list(square.DECLARATIONS),
+        scoped_route_cells=[dict(source=r['source'], target=r['target'], family=r['class'],
+                                 program=r['atlas_id']) for r in rows],
+        scope='Fix the CNF branches and normalized signed coefficients. Use one unit contact per '
+              'weight unit, at most one direct edge per positive pair, and a private strict simple '
+              'guard for each other contact. Both vertex and edge counts are minimal. Unit literals '
+              'use private pins. Lean checks the graph, inverse witness maps and sizes. Sharing '
+              'auxiliaries between contacts or changing the polynomial lies outside this class.')]
 
 
 def basis_components():
