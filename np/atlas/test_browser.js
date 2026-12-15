@@ -33,7 +33,7 @@
       return squares[ids.indexOf(source)*ids.length+ids.indexOf(target)];
     };
     check(squares.length===2500&&countSquares('computed')===289&&countSquares('square')===49&&
-      countSquares('covers')===25&&countSquares('terminal')===27&&countSquares('identity')===50,'scoped proof matrix');
+      countSquares('covers')===25&&countSquares('sets')===10&&countSquares('terminal')===17&&countSquares('identity')===50,'scoped proof matrix');
     check(squares.at(-1).getBoundingClientRect().bottom<=$('mapKey').getBoundingClientRect().top&&
       $('mapKey').getBoundingClientRect().bottom<=grid.parentNode.getBoundingClientRect().bottom+1,'unclipped grid and key');
     check(grid.querySelector('[aria-selected]')===square('sat','undirected-hamiltonian-cycle'),'current pair on map');
@@ -209,7 +209,7 @@
     const mark=$('home').querySelector('img');
     await mark.decode();
     check(mark.naturalWidth&&mark.src===document.querySelector('link[rel=icon]').href,'shared offline mark');
-    check($('gadgetLinks').querySelectorAll('button .studyArt').length===35,'featured previews');
+    check($('gadgetLinks').querySelectorAll('button .studyArt').length===37,'featured previews');
     history.replaceState(null,'','#map=covers');readUrl();
     check($('proofMap').open&&grid.querySelector('[aria-selected=true]').dataset.kind==='covers'&&
       $('proofRows').children.length>0,'cover map opens on a matching source');
@@ -226,12 +226,43 @@
       check(!$('gallery').open&&lesson&&$('gadget').querySelector('.gadgetFig'),'gallery entry '+i);
       check($('gadget').querySelector('.gadgetFig').textContent===sample,'preview matches diagram '+i);
     }
+    study(35);
+    check(lesson==='requirements'&&$('gadget').textContent.includes('12 → 8 incidences'),'collapse exact duplicates');
+    check($('proofSummary').querySelector('a[href*="SetBasis.lean#L"]')&&
+      $('proofSummary').querySelector('a[href*="SetMaps.lean#L"]'),'set minimum proof links');
+    check(piece===2&&$('gadget').textContent.includes('2 tests share this row'),'start on an actual merge');
+    $('gadget').querySelector('[data-piece="-1"]').click();
+    check($('gadget').textContent.includes('e₁ → e₁'),'retained exact group');
+    $('gadget').querySelector('[data-piece="1"]').click();
+    check($('gadget').textContent.includes('e₂ → e₁'),'duplicate exact group');
+    const choosePart=(id,part)=>$(id).querySelector('g[data-visit="'+part+'"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));
+    choosePart('gadget',4);
+    check(piece===4&&$('gadget').textContent.includes('e₄ → e₂')&&document.activeElement.dataset.visit==='4','trace a row directly');
+    document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'End',bubbles:true}));
+    check(piece===5&&$('gadget').querySelectorAll('g[data-visit][tabindex="0"]').length===1,'roving diagram focus');
+    $('gadget').querySelector('[data-enlarge]').click();
+    $('detailContent').querySelector('[data-magnify="1"]').click();
+    choosePart('detailContent',1);
+    check(piece===1&&$('detailTitle').textContent.includes('e₁')&&
+      $('detailContent').querySelector('.bigArt svg').style.width==='150%','select row while zoomed');
+    $('detail').close();
+    study(36);
+    check(lesson==='requirements'&&$('gadget').textContent.includes('N₀'),'closed neighborhood');
+    history.replaceState(null,'','#map=sets');readUrl();
+    check($('proofMap').open&&grid.querySelector('[aria-selected=true]').dataset.kind==='sets','set requirements filter');
+    $('proofMap').close();
     study(34);
     check(lesson==='cover'&&$('gadget').textContent.includes('Keep 0 → 1'),'permutation cover view');
     check($('proofSummary').querySelector('a[href*="CoverTable.lean#L"]')&&
       $('proofSummary').querySelector('a[href*="CoverSupport.lean#L"]'),'matching and minimum proof links');
     $('gadget').querySelector('[data-piece="1"]').click();
     check($('gadget').textContent.includes('Keep 0 → 5'),'edge selector changes the matching');
+    choosePart('gadget',0);
+    check(piece===0&&$('gadget').textContent.includes('Keep 0 → 1'),'switch matching by selecting a cell');
+    download=(s,name)=>{saved=[s,name]};
+    $('gadget').querySelector('[data-figure]').click();
+    check(!saved[0].includes('data-visit')&&!saved[0].includes('tabindex')&&saved[0].includes('role="img"'),'static diagram export');
+    download=oldDownload;
     study(32);
     check(lesson==='clause-clique'&&$('gadget').querySelectorAll('g[data-node]').length===7,'seven-vertex clause clique');
     study(33);
@@ -348,6 +379,24 @@
                 const ys=dst.witnesses[h];
                 check(ys[rows[mask]]&&group.filter(v=>ys[v]).length===1,'unique clique choice '+label);
               });
+            }
+          }
+          if(item.id==='requirements'){
+            const data=setComparison(route.steps[item.i],src.object,dst.object);
+            check(data.rows.length===item.n,'set row count '+label);
+            for(const [j,row] of data.rows.entries()){
+              const k=data.links[j],retained=data.kept[k];
+              if(k===-1){
+                check(data.pack&&row.length<2,'vacuous packing row '+label);
+              }else{
+                for(let mask=0;mask<2**data.n;mask++){
+                  const works=xs=>{
+                    const hits=xs.filter(x=>mask>>x&1).length;
+                    return data.pack?hits<=1:data.one?hits===1:hits>0;
+                  };
+                  check(!works(retained)||works(row),'one-row justification '+label);
+                }
+              }
             }
           }
           if(item.id==='triple'){

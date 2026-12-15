@@ -64,6 +64,9 @@ def proof_links(component, anchors):
         by_file.setdefault(anchors[name][0], name)
     optima = [name for name in resolved if name.endswith(('_size_optimum', '.optimal', '.minimum'))]
     preferred = [name for name in resolved if name in (
+        'NPFormal.SetBasis.mandatory', 'NPFormal.SetMaps.minimum', 'NPFormal.SetMaps.counts',
+        'NPFormal.SetMaps.covered', 'NPFormal.SetMaps.hit', 'NPFormal.SetMaps.unique_hit',
+        'NPFormal.SetMaps.conflicts', 'NPFormal.SetMaps.packed', 'NPFormal.SetMaps.output',
         'NPFormal.CoverSupport.alternating_iff', 'NPFormal.CoverMatching.complete',
         'NPFormal.CoverLayout.least', 'NPFormal.CoverTable.optimum',
         'NPFormal.CoverWalks.counts', 'NPFormal.CoverTours.tour',
@@ -135,7 +138,7 @@ def evidence(atlas, routes, nodes, terminal):
         for plan in c.get('witness_width_plans', []):
             plans[plan['source'], plan['target']].append((key, plan['steps']))
         if key in ('computed-cnf-subsumption', 'computed-linear-bounds', 'computed-star-conflicts',
-                   'computed-square-contacts', 'computed-permutation-covers'):
+                   'computed-square-contacts', 'computed-permutation-covers', 'computed-set-obligations'):
             for cell in c['scoped_route_cells']:
                 bases[cell['program']].append((cell, key))
         if key == 'exact-route-portfolio':

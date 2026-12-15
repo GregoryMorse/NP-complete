@@ -26,8 +26,13 @@ signed polynomial are fixed.
 The [permutation-cover theorem](research/atlas/covers/README.md) adds
 25 graph stages. The computed graph is the unique least edge set
 preserving all permutation covers. An edge needed only by subtours
-can survive. The resulting 363 stronger comparisons share the same 390
-portfolio pairs.
+can survive.
+
+The [set obligation theorem](research/atlas/sets/README.md) adds ten
+more. For each of four target relations, Lean proves identity on
+witnesses and minimizes both the number of group tests and the total
+incidences under mutual single-row justification. The 373 stronger
+comparisons share the same 390 portfolio pairs.
 
 ## Examples of proved cross-problem minima
 

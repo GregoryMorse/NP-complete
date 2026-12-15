@@ -3,7 +3,7 @@
 let indexedStudies;
 function studyIndex(){
   if(indexedStudies)return indexedStudies;
-  const index=new Map(), rank=['priority','or','port','slack','split','truth','triple-or','matching','allowed',
+  const index=new Map(), rank=['priority','or','port','slack','split','truth','triple-or','requirements','matching','allowed',
     'diamond','clause-clique','tuple','expand','dual','positions','root','travel','seam','pin','product','deletion','incidence','inequality','cnf-or'];
   for(const route of db.routes){
     const target=strip(route.target);
@@ -27,8 +27,8 @@ function studyIndex(){
 // changing the current construction, history or imported instance.
 function thumbnail(preset){
   const {route,key,part}=preset,t=route.examples[key];
-  const w=Number(presetState(preset).get('w'))||0;
-  const [fig]=detailFor(part,t,route,0,i=>{
+  const state=presetState(preset),w=Number(state.get('w'))||0;
+  const [fig]=detailFor(part,t,route,Number(state.get('part'))||0,i=>{
     const node=getNode(t.path[i]);
     return node.extensions?.[w]?.[0]??node.witnesses[w];
   },w);
@@ -68,6 +68,7 @@ function enlargeStudy(){
         ${mini('fit','Fit diagram','data-magnify="0"')}
       </div><button data-figure>${icon('download')} Save SVG</button>`:''}</div>
     <p>${esc(why)}</p><p class="reading">${esc(key)}</p>`;
+  linkStudyParts($('detailContent'));
   magnifyStudy();
   if(!$('detail').open)$('detail').showModal();
 }
@@ -132,7 +133,9 @@ function initGadgets(){
     ['GD02-feedback-vertex-set','deletion','Feedback Vertex Set','Break a cycle with a vertex deletion'],
     ['S01','clause-clique','Independent Set','See why seven satisfying rows form a clique'],
     ['H06-3sat','triple','Undirected Hamiltonian Cycle','Follow a tour through a logical port'],
-    ['AT-min-H02','cover','Cycle cover','Find a permutation through each retained edge']
+    ['AT-min-H02','cover','Cycle cover','Find a permutation through each retained edge'],
+    ['AT-min-SM03','requirements','Exact Cover','Merge equal tests without merging any choices'],
+    ['AT-min-K25-dom-cover','requirements','Set Cover','Trace a closed neighborhood to a coverage test']
   ];
   const index=studyIndex();
   const sources=[...index].map(([key,group])=>[key,title(key)+' ('+group.size+')']).sort((a,b)=>a[1].localeCompare(b[1],'en'));
@@ -189,6 +192,12 @@ function initGadgets(){
       $('gadget').querySelector('[data-next-extension]')?.focus({preventScroll:true});
     }else if(d.figure!=null){
       const svg=$('gadget').querySelector('.gadgetFig svg[viewBox]').cloneNode(true);
+      if(svg.querySelector('[data-visit]')){
+        svg.setAttribute('role','img');
+        for(const row of svg.querySelectorAll('[data-visit]')){
+          for(const attribute of ['data-visit','role','aria-label','aria-pressed','tabindex'])row.removeAttribute(attribute);
+        }
+      }
       const box=svg.viewBox.baseVal;
       svg.setAttribute('width',box.width*2);svg.setAttribute('height',box.height*2);
       download(new XMLSerializer().serializeToString(svg),`${current.steps[partsFor(current,trace).find(x=>x.id===lesson).i]}-${lesson}-${piece+1}.svg`);

@@ -46,12 +46,19 @@ compares all 147 route profiles and additional examples. These results
 strengthen existing cells and leave the count of scoped pairs at 2,500.
 
 The [permutation-cover proof](research/atlas/covers/README.md) adds 25
-more, bringing the count with stronger final-stage evidence to **363 / 390**.
+more, bringing this subtotal to 363.
 Lean computes the union of perfect matchings and proves the least physical
 edge set preserving all covers, including subtours. Seven typed spanning
 targets reuse this calculation. The [receipt](results/atlas-covers-lean.json)
-checks 75 route profiles and a graph census. The other 27 comparisons
-retain the earlier results.
+checks 75 route profiles and a graph census.
+
+The [set obligation proof](research/atlas/sets/README.md) adds ten,
+bringing the count with stronger final-stage evidence to **373 / 390**.
+The [replay](results/atlas-sets-lean.json) compares 12,712 programs and
+94,822 candidate assignments including all matrices through 3 by 3.
+Lean proves that each retained requirement is mandatory under mutual
+single-row justification. The 17 other comparisons retain the earlier
+bounds.
 
 The registry check covers typed composition. The atlas also includes
 specialized alternatives outside this registry. Further work includes

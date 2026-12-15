@@ -218,6 +218,96 @@ function matchingStudy(p,j,w,other){
 
 const setModels=new Set(['SetPacking','ExactThreeCover','ExactCover','BoundedSetSystem']);
 const smallSets=p=>p.sets.length>0&&p.universe>0&&p.sets.length<=11&&p.universe<=9;
+// Reconstruct each original test at the input of an indexed set map.
+// Draw arrows only when the actual output supplies the indicated proof.
+function setComparison(key,a,b){
+  const p=a.fields,q=b.fields,hit=q.kind==='hitting-set',pack=b.model==='SetPacking',one=b.model==='ExactCover';
+  const n=hit?q.universe:q.sets.length;
+  if(n>8||(hit?q.sets.length:q.universe)>9)return;
+  const columns=(u,rows)=>Array.from({length:u},(_,j)=>rows.flatMap((s,i)=>s.includes(j)?[i]:[]));
+  const kept=hit?q.sets:columns(q.universe,q.sets);
+  let rows,label='e',unit='set';
+  if(key==='AT-min-SM03'||key==='AT-min-SM08'||key.startsWith('AT-min-SM07-')){
+    if(isMatching(a)){
+      const [x,y,z]=matchSizes(p);
+      if(x+y+z>9||p.triples.length!==n)return;
+      rows=columns(x+y+z,p.triples.map(([i,j,k])=>[i,x+j,x+y+k]));
+      unit='triple';
+    }else{
+      if(p.universe>9||p.sets.length!==n)return;
+      rows=columns(p.universe,p.sets);
+    }
+  }else if(key==='AT-min-K25-dom-cover'){
+    // K25 already takes the minimal closed neighborhoods. Show the
+    // reduction from the original graph, including that earlier work.
+    if(p.graph.fields.nvertices!==n)return;
+    rows=Array.from({length:n},(_,i)=>[i]);
+    for(const [u,v] of p.graph.fields.edges){rows[u].push(v);rows[v].push(u)}
+    rows.forEach(row=>row.sort((x,y)=>x-y));
+    label='N';unit='vertex';
+  }else if(key.startsWith('AT-min-SC03-')){
+    rows=p.graph.fields.edges;label='E';unit='vertex';
+  }else if(key==='AT-min-SC01-set-cover'){
+    if(p.universe>9)return;
+    rows=columns(p.universe,p.sets);unit='element';
+  }else return;
+  if(!rows.length||rows.length>9)return;
+  const subset=(s,t)=>s.every(i=>t.includes(i));
+  const implies=(s,t)=>pack?subset(t,s):subset(s,t)&&(!one||s.length===t.length);
+  const links=rows.map(t=>pack&&t.length<2?-1:kept.findIndex(s=>implies(s,t)));
+  if(rows.some((t,i)=>links[i]<0&&(!pack||t.length>=2))||
+     kept.some(s=>!rows.some(t=>s.length===t.length&&subset(s,t))))return;
+  return {rows,kept,links,label,unit,hit,pack,one,n};
+}
+function setStudy(table,j,w){
+  const {rows,kept,links,label,unit,hit,pack,one,n}=table;
+  const k=links[j],focus=rows[j],support=kept[k];
+  const rule=one?'= 1':pack?'≤ 1':'≥ 1';
+  const name=(left,i)=>(left?label:hit?'S':'e')+subNum(i);
+  const y=(list,i)=>164+(i-(list.length-1)/2)*Math.min(46,206/Math.max(1,list.length-1));
+  const cost=list=>list.reduce((v,s)=>v+s.length,0);
+  let body=labelAt(116,19,'Original · '+rows.length,ink,16)+labelAt(424,19,'Retained · '+kept.length,violet,16);
+  body+=labelAt(270,19,rule,ink,16);
+  const box=(list,i,left)=>{
+    const row=list[i],cy=y(list,i),cx=left?116:424,on=i===(left?j:k);
+    const related=left&&k>=0&&links[i]===k;
+    const color=on?(k<0?orange:violet):related?violet:ink;
+    let s=rounded(cx-106,cy-12,212,24,on?k<0?'#fff0e3':tint:related?'#f4f2ff':pale,on?color:related?'#bcb7ec':'none',6);
+    s+=labelAt(cx-85,cy,name(left,i),color,14);
+    if(!row.length)s+=labelAt(cx+15,cy,'∅',ink,15);
+    for(let v=0;v<n;v++){
+      const x=cx+18+(v-(n-1)/2)*Math.min(30,148/Math.max(1,n-1));
+      if(!row.includes(v)){if(row.length)s+=labelAt(x,cy,'·',faint,15);continue}
+      const yes=w?.[v];
+      s+=labelledBox(x,cy,19,19,v,yes?teal:'white',yes?'white':color,13);
+    }
+    const target=left?i:links.indexOf(i);
+    const description=(left?'Original ':'Retained ')+name(left,i)+', choices '+(row.join(', ')||'none');
+    return target<0?s:studyRegion(target,description,s);
+  };
+  if(k>=0)body+=rounded(314,y(kept,k)-15,220,30,tint);
+  for(const active of [false,true])links.forEach((v,i)=>{
+    if(v<0||(i===j)!==active)return;
+    const a=y(rows,i),b=y(kept,v),color=active?violet:v===k?'#9790ce':'#bcc5d9';
+    body+='<path d="M225 '+a+' C268 '+a+' 272 '+b+' 309 '+b+'" stroke="'+color+'" stroke-width="'+(active?3:1.6)+'" fill="none"/>';
+    body+='<path d="M305 '+(b-5)+' l9 5 -9 5Z" fill="'+color+'"/>';
+  });
+  rows.forEach((_,i)=>body+=box(rows,i,true));
+  kept.forEach((_,i)=>body+=box(kept,i,false));
+  if(!kept.length)body+=labelledBox(424,164,203,44,'No conflicts',pale,teal);
+  if(k<0)body+=labelAt(270,y(rows,j),'omit',orange,14);
+  body+=labelAt(270,305,cost(rows)+' → '+cost(kept)+' incidences   ·   '+n+' choice bits',ink,15);
+  const relation=k<0?'At most one choice uses this element. It cannot create a conflict.':
+    one?'Equal groups test exactly the same choices. Testing them once preserves exact coverage.':
+    pack?'At most one choice in the retained group may be selected. This also prevents conflicts in every smaller group linked to it.':
+    'Selecting a member of the retained group hits every larger group linked to it. The budget stays fixed.';
+  const reason=k<0?'Vacuous test':support.length===focus.length?'Same choices':pack?'Larger conflict group':'Smaller requirement';
+  const together=links.filter(v=>v===k).length;
+  const heading=name(true,j)+(k<0?' drops out':' → '+name(false,k))+' · '+(k>=0&&together>1?together+' tests share this row':reason);
+  return [plate('Original and retained set requirements',body,true),heading,relation,
+    'Select a row to trace it. Each number is '+(unit==='element'?'an ':'a ')+unit+' index.'+(w?' Green marks selected choices.':'')+' Each row tests how many are selected ('+rule+').'];
+}
+
 function incidencePicture(p,w,j=-1){
   const n=p.sets.length, m=p.universe, hit=p.kind==='hitting-set';
   const dx=Math.min(48,426/n),dy=Math.min(37,194/m);
@@ -484,6 +574,9 @@ function coverThrough(after,index){
 
 function coverStudy(after,index){
   const {adj,next,a,b,n,path}=coverThrough(after,index);
+  const q=after.object.fields,g=q.graph?.fields||q;
+  const edgeId=(i,j)=>g.directed?i+','+j:linkKey(i,j);
+  const positions=new Map(g.edges.map(([i,j],k)=>[edgeId(i,j),k]));
   const name=i=>i===n?'★':String(i), size=adj.length;
   const step=Math.min(46,234/size),font=Math.min(15,step*.68);
   const x=i=>151+(i-(size-1)/2)*step, y=i=>166+(i-(size-1)/2)*step;
@@ -493,8 +586,10 @@ function coverStudy(after,index){
     body+=labelAt(x(0)-step/2-14,y(i),name(i),i===a?violet:ink,font);
     for(let j=0;j<size;j++){
       const legal=adj[i].includes(j), chosen=next[i]===j;
-      body+=rounded(x(j)-step/2+1,y(i)-step/2+1,step-2,step-2,chosen?i===a?violet:teal:pale,'none',Math.min(5,step/5));
-      if(legal)body+=`<circle cx="${x(j)}" cy="${y(i)}" r="${Math.max(1.7,step*.12)}" fill="${chosen?'white':'#8c99b6'}"><title>${name(i)} → ${name(j)}</title></circle>`;
+      let cell=rounded(x(j)-step/2+1,y(i)-step/2+1,step-2,step-2,chosen?i===a?violet:teal:pale,'none',Math.min(5,step/5));
+      if(legal)cell+=`<circle cx="${x(j)}" cy="${y(i)}" r="${Math.max(1.7,step*.12)}" fill="${chosen?'white':'#8c99b6'}"/>`;
+      const pos=positions.get(edgeId(i,j));
+      body+=pos==null?cell:studyRegion(pos,'Edge '+name(i)+(g.directed?' → ':' — ')+name(j),cell);
     }
   }
   const cycles=[],visited=new Set();
@@ -540,7 +635,7 @@ function coverStudy(after,index){
     'The highlighted permutation is a single cycle. The comparison also preserves covers that split into several cycles.';
   return [plate('Permutation cover through '+a+' to '+b,body,true),'Why this edge survives',
     'The purple cell fixes one edge. Green cells complete the matching. Each vertex has one outgoing and one incoming arc. '+(path?'The star is temporary. ':'')+
-    'Use the arrows to inspect each retained edge.',what];
+    'Select a dotted cell for a retained edge or use the arrows to step through the edges.',what];
 }
 
 function tourParts(key,before,after,add){
@@ -716,6 +811,10 @@ function familyParts(key,before,after,add){
       (j,x,w)=>matchingStudy(match,j,left?x:w,left?b:a));
   }
   if(setModels.has(a.model)||setModels.has(b.model)){
+    if(key.startsWith('AT-min-')&&setModels.has(b.model)){
+      const table=setComparison(key,a,b);
+      if(table)add('requirements','Set requirements',table.rows.length,(j,x,w)=>setStudy(table,j,w));
+    }
     const left=setModels.has(a.model), sets=left?a:b, f=sets.fields;
     if(smallSets(f))add('incidence','Set membership',f.kind==='hitting-set'?f.sets.length:f.universe,
       (j,x,w)=>incidenceStudy(sets,j,left?x:w,left?b:a));

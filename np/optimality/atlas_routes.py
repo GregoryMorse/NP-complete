@@ -58,7 +58,41 @@ def components(data):
              raw_gaps=raw,scope='Raw coloring and NAE count obstructions. Lean checks the fixed palette '
                    'exclusion, involutions and readout arithmetic. The complexity implications for the '
                    'variable palette are mathematical arguments, not unconditional exclusions.'),
-    ] + basis_components() + square_components() + cover_components()
+    ] + basis_components() + square_components() + cover_components() + set_components()
+
+
+def set_components():
+    """Require the four typed set maps, their shared minimum and the complete replay."""
+    from np.research.atlas.sets import verify as sets
+    from .proof_reuse import current_focused_receipt
+
+    report = current_focused_receipt(sets.RECEIPT, sets.DECLARATIONS)
+    required = {*inputs(), 'research/atlas/sets/verify.py', 'research/atlas/basis/AtlasBasis.lean',
+                *(f'research/atlas/sets/Set{suffix}.lean' for suffix in ('Basis', 'Maps', 'Probes'))}
+    if not report or not required <= report['sha256'].keys():
+        return []
+    if any(set(a) - {'propext', 'Quot.sound', 'Classical.choice'}
+           for a in report['audited_declarations'].values()):
+        return []
+    rows = sets.entries()
+    if len(rows) != 10 or any(len(report.get('plans', {}).get(row['atlas_id'], ())) != 3 for row in rows):
+        return []
+    plans, programs = sets.fixtures()
+    replay = report.get('replay', {})
+    if (plans != report.get('plans') or replay.get('programs') != len(programs)
+            or replay.get('words') != 94822 or replay.get('models') != 20184
+            or replay.get('dropped_rows') != 19366 or replay.get('dropped_incidences') != 29382):
+        return []
+    return [dict(
+        evidence='kernel_checked_component', verification=sets.RECEIPT, applicable_contracts=['exact'],
+        full_primitive_optimality=False, full_route_optimality=False, id='computed-set-obligations',
+        theorems=list(sets.DECLARATIONS),
+        scoped_route_cells=[dict(source=r['source'], target=r['target'], family=r['class'],
+                                 program=r['atlas_id']) for r in rows],
+        scope='Fix indexed choices and the signed bound when present. Require one-row justification '
+              'in both directions after removing vacuous packing rows. Every surviving group is '
+              'mandatory. Lean minimizes both requirements and incidences, and proves identity on '
+              'witnesses for Set Cover, Hitting Set, Exact Cover and Set Packing.')]
 
 
 def cover_components():

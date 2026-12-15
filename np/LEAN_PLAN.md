@@ -13,11 +13,13 @@ checks all branches, including the signed-contact construction, from CNF
 through anchored cut witnesses. It supplies stronger results for 49 more
 final stages. The [permutation-cover compiler](research/atlas/covers/README.md)
 adds 25 more, including the alternating matching criterion and the
-spanning thresholds. The combined count is 363 of 390.
+spanning thresholds. The [set compiler](research/atlas/sets/README.md)
+adds ten comparisons using one implementation for both inclusion orders
+and equality. The combined count is **373 of 390**.
 
-Next, address the remaining 27 final stages. The ten set-obligation
-comparisons can reuse the minimal-record arguments. Other open families
-include TSP prices, numeric scales, compatibility and triple constraints.
+The 17 remaining final stages comprise four TSP cost comparisons,
+three numeric scales, three conflicts, three color compatibility cases,
+two capacity arguments and two triple constraints.
 Python fast paths and specialized
 atlas programs still require refinement proofs. Continue to
 separate typed semantics, execution on concrete examples, and size

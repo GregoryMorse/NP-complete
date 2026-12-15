@@ -226,6 +226,9 @@ textarea{width:100%;height:min(310px,38vh);resize:vertical}
 .gadgetBody{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
 .gadgetFig{padding:8px;max-height:280px;overflow:auto;min-width:0}
 .detailFig,#gadget .plot{width:100%;height:auto;max-height:248px;display:block;cursor:default;touch-action:auto}
+#gadget [data-visit],.bigArt [data-visit]{cursor:pointer}
+[data-visit][role=button]:is(:focus-visible,:hover)>rect:first-of-type{stroke:#323b60;stroke-width:2.4}
+[data-visit][role=button]:focus-visible{outline:2px solid #7973db;outline-offset:1px}
 .detailFig g.on circle,.detailFig g:focus circle{stroke:#252556;stroke-width:4}
 .gadgetText{padding:18px 22px}
 .gadgetText p{margin:10px 0}
@@ -298,6 +301,7 @@ textarea{width:100%;height:min(310px,38vh);resize:vertical}
 [data-kind=scoped]{--key:#b2b7df}
 [data-kind=square]{--key:#af4c87}
 [data-kind=covers]{--key:#0d8679}
+[data-kind=sets]{--key:#ae5d15}
 [data-kind=terminal],[data-kind=composed]{--key:#3a83c8}
 [data-kind=implemented]{--key:#8bcfc5}
 [data-kind=identity],[data-kind=would_compute_SAT_count_in_FP]{--key:#e68721}

@@ -89,6 +89,12 @@ class ReductionAtlasTests(unittest.TestCase):
                 proof = self.db['proofs']['records'][scope[-1]]
                 goal = 'size_minimum' if r['terminal'] == 'clauses' else 'frontend_minima'
                 self.assertIn('NPFormal.AtlasCNF.' + goal, [e[0] for e in proof['links']])
+            elif r['terminal'] == 'sets':
+                scope.append('computed-set-obligations')
+                proof = self.db['proofs']['records'][scope[-1]]
+                for theorem in ('SetBasis.mandatory', 'SetMaps.minimum', 'SetMaps.counts',
+                                'SetMaps.packed', 'SetMaps.covered', 'SetMaps.unique_hit', 'SetMaps.hit'):
+                    self.assertIn('NPFormal.' + theorem, [e[0] for e in proof['links']])
             elif r['terminal'] == 'covers':
                 scope.append('computed-permutation-covers')
                 proof = self.db['proofs']['records'][scope[-1]]

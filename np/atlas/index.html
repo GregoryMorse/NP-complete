@@ -111,6 +111,7 @@
           <option value="computed">Clause or linear minimum</option>
           <option value="square">Max Cut minimum</option>
           <option value="covers">Cover support</option>
+          <option value="sets">Set requirements</option>
           <option value="raw">All raw outcomes</option>
           <option value="scoped">Audited route comparison</option>
           <option value="identity">Identity optimum</option>
@@ -153,7 +154,7 @@
   <p>Pick a source and target. The menu shows the guarantees available for that direction. A single construction appears once under its strongest guarantee. Here 3SAT allows clauses with at most three literals.</p>
   <p>Changes to the example apply where available. Each construction remembers its own selection when alternatives require a fallback. For SAT tour gadgets, Tour rows shows the direction of each row and the constraints visited there. Gadget layers and Tour order show the actual graph. For small circuits, Gates shows live wire values and Wire table lists each gate and its inputs.</p>
   <p>Open <b>Gadgets</b> to search featured examples or choose a source to browse its illustrated targets. Each preview opens the example it shows. A pair is listed when at least one step has a diagram. The <b>Gadget studies</b> group in Example also includes constructions with other counting guarantees.</p>
-  <p>Choose a gadget above the source and target to inspect the current instance. Select <b>Enlarge</b> to see the details. Use the left and right arrow keys to step through occurrences, or through witnesses for a single occurrence. The + and − controls zoom a drawing and the corner icon fits it back into view.</p>
+  <p>Choose a gadget above the source and target to inspect the current instance. Select <b>Enlarge</b> to see the details. Use the left and right arrow keys to step through occurrences, or through witnesses for a single occurrence. In Set requirements, select a row on either side. In Cycle cover, select a dotted cell to see a matching through its edge. With the diagram focused, Home and End go to the first and last parts. The + and − controls zoom a drawing and the corner icon fits it back into view.</p>
   <h3>What is preserved?</h3>
   <p><b>Exact</b> gives a bijection between witnesses. <b>Scaled</b> gives a known number of target witnesses for each source witness. Divide the target count by that factor. Both preserve the yes/no answer.</p>
   <p><b>Decision only</b> preserves existence. Counts may differ by an unpredictable amount. <b>Normalized</b> uses a separate relation that fixes a symmetry, such as a color permutation or the first NAE bit.</p>

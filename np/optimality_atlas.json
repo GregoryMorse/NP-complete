@@ -41039,6 +41039,109 @@
           }
         ],
         "scope": "Keep vertex labels, direction, path attachments and all permutation covers, including disconnected cycles. The union of supported physical edges is the unique least edge set in this class. Lean computes it, proves the alternating-cycle test for any perfect matching, and preserves canonical spanning witnesses. Longest walks require a spanning threshold. A comparison preserving only Hamiltonian solutions may admit fewer edges."
+      },
+      {
+        "evidence": "kernel_checked_component",
+        "verification": "results/atlas-sets-lean.json",
+        "applicable_contracts": [
+          "exact"
+        ],
+        "full_primitive_optimality": false,
+        "full_route_optimality": false,
+        "id": "computed-set-obligations",
+        "theorems": [
+          "NPFormal.SetBasis.sub_iff",
+          "NPFormal.SetBasis.equal_support",
+          "NPFormal.SetBasis.one_iff",
+          "NPFormal.SetBasis.laws",
+          "NPFormal.SetBasis.antisymm",
+          "NPFormal.SetBasis.active",
+          "NPFormal.SetBasis.attains",
+          "NPFormal.SetBasis.mandatory",
+          "NPFormal.SetBasis.minimum",
+          "NPFormal.SetBasis.size",
+          "NPFormal.SetMaps.indexed",
+          "NPFormal.SetMaps.stored",
+          "NPFormal.SetMaps.cover_data",
+          "NPFormal.SetMaps.covered",
+          "NPFormal.SetMaps.hit",
+          "NPFormal.SetMaps.exact_data",
+          "NPFormal.SetMaps.unique_hit",
+          "NPFormal.SetMaps.packing_data",
+          "NPFormal.SetMaps.two",
+          "NPFormal.SetMaps.overlap_rows",
+          "NPFormal.SetMaps.conflicts",
+          "NPFormal.SetMaps.packed",
+          "NPFormal.SetMaps.optimize",
+          "NPFormal.SetMaps.output",
+          "NPFormal.SetMaps.minimum",
+          "NPFormal.SetMaps.append",
+          "NPFormal.SetMaps.counts",
+          "NPFormal.SetProbes.packet"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "3-dimensional-matching",
+            "target": "hitting-set",
+            "family": "sets",
+            "program": "AT-min-C10-3-dimensional-matching-hitting-set"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "set-cover",
+            "family": "sets",
+            "program": "AT-min-C10-3-dimensional-matching-set-cover"
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "set-packing",
+            "family": "sets",
+            "program": "AT-min-SM07-3-dimensional-matching"
+          },
+          {
+            "source": "dominating-set",
+            "target": "hitting-set",
+            "family": "sets",
+            "program": "AT-min-C10-dominating-set-hitting-set"
+          },
+          {
+            "source": "dominating-set",
+            "target": "set-cover",
+            "family": "sets",
+            "program": "AT-min-K25-dom-cover"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "exact-cover",
+            "family": "sets",
+            "program": "AT-min-C10-perfect-3-dimensional-matching-exact-cover"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "hitting-set",
+            "family": "sets",
+            "program": "AT-min-C10-perfect-3-dimensional-matching-hitting-set"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "set-packing",
+            "family": "sets",
+            "program": "AT-min-SM07-perfect-3-dimensional-matching"
+          },
+          {
+            "source": "x3c",
+            "target": "exact-cover",
+            "family": "sets",
+            "program": "AT-min-SM03"
+          },
+          {
+            "source": "x3c",
+            "target": "set-packing",
+            "family": "sets",
+            "program": "AT-min-SM08"
+          }
+        ],
+        "scope": "Fix indexed choices and the signed bound when present. Require one-row justification in both directions after removing vacuous packing rows. Every surviving group is mandatory. Lean minimizes both requirements and incidences, and proves identity on witnesses for Set Cover, Hitting Set, Exact Cover and Set Packing."
       }
     ],
     "reusable_modules": [
@@ -58498,7 +58601,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-set-obligations"
       ]
     },
     {
@@ -58511,7 +58615,8 @@
         "C10-dominating-set-hitting-set"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-set-obligations"
       ]
     },
     {
@@ -59905,7 +60010,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-set-obligations"
       ]
     },
     {
@@ -60113,7 +60219,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-set-obligations"
       ]
     },
     {
@@ -60573,7 +60680,8 @@
         "C10-3-dimensional-matching-set-cover"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-set-obligations"
       ]
     },
     {
@@ -60586,7 +60694,8 @@
         "C10-3-dimensional-matching-hitting-set"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-set-obligations"
       ]
     },
     {
@@ -60771,7 +60880,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-set-obligations"
       ]
     },
     {
@@ -61218,7 +61328,8 @@
         "C10-perfect-3-dimensional-matching-exact-cover"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-set-obligations"
       ]
     },
     {
@@ -61244,7 +61355,8 @@
         "C10-perfect-3-dimensional-matching-hitting-set"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-set-obligations"
       ]
     },
     {
@@ -61426,7 +61538,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-set-obligations"
       ]
     },
     {

@@ -7,7 +7,7 @@ Open [`docs/atlas/index.html`](../../docs/atlas/index.html) in a recent browser.
 ## Explore one gadget at a time
 
 Open [**Gadgets**](https://gregorymorse.github.io/NP-complete/atlas/#gallery)
-to search 35 featured examples or choose a source to filter its illustrated
+to search 37 featured examples or choose a source to filter its illustrated
 targets. Each preview opens the example and witness it shows. The gallery
 indexes 2,069 of 2,500 ordered pairs with at least one illustrated step.
 Some routes have several steps. The diagram names the step it explains.
@@ -18,10 +18,11 @@ The diagram arrows move among occurrences. The witness arrows change the
 assignment. Select **Enlarge** to zoom or fit a drawing. The left and right
 arrow keys move between occurrences, or between witnesses if there is only
 one occurrence. **Save SVG** exports the drawing. **Copy link** includes
-the selected part and occurrence for a built-in example.
+the selected part and occurrence for a built-in example. In **Cycle cover** and **Set requirements**, select a physical edge or row directly in the diagram. With the diagram focused, use the arrow keys, Home and End to change parts. The same controls work in the enlarged view.
 
 Try these views with the witness arrows.
 
+- [Set requirements](https://gregorymorse.github.io/NP-complete/atlas/#route=AT-min-SM03&example=fixture&gadget=requirements&part=2) shows why two identical element tests can share a row. Select a requirement on either side to see the link. Witness arrows switch between the two exact covers. All four choice bits remain.
 - [Clause clique](https://gregorymorse.github.io/NP-complete/atlas/#route=S01&example=ternary&gadget=clause-clique) pairs the seven satisfying rows of a three-literal clause with the seven vertices of a clique. Changing the witness highlights a different row and vertex. **Tuple conflicts** shows the edges to the incompatible variable values.
 - [Tour through a port](https://gregorymorse.github.io/NP-complete/atlas/#route=H06-3sat&example=binary&gadget=triple) shows the directed wiring above the actual undirected vertices. The highlighted edges come from the selected tour. Advance a step to inspect the next block.
 - [Exactly-one OR](https://gregorymorse.github.io/NP-complete/atlas/#route=B02-3sat&example=binary&gadget=triple-or) shows the signed input literals, output bit and three constraints that fix the helper bits. The separate **OR in CNF** view recognizes one ternary clause and both reverse implications, even when they are far apart in the output.
@@ -122,7 +123,7 @@ inspect the pair. The arrow keys move one square at a time. Home and End
 jump to the ends of the row. The source menu and target list offer the
 same pairs without requiring precise pointer placement.
 
-- **Scoped size** shows one category per pair. Its filter for [clause and linear minima](https://gregorymorse.github.io/NP-complete/atlas/#map=computed) identifies 289 final stages. [Max Cut minimum](https://gregorymorse.github.io/NP-complete/atlas/#map=square) selects 49 more. In the [square example](https://gregorymorse.github.io/NP-complete/atlas/#route=AT-min-K25-cut-3sat&example=binary&gadget=square), compare the best scores for the required and flipped clone. Both rows optimize over the two helper bits. [Cover support](https://gregorymorse.github.io/NP-complete/atlas/#map=covers) selects the 25 spanning graph comparisons. The other comparisons remain available under **View evidence**.
+- **Scoped size** shows one category per pair. Its filter for [clause and linear minima](https://gregorymorse.github.io/NP-complete/atlas/#map=computed) identifies 289 final stages. [Max Cut minimum](https://gregorymorse.github.io/NP-complete/atlas/#map=square) selects 49 more. In the [square example](https://gregorymorse.github.io/NP-complete/atlas/#route=AT-min-K25-cut-3sat&example=binary&gadget=square), compare the best scores for the required and flipped clone. Both rows optimize over the two helper bits. [Cover support](https://gregorymorse.github.io/NP-complete/atlas/#map=covers) selects the 25 spanning graph comparisons. [Set requirements](https://gregorymorse.github.io/NP-complete/atlas/#map=sets) selects ten more. The other comparisons remain available under **View evidence**.
 - [**Raw exact**](https://gregorymorse.github.io/NP-complete/atlas/#map=raw) uses the original solution counts. A scaled gadget can be available even when the exact reduction is impossible. The preview button identifies its counting convention.
 - [**Gadgets**](https://gregorymorse.github.io/NP-complete/atlas/#map=illustrated) distinguishes 177 pairs illustrated in a single step and 1,892 with a diagram inside a composition. The other 431 have no indexed illustration. The list opens the example that the preview shows. Some pairs have only boundary cases suitable for a small trace.
 

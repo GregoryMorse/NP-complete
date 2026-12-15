@@ -389,6 +389,15 @@ function addGadgetOptions(r){
 function presetState({route,key,part}){
   const qs=new URLSearchParams({example:key,gadget:part.id,step:part.i});
   const t=route.examples[key], a=getNode(t.path[0]);
+  if(part.id==='requirements'){
+    const left=getNode(t.path[part.i]),right=getNode(t.path[part.i+1]);
+    const {rows,kept,links}=setComparison(route.steps[part.i],left.object,right.object);
+    // Start at an actual simplification, preferably a strict inclusion.
+    const strict=links.findIndex((k,i)=>k>=0&&rows[i].length!==kept[k].length);
+    const duplicate=links.findIndex((k,i)=>k>=0&&links.indexOf(k)!==i);
+    const j=strict>=0?strict:duplicate>=0?duplicate:links.indexOf(-1);
+    if(j>0)qs.set('part',j);
+  }
   if(part.id==='priority'||part.id==='clause'){
     const index=a.witnesses.findIndex(x=>x.every(Boolean));
     if(index>=0)qs.set('w',index);
@@ -406,6 +415,49 @@ function visitPreset(preset){
   selectPair(route,qs);
 }
 function openLesson(id){visitPreset(shortcuts[Number(id)])}
+// Bind only live diagrams. The same SVGs remain static in thumbnails
+// and downloads. One tab stop lets arrow keys move through large matrices.
+function studyRegion(i,name,body){
+  return `<g data-visit="${i}"><title>${esc(name)}</title>${body}</g>`;
+}
+function linkStudyParts(root){
+  const areas=Array.from(root.querySelectorAll('g[data-visit]'));
+  if(!areas.length)return;
+  const count=Number($('gadget').dataset.count);
+  const primary=areas.find(x=>Number(x.dataset.visit)===piece)||areas[0];
+  primary.closest('svg').setAttribute('role','group');
+  for(const area of areas){
+    const i=Number(area.dataset.visit);
+    area.setAttribute('role','button');
+    area.setAttribute('aria-label',area.querySelector('title').textContent);
+    area.setAttribute('aria-pressed',String(i===piece));
+    area.setAttribute('tabindex',area===primary?'0':'-1');
+    const select=(index,keyboard)=>{
+      const enlarged=root===$('detailContent');
+      const old=root.querySelector('.bigArt');
+      const x=old?.scrollLeft,y=old?.scrollTop;
+      piece=index;
+      showGadgets();
+      writeUrl();
+      if(enlarged){
+        enlargeStudy();
+        root.querySelector('.bigArt').scrollTo(x,y);
+      }
+      const focus=root.querySelector('g[data-visit][tabindex="0"]');
+      focus?.focus({preventScroll:true});
+      if(keyboard)focus?.scrollIntoView({block:'nearest',inline:'nearest'});
+    };
+    area.onclick=()=>select(i,false);
+    area.onkeydown=e=>{
+      if(!['Enter',' ','ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+      e.stopPropagation();
+      e.preventDefault();
+      select(e.key==='Home'?0:e.key==='End'?count-1:e.key==='ArrowRight'?(i+1)%count:
+        e.key==='ArrowLeft'?(i+count-1)%count:i,true);
+    };
+  }
+}
+
 function showGadgets(){
   const items=partsFor(current,trace), el=$('gadget');
   const active=items.find(r=>r.id===lesson);
@@ -431,4 +483,5 @@ function showGadgets(){
   }
   el.innerHTML=`<div class="gadgetTabs"><span>Gadgets</span>${tabs}${active?mini('close','Close diagram','data-lesson=""'):''}</div>${body}`;
   el.dataset.count=active?.n||0;
+  if(active)linkStudyParts(el);
 }
