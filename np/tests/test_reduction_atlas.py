@@ -46,6 +46,17 @@ class ReductionAtlasTests(unittest.TestCase):
         pairs = {(r["source"], r["target"]) for r in self.routes.values()}
         self.assertFalse(set(product(selected, repeat=2)) - pairs)
 
+    def test_proof_attachments_do_not_remove_programs_or_transfer_to_other_routes(self):
+        from np.research.atlas.audit import comparison_index
+
+        self.assertEqual(len(self.routes), 3234)
+        star = self.routes['AT-min-K25-verifier-steiner-tree-3sat']
+        self.assertIn('computed-star-conflicts', star['compared'])
+        with self.assertRaisesRegex(ValueError, 'overlap or wrong contract'):
+            comparison_index(dict(self.db, routes=[dict(star, compared=['exact-route-portfolio'])]))
+        with self.assertRaisesRegex(ValueError, 'overlap or wrong contract'):
+            comparison_index(dict(self.db, routes=[dict(star, scope=[], compared=[])]))
+
     def test_terminal_comparisons_and_worked_examples(self):
         from np.atlas.proofs import declarations
         from np.research.atlas.scopes import FAMILIES, summary
@@ -72,7 +83,21 @@ class ReductionAtlasTests(unittest.TestCase):
         for r in bound:
             self.assertFalse(r['identity'])
             self.assertGreaterEqual(r['programs'],2)
-            self.assertEqual(r['scope'],['exact-route-portfolio'])
+            scope = ['exact-route-portfolio']
+            if r['terminal'] in ('clauses', 'gates', 'penalties', 'palette'):
+                scope.append('computed-cnf-subsumption')
+                proof = self.db['proofs']['records'][scope[-1]]
+                goal = 'size_minimum' if r['terminal'] == 'clauses' else 'frontend_minima'
+                self.assertIn('NPFormal.AtlasCNF.' + goal, [e[0] for e in proof['links']])
+            elif r['terminal'] == 'bounds':
+                scope.append('computed-linear-bounds')
+                proof = self.db['proofs']['records'][scope[-1]]
+                self.assertIn('NPFormal.AtlasLinear.minima', [e[0] for e in proof['links']])
+            if (r['source'], r['target']) == ('steiner-tree', '3sat'):
+                scope.append('computed-star-conflicts')
+                proof = self.db['proofs']['records'][scope[-1]]
+                self.assertIn('NPFormal.AtlasConflict.amo_minimum', [e[0] for e in proof['links']])
+            self.assertEqual(r['scope'],scope)
             self.assertEqual(r['compared'],r['scope'])
             self.assertEqual(r['counting'], 'bijective')
             self.assertIn(r['target'], FAMILIES[r['terminal']][0])

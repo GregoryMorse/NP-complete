@@ -12,6 +12,39 @@ The December 14 [interactive atlas](atlas/README.md) records **2,500 pairs with 
 
 **Raw exact questions closed · 2,452 / 2,500.** Of these, 2,307 have exact reductions and 145 have unconditional impossibility proofs. The [48 deferred cases](PARSIMONY_LIMITS.md#all-193-raw-gaps-in-the-selected-fifty) would each put #SAT in FP. The two NAE sources now meet that stronger criterion by adaptive palette queries. Zero cases have only a P = NP implication. All 193 gaps offer scaled raw and exact normalized alternatives. The [focused receipt](results/atlas-routes-lean.json) contains the actual source probes, prices, retained indices and audited Lean declarations. End-to-end Lean verification remains open.
 
+### Typed compositions and computed minima · December 15
+
+The audit now compares the Lean declarations against the entire
+[route registry](routes.json), including both normalized sources and
+normalized targets. The unit here is a **program ID**. An ordered pair
+may have more than one program.
+
+| Contract | Raw endpoints | At least one normalized endpoint | Registered and checked |
+|---|---:|---:|---:|
+| Exact witness equivalence | 2,083 | 376 | 2,459 |
+| Constant factor with count recovery | 187 | 16 | 203 |
+
+The 2,459 exact programs include 2,454 fallbacks and five references.
+The [normalized coloring audit](research/color_tables/NORMALIZED_ROUTES.md)
+accounts for 91 exact and eight scaled programs. Each source graph is
+interpreted with canonical color names. These 99 programs therefore add
+no raw exact cells. The manifest checks the two ID sets independently
+and lists missing programs under `registered_route_semantics`.
+
+Among the 390 final-stage comparisons, [computed minima](research/atlas/basis/README.md)
+now cover 220 clause-based and 69 linear plans. A separate theorem covers
+the pairwise conflict clauses in the Steiner star shortcut within one
+of those 220 pairs. Its comparison permits any equivalent CNF over the
+same edge bits, without auxiliary variables. The [proof map](https://gregorymorse.github.io/NP-complete/atlas/#map=computed)
+links each comparison to its construction.
+
+The registry check covers typed composition. The atlas also includes
+specialized alternatives outside this registry. Further work includes
+proving that the Python encoders and their size and pricing functions
+correspond to the Lean definitions on arbitrary inputs. In particular,
+a portfolio minimum assumes its candidate programs and price data.
+A computed clause or row minimum leaves earlier stages fixed.
+
 The December 13 snapshot keeps the selected family set at 50. It tracks 2,500 ordered cells, 331 primitives, raw count recovery and explicitly named exact variants. [Atlas](optimality_atlas.json) · [Registry](reductions.json).
 
 The December 10 registration check covers all 2,500 selected cells for raw count recovery and all 2,500 in the exact variant view. The raw exact count view covers 2,307 cells. Its 193 unfilled cells point to four targets, with 49 for 3-Coloring and 48 each for Graph Coloring, NAE-3SAT and Positive NAE-3SAT. The 145 fixed-palette and NAE gaps have count-spectrum obstructions under their raw witness conventions. The December 12 atlas indexes all 2,083 registered ranked exact routes in 2,079 cells, including the 2,078 approved ranked exact fallbacks. It also indexes all 187 registered ranked fixed-factor routes and 22 conditional count routes. The parameter ledger contains 331 primitive formulas and indexes all 2,500 selected cells, including the 291 additional cells involving Longest Path, Longest Cycle or Vertex Clique Partition. [Count obstructions](PARSIMONY_LIMITS.md) · [Atlas](optimality_atlas.json) · [Parameter ledger](reduction_formulas.json).

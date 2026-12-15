@@ -1,4 +1,21 @@
-# Numeric-family proof wave (2026-11-14)
+# Lean verification plan
+
+## Current priorities · 2026-12-15
+
+The [route ledger](K50_CLOSURE.md#typed-compositions-and-computed-minima--december-15)
+checks all registered program IDs by counting contract. This includes
+the [normalized coloring sources](research/color_tables/NORMALIZED_ROUTES.md).
+The [final-stage proofs](research/atlas/basis/README.md) implement the
+clause and linear optimizers in Lean and compare their outputs to Python.
+
+Next, address refinement of the Python fast paths and specialized atlas
+programs outside the registry. The remaining final-stage classes also
+need executable hypotheses, including complete support for permutation
+covers and the input to the signed-contact construction. Continue to
+separate typed semantics, execution on concrete examples, and size
+bounds under explicit comparison classes.
+
+## Numeric-family proof wave (2026-11-14)
 
 LinearPairs/NumericILP share the actual subset-sum and knapsack ILP adapters and
 the subset-sum-to-knapsack map. ProjectedILP connects its all-helper affine-row

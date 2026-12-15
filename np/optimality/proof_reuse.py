@@ -1403,6 +1403,54 @@ def clique_partition_cnf_components(data):
     ]
 
 
+def normalized_color_route_components(data):
+    """Keep normalized sources separate from labeled colors and the raw grid."""
+    from np.research.color_tables import normalized_routes as routes, verify_normalized_routes as audit
+    from np.routing import route_registry
+
+    receipt = current_focused_receipt(audit.RECEIPT, routes.PROBES)
+    if receipt is None or not set(audit.INPUTS + audit.DEPENDENCIES) <= receipt['sha256'].keys():
+        return []
+    catalogue = route_registry()
+    rows = routes.selected(data, catalogue)
+    program, _, names, ids = routes.generate(data, catalogue)
+    audited = receipt['audited_declarations']
+    if (receipt.get('program_sha256') != hashlib.sha256(program.encode()).hexdigest()
+            or receipt.get('routes') != ids
+            or receipt.get('route_steps') != {r['id']: r['steps'] for r in rows}
+            or receipt.get('factors') != {r['id']: routes.factors(r) for r in rows}
+            or set(receipt.get('profiles', {})) != set(ids)
+            or not set(routes.theorems(names)) <= audited.keys()
+            or any(set(xs) - {'propext', 'Quot.sound', 'Classical.choice'} for xs in audited.values())):
+        return []
+    for row in rows:
+        report = receipt['profiles'][row['id']]
+        # Empty graph, infeasible K4 and, outside the large tour layouts,
+        # two isolated vertices with exactly two restricted-growth words.
+        live = int(not routes.raw.large_layout(row))
+        if (report.get('profiles') != 2 + live or report.get('negative') != 1
+                or report.get('positive') != 1 + live or report.get('multiple', 0) != live
+                or report.get('originals') != 1 + 2 * live
+                or report.get('lifts') != (1 + 2 * live) * row.get('count_factor', 1)):
+            return []
+    results = []
+    for kind, key, contract in (('bijective', 'exact_route_consumers', 'exact'),
+                                ('constant_factor', 'uniform_count_route_consumers', 'strict_division')):
+        group = [(r, name) for r, name in zip(rows, names, strict=True) if r['counting'] == kind]
+        if group:
+            results.append(dict(
+                id='normalized-coloring-routes-' + contract, evidence='kernel_checked_component',
+                verification=audit.RECEIPT, applicable_contracts=[contract],
+                theorems=[*routes.PROBES, *routes.theorems(name for _, name in group)],
+                primitive_consumers=list(routes.STEPS), semantic_verification=True,
+                scope='Compose the restricted-growth coloring compiler with typed downstream maps. '
+                      'The witness equivalence, multiplicity and two finite enumeration laws '
+                      'hold for every source instance. The Python comparison uses bounded examples.',
+                full_primitive_optimality=False, full_route_optimality=False,
+                **{key: [r['id'] for r, _ in group]}))
+    return results
+
+
 def raw_coloring_cnf_components(data):
     from np.research.color_tables import raw_coloring_routes as recipes
     from np.research.color_tables.verify_raw_coloring import BRIDGES, MINIMA, RECEIPT
@@ -3588,7 +3636,8 @@ def formal_components(data):
                     + registered_matching_components(data) + matching_ilp_components(data) + x3c_packing_components(data)
                     + clique_partition_components(data) + clique_partition_cnf_components(data)
                     + mixed_radix_components(data)
-                    + raw_coloring_cnf_components(data) + hamiltonian_path_verifier_components(data)
+                    + raw_coloring_cnf_components(data) + normalized_color_route_components(data)
+                    + hamiltonian_path_verifier_components(data)
                     + long_walk_cnf_components(data) + registered_walk_components(data) + ranked_choice_components()
                     + registered_sm10_components(data)
                     + registered_circuit_components(data)
@@ -5046,6 +5095,7 @@ def formal_components(data):
     result['components'].extend(clique_partition_cnf_components(data))
     result['components'].extend(mixed_radix_components(data))
     result['components'].extend(raw_coloring_cnf_components(data))
+    result['components'].extend(normalized_color_route_components(data))
     result['components'].extend(hamiltonian_path_verifier_components(data))
     result['components'].extend(long_walk_cnf_components(data))
     result['components'].extend(registered_walk_components(data))

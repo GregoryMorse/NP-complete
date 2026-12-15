@@ -26,6 +26,36 @@
     check(location.hash===beforeSwitch,'restore construction after unavailable input');
     $('proofMapBtn').click();
     check($('proofRows').children.length===50,'all raw target relations');
+    const grid=$('pairGrid'), squares=[...grid.querySelectorAll('[role=gridcell]')];
+    const countSquares=key=>squares.filter(c=>c.dataset.kind===key).length;
+    const square=(source,target)=>{
+      const ids=[...$('proofSource').options].map(o=>o.value);
+      return squares[ids.indexOf(source)*ids.length+ids.indexOf(target)];
+    };
+    check(squares.length===2500&&countSquares('computed')===289&&countSquares('identity')===50,'scoped proof matrix');
+    check(squares.at(-1).getBoundingClientRect().bottom<=$('mapKey').getBoundingClientRect().top&&
+      $('mapKey').getBoundingClientRect().bottom<=grid.parentNode.getBoundingClientRect().bottom+1,'unclipped grid and key');
+    check(grid.querySelector('[aria-selected]')===square('sat','undirected-hamiltonian-cycle'),'current pair on map');
+    $('mapViews').querySelector('[data-view=raw]').click();
+    check(countSquares('implemented')===2307&&countSquares('impossible')===145&&
+      countSquares('would_compute_SAT_count_in_FP')===48,'raw counts on map');
+    square('3sat','3-coloring').click();
+    check($('mapStatus').textContent==='Proven impossible'&&$('proofSource').value==='3sat','original witness outcome');
+    $('mapViews').querySelector('[data-view=illustrated]').click();
+    check(countSquares('direct')+countSquares('composed')===2062&&countSquares('none')===438,'illustrated coverage');
+    check($('mapStudy').querySelector('.studyArt svg')&&!$('mapStudy').hidden,'map preview');
+    $('mapStudy').click();
+    check(!$('proofMap').open&&current.source==='3sat'&&strip(current.target)==='3-coloring'&&lesson,'map to witness diagram');
+    $('proofMapBtn').click();
+    squares[0].click();
+    for(const key of ['ArrowLeft','ArrowUp','ArrowDown','ArrowRight']){
+      grid.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));
+    }
+    check(document.activeElement===squares[51]&&squares[51].getAttribute('aria-selected')==='true'&&
+      squares.filter(c=>c.tabIndex===0).length===1,'keyboard navigation and edge clamping');
+    square('sat','3sat').click();
+    pick('proofFilter','computed');
+    check($('proofRows').querySelector('[data-route="AT-min-R02P"]'),'computed minimum filter');
     pick('proofFilter','rawGap');
     check($('proofRows').children.length===4&&$('proofRows').textContent.includes('#SAT in FP'),'four raw SAT gaps');
     pick('proofFilter','portfolio');
@@ -34,6 +64,7 @@
     check($('proofRows').querySelector('[data-route="AT-min-R02P"]'),'separate final-stage comparison');
     $('proofRows').querySelector('[data-route="AT-min-R02P"]').click();
     check($('proofSummary').querySelector('a').href.includes('Scopes.lean#L'),'terminal bound');
+    check($('proofSummary').querySelector('a[href*="AtlasCNF.lean#L"]'),'computed bound source');
     pick('variant','R02P');
     check($('proofSummary').querySelector('a').href.includes('OR4Occurrence.lean#L'),'exact scope anchor');
     pick('contract','decision_only');
@@ -166,7 +197,10 @@
     const mark=$('home').querySelector('img');
     await mark.decode();
     check(mark.naturalWidth&&mark.src===document.querySelector('link[rel=icon]').href,'shared offline mark');
-    check($('gadgetLinks').querySelectorAll('button .studyArt').length===32,'featured previews');
+    check($('gadgetLinks').querySelectorAll('button .studyArt').length===34,'featured previews');
+    history.replaceState(null,'','#map=raw');readUrl();
+    check($('proofMap').open&&$('proofFilter').value==='raw'&&countSquares('implemented')===2307,'raw map link');
+    $('proofMap').close();
     history.replaceState(null,'','#gallery');readUrl();
     check($('gallery').open,'gallery link');
     $('gallery').close();
@@ -176,6 +210,10 @@
       check(!$('gallery').open&&lesson&&$('gadget').querySelector('.gadgetFig'),'gallery entry '+i);
       check($('gadget').querySelector('.gadgetFig').textContent===sample,'preview matches diagram '+i);
     }
+    study(32);
+    check(lesson==='clause-clique'&&$('gadget').querySelectorAll('g[data-node]').length===7,'seven-vertex clause clique');
+    study(33);
+    check(lesson==='triple'&&$('gadget').textContent.includes('Logical port graph'),'direct H06 triples');
     study(0);
     check($('gadget').querySelectorAll('g[data-node]').length===9&&$('gadget').textContent.includes('12 total solutions'),'clause triangle');
     check($('gadget').textContent.includes('2 local choices'),'two covers');
@@ -257,6 +295,37 @@
           if(studies.has(label))continue;
           studies.add(label);
           const src=getNode(t.path[item.i]),dst=getNode(t.path[item.i+1]),p=src.object.fields,q=dst.object.fields;
+          if(item.id==='clause-clique'){
+            const blocks=clauseCliques(p,q);
+            check(blocks.length===item.n&&q.threshold===p.nvars+blocks.length,'clause partition '+label);
+            for(const {clause,group,rows} of blocks){
+              check(group.length===2**clause.length-1,'complete local truth table '+label);
+              for(const [mask,id] of rows.entries()){
+                const sat=clause.some((lit,k)=>Boolean(mask&(1<<(clause.length-1-k)))===(lit>0));
+                check((id!==null)===sat,'clique missing row '+label);
+              }
+              src.witnesses.forEach((xs,h)=>{
+                const mask=clause.reduce((m,lit)=>m*2+Number(xs[Math.abs(lit)-1]),0);
+                const ys=dst.witnesses[h];
+                check(ys[rows[mask]]&&group.filter(v=>ys[v]).length===1,'unique clique choice '+label);
+              });
+            }
+          }
+          if(item.id==='triple'){
+            const edges=new Set(q.edges.map(([a,b])=>linkKey(a,b)));
+            for(let u=0;u<item.n;u++){
+              const a=3*u;
+              check(edges.has(linkKey(a,a+1))&&edges.has(linkKey(a+1,a+2)),'two forced edges '+label);
+            }
+            check(q.edges.every(([u,v])=>v===u+1&&u%3!==2||u%3+v%3===2&&u%3!==1),'port orientations '+label);
+            if(route.steps[item.i]==='H02')check(p.edges.every(([a,b])=>edges.has(linkKey(3*a+2,3*b))),'split arcs '+label);
+            for(const ys of dst.witnesses){
+              for(const u of new Set([0,item.n-1])){
+                const [a,b]=tripleEnds(q,u,ys);
+                check(a%3===2&&b%3===0&&edges.has(linkKey(a,3*u))&&edges.has(linkKey(b,3*u+2)),'actual tour ports '+label);
+              }
+            }
+          }
           if(item.id==='positions'){
             const cycle=src.object.model==='Graph',n=cycle?p.nvertices:p.graph.fields.nvertices;
             src.witnesses.forEach((xs,h)=>{
@@ -311,7 +380,7 @@
     return {routes:db.routes.length,nodes:db.nodes.length,models:models.size,formats:[...types],studies:studies.size,illustrated:illustrated.size};
   } finally {
     download=oldDownload;writeUrl=updateURL;
-    for(const id of ['export','detail','gallery'])if($(id).open)$(id).close();
+    for(const id of ['export','detail','gallery','proofMap'])if($(id).open)$(id).close();
     history.replaceState(null,'',original);readUrl();
   }
 })()

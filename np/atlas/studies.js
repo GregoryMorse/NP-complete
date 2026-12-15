@@ -284,6 +284,67 @@ function diamondStudy(p,q,w,j){
     'The private vertices a and b are nonadjacent. Either F or T dominates both. Selecting neither would require spending two choices in this block.',
     `The budget of ${p.nvars} allows one choice per variable. Clause vertices outside this view touch the literals that satisfy them.`];
 }
+// Read the actual satisfying-tuple cliques, including their variable
+// conflicts. A width-three clause has one missing tuple and at most seven
+// graph vertices. Validate the correspondence before exposing a diagram.
+function clauseCliques(p,q){
+  const {edges,nvertices}=q.graph.fields, first=2*p.nvars;
+  if(nvertices<=first)return [];
+  const near=Array.from({length:nvertices},()=>[]);
+  for(const [u,v] of edges){near[u].push(v);near[v].push(u)}
+  const blocks=[];
+  for(let base=first;base<nvertices;){
+    const group=[base,...near[base].filter(x=>x>=first)].sort((a,b)=>a-b);
+    const vars=near[base].filter(x=>x<first).map(x=>x>>1).sort((a,b)=>a-b);
+    if(!vars.length||vars.length>3||group.length!==(1<<vars.length)-1)return [];
+    const rows=Array(1<<vars.length).fill(null);
+    for(const [k,id] of group.entries()){
+      if(id!==base+k||near[id].length!==group.length-1+vars.length||
+         group.some(v=>v!==id&&!near[id].includes(v)))return [];
+      let mask=0;
+      for(const v of vars){
+        const zero=near[id].includes(2*v), one=near[id].includes(2*v+1);
+        if(zero===one)return [];
+        mask=2*mask+Number(zero);
+      }
+      if(rows[mask]!=null)return [];
+      rows[mask]=id;
+    }
+    const missing=rows.indexOf(null);
+    const clause=vars.map((v,k)=>(missing>>(vars.length-1-k)&1)?-v-1:v+1);
+    if(!p.clauses.some(c=>clause.every(a=>c.includes(a))&&c.every(a=>clause.includes(a))))return [];
+    blocks.push({clause,group,rows});
+    base+=group.length;
+  }
+  return blocks;
+}
+
+function cliqueStudy({clause,group,rows},w){
+  const n=group.length;
+  const xy=group.map((_,k)=>{
+    const angle=2*Math.PI*k/n-Math.PI/2, r=n===1?0:81;
+    return [389+r*Math.cos(angle),132+r*Math.sin(angle)];
+  });
+  const selected=group.find(v=>w?.[v]);
+  const bits=i=>i.toString(2).padStart(clause.length,'0');
+  let body=labelAt(123,14,rowText(clause),violet,16)+labelAt(389,14,'Clause clique',violet,16);
+  for(const [k,id] of rows.entries()){
+    const height=26,y=44+k*height+(8-rows.length)*height/2;
+    const on=id===selected, skip=id==null;
+    body+=rounded(12,y-11,222,22,on?mint:skip?'#feece6':pale,'none',5);
+    body+=labelAt(70,y,bits(k).split('').join('  '),on?teal:ink,14);
+    body+=labelAt(166,y,skip?'Excluded':'Vertex '+id,skip?orange:on?teal:ink,13);
+  }
+  for(const [i,v] of group.entries())for(let j=0;j<i;j++){
+    const active=v===selected||group[j]===selected;
+    body+=lineAt(xy[i],xy[j],active?violet:faint,false,false,active?2:1.3);
+  }
+  for(const [i,id] of group.entries())body+=dotAt(xy[i],id,id,w?.[id]?teal:null);
+  return [plate('Satisfying rows and their complete conflict graph',body),'One choice for the clause',
+    'Read the bits in variable order. Each satisfying row gets one vertex. All pairs are adjacent, so an independent set can select at most one. Edges to the variable pairs force the matching row.',
+    'Only '+bits(rows.indexOf(null))+' falsifies this clause.'+(selected!=null?' This assignment selects vertex '+selected+'.':'')];
+}
+
 function tupleStudy(p,q,j,w){
   const n=p.nvars, id=2*n+j;
   const neighbors=q.graph.fields.edges.filter(([a,b])=>a<2*n&&b===id).map(([v])=>v);
@@ -558,6 +619,9 @@ function familyParts(key,before,after,add){
     add('dual','Subset duality',1,(j,x,w)=>dualPicture(p,q,x,w));
   if(key.startsWith('K25-dom-')&&b.model==='DominatingSet')
     add('diamond','Domination diamond',p.nvars,(j,x,w)=>diamondStudy(p,q,w,j));
-  if(key==='S01'&&q.graph.fields.nvertices<=180)
+  if(key==='S01'&&q.graph.fields.nvertices<=180){
+    const cliques=clauseCliques(p,q);
+    add('clause-clique','Clause clique',cliques.length,(j,x,w)=>cliqueStudy(cliques[j],w));
     add('tuple','Tuple conflicts',q.graph.fields.nvertices-2*p.nvars,(j,x,w)=>tupleStudy(p,q,j,w));
+  }
 }

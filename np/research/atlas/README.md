@@ -4,6 +4,15 @@ The [comparison index](comparisons.csv) contains **390 ordered pairs** with an e
 
 The [Lean file](Scopes.lean) verifies mathematical bounds and some local witness maps. In particular it checks the asserted OR, the exhaustive local square calculation and the additive equality condition. Its general theorems assume facts about the compiler such as complete support, minimality of the retained records, path lengths or disjointness. The arguments below explain these facts for the [Python passes](terminal.py). Their executable correspondence to Lean remains open. The CSV identifies scope and the supporting lemma. It is not a certificate of a kernel-checked end-to-end implementation.
 
+For 289 of these 390 pairs, the [computed bases](basis/README.md)
+supply stronger results. Lean constructs the retained rows and proves
+minimality under single-row justification for the clause and linear
+passes. This also prices three fixed layouts fed by the clauses. A
+separate conflict-graph bound covers the Boolean condition in the
+Steiner star shortcut. Each result keeps the earlier stages fixed.
+The Python implementation is checked against the Lean computations
+on the recorded inputs.
+
 ## What may change
 
 All counts below refer to distinct ordered source and target pairs. The stated metric is a property of the final output. No lower bound is claimed for arbitrary changes to the earlier steps. In particular, a smaller variable count can trade off against coefficient widths or graph density.

@@ -9,6 +9,15 @@ programs, priced by final and cumulative serialized instance size. The
 missing exact reductions. A size result under one counting convention
 does not establish an exact map under another.
 
+The [computed final-stage minima](research/atlas/basis/README.md) cover
+289 of the 390 portfolios. The proofs use a shared algorithm for
+single-record implication and separate prices for clauses, circuit gates
+and wires, QUBO variables, palette vertices, rows and nonzeros. A second
+argument for [conflict graphs](research/atlas/basis/AtlasConflict.lean)
+charges a distinct clause to every forbidden pair. It permits arbitrary
+equivalent CNFs on the original variables. The Steiner star shortcut
+uses its complete-graph case.
+
 ## Examples of proved cross-problem minima
 
 | Conversion | Fixed interface | Minimum and counting guarantee |

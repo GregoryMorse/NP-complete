@@ -85,7 +85,7 @@
     "hard_bytes": 1650000000,
     "kind": "Windows Job Object commit limit"
   },
-  "peak_job_commit_bytes": 971821056,
+  "peak_job_commit_bytes": 971079680,
   "plans": [
     {
       "paths": [
@@ -57225,11 +57225,11 @@
     "research/atlas/IdentityCost.lean": "cb066ca1731e3aeab94f816ad1d109bd4a9beb02b286d367802f17442b863759",
     "research/atlas/Portfolio.lean": "a34c42504b6df40adb6f357ea24295b768fcdc870661c1c6dd883476756deed4",
     "research/atlas/RawCounts.lean": "bd5e44a078d37a14921ce2afc30935456f9dc7c045f04b5ad47ca205d85ae3e9",
-    "research/atlas/audit.py": "32d008b4bc080c9f4aa2372794a821aa6439143227a264d7195b124964d9691f",
+    "research/atlas/audit.py": "36385ea8fe7d3c9c1f1e784a80edf5bf82451c9c1badb04f5216fd7a966a1eff",
     "research/atlas/comparisons.csv": "b858a24a9625b32fd93eaa48a116b49eeffc720ce474b28c6aaf05687fc4e1fc",
     "research/atlas/portfolio.py": "1fca85c37d33e51495d1e5fef1faa5ace93e48f8718a6dc857bd7c2e8969366c",
     "research/atlas/raw.py": "5fc3e395aaea7d47c9113d77f45071bf2f3ea1500bf9a59e07fefc4bfadfb6aa",
-    "research/atlas/scopes.py": "851dbff87c1e3e2186a8815aa22083d4f128b18a507385cff0971a2cd88f5f24",
+    "research/atlas/scopes.py": "0d88159978ea35f0a79c99e3028088a6e8a45188c76112cb3be2b5cf040b0ea5",
     "research/atlas/terminal.py": "e652d708fb44669123af0e6d2ba0e97a5fd0e79ffb6851a7614c21d8f2b7bac8",
     "research/atlas/verify.py": "e2d783777870b8ac30b6a71c477f8a8765ec1999a20156d4d71fe7e148145d91",
     "research/bijective_context.py": "504dd9cb3ca5ba438e6f0b44dfc12df06b6247d0de163c5d61ac550e806acb72",

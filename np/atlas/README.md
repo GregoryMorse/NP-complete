@@ -7,7 +7,7 @@ Open [`docs/atlas/index.html`](../../docs/atlas/index.html) in a recent browser.
 ## Explore one gadget at a time
 
 Open [**Gadgets**](https://gregorymorse.github.io/NP-complete/atlas/#gallery)
-to search 32 featured examples or choose a source to filter its illustrated
+to search 34 featured examples or choose a source to filter its illustrated
 targets. Each preview opens the example and witness it shows. The gallery
 indexes 2,062 of 2,500 ordered pairs with at least one illustrated step.
 Some routes have several steps. The diagram names the step it explains.
@@ -22,6 +22,8 @@ the selected part and occurrence for a built-in example.
 
 Try these views with the witness arrows.
 
+- [Clause clique](https://gregorymorse.github.io/NP-complete/atlas/#route=S01&example=ternary&gadget=clause-clique) pairs the seven satisfying rows of a three-literal clause with the seven vertices of a clique. Changing the witness highlights a different row and vertex. **Tuple conflicts** shows the edges to the incompatible variable values.
+- [Tour through a port](https://gregorymorse.github.io/NP-complete/atlas/#route=H06-3sat&example=binary&gadget=triple) shows the directed wiring above the actual undirected vertices. The highlighted edges come from the selected tour. Advance a step to inspect the next block.
 - [Exactly-one OR](https://gregorymorse.github.io/NP-complete/atlas/#route=B02-3sat&example=binary&gadget=triple-or) shows the signed input literals, output bit and three constraints that fix the helper bits. The separate **OR in CNF** view recognizes one ternary clause and both reverse implications, even when they are far apart in the output.
 - [Perfect 3D matching → exact cover](https://gregorymorse.github.io/NP-complete/atlas/#route=SM05&example=fixture&gadget=matching) follows a triple into its column in the incidence matrix. The **Triples** and **Sets** tabs preserve the complete indexed lists.
 - [Hamiltonian cycle → 3SAT](https://gregorymorse.github.io/NP-complete/atlas/#route=H01-uhc-3sat&example=fixture&gadget=positions) highlights the variable for each visit. The cycle encoder numbers by vertex first. The path encoders number by position first.
@@ -114,7 +116,17 @@ Conversion does not require solving the instance. Small inputs use bounded enume
 
 ## Finding an optimality result
 
-**Proof map** in the header filters the 50 targets for any source by recorded scope, witness-width bounds or counting obstruction. Select a row to open the corresponding pair. The badge beside the example controls jumps to **Optimality & Lean proofs**. This section separates comparisons naming this construction, local step bounds, other results for the same pair and further Lean evidence.
+The [**Proof map**](https://gregorymorse.github.io/NP-complete/atlas/#map)
+uses alphabetical source rows and target columns. Select any square to
+inspect the pair. The arrow keys move one square at a time. Home and End
+jump to the ends of the row. The source menu and target list offer the
+same pairs without requiring precise pointer placement.
+
+- **Scoped size** shows one category per pair. Its filter for [clause and linear minima](https://gregorymorse.github.io/NP-complete/atlas/#map=computed) identifies 289 final stages. The other comparisons remain available under **View evidence**.
+- [**Raw exact**](https://gregorymorse.github.io/NP-complete/atlas/#map=raw) uses the original solution counts. A scaled gadget can be available even when the exact reduction is impossible. The preview button identifies its counting convention.
+- [**Gadgets**](https://gregorymorse.github.io/NP-complete/atlas/#map=illustrated) distinguishes 171 pairs illustrated in a single step and 1,891 with a diagram inside a composition. The other 438 have no indexed illustration. The list opens the example that the preview shows. Some pairs have only boundary cases suitable for a small trace.
+
+Click a target in a proof view to open the evidence. The badge beside the example controls jumps to **Optimality & Lean proofs**. This section separates comparisons naming this construction, local step bounds, other results for the same pair and further Lean evidence.
 
 Under the original witness conventions 2,307 exact implementations and
 145 proved impossibilities close 2,452 questions. Each of the remaining

@@ -23,6 +23,12 @@ def main():
     invalid_count=len(json.loads((ROOT/'invalid_fixtures.json').read_text(encoding='utf-8'))['cases'])
     count_evidence=json.loads((ROOT/'results/counting_examples.json').read_text(encoding='utf-8'))
     registered_routes=route_registry()['routes']
+    from np.optimality.atlas import manifest
+    atlas = manifest()
+    typed = atlas['registered_route_semantics']
+    exact_paths = typed['bijective']
+    scaled_paths = typed['constant_factor']
+    outcomes = atlas['raw_exact_resolution']
     route_types=Counter(r['admission'] for r in registered_routes)
     evidence=json.loads((ROOT/'results/verification.json').read_text(encoding='utf-8'))
     current=all((ROOT.parent/p).is_file() and hashlib.sha256((ROOT.parent/p).read_bytes()).hexdigest()==digest for p,digest in evidence['sha256'].items())
@@ -172,11 +178,14 @@ def main():
         else 'The typed decision-only prefix proof awaits a current canonical receipt.')
     text=f'''# Work ledger
 
-Research snapshot: **2026-11-24**. Long-term objective: all {inventory_count} source records; current priority: optimality proofs. Family-organized set: **{family_raw["k"]} canonical problems**. The contiguous ranked prefix remains **K={k}** under the user's revised policy: retain exact witness bijections and useful smaller maps with proved uniform multiplicity and exact division. [Constructions and arguments](K25.md).
+Research snapshot **2026-12-15**. Long-term objective: all {inventory_count} source records; current priority: optimality proofs. Family-organized set: **{family_raw["k"]} canonical problems**. The contiguous ranked prefix remains **K={k}** under the user's revised policy: retain exact witness bijections and useful smaller maps with proved uniform multiplicity and exact division. [Constructions and arguments](K25.md).
 
 | Area | Current evidence |
 |---|---|
 | Family closure | **{family_raw["covered_cells"]}/{family_raw["ordered_cells"]} raw-recovery and {family_exact["covered_cells"]}/{family_exact["ordered_cells"]} explicit normalized-exact cells**. [Family implementation program](FAMILIES.md), [Boolean expansion](BOOLEAN_FAMILY.md). |
+| Raw exact in the family grid | {outcomes['implemented']:,} implemented, {outcomes['proved_impossible']} impossible, {outcomes['deferred']} conditional, {outcomes['unclassified']} unclassified. [Witness conventions](PARSIMONY_LIMITS.md). |
+| Typed route proofs | {exact_paths['checked']:,}/{exact_paths['registered']:,} bijections and {scaled_paths['checked']}/{scaled_paths['registered']} uniform count compositions, including {exact_paths['checked_outside_raw_grid'] + scaled_paths['checked_outside_raw_grid']} paths with normalized endpoints outside the raw grid. [Proof layers and remaining obligations](K50_CLOSURE.md). |
+| Scoped optimality | {atlas['scoped_route_optimality_cells']:,}/{atlas['ordered_cells']:,} pairs have at least one scoped comparison. {atlas['globally_proven_cells']} have unrestricted optima in all three contracts. [Atlas](optimality_atlas.json). |
 | Raw ranked square | **{recovery['count_recovery_covered_cells']}/{k*k} count-recoverable cells**: {recovery['direct_cells']} direct cells, {recovery['composed_fallback_cells']} composed cells, {recovery['generic_identity_cells']} identities. |
 | Exact variant square | **{exact['parsimony_covered_cells']}/{k*k} bijective cells**, with separately named normalized coloring at ranks 13 and 14. Raw problems remain present. |
 | Raw ordinary parsimony | {raw['parsimony_covered_cells']}/{k*k} cells; contiguous prefix K=12. Raw fixed-three-coloring has a genuine count-spectrum obstruction. Count recovery is a different contract. |
@@ -209,7 +218,7 @@ Research snapshot: **2026-11-24**. Long-term objective: all {inventory_count} so
 | Counting and literature | 144 counting/adjacent records, 91 indexed SAT techniques, {papers} paper/source records. [Counting](COUNTING_INVENTORY.md), [papers](PAPERS.md). |
 | Optimality | Exact sizes are checked for these constructions. Global best-known size frontiers and competitive solver performance remain unproved. Useful H04F factor-two dense cases are retained beside exact H07. |
 | Optimality proof program | [Three-contract Boolean program](optimality/BOOLEAN_PROOFS.md): **{len(optimality['profiles'])} profiles, {optimality_status['minimum']} local minima, {optimality_status['infeasible']} infeasibility results; {optimality['reused_proofs']} shared proofs**. {strict_profiles} strict-count profiles have same-source exact comparators. All-helper local bounds, replayable certificates and a 2 GB worker cap. [Every selected cell remains explicitly unproved globally](optimality_atlas.json); locally minimal gadgets do not certify whole routes. Further expansion is deferred for this audit. |
-| Workspace | sat.py preserved; its module-level experiments were not imported. Root is not a Git checkout; no commit made. |
+| Interactive atlas | [Explore the proof map](https://gregorymorse.github.io/NP-complete/atlas/#map) and [read the scope of the final-stage proofs](research/atlas/basis/README.md). |
 
 ## Reproduce
 
@@ -222,6 +231,10 @@ python -m np --routes 25 --normalized
 python np/formal/verify.py
 python np/tools/run_boolean_optimality.py
 python np/tools/verify_optimality.py
+python -m np.research.color_tables.verify_normalized_routes
+python -m np.research.atlas.basis.verify
+python -c "from np.optimality.atlas import write_manifest; write_manifest()"
+python -m np.atlas.build
 python np/tools/verify_all.py
 python np/tools/build_status.py
 ```

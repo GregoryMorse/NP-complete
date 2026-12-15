@@ -10177,6 +10177,547 @@
         "full_route_optimality": false
       },
       {
+        "id": "normalized-coloring-routes-exact",
+        "evidence": "kernel_checked_component",
+        "verification": "results/normalized-color-routes-lean.json",
+        "applicable_contracts": [
+          "exact"
+        ],
+        "theorems": [
+          "NPFormal.NormalizedRouteProbes.countAndDivide",
+          "NPFormal.NormalizedRouteProbes.fixedView",
+          "NPFormal.NormalizedRouteProbes.replay",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_directed_hamiltonian_cycle",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_directed_hamiltonian_cycle_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_directed_hamiltonian_cycle_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_directed_hamiltonian_cycle_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_undirected_hamiltonian_cycle",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_undirected_hamiltonian_cycle_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_undirected_hamiltonian_cycle_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_undirected_hamiltonian_cycle_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_tsp",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_tsp_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_tsp_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_tsp_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_binary_ilp",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_binary_ilp_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_binary_ilp_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_binary_ilp_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_vertex_cover",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_vertex_cover_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_vertex_cover_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_vertex_cover_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_independent_set",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_independent_set_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_independent_set_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_independent_set_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_clique",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_clique_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_clique_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_clique_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_exact_cover",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_exact_cover_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_exact_cover_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_exact_cover_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_set_cover",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_set_cover_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_set_cover_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_set_cover_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_hitting_set",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_hitting_set_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_hitting_set_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_hitting_set_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_subset_sum",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_subset_sum_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_subset_sum_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_subset_sum_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_knapsack",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_knapsack_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_knapsack_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_knapsack_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_partition",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_partition_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_partition_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_partition_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_max_cut",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_max_cut_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_max_cut_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_max_cut_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_maxsat",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_maxsat_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_maxsat_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_maxsat_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_weighted_partial_maxsat",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_weighted_partial_maxsat_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_weighted_partial_maxsat_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_weighted_partial_maxsat_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_directed_hamiltonian_path",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_directed_hamiltonian_path_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_directed_hamiltonian_path_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_directed_hamiltonian_path_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_undirected_hamiltonian_path",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_undirected_hamiltonian_path_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_undirected_hamiltonian_path_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_undirected_hamiltonian_path_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_st_directed_hamiltonian_path",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_st_directed_hamiltonian_path_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_st_directed_hamiltonian_path_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_st_directed_hamiltonian_path_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_steiner_tree",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_steiner_tree_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_steiner_tree_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_steiner_tree_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_dominating_set",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_dominating_set_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_dominating_set_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_dominating_set_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_set_packing",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_set_packing_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_set_packing_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_set_packing_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_x3c",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_x3c_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_x3c_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_x3c_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_3_dimensional_matching",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_3_dimensional_matching_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_3_dimensional_matching_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_3_dimensional_matching_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_perfect_3_dimensional_matching",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_perfect_3_dimensional_matching_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_perfect_3_dimensional_matching_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_perfect_3_dimensional_matching_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_positive_1_in_3sat",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_positive_1_in_3sat_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_positive_1_in_3sat_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_positive_1_in_3sat_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_1_in_3sat",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_1_in_3sat_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_1_in_3sat_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_1_in_3sat_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_circuit_sat",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_circuit_sat_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_circuit_sat_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_circuit_sat_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_pseudo_boolean_sat",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_pseudo_boolean_sat_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_pseudo_boolean_sat_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_pseudo_boolean_sat_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_qubo_threshold",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_qubo_threshold_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_qubo_threshold_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_qubo_threshold_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_finite_csp",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_finite_csp_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_finite_csp_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_finite_csp_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_binary_csp",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_binary_csp_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_binary_csp_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_binary_csp_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_list_3_coloring",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_list_3_coloring_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_list_3_coloring_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_list_3_coloring_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_precoloring_extension_3",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_precoloring_extension_3_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_precoloring_extension_3_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_precoloring_extension_3_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_graph_homomorphism",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_graph_homomorphism_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_graph_homomorphism_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_graph_homomorphism_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_subgraph_isomorphism",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_subgraph_isomorphism_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_subgraph_isomorphism_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_subgraph_isomorphism_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_induced_subgraph_isomorphism",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_induced_subgraph_isomorphism_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_induced_subgraph_isomorphism_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_induced_subgraph_isomorphism_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_feedback_vertex_set",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_feedback_vertex_set_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_feedback_vertex_set_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_feedback_vertex_set_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_directed_feedback_vertex_set",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_directed_feedback_vertex_set_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_directed_feedback_vertex_set_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_directed_feedback_vertex_set_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_directed_feedback_arc_set",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_directed_feedback_arc_set_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_directed_feedback_arc_set_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_directed_feedback_arc_set_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_odd_cycle_transversal",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_odd_cycle_transversal_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_odd_cycle_transversal_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_odd_cycle_transversal_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_longest_path",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_longest_path_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_longest_path_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_longest_path_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_longest_cycle",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_longest_cycle_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_longest_cycle_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_longest_cycle_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_normalized_nae_3sat",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_normalized_nae_3sat_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_normalized_nae_3sat_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_normalized_nae_3sat_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_normalized_positive_nae_3sat",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_normalized_positive_nae_3sat_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_normalized_positive_nae_3sat_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_normalized_positive_nae_3sat_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_normalized_3_coloring",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_normalized_3_coloring_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_normalized_3_coloring_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_graph_coloring_normalized_3_coloring_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_directed_hamiltonian_cycle",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_directed_hamiltonian_cycle_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_directed_hamiltonian_cycle_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_directed_hamiltonian_cycle_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_undirected_hamiltonian_cycle",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_undirected_hamiltonian_cycle_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_undirected_hamiltonian_cycle_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_undirected_hamiltonian_cycle_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_tsp",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_tsp_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_tsp_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_tsp_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_binary_ilp",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_binary_ilp_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_binary_ilp_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_binary_ilp_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_vertex_cover",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_vertex_cover_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_vertex_cover_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_vertex_cover_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_independent_set",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_independent_set_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_independent_set_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_independent_set_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_clique",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_clique_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_clique_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_clique_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_exact_cover",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_exact_cover_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_exact_cover_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_exact_cover_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_set_cover",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_set_cover_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_set_cover_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_set_cover_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_hitting_set",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_hitting_set_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_hitting_set_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_hitting_set_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_subset_sum",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_subset_sum_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_subset_sum_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_subset_sum_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_knapsack",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_knapsack_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_knapsack_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_knapsack_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_partition",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_partition_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_partition_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_partition_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_max_cut",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_max_cut_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_max_cut_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_max_cut_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_maxsat",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_maxsat_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_maxsat_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_maxsat_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_weighted_partial_maxsat",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_weighted_partial_maxsat_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_weighted_partial_maxsat_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_weighted_partial_maxsat_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_directed_hamiltonian_path",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_directed_hamiltonian_path_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_directed_hamiltonian_path_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_directed_hamiltonian_path_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_undirected_hamiltonian_path",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_undirected_hamiltonian_path_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_undirected_hamiltonian_path_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_undirected_hamiltonian_path_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_st_directed_hamiltonian_path",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_st_directed_hamiltonian_path_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_st_directed_hamiltonian_path_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_st_directed_hamiltonian_path_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_steiner_tree",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_steiner_tree_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_steiner_tree_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_steiner_tree_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_dominating_set",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_dominating_set_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_dominating_set_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_dominating_set_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_set_packing",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_set_packing_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_set_packing_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_set_packing_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_x3c",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_x3c_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_x3c_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_x3c_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_3_dimensional_matching",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_3_dimensional_matching_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_3_dimensional_matching_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_3_dimensional_matching_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_perfect_3_dimensional_matching",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_perfect_3_dimensional_matching_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_perfect_3_dimensional_matching_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_perfect_3_dimensional_matching_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_positive_1_in_3sat",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_positive_1_in_3sat_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_positive_1_in_3sat_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_positive_1_in_3sat_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_1_in_3sat",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_1_in_3sat_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_1_in_3sat_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_1_in_3sat_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_circuit_sat",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_circuit_sat_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_circuit_sat_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_circuit_sat_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_pseudo_boolean_sat",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_pseudo_boolean_sat_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_pseudo_boolean_sat_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_pseudo_boolean_sat_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_qubo_threshold",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_qubo_threshold_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_qubo_threshold_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_qubo_threshold_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_finite_csp",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_finite_csp_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_finite_csp_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_finite_csp_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_binary_csp",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_binary_csp_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_binary_csp_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_binary_csp_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_list_3_coloring",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_list_3_coloring_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_list_3_coloring_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_list_3_coloring_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_precoloring_extension_3",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_precoloring_extension_3_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_precoloring_extension_3_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_precoloring_extension_3_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_graph_homomorphism",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_graph_homomorphism_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_graph_homomorphism_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_graph_homomorphism_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_subgraph_isomorphism",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_subgraph_isomorphism_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_subgraph_isomorphism_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_subgraph_isomorphism_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_induced_subgraph_isomorphism",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_induced_subgraph_isomorphism_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_induced_subgraph_isomorphism_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_induced_subgraph_isomorphism_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_feedback_vertex_set",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_feedback_vertex_set_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_feedback_vertex_set_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_feedback_vertex_set_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_directed_feedback_vertex_set",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_directed_feedback_vertex_set_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_directed_feedback_vertex_set_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_directed_feedback_vertex_set_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_directed_feedback_arc_set",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_directed_feedback_arc_set_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_directed_feedback_arc_set_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_directed_feedback_arc_set_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_odd_cycle_transversal",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_odd_cycle_transversal_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_odd_cycle_transversal_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_odd_cycle_transversal_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_longest_path",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_longest_path_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_longest_path_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_longest_path_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_longest_cycle",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_longest_cycle_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_longest_cycle_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_longest_cycle_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_normalized_nae_3sat",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_normalized_nae_3sat_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_normalized_nae_3sat_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_normalized_nae_3sat_counts",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_normalized_positive_nae_3sat",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_normalized_positive_nae_3sat_factor",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_normalized_positive_nae_3sat_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C10_normalized_3_coloring_normalized_positive_nae_3sat_counts"
+        ],
+        "primitive_consumers": [
+          "K25-verifier-normalized-graph-coloring-3sat",
+          "K25-verifier-normalized-3-coloring-3sat"
+        ],
+        "semantic_verification": true,
+        "scope": "Compose the restricted-growth coloring compiler with typed downstream maps. The witness equivalence, multiplicity and two finite enumeration laws hold for every source instance. The Python comparison uses bounded examples.",
+        "full_primitive_optimality": false,
+        "full_route_optimality": false,
+        "exact_route_consumers": [
+          "C10-normalized-graph-coloring-directed-hamiltonian-cycle",
+          "C10-normalized-graph-coloring-undirected-hamiltonian-cycle",
+          "C10-normalized-graph-coloring-tsp",
+          "C10-normalized-graph-coloring-binary-ilp",
+          "C10-normalized-graph-coloring-vertex-cover",
+          "C10-normalized-graph-coloring-independent-set",
+          "C10-normalized-graph-coloring-clique",
+          "C10-normalized-graph-coloring-exact-cover",
+          "C10-normalized-graph-coloring-set-cover",
+          "C10-normalized-graph-coloring-hitting-set",
+          "C10-normalized-graph-coloring-subset-sum",
+          "C10-normalized-graph-coloring-knapsack",
+          "C10-normalized-graph-coloring-partition",
+          "C10-normalized-graph-coloring-max-cut",
+          "C10-normalized-graph-coloring-maxsat",
+          "C10-normalized-graph-coloring-weighted-partial-maxsat",
+          "C10-normalized-graph-coloring-directed-hamiltonian-path",
+          "C10-normalized-graph-coloring-undirected-hamiltonian-path",
+          "C10-normalized-graph-coloring-st-directed-hamiltonian-path",
+          "C10-normalized-graph-coloring-steiner-tree",
+          "C10-normalized-graph-coloring-dominating-set",
+          "C10-normalized-graph-coloring-set-packing",
+          "C10-normalized-graph-coloring-x3c",
+          "C10-normalized-graph-coloring-3-dimensional-matching",
+          "C10-normalized-graph-coloring-perfect-3-dimensional-matching",
+          "C10-normalized-graph-coloring-positive-1-in-3sat",
+          "C10-normalized-graph-coloring-1-in-3sat",
+          "C10-normalized-graph-coloring-circuit-sat",
+          "C10-normalized-graph-coloring-pseudo-boolean-sat",
+          "C10-normalized-graph-coloring-qubo-threshold",
+          "C10-normalized-graph-coloring-finite-csp",
+          "C10-normalized-graph-coloring-binary-csp",
+          "C10-normalized-graph-coloring-list-3-coloring",
+          "C10-normalized-graph-coloring-precoloring-extension-3",
+          "C10-normalized-graph-coloring-graph-homomorphism",
+          "C10-normalized-graph-coloring-subgraph-isomorphism",
+          "C10-normalized-graph-coloring-induced-subgraph-isomorphism",
+          "C10-normalized-graph-coloring-feedback-vertex-set",
+          "C10-normalized-graph-coloring-directed-feedback-vertex-set",
+          "C10-normalized-graph-coloring-directed-feedback-arc-set",
+          "C10-normalized-graph-coloring-odd-cycle-transversal",
+          "C10-normalized-graph-coloring-longest-path",
+          "C10-normalized-graph-coloring-longest-cycle",
+          "C10-normalized-graph-coloring-normalized-nae-3sat",
+          "C10-normalized-graph-coloring-normalized-positive-nae-3sat",
+          "C10-normalized-graph-coloring-normalized-3-coloring",
+          "C10-normalized-3-coloring-directed-hamiltonian-cycle",
+          "C10-normalized-3-coloring-undirected-hamiltonian-cycle",
+          "C10-normalized-3-coloring-tsp",
+          "C10-normalized-3-coloring-binary-ilp",
+          "C10-normalized-3-coloring-vertex-cover",
+          "C10-normalized-3-coloring-independent-set",
+          "C10-normalized-3-coloring-clique",
+          "C10-normalized-3-coloring-exact-cover",
+          "C10-normalized-3-coloring-set-cover",
+          "C10-normalized-3-coloring-hitting-set",
+          "C10-normalized-3-coloring-subset-sum",
+          "C10-normalized-3-coloring-knapsack",
+          "C10-normalized-3-coloring-partition",
+          "C10-normalized-3-coloring-max-cut",
+          "C10-normalized-3-coloring-maxsat",
+          "C10-normalized-3-coloring-weighted-partial-maxsat",
+          "C10-normalized-3-coloring-directed-hamiltonian-path",
+          "C10-normalized-3-coloring-undirected-hamiltonian-path",
+          "C10-normalized-3-coloring-st-directed-hamiltonian-path",
+          "C10-normalized-3-coloring-steiner-tree",
+          "C10-normalized-3-coloring-dominating-set",
+          "C10-normalized-3-coloring-set-packing",
+          "C10-normalized-3-coloring-x3c",
+          "C10-normalized-3-coloring-3-dimensional-matching",
+          "C10-normalized-3-coloring-perfect-3-dimensional-matching",
+          "C10-normalized-3-coloring-positive-1-in-3sat",
+          "C10-normalized-3-coloring-1-in-3sat",
+          "C10-normalized-3-coloring-circuit-sat",
+          "C10-normalized-3-coloring-pseudo-boolean-sat",
+          "C10-normalized-3-coloring-qubo-threshold",
+          "C10-normalized-3-coloring-finite-csp",
+          "C10-normalized-3-coloring-binary-csp",
+          "C10-normalized-3-coloring-list-3-coloring",
+          "C10-normalized-3-coloring-precoloring-extension-3",
+          "C10-normalized-3-coloring-graph-homomorphism",
+          "C10-normalized-3-coloring-subgraph-isomorphism",
+          "C10-normalized-3-coloring-induced-subgraph-isomorphism",
+          "C10-normalized-3-coloring-feedback-vertex-set",
+          "C10-normalized-3-coloring-directed-feedback-vertex-set",
+          "C10-normalized-3-coloring-directed-feedback-arc-set",
+          "C10-normalized-3-coloring-odd-cycle-transversal",
+          "C10-normalized-3-coloring-longest-path",
+          "C10-normalized-3-coloring-longest-cycle",
+          "C10-normalized-3-coloring-normalized-nae-3sat",
+          "C10-normalized-3-coloring-normalized-positive-nae-3sat"
+        ]
+      },
+      {
+        "id": "normalized-coloring-routes-strict_division",
+        "evidence": "kernel_checked_component",
+        "verification": "results/normalized-color-routes-lean.json",
+        "applicable_contracts": [
+          "strict_division"
+        ],
+        "theorems": [
+          "NPFormal.NormalizedRouteProbes.countAndDivide",
+          "NPFormal.NormalizedRouteProbes.fixedView",
+          "NPFormal.NormalizedRouteProbes.replay",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_graph_coloring_graph_coloring",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_graph_coloring_graph_coloring_factor",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_graph_coloring_graph_coloring_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_graph_coloring_graph_coloring_counts",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_graph_coloring_3_coloring",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_graph_coloring_3_coloring_factor",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_graph_coloring_3_coloring_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_graph_coloring_3_coloring_counts",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_graph_coloring_nae_3sat",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_graph_coloring_nae_3sat_factor",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_graph_coloring_nae_3sat_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_graph_coloring_nae_3sat_counts",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_graph_coloring_positive_nae_3sat",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_graph_coloring_positive_nae_3sat_factor",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_graph_coloring_positive_nae_3sat_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_graph_coloring_positive_nae_3sat_counts",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_3_coloring_graph_coloring",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_3_coloring_graph_coloring_factor",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_3_coloring_graph_coloring_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_3_coloring_graph_coloring_counts",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_3_coloring_3_coloring",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_3_coloring_3_coloring_factor",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_3_coloring_3_coloring_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_3_coloring_3_coloring_counts",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_3_coloring_nae_3sat",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_3_coloring_nae_3sat_factor",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_3_coloring_nae_3sat_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_3_coloring_nae_3sat_counts",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_3_coloring_positive_nae_3sat",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_3_coloring_positive_nae_3sat_factor",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_3_coloring_positive_nae_3sat_witnesses",
+          "NPFormal.NormalizedColorRoutes.r_C25_factor_normalized_3_coloring_positive_nae_3sat_counts"
+        ],
+        "primitive_consumers": [
+          "K25-verifier-normalized-graph-coloring-3sat",
+          "K25-verifier-normalized-3-coloring-3sat"
+        ],
+        "semantic_verification": true,
+        "scope": "Compose the restricted-growth coloring compiler with typed downstream maps. The witness equivalence, multiplicity and two finite enumeration laws hold for every source instance. The Python comparison uses bounded examples.",
+        "full_primitive_optimality": false,
+        "full_route_optimality": false,
+        "uniform_count_route_consumers": [
+          "C25-factor-normalized-graph-coloring-graph-coloring",
+          "C25-factor-normalized-graph-coloring-3-coloring",
+          "C25-factor-normalized-graph-coloring-nae-3sat",
+          "C25-factor-normalized-graph-coloring-positive-nae-3sat",
+          "C25-factor-normalized-3-coloring-graph-coloring",
+          "C25-factor-normalized-3-coloring-3-coloring",
+          "C25-factor-normalized-3-coloring-nae-3sat",
+          "C25-factor-normalized-3-coloring-positive-nae-3sat"
+        ]
+      },
+      {
         "id": "hamiltonian-path-verifier-exact",
         "theorems": [
           "NPFormal.PathVerifierRows.freePath",
@@ -37800,6 +38341,2136 @@
           }
         ],
         "scope": "Raw coloring and NAE count obstructions. Lean checks the fixed palette exclusion, involutions and readout arithmetic. The complexity implications for the variable palette are mathematical arguments, not unconditional exclusions."
+      },
+      {
+        "evidence": "kernel_checked_component",
+        "verification": "results/atlas-basis-lean.json",
+        "applicable_contracts": [
+          "exact"
+        ],
+        "full_primitive_optimality": false,
+        "full_route_optimality": false,
+        "id": "computed-linear-bounds",
+        "theorems": [
+          "NPFormal.AtlasBasis.computed",
+          "NPFormal.AtlasBasis.distinct",
+          "NPFormal.AtlasBasis.match_cost",
+          "NPFormal.AtlasBasis.minimum",
+          "NPFormal.AtlasLinear.iff_stronger",
+          "NPFormal.AtlasLinear.chain",
+          "NPFormal.AtlasLinear.laws",
+          "NPFormal.AtlasLinear.antisymm",
+          "NPFormal.AtlasLinear.sound",
+          "NPFormal.AtlasLinear.valid",
+          "NPFormal.AtlasLinear.output_valid",
+          "NPFormal.AtlasLinear.exactPB",
+          "NPFormal.AtlasLinear.upper_valid",
+          "NPFormal.AtlasLinear.exactILP",
+          "NPFormal.AtlasLinear.additive_minimum",
+          "NPFormal.AtlasLinear.minima"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "1-in-3sat",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C10-1-in-3sat-binary-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "1-in-3sat",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-1-in-3sat-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "3-coloring",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C10-3-coloring-binary-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "3-coloring",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-3-coloring-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-3-dimensional-matching-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "binary-csp",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C10-binary-csp-binary-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "binary-csp",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-binary-csp-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "circuit-sat",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C10-circuit-sat-binary-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "circuit-sat",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-circuit-sat-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C10-directed-feedback-arc-set-binary-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-directed-feedback-arc-set-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C10-directed-feedback-vertex-set-binary-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-directed-feedback-vertex-set-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C10-directed-hamiltonian-cycle-binary-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-directed-hamiltonian-cycle-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C10-directed-hamiltonian-path-binary-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-directed-hamiltonian-path-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "dominating-set",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C10-dominating-set-binary-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "dominating-set",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-dominating-set-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "exact-cover",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-exact-cover-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C10-feedback-vertex-set-binary-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-feedback-vertex-set-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "finite-csp",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C10-finite-csp-binary-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "finite-csp",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-finite-csp-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "graph-coloring",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C10-graph-coloring-binary-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "graph-coloring",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-graph-coloring-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C10-graph-homomorphism-binary-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-graph-homomorphism-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C10-induced-subgraph-isomorphism-binary-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-induced-subgraph-isomorphism-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C10-list-3-coloring-binary-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-list-3-coloring-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "longest-cycle",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-longest-cycle-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "longest-path",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-longest-path-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "max-cut",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-K25-cut-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "max-cut",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-max-cut-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "maxsat",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C10-maxsat-binary-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "maxsat",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-maxsat-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "nae-3sat",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C10-nae-3sat-binary-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "nae-3sat",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-nae-3sat-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C10-odd-cycle-transversal-binary-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-odd-cycle-transversal-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "partition",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C10-partition-binary-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "partition",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-partition-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-SM09-perfect-3-dimensional-matching",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-perfect-3-dimensional-matching-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C10-positive-1-in-3sat-binary-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-positive-1-in-3sat-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C10-positive-nae-3sat-binary-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-positive-nae-3sat-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C10-precoloring-extension-3-binary-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-precoloring-extension-3-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C05",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-qubo-threshold-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C10-st-directed-hamiltonian-path-binary-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-st-directed-hamiltonian-path-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "steiner-tree",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C10-steiner-tree-binary-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "steiner-tree",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-steiner-tree-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C10-subgraph-isomorphism-binary-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-subgraph-isomorphism-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "tsp",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-tsp-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-undirected-hamiltonian-cycle-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-undirected-hamiltonian-path-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C10-vertex-clique-partition-binary-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-vertex-clique-partition-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-C10-weighted-partial-maxsat-binary-ilp",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-weighted-partial-maxsat-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "x3c",
+            "target": "binary-ilp",
+            "family": "bounds",
+            "program": "AT-min-SM09-x3c",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "x3c",
+            "target": "pseudo-boolean-sat",
+            "family": "bounds",
+            "program": "AT-min-C10-x3c-pseudo-boolean-sat",
+            "bypass_profiles": 0
+          }
+        ],
+        "scope": "Fix columns, oriented left sides and relations. Retain the tightest bound per oriented inequality and each distinct equality. The identity on Boolean assignments preserves counts and the computed tape minimizes rows and nonzero entries."
+      },
+      {
+        "evidence": "kernel_checked_component",
+        "verification": "results/atlas-basis-lean.json",
+        "applicable_contracts": [
+          "exact"
+        ],
+        "full_primitive_optimality": false,
+        "full_route_optimality": false,
+        "id": "computed-cnf-subsumption",
+        "theorems": [
+          "NPFormal.AtlasBasis.computed",
+          "NPFormal.AtlasBasis.distinct",
+          "NPFormal.AtlasBasis.match_cost",
+          "NPFormal.AtlasBasis.minimum",
+          "NPFormal.AtlasCNF.sub_iff",
+          "NPFormal.AtlasCNF.laws",
+          "NPFormal.AtlasCNF.no_duplicates",
+          "NPFormal.AtlasCNF.width",
+          "NPFormal.AtlasCNF.satisfied",
+          "NPFormal.AtlasCNF.exactSat",
+          "NPFormal.AtlasCNF.exactThree",
+          "NPFormal.AtlasCNF.counts",
+          "NPFormal.AtlasCNF.attains",
+          "NPFormal.AtlasCNF.minimum_cost",
+          "NPFormal.AtlasCNF.length_minimum",
+          "NPFormal.AtlasCNF.size_minimum",
+          "NPFormal.AtlasCNF.between",
+          "NPFormal.AtlasCNF.false_branch",
+          "NPFormal.AtlasCNF.true_branch",
+          "NPFormal.AtlasCNF.negative_mem",
+          "NPFormal.AtlasCNF.shared_minimum",
+          "NPFormal.AtlasCNF.frontend_minima"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "1-in-3sat",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-B01-1-in-3sat-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "1-in-3sat",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-1-in-3sat-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "1-in-3sat",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-1-in-3sat-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "1-in-3sat",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-B01-1-in-3sat-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "1-in-3sat",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-1-in-3sat-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "3-coloring",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-K25-verifier-3-coloring-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "3-coloring",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-3-coloring-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "3-coloring",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-3-coloring-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "3-coloring",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-K25-verifier-3-coloring-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "3-coloring",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-3-coloring-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-3-dimensional-matching-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-3-dimensional-matching-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "3-dimensional-matching",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-3-dimensional-matching-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "3sat",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C04-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "3sat",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-CP01-3sat-matching",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "binary-csp",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-C09-binary-csp-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "binary-csp",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-binary-csp-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "binary-csp",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-binary-csp-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "binary-csp",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-C09-binary-csp-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "binary-csp",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-binary-csp-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "binary-ilp",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-L02-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "binary-ilp",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-binary-ilp-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "binary-ilp",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-binary-ilp-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "binary-ilp",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-L02-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "binary-ilp",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-binary-ilp-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "circuit-sat",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-assert-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "circuit-sat",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-circuit-sat-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "circuit-sat",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-assert-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "circuit-sat",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-circuit-sat-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "clique",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-clique-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "clique",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-clique-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "clique",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-clique-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-GD03-directed-feedback-arc-set-3sat-cycles-auto",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-directed-feedback-arc-set-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-directed-feedback-arc-set-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-GD03-directed-feedback-arc-set-sat-cycles-auto",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-feedback-arc-set",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-directed-feedback-arc-set-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-GD03-directed-feedback-vertex-set-3sat-cycles-auto",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-directed-feedback-vertex-set-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-directed-feedback-vertex-set-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-GD03-directed-feedback-vertex-set-sat-cycles-auto",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-feedback-vertex-set",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-directed-feedback-vertex-set-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-H01-dhc-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-directed-hamiltonian-cycle-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-directed-hamiltonian-cycle-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-H01-dhc-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-directed-hamiltonian-cycle-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-K25-verifier-directed-hamiltonian-path-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-directed-hamiltonian-path-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-directed-hamiltonian-path-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-K25-verifier-directed-hamiltonian-path-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-directed-hamiltonian-path-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "dominating-set",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-C10-dominating-set-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "dominating-set",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-dominating-set-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "dominating-set",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-dominating-set-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "dominating-set",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-C10-dominating-set-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "dominating-set",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-dominating-set-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "exact-cover",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-exact-cover-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "exact-cover",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-exact-cover-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "exact-cover",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-exact-cover-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-GD03-feedback-vertex-set-3sat-cycles-auto",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-feedback-vertex-set-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-feedback-vertex-set-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-GD03-feedback-vertex-set-sat-cycles-auto",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "feedback-vertex-set",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-feedback-vertex-set-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "finite-csp",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-C09-finite-csp-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "finite-csp",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-finite-csp-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "finite-csp",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-finite-csp-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "finite-csp",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-C09-finite-csp-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "finite-csp",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-finite-csp-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "graph-coloring",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-K25-verifier-graph-coloring-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "graph-coloring",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-graph-coloring-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "graph-coloring",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-graph-coloring-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "graph-coloring",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-K25-verifier-graph-coloring-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "graph-coloring",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-graph-coloring-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-GM07-graph-homomorphism-3sat-compact-forbidden",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-graph-homomorphism-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-graph-homomorphism-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-GM07-graph-homomorphism-sat-direct-forbidden",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "graph-homomorphism",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-graph-homomorphism-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "hitting-set",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-C10-hitting-set-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "hitting-set",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-hitting-set-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "hitting-set",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-hitting-set-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "hitting-set",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-C10-hitting-set-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "hitting-set",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-hitting-set-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "independent-set",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-independent-set-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "independent-set",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-independent-set-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "independent-set",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-independent-set-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-GM07-induced-subgraph-isomorphism-3sat-compact-forbidden",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-induced-subgraph-isomorphism-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-induced-subgraph-isomorphism-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-GM07-induced-subgraph-isomorphism-sat-direct-forbidden",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "induced-subgraph-isomorphism",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-induced-subgraph-isomorphism-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "knapsack",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-C10-knapsack-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "knapsack",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-knapsack-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "knapsack",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-knapsack-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "knapsack",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-C10-knapsack-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "knapsack",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-knapsack-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-C10-list-3-coloring-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-list-3-coloring-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-list-3-coloring-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-C10-list-3-coloring-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-list-3-coloring-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "longest-cycle",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-longest-cycle-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "longest-cycle",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-longest-cycle-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "longest-cycle",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-longest-cycle-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "longest-path",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-longest-path-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "longest-path",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-longest-path-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "longest-path",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-longest-path-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "max-cut",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-C10-max-cut-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "max-cut",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-max-cut-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "max-cut",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-max-cut-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "max-cut",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-C10-max-cut-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "max-cut",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-max-cut-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "maxsat",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-K25-verifier-maxsat-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "maxsat",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-maxsat-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "maxsat",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-maxsat-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "maxsat",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-K25-verifier-maxsat-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "maxsat",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-maxsat-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "nae-3sat",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-B01-nae-3sat-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "nae-3sat",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-nae-3sat-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "nae-3sat",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-nae-3sat-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "nae-3sat",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-B01-nae-3sat-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "nae-3sat",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-nae-3sat-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-GD03-odd-cycle-transversal-3sat-cycles-auto",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-odd-cycle-transversal-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-odd-cycle-transversal-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-GD03-odd-cycle-transversal-sat-cycles-auto",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "odd-cycle-transversal",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-odd-cycle-transversal-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "partition",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-C10-partition-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "partition",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-partition-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "partition",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-partition-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "partition",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-C10-partition-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "partition",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-partition-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-C10-perfect-3-dimensional-matching-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-perfect-3-dimensional-matching-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-perfect-3-dimensional-matching-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-C10-perfect-3-dimensional-matching-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-perfect-3-dimensional-matching-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-B01-positive-1-in-3sat-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-positive-1-in-3sat-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-positive-1-in-3sat-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-B01-positive-1-in-3sat-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "positive-1-in-3sat",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-positive-1-in-3sat-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-B01-positive-nae-3sat-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-positive-nae-3sat-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-positive-nae-3sat-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-B01-positive-nae-3sat-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-positive-nae-3sat-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-C10-precoloring-extension-3-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-precoloring-extension-3-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-precoloring-extension-3-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-C10-precoloring-extension-3-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-precoloring-extension-3-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-C10-pseudo-boolean-sat-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-pseudo-boolean-sat-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-pseudo-boolean-sat-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-C10-pseudo-boolean-sat-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "pseudo-boolean-sat",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-pseudo-boolean-sat-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-C10-qubo-threshold-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-qubo-threshold-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-C10-qubo-threshold-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "qubo-threshold",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-qubo-threshold-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "sat",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-R02P",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "sat",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C04-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "sat",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-CP01-sat-matching",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "set-cover",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-C10-set-cover-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "set-cover",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-set-cover-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "set-cover",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-set-cover-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "set-cover",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-C10-set-cover-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "set-cover",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-set-cover-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "set-packing",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-set-packing-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "set-packing",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-set-packing-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "set-packing",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-set-packing-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-K25-verifier-st-directed-hamiltonian-path-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-st-directed-hamiltonian-path-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-st-directed-hamiltonian-path-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-K25-verifier-st-directed-hamiltonian-path-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-st-directed-hamiltonian-path-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "steiner-tree",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-K25-verifier-steiner-tree-3sat",
+            "bypass_profiles": 1
+          },
+          {
+            "source": "steiner-tree",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-steiner-tree-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "steiner-tree",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-steiner-tree-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "steiner-tree",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-K25-verifier-steiner-tree-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "steiner-tree",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-steiner-tree-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-GM07-subgraph-isomorphism-3sat-compact-forbidden",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-subgraph-isomorphism-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-subgraph-isomorphism-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-GM07-subgraph-isomorphism-sat-direct-forbidden",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "subgraph-isomorphism",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-subgraph-isomorphism-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "subset-sum",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-C10-subset-sum-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "subset-sum",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-subset-sum-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "subset-sum",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-subset-sum-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "subset-sum",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-C10-subset-sum-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "subset-sum",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-subset-sum-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "tsp",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-tsp-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "tsp",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-tsp-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "tsp",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-tsp-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-undirected-hamiltonian-cycle-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-undirected-hamiltonian-cycle-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-undirected-hamiltonian-cycle-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-undirected-hamiltonian-path-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-undirected-hamiltonian-path-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-undirected-hamiltonian-path-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-CP04-3sat-compact",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-vertex-clique-partition-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-vertex-clique-partition-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "vertex-clique-partition",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-CP04-sat-direct",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "vertex-cover",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-vertex-cover-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "vertex-cover",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-vertex-cover-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "vertex-cover",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-vertex-cover-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-K25-verifier-weighted-partial-maxsat-3sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-weighted-partial-maxsat-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-weighted-partial-maxsat-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-K25-verifier-weighted-partial-maxsat-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "weighted-partial-maxsat",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-weighted-partial-maxsat-vertex-clique-partition",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "x3c",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-SM04-3sat-auto",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "x3c",
+            "target": "circuit-sat",
+            "family": "gates",
+            "program": "AT-min-C10-x3c-circuit-sat",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "x3c",
+            "target": "qubo-threshold",
+            "family": "penalties",
+            "program": "AT-min-C10-x3c-qubo-threshold",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "x3c",
+            "target": "sat",
+            "family": "clauses",
+            "program": "AT-min-SM04-sat-auto",
+            "bypass_profiles": 0
+          },
+          {
+            "source": "x3c",
+            "target": "vertex-clique-partition",
+            "family": "palette",
+            "program": "AT-min-C10-x3c-vertex-clique-partition",
+            "bypass_profiles": 0
+          }
+        ],
+        "scope": "Compute a subsumption basis on the same variable positions. Each side must justify each clause of the other by a single subclause after tautology removal. The size bounds cover clauses, literal occurrences, circuit gates and wires, QUBO variables and palette partition vertices. The separate Steiner star shortcut is excluded. The executable replay compares clause multisets and these six layout costs."
+      },
+      {
+        "evidence": "kernel_checked_component",
+        "verification": "results/atlas-basis-lean.json",
+        "applicable_contracts": [
+          "exact"
+        ],
+        "full_primitive_optimality": false,
+        "full_route_optimality": false,
+        "id": "computed-star-conflicts",
+        "theorems": [
+          "NPFormal.AtlasBasis.computed",
+          "NPFormal.AtlasBasis.distinct",
+          "NPFormal.AtlasBasis.match_cost",
+          "NPFormal.AtlasBasis.minimum",
+          "NPFormal.AtlasConflict.charge",
+          "NPFormal.AtlasConflict.holds_iff",
+          "NPFormal.AtlasConflict.correct",
+          "NPFormal.AtlasConflict.compile",
+          "NPFormal.AtlasConflict.counts",
+          "NPFormal.AtlasConflict.one_legal",
+          "NPFormal.AtlasConflict.forced",
+          "NPFormal.AtlasConflict.unique",
+          "NPFormal.AtlasConflict.cost",
+          "NPFormal.AtlasConflict.minimum",
+          "NPFormal.AtlasConflict.attained",
+          "NPFormal.AtlasConflict.amo",
+          "NPFormal.AtlasConflict.amo_minimum"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "steiner-tree",
+            "target": "3sat",
+            "family": "clauses",
+            "program": "AT-min-K25-verifier-steiner-tree-3sat",
+            "bypass_profiles": 1
+          }
+        ],
+        "scope": "When a Steiner star permits all subsets or at most one edge, keep one Boolean variable per edge and no helpers. Lean proves the pairwise conflict clauses minimize both clauses and literal occurrences over every equivalent CNF of arbitrary width. The star recognition and reduction to this Boolean condition are tested separately."
       }
     ],
     "reusable_modules": [
@@ -38652,6 +41323,22 @@
   ],
   "problem_count": 50,
   "ordered_cells": 2500,
+  "registered_route_semantics": {
+    "bijective": {
+      "registered": 2459,
+      "checked": 2459,
+      "checked_inside_raw_grid": 2083,
+      "checked_outside_raw_grid": 376,
+      "missing": []
+    },
+    "constant_factor": {
+      "registered": 203,
+      "checked": 203,
+      "checked_inside_raw_grid": 187,
+      "checked_outside_raw_grid": 16,
+      "missing": []
+    }
+  },
   "classified_raw_gaps": {
     "would_compute_SAT_count_in_FP": 48,
     "impossible": 145
@@ -38686,7 +41373,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -39194,7 +41882,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -39343,7 +42032,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -39911,7 +42601,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -40048,7 +42739,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -40084,7 +42776,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -40094,7 +42787,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -40141,7 +42835,8 @@
         "C10-directed-hamiltonian-cycle-binary-ilp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -40500,7 +43195,8 @@
         "C10-directed-hamiltonian-cycle-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -40513,7 +43209,8 @@
         "C10-directed-hamiltonian-cycle-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -40526,7 +43223,8 @@
         "C10-directed-hamiltonian-cycle-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -40684,7 +43382,8 @@
         "C10-directed-hamiltonian-cycle-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -41150,7 +43849,8 @@
         "C10-undirected-hamiltonian-cycle-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -41163,7 +43863,8 @@
         "C10-undirected-hamiltonian-cycle-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -41176,7 +43877,8 @@
         "C10-undirected-hamiltonian-cycle-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -41334,7 +44036,8 @@
         "C10-undirected-hamiltonian-cycle-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -41803,7 +44506,8 @@
         "C10-tsp-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -41816,7 +44520,8 @@
         "C10-tsp-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -41829,7 +44534,8 @@
         "C10-tsp-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -41987,7 +44693,8 @@
         "C10-tsp-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -42023,7 +44730,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -42033,7 +44741,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -42450,7 +45159,8 @@
         "C10-binary-ilp-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -42493,7 +45203,8 @@
         "C10-binary-ilp-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -42651,7 +45362,8 @@
         "C10-binary-ilp-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -43188,7 +45900,8 @@
         "C10-vertex-cover-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -43236,7 +45949,8 @@
         "C10-vertex-cover-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -43401,7 +46115,8 @@
         "C10-vertex-cover-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -43942,7 +46657,8 @@
         "C10-independent-set-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -43990,7 +46706,8 @@
         "C10-independent-set-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -44159,7 +46876,8 @@
         "C10-independent-set-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -44704,7 +47422,8 @@
         "C10-clique-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -44752,7 +47471,8 @@
         "C10-clique-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -44921,7 +47641,8 @@
         "C10-clique-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -45387,7 +48108,8 @@
         "C10-exact-cover-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -45400,7 +48122,8 @@
         "C10-exact-cover-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -45413,7 +48136,8 @@
         "C10-exact-cover-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -45571,7 +48295,8 @@
         "C10-exact-cover-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -45610,7 +48335,8 @@
         "C10-set-cover-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -45623,7 +48349,8 @@
         "C10-set-cover-3sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -46064,7 +48791,8 @@
         "C10-set-cover-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -46112,7 +48840,8 @@
         "C10-set-cover-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -46270,7 +48999,8 @@
         "C10-set-cover-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -46309,7 +49039,8 @@
         "C10-hitting-set-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -46322,7 +49053,8 @@
         "C10-hitting-set-3sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -46763,7 +49495,8 @@
         "C10-hitting-set-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -46811,7 +49544,8 @@
         "C10-hitting-set-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -46969,7 +49703,8 @@
         "C10-hitting-set-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -47005,7 +49740,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -47015,7 +49751,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -47067,7 +49804,8 @@
         "C10-graph-coloring-binary-ilp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -47431,7 +50169,8 @@
         "C10-graph-coloring-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -47444,7 +50183,8 @@
         "C10-graph-coloring-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -47457,7 +50197,8 @@
         "C10-graph-coloring-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -47615,7 +50356,8 @@
         "C10-graph-coloring-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -47651,7 +50393,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -47661,7 +50404,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -47713,7 +50457,8 @@
         "C10-3-coloring-binary-ilp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -48073,7 +50818,8 @@
         "C10-3-coloring-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -48086,7 +50832,8 @@
         "C10-3-coloring-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -48099,7 +50846,8 @@
         "C10-3-coloring-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -48257,7 +51005,8 @@
         "C10-3-coloring-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -48296,7 +51045,8 @@
         "C10-subset-sum-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -48309,7 +51059,8 @@
         "C10-subset-sum-3sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -48757,7 +51508,8 @@
         "C10-subset-sum-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -48805,7 +51557,8 @@
         "C10-subset-sum-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -48963,7 +51716,8 @@
         "C10-subset-sum-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -49002,7 +51756,8 @@
         "C10-knapsack-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -49015,7 +51770,8 @@
         "C10-knapsack-3sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -49449,7 +52205,8 @@
         "C10-knapsack-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -49497,7 +52254,8 @@
         "C10-knapsack-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -49655,7 +52413,8 @@
         "C10-knapsack-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -49694,7 +52453,8 @@
         "C10-partition-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -49707,7 +52467,8 @@
         "C10-partition-3sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -49759,7 +52520,8 @@
         "C10-partition-binary-ilp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -50121,7 +52883,8 @@
         "C10-partition-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -50134,7 +52897,8 @@
         "C10-partition-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -50147,7 +52911,8 @@
         "C10-partition-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -50305,7 +53070,8 @@
         "C10-partition-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -50347,7 +53113,8 @@
         "odd-clique-division-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -50363,7 +53130,8 @@
         "odd-clique-division-3sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -50412,7 +53180,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -50810,7 +53579,8 @@
         "C10-max-cut-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -50826,7 +53596,8 @@
         "odd-clique-division-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -50839,7 +53610,8 @@
         "C10-max-cut-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -51021,7 +53793,8 @@
         "C10-max-cut-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -51057,7 +53830,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -51067,7 +53841,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -51119,7 +53894,8 @@
         "C10-maxsat-binary-ilp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -51484,7 +54260,8 @@
         "C10-maxsat-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -51497,7 +54274,8 @@
         "C10-maxsat-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -51510,7 +54288,8 @@
         "C10-maxsat-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -51668,7 +54447,8 @@
         "C10-maxsat-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -51704,7 +54484,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -51714,7 +54495,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -51766,7 +54548,8 @@
         "C10-weighted-partial-maxsat-binary-ilp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -52131,7 +54914,8 @@
         "C10-weighted-partial-maxsat-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -52144,7 +54928,8 @@
         "C10-weighted-partial-maxsat-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -52157,7 +54942,8 @@
         "C10-weighted-partial-maxsat-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -52315,7 +55101,8 @@
         "C10-weighted-partial-maxsat-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -52351,7 +55138,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -52361,7 +55149,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -52410,7 +55199,8 @@
         "C10-directed-hamiltonian-path-binary-ilp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -52775,7 +55565,8 @@
         "C10-directed-hamiltonian-path-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -52788,7 +55579,8 @@
         "C10-directed-hamiltonian-path-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -52801,7 +55593,8 @@
         "C10-directed-hamiltonian-path-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -52959,7 +55752,8 @@
         "C10-directed-hamiltonian-path-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -53428,7 +56222,8 @@
         "C10-undirected-hamiltonian-path-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -53441,7 +56236,8 @@
         "C10-undirected-hamiltonian-path-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -53454,7 +56250,8 @@
         "C10-undirected-hamiltonian-path-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -53612,7 +56409,8 @@
         "C10-undirected-hamiltonian-path-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -53645,7 +56443,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -53655,7 +56454,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -53704,7 +56504,8 @@
         "C10-st-directed-hamiltonian-path-binary-ilp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -54069,7 +56870,8 @@
         "C10-st-directed-hamiltonian-path-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -54082,7 +56884,8 @@
         "C10-st-directed-hamiltonian-path-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -54095,7 +56898,8 @@
         "C10-st-directed-hamiltonian-path-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -54253,7 +57057,8 @@
         "C10-st-directed-hamiltonian-path-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -54289,7 +57094,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -54299,7 +57105,9 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption",
+        "computed-star-conflicts"
       ]
     },
     {
@@ -54351,7 +57159,8 @@
         "C10-steiner-tree-binary-ilp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -54716,7 +57525,8 @@
         "C10-steiner-tree-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -54729,7 +57539,8 @@
         "C10-steiner-tree-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -54742,7 +57553,8 @@
         "C10-steiner-tree-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -54900,7 +57712,8 @@
         "C10-steiner-tree-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -54939,7 +57752,8 @@
         "C10-dominating-set-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -54952,7 +57766,8 @@
         "C10-dominating-set-3sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -55004,7 +57819,8 @@
         "C10-dominating-set-binary-ilp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -55366,7 +58182,8 @@
         "C10-dominating-set-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -55379,7 +58196,8 @@
         "C10-dominating-set-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -55392,7 +58210,8 @@
         "C10-dominating-set-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -55550,7 +58369,8 @@
         "C10-dominating-set-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -56099,7 +58919,8 @@
         "C10-set-packing-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -56147,7 +58968,8 @@
         "C10-set-packing-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -56317,7 +59139,8 @@
         "C10-set-packing-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -56353,7 +59176,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -56363,7 +59187,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -56412,7 +59237,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -56771,7 +59597,8 @@
         "C10-x3c-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -56784,7 +59611,8 @@
         "C10-x3c-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -56797,7 +59625,8 @@
         "C10-x3c-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -56955,7 +59784,8 @@
         "C10-x3c-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -57424,7 +60254,8 @@
         "C10-3-dimensional-matching-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -57437,7 +60268,8 @@
         "C10-3-dimensional-matching-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -57450,7 +60282,8 @@
         "C10-3-dimensional-matching-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -57608,7 +60441,8 @@
         "C10-3-dimensional-matching-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -57647,7 +60481,8 @@
         "C10-perfect-3-dimensional-matching-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -57660,7 +60495,8 @@
         "C10-perfect-3-dimensional-matching-3sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -57709,7 +60545,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -58065,7 +60902,8 @@
         "C10-perfect-3-dimensional-matching-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -58078,7 +60916,8 @@
         "C10-perfect-3-dimensional-matching-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -58091,7 +60930,8 @@
         "C10-perfect-3-dimensional-matching-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -58249,7 +61089,8 @@
         "C10-perfect-3-dimensional-matching-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -58285,7 +61126,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -58295,7 +61137,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -58347,7 +61190,8 @@
         "C10-positive-1-in-3sat-binary-ilp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -58706,7 +61550,8 @@
         "C10-positive-1-in-3sat-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -58719,7 +61564,8 @@
         "C10-positive-1-in-3sat-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -58732,7 +61578,8 @@
         "C10-positive-1-in-3sat-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -58890,7 +61737,8 @@
         "C10-positive-1-in-3sat-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -58926,7 +61774,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -58936,7 +61785,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -58988,7 +61838,8 @@
         "C10-1-in-3sat-binary-ilp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -59347,7 +62198,8 @@
         "C10-1-in-3sat-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -59360,7 +62212,8 @@
         "C10-1-in-3sat-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -59373,7 +62226,8 @@
         "C10-1-in-3sat-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -59531,7 +62385,8 @@
         "C10-1-in-3sat-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -59567,7 +62422,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -59577,7 +62433,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -59629,7 +62486,8 @@
         "C10-nae-3sat-binary-ilp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -59989,7 +62847,8 @@
         "C10-nae-3sat-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -60002,7 +62861,8 @@
         "C10-nae-3sat-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -60015,7 +62875,8 @@
         "C10-nae-3sat-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -60173,7 +63034,8 @@
         "C10-nae-3sat-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -60209,7 +63071,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -60219,7 +63082,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -60271,7 +63135,8 @@
         "C10-positive-nae-3sat-binary-ilp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -60631,7 +63496,8 @@
         "C10-positive-nae-3sat-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -60644,7 +63510,8 @@
         "C10-positive-nae-3sat-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -60657,7 +63524,8 @@
         "C10-positive-nae-3sat-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -60815,7 +63683,8 @@
         "C10-positive-nae-3sat-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -60851,7 +63720,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -60861,7 +63731,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -60913,7 +63784,8 @@
         "C10-circuit-sat-binary-ilp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -61291,7 +64163,8 @@
         "C10-circuit-sat-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -61304,7 +64177,8 @@
         "C10-circuit-sat-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -61462,7 +64336,8 @@
         "C10-circuit-sat-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -61501,7 +64376,8 @@
         "C10-pseudo-boolean-sat-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -61514,7 +64390,8 @@
         "C10-pseudo-boolean-sat-3sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -61951,7 +64828,8 @@
         "C10-pseudo-boolean-sat-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -61974,7 +64852,8 @@
         "C10-pseudo-boolean-sat-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -62132,7 +65011,8 @@
         "C10-pseudo-boolean-sat-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -62171,7 +65051,8 @@
         "C10-qubo-threshold-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -62184,7 +65065,8 @@
         "C10-qubo-threshold-3sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -62233,7 +65115,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -62601,7 +65484,8 @@
         "C10-qubo-threshold-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -62614,7 +65498,8 @@
         "C10-qubo-threshold-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -62782,7 +65667,8 @@
         "C10-qubo-threshold-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -62818,7 +65704,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -62828,7 +65715,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -62880,7 +65768,8 @@
         "C10-finite-csp-binary-ilp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -63248,7 +66137,8 @@
         "C10-finite-csp-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -63261,7 +66151,8 @@
         "C10-finite-csp-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -63274,7 +66165,8 @@
         "C10-finite-csp-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -63416,7 +66308,8 @@
         "C10-finite-csp-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -63452,7 +66345,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -63462,7 +66356,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -63514,7 +66409,8 @@
         "C10-binary-csp-binary-ilp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -63882,7 +66778,8 @@
         "C10-binary-csp-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -63895,7 +66792,8 @@
         "C10-binary-csp-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -63908,7 +66806,8 @@
         "C10-binary-csp-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -64050,7 +66949,8 @@
         "C10-binary-csp-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -64089,7 +66989,8 @@
         "C10-list-3-coloring-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -64102,7 +67003,8 @@
         "C10-list-3-coloring-3sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -64154,7 +67056,8 @@
         "C10-list-3-coloring-binary-ilp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -64522,7 +67425,8 @@
         "C10-list-3-coloring-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -64535,7 +67439,8 @@
         "C10-list-3-coloring-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -64548,7 +67453,8 @@
         "C10-list-3-coloring-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -64695,7 +67601,8 @@
         "C10-list-3-coloring-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -64734,7 +67641,8 @@
         "C10-precoloring-extension-3-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -64747,7 +67655,8 @@
         "C10-precoloring-extension-3-3sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -64799,7 +67708,8 @@
         "C10-precoloring-extension-3-binary-ilp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -65167,7 +68077,8 @@
         "C10-precoloring-extension-3-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -65180,7 +68091,8 @@
         "C10-precoloring-extension-3-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -65193,7 +68105,8 @@
         "C10-precoloring-extension-3-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -65340,7 +68253,8 @@
         "C10-precoloring-extension-3-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -65376,7 +68290,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -65386,7 +68301,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -65438,7 +68354,8 @@
         "C10-graph-homomorphism-binary-ilp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -65806,7 +68723,8 @@
         "C10-graph-homomorphism-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -65819,7 +68737,8 @@
         "C10-graph-homomorphism-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -65832,7 +68751,8 @@
         "C10-graph-homomorphism-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -65982,7 +68902,8 @@
         "C10-graph-homomorphism-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -66018,7 +68939,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -66028,7 +68950,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -66080,7 +69003,8 @@
         "C10-subgraph-isomorphism-binary-ilp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -66448,7 +69372,8 @@
         "C10-subgraph-isomorphism-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -66461,7 +69386,8 @@
         "C10-subgraph-isomorphism-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -66474,7 +69400,8 @@
         "C10-subgraph-isomorphism-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -66624,7 +69551,8 @@
         "C10-subgraph-isomorphism-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -66660,7 +69588,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -66670,7 +69599,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -66722,7 +69652,8 @@
         "C10-induced-subgraph-isomorphism-binary-ilp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -67090,7 +70021,8 @@
         "C10-induced-subgraph-isomorphism-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -67103,7 +70035,8 @@
         "C10-induced-subgraph-isomorphism-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -67116,7 +70049,8 @@
         "C10-induced-subgraph-isomorphism-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -67266,7 +70200,8 @@
         "C10-induced-subgraph-isomorphism-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -67302,7 +70237,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -67312,7 +70248,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -67364,7 +70301,8 @@
         "C10-feedback-vertex-set-binary-ilp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -67738,7 +70676,8 @@
         "C10-feedback-vertex-set-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -67751,7 +70690,8 @@
         "C10-feedback-vertex-set-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -67764,7 +70704,8 @@
         "C10-feedback-vertex-set-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -67919,7 +70860,8 @@
         "C10-feedback-vertex-set-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -67955,7 +70897,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -67965,7 +70908,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -68017,7 +70961,8 @@
         "C10-directed-feedback-vertex-set-binary-ilp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -68391,7 +71336,8 @@
         "C10-directed-feedback-vertex-set-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -68404,7 +71350,8 @@
         "C10-directed-feedback-vertex-set-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -68417,7 +71364,8 @@
         "C10-directed-feedback-vertex-set-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -68572,7 +71520,8 @@
         "C10-directed-feedback-vertex-set-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -68608,7 +71557,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -68618,7 +71568,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -68670,7 +71621,8 @@
         "C10-directed-feedback-arc-set-binary-ilp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -69044,7 +71996,8 @@
         "C10-directed-feedback-arc-set-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -69057,7 +72010,8 @@
         "C10-directed-feedback-arc-set-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -69070,7 +72024,8 @@
         "C10-directed-feedback-arc-set-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -69225,7 +72180,8 @@
         "C10-directed-feedback-arc-set-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -69261,7 +72217,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -69271,7 +72228,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -69323,7 +72281,8 @@
         "C10-odd-cycle-transversal-binary-ilp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -69697,7 +72656,8 @@
         "C10-odd-cycle-transversal-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -69710,7 +72670,8 @@
         "C10-odd-cycle-transversal-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -69723,7 +72684,8 @@
         "C10-odd-cycle-transversal-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -69878,7 +72840,8 @@
         "C10-odd-cycle-transversal-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -69914,7 +72877,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -69924,7 +72888,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -69976,7 +72941,8 @@
         "C10-vertex-clique-partition-binary-ilp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -70353,7 +73319,8 @@
         "C10-vertex-clique-partition-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -70366,7 +73333,8 @@
         "C10-vertex-clique-partition-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -70379,7 +73347,8 @@
         "C10-vertex-clique-partition-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -71015,7 +73984,8 @@
         "C10-longest-path-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -71028,7 +73998,8 @@
         "C10-longest-path-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -71041,7 +74012,8 @@
         "C10-longest-path-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -71199,7 +74171,8 @@
         "C10-longest-path-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -71677,7 +74650,8 @@
         "C10-longest-cycle-circuit-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -71690,7 +74664,8 @@
         "C10-longest-cycle-pseudo-boolean-sat"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-linear-bounds"
       ]
     },
     {
@@ -71703,7 +74678,8 @@
         "C10-longest-cycle-qubo-threshold"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -71861,7 +74837,8 @@
         "C10-longest-cycle-vertex-clique-partition"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-cnf-subsumption"
       ]
     },
     {
@@ -75931,7 +78908,9 @@
       "local_component_certificates": [],
       "lean_scoped_components": [
         "normalized-coloring-label-width",
-        "normalized-coloring-cnf-exact"
+        "normalized-coloring-cnf-exact",
+        "normalized-coloring-routes-exact",
+        "normalized-coloring-routes-strict_division"
       ],
       "component_scope": null
     },
@@ -75957,7 +78936,9 @@
       "local_component_certificates": [],
       "lean_scoped_components": [
         "normalized-coloring-label-width",
-        "normalized-coloring-cnf-exact"
+        "normalized-coloring-cnf-exact",
+        "normalized-coloring-routes-exact",
+        "normalized-coloring-routes-strict_division"
       ],
       "component_scope": null
     },

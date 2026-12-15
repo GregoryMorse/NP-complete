@@ -1,7 +1,7 @@
 """Named, limited final-stage comparisons for exact routes of the atlas."""
 
 from collections import Counter
-import json
+import csv
 from pathlib import Path
 
 
@@ -57,11 +57,16 @@ UNCHANGED = {'capacity','conflicts','costs'}
 
 
 def plans(entries):
-    """Keep the original comparison set when the full-program audit is added."""
-    atlas = json.loads((Path(__file__).parents[2]/'optimality_atlas.json').read_bytes())
-    pending = {(c['source'],c['target']) for c in atlas['cells']
-               if c['source'] != c['target'] and
-               not set(c.get('lean_scoped_route_components', ())) - {'exact-route-portfolio'}}
+    """Rebuild the reviewed comparisons independently of new proof attachments.
+
+    Only the pair list is an input. Derive the programs from the executable
+    registry so an index replay can still detect changes to the chosen steps.
+    """
+    with Path(__file__).with_name('comparisons.csv').open(encoding='utf-8', newline='') as stream:
+        pairs = [(r['source'], r['target']) for r in csv.DictReader(stream)]
+    pending = set(pairs)
+    if len(pending) != len(pairs) or any(s == t for s, t in pairs):
+        raise ValueError('Expected distinct off-diagonal comparisons')
     for e in entries:
         s, t = e['source'], e['target']
         if (s,t) not in pending or e['counting'] != 'bijective' or e['status'] != 'tested':

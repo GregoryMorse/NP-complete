@@ -63,7 +63,13 @@ def proof_links(component, anchors):
     for name in resolved:
         by_file.setdefault(anchors[name][0], name)
     optima = [name for name in resolved if name.endswith(('_size_optimum', '.optimal', '.minimum'))]
-    chosen = dict.fromkeys([*optima[:4], *by_file.values(), *resolved])
+    preferred = [name for name in resolved if name in (
+        'NPFormal.AtlasCNF.size_minimum', 'NPFormal.AtlasCNF.frontend_minima',
+        'NPFormal.AtlasCNF.satisfied', 'NPFormal.AtlasCNF.counts',
+        'NPFormal.AtlasConflict.amo_minimum', 'NPFormal.AtlasConflict.minimum',
+        'NPFormal.AtlasConflict.correct', 'NPFormal.AtlasConflict.attained',
+        'NPFormal.AtlasLinear.minima', 'NPFormal.AtlasLinear.exactPB', 'NPFormal.AtlasLinear.exactILP')]
+    chosen = dict.fromkeys([*preferred, *optima[:4], *by_file.values(), *resolved])
     return [[name, *anchors[name][:2]] for name in list(chosen)[:10]]
 
 
@@ -101,6 +107,7 @@ def evidence(atlas, routes, nodes, terminal):
     steps = {p['id']: p['lean_scoped_components'] for p in atlas['primitives']}
     plans = defaultdict(list)
     portfolios = {}
+    bases = defaultdict(list)
     components = {c['id']: c for c in atlas['shared_formal_components']['components']}
     for c in components.values():
         if c['evidence'] != 'kernel_checked_component':
@@ -121,6 +128,9 @@ def evidence(atlas, routes, nodes, terminal):
             related[route_id].append(key)
         for plan in c.get('witness_width_plans', []):
             plans[plan['source'], plan['target']].append((key, plan['steps']))
+        if key in ('computed-cnf-subsumption', 'computed-linear-bounds', 'computed-star-conflicts'):
+            for cell in c['scoped_route_cells']:
+                bases[cell['program']].append((cell, key))
         if key == 'exact-route-portfolio':
             for row in json.loads((NP / report).read_bytes())['plans']:
                 portfolios[row['source'],row['target']] = row['paths']
@@ -165,9 +175,14 @@ def evidence(atlas, routes, nodes, terminal):
         if r['steps'] in candidates:
             matched.append('exact-route-portfolio')
         plan = finals.get(r['id'])
+        for basis, proof in bases.get(r['id'], ()):
+            if (not plan or plan['family'] != basis['family'] or pair != (basis['source'], basis['target'])
+                    or proof not in scope):
+                raise ValueError(f'wrong computed basis attachment for {pair}')
+            matched.append(proof)
         if plan and (r['steps'] != plan['steps'] or r['counting'] != 'bijective' or
                      pair != (plan['source'], plan['target']) or identity or
-                     set(scope) - {'exact-route-portfolio'}):
+                     set(scope) != set(matched)):
             raise ValueError(f'wrong final-stage attachment for {pair}')
         indexed.append(dict(r, terminal=plan['family'] if plan else None, scope=scope,
                             compared=matched, attained=attained, identity=identity, tiny=tiny,

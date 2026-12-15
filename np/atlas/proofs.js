@@ -58,9 +58,21 @@ function showProofs(){
       <div class="refs">${proofLink(file+'#L'+line,name)}</div>`;
   }else if(final){
     const refs=[final.link,...(current.terminal==='square'?db.proofs.square:[]),...(gate?db.proofs.orGate:[])];
+    if(current.compared.includes('computed-cnf-subsumption')){
+      const goal=current.terminal==='clauses'?'size_minimum':'frontend_minima';
+      refs.push(db.proofs.records['computed-cnf-subsumption'].links.find(([name])=>name.endsWith('.'+goal)));
+    }
+    if(current.compared.includes('computed-linear-bounds')){
+      refs.push(db.proofs.records['computed-linear-bounds'].links.find(([name])=>name.endsWith('.minima')));
+    }
+    const star=current.compared.includes('computed-star-conflicts');
+    if(star){
+      refs.push(db.proofs.records['computed-star-conflicts'].links.find(([name])=>name.endsWith('.amo_minimum')));
+    }
     const gateText=gate?'<p>For this OR, two retained inputs, one clause and two literal occurrences attain the minimum among CNFs retaining these inputs, even with arbitrary existential helpers. The B07 output wire costs one additional bit and three more clauses.</p>':'';
     $('proofSummary').innerHTML=`<h3>${gate?'Asserted OR · minimum':esc(final.label)}</h3>${gateText}
       <p>${esc(final.scope)}</p>
+      ${star?'<p>The special star branch bypasses subsumption. If every edge has the same positive weight and only one fits, any equivalent CNF with no helpers needs at least one clause per pair of edges. If all edges fit together, no clauses are needed.</p>':''}
       <p class="note">This bound fixes the earlier steps. Lean verifies the mathematical bound under its stated hypotheses. The Python compiler and its correspondence to those hypotheses are tested separately.</p>
       <div class="refs">${refs.map(([name,file,line])=>proofLink(file+'#L'+line,name)).join('')}${proofLink('research/atlas/README.md','Comparison classes')}</div>`;
   }else if(tiny){
@@ -113,10 +125,15 @@ function initProofMap(options){
   const info=db.proofs;
   $('manifest').innerHTML=proofLink('optimality_atlas.json','Route audit JSON')+proofLink('research/atlas/comparisons.csv','Final stages CSV')+proofLink('OPTIMALITY.md','Research notes');
   const pairs=new Map();
+  const score=r=>[Number(!!r.terminal),Number(r.counting==='bijective'),
+    Number(r.counting==='constant_factor'),r.compared.length];
   for(const route of db.routes){
     if(strip(route.target)!==route.target)continue;
     const id=route.source+'/'+route.target, old=pairs.get(id);
-    if(!old||route.terminal||(!old.terminal&&route.compared.length>old.compared.length))pairs.set(id,route);
+    // Prefer a proved comparison on the original witness convention.
+    const candidate=score(route), prior=old&&score(old);
+    const diff=old?candidate.findIndex((v,i)=>v!==prior[i]):-1;
+    if(!old||diff>=0&&candidate[diff]>prior[diff])pairs.set(id,route);
   }
   const diagonal=[...pairs.values()].filter(r=>r.identity);
   const terminal=[...pairs.values()].filter(r=>r.terminal).length;
@@ -124,38 +141,177 @@ function initProofMap(options){
   const raw=info.raw, totals=info.gapCounts;
   $('rawTotals').textContent=`Raw exact counts · ${raw.closed.toLocaleString('en-US')} closed (${raw.implemented.toLocaleString('en-US')} implemented, ${raw.proved_impossible} proven impossible). Of ${raw.deferred} deferred pairs, ${totals.would_compute_SAT_count_in_FP||0} would put #SAT in FP and ${totals.would_imply_P_eq_NP||0} have only a P = NP implication. Each gap offers scaled and normalized alternatives.`;
   $('proofTotals').textContent=`${info.scoped.toLocaleString('en-US')} pairs have scoped audits, including ${diagonal.length} identities and ${portfolio} finite route portfolios. ${terminal} pairs also have final-stage bounds. ${info.width} pairs have witness-width results. Global optima recorded for ${info.globalCount} pairs.`;
-  const list=()=>{
-    const source=$('proofSource').value, filter=$('proofFilter').value;
-    const rows=[];
-    for(const [target,label] of options){
-      const route=pairs.get(source+'/'+target), keys=route.scope;
-      if((filter==='portfolio'&&!route.programs)||(filter==='rawGap'&&!route.rawGap))continue;
-      const scoped=route.identity||keys.length>0, width=keys.some(id=>id.startsWith('witness-width-'));
-      if((filter==='terminal'&&!route.terminal)||(filter==='scoped'&&!keys.length)||(filter==='identity'&&!route.identity)||(filter==='width'&&!width))continue;
-      if(Object.hasOwn(gapLabels,filter)&&filter!==route.rawGap)continue;
-      const badge=filter==='rawGap'||Object.hasOwn(gapLabels,filter)?gapLabels[route.rawGap]:
-        filter==='terminal'?'Final-stage bound':route.programs?'Finite portfolio':route.identity?'Identity optimum':width?'Width bound':keys.length?'Scoped result':'No route result';
-      rows.push(`<button data-route="${esc(route.id)}"><span>${esc(label)}</span><span class="badge ${scoped||route.terminal?'supported':'neutral'}">${badge}</span>${icon('next')}</button>`);
-    }
-    $('proofRows').innerHTML=rows.join('')||'<p class="note">No targets match this filter for the selected source.</p>';
-    $('proofRows').scrollTop=0;
-    $('matched').textContent=rows.length+' of '+options.length+' targets';
-  };
   optionList('proofSource',options);
-  $('proofFilter').onchange=$('proofSource').onchange=list;
-  $('proofMapBtn').onclick=$('allProofs').onclick=()=>{
-    $('proofSource').value=current.source;
-    $('proofFilter').value='all';
-    list();$('proofMap').showModal();
-  };
-  $('proofRows').onclick=e=>{
-    const route=e.target.closest('[data-route]')?.dataset.route;
-    if(!route)return;
+  const show=initPairGrid(options,pairs,r=>{
     $('proofMap').close();
-    const r=db.routes.find(r=>r.id===route);
     $('source').value=r.source;$('target').value=r.target;
     selectPair(r);
     $('proofs').focus();
-  };
+  });
+  $('proofMapBtn').onclick=$('allProofs').onclick=show;
   $('proofBadge').onclick=()=>$('proofs').focus();
+}
+
+// The same two axes drive all three views. A raw outcome belongs to a pair,
+// a scoped bound to a named construction and a diagram to one specific step.
+function initPairGrid(options,pairs,openProof){
+  const grid=$('pairGrid'), n=options.length, studies=studyIndex();
+  const labels={
+    identity:'Identity',computed:'Clause or linear minimum',terminal:'Other final stage',
+    scoped:'Other scoped audit',open:'Open',implemented:'Exact reduction',
+    impossible:'Proven impossible',would_compute_SAT_count_in_FP:'Would put #SAT in FP',
+    would_imply_P_eq_NP:'P = NP implication only',direct:'Single step',composed:'Step in a route',none:'No diagram'
+  };
+  const keys=options.map(([key])=>key);
+  const items=[];
+  grid.style.setProperty('--count',n);
+  $('mapDims').textContent=n+' × '+n;
+  // Roving focus keeps all cells accessible without adding 2,500 tab stops.
+  grid.innerHTML=keys.map((source,y)=>'<div role="row">'+keys.map((target,x)=>{
+    const route=pairs.get(source+'/'+target);
+    const study=studies.get(source)?.get(target);
+    const computed=route.compared.some(k=>k==='computed-cnf-subsumption'||k==='computed-linear-bounds');
+    const scoped=route.identity?'identity':computed?'computed':route.terminal?'terminal':route.scope.length?'scoped':'open';
+    const raw=route.rawGap||'implemented', art=!study?'none':study.depth===1?'direct':'composed';
+    const name=options[y][1]+' → '+options[x][1];
+    items.push({source,target,route,study,scoped,raw,art,name,x,y});
+    return '<button role="gridcell" tabindex="-1" data-pos="'+(y*n+x)+'"></button>';
+  }).join('')+'</div>').join('');
+  const cells=[...grid.querySelectorAll('button')];
+  let selected, view, filter, shown, preset;
+  const byId=new Map(db.routes.map(r=>[r.id,r]));
+  function axes(i){
+    const {x,y}=items[i];
+    $('axisRow').textContent='↓ '+options[y][1];
+    $('axisCol').textContent=options[x][1]+' →';
+  }
+  grid.onpointerover=e=>{
+    if(e.target.dataset.pos!=null)axes(+e.target.dataset.pos);
+  };
+  grid.onpointerleave=()=>axes(selected);
+  function choose(i,focus=false){
+    if(selected!=null){
+      cells[selected].tabIndex=-1;
+      cells[selected].removeAttribute('aria-selected');
+    }
+    selected=i;
+    axes(i);
+    const c=cells[i], entry=items[i];
+    c.tabIndex=0;
+    c.setAttribute('aria-selected','true');
+    if(focus)c.focus({preventScroll:true});
+    grid.style.setProperty('--row',entry.y);
+    grid.style.setProperty('--col',entry.x);
+    $('mapPair').textContent=entry.name;
+    $('mapStatus').textContent=view==='scoped'&&entry.route.terminal
+      ? db.proofs.terminal[entry.route.terminal].label:labels[entry[view]];
+    $('proofSource').value=entry.source;
+    const art=$('mapStudy');
+    art.hidden=!entry.study;
+    preset=null;
+    if(entry.study){
+      const [route,id,,caption]=entry.study.study;
+      preset=preferred(byId.get(route),id);
+      art.title='Study '+caption;
+      art.setAttribute('aria-label',art.title);
+      const k=scale(preset.route.examples[preset.key]), kind=mode(preset.route);
+      const note=kind==='normalized'?'Normalized':kind==='decision_only'?'Decision':
+        kind==='constant_factor'?(k?'Scaled ×'+k:'Scaled'):'Exact';
+      art.innerHTML=thumbnail(preset)+'<span>'+note+' gadget '+icon('next')+'</span>';
+    }
+    list(entry);
+  }
+  function matches(e){
+    switch(filter){
+      case 'all': case 'raw':return true;
+      case 'illustrated':return !!e.study;
+      case 'portfolio':return !!e.route.programs;
+      case 'terminal':return !!e.route.terminal;
+      case 'width':return e.route.scope.some(key=>key.startsWith('witness-width-'));
+      case 'scoped':return e.route.scope.length>0;
+      case 'rawGap':return !!e.route.rawGap;
+      default:return e.raw===filter||e.scoped===filter;
+    }
+  }
+  function list(entry){
+    const rows=[];
+    for(const i of shown[entry.y]){
+      const e=items[i], r=e.route;
+      const badge=filter==='portfolio'?'Finite portfolio':filter==='width'?'Width bound':
+        filter==='terminal'?'Final-stage bound':view==='raw'&&r.rawGap?gapLabels[r.rawGap]:labels[e[view]];
+      rows.push(`<button data-route="${esc(r.id)}" data-index="${i}" ${i===selected?'aria-current="true"':''}>
+        <span>${esc(options[e.x][1])}</span><span class="badge" data-kind="${e[view]}">${esc(badge)}</span>${icon('next')}</button>`);
+    }
+    const box=$('proofRows');
+    box.innerHTML=rows.join('')||'<p class="note">No targets match this filter for the selected source.</p>';
+    const active=box.querySelector('[aria-current]');
+    box.scrollTop=active?active.offsetTop-box.clientHeight/2+active.offsetHeight/2:0;
+    $('matched').textContent=rows.length+' of '+n+' targets';
+  }
+  function refresh(i){
+    filter=$('proofFilter').value;
+    view=filter==='illustrated'?'art':filter==='raw'||filter==='rawGap'||Object.hasOwn(gapLabels,filter)?'raw':'scoped';
+    const tab=view==='art'?'illustrated':view==='raw'?'raw':'all';
+    $('mapHint').textContent='Pick a square or use the arrow keys. Press Enter to open '+
+      (view==='art'?'its gadget when available.':'its evidence.');
+    for(const b of $('mapViews').children)b.setAttribute('aria-pressed',String(b.dataset.view===tab));
+    const totals=new Map();
+    shown=keys.map(()=>[]);
+    for(const [j,e] of items.entries()){
+      const c=cells[j], key=e[view], match=matches(e);
+      if(match)shown[e.y].push(j);
+      c.dataset.kind=key;
+      c.classList.toggle('dim',!match&&view!=='art');
+      c.title=e.name+' · '+labels[key];
+      c.setAttribute('aria-label',c.title);
+      totals.set(key,(totals.get(key)||0)+1);
+    }
+    $('mapKey').innerHTML=Object.keys(labels).filter(k=>totals.has(k)).map(k=>
+      `<span data-kind="${k}"><i></i>${esc(labels[k])} <b>${totals.get(k).toLocaleString('en-US')}</b></span>`).join('');
+    choose(i);
+  }
+  function visit(p){
+    $('proofMap').close();
+    visitPreset(p);
+    window.scrollTo(0,0);
+  }
+  function open(i){
+    const e=items[i];
+    if(view==='art'&&e.study){
+      const [r,id]=e.study.study;
+      visit(preferred(byId.get(r),id));
+    }else openProof(e.route);
+  }
+  $('openPair').onclick=()=>openProof(items[selected].route);
+  $('mapStudy').onclick=()=>visit(preset);
+  $('mapViews').onclick=e=>{
+    const v=e.target.closest('button')?.dataset.view;
+    if(v){$('proofFilter').value=v;refresh(selected)}
+  };
+  grid.onclick=e=>{
+    const c=e.target.closest('button');
+    if(c)choose(Number(c.dataset.pos));
+  };
+  grid.onkeydown=e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
+    const {x,y}=items[selected];
+    const moves={ArrowUp:-n,ArrowDown:n,ArrowLeft:x?-1:0,ArrowRight:x<n-1?1:0,Home:-x,End:n-x-1};
+    if(e.key==='Enter'){e.preventDefault();open(selected);return}
+    if(!Object.hasOwn(moves,e.key))return;
+    e.preventDefault();
+    const next=selected+moves[e.key];
+    if(items[next])choose(next,true);
+  };
+  $('proofFilter').onchange=()=>refresh(selected);
+  $('proofSource').onchange=()=>choose($('proofSource').selectedIndex*n+items[selected].x);
+  $('proofRows').onclick=e=>{
+    const b=e.target.closest('[data-index]');
+    if(b)open(Number(b.dataset.index));
+  };
+  return ()=>{
+    $('proofFilter').value='all';
+    $('proofMap').showModal();
+    $('proofMap').scrollTop=0;
+    refresh(keys.indexOf(current.source)*n+keys.indexOf(strip(current.target)));
+  };
 }

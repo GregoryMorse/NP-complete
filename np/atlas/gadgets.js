@@ -187,15 +187,44 @@ function tourStudy(kind,layout,w,i){
     `${optional?'Clause':'Constraint'} ${j+1} uses logical vertex ${c}. ${w?(via?'This tour takes the detour.':'This tour bypasses this port.'):'No tour selected.'}`];
 }
 
-function tripleStudy(i,n){
-  const points=[[109,143],[270,143],[431,143]],ids=[3*i,3*i+1,3*i+2];
-  let body=lineAt([25,143],[515,143],ink)+labelAt(270,37,'Directed vertex '+i,violet,17);
-  points.forEach((xy,j)=>{
-    body+=dotAt(xy,ids[j],ids[j],j===1?teal:violet)+labelAt(xy[0],191,['In','Middle','Out'][j]);
-  });
-  return [plate('Undirected replacement path',body),'Force a traversal through three vertices',
-    'Only the ends connect to other blocks. The degree-two middle forces both internal edges. An arc u → v becomes an undirected edge from out(u) to in(v).',
-    `${n} directed vertices become ${3*n} undirected vertices. A tour and its reversal count once.`];
+// The same wiring is emitted by H02 and inside the direct SAT port compiler.
+// Follow the incident edges in the selected tour irrespective of its orientation.
+function tripleEnds(q,i,w){
+  const first=3*i,last=first+2;
+  const adjacent=(u,omit)=>q.edges.flatMap(([a,b])=>a===u&&b!==omit?[b]:b===u&&a!==omit?[a]:[]);
+  function neighbor(u){
+    const choices=adjacent(u,first+1);
+    if(!w)return choices[0];
+    const k=w.indexOf(u), prev=w[(k+w.length-1)%w.length];
+    return prev===first+1?w[(k+1)%w.length]:prev;
+  }
+  return [neighbor(first),neighbor(last)];
+}
+function tripleStudy(i,n,q,w,internal){
+  const [before,after]=tripleEnds(q,i,w), color=w?teal:violet;
+  const a=3*i,b=a+1,c=a+2;
+  const prior=before==null?null:Math.floor(before/3), next=after==null?null:Math.floor(after/3);
+  const mid=[270,60], chain=[[145,172],[270,172],[395,172]];
+  let body=rounded(102,124,336,110,tint)+labelAt(270,15,
+    internal?'Logical port graph':'Directed graph',violet,15);
+  for(const [x,v,neighbor,side] of [[39,prior,before,0],[501,next,after,2]]){
+    if(neighbor==null)continue;
+    const top=[x,60], bottom=[x,172];
+    body+=lineAt(side?mid:top,side?top:mid,color,false,true,2.6);
+    body+=lineAt(bottom,chain[side],color,false,false,2.6)+lineAt([x,82],[x,150],faint,true);
+    body+=dotAt(top,v,v,color)+dotAt(bottom,neighbor,neighbor,color);
+    body+=labelAt(x,215,side?'In':'Out',ink,13);
+  }
+  body+=dotAt(mid,i,i,violet)+lineAt([270,83],[270,131],violet,true,true);
+  body+=lineAt(chain[0],chain[2],ink,false,false,3);
+  for(const [k,id] of [a,b,c].entries()){
+    body+=dotAt(chain[k],id,id,k===1?violet:color)+labelAt(chain[k][0],215,['In','Middle','Out'][k]);
+  }
+  return [plate('Directed arcs and their undirected replacement path',body),'Force a traversal through three vertices',
+    'Only the ends connect to other blocks. Vertex '+b+' has degree two, forcing both internal edges. An arc u → v becomes the edge from out(u) to in(v).',
+    (w?'The tour uses '+before+' – '+a+' – '+b+' – '+c+' – '+after+', up to reversal. ':
+      'One incident arc is shown on each side where available. ')+
+      (internal?n+' logical vertices are emitted directly as '+(3*n)+' vertices.':n+' directed vertices become '+(3*n)+' undirected vertices.')];
 }
 
 // Check every row, including rejecting inputs absent from the witness browser.
@@ -231,9 +260,10 @@ function partsFor(route,t){
     if([t.path[i],t.path[i+1]].every(k=>!db.nodes[k].full&&db.nodes[k].instance.length<=80000)){
       familyParts(key,getNode(t.path[i]),getNode(t.path[i+1]),(id,name,n,render)=>add(id,name,n,i,render));
     }
-    if(key==='H02'&&!node.full){
+    if((key==='H02'||/^H06D?-/.test(key))&&!node.full){
       const n=getNode(t.path[i+1]).params.n_v;
-      if(n)add('triple','In · middle · out',n/3,i);
+      // The constant-true triangle has no port edges.
+      if(n>=6&&n%3===0)add('triple','In · middle · out',n/3,i);
     }
     if(!p||node.full)return;
     if(p.kind==='circuit'&&p.inputs>0&&p.inputs<=4&&!db.nodes[t.path[i]].full){
@@ -277,7 +307,7 @@ function detailFor(item,t=trace,route=current,j=piece,word=renderedWord,selected
   const q=target.object.fields, w=word(i+1), x=word(i);
   if(item.render)return item.render(j,x,w);
   if(id==='truth')return source.object.model==='CircuitSAT'?gateStudy(source.object.fields,q,x):gateStudy(q,source.object.fields,w);
-  if(id==='triple')return tripleStudy(j,item.n);
+  if(id==='triple')return tripleStudy(j,item.n,q,w,route.steps[i]!=='H02');
   if(p.kind==='rows')return tourStudy(id,p,w,j);
   if(p.kind==='palette')return colorStudy(id,p,w,j);
   if(p.kind==='choices'){
@@ -325,7 +355,7 @@ function detailFor(item,t=trace,route=current,j=piece,word=renderedWord,selected
 }
 
 function preferred(route,id){
-  const order=['clause','priority'].includes(id)?['ternary','paired','binary']:
+  const order=['clause','priority','clause-clique'].includes(id)?['ternary','paired','binary']:
     id==='or'?['ternary','binary']:['slack','item'].includes(id)?['paired','ternary']:['binary','wide','fixture'];
   for(const key of new Set([...order,...Object.keys(route.examples)])){
     const t=route.examples[key];

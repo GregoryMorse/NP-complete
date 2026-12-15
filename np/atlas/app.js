@@ -35,6 +35,14 @@ function readUrl(){
   $('target').value=route?strip(route.target):'3-coloring';
   selectPair(route,qs);
   if(qs.has('gallery'))$('galleryBtn').click();
+  else if(qs.has('map')){
+    $('proofMapBtn').click();
+    const filter=$('proofFilter');
+    if([...filter.options].some(o=>o.value===qs.get('map'))){
+      filter.value=qs.get('map');
+      filter.onchange();
+    }
+  }
 }
 // Remember the exact selection per construction. A fallback on a smaller
 // comparison route must never overwrite the choice on the original route.

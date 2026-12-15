@@ -1,8 +1,10 @@
 // Index the steps that can actually be illustrated, including reused steps
 // in composed routes. Prefer a short route and a nontrivial local example.
+let indexedStudies;
 function studyIndex(){
+  if(indexedStudies)return indexedStudies;
   const index=new Map(), rank=['priority','or','port','slack','split','truth','triple-or','matching','allowed',
-    'diamond','tuple','expand','dual','positions','root','travel','seam','pin','product','deletion','incidence','inequality','cnf-or'];
+    'diamond','clause-clique','tuple','expand','dual','positions','root','travel','seam','pin','product','deletion','incidence','inequality','cnf-or'];
   for(const route of db.routes){
     const target=strip(route.target);
     const group=index.get(route.source)||new Map();
@@ -17,6 +19,7 @@ function studyIndex(){
       }
     }
   }
+  indexedStudies=index;
   return index;
 }
 
@@ -126,7 +129,9 @@ function initGadgets(){
     ['GM01-3sat','pin','Precoloring','Fix the reference colors by name'],
     ['GM02','pin','List Coloring','Turn a fixed color into a singleton list'],
     ['C05','product','Binary ILP','Replace a binary product with three inequalities'],
-    ['GD02-feedback-vertex-set','deletion','Feedback Vertex Set','Break a cycle with a vertex deletion']
+    ['GD02-feedback-vertex-set','deletion','Feedback Vertex Set','Break a cycle with a vertex deletion'],
+    ['S01','clause-clique','Independent Set','See why seven satisfying rows form a clique'],
+    ['H06-3sat','triple','Undirected Hamiltonian Cycle','Follow a tour through a logical port']
   ];
   const index=studyIndex();
   const sources=[...index].map(([key,group])=>[key,title(key)+' ('+group.size+')']).sort((a,b)=>a[1].localeCompare(b[1],'en'));
