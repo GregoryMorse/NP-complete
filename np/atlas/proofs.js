@@ -72,6 +72,13 @@ function showProofs(){
         refs.push(links.find(([name])=>name.endsWith('.'+id)));
       }
     }
+    const covers=current.compared.includes('computed-permutation-covers');
+    if(covers){
+      const links=db.proofs.records['computed-permutation-covers'].links;
+      for(const id of ['CoverSupport.alternating_iff','CoverTable.optimum','CoverWalks.counts']){
+        refs.push(links.find(([name])=>name.endsWith('.'+id)));
+      }
+    }
     const star=current.compared.includes('computed-star-conflicts');
     if(star){
       refs.push(db.proofs.records['computed-star-conflicts'].links.find(([name])=>name.endsWith('.amo_minimum')));
@@ -80,6 +87,7 @@ function showProofs(){
     $('proofSummary').innerHTML=`<h3>${gate?'Asserted OR · minimum':esc(final.label)}</h3>${gateText}
       <p>${esc(final.scope)}</p>
       ${square?'<p>For each extra scoring edge, a private guard needs at least two helpers and four edges, even if its internal graph has any simple shape. One square meets both bounds. Lean also verifies the unit-clause and contradiction branches, and proves that every satisfying assignment gives exactly one cut with vertex 0 fixed.</p>':''}
+      ${covers?'<p>Every retained edge occurs in at least one permutation cover. Small examples with retained edges show a matching for each one. Covers may split into several cycles, so preserving only Hamiltonian solutions could allow more deletions. Lean checks the matching search and the original witness counts.</p>':''}
       ${star?'<p>The special star branch bypasses subsumption. If every edge has the same positive weight and only one fits, any equivalent CNF with no helpers needs at least one clause per pair of edges. If all edges fit together, no clauses are needed.</p>':''}
       <p class="note">This bound fixes the earlier steps. Lean verifies the mathematical bound under its stated hypotheses. The Python compiler and its correspondence to those hypotheses are tested separately.</p>
       <div class="refs">${refs.map(([name,file,line])=>proofLink(file+'#L'+line,name)).join('')}${proofLink('research/atlas/README.md','Comparison classes')}</div>`;
@@ -165,7 +173,7 @@ function initProofMap(options){
 function initPairGrid(options,pairs,openProof){
   const grid=$('pairGrid'), n=options.length, studies=studyIndex();
   const labels={
-    identity:'Identity',computed:'Clause or linear minimum',square:'Max Cut minimum',terminal:'Other final stage',
+    identity:'Identity',computed:'Clause or linear minimum',square:'Max Cut minimum',covers:'Cover support',terminal:'Other final stage',
     scoped:'Other scoped audit',open:'Open',implemented:'Exact reduction',
     impossible:'Proven impossible',would_compute_SAT_count_in_FP:'Would put #SAT in FP',
     would_imply_P_eq_NP:'P = NP implication only',direct:'Single step',composed:'Step in a route',none:'No diagram'
@@ -180,7 +188,9 @@ function initPairGrid(options,pairs,openProof){
     const study=studies.get(source)?.get(target);
     const computed=route.compared.some(k=>k==='computed-cnf-subsumption'||k==='computed-linear-bounds');
     const square=route.compared.includes('computed-square-contacts');
-    const scoped=route.identity?'identity':computed?'computed':square?'square':route.terminal?'terminal':route.scope.length?'scoped':'open';
+    const covers=route.compared.includes('computed-permutation-covers');
+    const scoped=route.identity?'identity':computed?'computed':square?'square':covers?'covers':
+      route.terminal?'terminal':route.scope.length?'scoped':'open';
     const raw=route.rawGap||'implemented', art=!study?'none':study.depth===1?'direct':'composed';
     const name=options[y][1]+' → '+options[x][1];
     items.push({source,target,route,study,scoped,raw,art,name,x,y});
@@ -283,7 +293,10 @@ function initPairGrid(options,pairs,openProof){
     }
     $('mapKey').innerHTML=Object.keys(labels).filter(k=>totals.has(k)).map(k=>
       `<span data-kind="${k}"><i></i>${esc(labels[k])} <b>${totals.get(k).toLocaleString('en-US')}</b></span>`).join('');
-    chooseInRow(i);
+    // Some views have no entry at all for the current source, e.g.
+    // cover support starts in the Hamiltonian family. Open a visible cell.
+    const fallback=shown[items[i].y].length?i:shown.find(row=>row.length)?.[0]??i;
+    chooseInRow(fallback);
   }
   function visit(p){
     $('proofMap').close();

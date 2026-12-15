@@ -442,7 +442,112 @@ function implicationStudy(q,j,w){
     'If either literal is false, the other must be true. The two arcs express the same clause. Each arc can propagate a forced value as soon as its premise holds.',
     `Only ${litName(-a)} and ${litName(-b)} together violate this clause.`+(w?' Green arrows have true premises.':'')];
 }
+// Given a physical edge, find a permutation cover that certifies why the
+// edge survives. A forced row is never displaced by an augmenting path.
+function coverThrough(after,index){
+  const q=after.object.fields,g=q.graph?.fields||q,n=g.nvertices;
+  const path=after.relation.endsWith('path'), size=n+Number(path);
+  const adj=Array.from({length:size},()=>[]);
+  for(const [a,b] of g.edges){
+    adj[a].push(b);
+    if(!g.directed)adj[b].push(a);
+  }
+  if(path){
+    const pinned=after.object.model==='STPath';
+    for(let i=0;i<n;i++){
+      if(!pinned||q.start===i)adj[n].push(i);
+      if(!pinned||q.end===i)adj[i].push(n);
+    }
+  }
+  function force(a,b){
+    const owner=Array(size).fill(-1);
+    owner[b]=a;
+    function augment(i,seen){
+      for(const j of adj[i]){
+        if(j===b||seen.has(j))continue;
+        seen.add(j);
+        if(owner[j]===-1||augment(owner[j],seen)){
+          owner[j]=i;
+          return true;
+        }
+      }
+      return false;
+    }
+    for(let i=0;i<size;i++)if(i!==a&&!augment(i,new Set()))return null;
+    const next=Array(size);
+    owner.forEach((i,j)=>{next[i]=j});
+    return {adj,next,a,b,n,path};
+  }
+  const [a,b]=g.edges[index];
+  return force(a,b)||(!g.directed&&force(b,a));
+}
+
+function coverStudy(after,index){
+  const {adj,next,a,b,n,path}=coverThrough(after,index);
+  const name=i=>i===n?'★':String(i), size=adj.length;
+  const step=Math.min(46,234/size),font=Math.min(15,step*.68);
+  const x=i=>151+(i-(size-1)/2)*step, y=i=>166+(i-(size-1)/2)*step;
+  let body=labelAt(146,17,'Outgoing × incoming',ink,15);
+  for(let i=0;i<size;i++){
+    body+=labelAt(x(i),y(0)-step/2-13,name(i),i===b?violet:ink,font);
+    body+=labelAt(x(0)-step/2-14,y(i),name(i),i===a?violet:ink,font);
+    for(let j=0;j<size;j++){
+      const legal=adj[i].includes(j), chosen=next[i]===j;
+      body+=rounded(x(j)-step/2+1,y(i)-step/2+1,step-2,step-2,chosen?i===a?violet:teal:pale,'none',Math.min(5,step/5));
+      if(legal)body+=`<circle cx="${x(j)}" cy="${y(i)}" r="${Math.max(1.7,step*.12)}" fill="${chosen?'white':'#8c99b6'}"><title>${name(i)} → ${name(j)}</title></circle>`;
+    }
+  }
+  const cycles=[],visited=new Set();
+  for(const root of [a,...next.keys()]){
+    if(visited.has(root))continue;
+    const group=[];
+    for(let i=root;!visited.has(i);i=next[i]){group.push(i);visited.add(i)}
+    cycles.push(group);
+  }
+  body+=labelledBox(407,44,206,37,'Keep '+name(a)+' → '+name(b),tint,violet,17);
+  body+=labelAt(407,88,cycles.length===1?'One cycle':cycles.length+' disjoint cycles',ink,15);
+  // Draw the permutation itself. For a two-cycle, offset the return
+  // arrow so both directions remain visible on the same pair of labels.
+  const columns=cycles.length===1?1:2,rows=Math.ceil(cycles.length/columns);
+  const height=184/rows;
+  cycles.forEach((group,h)=>{
+    const lone=h===cycles.length-1&&h%columns===0;
+    const cx=lone?407:h%2?466:348,cy=104+(Math.floor(h/columns)+.5)*height;
+    const two=group.length===2;
+    const radius=two?Math.min(lone?66:34,42):Math.min(height/2-13,lone?78:45);
+    const r=Math.min(two?15:16,height/2-5,two?15:radius*Math.sin(Math.PI/group.length)*.68);
+    const pts=group.map((_,k)=>{
+      const theta=2*Math.PI*k/group.length-(two?Math.PI:Math.PI/2);
+      return [cx+radius*Math.cos(theta),cy+radius*Math.sin(theta)];
+    });
+    for(const [k,i] of group.entries()){
+      const [x,y]=pts[k],[u,v]=pts[(k+1)%group.length];
+      const theta=Math.atan2(v-y,u-x),len=Math.hypot(u-x,v-y);
+      const side=two?-r*.38:0,tip=len-r-1,head=Math.min(8,(len-2*r)*.5);
+      const color=i===a?violet:teal;
+      body+=`<g transform="translate(${x} ${y}) rotate(${theta*180/Math.PI}) translate(0 ${side})">
+        <path d="M0 0 H${tip-head}" stroke="${color}" stroke-width="${i===a?3.5:2}"/>
+        <path d="M${tip} 0 l${-head} ${head*.52} v${-head*1.04}Z" fill="${color}"/></g>`;
+    }
+    for(const [k,i] of group.entries()){
+      const [x,y]=pts[k];
+      body+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${i===a?violet:teal}"/>`+
+        labelAt(x,y,name(i),'white',Math.min(14,r*1.1));
+    }
+  });
+  body+=labelAt(270,309,path?'★ closes the path for the matching test':'Dots show allowed arcs · colored cells form one cover',ink,13);
+  const what=cycles.length>1?'This cover splits into several cycles. The comparison keeps these edges even when this particular cover is disconnected.':
+    'The highlighted permutation is a single cycle. The comparison also preserves covers that split into several cycles.';
+  return [plate('Permutation cover through '+a+' to '+b,body,true),'Why this edge survives',
+    'The purple cell fixes one edge. Green cells complete the matching. Each vertex has one outgoing and one incoming arc. '+(path?'The star is temporary. ':'')+
+    'Use the arrows to inspect each retained edge.',what];
+}
+
 function tourParts(key,before,after,add){
+  if(key.startsWith('AT-min-')&&/(hamiltonian-|longest-)(path|cycle)$/.test(after.relation)){
+    const output=after.object.fields,graph=output.graph?.fields||output;
+    if(graph.nvertices<=16)add('cover','Cycle cover',graph.edges.length,j=>coverStudy(after,j));
+  }
   const a=before.object,b=after.object,p=a.fields,q=b.fields;
   const cycle=/^H01-/.test(key);
   if(b.model==='CNF'&&(cycle||key.startsWith('K25-verifier-')&&['HamiltonianPath','STPath'].includes(a.model))){

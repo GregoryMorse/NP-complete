@@ -21,8 +21,13 @@ uses its complete-graph case.
 A further 49 [compact Max Cut stages](research/atlas/square/README.md)
 minimize vertices and edges simultaneously over arbitrary simple private
 guards with one soft edge per clone. The direct-edge budget and normalized
-signed polynomial are fixed. The resulting 338 stronger comparisons
-share the same 390 portfolio pairs.
+signed polynomial are fixed.
+
+The [permutation-cover theorem](research/atlas/covers/README.md) adds
+25 graph stages. The computed graph is the unique least edge set
+preserving all permutation covers. An edge needed only by subtours
+can survive. The resulting 363 stronger comparisons share the same 390
+portfolio pairs.
 
 ## Examples of proved cross-problem minima
 

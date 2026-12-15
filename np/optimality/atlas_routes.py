@@ -58,7 +58,44 @@ def components(data):
              raw_gaps=raw,scope='Raw coloring and NAE count obstructions. Lean checks the fixed palette '
                    'exclusion, involutions and readout arithmetic. The complexity implications for the '
                    'variable palette are mathematical arguments, not unconditional exclusions.'),
-    ] + basis_components() + square_components()
+    ] + basis_components() + square_components() + cover_components()
+
+
+def cover_components():
+    """Require the complete alternating-search proof and every client replay."""
+    from np.research.atlas.covers import verify as covers
+    from .proof_reuse import current_focused_receipt
+
+    report = current_focused_receipt(covers.RECEIPT, covers.DECLARATIONS)
+    required = {*inputs(), 'research/atlas/covers/verify.py',
+                *(f'research/atlas/covers/Cover{suffix}.lean' for suffix in
+                  ('Search', 'Matching', 'Support', 'Layout', 'Tours', 'Walks', 'Table', 'Probes'))}
+    if not report or not required <= report['sha256'].keys():
+        return []
+    if any(set(a) - {'propext', 'Quot.sound', 'Classical.choice'}
+           for a in report['audited_declarations'].values()):
+        return []
+    rows = covers.entries()
+    if len(rows) != 25 or any(len(report.get('plans', {}).get(row['atlas_id'], ())) != 3 for row in rows):
+        return []
+    plans, programs, tables = covers.fixtures()
+    replay = report.get('replay', {})
+    if (plans != report.get('plans') or replay.get('programs') != len(programs)
+            or replay.get('tables') != len(tables) or replay.get('words') != 1802569
+            or replay.get('models') != 22758 or replay.get('matchings') != 52386
+            or replay.get('covers_without_tours') != 2921):
+        return []
+    return [dict(
+        evidence='kernel_checked_component', verification=covers.RECEIPT, applicable_contracts=['exact'],
+        full_primitive_optimality=False, full_route_optimality=False, id='computed-permutation-covers',
+        theorems=list(covers.DECLARATIONS),
+        scoped_route_cells=[dict(source=r['source'], target=r['target'], family=r['class'],
+                                 program=r['atlas_id']) for r in rows],
+        scope='Keep vertex labels, direction, path attachments and all permutation covers, including '
+              'disconnected cycles. The union of supported physical edges is the unique least edge '
+              'set in this class. Lean computes it, proves the alternating-cycle test for any perfect '
+              'matching, and preserves canonical spanning witnesses. Longest walks require a spanning '
+              'threshold. A comparison preserving only Hamiltonian solutions may admit fewer edges.')]
 
 
 def square_components():

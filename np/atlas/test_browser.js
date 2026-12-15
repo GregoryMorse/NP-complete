@@ -33,7 +33,7 @@
       return squares[ids.indexOf(source)*ids.length+ids.indexOf(target)];
     };
     check(squares.length===2500&&countSquares('computed')===289&&countSquares('square')===49&&
-      countSquares('terminal')===52&&countSquares('identity')===50,'scoped proof matrix');
+      countSquares('covers')===25&&countSquares('terminal')===27&&countSquares('identity')===50,'scoped proof matrix');
     check(squares.at(-1).getBoundingClientRect().bottom<=$('mapKey').getBoundingClientRect().top&&
       $('mapKey').getBoundingClientRect().bottom<=grid.parentNode.getBoundingClientRect().bottom+1,'unclipped grid and key');
     check(grid.querySelector('[aria-selected]')===square('sat','undirected-hamiltonian-cycle'),'current pair on map');
@@ -43,7 +43,7 @@
     square('3sat','3-coloring').click();
     check($('mapStatus').textContent==='Proven impossible'&&$('proofSource').value==='3sat','original witness outcome');
     $('mapViews').querySelector('[data-view=illustrated]').click();
-    check(countSquares('direct')+countSquares('composed')===2062&&countSquares('none')===438,'illustrated coverage');
+    check(countSquares('direct')===177&&countSquares('composed')===1892&&countSquares('none')===431,'illustrated coverage');
     check($('mapStudy').querySelector('.studyArt svg')&&!$('mapStudy').hidden,'map preview');
     $('mapStudy').click();
     check(!$('proofMap').open&&current.source==='3sat'&&strip(current.target)==='3-coloring'&&lesson,'map to witness diagram');
@@ -209,7 +209,11 @@
     const mark=$('home').querySelector('img');
     await mark.decode();
     check(mark.naturalWidth&&mark.src===document.querySelector('link[rel=icon]').href,'shared offline mark');
-    check($('gadgetLinks').querySelectorAll('button .studyArt').length===34,'featured previews');
+    check($('gadgetLinks').querySelectorAll('button .studyArt').length===35,'featured previews');
+    history.replaceState(null,'','#map=covers');readUrl();
+    check($('proofMap').open&&grid.querySelector('[aria-selected=true]').dataset.kind==='covers'&&
+      $('proofRows').children.length>0,'cover map opens on a matching source');
+    $('proofMap').close();
     history.replaceState(null,'','#map=raw');readUrl();
     check($('proofMap').open&&$('proofFilter').value==='raw'&&countSquares('implemented')===2307,'raw map link');
     $('proofMap').close();
@@ -222,6 +226,12 @@
       check(!$('gallery').open&&lesson&&$('gadget').querySelector('.gadgetFig'),'gallery entry '+i);
       check($('gadget').querySelector('.gadgetFig').textContent===sample,'preview matches diagram '+i);
     }
+    study(34);
+    check(lesson==='cover'&&$('gadget').textContent.includes('Keep 0 → 1'),'permutation cover view');
+    check($('proofSummary').querySelector('a[href*="CoverTable.lean#L"]')&&
+      $('proofSummary').querySelector('a[href*="CoverSupport.lean#L"]'),'matching and minimum proof links');
+    $('gadget').querySelector('[data-piece="1"]').click();
+    check($('gadget').textContent.includes('Keep 0 → 5'),'edge selector changes the matching');
     study(32);
     check(lesson==='clause-clique'&&$('gadget').querySelectorAll('g[data-node]').length===7,'seven-vertex clause clique');
     study(33);
@@ -307,6 +317,23 @@
           if(studies.has(label))continue;
           studies.add(label);
           const src=getNode(t.path[item.i]),dst=getNode(t.path[item.i+1]),p=src.object.fields,q=dst.object.fields;
+          if(item.id==='cover'){
+            const graph=q.graph?.fields||q;
+            check(item.n===graph.edges.length,'one certificate per edge '+label);
+            for(let j=0;j<item.n;j++){
+              const {a,b,next,n,path}=coverThrough(dst,j);
+              const [u,v]=graph.edges[j];
+              check(a===u&&b===v||!graph.directed&&a===v&&b===u,'selected edge orientation '+label);
+              check(next[a]===b&&next.length===n+Number(path)&&new Set(next).size===next.length,'perfect matching '+label);
+              next.forEach((head,tail)=>{
+                if(head===n||tail===n){
+                  check(path&&head!==tail,'only a path can use a dummy '+label);
+                  if(dst.object.model==='STPath')check(tail===n?head===q.start:tail===q.end,'endpoint pins '+label);
+                }else check(graph.edges.some(([i,k])=>i===tail&&k===head||!graph.directed&&i===head&&k===tail),
+                  'arc is present in output '+label);
+              });
+            }
+          }
           if(item.id==='clause-clique'){
             const blocks=clauseCliques(p,q);
             check(blocks.length===item.n&&q.threshold===p.nvars+blocks.length,'clause partition '+label);

@@ -15,7 +15,8 @@ on the recorded inputs.
 
 Another 49 pairs share the [compact Max Cut compiler](square/README.md).
 Its Lean implementation proves exact counts and vertex and edge minima
-under private enforcement, bringing the two groups to **338 of 390**.
+under private enforcement. The [permutation-cover compiler](covers/README.md)
+supplies 25 more, bringing the total to **363 of 390**.
 The [original index](comparisons.csv) keeps its earlier lemma names.
 The proof map links the additional theorems to the specific alternatives
 that attain their bounds.
@@ -65,7 +66,14 @@ The [stronger guard theorem](square/README.md) allows an arbitrary simple privat
 
 ### Support, capacity and widths
 
-For spanning paths add one dummy vertex to close the path, restricting its two incident directions for prescribed endpoints. For undirected graphs include both orientations. A permutation cover is a perfect matching of outgoing to incoming copies. If none exists, the empty support suffices. Otherwise fix a matching and contract its matched pairs. An arc is in some perfect matching precisely when it is a matched loop or belongs to an alternating cycle, equivalently when its contracted endpoints are in the same strongly connected component. Necessity follows by taking the symmetric difference with the fixed matching. Sufficiency follows by exchanging along the cycle. Project supported arcs back to physical edges and discard dummy edges. Every Hamiltonian tour is a cover. Removing unsupported edges preserves every tour, and every supported edge is required by some cover. The longest-walk applications require the full vertex threshold.
+For spanning paths add one dummy vertex to close the path, restricting its two incident directions for prescribed endpoints. For undirected graphs include both orientations. A permutation cover is a perfect matching of outgoing to incoming copies. If none exists, the empty support suffices. Otherwise fix a matching and contract its matched pairs. An arc is in some perfect matching precisely when it is a matched loop or belongs to an alternating cycle, equivalently when its contracted endpoints are in the same strongly connected component. Necessity follows by taking the symmetric difference with the fixed matching. Sufficiency follows by exchanging along the cycle. Project supported arcs back to physical edges and discard dummy edges. Every Hamiltonian tour is a cover. Removing unsupported edges preserves every tour, and every supported edge is required by some cover. The longest-walk applications require a spanning threshold.
+
+[CoverSupport.alternating_iff](covers/CoverSupport.lean) checks the
+component criterion for any perfect matching. [CoverTable](covers/CoverTable.lean)
+computes the least physical edge set with a verified search.
+[CoverWalks](covers/CoverWalks.lean) checks exact typed witness composition
+for all seven target relations. See [the scope and replay](covers/README.md)
+for threshold conditions and independent enumeration results.
 
 The same union lower bound applies to required pair edges. A coloring edge imposes a restriction exactly when the two declared domains intersect. For indexed triple conflicts, a pair test detects each forbidden pair in an independent set, each forbidden jointly omitted pair in a vertex cover, and each required compatible edge for clique. These are local compatibility requirements before imposing any budget. For perfect matching to X3C and threshold 3DM, k disjoint triples use 3k distinct positions. The two direct maps use 3k. Capacity is required even on no instances, where acceptance alone cannot force this order.
 

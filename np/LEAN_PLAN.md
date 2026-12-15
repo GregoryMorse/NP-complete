@@ -11,10 +11,14 @@ clause and linear optimizers in Lean and compare their outputs to Python.
 The [compact Max Cut compiler](research/atlas/square/README.md) also
 checks all branches, including the signed-contact construction, from CNF
 through anchored cut witnesses. It supplies stronger results for 49 more
-final stages. The combined count is 338 of 390.
+final stages. The [permutation-cover compiler](research/atlas/covers/README.md)
+adds 25 more, including the alternating matching criterion and the
+spanning thresholds. The combined count is 363 of 390.
 
-Next, address the remaining 52 final stages, starting with the 25
-permutation-cover support comparisons. Python fast paths and specialized
+Next, address the remaining 27 final stages. The ten set-obligation
+comparisons can reuse the minimal-record arguments. Other open families
+include TSP prices, numeric scales, compatibility and triple constraints.
+Python fast paths and specialized
 atlas programs still require refinement proofs. Continue to
 separate typed semantics, execution on concrete examples, and size
 bounds under explicit comparison classes.

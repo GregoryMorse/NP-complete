@@ -7,9 +7,9 @@ Open [`docs/atlas/index.html`](../../docs/atlas/index.html) in a recent browser.
 ## Explore one gadget at a time
 
 Open [**Gadgets**](https://gregorymorse.github.io/NP-complete/atlas/#gallery)
-to search 34 featured examples or choose a source to filter its illustrated
+to search 35 featured examples or choose a source to filter its illustrated
 targets. Each preview opens the example and witness it shows. The gallery
-indexes 2,062 of 2,500 ordered pairs with at least one illustrated step.
+indexes 2,069 of 2,500 ordered pairs with at least one illustrated step.
 Some routes have several steps. The diagram names the step it explains.
 The **Gadget studies** section of **Example** opens a small input for a
 specific part. Its label indicates any change in counting guarantee.
@@ -122,9 +122,16 @@ inspect the pair. The arrow keys move one square at a time. Home and End
 jump to the ends of the row. The source menu and target list offer the
 same pairs without requiring precise pointer placement.
 
-- **Scoped size** shows one category per pair. Its filter for [clause and linear minima](https://gregorymorse.github.io/NP-complete/atlas/#map=computed) identifies 289 final stages. [Max Cut minimum](https://gregorymorse.github.io/NP-complete/atlas/#map=square) selects 49 more. In the [square example](https://gregorymorse.github.io/NP-complete/atlas/#route=AT-min-K25-cut-3sat&example=binary&gadget=square), compare the best scores for the required and flipped clone. Both rows optimize over the two helper bits. The other comparisons remain available under **View evidence**.
+- **Scoped size** shows one category per pair. Its filter for [clause and linear minima](https://gregorymorse.github.io/NP-complete/atlas/#map=computed) identifies 289 final stages. [Max Cut minimum](https://gregorymorse.github.io/NP-complete/atlas/#map=square) selects 49 more. In the [square example](https://gregorymorse.github.io/NP-complete/atlas/#route=AT-min-K25-cut-3sat&example=binary&gadget=square), compare the best scores for the required and flipped clone. Both rows optimize over the two helper bits. [Cover support](https://gregorymorse.github.io/NP-complete/atlas/#map=covers) selects the 25 spanning graph comparisons. The other comparisons remain available under **View evidence**.
 - [**Raw exact**](https://gregorymorse.github.io/NP-complete/atlas/#map=raw) uses the original solution counts. A scaled gadget can be available even when the exact reduction is impossible. The preview button identifies its counting convention.
-- [**Gadgets**](https://gregorymorse.github.io/NP-complete/atlas/#map=illustrated) distinguishes 171 pairs illustrated in a single step and 1,891 with a diagram inside a composition. The other 438 have no indexed illustration. The list opens the example that the preview shows. Some pairs have only boundary cases suitable for a small trace.
+- [**Gadgets**](https://gregorymorse.github.io/NP-complete/atlas/#map=illustrated) distinguishes 177 pairs illustrated in a single step and 1,892 with a diagram inside a composition. The other 431 have no indexed illustration. The list opens the example that the preview shows. Some pairs have only boundary cases suitable for a small trace.
+
+The [cycle cover example](https://gregorymorse.github.io/NP-complete/atlas/#route=AT-min-H02&example=fixture&gadget=cover)
+fixes one retained edge in purple and completes a matching in green.
+The arrows move between edges. A [disconnected example](https://gregorymorse.github.io/NP-complete/atlas/#route=AT-min-C10-st-directed-hamiltonian-path-undirected-hamiltonian-path&example=negative&gadget=cover)
+shows why a perfect matching can survive when no Hamiltonian path does.
+The star closes a path temporarily. The matrix and cycle view are
+available for nonempty edge lists through 16 vertices.
 
 Click a target in a proof view to open the evidence. The badge beside the example controls jumps to **Optimality & Lean proofs**. This section separates comparisons naming this construction, local step bounds, other results for the same pair and further Lean evidence.
 

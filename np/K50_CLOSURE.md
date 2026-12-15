@@ -39,12 +39,19 @@ same edge bits, without auxiliary variables. The [proof map](https://gregorymors
 links each comparison to its construction.
 
 The [private Max Cut proof](research/atlas/square/README.md) adds 49
-distinct final stages to these 289. The stronger coverage is **338 / 390**,
-leaving 52 with the earlier comparisons. Lean now constructs the compact
+distinct final stages to these 289. Lean constructs the compact
 graph and proves the inverse maps, simple edges and simultaneous vertex
 and edge minima for arbitrary simple private guards. The [replay](results/atlas-square-lean.json)
 compares all 147 route profiles and additional examples. These results
 strengthen existing cells and leave the count of scoped pairs at 2,500.
+
+The [permutation-cover proof](research/atlas/covers/README.md) adds 25
+more, bringing the count with stronger final-stage evidence to **363 / 390**.
+Lean computes the union of perfect matchings and proves the least physical
+edge set preserving all covers, including subtours. Seven typed spanning
+targets reuse this calculation. The [receipt](results/atlas-covers-lean.json)
+checks 75 route profiles and a graph census. The other 27 comparisons
+retain the earlier results.
 
 The registry check covers typed composition. The atlas also includes
 specialized alternatives outside this registry. Further work includes

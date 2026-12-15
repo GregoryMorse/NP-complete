@@ -40821,6 +40821,224 @@
           }
         ],
         "scope": "Fix the CNF branches and normalized signed coefficients. Use one unit contact per weight unit, at most one direct edge per positive pair, and a private strict simple guard for each other contact. Both vertex and edge counts are minimal. Unit literals use private pins. Lean checks the graph, inverse witness maps and sizes. Sharing auxiliaries between contacts or changing the polynomial lies outside this class."
+      },
+      {
+        "evidence": "kernel_checked_component",
+        "verification": "results/atlas-covers-lean.json",
+        "applicable_contracts": [
+          "exact"
+        ],
+        "full_primitive_optimality": false,
+        "full_route_optimality": false,
+        "id": "computed-permutation-covers",
+        "theorems": [
+          "NPFormal.CoverSearch.twice",
+          "NPFormal.CoverSearch.exchange",
+          "NPFormal.CoverSearch.start",
+          "NPFormal.CoverSearch.choice_iff",
+          "NPFormal.CoverSearch.closed",
+          "NPFormal.CoverSearch.advance",
+          "NPFormal.CoverSearch.grow_correct",
+          "NPFormal.CoverSearch.explore_correct",
+          "NPFormal.CoverMatching.forced",
+          "NPFormal.CoverMatching.finish_sound",
+          "NPFormal.CoverMatching.finish_failure",
+          "NPFormal.CoverMatching.assign_sound",
+          "NPFormal.CoverMatching.assign_failure",
+          "NPFormal.CoverMatching.sound",
+          "NPFormal.CoverMatching.complete",
+          "NPFormal.CoverSupport.no_extra",
+          "NPFormal.CoverSupport.reach_iff",
+          "NPFormal.CoverSupport.used_iff",
+          "NPFormal.CoverSupport.alternating_iff",
+          "NPFormal.CoverSupport.support_iff",
+          "NPFormal.CoverSupport.preserves",
+          "NPFormal.CoverLayout.sub",
+          "NPFormal.CoverLayout.symmetry",
+          "NPFormal.CoverLayout.keeps",
+          "NPFormal.CoverLayout.monotone",
+          "NPFormal.CoverLayout.covers",
+          "NPFormal.CoverLayout.necessary",
+          "NPFormal.CoverLayout.least",
+          "NPFormal.CoverLayout.included",
+          "NPFormal.CoverLayout.distinct",
+          "NPFormal.CoverLayout.minimum",
+          "NPFormal.CoverTours.successor",
+          "NPFormal.CoverTours.tour",
+          "NPFormal.CoverTours.circular",
+          "NPFormal.CoverTours.masked",
+          "NPFormal.CoverTours.steps",
+          "NPFormal.CoverTours.cycles",
+          "NPFormal.CoverTours.paths",
+          "NPFormal.CoverTours.pinned",
+          "NPFormal.CoverTours.specified",
+          "NPFormal.CoverWalks.line",
+          "NPFormal.CoverWalks.loop",
+          "NPFormal.CoverWalks.path_iff",
+          "NPFormal.CoverWalks.cycle_iff",
+          "NPFormal.CoverWalks.paths",
+          "NPFormal.CoverWalks.cycles",
+          "NPFormal.CoverWalks.optimize",
+          "NPFormal.CoverWalks.append",
+          "NPFormal.CoverWalks.counts",
+          "NPFormal.CoverTable.computed",
+          "NPFormal.CoverTable.output",
+          "NPFormal.CoverTable.optimum",
+          "NPFormal.CoverProbes.packet"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "directed-hamiltonian-path",
+            "family": "covers",
+            "program": "AT-min-K25-dhc-dhp"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "longest-cycle",
+            "family": "covers",
+            "program": "AT-min-C10-directed-hamiltonian-cycle-longest-cycle"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "longest-path",
+            "family": "covers",
+            "program": "AT-min-C10-directed-hamiltonian-cycle-longest-path"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "st-directed-hamiltonian-path",
+            "family": "covers",
+            "program": "AT-min-K25-dhc-st"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "undirected-hamiltonian-cycle",
+            "family": "covers",
+            "program": "AT-min-H02"
+          },
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "undirected-hamiltonian-path",
+            "family": "covers",
+            "program": "AT-min-K25-dhc-uhp"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "directed-hamiltonian-cycle",
+            "family": "covers",
+            "program": "AT-min-RB01-dhp"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "longest-path",
+            "family": "covers",
+            "program": "AT-min-C10-directed-hamiltonian-path-longest-path"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "st-directed-hamiltonian-path",
+            "family": "covers",
+            "program": "AT-min-C10-directed-hamiltonian-path-st-directed-hamiltonian-path"
+          },
+          {
+            "source": "directed-hamiltonian-path",
+            "target": "undirected-hamiltonian-path",
+            "family": "covers",
+            "program": "AT-min-C10-directed-hamiltonian-path-undirected-hamiltonian-path"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "directed-hamiltonian-cycle",
+            "family": "covers",
+            "program": "AT-min-K25-st-dhc"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "directed-hamiltonian-path",
+            "family": "covers",
+            "program": "AT-min-C10-st-directed-hamiltonian-path-directed-hamiltonian-path"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "longest-cycle",
+            "family": "covers",
+            "program": "AT-min-C10-st-directed-hamiltonian-path-longest-cycle"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "longest-path",
+            "family": "covers",
+            "program": "AT-min-C10-st-directed-hamiltonian-path-longest-path"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "undirected-hamiltonian-cycle",
+            "family": "covers",
+            "program": "AT-min-C10-st-directed-hamiltonian-path-undirected-hamiltonian-cycle"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "undirected-hamiltonian-path",
+            "family": "covers",
+            "program": "AT-min-C10-st-directed-hamiltonian-path-undirected-hamiltonian-path"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "directed-hamiltonian-cycle",
+            "family": "covers",
+            "program": "AT-min-H07"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "directed-hamiltonian-path",
+            "family": "covers",
+            "program": "AT-min-C10-undirected-hamiltonian-cycle-directed-hamiltonian-path"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "longest-cycle",
+            "family": "covers",
+            "program": "AT-min-LW01-longest-cycle"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "longest-path",
+            "family": "covers",
+            "program": "AT-min-C10-undirected-hamiltonian-cycle-longest-path"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "st-directed-hamiltonian-path",
+            "family": "covers",
+            "program": "AT-min-C10-undirected-hamiltonian-cycle-st-directed-hamiltonian-path"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "undirected-hamiltonian-path",
+            "family": "covers",
+            "program": "AT-min-C10-undirected-hamiltonian-cycle-undirected-hamiltonian-path"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "longest-cycle",
+            "family": "covers",
+            "program": "AT-min-C10-undirected-hamiltonian-path-longest-cycle"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "longest-path",
+            "family": "covers",
+            "program": "AT-min-LW01-longest-path"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "undirected-hamiltonian-cycle",
+            "family": "covers",
+            "program": "AT-min-RB01-uhp"
+          }
+        ],
+        "scope": "Keep vertex labels, direction, path attachments and all permutation covers, including disconnected cycles. The union of supported physical edges is the unique least edge set in this class. Lean computes it, proves the alternating-cycle test for any perfect matching, and preserves canonical spanning witnesses. Longest walks require a spanning threshold. A comparison preserving only Hamiltonian solutions may admit fewer edges."
       }
     ],
     "reusable_modules": [
@@ -43160,7 +43378,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-permutation-covers"
       ]
     },
     {
@@ -43383,7 +43602,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-permutation-covers"
       ]
     },
     {
@@ -43393,7 +43613,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-permutation-covers"
       ]
     },
     {
@@ -43403,7 +43624,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-permutation-covers"
       ]
     },
     {
@@ -43749,7 +43971,8 @@
         "C10-directed-hamiltonian-cycle-longest-path"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-permutation-covers"
       ]
     },
     {
@@ -43762,7 +43985,8 @@
         "C10-directed-hamiltonian-cycle-longest-cycle"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-permutation-covers"
       ]
     },
     {
@@ -43792,7 +44016,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-permutation-covers"
       ]
     },
     {
@@ -44032,7 +44257,8 @@
         "C10-undirected-hamiltonian-cycle-directed-hamiltonian-path"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-permutation-covers"
       ]
     },
     {
@@ -44045,7 +44271,8 @@
         "C10-undirected-hamiltonian-cycle-undirected-hamiltonian-path"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-permutation-covers"
       ]
     },
     {
@@ -44058,7 +44285,8 @@
         "C10-undirected-hamiltonian-cycle-st-directed-hamiltonian-path"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-permutation-covers"
       ]
     },
     {
@@ -44404,7 +44632,8 @@
         "C10-undirected-hamiltonian-cycle-longest-path"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-permutation-covers"
       ]
     },
     {
@@ -44414,7 +44643,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-permutation-covers"
       ]
     },
     {
@@ -55529,7 +55759,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-permutation-covers"
       ]
     },
     {
@@ -55777,7 +56008,8 @@
         "C10-directed-hamiltonian-path-undirected-hamiltonian-path"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-permutation-covers"
       ]
     },
     {
@@ -55790,7 +56022,8 @@
         "C10-directed-hamiltonian-path-st-directed-hamiltonian-path"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-permutation-covers"
       ]
     },
     {
@@ -56136,7 +56369,8 @@
         "C10-directed-hamiltonian-path-longest-path"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-permutation-covers"
       ]
     },
     {
@@ -56192,7 +56426,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-permutation-covers"
       ]
     },
     {
@@ -56791,7 +57026,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-permutation-covers"
       ]
     },
     {
@@ -56804,7 +57040,8 @@
         "C10-undirected-hamiltonian-path-longest-cycle"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-permutation-covers"
       ]
     },
     {
@@ -56836,7 +57073,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-permutation-covers"
       ]
     },
     {
@@ -56849,7 +57087,8 @@
         "C10-st-directed-hamiltonian-path-undirected-hamiltonian-cycle"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-permutation-covers"
       ]
     },
     {
@@ -57074,7 +57313,8 @@
         "C10-st-directed-hamiltonian-path-directed-hamiltonian-path"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-permutation-covers"
       ]
     },
     {
@@ -57087,7 +57327,8 @@
         "C10-st-directed-hamiltonian-path-undirected-hamiltonian-path"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-permutation-covers"
       ]
     },
     {
@@ -57443,7 +57684,8 @@
         "C10-st-directed-hamiltonian-path-longest-path"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-permutation-covers"
       ]
     },
     {
@@ -57456,7 +57698,8 @@
         "C10-st-directed-hamiltonian-path-longest-cycle"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-permutation-covers"
       ]
     },
     {

@@ -131,7 +131,8 @@ function initGadgets(){
     ['C05','product','Binary ILP','Replace a binary product with three inequalities'],
     ['GD02-feedback-vertex-set','deletion','Feedback Vertex Set','Break a cycle with a vertex deletion'],
     ['S01','clause-clique','Independent Set','See why seven satisfying rows form a clique'],
-    ['H06-3sat','triple','Undirected Hamiltonian Cycle','Follow a tour through a logical port']
+    ['H06-3sat','triple','Undirected Hamiltonian Cycle','Follow a tour through a logical port'],
+    ['AT-min-H02','cover','Cycle cover','Find a permutation through each retained edge']
   ];
   const index=studyIndex();
   const sources=[...index].map(([key,group])=>[key,title(key)+' ('+group.size+')']).sort((a,b)=>a[1].localeCompare(b[1],'en'));
