@@ -52,13 +52,20 @@ edge set preserving all covers, including subtours. Seven typed spanning
 targets reuse this calculation. The [receipt](results/atlas-covers-lean.json)
 checks 75 route profiles and a graph census.
 
-The [set obligation proof](research/atlas/sets/README.md) adds ten,
-bringing the count with stronger final-stage evidence to **373 / 390**.
+The [set obligation proof](research/atlas/sets/README.md) adds ten.
 The [replay](results/atlas-sets-lean.json) compares 12,712 programs and
 94,822 candidate assignments including all matrices through 3 by 3.
 Lean proves that each retained requirement is mandatory under mutual
-single-row justification. The 17 other comparisons retain the earlier
-bounds.
+single-row justification.
+
+The [remaining six classes](research/atlas/interfaces/README.md)
+cover 17 more pairs. Each of the **390 / 390** portfolio pairs now
+has a final-stage bound under a specified comparison class. The
+[replay](results/atlas-interfaces-lean.json) compares 10,443 program
+inputs and checks 21,720 witnesses in both directions. The ledger
+counts each pair once, including the pair with a separate Steiner
+shortcut. Earlier stages are fixed. The number of scoped pairs
+remains 2,500 and the number with unrestricted optimality remains zero.
 
 The registry check covers typed composition. The atlas also includes
 specialized alternatives outside this registry. Further work includes

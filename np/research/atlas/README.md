@@ -17,7 +17,9 @@ Another 49 pairs share the [compact Max Cut compiler](square/README.md).
 Its Lean implementation proves exact counts and vertex and edge minima
 under private enforcement. The [permutation-cover compiler](covers/README.md)
 supplies 25 more. The [set compiler](sets/README.md) minimizes requirements
-and incidences for ten additional pairs, bringing the total to **373 of 390**.
+and incidences for ten additional pairs. The [six remaining classes](interfaces/README.md)
+cover 17 matching, coloring, cost, numeric and Boolean programs. All
+**390 of 390** pairs have stronger bounds within their stated classes.
 The [original index](comparisons.csv) keeps its earlier lemma names.
 The proof map links the additional theorems to the specific alternatives
 that attain their bounds.

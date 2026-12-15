@@ -64,6 +64,16 @@ def proof_links(component, anchors):
         by_file.setdefault(anchors[name][0], name)
     optima = [name for name in resolved if name.endswith(('_size_optimum', '.optimal', '.minimum'))]
     preferred = [name for name in resolved if name in (
+        'NPFormal.AtlasMatch.capacity', 'NPFormal.AtlasMatch.reservation', 'NPFormal.AtlasMatch.capacity_counts',
+        'NPFormal.AtlasMatch.edge', 'NPFormal.AtlasMatch.minimum', 'NPFormal.AtlasMatch.counts',
+        'NPFormal.AtlasColors.minimum', 'NPFormal.AtlasColors.gm02_minimum', 'NPFormal.AtlasColors.gm03_minimum',
+        'NPFormal.AtlasColors.raw_minimum', 'NPFormal.AtlasColors.valid', 'NPFormal.AtlasColors.fixed_valid',
+        'NPFormal.AtlasPrices.minimum', 'NPFormal.AtlasPrices.equality', 'NPFormal.AtlasPrices.counts',
+        'NPFormal.AtlasScale.multiples', 'NPFormal.AtlasScale.primitive', 'NPFormal.AtlasScale.minimum',
+        'NPFormal.AtlasAmounts.sum_minimum', 'NPFormal.AtlasAmounts.partition_minimum',
+        'NPFormal.AtlasAmounts.knapsack_minimum', 'NPFormal.AtlasAmounts.sum_valid',
+        'NPFormal.AtlasAmounts.partition_valid', 'NPFormal.AtlasAmounts.knapsack_valid',
+        'NPFormal.AtlasTriples.minimum', 'NPFormal.AtlasTriples.semantics', 'NPFormal.AtlasTriples.valid',
         'NPFormal.SetBasis.mandatory', 'NPFormal.SetMaps.minimum', 'NPFormal.SetMaps.counts',
         'NPFormal.SetMaps.covered', 'NPFormal.SetMaps.hit', 'NPFormal.SetMaps.unique_hit',
         'NPFormal.SetMaps.conflicts', 'NPFormal.SetMaps.packed', 'NPFormal.SetMaps.output',
@@ -137,8 +147,7 @@ def evidence(atlas, routes, nodes, terminal):
             related[route_id].append(key)
         for plan in c.get('witness_width_plans', []):
             plans[plan['source'], plan['target']].append((key, plan['steps']))
-        if key in ('computed-cnf-subsumption', 'computed-linear-bounds', 'computed-star-conflicts',
-                   'computed-square-contacts', 'computed-permutation-covers', 'computed-set-obligations'):
+        if key.startswith('computed-') and c.get('scoped_route_cells'):
             for cell in c['scoped_route_cells']:
                 bases[cell['program']].append((cell, key))
         if key == 'exact-route-portfolio':
@@ -215,6 +224,11 @@ def evidence(atlas, routes, nodes, terminal):
 
     proofs['terminal'] = {key: dict(label=label, scope=scope, link=link(theorem))
                           for key, (_, label, theorem, scope) in FAMILIES.items()}
+    # Each final-stage certificate must attach to its own route ID. Keep
+    # supplemental examples separate from the frozen comparison profiles.
+    from np.atlas.proof_examples import examples
+    proofs['examples'] = examples(indexed)
+    proofs['computed'] = sum(bool(bases.get(plan)) for plan in finals)
     proofs['square'] = [link('square_fiber'), link('bank_fiber'), link('contact_bank_minimum')]
     proofs['orGate'] = [link('asserted_or'), link('asserted_or_minimum')]
     return indexed, proofs

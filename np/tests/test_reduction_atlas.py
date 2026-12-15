@@ -57,6 +57,19 @@ class ReductionAtlasTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'overlap or wrong contract'):
             comparison_index(dict(self.db, routes=[dict(star, scope=[], compared=[])]))
 
+    def test_proof_examples_are_independently_reproducible(self):
+        from np.atlas.proof_examples import examples
+
+        teaching = self.db['proofs']['examples']
+        self.assertEqual(len(teaching['traces']), 11)
+        self.assertEqual(teaching, json.loads(json.dumps(examples(self.db['routes']))))
+        for key, entry in teaching['traces'].items():
+            route = self.routes[key]
+            self.assertNotIn('proof', route['examples'])
+            path = entry['trace']['path']
+            self.assertEqual(len(path), len(route['steps']) + 1)
+            self.assertTrue(all(0 <= i < len(teaching['nodes']) for i in path))
+
     def test_terminal_comparisons_and_worked_examples(self):
         from np.atlas.proofs import declarations
         from np.research.atlas.scopes import FAMILIES, summary
@@ -89,6 +102,15 @@ class ReductionAtlasTests(unittest.TestCase):
                 proof = self.db['proofs']['records'][scope[-1]]
                 goal = 'size_minimum' if r['terminal'] == 'clauses' else 'frontend_minima'
                 self.assertIn('NPFormal.AtlasCNF.' + goal, [e[0] for e in proof['links']])
+            elif r['terminal'] in ('amounts', 'costs', 'capacity', 'colors', 'conflicts', 'triples'):
+                scope.append('computed-interface-' + r['terminal'])
+                proof = self.db['proofs']['records'][scope[-1]]
+                expected = {
+                    'capacity': 'AtlasMatch.capacity', 'conflicts': 'AtlasMatch.minimum',
+                    'colors': 'AtlasColors.minimum', 'amounts': 'AtlasScale.multiples',
+                    'costs': 'AtlasPrices.minimum', 'triples': 'AtlasTriples.minimum',
+                }
+                self.assertIn('NPFormal.' + expected[r['terminal']], [e[0] for e in proof['links']])
             elif r['terminal'] == 'sets':
                 scope.append('computed-set-obligations')
                 proof = self.db['proofs']['records'][scope[-1]]

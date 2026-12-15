@@ -7,9 +7,9 @@ Open [`docs/atlas/index.html`](../../docs/atlas/index.html) in a recent browser.
 ## Explore one gadget at a time
 
 Open [**Gadgets**](https://gregorymorse.github.io/NP-complete/atlas/#gallery)
-to search 37 featured examples or choose a source to filter its illustrated
+to search 42 featured examples or choose a source to filter its illustrated
 targets. Each preview opens the example and witness it shows. The gallery
-indexes 2,069 of 2,500 ordered pairs with at least one illustrated step.
+indexes 2,073 of 2,500 ordered pairs with at least one illustrated step.
 Some routes have several steps. The diagram names the step it explains.
 The **Gadget studies** section of **Example** opens a small input for a
 specific part. Its label indicates any change in counting guarantee.
@@ -21,6 +21,11 @@ one occurrence. **Save SVG** exports the drawing. **Copy link** includes
 the selected part and occurrence for a built-in example. In **Cycle cover** and **Set requirements**, select a physical edge or row directly in the diagram. With the diagram focused, use the arrow keys, Home and End to change parts. The same controls work in the enlarged view.
 
 Try these views with the witness arrows.
+
+- [Color pairs](https://gregorymorse.github.io/NP-complete/atlas/#route=AT-min-GM02&example=proof&gadget=domains) compares two edges. Select the second edge to see the shared color that makes it necessary.
+- [Common divisor](https://gregorymorse.github.io/NP-complete/atlas/#route=AT-min-K25-partition-sum&example=proof&gadget=scaling) divides the three remaining items and their bound by six. Both indexed choices survive while the payload drops from 17 bits to eight.
+- [Triple positions](https://gregorymorse.github.io/NP-complete/atlas/#route=AT-min-B05-positive-nae-3sat&example=proof&gadget=records) lets you follow either input row to the same signed triple. Compare [exactly-one](https://gregorymorse.github.io/NP-complete/atlas/#route=AT-min-B05-positive-1-in-3sat&example=proof&gadget=records), where two occurrences of the same variable must keep their separate slots.
+- [Conflict pairs](https://gregorymorse.github.io/NP-complete/atlas/#route=C10-perfect-3-dimensional-matching-independent-set&example=proof&gadget=overlap&part=1) highlights two overlapping triples. Select another pair beneath the graph to try a different combination.
 
 - [Set requirements](https://gregorymorse.github.io/NP-complete/atlas/#route=AT-min-SM03&example=fixture&gadget=requirements&part=2) shows why two identical element tests can share a row. Select a requirement on either side to see the link. Witness arrows switch between the two exact covers. All four choice bits remain.
 - [Clause clique](https://gregorymorse.github.io/NP-complete/atlas/#route=S01&example=ternary&gadget=clause-clique) pairs the seven satisfying rows of a three-literal clause with the seven vertices of a clique. Changing the witness highlights a different row and vertex. **Tuple conflicts** shows the edges to the incompatible variable values.
@@ -123,9 +128,9 @@ inspect the pair. The arrow keys move one square at a time. Home and End
 jump to the ends of the row. The source menu and target list offer the
 same pairs without requiring precise pointer placement.
 
-- **Scoped size** shows one category per pair. Its filter for [clause and linear minima](https://gregorymorse.github.io/NP-complete/atlas/#map=computed) identifies 289 final stages. [Max Cut minimum](https://gregorymorse.github.io/NP-complete/atlas/#map=square) selects 49 more. In the [square example](https://gregorymorse.github.io/NP-complete/atlas/#route=AT-min-K25-cut-3sat&example=binary&gadget=square), compare the best scores for the required and flipped clone. Both rows optimize over the two helper bits. [Cover support](https://gregorymorse.github.io/NP-complete/atlas/#map=covers) selects the 25 spanning graph comparisons. [Set requirements](https://gregorymorse.github.io/NP-complete/atlas/#map=sets) selects ten more. The other comparisons remain available under **View evidence**.
+- **Scoped size** shows one category per pair. Its filter for [clause and linear minima](https://gregorymorse.github.io/NP-complete/atlas/#map=computed) identifies 289 final stages. [Max Cut minimum](https://gregorymorse.github.io/NP-complete/atlas/#map=square) selects 49 more. In the [square example](https://gregorymorse.github.io/NP-complete/atlas/#route=AT-min-K25-cut-3sat&example=binary&gadget=square), compare the best scores for the required and flipped clone. Both rows optimize over the two helper bits. [Cover support](https://gregorymorse.github.io/NP-complete/atlas/#map=covers) selects the 25 spanning graph comparisons. [Set requirements](https://gregorymorse.github.io/NP-complete/atlas/#map=sets) selects ten more. [Pairs, triples & fields](https://gregorymorse.github.io/NP-complete/atlas/#map=interfaces) selects the remaining 17. These five categories cover all 390 final-stage bounds. Use **View evidence** to read the assumptions and open the Lean declarations for a construction.
 - [**Raw exact**](https://gregorymorse.github.io/NP-complete/atlas/#map=raw) uses the original solution counts. A scaled gadget can be available even when the exact reduction is impossible. The preview button identifies its counting convention.
-- [**Gadgets**](https://gregorymorse.github.io/NP-complete/atlas/#map=illustrated) distinguishes 177 pairs illustrated in a single step and 1,892 with a diagram inside a composition. The other 431 have no indexed illustration. The list opens the example that the preview shows. Some pairs have only boundary cases suitable for a small trace.
+- [**Gadgets**](https://gregorymorse.github.io/NP-complete/atlas/#map=illustrated) distinguishes 181 pairs illustrated in a single step and 1,892 with a diagram inside a composition. The other 427 have no indexed illustration. The list opens the example that the preview shows. Some pairs have only boundary cases suitable for a small trace.
 
 The [cycle cover example](https://gregorymorse.github.io/NP-complete/atlas/#route=AT-min-H02&example=fixture&gadget=cover)
 fixes one retained edge in purple and completes a matching in green.

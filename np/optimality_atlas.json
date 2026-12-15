@@ -41142,6 +41142,279 @@
           }
         ],
         "scope": "Fix indexed choices and the signed bound when present. Require one-row justification in both directions after removing vacuous packing rows. Every surviving group is mandatory. Lean minimizes both requirements and incidences, and proves identity on witnesses for Set Cover, Hitting Set, Exact Cover and Set Packing."
+      },
+      {
+        "evidence": "kernel_checked_component",
+        "verification": "results/atlas-interfaces-lean.json",
+        "applicable_contracts": [
+          "exact"
+        ],
+        "full_primitive_optimality": false,
+        "full_route_optimality": false,
+        "id": "computed-interface-capacity",
+        "theorems": [
+          "NPFormal.AtlasMatch.room_iff",
+          "NPFormal.AtlasMatch.reservation",
+          "NPFormal.AtlasMatch.capacity",
+          "NPFormal.AtlasMatch.selected_room",
+          "NPFormal.AtlasMatch.capacity_counts",
+          "NPFormal.MatchingPorts.toX3C",
+          "NPFormal.MatchingPorts.toThreshold",
+          "NPFormal.MatchingPorts.tight_threshold",
+          "NPFormal.MatchingPorts.x3c_dimensions",
+          "NPFormal.MatchingPorts.threshold_dimensions",
+          "NPFormal.AtlasPairs.counts"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "3-dimensional-matching",
+            "family": "capacity",
+            "program": "SM06"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "x3c",
+            "family": "capacity",
+            "program": "SM05"
+          }
+        ],
+        "scope": "The X3C and threshold matching layouts both use 3k positions. The class reserves space for k disjoint triples even when the particular input has no perfect matching."
+      },
+      {
+        "evidence": "kernel_checked_component",
+        "verification": "results/atlas-interfaces-lean.json",
+        "applicable_contracts": [
+          "exact"
+        ],
+        "full_primitive_optimality": false,
+        "full_route_optimality": false,
+        "id": "computed-interface-conflicts",
+        "theorems": [
+          "NPFormal.AtlasMatch.route",
+          "NPFormal.AtlasMatch.dimensions",
+          "NPFormal.AtlasMatch.edge",
+          "NPFormal.AtlasMatch.attains",
+          "NPFormal.AtlasMatch.minimum",
+          "NPFormal.AtlasMatch.counts",
+          "NPFormal.MatchingTransfers.packing_overlap",
+          "NPFormal.MatchingTransfers.perfectToPacking",
+          "NPFormal.SetPackingBridge.toIndependent",
+          "NPFormal.SubsetDuality.reduction",
+          "NPFormal.AtlasPairs.counts"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "clique",
+            "family": "conflicts",
+            "program": "C10-perfect-3-dimensional-matching-clique"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "independent-set",
+            "family": "conflicts",
+            "program": "C10-perfect-3-dimensional-matching-independent-set"
+          },
+          {
+            "source": "perfect-3-dimensional-matching",
+            "target": "vertex-cover",
+            "family": "conflicts",
+            "program": "C10-perfect-3-dimensional-matching-vertex-cover"
+          }
+        ],
+        "scope": "Retain the indexed triples and their pairwise compatibility before imposing the size bound. Each required conflict or clique edge is mandatory, including for no instances. Vertex Cover uses the complementary witness."
+      },
+      {
+        "evidence": "kernel_checked_component",
+        "verification": "results/atlas-interfaces-lean.json",
+        "applicable_contracts": [
+          "exact"
+        ],
+        "full_primitive_optimality": false,
+        "full_route_optimality": false,
+        "id": "computed-interface-colors",
+        "theorems": [
+          "NPFormal.AtlasColors.tables",
+          "NPFormal.AtlasColors.minimum",
+          "NPFormal.AtlasColors.valid",
+          "NPFormal.AtlasColors.fixed_valid",
+          "NPFormal.AtlasColors.gm02",
+          "NPFormal.AtlasColors.gm03",
+          "NPFormal.AtlasColors.gm02_minimum",
+          "NPFormal.AtlasColors.gm03_minimum",
+          "NPFormal.AtlasColors.raw_minimum",
+          "NPFormal.RawColorWords.includeThree",
+          "NPFormal.AtlasPairs.counts"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "3-coloring",
+            "target": "graph-coloring",
+            "family": "colors",
+            "program": "AT-min-K25-color-inclusion-raw"
+          },
+          {
+            "source": "list-3-coloring",
+            "target": "precoloring-extension-3",
+            "family": "colors",
+            "program": "AT-min-GM03"
+          },
+          {
+            "source": "precoloring-extension-3",
+            "target": "list-3-coloring",
+            "family": "colors",
+            "program": "AT-min-GM02"
+          }
+        ],
+        "scope": "Retain the domains and each local compatibility table. Every edge between overlapping domains is necessary. A shared color gives an explicit forbidden pair. All labeled colorings are preserved when disjoint-domain edges are removed."
+      },
+      {
+        "evidence": "kernel_checked_component",
+        "verification": "results/atlas-interfaces-lean.json",
+        "applicable_contracts": [
+          "exact"
+        ],
+        "full_primitive_optimality": false,
+        "full_route_optimality": false,
+        "id": "computed-interface-costs",
+        "theorems": [
+          "NPFormal.AtlasPrices.cycle",
+          "NPFormal.AtlasPrices.directed",
+          "NPFormal.AtlasPrices.pinned",
+          "NPFormal.AtlasPrices.path",
+          "NPFormal.AtlasPrices.parameters",
+          "NPFormal.AtlasPrices.minimum",
+          "NPFormal.AtlasPrices.equality",
+          "NPFormal.AtlasPrices.counts",
+          "NPFormal.HamiltonianCosts.unsigned_format_optimum",
+          "NPFormal.HamiltonianCosts.reduction",
+          "NPFormal.AtlasPairs.counts"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "directed-hamiltonian-cycle",
+            "target": "tsp",
+            "family": "costs",
+            "program": "C03-dhc-tsp"
+          },
+          {
+            "source": "st-directed-hamiltonian-path",
+            "target": "tsp",
+            "family": "costs",
+            "program": "C10-st-directed-hamiltonian-path-tsp"
+          },
+          {
+            "source": "undirected-hamiltonian-cycle",
+            "target": "tsp",
+            "family": "costs",
+            "program": "H05Z"
+          },
+          {
+            "source": "undirected-hamiltonian-path",
+            "target": "tsp",
+            "family": "costs",
+            "program": "C10-undirected-hamiltonian-path-tsp"
+          }
+        ],
+        "scope": "Retain each city at the input of the zero/one TSP map. In the complete unsigned format both widths are one bit and the payload is n(n\u22121)/2 + 1. This also minimizes payload against layouts with additional cities."
+      },
+      {
+        "evidence": "kernel_checked_component",
+        "verification": "results/atlas-interfaces-lean.json",
+        "applicable_contracts": [
+          "exact"
+        ],
+        "full_primitive_optimality": false,
+        "full_route_optimality": false,
+        "id": "computed-interface-amounts",
+        "theorems": [
+          "NPFormal.AtlasScale.positive",
+          "NPFormal.AtlasScale.common",
+          "NPFormal.AtlasScale.recover",
+          "NPFormal.AtlasScale.hom",
+          "NPFormal.AtlasScale.primitive",
+          "NPFormal.AtlasScale.attains",
+          "NPFormal.AtlasScale.multiples",
+          "NPFormal.AtlasScale.fit",
+          "NPFormal.AtlasScale.minimum",
+          "NPFormal.AtlasScale.weight_eq",
+          "NPFormal.AtlasScale.bound_eq",
+          "NPFormal.AtlasAmounts.sum_valid",
+          "NPFormal.AtlasAmounts.partition_valid",
+          "NPFormal.AtlasAmounts.knapsack_valid",
+          "NPFormal.AtlasAmounts.toSum",
+          "NPFormal.AtlasAmounts.toPartition",
+          "NPFormal.AtlasAmounts.toKnapsack",
+          "NPFormal.AtlasAmounts.widths",
+          "NPFormal.AtlasAmounts.sum_minimum",
+          "NPFormal.AtlasAmounts.partition_minimum",
+          "NPFormal.AtlasAmounts.knapsack_minimum",
+          "NPFormal.AtlasPairs.counts"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "partition",
+            "target": "knapsack",
+            "family": "amounts",
+            "program": "AT-min-C10-partition-knapsack"
+          },
+          {
+            "source": "partition",
+            "target": "subset-sum",
+            "family": "amounts",
+            "program": "AT-min-K25-partition-sum"
+          },
+          {
+            "source": "subset-sum",
+            "target": "partition",
+            "family": "amounts",
+            "program": "AT-min-K25-sum-partition"
+          }
+        ],
+        "scope": "Fix the indexed coefficients and bound up to positive rational rescaling that leaves all entries integral. Dividing by the common gcd attains the smallest field widths and payload. The all-zero row uses divisor one. Knapsack has two independent scales."
+      },
+      {
+        "evidence": "kernel_checked_component",
+        "verification": "results/atlas-interfaces-lean.json",
+        "applicable_contracts": [
+          "exact"
+        ],
+        "full_primitive_optimality": false,
+        "full_route_optimality": false,
+        "id": "computed-interface-triples",
+        "theorems": [
+          "NPFormal.AtlasTriples.twice",
+          "NPFormal.AtlasTriples.swap",
+          "NPFormal.AtlasTriples.symmetric",
+          "NPFormal.AtlasTriples.laws",
+          "NPFormal.AtlasTriples.permuted",
+          "NPFormal.AtlasTriples.semantics",
+          "NPFormal.AtlasTriples.ordering",
+          "NPFormal.AtlasTriples.represents",
+          "NPFormal.AtlasTriples.records",
+          "NPFormal.AtlasTriples.attains",
+          "NPFormal.AtlasTriples.minimum",
+          "NPFormal.AtlasTriples.all_rows",
+          "NPFormal.AtlasTriples.valid",
+          "NPFormal.AtlasTriples.route",
+          "NPFormal.AtlasPairs.counts"
+        ],
+        "scoped_route_cells": [
+          {
+            "source": "positive-1-in-3sat",
+            "target": "1-in-3sat",
+            "family": "triples",
+            "program": "AT-min-B05-positive-1-in-3sat"
+          },
+          {
+            "source": "positive-nae-3sat",
+            "target": "nae-3sat",
+            "family": "triples",
+            "program": "AT-min-B05-positive-nae-3sat"
+          }
+        ],
+        "scope": "Keep one representative of every triple up to permutation, also allowing a simultaneous sign reversal for NAE. Literal multiplicities inside each triple remain significant. The compiled row count is minimal and every assignment is preserved."
       }
     ],
     "reusable_modules": [
@@ -43496,7 +43769,8 @@
         "CREF-metric-dhc-tsp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-interface-costs"
       ]
     },
     {
@@ -44140,7 +44414,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-interface-costs"
       ]
     },
     {
@@ -51242,7 +51517,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-interface-colors"
       ]
     },
     {
@@ -51982,7 +52258,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-interface-amounts"
       ]
     },
     {
@@ -53336,7 +53613,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-interface-amounts"
       ]
     },
     {
@@ -53349,7 +53627,8 @@
         "C10-partition-knapsack"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-interface-amounts"
       ]
     },
     {
@@ -56543,7 +56822,8 @@
         "C10-undirected-hamiltonian-path-tsp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-interface-costs"
       ]
     },
     {
@@ -57204,7 +57484,8 @@
         "C10-st-directed-hamiltonian-path-tsp"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-interface-costs"
       ]
     },
     {
@@ -61289,7 +61570,8 @@
         "C10-perfect-3-dimensional-matching-vertex-cover"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-interface-conflicts"
       ]
     },
     {
@@ -61302,7 +61584,8 @@
         "C10-perfect-3-dimensional-matching-independent-set"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-interface-conflicts"
       ]
     },
     {
@@ -61315,7 +61598,8 @@
         "C10-perfect-3-dimensional-matching-clique"
       ],
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-interface-conflicts"
       ]
     },
     {
@@ -61549,7 +61833,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-interface-capacity"
       ]
     },
     {
@@ -61559,7 +61844,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-interface-capacity"
       ]
     },
     {
@@ -62244,7 +62530,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-interface-triples"
       ]
     },
     {
@@ -64211,7 +64498,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-interface-triples"
       ]
     },
     {
@@ -68241,7 +68529,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-interface-colors"
       ]
     },
     {
@@ -68884,7 +69173,8 @@
       "exact_global_optimality": "not_proven",
       "uniform_division_global_optimality": "not_proven",
       "lean_scoped_route_components": [
-        "exact-route-portfolio"
+        "exact-route-portfolio",
+        "computed-interface-colors"
       ]
     },
     {

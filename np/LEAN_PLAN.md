@@ -15,15 +15,15 @@ final stages. The [permutation-cover compiler](research/atlas/covers/README.md)
 adds 25 more, including the alternating matching criterion and the
 spanning thresholds. The [set compiler](research/atlas/sets/README.md)
 adds ten comparisons using one implementation for both inclusion orders
-and equality. The combined count is **373 of 390**.
+and equality. The [six remaining classes](research/atlas/interfaces/README.md)
+supply four TSP cost comparisons, three numeric scales, three conflicts,
+three color compatibility cases, two capacity arguments and two triple
+constraints. Together they cover **390 of 390** final stages.
 
-The 17 remaining final stages comprise four TSP cost comparisons,
-three numeric scales, three conflicts, three color compatibility cases,
-two capacity arguments and two triple constraints.
-Python fast paths and specialized
-atlas programs still require refinement proofs. Continue to
-separate typed semantics, execution on concrete examples, and size
-bounds under explicit comparison classes.
+Next, connect the Python dispatch rules, specialized alternatives and
+price functions to the typed maps on arbitrary inputs. The finite
+replays check concrete executions. A size proof still depends on its
+specified comparison class.
 
 ## Numeric-family proof wave (2026-11-14)
 

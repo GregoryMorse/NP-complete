@@ -51,6 +51,7 @@ let panelViews={};
 const pairKey=()=>$('source').value+'/'+$('target').value;
 const satSource=r=>r.source==='sat'||r.source==='3sat';
 function exampleName(key,r){
+  if(key==='proof')return db.proofs.examples.traces[r.id].name;
   if(key==='paired')return 'Two linked clauses';
   if(r.source==='circuit-sat'){
     const labels={fixture:'Two-input OR',and:'Two-input AND',xor:'Exclusive OR',imply:'Implication · x₁ → x₂',
@@ -66,6 +67,7 @@ function exampleName(key,r){
 }
 function defaultExample(r){
   const has=k=>Object.hasOwn(r.examples,k);
+  if(has('proof'))return 'proof';
   if(r.id.startsWith('AT-choice-')&&has('ternary'))return 'ternary';
   if(r.id.startsWith('K25-sum-')&&has('paired'))return 'paired';
   if(r.source==='sat'&&r.target==='3sat'&&has('wide'))return 'wide';
@@ -559,6 +561,14 @@ async function init(){
   db=JSON.parse(await inflate($('bundle').textContent));
   $('bundle').remove();
   if(db.schema!==1)throw Error('Unsupported atlas schema');
+  // Supplemental proof examples share a small node pool. Rebase once
+  // before indexing studies, so links and trace downloads use normal IDs.
+  const demos=db.proofs.examples, offset=db.nodes.length;
+  db.nodes.push(...demos.nodes);
+  for(const route of db.routes){
+    const t=demos.traces[route.id]?.trace;
+    if(t)route.examples.proof={...t,path:t.path.map(i=>i+offset)};
+  }
   const keys=Object.keys(db.problems);
   $('coverage').textContent=keys.length+' problems  ·  '+(keys.length**2).toLocaleString('en-US')+' pairs';
   const options=keys.map(k=>[k,title(k)]).sort((a,b)=>a[1].localeCompare(b[1],'en'));

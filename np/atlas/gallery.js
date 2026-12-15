@@ -3,7 +3,7 @@
 let indexedStudies;
 function studyIndex(){
   if(indexedStudies)return indexedStudies;
-  const index=new Map(), rank=['priority','or','port','slack','split','truth','triple-or','requirements','matching','allowed',
+  const index=new Map(), rank=['priority','or','port','slack','split','truth','triple-or','requirements','records','domains','scaling','overlap','matching','allowed',
     'diamond','clause-clique','tuple','expand','dual','positions','root','travel','seam','pin','product','deletion','incidence','inequality','cnf-or'];
   for(const route of db.routes){
     const target=strip(route.target);
@@ -135,7 +135,12 @@ function initGadgets(){
     ['H06-3sat','triple','Undirected Hamiltonian Cycle','Follow a tour through a logical port'],
     ['AT-min-H02','cover','Cycle cover','Find a permutation through each retained edge'],
     ['AT-min-SM03','requirements','Exact Cover','Merge equal tests without merging any choices'],
-    ['AT-min-K25-dom-cover','requirements','Set Cover','Trace a closed neighborhood to a coverage test']
+    ['AT-min-K25-dom-cover','requirements','Set Cover','Trace a closed neighborhood to a coverage test'],
+    ['AT-min-GM02','domains','List Coloring','Eliminate an edge between disjoint colors'],
+    ['AT-min-K25-partition-sum','scaling','Subset Sum','Reduce a bound and all its coefficients together'],
+    ['AT-min-B05-positive-nae-3sat','records','NAE-3SAT','Sort the slots and reverse their signs'],
+    ['AT-min-B05-positive-1-in-3sat','records','1-in-3SAT','Keep a repeated literal but merge equal tests'],
+    ['C10-perfect-3-dimensional-matching-independent-set','overlap','Independent Set','Find the shared position that forces a conflict']
   ];
   const index=studyIndex();
   const sources=[...index].map(([key,group])=>[key,title(key)+' ('+group.size+')']).sort((a,b)=>a[1].localeCompare(b[1],'en'));

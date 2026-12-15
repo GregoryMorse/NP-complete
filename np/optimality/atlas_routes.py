@@ -58,7 +58,65 @@ def components(data):
              raw_gaps=raw,scope='Raw coloring and NAE count obstructions. Lean checks the fixed palette '
                    'exclusion, involutions and readout arithmetic. The complexity implications for the '
                    'variable palette are mathematical arguments, not unconditional exclusions.'),
-    ] + basis_components() + square_components() + cover_components() + set_components()
+    ] + basis_components() + square_components() + cover_components() + set_components() + interface_components()
+
+
+INTERFACES = {
+    'capacity': (2, 'The X3C and threshold matching layouts both use 3k positions. The class reserves '
+                 'space for k disjoint triples even when the particular input has no perfect matching.'),
+    'conflicts': (3, 'Retain the indexed triples and their pairwise compatibility before imposing the '
+                  'size bound. Each required conflict or clique edge is mandatory, including for no '
+                  'instances. Vertex Cover uses the complementary witness.'),
+    'colors': (3, 'Retain the domains and each local compatibility table. Every edge between overlapping '
+               'domains is necessary. A shared color gives an explicit forbidden pair. All labeled '
+               'colorings are preserved when disjoint-domain edges are removed.'),
+    'costs': (4, 'Retain each city at the input of the zero/one TSP map. In the complete unsigned '
+              'format both widths are one bit and the payload is n(n−1)/2 + 1. This also minimizes '
+              'payload against layouts with additional cities.'),
+    'amounts': (3, 'Fix the indexed coefficients and bound up to positive rational rescaling that leaves '
+                'all entries integral. Dividing by the common gcd attains the smallest field widths and '
+                'payload. The all-zero row uses divisor one. Knapsack has two independent scales.'),
+    'triples': (2, 'Keep one representative of every triple up to permutation, also allowing a '
+                'simultaneous sign reversal for NAE. Literal multiplicities inside each triple remain '
+                'significant. The compiled row count is minimal and every assignment is preserved.'),
+}
+
+
+def interface_components():
+    """Admit all six classes only after replay of every named program and boundary profile."""
+    from np.research.atlas.interfaces import verify
+    from .proof_reuse import current_focused_receipt
+
+    report = current_focused_receipt(verify.RECEIPT, verify.DECLARATIONS)
+    required = {*inputs(), 'research/atlas/interfaces/verify.py', 'research/atlas/basis/AtlasBasis.lean',
+                *(f'research/atlas/interfaces/Atlas{name}.lean' for name in
+                  ('Pairs', 'Scale', 'Amounts', 'Match', 'Colors', 'Prices', 'Triples', 'Interfaces'))}
+    if not report or not required <= report['sha256'].keys():
+        return []
+    if any(set(a) - {'propext', 'Quot.sound', 'Classical.choice'}
+           for a in report['audited_declarations'].values()):
+        return []
+    rows = verify.entries()
+    if Counter(r['class'] for r in rows) != {key: n for key, (n, _) in INTERFACES.items()}:
+        return []
+    plans, programs = verify.fixtures()
+    if plans != report.get('plans') or len(plans) != len(rows) or any(len(p) != 3 for p in plans.values()):
+        return []
+    replay = report.get('replay', {})
+    modes = verify.roster()
+    count = Counter(modes[m]['class'] if m < 17 else 'scale_only' for m, _ in programs)
+    if (replay.get('programs') != len(programs) or replay.get('source_candidates') != 89336
+            or replay.get('target_candidates') != 117007 or replay.get('models') != 21720
+            or replay.get('unsatisfiable') != 4048 or replay.get('multiple') != 3968
+            or any(replay.get(k) != v for k, v in count.items())):
+        return []
+    return [dict(
+        evidence='kernel_checked_component', verification=verify.RECEIPT, applicable_contracts=['exact'],
+        full_primitive_optimality=False, full_route_optimality=False, id='computed-interface-'+key,
+        theorems=[*verify.FAMILY[key], 'NPFormal.AtlasPairs.counts'],
+        scoped_route_cells=[dict(source=r['source'], target=r['target'], family=key,
+                                 program=r['atlas_id']) for r in rows if r['class'] == key],
+        scope=scope) for key, (_, scope) in INTERFACES.items()]
 
 
 def set_components():

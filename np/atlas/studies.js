@@ -767,12 +767,162 @@ function deletionStudy(p,path,w){
     w?'Removed on this cycle · '+removed.join(', '):'The cycle is shown before deletion.'];
 }
 
+// Keep the full set of alternatives visible on small diagrams. Larger
+// instances retain the part pager without shrinking the diagram labels.
+function studyTabs(x,y,width,count,current,label,kind){
+  const gap=Math.min(108,width/count);
+  return Array.from({length:count},(_,i)=>{
+    const selected=i===current;
+    return studyRegion(i,'Inspect '+kind+' '+label(i),labelledBox(
+      x+(i-(count-1)/2)*gap,y,gap-6,32,label(i),selected?violet:pale,selected?'white':ink,15));
+  }).join('');
+}
+
+// Match occurrence slots, including repeated positions of one variable.
+// Positive NAE uses the lexicographically smaller, all-negative row.
+function tripleRecord(p,q,j,w){
+  const one=q.kind==='1-in-3sat', row=p.clauses[j];
+  const target=row.map(x=>one?x:-x).sort((a,b)=>a-b);
+  const out=q.clauses.findIndex(t=>t.every((x,i)=>x===target[i]));
+  const taken=new Set(),x=i=>104+166*i;
+  let body=p.clauses.length>1&&p.clauses.length<=6?
+    studyTabs(270,18,520,p.clauses.length,j,i=>'Row '+(i+1),'input'):
+    labelAt(270,17,'Input row '+(j+1)+' of '+p.clauses.length,ink,16);
+  row.forEach((v,i)=>{
+    const dest=target.findIndex((a,k)=>a===(one?v:-v)&&!taken.has(k));
+    taken.add(dest);
+    const color=[violet,teal,orange][i];
+    body+=`<path d="M${x(i)} 78 C${x(i)} 120 ${x(dest)} 123 ${x(dest)} 166" stroke="${color}" stroke-width="3.5" fill="none"/>`;
+    if(!one)body+=labelledBox(x(i),95,48,20,'NOT',pale,color,12);
+    body+=labelledBox(x(i),59,136,38,sigName(w,v),tint,bitInk(atBit(w,v)),18);
+    body+=labelledBox(x(dest),186,136,42,sigName(w,target[dest]),mint,bitInk(atBit(w,target[dest])),18);
+  });
+  body+=labelAt(270,229,'Output row '+(out+1)+' of '+q.clauses.length,violet,16);
+  const total=a=>a.reduce((s,v)=>s+atBit(w,v),0);
+  return [plate('Literal positions in the original and canonical triples',body),
+    one?'Keep every occurrence':'Reverse all three signs',
+    one?'An exactly-one test counts positions. A repeated variable occupies two slots and cannot be true. Reordering the same three slots gives the same test.':
+      'A not-all-equal test needs both truth values. Flipping all three values preserves that condition. Sorting the result lets equivalent rows share a single test.',
+    (w?'True positions · '+total(row)+' → '+total(target)+'. ':'')+'The wires follow individual positions. '+
+      (p.clauses.length===1?'1 input row becomes ':p.clauses.length+' input rows become ')+
+      (q.clauses.length===1?'1 output row.':q.clauses.length+' output rows.')];
+}
+
+function scaleData(key,p,q){
+  const partition=key==='AT-min-K25-partition-sum';
+  if(!partition&&key!=='AT-min-K25-sum-knapsack')return;
+  const items=partition?p.items.slice(1):p.items;
+  if(!items.length||items.length>6||!p.items.every(x=>Number.isSafeInteger(x)&&x<100000))return;
+  const b=partition?p.items.reduce((a,x)=>a+x,0)/2:p.target;
+  if(!Number.isSafeInteger(b)||b>999999)return;
+  const gcd=(a,b)=>b?gcd(b,a%b):a;
+  const d=items.reduce(gcd,b)||1;
+  const out=partition?q.items:q.weights, goal=partition?q.target:q.capacity;
+  if(items.length!==out.length||goal*d!==b||items.some((x,i)=>x!==d*out[i]))return;
+  if(!partition&&(q.goal!==goal||!q.profits.every((v,i)=>out[i]===v)))return;
+  return {items,b,d,out,goal,partition};
+}
+function scaleStudy(data,w){
+  const {items,b,d,out,goal,partition}=data;
+  const n=items.length,step=Math.min(105,414/n),x=i=>219+(i-(n-1)/2)*step;
+  const widths=(xs,y)=>n*Math.max(1,...xs.map(v=>v.toString(2).length))+y.toString(2).length;
+  let body=labelAt(217,16,'Indexed choices',ink,15)+labelAt(476,16,'Bound',ink,15);
+  for(let i=0;i<=n;i++){
+    const u=i===n?476:x(i),a=i===n?b:items[i],c=i===n?goal:out[i],on=w?.[i];
+    const bg=i===n?tint:on?mint:pale, fg=i===n?violet:on?teal:ink;
+    body+=labelledBox(u,54,step-7,41,a,bg,fg,16)+labelledBox(u,176,step-7,41,c,bg,fg,16);
+    body+=lineAt([u,77],[u,174],fg,false,true,2)+labelledBox(u,111,step-6,25,'÷ '+d,'white',fg,d>999?12:15);
+  }
+  body+=labelAt(270,223,'One test · '+widths(items,b)+' → '+widths(out,goal)+' payload bits',violet,16);
+  const sum=items.reduce((s,v,i)=>s+(w?.[i]?v:0),0);
+  return [plate('Scaling the coefficients and the bound together',body),'Divide by the common factor '+d,
+    (partition?'The first item fixes the side of the partition. The remaining items must reach half the total. ':
+      'Knapsack uses the same numbers in two tests, one for capacity and one for profit. ')+
+    'Include the bound when computing the greatest common divisor. The selection bits stay fixed.',
+    (w?'Green choices sum to '+sum+' before division and '+sum/d+' after it. ':'')+
+    'Each coefficient uses the width of the largest coefficient. The bound has its own width.'];
+}
+
+function domainStudy(p,q,j,w){
+  const [a,b]=p.graph.fields.edges[j], fixed=new Map(q.fixed||[]);
+  const domain=i=>q.lists?q.lists[i]:fixed.has(i)?[fixed.get(i)]:[0,1,2];
+  const left=domain(a),right=domain(b),common=left.filter(x=>right.includes(x));
+  const kept=q.graph.fields.edges.some(([u,v])=>a===u&&b===v);
+  const shades=['#4b54c6','#c25c19','#007961'];
+  const edges=p.graph.fields.edges;
+  let body=labelAt(146,17,'Colors at vertex '+b,ink,15);
+  body+=edges.length>1&&edges.length<=3?
+    studyTabs(387,20,279,edges.length,j,i=>edges[i].join(' — '),'edge'):
+    labelAt(387,17,'Edge '+a+' — '+b,ink,15);
+  for(let i=0;i<3;i++){
+    body+=labelledBox(58,91+50*i,29,29,i,left.includes(i)?shades[i]:pale,left.includes(i)?'white':faint);
+    body+=labelledBox(98+50*i,49,29,29,i,right.includes(i)?shades[i]:pale,right.includes(i)?'white':faint);
+    for(let k=0;k<3;k++){
+      const possible=left.includes(i)&&right.includes(k),chosen=w&&w[a]===i&&w[b]===k;
+      body+=labelledBox(98+50*k,91+50*i,44,44,possible?i===k?'×':'✓':'·',
+        chosen?teal:!possible?pale:i===k?'#ffebdc':mint,chosen?'white':!possible?faint:i===k?orange:teal,22);
+    }
+  }
+  body+=labelAt(139,228,'Rows · vertex '+a,ink,14);
+  body+=lineAt([314,103],[465,103],kept?violet:faint,!kept,false,3);
+  for(const [x,v] of [[314,a],[465,b]])body+=dotAt([x,103],v,v,w?shades[w[v]]:violet,null,22);
+  body+=labelledBox(390,172,212,37,kept?'Keep edge':'Remove edge',kept?tint:pale,kept?violet:ink,16);
+  body+=labelAt(390,214,'Shared colors · '+(common.join(', ')||'none'),ink,14);
+  return [plate('Color compatibility and the edge it requires',body),'Test the shared colors',
+    kept?'Removing this edge would admit the same color at both ends. Each orange cross shows such a forbidden pair.':
+    'The domains have no shared color. Even without the edge, the endpoints must have different colors.',
+    'Ticks are allowed pairs. Dots are outside the domains.'+(w?' The dark green cell is the current witness.':'')];
+}
+
+function conflictStudy(p,q,pairs,j,w){
+  const [a,b]=pairs[j],left=p.sets[a],right=p.sets[b];
+  const shared=left.filter(x=>right.includes(x)),n=p.sets.length;
+  const pos=i=>[393+80*Math.sin(2*Math.PI*i/n),106-80*Math.cos(2*Math.PI*i/n)];
+  let body=labelAt(127,19,'Indexed choices',ink,15);
+  for(const [i,y] of [[a,65],[b,127]]){
+    body+=labelAt(29,y,'S'+subNum(i),w?.[i]?teal:ink,16);
+    p.sets[i].forEach((v,k)=>{
+      const overlap=shared.includes(v);
+      body+=labelledBox(79+60*k,y,49,39,v,overlap?tint:pale,overlap?violet:ink,17);
+    });
+  }
+  body+=labelledBox(129,174,218,33,shared.length?'Shared · '+shared.join(', '):'Disjoint',shared.length?tint:mint,shared.length?violet:teal,16);
+  const tabs=pairs.length>1&&pairs.length<=6;
+  if(tabs)body+=studyTabs(270,226,500,pairs.length,j,i=>pairs[i].join(' · '),'pair');
+  const links=new Set(q.graph.fields.edges.map(([u,v])=>linkKey(u,v)));
+  pairs.forEach(([u,v],k)=>{
+    const on=links.has(linkKey(u,v));
+    if(on&&k!==j)body+=lineAt(pos(u),pos(v),faint);
+  });
+  body+=lineAt(pos(a),pos(b),violet,!links.has(linkKey(a,b)),false,4);
+  for(let i=0;i<n;i++){
+    const [x,y]=pos(i);
+    if(i===a||i===b)body+='<circle cx="'+x+'" cy="'+y+'" r="23" stroke="'+violet+'" fill="white" stroke-width="2"/>';
+    body+=dotAt([x,y],i,i,w?.[i]?teal:null,null,17);
+  }
+  return [plate('Two indexed sets and their conflict graph',body),shared.length?'A shared position forces an edge':'Both choices can coexist',
+    'Each choice becomes one vertex. An edge forbids taking both endpoints, exactly when the two sets overlap. Test every pair before imposing the size bound.',
+    (tabs?'Select a pair below the graph. ':'')+'Rings mark the two choices under inspection. '+(shared.length?'The solid edge forbids taking both.':'The dashed line marks a missing edge.')+(w?' Green vertices are selected.':'')];
+}
+
 // A study is tied to one immutable trace edge. Readers get the witness on
 // each side of that edge, including the selected decision extension.
 function familyParts(key,before,after,add){
   const a=before.object,b=after.object,p=a.fields,q=b.fields;
   const from=before.relation,to=after.relation;
   tourParts(key,before,after,add);
+  if(key.startsWith('AT-min-B05-')&&p.nvars<=9999&&p.clauses.length<=512)
+    add('records','Triple positions',p.clauses.length,(j,x,w)=>tripleRecord(p,q,j,w));
+  if(key==='AT-min-GM02'||key==='AT-min-GM03'&&p.lists.every(row=>row.length)){
+    const g=p.graph.fields;
+    if(g.nvertices<=99&&g.edges.length<=180)add('domains','Color pairs',g.edges.length,(j,x,w)=>domainStudy(p,q,j,w));
+  }
+  const scaleRow=scaleData(key,p,q);
+  if(scaleRow)add('scaling','Common divisor',1,(j,x,w)=>scaleStudy(scaleRow,w));
+  if(key==='SM01'&&p.sets.length<=8&&p.universe<100&&p.sets.every(row=>row.length===3)){
+    const pairs=p.sets.flatMap((_,i)=>p.sets.slice(i+1).map((_,k)=>[i,i+1+k]));
+    add('overlap','Conflict pairs',pairs.length,(j,x,w)=>conflictStudy(p,q,pairs,j,w));
+  }
   if(key==='K25-dhc-uhp'&&p.nvertices>=2)add('seam','Cut the triple',1,(j,x,w)=>seamStudy(p.nvertices,w));
   if(key.startsWith('GM01-'))add('pin','Fixed palette',q.fixed.length,(j,x,w)=>pinStudy(q,j,w,null));
   if(key==='GM02')add('pin','Singleton list',p.fixed.length,(j,x)=>pinStudy(p,j,x,q));

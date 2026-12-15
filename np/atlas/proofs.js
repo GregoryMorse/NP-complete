@@ -87,6 +87,23 @@ function showProofs(){
         refs.push(links.find(([name])=>name.endsWith('.'+id)));
       }
     }
+    const component=current.compared.find(k=>k.startsWith('computed-interface-'));
+    if(component){
+      const links=db.proofs.records[component].links;
+      const scaleName={'subset-sum':'sum',partition:'partition',knapsack:'knapsack'}[current.target];
+      const colorGoal={'graph-coloring':'raw_minimum','list-3-coloring':'gm02_minimum','precoloring-extension-3':'gm03_minimum'}[current.target];
+      const goals={
+        capacity:['AtlasMatch.reservation','AtlasMatch.capacity','AtlasMatch.capacity_counts'],
+        conflicts:['AtlasMatch.edge','AtlasMatch.minimum','AtlasMatch.counts'],
+        colors:['AtlasColors.tables','AtlasColors.'+colorGoal,'AtlasPairs.counts'],
+        costs:['AtlasPrices.minimum','AtlasPrices.equality','AtlasPrices.counts'],
+        amounts:['AtlasScale.multiples','AtlasAmounts.'+scaleName+'_minimum','AtlasAmounts.'+scaleName+'_valid'],
+        triples:['AtlasTriples.semantics','AtlasTriples.minimum','AtlasTriples.valid']
+      };
+      for(const id of goals[current.terminal]){
+        refs.push(links.find(([name])=>name.endsWith('.'+id)));
+      }
+    }
     const star=current.compared.includes('computed-star-conflicts');
     if(star){
       refs.push(db.proofs.records['computed-star-conflicts'].links.find(([name])=>name.endsWith('.amo_minimum')));
@@ -97,6 +114,14 @@ function showProofs(){
       ${square?'<p>For each extra scoring edge, a private guard needs at least two helpers and four edges, even if its internal graph has any simple shape. One square meets both bounds. Lean also verifies the unit-clause and contradiction branches, and proves that every satisfying assignment gives exactly one cut with vertex 0 fixed.</p>':''}
       ${covers?'<p>Every retained edge occurs in at least one permutation cover. Small examples with retained edges show a matching for each one. Covers may split into several cycles, so preserving only Hamiltonian solutions could allow more deletions. Lean checks the matching search and the original witness counts.</p>':''}
       ${sets?'<p>Keep the original choice bits and budget. Each nontrivial requirement must follow from a single row in the other system, in both directions. Lean proves every surviving group is mandatory under this rule. This minimizes both requirements and incidences, even if a competitor introduces new groups.</p>':''}
+      ${component?'<p>'+esc({
+        capacity:'Each selected triple needs its own position in each of the three parts. The proof checks that both layouts attain the bound even on inputs with no solution.',
+        conflicts:'Lean checks the two-choice test and the conversion from perfect matching. The complement graph exchanges conflicts and compatible pairs.',
+        colors:'A shared color gives a concrete test for necessity. Assign it at both ends of a retained edge. Removing that edge changes the allowed pairs at these vertices.',
+        costs:'The budget is zero. Only tours using zero-cost edges qualify. At n cities, the dense payload takes n(n−1)/2 + 1 bits, counting each unordered pair once.',
+        amounts:'Lean proves the minimum even when positive rational scaling is allowed, as long as every resulting value is integral. A row of zeros uses divisor one.',
+        triples:'Position order can change but multiplicity matters. In NAE, reversing all three signs exchanges the all-true and all-false failures.'
+      }[current.terminal])+'</p>':''}
       ${star?'<p>The special star branch bypasses subsumption. If every edge has the same positive weight and only one fits, any equivalent CNF with no helpers needs at least one clause per pair of edges. If all edges fit together, no clauses are needed.</p>':''}
       <p class="note">This bound fixes the earlier steps. Lean verifies the mathematical bound under its stated hypotheses. The Python compiler and its correspondence to those hypotheses are tested separately.</p>
       <div class="refs">${refs.map(([name,file,line])=>proofLink(file+'#L'+line,name)).join('')}${proofLink('research/atlas/README.md','Comparison classes')}</div>`;
@@ -165,7 +190,7 @@ function initProofMap(options){
   const portfolio=[...pairs.values()].filter(r=>r.programs).length;
   const raw=info.raw, totals=info.gapCounts;
   $('rawTotals').textContent=`Raw exact counts · ${raw.closed.toLocaleString('en-US')} closed (${raw.implemented.toLocaleString('en-US')} implemented, ${raw.proved_impossible} proven impossible). Of ${raw.deferred} deferred pairs, ${totals.would_compute_SAT_count_in_FP||0} would put #SAT in FP and ${totals.would_imply_P_eq_NP||0} have only a P = NP implication. Each gap offers scaled and normalized alternatives.`;
-  $('proofTotals').textContent=`${info.scoped.toLocaleString('en-US')} pairs have scoped audits, including ${diagonal.length} identities and ${portfolio} finite route portfolios. ${terminal} pairs also have final-stage bounds. ${info.width} pairs have witness-width results. Global optima recorded for ${info.globalCount} pairs.`;
+  $('proofTotals').textContent=`${info.scoped.toLocaleString('en-US')} pairs have scoped audits, including ${diagonal.length} identities and ${portfolio} finite route portfolios. ${info.computed} of ${terminal} final-stage comparisons have checked construction bounds. ${info.width} pairs have witness-width results. Global optima recorded for ${info.globalCount} pairs.`;
   optionList('proofSource',options);
   const show=initPairGrid(options,pairs,r=>{
     $('proofMap').close();
@@ -182,7 +207,7 @@ function initProofMap(options){
 function initPairGrid(options,pairs,openProof){
   const grid=$('pairGrid'), n=options.length, studies=studyIndex();
   const labels={
-    identity:'Identity',computed:'Clause or linear minimum',square:'Max Cut minimum',covers:'Cover support',sets:'Set requirements',terminal:'Other final stage',
+    identity:'Identity',computed:'Clause or linear minimum',square:'Max Cut minimum',covers:'Cover support',sets:'Set requirements',interfaces:'Pairs, triples & fields',terminal:'Other final stage',
     scoped:'Other scoped audit',open:'Open',implemented:'Exact reduction',
     impossible:'Proven impossible',would_compute_SAT_count_in_FP:'Would put #SAT in FP',
     would_imply_P_eq_NP:'P = NP implication only',direct:'Single step',composed:'Step in a route',none:'No diagram'
@@ -199,7 +224,8 @@ function initPairGrid(options,pairs,openProof){
     const square=route.compared.includes('computed-square-contacts');
     const covers=route.compared.includes('computed-permutation-covers');
     const sets=route.compared.includes('computed-set-obligations');
-    const scoped=route.identity?'identity':computed?'computed':square?'square':covers?'covers':sets?'sets':
+    const interfaces=route.compared.some(k=>k.startsWith('computed-interface-'));
+    const scoped=route.identity?'identity':computed?'computed':square?'square':covers?'covers':sets?'sets':interfaces?'interfaces':
       route.terminal?'terminal':route.scope.length?'scoped':'open';
     const raw=route.rawGap||'implemented', art=!study?'none':study.depth===1?'direct':'composed';
     const name=options[y][1]+' → '+options[x][1];
@@ -259,7 +285,7 @@ function initPairGrid(options,pairs,openProof){
       case 'width':return e.route.scope.some(key=>key.startsWith('witness-width-'));
       case 'scoped':return e.route.scope.length>0;
       case 'rawGap':return !!e.route.rawGap;
-      default:return e.raw===filter||e.scoped===filter;
+      default:return e.raw===filter||e.scoped===filter||e.route.terminal===filter;
     }
   }
   function list(entry){
@@ -267,7 +293,7 @@ function initPairGrid(options,pairs,openProof){
     for(const i of shown[entry.y]){
       const e=items[i], r=e.route;
       const badge=filter==='portfolio'?'Finite portfolio':filter==='width'?'Width bound':
-        filter==='terminal'?'Final-stage bound':view==='raw'&&r.rawGap?gapLabels[r.rawGap]:labels[e[view]];
+        filter==='terminal'?'Final-stage bound':e.scoped==='interfaces'&&view==='scoped'?db.proofs.terminal[r.terminal].label:view==='raw'&&r.rawGap?gapLabels[r.rawGap]:labels[e[view]];
       rows.push(`<button data-route="${esc(r.id)}" data-index="${i}" ${i===selected?'aria-current="true"':''}>
         <span>${esc(options[e.x][1])}</span><span class="badge" data-kind="${e[view]}">${esc(badge)}</span>${icon('next')}</button>`);
     }

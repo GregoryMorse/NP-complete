@@ -357,7 +357,7 @@ function detailFor(item,t=trace,route=current,j=piece,word=renderedWord,selected
 function preferred(route,id){
   const order=['clause','priority','clause-clique'].includes(id)?['ternary','paired','binary']:
     id==='or'?['ternary','binary']:['slack','item'].includes(id)?['paired','ternary']:['binary','wide','fixture'];
-  for(const key of new Set([...order,...Object.keys(route.examples)])){
+  for(const key of new Set(['proof',...order,...Object.keys(route.examples)])){
     const t=route.examples[key];
     if(!t||key==='imported')continue;
     const part=partsFor(route,t).find(x=>x.id===id);

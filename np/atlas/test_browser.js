@@ -33,7 +33,7 @@
       return squares[ids.indexOf(source)*ids.length+ids.indexOf(target)];
     };
     check(squares.length===2500&&countSquares('computed')===289&&countSquares('square')===49&&
-      countSquares('covers')===25&&countSquares('sets')===10&&countSquares('terminal')===17&&countSquares('identity')===50,'scoped proof matrix');
+      countSquares('covers')===25&&countSquares('sets')===10&&countSquares('interfaces')===17&&countSquares('terminal')===0&&countSquares('identity')===50,'scoped proof matrix');
     check(squares.at(-1).getBoundingClientRect().bottom<=$('mapKey').getBoundingClientRect().top&&
       $('mapKey').getBoundingClientRect().bottom<=grid.parentNode.getBoundingClientRect().bottom+1,'unclipped grid and key');
     check(grid.querySelector('[aria-selected]')===square('sat','undirected-hamiltonian-cycle'),'current pair on map');
@@ -43,7 +43,7 @@
     square('3sat','3-coloring').click();
     check($('mapStatus').textContent==='Proven impossible'&&$('proofSource').value==='3sat','original witness outcome');
     $('mapViews').querySelector('[data-view=illustrated]').click();
-    check(countSquares('direct')===177&&countSquares('composed')===1892&&countSquares('none')===431,'illustrated coverage');
+    check(countSquares('direct')===181&&countSquares('composed')===1892&&countSquares('none')===427,'illustrated coverage');
     check($('mapStudy').querySelector('.studyArt svg')&&!$('mapStudy').hidden,'map preview');
     $('mapStudy').click();
     check(!$('proofMap').open&&current.source==='3sat'&&strip(current.target)==='3-coloring'&&lesson,'map to witness diagram');
@@ -209,7 +209,7 @@
     const mark=$('home').querySelector('img');
     await mark.decode();
     check(mark.naturalWidth&&mark.src===document.querySelector('link[rel=icon]').href,'shared offline mark');
-    check($('gadgetLinks').querySelectorAll('button .studyArt').length===37,'featured previews');
+    check($('gadgetLinks').querySelectorAll('button .studyArt').length===42,'featured previews');
     history.replaceState(null,'','#map=covers');readUrl();
     check($('proofMap').open&&grid.querySelector('[aria-selected=true]').dataset.kind==='covers'&&
       $('proofRows').children.length>0,'cover map opens on a matching source');
@@ -226,6 +226,29 @@
       check(!$('gallery').open&&lesson&&$('gadget').querySelector('.gadgetFig'),'gallery entry '+i);
       check($('gadget').querySelector('.gadgetFig').textContent===sample,'preview matches diagram '+i);
     }
+    const choosePart=(id,part)=>$(id).querySelector('g[data-visit="'+part+'"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));
+    study(37);
+    check(lesson==='domains'&&$('gadget').textContent.includes('Remove edge'),'disjoint color row');
+    choosePart('gadget',1);
+    check($('gadget').textContent.includes('Keep edge'),'overlapping color row');
+    study(38);
+    check(lesson==='scaling'&&$('gadget').textContent.includes('17 → 8 payload bits'),'primitive integer payload');
+    study(39);
+    check(lesson==='records'&&$('gadget').textContent.includes('2 input rows become 1'),'NAE row orbit');
+    choosePart('gadget',1);
+    check(piece===1&&$('gadget').textContent.includes('2 input rows become 1 output row.'),'inspect the other NAE row');
+    study(40);
+    check($('gadget').textContent.includes('counts positions'),'one-in-three multiplicity');
+    study(41);
+    check(lesson==='overlap'&&$('gadget').textContent.includes('Disjoint'),'two disjoint triples');
+    choosePart('gadget',1);
+    check($('gadget').textContent.includes('shared position forces an edge'),'overlap forces an edge');
+    check(db.proofs.computed===390,'complete computed terminal coverage');
+    for(const [family,total] of Object.entries({capacity:2,conflicts:3,colors:3,costs:4,amounts:3,triples:2})){
+      history.replaceState(null,'','#map='+family);readUrl();
+      check($('proofMap').open&&squares.filter(c=>!c.classList.contains('dim')).length===total,'filter '+family);
+      $('proofMap').close();
+    }
     study(35);
     check(lesson==='requirements'&&$('gadget').textContent.includes('12 → 8 incidences'),'collapse exact duplicates');
     check($('proofSummary').querySelector('a[href*="SetBasis.lean#L"]')&&
@@ -235,7 +258,6 @@
     check($('gadget').textContent.includes('e₁ → e₁'),'retained exact group');
     $('gadget').querySelector('[data-piece="1"]').click();
     check($('gadget').textContent.includes('e₂ → e₁'),'duplicate exact group');
-    const choosePart=(id,part)=>$(id).querySelector('g[data-visit="'+part+'"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));
     choosePart('gadget',4);
     check(piece===4&&$('gadget').textContent.includes('e₄ → e₂')&&document.activeElement.dataset.visit==='4','trace a row directly');
     document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'End',bubbles:true}));
@@ -308,7 +330,7 @@
     check(lesson==='positions'&&piece===1&&detail('.reading').textContent.includes('Position 1'),'next position');
     $('detail').close();
     $('galleryBtn').click();
-    $('studySearch').value='matching';$('studySearch').oninput();
+    $('studySearch').value='matching flatten';$('studySearch').oninput();
     check($('gadgetLinks').children.length===1,'filter previews');
     $('gadgetLinks').firstElementChild.click();
     check(lesson==='matching'&&$('left').querySelector('[data-display=matching][aria-pressed=true]')&&

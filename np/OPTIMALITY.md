@@ -31,8 +31,14 @@ can survive.
 The [set obligation theorem](research/atlas/sets/README.md) adds ten
 more. For each of four target relations, Lean proves identity on
 witnesses and minimizes both the number of group tests and the total
-incidences under mutual single-row justification. The 373 stronger
-comparisons share the same 390 portfolio pairs.
+incidences under mutual single-row justification.
+
+The [six remaining classes](research/atlas/interfaces/README.md) add
+17 comparisons. For example, the numeric proof derives every allowable
+integer row from the primitive coefficients and bound. The color proof
+tests whether the two endpoint domains share any color. This gives
+**390 of 390** portfolio pairs a stronger final-stage result. The
+earlier stages and the comparison class still matter.
 
 ## Examples of proved cross-problem minima
 
