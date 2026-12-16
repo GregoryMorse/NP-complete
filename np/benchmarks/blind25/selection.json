@@ -1,0 +1,360 @@
+{
+  "description": "Predeclared 40-instance blind panel from SAT Competition 2025 Main Track (20 SAT + 20 UNSAT across 20 unseen families strictly outside the 12-instance pilot).",
+  "selection_rule": "Deterministic ascending GBD hash, distinct isohash per family, 2 instances per unseen family, balanced 10 SAT families + 10 disjoint UNSAT families, frozen prior to code modification.",
+  "protocol": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "timeout_seconds": 30,
+    "memory_limit_bytes": 1800000000,
+    "order": "randomized per (instance, seed)",
+    "engines": [
+      "cadical-3.1.0-cli (-q --no-binary --modelalllits)",
+      "atlas-sat --plain",
+      "atlas-sat (candidate)",
+      "kissat-4.0.x (published competition entrant baseline, matched proof & memory)"
+    ],
+    "proof_obligations": "Original-input SAT model check + independent DRAT-trim / LRAT check on UNSAT; never count UNKNOWN or non-DRAT/LRAT certificates."
+  },
+  "total_main2025_families": 100,
+  "excluded_pilot_families": [
+    "argumentation",
+    "belpyramid-puzzle",
+    "coloring",
+    "equivalence-checking",
+    "hardware-model-checking",
+    "p-center",
+    "planning",
+    "rooks",
+    "scheduling",
+    "school-timetabling",
+    "sudoku",
+    "tseitin-formulas"
+  ],
+  "sat_count": 20,
+  "unsat_count": 20,
+  "instances": [
+    {
+      "gbd": "2925ee90763e08b2f7e79c7c713c86b9",
+      "isohash": "cb3830f3d0f0be927c51cbdb14d4535a",
+      "family": "at-least-two-sol",
+      "author": "manthey",
+      "result": "sat",
+      "filename": "at-least-two-ibm-2004-23-k100.cnf.xz"
+    },
+    {
+      "gbd": "4ba2c1aa580b6497df6baf5e7e2c87be",
+      "isohash": "466fe70d59a10c6f8bb903a2cf677fbb",
+      "family": "at-least-two-sol",
+      "author": "manthey",
+      "result": "sat",
+      "filename": "at-least-two-vmpc_28.cnf.xz"
+    },
+    {
+      "gbd": "115fa7f61704bc12b2373aa471bc434f",
+      "isohash": "d91f7a636ae4bfdcdee525f9125586c3",
+      "family": "circuit-multiplier",
+      "author": "shunyang",
+      "result": "sat",
+      "filename": "Circuit_multiplier24.cnf.xz"
+    },
+    {
+      "gbd": "9ea8deb8313d93e60743638909f37d6c",
+      "isohash": "664cdb7c7198a593ab85dce03817927b",
+      "family": "circuit-multiplier",
+      "author": "shunyang",
+      "result": "sat",
+      "filename": "Circuit_multiplier29.cnf.xz"
+    },
+    {
+      "gbd": "0876c518e5653369e20fb1ee0bb8db40",
+      "isohash": "224d7d28a225310114abcb5ff2965575",
+      "family": "crafted-cec",
+      "author": "klieber",
+      "result": "sat",
+      "filename": "mp1-klieber2017s-0500-023-t12.cnf.xz"
+    },
+    {
+      "gbd": "e7addace716ccd5c16ff9a5650869465",
+      "isohash": "3461ccdfcaadc25ddbbbe92050ca8059",
+      "family": "crafted-cec",
+      "author": "klieber",
+      "result": "sat",
+      "filename": "mp1-klieber2017s-0300-032-t12.cnf.xz"
+    },
+    {
+      "gbd": "84282cd481f7614f444951064c707030",
+      "isohash": "688dc5a2bf6c490d99504775299fcdcb",
+      "family": "cryptography-simon",
+      "author": "yuhangqian",
+      "result": "sat",
+      "filename": "simon-r20-1.sanitized.cnf.xz"
+    },
+    {
+      "gbd": "8af30680e9329ae30c2cdbece636c470",
+      "isohash": "ddc43fd0ed5f6b5d0870eb5abf994df3",
+      "family": "cryptography-simon",
+      "author": "yuhangqian",
+      "result": "sat",
+      "filename": "simon-r23-0.sanitized.cnf.xz"
+    },
+    {
+      "gbd": "64cb3656e0c03b3db7033ee9b987f280",
+      "isohash": "047e3f071015aaf3e2e32921d31ced1b",
+      "family": "edge-matching",
+      "author": "heule",
+      "result": "sat",
+      "filename": "em_8_4_5_cmp.cnf.xz"
+    },
+    {
+      "gbd": "cbd0933002d6c4ea99ceb47bb0c3f4c9",
+      "isohash": "dc4c10922552a80db0152c7cbe0d61a9",
+      "family": "edge-matching",
+      "author": "heule",
+      "result": "sat",
+      "filename": "em_11_3_4_cmp.cnf.xz"
+    },
+    {
+      "gbd": "474e9594ec7885cb1bebf66073eb2de2",
+      "isohash": "1a9feeeaf5ed0ed08555b5b8f80ff224",
+      "family": "fixed-shape-random",
+      "author": "belov",
+      "result": "sat",
+      "filename": "fsf-300-354-2-2-3-2.35.opt.cnf.xz"
+    },
+    {
+      "gbd": "4c3001f8073986116d98084dde70da05",
+      "isohash": "daf3b77f0080235a3cd90121fe041b76",
+      "family": "fixed-shape-random",
+      "author": "belov",
+      "result": "sat",
+      "filename": "fsf-300-354-2-2-3-2.9.opt.cnf.xz"
+    },
+    {
+      "gbd": "032941f5f28c9ac53fa1c80d35f3206f",
+      "isohash": "f749e2f9661a3fb142b877b97f038603",
+      "family": "graceful-production",
+      "author": "chowdhury",
+      "result": "sat",
+      "filename": "GP_216_290_40.cnf.xz"
+    },
+    {
+      "gbd": "09befe1ffd4e02a988cadecd0a012261",
+      "isohash": "d84e4da486c3b14f69f5aae97b7d3e3b",
+      "family": "graceful-production",
+      "author": "chowdhury",
+      "result": "sat",
+      "filename": "GP_300_140_20.cnf.xz"
+    },
+    {
+      "gbd": "22df1827e3253fc824cc7ce806d75e0a",
+      "isohash": "b25da67a12ea21d8cd043341e6b1d7ae",
+      "family": "hamiltonian",
+      "author": "sterten",
+      "result": "sat",
+      "filename": "x9-10070.sat.sanitized.cnf.xz"
+    },
+    {
+      "gbd": "695d8f6a2ee6e89e5a4f5d94abc3aca6",
+      "isohash": "3f431427cd1416dad78ff9b5767b340e",
+      "family": "hamiltonian",
+      "author": "sterten",
+      "result": "sat",
+      "filename": "x9-07092.sat.sanitized.cnf.xz"
+    },
+    {
+      "gbd": "334aa882de28856fc8c75885285d2a3c",
+      "isohash": "fb5647d34cdae8d486dabe86eace2a63",
+      "family": "hamiltonian-cycle",
+      "author": "heule",
+      "result": "sat",
+      "filename": "HCP-446-105.cnf.xz"
+    },
+    {
+      "gbd": "9da32436de386f3b4f8e6ec1db552349",
+      "isohash": "9bc8e2e69445e67fcba548f890153d75",
+      "family": "hamiltonian-cycle",
+      "author": "heule",
+      "result": "sat",
+      "filename": "HCP-529-420.cnf.xz"
+    },
+    {
+      "gbd": "29b7d5a498eff7a98fcd03a273eaeba3",
+      "isohash": "a6c91632fdd2db00e294a25f6dbee927",
+      "family": "hypertree-decomposition",
+      "author": "schidler",
+      "result": "sat",
+      "filename": "Kakuro-easy-132-ext.xml.hg_8.cnf.xz"
+    },
+    {
+      "gbd": "5e933a625099cc1ec6a8299a7848a2ae",
+      "isohash": "61ecdbc8c9ffea46aad2b0156bc6a93c",
+      "family": "hypertree-decomposition",
+      "author": "schidler",
+      "result": "sat",
+      "filename": "Kakuro-easy-112-ext.xml.hg_7.cnf.xz"
+    },
+    {
+      "gbd": "1a92907cdec0528583a8f49a818b406d",
+      "isohash": "92849b059480ccc59cd9458b94f90714",
+      "family": "algorithm-equivalence-checking",
+      "author": "kochemazov",
+      "result": "unsat",
+      "filename": "BubbleVsPancakeSort_8_4.cnf.xz"
+    },
+    {
+      "gbd": "389bb0a8f3568f4bd0e71771df9093c5",
+      "isohash": "3402c627e9513371d16956236dcc40e7",
+      "family": "algorithm-equivalence-checking",
+      "author": "kochemazov",
+      "result": "unsat",
+      "filename": "BubbleVsPancakeSort_7_6.cnf.xz"
+    },
+    {
+      "gbd": "65f7145996bbec02b90bd0fa64a20502",
+      "isohash": "f69a95f7cf0d1f54115b1a1386cb19c9",
+      "family": "bitvector",
+      "author": "manthey",
+      "result": "unsat",
+      "filename": "test_v7_r12_vr10_c1_s18160.smt2-stp212.cnf.xz"
+    },
+    {
+      "gbd": "9b5f767eb5c14eb888d51acf70e045c8",
+      "isohash": "848859037b3322c6cbe6a8d8563df6ea",
+      "family": "bitvector",
+      "author": "biere",
+      "result": "unsat",
+      "filename": "uniqinv40prop.cnf.xz"
+    },
+    {
+      "gbd": "16ff47a05b769ed6a04c7175cfc6da55",
+      "isohash": "e82fe34c66c22e834188f679c75ab45a",
+      "family": "circuit-equivalence-checking",
+      "author": "xinyan",
+      "result": "unsat",
+      "filename": "sqrt-mitern170.cnf.xz"
+    },
+    {
+      "gbd": "31e843c53a76ff3961935ad55b953298",
+      "isohash": "b82b377dd159762b92cef9cb3d0b851e",
+      "family": "circuit-equivalence-checking",
+      "author": "xinyan",
+      "result": "unsat",
+      "filename": "sqrt-mitern171.cnf.xz"
+    },
+    {
+      "gbd": "9d7caee59e9d362d132f1cd785de8a0b",
+      "isohash": "a386931052ea58be7cf6fd31e64934b9",
+      "family": "core-based-generator",
+      "author": "hartung",
+      "result": "unsat",
+      "filename": "ncc_none_21015_5_3_3_0_0_11.cnf.xz"
+    },
+    {
+      "gbd": "ddc308b079b032211ac8e4ae136c2626",
+      "isohash": "43467a098aa0088f58595205ec51779b",
+      "family": "core-based-generator",
+      "author": "hartung",
+      "result": "unsat",
+      "filename": "ncc_none_2_17_4_3_0_0_435991723.cnf.xz"
+    },
+    {
+      "gbd": "24075575c3dbd9e9eae948dd2241b029",
+      "isohash": "9ba9d431361faaa6763e7e068de487c9",
+      "family": "diagnosis",
+      "author": "anbulagan",
+      "result": "unsat",
+      "filename": "UR-15-10p0.cnf.xz"
+    },
+    {
+      "gbd": "9a839badecb20dcf505ec79eedd3753a",
+      "isohash": "8d7b608e8050383c95454038169ef87a",
+      "family": "diagnosis",
+      "author": "anbulagan",
+      "result": "unsat",
+      "filename": "anbul-dated-5-15-u.cnf.xz"
+    },
+    {
+      "gbd": "0ed8c06438673f179985a79b9d6a9fe4",
+      "isohash": "73db45e89c736a307eaf6295170680bd",
+      "family": "graph-isomorphism",
+      "author": "yangli",
+      "result": "unsat",
+      "filename": "cfi-rigid-s2-0064-04-or_2_shuffle_all.cnf.xz"
+    },
+    {
+      "gbd": "6ff70a3aaf261b35b0b072f454a756be",
+      "isohash": "7c616b12961125e2f6437e8355c5f67d",
+      "family": "graph-isomorphism",
+      "author": "mugrauer",
+      "result": "unsat",
+      "filename": "crafted_n10_d6_c4_num9.cnf.xz"
+    },
+    {
+      "gbd": "3ef7fa06c6380f12cfe2970873da6fb1",
+      "isohash": "f4af5333a759f78551da4766e1dff3d3",
+      "family": "grs-fp-comm",
+      "author": "fleury",
+      "result": "unsat",
+      "filename": "grs-64-48.cnf.xz"
+    },
+    {
+      "gbd": "56913ff910c49dd5010653720970d944",
+      "isohash": "9450e55c6a6adea943f7565bc76c31e7",
+      "family": "grs-fp-comm",
+      "author": "fleury",
+      "result": "unsat",
+      "filename": "grs-32-64.cnf.xz"
+    },
+    {
+      "gbd": "b27017cae233481c679e3c3be6f00af8",
+      "isohash": "03fdd44f381354f27e5de194286f15a0",
+      "family": "hardware-verification",
+      "author": "ibm",
+      "result": "unsat",
+      "filename": "SAT_dat.k100-24_1_rule_2.cnf.xz"
+    },
+    {
+      "gbd": "d672bdbca3b1fb26d585e78add79537e",
+      "isohash": "025cfbc19ed0b52bb29b2e7f455de100",
+      "family": "hardware-verification",
+      "author": "velev",
+      "result": "unsat",
+      "filename": "velev-pipe-o-uns-1.1-6.cnf.xz"
+    },
+    {
+      "gbd": "96977e8e00a3728097861502a449e343",
+      "isohash": "1796a861f4e1095fb44b5be86022a43b",
+      "family": "mechanical-master-key",
+      "author": "schreiber",
+      "result": "unsat",
+      "filename": "lockchart-group3-L13-K26-p4d3j1.normalised.cnf.xz"
+    },
+    {
+      "gbd": "b99ba7e9113280393c64863dfbfa2c3b",
+      "isohash": "1410fabb72a387e5879892f919c00b1e",
+      "family": "mechanical-master-key",
+      "author": "schreiber",
+      "result": "unsat",
+      "filename": "lockchart-group3-L15-K29-p4d3j1.normalised.cnf.xz"
+    },
+    {
+      "gbd": "1d90be3e37a42432d281cf6c1b8eae4b",
+      "isohash": "44a8cb8fc36f50ecccc79711eb135380",
+      "family": "miter",
+      "author": "xindi",
+      "result": "unsat",
+      "filename": "multiplier_16bits__miter_22.cnf.xz"
+    },
+    {
+      "gbd": "539a1f4e4f7a95ab0ac55df50445cceb",
+      "isohash": "cc0bd82ce4e0b0b714b633e86fb5369e",
+      "family": "miter",
+      "author": "xindi",
+      "result": "unsat",
+      "filename": "multiplier_15bits__miter_23.cnf.xz"
+    }
+  ]
+}
