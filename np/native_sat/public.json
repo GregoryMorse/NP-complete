@@ -1,0 +1,103 @@
+{
+  "satlib": [
+    {
+      "path": "DIMACS/PHOLE/pigeon-hole.tar.gz",
+      "count": 5,
+      "sha256": "092c4682d1a9d25451e8661af0afa3635943173b07164db495f4f0e11e806ee0"
+    },
+    {
+      "path": "DIMACS/PARITY/parity.tar.gz",
+      "count": 30,
+      "sha256": "d18ef13699ec3aafe0e70861fc1b9316205a6264c818cf2f69ebf3478534ba4f"
+    },
+    {
+      "path": "DIMACS/JNH/jnh.tar.gz",
+      "count": 50,
+      "sha256": "f2c41a8f11b017649de32ac7ffa377be8e5cc18d1c8601147ece713a9446d3cc"
+    },
+    {
+      "path": "GCP/flat75-180.tar.gz",
+      "count": 100,
+      "sha256": "1cba07c3a5589264be1afb8386a12def2235a87b20c706c08c1e1ed33aec490a"
+    },
+    {
+      "path": "PLANNING/BlocksWorld/blocksworld.tar.gz",
+      "count": 7,
+      "sha256": "f1f2e630f84975857bec6661a459e3bf1220de857fe3b487bcfe1ef8a93ac3a2"
+    }
+  ],
+  "main2025": [
+    {
+      "family": "rooks",
+      "gbd": "062f58e44eb73f9274b57af5092cad90",
+      "filename": "rook-51-0-0.cnf.xz",
+      "sha256": "8e716a262ce555f5d9d785844902e28a7c72992c54dc4942f82359c58d17054d"
+    },
+    {
+      "family": "sudoku",
+      "gbd": "0aa22564d00e9716519918d84b25c4a7",
+      "filename": "sudoku-N30-12.cnf.xz",
+      "sha256": "0edca7e226ac0df0bb8edfe47e0a26dd87652a95e68ff04920f0591c4efece17"
+    },
+    {
+      "family": "coloring",
+      "gbd": "08d56c03e6561f6b9bec2e3f344ea3de",
+      "filename": "cliquecoloring_n26_k7_c6.cnf.xz",
+      "sha256": "8d24b32a0cf912b3e347e690f7c323ca7531c0a832ee52850bdeda1cb733b43f"
+    },
+    {
+      "family": "scheduling",
+      "gbd": "081f111af59344b61346367a930e24f6",
+      "filename": "Break_triple_04_06.xml.cnf.xz",
+      "sha256": "244ee1d6a21b0ebf8c0d261aa4391a0ad039273cfafd23861c168040e645df55"
+    },
+    {
+      "family": "tseitin-formulas",
+      "gbd": "41d14756a06872844577fc0abddb58aa",
+      "filename": "tseitin_d3_n100000.cnf.xz",
+      "sha256": "59a4672e69ecf88b7311a4f6e29ec9c6dd7cd208e6aed747066db95d14f94bdb"
+    },
+    {
+      "family": "planning",
+      "gbd": "16c999d046885c8e51f196e60c34d966",
+      "filename": "aaai10-planning-ipc5-pathways-17-step20.cnf.xz",
+      "sha256": "f8a066f2eb326f2cf1dc48c381fac48886a6f18495cbb33047828b01e6bcc66b"
+    },
+    {
+      "family": "hardware-model-checking",
+      "gbd": "07cea7a64248a60d509368d09d3057c2",
+      "filename": "pj2013_k9.cnf.xz",
+      "sha256": "212ca6670d4776340d1e46a6c992cef6cbf3867af7d69a0ff7427ce9872949f6"
+    },
+    {
+      "family": "argumentation",
+      "gbd": "00d5a43a481477fa4d56a2ce152a6cfb",
+      "filename": "st_890_86_9_572.normalised.cnf.xz",
+      "sha256": "5516ab2104fa98ba89fbb512f2bc5adf24f95ead37e82482be595c2c8c1114c2"
+    },
+    {
+      "family": "equivalence-checking",
+      "gbd": "28eeb2beac7005a9afa98e4d3aaca621",
+      "filename": "oski15a01b40s_opt.cnf.xz",
+      "sha256": "b593364c559acab10fed9546371efe2f96683fd2c21021439dc340d6fa1ea85c"
+    },
+    {
+      "family": "belpyramid-puzzle",
+      "gbd": "0205e2dffaef93a90c239df31755f2e1",
+      "filename": "bp4_CSO_AM_IXA_LP.normalised.cnf.xz",
+      "sha256": "b23712b22c24f96bfeeda1fb8fdcd32dbc39c8f37d2f8ba49b69b79829875395"
+    },
+    {
+      "family": "p-center",
+      "gbd": "1a936d41e3439d602c3ddcf96458a38c",
+      "filename": "arles_thres10_p10_r8185.cnf.xz",
+      "sha256": "78937c14cd3d0e4db7f9075eda8e591f3afde30c3a9c0bf1c457a80dc7d797b0"
+    },
+    {
+      "family": "school-timetabling",
+      "gbd": "1d18837c0ced5c18a3a4693993e61728",
+      "filename": "SC25_Timetable_C_392_E_45_Cl_25_D_7_T_50.normalised.cnf.xz",
+      "sha256": "f478e87edfd222efbf22706f73c89fefc5ff2291c8fffbcd8266edd8c73cc0f1"
+    }
+  ]
+}

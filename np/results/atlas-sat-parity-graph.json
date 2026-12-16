@@ -1,0 +1,25 @@
+{
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1800000000
+  },
+  "certificate_type": "CNF implied XOR sum, not DRAT",
+  "sources": {
+    "check_parity_graph.py": "49bd85ed8703c471c884e33349d3f2dbf2c33d5a59be3b66bce20e39c5602200",
+    "parity_graph.py": "8023e53a2290a63c8d85fb3033976815e69c349fabd8626396df72fc17f184fe",
+    "affine.py": "89b1e34c1108d9be0b7e06404e4aa22cfd854328a9ebf6d7d6001a7048ea0b8e",
+    "competitive_sat.py": "a738d3cd117362ba8aa410d717f48b33bbdaea687b91ee7085cb586cd3b24f71"
+  },
+  "family": "main2025/tseitin-formulas",
+  "name": "tseitin_d3_n100000.cnf",
+  "sha256": "a63ebf37cc70884ee4c2f0ba32cb7c5434bfa4a3817536254a33cd9a907a25af",
+  "nvars": 150000,
+  "clauses": 400000,
+  "equations": 100000,
+  "odd_charges": 49941,
+  "proof_bytes": 2077790,
+  "proof_sha256": "be9db87104e95cb674c349af94373c6149f74105e79ab19493f4a309650a4044",
+  "peak_bytes": 268378112,
+  "parse_solve_seconds": 3.229188,
+  "replay_seconds": 1.677248
+}

@@ -1,5 +1,13 @@
 # Proof-producing SAT solver
 
+**[Atlas SAT 0.1](native_sat/README.md)** is the current C++ experiment.
+It builds the reference CLI and solver from the same **CaDiCaL 3.1.0**
+objects. See the [public comparisons](native_sat/README.md#public-inputs-and-results)
+and [review questions](native_sat/AUDIT.md). The Python frontend below can
+also run against that reference with `--cadical np/tmp/native-sat-v1/cadical.exe`.
+
+## Python frontend and historical measurements
+
 The Python DIMACS frontend runs CaDiCaL for decision SAT. It checks every SAT model against the original formula. With `--proof`, it writes text DRAT on UNSAT. Use DRAT-trim to check that proof against the original DIMACS. CaDiCaL 3.0.0 is the tested native backend. [CaDiCaL 3.0.0](https://github.com/arminbiere/cadical/tree/rel-3.0.0) · [DRAT-trim](https://github.com/marijnheule/drat-trim)
 
 ```powershell

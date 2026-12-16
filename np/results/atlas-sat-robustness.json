@@ -1,0 +1,2633 @@
+{
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1800000000
+  },
+  "timeout": 2,
+  "rename_seed": 7401,
+  "records": [
+    {
+      "family": "renamed/pigeon-hole",
+      "name": "hole10.cnf",
+      "seed": 0,
+      "sha256": "f767ef34c08d06beea0c09203c3336745df3ab27e9d1bedae8ee9230799fde7e",
+      "variables": 110,
+      "clauses": 561,
+      "runs": {
+        "atlas": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.040975,
+          "par2": 0.040975,
+          "stats": {
+            "path": "hall",
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 11,
+            "columns": 10,
+            "hall": 11,
+            "proof_steps": 5121,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 429085,
+          "check_seconds": 0.35641
+        }
+      }
+    },
+    {
+      "family": "renamed/pigeon-hole",
+      "name": "hole6.cnf",
+      "seed": 0,
+      "sha256": "2bc4f52f9c6d539f06eccd940227e0524ccb5389555bd4fdd4875e3a78ed0b69",
+      "variables": 42,
+      "clauses": 133,
+      "runs": {
+        "atlas": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.018873,
+          "par2": 0.018873,
+          "stats": {
+            "path": "hall",
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 7,
+            "columns": 6,
+            "hall": 7,
+            "proof_steps": 193,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 5507,
+          "check_seconds": 0.137945
+        }
+      }
+    },
+    {
+      "family": "renamed/pigeon-hole",
+      "name": "hole7.cnf",
+      "seed": 0,
+      "sha256": "45b6f11e737d6d311acb36f0177e7c7df4e7b31c61bf8098debcfd6c3eba2c3a",
+      "variables": 56,
+      "clauses": 204,
+      "runs": {
+        "atlas": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.023173,
+          "par2": 0.023173,
+          "stats": {
+            "path": "hall",
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 8,
+            "columns": 7,
+            "hall": 8,
+            "proof_steps": 449,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 18219,
+          "check_seconds": 0.142117
+        }
+      }
+    },
+    {
+      "family": "renamed/pigeon-hole",
+      "name": "hole8.cnf",
+      "seed": 0,
+      "sha256": "6a4bd846bd5fbbefd3b6c1ba95273ee84567dd2aa2140fc6a1ef1e34e012bb1e",
+      "variables": 72,
+      "clauses": 297,
+      "runs": {
+        "atlas": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.022092,
+          "par2": 0.022092,
+          "stats": {
+            "path": "hall",
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 9,
+            "columns": 8,
+            "hall": 9,
+            "proof_steps": 1025,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 53179,
+          "check_seconds": 0.11573
+        }
+      }
+    },
+    {
+      "family": "renamed/pigeon-hole",
+      "name": "hole9.cnf",
+      "seed": 0,
+      "sha256": "6c308081f1c233f276e5b62af5b73635dbcfd0a0a5f19d693d41237b2e293483",
+      "variables": 90,
+      "clauses": 415,
+      "runs": {
+        "atlas": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.027881,
+          "par2": 0.027881,
+          "stats": {
+            "path": "hall",
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 10,
+            "columns": 9,
+            "hall": 10,
+            "proof_steps": 2305,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 151589,
+          "check_seconds": 0.155103
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par16-1-c.cnf",
+      "seed": 0,
+      "sha256": "211704c929b00888a304ddb41dd2701cb10a8e7d2f800462dd51988cf8d309ba",
+      "variables": 317,
+      "clauses": 1264,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.027113,
+          "par2": 0.027113,
+          "stats": {
+            "path": "affine",
+            "parity": 270,
+            "inputs": 16,
+            "forms": 31,
+            "hypotheses": 2,
+            "completions": 2,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.001263
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par16-1.cnf",
+      "seed": 0,
+      "sha256": "cc1deb0001622ee2587c4c762db5ba57b0cba41b08f3d2bc74cd18f174c26ce5",
+      "variables": 1015,
+      "clauses": 3310,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.033098,
+          "par2": 0.033098,
+          "stats": {
+            "path": "affine",
+            "parity": 844,
+            "inputs": 16,
+            "forms": 32,
+            "hypotheses": 17,
+            "completions": 6,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.003103
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par16-2-c.cnf",
+      "seed": 0,
+      "sha256": "5b5dfa1acc2e5d0be8340699d8e16c112e1a260b427e790120f4194f90e1df3b",
+      "variables": 349,
+      "clauses": 1392,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.040502,
+          "par2": 0.040502,
+          "stats": {
+            "path": "affine",
+            "parity": 302,
+            "inputs": 16,
+            "forms": 31,
+            "hypotheses": 10,
+            "completions": 5,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.001357
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par16-2.cnf",
+      "seed": 0,
+      "sha256": "5076811b9f260828c05955b8e6caa3617c48386558a92fe420f593e11af92478",
+      "variables": 1015,
+      "clauses": 3374,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.031787,
+          "par2": 0.031787,
+          "stats": {
+            "path": "affine",
+            "parity": 844,
+            "inputs": 16,
+            "forms": 32,
+            "hypotheses": 10,
+            "completions": 4,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.003416
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par16-3-c.cnf",
+      "seed": 0,
+      "sha256": "973aa67b4b79968d85ead8a521ab67eab4125b3f729cba1c4fa3bee3f9e96cb5",
+      "variables": 334,
+      "clauses": 1332,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.022958,
+          "par2": 0.022958,
+          "stats": {
+            "path": "affine",
+            "parity": 287,
+            "inputs": 16,
+            "forms": 31,
+            "hypotheses": 9,
+            "completions": 4,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.00129
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par16-3.cnf",
+      "seed": 0,
+      "sha256": "e4cf35020e3e2244777ddec14a0a972593b403d8711a97706f866755d41f6ee1",
+      "variables": 1015,
+      "clauses": 3344,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.040234,
+          "par2": 0.040234,
+          "stats": {
+            "path": "affine",
+            "parity": 844,
+            "inputs": 16,
+            "forms": 32,
+            "hypotheses": 3,
+            "completions": 3,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.003054
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par16-4-c.cnf",
+      "seed": 0,
+      "sha256": "d5ebcc91ce278c440ccb8201db86fff31cde73fef174bd351b92759ecb3c403b",
+      "variables": 324,
+      "clauses": 1292,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.038558,
+          "par2": 0.038558,
+          "stats": {
+            "path": "affine",
+            "parity": 277,
+            "inputs": 16,
+            "forms": 31,
+            "hypotheses": 6,
+            "completions": 4,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.001238
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par16-4.cnf",
+      "seed": 0,
+      "sha256": "36af04c22931b449c1ef7b988876ef8750a25cda7a7c55d7cd0b8f2e80ebe124",
+      "variables": 1015,
+      "clauses": 3324,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.035776,
+          "par2": 0.035776,
+          "stats": {
+            "path": "affine",
+            "parity": 844,
+            "inputs": 16,
+            "forms": 32,
+            "hypotheses": 4,
+            "completions": 4,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.00412
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par16-5-c.cnf",
+      "seed": 0,
+      "sha256": "87fa60ad33184077021bacebc2fe4193419d2ba0321d55eb402e6e6c75f20fd5",
+      "variables": 341,
+      "clauses": 1360,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.031646,
+          "par2": 0.031646,
+          "stats": {
+            "path": "affine",
+            "parity": 294,
+            "inputs": 16,
+            "forms": 31,
+            "hypotheses": 3,
+            "completions": 3,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.00169
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par16-5.cnf",
+      "seed": 0,
+      "sha256": "74d9996af3caa35b4adab08974ae5d977310aadc4f525f789368313d8d428099",
+      "variables": 1015,
+      "clauses": 3358,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.023541,
+          "par2": 0.023541,
+          "stats": {
+            "path": "affine",
+            "parity": 844,
+            "inputs": 16,
+            "forms": 32,
+            "hypotheses": 2,
+            "completions": 2,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.003095
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par32-1-c.cnf",
+      "seed": 0,
+      "sha256": "0a38ad29dd11854ed60972b6be7275f18e2f365b1870df2e57dcf09d5ad302a1",
+      "variables": 1315,
+      "clauses": 5254,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.045019,
+          "par2": 0.045019,
+          "stats": {
+            "path": "affine",
+            "parity": 1158,
+            "inputs": 32,
+            "forms": 63,
+            "hypotheses": 93,
+            "completions": 6,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.005643
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par32-1.cnf",
+      "seed": 0,
+      "sha256": "1077a58764066e30d81e08bea1710db413d23630ae63b408a2c329f23e1d944b",
+      "variables": 3176,
+      "clauses": 10277,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.049832,
+          "par2": 0.049832,
+          "stats": {
+            "path": "affine",
+            "parity": 2765,
+            "inputs": 32,
+            "forms": 64,
+            "hypotheses": 172,
+            "completions": 9,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.009896
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par32-2-c.cnf",
+      "seed": 0,
+      "sha256": "f510ed85c178da2af3269815e3fcdc0430453213fd2f312d3942f08e85cf9733",
+      "variables": 1303,
+      "clauses": 5206,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.045716,
+          "par2": 0.045716,
+          "stats": {
+            "path": "affine",
+            "parity": 1146,
+            "inputs": 32,
+            "forms": 63,
+            "hypotheses": 66,
+            "completions": 8,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.007222
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par32-2.cnf",
+      "seed": 0,
+      "sha256": "f2c65ae2fd4e19b85f7bb742c47f51cd0b7a3bc4d413c8e9116da927e6986321",
+      "variables": 3176,
+      "clauses": 10253,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.05662,
+          "par2": 0.05662,
+          "stats": {
+            "path": "affine",
+            "parity": 2765,
+            "inputs": 32,
+            "forms": 64,
+            "hypotheses": 129,
+            "completions": 9,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.014351
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par32-3-c.cnf",
+      "seed": 0,
+      "sha256": "8be28cb96efe03e0c5f283a2d87e600b65c64a18ec8d585fc21214e2aadbc552",
+      "variables": 1325,
+      "clauses": 5294,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.059594,
+          "par2": 0.059594,
+          "stats": {
+            "path": "affine",
+            "parity": 1168,
+            "inputs": 32,
+            "forms": 63,
+            "hypotheses": 69,
+            "completions": 6,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.010065
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par32-3.cnf",
+      "seed": 0,
+      "sha256": "19dcc49c1e7cace3c0aef0a323c62bbeb72c8806db0f74f54177238c84d14783",
+      "variables": 3176,
+      "clauses": 10297,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.050686,
+          "par2": 0.050686,
+          "stats": {
+            "path": "affine",
+            "parity": 2765,
+            "inputs": 32,
+            "forms": 64,
+            "hypotheses": 150,
+            "completions": 7,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.013897
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par32-4-c.cnf",
+      "seed": 0,
+      "sha256": "a537f3a80b799eb5ddab6805187fd3b9088fee5c3c7df3c340c3e4f8cb0dd067",
+      "variables": 1333,
+      "clauses": 5326,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.035547,
+          "par2": 0.035547,
+          "stats": {
+            "path": "affine",
+            "parity": 1176,
+            "inputs": 32,
+            "forms": 63,
+            "hypotheses": 206,
+            "completions": 9,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.008459
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par32-4.cnf",
+      "seed": 0,
+      "sha256": "f0c36d540c14dadf3def4f3b0c8de9d7d23d20eae641f3a3e7806b1b0195e139",
+      "variables": 3176,
+      "clauses": 10313,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.068093,
+          "par2": 0.068093,
+          "stats": {
+            "path": "affine",
+            "parity": 2765,
+            "inputs": 32,
+            "forms": 64,
+            "hypotheses": 67,
+            "completions": 6,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.012808
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par32-5-c.cnf",
+      "seed": 0,
+      "sha256": "8e9747450baf4632a24700509a11657b46c07f47e267ebfcc50ba1cd3b3e72fe",
+      "variables": 1339,
+      "clauses": 5350,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.035316,
+          "par2": 0.035316,
+          "stats": {
+            "path": "affine",
+            "parity": 1182,
+            "inputs": 32,
+            "forms": 63,
+            "hypotheses": 45,
+            "completions": 10,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.007581
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par32-5.cnf",
+      "seed": 0,
+      "sha256": "20b90fe391c5596434867f69907d00eb04316ddfd6a41dab04558906207724dd",
+      "variables": 3176,
+      "clauses": 10325,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.0432,
+          "par2": 0.0432,
+          "stats": {
+            "path": "affine",
+            "parity": 2765,
+            "inputs": 32,
+            "forms": 64,
+            "hypotheses": 80,
+            "completions": 7,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.014431
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par8-1-c.cnf",
+      "seed": 0,
+      "sha256": "abca849edb6a43f49099f8a57df12c493cc77e9db11a3854a3ea375fb85841e5",
+      "variables": 64,
+      "clauses": 254,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.018739,
+          "par2": 0.018739,
+          "stats": {
+            "path": "cdcl",
+            "parity": 56,
+            "inputs": 8,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 7,
+            "columns": 21,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.000438
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par8-1.cnf",
+      "seed": 0,
+      "sha256": "399dd30dd1e53d7d766c73e99219975be520ba5880e45e1eed101cde0b648f1c",
+      "variables": 350,
+      "clauses": 1149,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.032507,
+          "par2": 0.032507,
+          "stats": {
+            "path": "affine",
+            "parity": 283,
+            "inputs": 8,
+            "forms": 16,
+            "hypotheses": 1,
+            "completions": 1,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.001269
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par8-2-c.cnf",
+      "seed": 0,
+      "sha256": "59cd9697986bad905009856b4afbb5c35f5b04c0d5243a5988190ea654a1279e",
+      "variables": 68,
+      "clauses": 270,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.018872,
+          "par2": 0.018872,
+          "stats": {
+            "path": "cdcl",
+            "parity": 60,
+            "inputs": 7,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 7,
+            "columns": 19,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 17,
+            "decisions": 21
+          },
+          "check_seconds": 0.000282
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par8-2.cnf",
+      "seed": 0,
+      "sha256": "f0df5c1b0bcbe6485e4e0b065ab7bef0dfb05a00fe658f478e91cda0991cf5e6",
+      "variables": 350,
+      "clauses": 1157,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.036826,
+          "par2": 0.036826,
+          "stats": {
+            "path": "cdcl",
+            "parity": 283,
+            "inputs": 7,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 41,
+            "columns": 123,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 12,
+            "decisions": 14
+          },
+          "check_seconds": 0.001092
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par8-3-c.cnf",
+      "seed": 0,
+      "sha256": "293bfd4cd75a3c749f16a168b8459a96e6f61c3b6d2fd6aee6949e32a05f370e",
+      "variables": 75,
+      "clauses": 298,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.015375,
+          "par2": 0.015375,
+          "stats": {
+            "path": "cdcl",
+            "parity": 67,
+            "inputs": 8,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 7,
+            "columns": 21,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 14,
+            "decisions": 20
+          },
+          "check_seconds": 0.00031
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par8-3.cnf",
+      "seed": 0,
+      "sha256": "80bd421374fd832e53ae11e2dba54da4c7dd5200f4d3ab6a61e94acc4e9abe50",
+      "variables": 350,
+      "clauses": 1171,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.031487,
+          "par2": 0.031487,
+          "stats": {
+            "path": "affine",
+            "parity": 283,
+            "inputs": 8,
+            "forms": 16,
+            "hypotheses": 1,
+            "completions": 1,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.001153
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par8-4-c.cnf",
+      "seed": 0,
+      "sha256": "4e3f313858d6e6432194d9fce07dc1b326dd9a9014f4249001975fe2f3909fe4",
+      "variables": 67,
+      "clauses": 266,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.017233,
+          "par2": 0.017233,
+          "stats": {
+            "path": "cdcl",
+            "parity": 59,
+            "inputs": 8,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 6,
+            "columns": 18,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 3,
+            "decisions": 9
+          },
+          "check_seconds": 0.000275
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par8-4.cnf",
+      "seed": 0,
+      "sha256": "a5613bf50799eafffe2714b7b70c543f1f673968313944bd215330215145b3d0",
+      "variables": 350,
+      "clauses": 1155,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.026868,
+          "par2": 0.026868,
+          "stats": {
+            "path": "affine",
+            "parity": 283,
+            "inputs": 8,
+            "forms": 16,
+            "hypotheses": 1,
+            "completions": 1,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.00129
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par8-5-c.cnf",
+      "seed": 0,
+      "sha256": "bfa6c4e8fc13ead29e3eb16a37def412b1a78e43d1150c5ef04ae5e80b8690a6",
+      "variables": 75,
+      "clauses": 298,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.016906,
+          "par2": 0.016906,
+          "stats": {
+            "path": "cdcl",
+            "parity": 67,
+            "inputs": 8,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 7,
+            "columns": 21,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 21,
+            "decisions": 22
+          },
+          "check_seconds": 0.000485
+        }
+      }
+    },
+    {
+      "family": "renamed/parity",
+      "name": "par8-5.cnf",
+      "seed": 0,
+      "sha256": "7128ac236347dac80daae4190d918f7154cc6225eec50c1ee6fe4e8e7553601a",
+      "variables": 350,
+      "clauses": 1171,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.032064,
+          "par2": 0.032064,
+          "stats": {
+            "path": "affine",
+            "parity": 283,
+            "inputs": 8,
+            "forms": 16,
+            "hypotheses": 2,
+            "completions": 2,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.001097
+        }
+      }
+    },
+    {
+      "family": "renamed/flat75-180",
+      "name": "flat75-1.cnf",
+      "seed": 0,
+      "sha256": "3f85302c5531c201b08d4d97f3321b76e6469d151ee20ad203861ff61def4847",
+      "variables": 225,
+      "clauses": 840,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.065531,
+          "par2": 0.065531,
+          "stats": {
+            "path": "cdcl",
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 75,
+            "columns": 124,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 26,
+            "conflicts": 9,
+            "decisions": 26
+          },
+          "check_seconds": 0.001209
+        }
+      }
+    },
+    {
+      "family": "renamed/flat75-180",
+      "name": "flat75-2.cnf",
+      "seed": 0,
+      "sha256": "9ea60c6c7e4267f690ca82c909eb37462dd10272de0c60b31696011a431cedd7",
+      "variables": 225,
+      "clauses": 840,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.035129,
+          "par2": 0.035129,
+          "stats": {
+            "path": "cdcl",
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 75,
+            "columns": 126,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 27,
+            "conflicts": 5,
+            "decisions": 27
+          },
+          "check_seconds": 0.000722
+        }
+      }
+    },
+    {
+      "family": "renamed/flat75-180",
+      "name": "flat75-3.cnf",
+      "seed": 0,
+      "sha256": "bba6c1c6aa431c78da0015215e8aa39f1eec6308f2d59766ffb5599261b7c4f2",
+      "variables": 225,
+      "clauses": 840,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.040315,
+          "par2": 0.040315,
+          "stats": {
+            "path": "cdcl",
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 75,
+            "columns": 121,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 20,
+            "conflicts": 0,
+            "decisions": 20
+          },
+          "check_seconds": 0.000684
+        }
+      }
+    },
+    {
+      "family": "renamed/flat75-180",
+      "name": "flat75-4.cnf",
+      "seed": 0,
+      "sha256": "a36cbdbd80afbcdcd38b98715bce0034d7e4e59e3eba09bf502fdc5beecfcada",
+      "variables": 225,
+      "clauses": 840,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.035225,
+          "par2": 0.035225,
+          "stats": {
+            "path": "cdcl",
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 75,
+            "columns": 120,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 26,
+            "conflicts": 2,
+            "decisions": 26
+          },
+          "check_seconds": 0.000698
+        }
+      }
+    },
+    {
+      "family": "renamed/flat75-180",
+      "name": "flat75-5.cnf",
+      "seed": 0,
+      "sha256": "2c3608184f2e91990fcab567d65e4a1ccd20575a0e14486566c2c8ae18ef1ce3",
+      "variables": 225,
+      "clauses": 840,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.03683,
+          "par2": 0.03683,
+          "stats": {
+            "path": "cdcl",
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 75,
+            "columns": 126,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 22,
+            "conflicts": 6,
+            "decisions": 22
+          },
+          "check_seconds": 0.001431
+        }
+      }
+    },
+    {
+      "family": "development/16",
+      "name": "7401",
+      "seed": 7401,
+      "sha256": "2a80867bc5552ffc809079bfc1aacba23c737785368f34e466f4af3bc35218dc",
+      "variables": 613,
+      "clauses": 2224,
+      "runs": {
+        "cadical": {
+          "status": "SATISFIABLE",
+          "seconds": 0.384278,
+          "par2": 0.384278,
+          "check_seconds": 0.003926
+        },
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.018929,
+          "par2": 0.018929,
+          "stats": {
+            "path": "affine",
+            "parity": 432,
+            "inputs": 16,
+            "forms": 34,
+            "hypotheses": 3,
+            "completions": 2,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.002144
+        }
+      }
+    },
+    {
+      "family": "development/16",
+      "name": "7402",
+      "seed": 7402,
+      "sha256": "2fb12ebd3463d99936b3317480432ee5a39a59c2272563f46f8948eeec16e0ac",
+      "variables": 583,
+      "clauses": 2104,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.032745,
+          "par2": 0.032745,
+          "stats": {
+            "path": "affine",
+            "parity": 402,
+            "inputs": 16,
+            "forms": 34,
+            "hypotheses": 22,
+            "completions": 5,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.002038
+        },
+        "cadical": {
+          "status": "SATISFIABLE",
+          "seconds": 0.417275,
+          "par2": 0.417275,
+          "check_seconds": 0.004075
+        }
+      }
+    },
+    {
+      "family": "development/16",
+      "name": "7403",
+      "seed": 7403,
+      "sha256": "a055aad44d13cc9509d93329a44e913c0578b27cb73077c2d7ad5759d49233c7",
+      "variables": 591,
+      "clauses": 2136,
+      "runs": {
+        "cadical": {
+          "status": "SATISFIABLE",
+          "seconds": 0.5061,
+          "par2": 0.5061,
+          "check_seconds": 0.002095
+        },
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.020071,
+          "par2": 0.020071,
+          "stats": {
+            "path": "affine",
+            "parity": 410,
+            "inputs": 16,
+            "forms": 34,
+            "hypotheses": 10,
+            "completions": 2,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.003303
+        }
+      }
+    },
+    {
+      "family": "development/16",
+      "name": "7404",
+      "seed": 7404,
+      "sha256": "170e22d2e108bbb7c5e93f72b378bd2d999296457d120a4fdcba47a457c3f8c1",
+      "variables": 607,
+      "clauses": 2200,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.025059,
+          "par2": 0.025059,
+          "stats": {
+            "path": "affine",
+            "parity": 426,
+            "inputs": 16,
+            "forms": 34,
+            "hypotheses": 28,
+            "completions": 5,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.00356
+        },
+        "cadical": {
+          "status": "SATISFIABLE",
+          "seconds": 0.428094,
+          "par2": 0.428094,
+          "check_seconds": 0.002148
+        }
+      }
+    },
+    {
+      "family": "development/16",
+      "name": "7405",
+      "seed": 7405,
+      "sha256": "bef24e185e08dc8a832bc015e15725120a38a7ddf9fdb264789bcf7a94ecc314",
+      "variables": 605,
+      "clauses": 2192,
+      "runs": {
+        "cadical": {
+          "status": "SATISFIABLE",
+          "seconds": 0.32554,
+          "par2": 0.32554,
+          "check_seconds": 0.002183
+        },
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.016608,
+          "par2": 0.016608,
+          "stats": {
+            "path": "affine",
+            "parity": 424,
+            "inputs": 16,
+            "forms": 34,
+            "hypotheses": 20,
+            "completions": 4,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.002251
+        }
+      }
+    },
+    {
+      "family": "development/16",
+      "name": "7406",
+      "seed": 7406,
+      "sha256": "56e6953d2c5e09dea00864db3116e1fadda4a7b0487ba30169210c3aa4859e40",
+      "variables": 606,
+      "clauses": 2196,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.026413,
+          "par2": 0.026413,
+          "stats": {
+            "path": "affine",
+            "parity": 425,
+            "inputs": 16,
+            "forms": 34,
+            "hypotheses": 6,
+            "completions": 3,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.002097
+        },
+        "cadical": {
+          "status": "SATISFIABLE",
+          "seconds": 0.358539,
+          "par2": 0.358539,
+          "check_seconds": 0.003785
+        }
+      }
+    },
+    {
+      "family": "development/32",
+      "name": "7401",
+      "seed": 7401,
+      "sha256": "7b515e5d4a531f2d70ab569eb995e61f89bf98576ef89adeedf6fc65f3355151",
+      "variables": 1826,
+      "clauses": 6787,
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.021074,
+          "par2": 4
+        },
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.032786,
+          "par2": 0.032786,
+          "stats": {
+            "path": "affine",
+            "parity": 1404,
+            "inputs": 32,
+            "forms": 66,
+            "hypotheses": 112,
+            "completions": 7,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.007682
+        }
+      }
+    },
+    {
+      "family": "development/32",
+      "name": "7402",
+      "seed": 7402,
+      "sha256": "31dcf5fc41e9f2bd453b4da93cbe9d93e0234804cd8658fdc655266287d9a661",
+      "variables": 1864,
+      "clauses": 6939,
+      "runs": {
+        "atlas": {
+          "status": "TIMEOUT",
+          "seconds": 2.009388,
+          "par2": 4
+        },
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.018759,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "development/32",
+      "name": "7403",
+      "seed": 7403,
+      "sha256": "aab49e87b2b8f08c9de3f5b2665e5f1a47fabb21b4ca58e26e23762b7d8ef9bd",
+      "variables": 1793,
+      "clauses": 6655,
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.02185,
+          "par2": 4
+        },
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.037464,
+          "par2": 0.037464,
+          "stats": {
+            "path": "affine",
+            "parity": 1371,
+            "inputs": 32,
+            "forms": 66,
+            "hypotheses": 512,
+            "completions": 6,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.012054
+        }
+      }
+    },
+    {
+      "family": "development/32",
+      "name": "7404",
+      "seed": 7404,
+      "sha256": "b86a8a8f94a377e49f1dcb7041f70da7332a1d979079748663e28e73df813660",
+      "variables": 1830,
+      "clauses": 6803,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.054179,
+          "par2": 0.054179,
+          "stats": {
+            "path": "affine",
+            "parity": 1408,
+            "inputs": 32,
+            "forms": 66,
+            "hypotheses": 634,
+            "completions": 11,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.008329
+        },
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.01178,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "development/32",
+      "name": "7405",
+      "seed": 7405,
+      "sha256": "33be4e730fef402d60082742fd8e6fb7696524c64732ee2008bdd4958ea2738b",
+      "variables": 1854,
+      "clauses": 6899,
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.023236,
+          "par2": 4
+        },
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.040338,
+          "par2": 0.040338,
+          "stats": {
+            "path": "affine",
+            "parity": 1432,
+            "inputs": 32,
+            "forms": 66,
+            "hypotheses": 1669,
+            "completions": 15,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.011228
+        }
+      }
+    },
+    {
+      "family": "development/32",
+      "name": "7406",
+      "seed": 7406,
+      "sha256": "7076848e122ae575600b2482f59b17795f4e5d524b99ab4927dd41946272c2d9",
+      "variables": 1853,
+      "clauses": 6895,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.047125,
+          "par2": 0.047125,
+          "stats": {
+            "path": "affine",
+            "parity": 1431,
+            "inputs": 32,
+            "forms": 66,
+            "hypotheses": 173,
+            "completions": 11,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.01367
+        },
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.019533,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "development/40",
+      "name": "7401",
+      "seed": 7401,
+      "sha256": "28ba34cdf0ca375f98e7805ababcde6fd8fc20465278151f18663fa8a00d41a5",
+      "variables": 2621,
+      "clauses": 9840,
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.017254,
+          "par2": 4
+        },
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.032918,
+          "par2": 0.032918,
+          "stats": {
+            "path": "affine",
+            "parity": 2095,
+            "inputs": 40,
+            "forms": 82,
+            "hypotheses": 909,
+            "completions": 11,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.012692
+        }
+      }
+    },
+    {
+      "family": "development/40",
+      "name": "7402",
+      "seed": 7402,
+      "sha256": "bf8d267b7f5b25d94dedb15124af97df4ae2c63bee5505f568d78ae29f11ba16",
+      "variables": 2597,
+      "clauses": 9744,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.051833,
+          "par2": 0.051833,
+          "stats": {
+            "path": "affine",
+            "parity": 2071,
+            "inputs": 40,
+            "forms": 82,
+            "hypotheses": 163,
+            "completions": 10,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.012315
+        },
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.020044,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "development/40",
+      "name": "7403",
+      "seed": 7403,
+      "sha256": "5cb74a3aa804312b7b6b221e1ee82901f3741ce7a135aa7b4ad66fe6c123eb6e",
+      "variables": 2594,
+      "clauses": 9732,
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.021904,
+          "par2": 4
+        },
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.037054,
+          "par2": 0.037054,
+          "stats": {
+            "path": "affine",
+            "parity": 2068,
+            "inputs": 40,
+            "forms": 82,
+            "hypotheses": 9,
+            "completions": 5,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.016828
+        }
+      }
+    },
+    {
+      "family": "development/40",
+      "name": "7404",
+      "seed": 7404,
+      "sha256": "a958ab1e13d35a1dfb137b6a30977d4168cbc3086c8644c2e1c39e071da13fcd",
+      "variables": 2606,
+      "clauses": 9780,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.15594,
+          "par2": 0.15594,
+          "stats": {
+            "path": "affine",
+            "parity": 2080,
+            "inputs": 40,
+            "forms": 82,
+            "hypotheses": 365,
+            "completions": 8,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.016471
+        },
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.014061,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "development/40",
+      "name": "7405",
+      "seed": 7405,
+      "sha256": "d17bb9282f5bd1ff857b55011909a8b0f5bf8846c929f971dd9cadeb30142d09",
+      "variables": 2555,
+      "clauses": 9576,
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.022891,
+          "par2": 4
+        },
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.048032,
+          "par2": 0.048032,
+          "stats": {
+            "path": "affine",
+            "parity": 2029,
+            "inputs": 40,
+            "forms": 82,
+            "hypotheses": 1672,
+            "completions": 9,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.015904
+        }
+      }
+    },
+    {
+      "family": "development/40",
+      "name": "7406",
+      "seed": 7406,
+      "sha256": "fd6c05d9d69a1a09480b04aa1db820344ea9e3cd068b517e01fead0c8c43bf6a",
+      "variables": 2579,
+      "clauses": 9672,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.169406,
+          "par2": 0.169406,
+          "stats": {
+            "path": "affine",
+            "parity": 2053,
+            "inputs": 40,
+            "forms": 82,
+            "hypotheses": 705,
+            "completions": 7,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.012243
+        },
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.026286,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "holdout/16",
+      "name": "9101",
+      "seed": 9101,
+      "sha256": "401f7b31b743ecbefc7f11403b2a9a362776d136095a9e4be108605dd961183a",
+      "variables": 610,
+      "clauses": 2212,
+      "runs": {
+        "cadical": {
+          "status": "SATISFIABLE",
+          "seconds": 0.415689,
+          "par2": 0.415689,
+          "check_seconds": 0.003121
+        },
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.022853,
+          "par2": 0.022853,
+          "stats": {
+            "path": "affine",
+            "parity": 429,
+            "inputs": 16,
+            "forms": 34,
+            "hypotheses": 9,
+            "completions": 5,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.003447
+        }
+      }
+    },
+    {
+      "family": "holdout/16",
+      "name": "9102",
+      "seed": 9102,
+      "sha256": "90a7717b26d4e6b764528e9c93e954b0efab221beb0b313cb000941407e40d5f",
+      "variables": 584,
+      "clauses": 2108,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.042298,
+          "par2": 0.042298,
+          "stats": {
+            "path": "affine",
+            "parity": 403,
+            "inputs": 16,
+            "forms": 34,
+            "hypotheses": 2,
+            "completions": 2,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.003439
+        },
+        "cadical": {
+          "status": "SATISFIABLE",
+          "seconds": 0.543252,
+          "par2": 0.543252,
+          "check_seconds": 0.002924
+        }
+      }
+    },
+    {
+      "family": "holdout/16",
+      "name": "9103",
+      "seed": 9103,
+      "sha256": "e888012dba757c7b89d8e2f27191f394ee8bc0226ad4f256ff1b659e3b09cfec",
+      "variables": 613,
+      "clauses": 2224,
+      "runs": {
+        "cadical": {
+          "status": "SATISFIABLE",
+          "seconds": 0.400285,
+          "par2": 0.400285,
+          "check_seconds": 0.004141
+        },
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.029071,
+          "par2": 0.029071,
+          "stats": {
+            "path": "affine",
+            "parity": 432,
+            "inputs": 16,
+            "forms": 34,
+            "hypotheses": 12,
+            "completions": 5,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.003622
+        }
+      }
+    },
+    {
+      "family": "holdout/16",
+      "name": "9104",
+      "seed": 9104,
+      "sha256": "35fe3805d128ecc073d000781b487646f02f11fb06487af1555136475008f35f",
+      "variables": 597,
+      "clauses": 2160,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.030035,
+          "par2": 0.030035,
+          "stats": {
+            "path": "affine",
+            "parity": 416,
+            "inputs": 16,
+            "forms": 34,
+            "hypotheses": 11,
+            "completions": 4,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.002306
+        },
+        "cadical": {
+          "status": "SATISFIABLE",
+          "seconds": 0.313834,
+          "par2": 0.313834,
+          "check_seconds": 0.002177
+        }
+      }
+    },
+    {
+      "family": "holdout/16",
+      "name": "9105",
+      "seed": 9105,
+      "sha256": "d7d4519145d418b2126102590a0ccd735c7dfaf0e6043b1ca61ca1cfd9b820e9",
+      "variables": 587,
+      "clauses": 2120,
+      "runs": {
+        "cadical": {
+          "status": "SATISFIABLE",
+          "seconds": 0.21841,
+          "par2": 0.21841,
+          "check_seconds": 0.003931
+        },
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.025326,
+          "par2": 0.025326,
+          "stats": {
+            "path": "affine",
+            "parity": 406,
+            "inputs": 16,
+            "forms": 34,
+            "hypotheses": 5,
+            "completions": 3,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.004071
+        }
+      }
+    },
+    {
+      "family": "holdout/16",
+      "name": "9106",
+      "seed": 9106,
+      "sha256": "368bd633a17425d864252c29992855c725f8dc31bc6faeeb9838c9f85ee7e43f",
+      "variables": 599,
+      "clauses": 2168,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.049418,
+          "par2": 0.049418,
+          "stats": {
+            "path": "affine",
+            "parity": 418,
+            "inputs": 16,
+            "forms": 34,
+            "hypotheses": 30,
+            "completions": 4,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.004881
+        },
+        "cadical": {
+          "status": "SATISFIABLE",
+          "seconds": 0.45547,
+          "par2": 0.45547,
+          "check_seconds": 0.003771
+        }
+      }
+    },
+    {
+      "family": "holdout/32",
+      "name": "9101",
+      "seed": 9101,
+      "sha256": "8271ae0cc17afe7c63ab2ada3663a8b359f34fd3ecc8a9e1bb7b0979aeaff644",
+      "variables": 1827,
+      "clauses": 6791,
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.015627,
+          "par2": 4
+        },
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.032115,
+          "par2": 0.032115,
+          "stats": {
+            "path": "affine",
+            "parity": 1405,
+            "inputs": 32,
+            "forms": 66,
+            "hypotheses": 54,
+            "completions": 5,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.011268
+        }
+      }
+    },
+    {
+      "family": "holdout/32",
+      "name": "9102",
+      "seed": 9102,
+      "sha256": "2116993a4c534fa2279c2cb071485ae7b42761fd1f7d57e8463a9b6e24876b3c",
+      "variables": 1863,
+      "clauses": 6935,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.046331,
+          "par2": 0.046331,
+          "stats": {
+            "path": "affine",
+            "parity": 1441,
+            "inputs": 32,
+            "forms": 66,
+            "hypotheses": 216,
+            "completions": 5,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.01057
+        },
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.011489,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "holdout/32",
+      "name": "9103",
+      "seed": 9103,
+      "sha256": "81e0036b009908e1a2850872af147bb3e7c5713e76d0070b444317e50b8999fe",
+      "variables": 1803,
+      "clauses": 6695,
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.01497,
+          "par2": 4
+        },
+        "atlas": {
+          "status": "TIMEOUT",
+          "seconds": 2.020955,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "holdout/32",
+      "name": "9104",
+      "seed": 9104,
+      "sha256": "3d966cc3696278784959ffd951dc3f209265594445066966cf2ecaf5a432f15e",
+      "variables": 1809,
+      "clauses": 6719,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.057885,
+          "par2": 0.057885,
+          "stats": {
+            "path": "affine",
+            "parity": 1387,
+            "inputs": 32,
+            "forms": 66,
+            "hypotheses": 746,
+            "completions": 8,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.010723
+        },
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.021296,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "holdout/32",
+      "name": "9105",
+      "seed": 9105,
+      "sha256": "aab7e6ab6894b6274bb86968f61770b8afc61740c97d809f88a97e107e091ae7",
+      "variables": 1848,
+      "clauses": 6875,
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.014281,
+          "par2": 4
+        },
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.034391,
+          "par2": 0.034391,
+          "stats": {
+            "path": "affine",
+            "parity": 1426,
+            "inputs": 32,
+            "forms": 66,
+            "hypotheses": 139,
+            "completions": 8,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.008139
+        }
+      }
+    },
+    {
+      "family": "holdout/32",
+      "name": "9106",
+      "seed": 9106,
+      "sha256": "bec0539d3789e15fe428f549a4c5e98b9d08642537bdd782797d52193299da39",
+      "variables": 1810,
+      "clauses": 6723,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.06703,
+          "par2": 0.06703,
+          "stats": {
+            "path": "affine",
+            "parity": 1388,
+            "inputs": 32,
+            "forms": 66,
+            "hypotheses": 670,
+            "completions": 7,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.008488
+        },
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.026633,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "holdout/40",
+      "name": "9101",
+      "seed": 9101,
+      "sha256": "7d7f728c288f56b9f74c7e62efab29649b5d9a9fab24af7310e903cf34e3dda3",
+      "variables": 2638,
+      "clauses": 9908,
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.016835,
+          "par2": 4
+        },
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.035729,
+          "par2": 0.035729,
+          "stats": {
+            "path": "affine",
+            "parity": 2112,
+            "inputs": 40,
+            "forms": 82,
+            "hypotheses": 900,
+            "completions": 13,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.013329
+        }
+      }
+    },
+    {
+      "family": "holdout/40",
+      "name": "9102",
+      "seed": 9102,
+      "sha256": "e5b65eb593891c61f4d2cd61cf67433531046471c22950e33d8721f402cd2740",
+      "variables": 2655,
+      "clauses": 9976,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.060763,
+          "par2": 0.060763,
+          "stats": {
+            "path": "affine",
+            "parity": 2129,
+            "inputs": 40,
+            "forms": 82,
+            "hypotheses": 56,
+            "completions": 8,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.014479
+        },
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.028066,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "holdout/40",
+      "name": "9103",
+      "seed": 9103,
+      "sha256": "3f5886f20f7202fdd7db2df4457f5d30dbced9fc496ce1f9d5385cb79d5d4883",
+      "variables": 2607,
+      "clauses": 9784,
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.019341,
+          "par2": 4
+        },
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.02756,
+          "par2": 0.02756,
+          "stats": {
+            "path": "affine",
+            "parity": 2081,
+            "inputs": 40,
+            "forms": 82,
+            "hypotheses": 88,
+            "completions": 8,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.009964
+        }
+      }
+    },
+    {
+      "family": "holdout/40",
+      "name": "9104",
+      "seed": 9104,
+      "sha256": "666b9569cbaf0e282c65fe0facb53c9756566fe14fd969424043b42ca2425dca",
+      "variables": 2568,
+      "clauses": 9628,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.041119,
+          "par2": 0.041119,
+          "stats": {
+            "path": "affine",
+            "parity": 2042,
+            "inputs": 40,
+            "forms": 82,
+            "hypotheses": 1037,
+            "completions": 6,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.018505
+        },
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.018345,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "holdout/40",
+      "name": "9105",
+      "seed": 9105,
+      "sha256": "3cd1331014d7a1e218ba28d286c95c5d63a009059ea86cfef3b93ac06d64e234",
+      "variables": 2614,
+      "clauses": 9812,
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.021758,
+          "par2": 4
+        },
+        "atlas": {
+          "status": "TIMEOUT",
+          "seconds": 2.020272,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "holdout/40",
+      "name": "9106",
+      "seed": 9106,
+      "sha256": "8cf47fc8da8683cfb367556b2c55a1f29dc49803edd114c05c6ec427b9587f55",
+      "variables": 2602,
+      "clauses": 9764,
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.062441,
+          "par2": 0.062441,
+          "stats": {
+            "path": "affine",
+            "parity": 2076,
+            "inputs": 40,
+            "forms": 82,
+            "hypotheses": 628,
+            "completions": 9,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.009421
+        },
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.014075,
+          "par2": 4
+        }
+      }
+    }
+  ],
+  "sha256": {
+    "atlas-sat.exe": "e79736b029f56073a2ffb3becec445dda328d5a5a13c42238911bc6b85c42c9d",
+    "cadical.exe": "fc025ec3950bc8007115dd683538e5718a9194ea61611a38f997703f0277bd0b",
+    "drat-trim.exe": "4af1c2b48ad0a405a3890aedca2ee7c59f2d552b91106707038facfc7ac9232a",
+    "benchmark_atlas_generalization.py": "153f12d79956c81965a1405de467f269c1c26fdf9b521cf494dd492721e87d61",
+    "solver_cases.py": "2a938bbe980c8f4116901d0f0132dfd7ea1d90d6abf8602490663c29e1bea3a8"
+  },
+  "peak_bytes": 94654464,
+  "summary": {
+    "development/atlas": {
+      "SATISFIABLE": 17,
+      "par2": 4.8469,
+      "verified": 17,
+      "TIMEOUT": 1
+    },
+    "development/cadical": {
+      "SATISFIABLE": 6,
+      "par2": 50.419826,
+      "verified": 6,
+      "TIMEOUT": 12
+    },
+    "development/16/atlas": {
+      "SATISFIABLE": 6,
+      "par2": 0.139825,
+      "verified": 6
+    },
+    "development/16/cadical": {
+      "SATISFIABLE": 6,
+      "par2": 2.419826,
+      "verified": 6
+    },
+    "development/32/atlas": {
+      "SATISFIABLE": 5,
+      "par2": 4.211892,
+      "verified": 5,
+      "TIMEOUT": 1
+    },
+    "development/32/cadical": {
+      "TIMEOUT": 6,
+      "par2": 24,
+      "verified": 0
+    },
+    "development/40/atlas": {
+      "SATISFIABLE": 6,
+      "par2": 0.495183,
+      "verified": 6
+    },
+    "development/40/cadical": {
+      "TIMEOUT": 6,
+      "par2": 24,
+      "verified": 0
+    },
+    "holdout/atlas": {
+      "SATISFIABLE": 16,
+      "par2": 8.664365,
+      "verified": 16,
+      "TIMEOUT": 2
+    },
+    "holdout/cadical": {
+      "SATISFIABLE": 6,
+      "par2": 50.34694,
+      "verified": 6,
+      "TIMEOUT": 12
+    },
+    "holdout/16/atlas": {
+      "SATISFIABLE": 6,
+      "par2": 0.199001,
+      "verified": 6
+    },
+    "holdout/16/cadical": {
+      "SATISFIABLE": 6,
+      "par2": 2.34694,
+      "verified": 6
+    },
+    "holdout/32/atlas": {
+      "SATISFIABLE": 5,
+      "par2": 4.237752,
+      "verified": 5,
+      "TIMEOUT": 1
+    },
+    "holdout/32/cadical": {
+      "TIMEOUT": 6,
+      "par2": 24,
+      "verified": 0
+    },
+    "holdout/40/atlas": {
+      "SATISFIABLE": 5,
+      "par2": 4.227612,
+      "verified": 5,
+      "TIMEOUT": 1
+    },
+    "holdout/40/cadical": {
+      "TIMEOUT": 6,
+      "par2": 24,
+      "verified": 0
+    },
+    "renamed/atlas": {
+      "UNSATISFIABLE": 5,
+      "par2": 1.407737,
+      "verified": 40,
+      "SATISFIABLE": 35
+    },
+    "renamed/flat75-180/atlas": {
+      "SATISFIABLE": 5,
+      "par2": 0.21303,
+      "verified": 5
+    },
+    "renamed/parity/atlas": {
+      "SATISFIABLE": 30,
+      "par2": 1.061713,
+      "verified": 30
+    },
+    "renamed/pigeon-hole/atlas": {
+      "UNSATISFIABLE": 5,
+      "par2": 0.132994,
+      "verified": 5
+    }
+  }
+}

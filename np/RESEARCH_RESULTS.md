@@ -3213,3 +3213,40 @@ the arithmetic invariant. The [conditional algorithm](research/atlas/raw.py)
 and [tests](tests/test_route_portfolio.py) cover the padding and reconstruction.
 The full complexity argument is on paper. This is a conditional obstruction
 and a candidate for prior-art review. Novelty is unestablished.
+
+## RR125. Finding soft parity observations at an affine circuit boundary
+
+The [native proposal](native_sat/affine.cpp) and [Python prototype](preprocessing/affine.py)
+use the sign of a single crossing binary clause to propose a soft equation.
+Restricting to low-incidence leaves of the candidate XOR network helps
+distinguish observations from running sums. A sampled independent subsystem
+gives a tentative word. Only a complete model of the original CNF can win.
+The candidate for prior-art review is this recognition and ranking rule.
+Parity learning, GF(2) elimination and information-set sampling have existing
+literature, including the [original benchmark problem](https://www.cis.upenn.edu/~mkearns/papers/CrawfordKearnsSchapire.pdf).
+
+At two seconds the rule produced ten checked PAR32 models where the two
+CaDiCaL 3.1.0 controls timed out. On eighteen held-out seeds of a second
+encoding, Atlas returned sixteen checked models and the reference CLI six.
+There was no solve-count gain on the [twelve modern pilot cases](results/atlas-sat-main2025.json).
+See [measurements and limitations](native_sat/README.md), [generated cases](testing/solver_cases.py)
+and [audit plan](native_sat/AUDIT.md). Independent replication, a genuinely
+unseen generator, individual ablations and prior-art review remain open.
+
+## RR126. Subset RUP certificates from recovered signed Hall deficits
+
+The [domain pass](native_sat/domains.cpp) extracts disjoint clauses and
+partitions signed literals into columns justified by explicit binary mutexes.
+A failed augmentation supplies a deficient subproblem. Reuse earlier
+subset blockers to emit RUP over the original variables. A complete
+(n + 1)-by-n rectangle uses n × 2^(n−1) + 1 additions, including the empty
+clause. The [derivation](native_sat/README.md#a-checkable-hall-certificate)
+also allows missing choices. DRAT-trim checked the five SATLIB PHOLE traces
+and their signed relabelings. The [small independent tests](tests/test_native_sat.py)
+check each step and a one-edge deletion restoring a model.
+
+This is a candidate implementation idea for arbitrary recovered deficits.
+The method remains exponential and deliberately bounded. No shortest-proof
+or novelty claim is established. Compare [published pigeonhole work](https://arxiv.org/abs/2207.11284).
+The separate [Tseitin experiment](results/atlas-sat-parity-graph.json)
+uses the classical parity criterion and a custom checker.

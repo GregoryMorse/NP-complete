@@ -1,0 +1,416 @@
+{
+  "suite": "main2025",
+  "only": null,
+  "timeout": 5.0,
+  "seed": 0,
+  "engines": [
+    "cadical",
+    "atlas"
+  ],
+  "host": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "python": "3.14.5",
+  "processors": 32,
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1800000000
+  },
+  "start": "2026-12-16T19:00:31.937452+00:00",
+  "cadical": "6b3d70b9ce00ecbce3f829bab76d185f0e92618c",
+  "checker": "2e3b2dc0ecf938addbd779d42877b6ed69d9a985",
+  "sha256": {
+    "cadical.exe": "fc025ec3950bc8007115dd683538e5718a9194ea61611a38f997703f0277bd0b",
+    "atlas-sat.exe": "e79736b029f56073a2ffb3becec445dda328d5a5a13c42238911bc6b85c42c9d",
+    "drat-trim.exe": "4af1c2b48ad0a405a3890aedca2ee7c59f2d552b91106707038facfc7ac9232a"
+  },
+  "sources": {
+    "affine.cpp": "28be8f4c61677dfbf7fcc29d9a9c7fb1484e1e4b13fdbd9ca448c189fba2d65d",
+    "atlas.hpp": "677eabb88006ffdc0367e515198652680998ee1841bb7efa74acf5a5fa9625fa",
+    "bench.py": "3028804881e90916ac57dc8359ff96a96304a11ce03459876ec116867ec521fe",
+    "build.py": "7ebf168dad634179733efce75099af90878bb627762fc9e90941128904bbc857",
+    "domains.cpp": "51aadfe7937a40f9a91fb9fb2514599d34324ffc9765a8995a0ebc7d214f16d3",
+    "main.cpp": "55c3eb77d8fe9efbf34b812bd0985e5c6f07e203fd7011285440a3f737ea67ae",
+    "public.json": "0fec78c547e5bcccb88e123a4cc639ec5751b8108366947f8c086a28ad13c874",
+    "public.py": "80cb85aceceefd580ad740206366c7fe02f03709b1dd8d699c4e52ea6d5411cd"
+  },
+  "manifest": "0fec78c547e5bcccb88e123a4cc639ec5751b8108366947f8c086a28ad13c874",
+  "records": [
+    {
+      "family": "main2025/rooks",
+      "name": "rook-51-0-0.cnf",
+      "sha256": "4aa18c3984954f440015b21e85359ef082a44d2f4c80b4490bef4bc25ab80aae",
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 5.028715,
+          "par2": 10.0
+        },
+        "atlas": {
+          "status": "TIMEOUT",
+          "seconds": 5.028495,
+          "par2": 10.0
+        }
+      }
+    },
+    {
+      "family": "main2025/sudoku",
+      "name": "sudoku-N30-12.cnf",
+      "sha256": "d8deec69c6c5f42737dd6c058199b87531ce706c714e8c5e79c4fc73297ab62a",
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 5.043346,
+          "par2": 10.0
+        },
+        "atlas": {
+          "status": "TIMEOUT",
+          "seconds": 5.045596,
+          "par2": 10.0
+        }
+      }
+    },
+    {
+      "family": "main2025/coloring",
+      "name": "cliquecoloring_n26_k7_c6.cnf",
+      "sha256": "efb7e17df494bfa073e839056a7263cceec6269cf8c1c6cef03c6da5a7ae0973",
+      "runs": {
+        "atlas": {
+          "status": "TIMEOUT",
+          "seconds": 5.019908,
+          "par2": 10.0
+        },
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 5.027336,
+          "par2": 10.0
+        }
+      }
+    },
+    {
+      "family": "main2025/scheduling",
+      "name": "Break_triple_04_06.xml.cnf",
+      "sha256": "5b874afeed91345a786ac4345c97aa3e617c57f748570be83421d149b34abebc",
+      "runs": {
+        "cadical": {
+          "status": "SATISFIABLE",
+          "seconds": 0.035712,
+          "par2": 0.035712,
+          "check_seconds": 0.001044
+        },
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.017946,
+          "par2": 0.017946,
+          "stats": {
+            "path": "cdcl",
+            "parity": 1,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 25,
+            "columns": 72,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 32,
+            "decisions": 102
+          },
+          "check_seconds": 0.000955
+        }
+      }
+    },
+    {
+      "family": "main2025/tseitin-formulas",
+      "name": "tseitin_d3_n100000.cnf",
+      "sha256": "a63ebf37cc70884ee4c2f0ba32cb7c5434bfa4a3817536254a33cd9a907a25af",
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 5.027117,
+          "par2": 10.0
+        },
+        "atlas": {
+          "status": "TIMEOUT",
+          "seconds": 5.022725,
+          "par2": 10.0
+        }
+      }
+    },
+    {
+      "family": "main2025/planning",
+      "name": "aaai10-planning-ipc5-pathways-17-step20.cnf",
+      "sha256": "77db4df9cc8bd8cd59dae994f24a3cf686ebd46e2aa123c534b5e3cc3a75d9b5",
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 5.027078,
+          "par2": 10.0
+        },
+        "atlas": {
+          "status": "TIMEOUT",
+          "seconds": 5.019998,
+          "par2": 10.0
+        }
+      }
+    },
+    {
+      "family": "main2025/hardware-model-checking",
+      "name": "pj2013_k9.cnf",
+      "sha256": "ba1bfc189730636fb0647c65dc731a31d63b507ca459f60d4abba90689aa4f4d",
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 5.037267,
+          "par2": 10.0
+        },
+        "atlas": {
+          "status": "TIMEOUT",
+          "seconds": 5.035248,
+          "par2": 10.0
+        }
+      }
+    },
+    {
+      "family": "main2025/argumentation",
+      "name": "st_890_86_9_572.normalised.cnf",
+      "sha256": "03633885a7b17597738c2947ab2fbc3c19f0e0121c6ea46dbcfea8e4138b8a9a",
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 5.021874,
+          "par2": 10.0
+        },
+        "atlas": {
+          "status": "TIMEOUT",
+          "seconds": 5.018729,
+          "par2": 10.0
+        }
+      }
+    },
+    {
+      "family": "main2025/equivalence-checking",
+      "name": "oski15a01b40s_opt.cnf",
+      "sha256": "758e21c6bdb82922f0eb1c12f5ff492d27d0c7bd3415f9bfe2111963ed5d1884",
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 5.037681,
+          "par2": 10.0
+        },
+        "atlas": {
+          "status": "TIMEOUT",
+          "seconds": 5.039099,
+          "par2": 10.0
+        }
+      }
+    },
+    {
+      "family": "main2025/belpyramid-puzzle",
+      "name": "bp4_CSO_AM_IXA_LP.normalised.cnf",
+      "sha256": "a4c0a98f171d02b1780abd700050c7f7fde11fd52f99f1d2bd8ecfcc0c748eac",
+      "runs": {
+        "atlas": {
+          "status": "TIMEOUT",
+          "seconds": 5.023459,
+          "par2": 10.0
+        },
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 5.026713,
+          "par2": 10.0
+        }
+      }
+    },
+    {
+      "family": "main2025/p-center",
+      "name": "arles_thres10_p10_r8185.cnf",
+      "sha256": "2905d297cd9a8ceb4564788e35a0dcbdb4934a4df6ef26ac36b7fc03494bf20f",
+      "runs": {
+        "atlas": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.166152,
+          "par2": 0.166152,
+          "stats": {
+            "path": "cdcl",
+            "parity": 2,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 388,
+            "columns": 1074,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 1,
+            "decisions": 0
+          },
+          "proof_bytes": 29230,
+          "check_seconds": 0.146543
+        },
+        "cadical": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.039803,
+          "par2": 0.039803,
+          "proof_bytes": 29230,
+          "check_seconds": 0.152327
+        }
+      }
+    },
+    {
+      "family": "main2025/school-timetabling",
+      "name": "SC25_Timetable_C_392_E_45_Cl_25_D_7_T_50.normalised.cnf",
+      "sha256": "25c30c0878f6bb8034445a0b5852f2b9179e1679bc6bedfddf9088f413efb8d9",
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 5.022977,
+          "par2": 10.0
+        },
+        "atlas": {
+          "status": "TIMEOUT",
+          "seconds": 5.028711,
+          "par2": 10.0
+        }
+      }
+    }
+  ],
+  "summary": {
+    "main2025/atlas": {
+      "TIMEOUT": 10,
+      "par2": 100.184098,
+      "verified": 2,
+      "SATISFIABLE": 1,
+      "UNSATISFIABLE": 1
+    },
+    "main2025/cadical": {
+      "TIMEOUT": 10,
+      "par2": 100.075515,
+      "verified": 2,
+      "SATISFIABLE": 1,
+      "UNSATISFIABLE": 1
+    },
+    "main2025/argumentation/atlas": {
+      "TIMEOUT": 1,
+      "par2": 10.0,
+      "verified": 0
+    },
+    "main2025/argumentation/cadical": {
+      "TIMEOUT": 1,
+      "par2": 10.0,
+      "verified": 0
+    },
+    "main2025/belpyramid-puzzle/atlas": {
+      "TIMEOUT": 1,
+      "par2": 10.0,
+      "verified": 0
+    },
+    "main2025/belpyramid-puzzle/cadical": {
+      "TIMEOUT": 1,
+      "par2": 10.0,
+      "verified": 0
+    },
+    "main2025/coloring/atlas": {
+      "TIMEOUT": 1,
+      "par2": 10.0,
+      "verified": 0
+    },
+    "main2025/coloring/cadical": {
+      "TIMEOUT": 1,
+      "par2": 10.0,
+      "verified": 0
+    },
+    "main2025/equivalence-checking/atlas": {
+      "TIMEOUT": 1,
+      "par2": 10.0,
+      "verified": 0
+    },
+    "main2025/equivalence-checking/cadical": {
+      "TIMEOUT": 1,
+      "par2": 10.0,
+      "verified": 0
+    },
+    "main2025/hardware-model-checking/atlas": {
+      "TIMEOUT": 1,
+      "par2": 10.0,
+      "verified": 0
+    },
+    "main2025/hardware-model-checking/cadical": {
+      "TIMEOUT": 1,
+      "par2": 10.0,
+      "verified": 0
+    },
+    "main2025/p-center/atlas": {
+      "UNSATISFIABLE": 1,
+      "par2": 0.166152,
+      "verified": 1
+    },
+    "main2025/p-center/cadical": {
+      "UNSATISFIABLE": 1,
+      "par2": 0.039803,
+      "verified": 1
+    },
+    "main2025/planning/atlas": {
+      "TIMEOUT": 1,
+      "par2": 10.0,
+      "verified": 0
+    },
+    "main2025/planning/cadical": {
+      "TIMEOUT": 1,
+      "par2": 10.0,
+      "verified": 0
+    },
+    "main2025/rooks/atlas": {
+      "TIMEOUT": 1,
+      "par2": 10.0,
+      "verified": 0
+    },
+    "main2025/rooks/cadical": {
+      "TIMEOUT": 1,
+      "par2": 10.0,
+      "verified": 0
+    },
+    "main2025/scheduling/atlas": {
+      "SATISFIABLE": 1,
+      "par2": 0.017946,
+      "verified": 1
+    },
+    "main2025/scheduling/cadical": {
+      "SATISFIABLE": 1,
+      "par2": 0.035712,
+      "verified": 1
+    },
+    "main2025/school-timetabling/atlas": {
+      "TIMEOUT": 1,
+      "par2": 10.0,
+      "verified": 0
+    },
+    "main2025/school-timetabling/cadical": {
+      "TIMEOUT": 1,
+      "par2": 10.0,
+      "verified": 0
+    },
+    "main2025/sudoku/atlas": {
+      "TIMEOUT": 1,
+      "par2": 10.0,
+      "verified": 0
+    },
+    "main2025/sudoku/cadical": {
+      "TIMEOUT": 1,
+      "par2": 10.0,
+      "verified": 0
+    },
+    "main2025/tseitin-formulas/atlas": {
+      "TIMEOUT": 1,
+      "par2": 10.0,
+      "verified": 0
+    },
+    "main2025/tseitin-formulas/cadical": {
+      "TIMEOUT": 1,
+      "par2": 10.0,
+      "verified": 0
+    }
+  },
+  "peak_bytes": 712536064
+}
