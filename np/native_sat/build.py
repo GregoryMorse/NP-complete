@@ -54,10 +54,21 @@ def sources(pin, fetch):
             parts = m.name.split("/")[1:]
             if not m.isfile() or not parts or ".." in parts:
                 continue
-            if (len(parts) == 2 and parts[0] == "src") or parts in (["LICENSE"], ["drat-trim.c"]):
+            if (len(parts) == 2 and parts[0] == "src") or parts in (["LICENSE"], ["drat-trim.c"], ["lrat-check.c"]):
                 # Only read regular files from digest-pinned upstream archives.
                 file = root / parts[-1]
                 data = t.extractfile(m).read()
+                # LRAT numbers all input clauses before derived clauses.
+                # Expose the exact reservation used by the pinned DIMACS
+                # parser so the add() API can honor the same convention.
+                if file.name == "cadical.hpp":
+                    token = b"  int vars () const;"
+                    if data.count(token) != 1:
+                        raise ValueError("unexpected CaDiCaL interface")
+                    data = data.replace(token, token + b"\n  void reserve_input_ids (int count);")
+                if file.name == "solver.cpp":
+                    data += (b"\nvoid CaDiCaL::Solver::reserve_input_ids (int count) {\n"
+                             b"  internal->reserve_ids (count);\n}\n")
                 # Windows is LLP64. The walk union must use its 64-bit pointer
                 # layout even when unsigned long is 32 bits. Apply to both CLIs.
                 if os.name == "nt" and file.name in ("walk.hpp", "walk.cpp"):
@@ -89,7 +100,7 @@ def main():
     libs = ["-static", "-lpsapi"] if os.name == "nt" else ["-pthread"]
     version = subprocess.check_output([cxx, "--version"], text=True).splitlines()[0]
     print(version, flush=True)
-    stamp = hashlib.sha256((version + repr(flags) + CADICAL + 'win-ptr1').encode()).hexdigest()[:14]
+    stamp = hashlib.sha256((version + repr(flags) + CADICAL + 'win-ptr1-reserve-ids1').encode()).hexdigest()[:14]
     obj = WORK / stamp
     obj.mkdir(exist_ok=True)
 
@@ -108,6 +119,8 @@ def main():
     subprocess.run([baseline, "--version"], check=True)
     subprocess.run([cc, "-O2", "-std=gnu99", "-Dgetc_unlocked=getc", checker / "drat-trim.c",
                     "-o", WORK / ("drat-trim" + EXE)], check=True)
+    subprocess.run([cc, "-O2", "-std=gnu99", checker / "lrat-check.c",
+                    "-o", WORK / ("lrat-check" + EXE)], check=True)
     if not args.dependencies_only:
         objects.remove(obj / "cadical.o")
         subprocess.run([cxx, "-std=c++17", "-Wall", "-Wextra", "-Wpedantic", *flags,

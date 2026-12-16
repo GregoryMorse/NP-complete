@@ -3250,3 +3250,41 @@ The method remains exponential and deliberately bounded. No shortest-proof
 or novelty claim is established. Compare [published pigeonhole work](https://arxiv.org/abs/2207.11284).
 The separate [Tseitin experiment](results/atlas-sat-parity-graph.json)
 uses the classical parity criterion and a custom checker.
+
+## RR127. Short cycles and local LRAT hints for closed parity components
+
+The [native graph pass](native_sat/parity.cpp) searches for a closed
+odd-charge component of equations of arity at most three. It alternates
+low-degree merges with rotations on a cycle found by stopping breadth-first
+search at its first non-tree edge. A fresh XOR gate on two off-cycle edges
+shortens the cycle. Four gate clauses and eight local RUP additions suffice
+per rotation. The [argument](native_sat/PROOFS.md#scope-of-the-bound)
+gives O(V log(V+1)) proof additions on V selected equations. Search time,
+proof bytes and checking time are distinct quantities.
+
+This is an implementation and bound to compare against prior work.
+[Factoring Learned Clauses, section 4](https://drops.dagstuhl.de/storage/00lipics/lipics-vol377-sat2026/html/LIPIcs.SAT.2026.28/LIPIcs.SAT.2026.28.html)
+already describes cycle elimination via split, merge and collapse.
+[Parity reordering](https://www.cs.cmu.edu/~mheule/publications/SAT2020-XOR.pdf)
+also predates this work. The local scheduling and proof emission strategy
+remain candidates for prior-art review. No novelty or optimality is established.
+
+On the [known 2025 pilot timeout](results/atlas-sat-v02-main2025.json)
+with 100,000 equations, the native run used 697,507 rotations and
+8,770,080 proof additions. Generation including process startup and I/O
+took 3.980 s. The separate pinned LRAT checker verified the 630,386,223-byte
+proof in 40.084 s. The five-second limit applied to generation. This input
+motivated development. Independent evaluation on new families remains open.
+
+### Follow-up on RR125 and RR126
+
+The [affine pass](native_sat/affine.cpp) now distinguishes pure crossing
+literals from mixed ripple-counter signals and ranks tentative assignments
+per component. It can submit phases without changing the clause set.
+The [Hall extension pass](native_sat/hall.cpp) adapts
+[Grosof, Zhang and Heule](https://arxiv.org/abs/2207.11284) to signed
+rectangles with missing cells, using the original binary exclusions and
+small groups for LRAT replay. At ten columns the grouped proof has 2,092
+additions versus 5,121 for the original subset proof. This supersedes
+the old size cap where the new method applies. See [derivation and scope](native_sat/PROOFS.md)
+and [checked controls](results/atlas-sat-v02-controls.json).

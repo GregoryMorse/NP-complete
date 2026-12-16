@@ -10,11 +10,12 @@ import unittest
 
 from np.competitive_sat import solve as python_solve, verify_drat, write_dimacs
 from np.model import CNF
-from np.native_sat.bench import executable, run, summary, verify_model
+from np.native_sat.bench import checker, executable, run, summary, verify_lrat, verify_model
 from np.native_sat.build import EXE, WORK
 from np.preprocessing.affine import equations, propose, recover
 from np.preprocessing.parity_graph import check_refutation, solve as graph_solve
 from np.testing.solver_cases import assignment, disguise, noisy_parities
+from np.testing.structure_cases import cubic, unary_case, union, xor_rows
 from np.tests.test_competitive_sat import rup
 
 
@@ -75,6 +76,17 @@ class PrototypeTests(unittest.TestCase):
         self.assertIsNone(miss.model)
         self.assertFalse(miss.refutation)
 
+    def test_disconnected_hub(self):
+        p = cubic(8, 460)
+        star = CNF(4, tuple(c for i in range(2, 5) for c in xor_rows((1, i), 0)))
+        q = union(star, p)
+        self.assertTrue(check_refutation(q, graph_solve(q).refutation))
+        for kind in ("sinz", "totalizer"):
+            r = unary_case(16, 3, 812, kind)
+            witness = propose(r, seed=99)
+            self.assertIsNotNone(witness)
+            self.assertTrue(r.accepts(witness))
+
     def test_proposal_and_miss(self):
         p = noisy_parities(16, 3, 7401)
         sources, _, soft = recover(p)
@@ -98,6 +110,36 @@ class PrototypeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify_model(b"p cnf 0 1\n0\n", ["v 0"])
 
+    def test_new_reports_use_the_original_inputs(self):
+        results = Path(__file__).parents[1] / "results"
+        binaries = {}
+        for old, new, n in (("satlib", "satlib", 192), ("main2025", "main2025", 12),
+                            ("robustness", "controls", 137)):
+            before = json.loads((results/f"atlas-sat-{old}.json").read_bytes())
+            after = json.loads((results/f"atlas-sat-v02-{new}.json").read_bytes())
+            self.assertEqual(len(after["records"]), n)
+            self.assertEqual(after["proof_format"], "LRAT")
+            self.assertEqual(after["summary"], summary(after["records"]))
+            for tool, digest in after["sha256"].items():
+                self.assertEqual(binaries.setdefault(tool, digest), digest)
+            self.assertEqual([r["sha256"] for r in before["records"]],
+                             [r["sha256"] for r in after["records"]
+                              if new != "controls" or r["family"].startswith("replay/")])
+            for case in after["records"]:
+                answers = set()
+                for r in case["runs"].values():
+                    if r["status"] in ("UNKNOWN", "TIMEOUT"):
+                        self.assertEqual(r["par2"], 2 * case.get("timeout", after.get("timeout")))
+                        self.assertNotIn("check_seconds", r)
+                        continue
+                    self.assertIn("check_seconds", r)
+                    self.assertEqual(r["par2"], r["seconds"])
+                    answers.add(r["status"])
+                    if r["status"] == "UNSATISFIABLE":
+                        self.assertGreater(r["proof_bytes"], 0)
+                        self.assertRegex(r["proof_sha256"], "^[0-9a-f]{64}$")
+                self.assertLessEqual(len(answers), 1)
+
     def test_reports(self):
         for name, count in (("satlib", 192), ("main2025", 12), ("robustness", 76)):
             path = Path(__file__).parents[1] / "results" / f"atlas-sat-{name}.json"
@@ -120,14 +162,14 @@ class PrototypeTests(unittest.TestCase):
                 self.assertLessEqual(len(answers), 1)
 
 
-@unittest.skipUnless(SOLVER.is_file() and CHECKER.is_file(), "build with python -m np.native_sat.build --fetch")
+@unittest.skipUnless(SOLVER.is_file() and CHECKER.is_file() and checker(True).is_file(), "build with python -m np.native_sat.build --fetch")
 class NativeTests(unittest.TestCase):
-    def checked(self, p, expected, engine="atlas", seed=0):
+    def checked(self, p, expected, engine="atlas", seed=0, *, lrat=False):
         with tempfile.TemporaryDirectory(dir=WORK) as tmp:
             src, proof = Path(tmp)/"test.cnf", Path(tmp)/"test.drat"
             data = dimacs(p)
             src.write_bytes(data)
-            r = run(engine, src, data, proof, timeout=10, seed=seed)
+            r = run(engine, src, data, proof, timeout=10, seed=seed, lrat=lrat)
             self.assertEqual(r["status"], "SATISFIABLE" if expected else "UNSATISFIABLE")
             self.assertIn("check_seconds", r)
             return r["stats"], proof.read_bytes() if proof.is_file() else b""
@@ -174,7 +216,7 @@ class NativeTests(unittest.TestCase):
         changed = CNF(p.nvars, tuple(c for c in p.clauses if c != (-1, -4)))
         self.assertTrue(brute(changed))
         self.checked(disguise(changed, 7), True)
-        stats, _ = self.checked(p, False, "no-hall")
+        stats, _ = self.checked(p, False, "guided-no-hall")
         self.assertEqual(stats["path"], "cdcl")
         self.assertGreater(stats["guided"], 0)
         stats, _ = self.checked(p, False, "plain")
@@ -192,9 +234,85 @@ class NativeTests(unittest.TestCase):
         self.assertEqual(stats["inputs"], 16)
         stats, _ = self.checked(p, True, "no-affine")
         self.assertEqual(stats["path"], "cdcl")
-        stats, _ = self.checked(CNF(p.nvars, p.clauses + ((),)), False)
+        stats, proof = self.checked(CNF(p.nvars, p.clauses + ((),)), False)
+        self.assertEqual(stats["path"], "empty")
+        self.assertEqual(proof, b"0\n")
+        # Satisfying the residual clause needs at least one true variable.
+        # The sampler fills unconstrained bits with false, so CDCL must run.
+        q = union(p, CNF(2, ((1, 2),)))
+        stats, _ = self.checked(q, True, "phase", lrat=True)
         self.assertEqual(stats["path"], "cdcl")
-        self.assertGreater(stats["hypotheses"], 0)
+        self.assertGreater(stats["phases"], 0)
+
+    def test_duplicate_literals_and_counter_encodings(self):
+        p = noisy_parities(16, 3, 7401)
+        repeated = CNF(p.nvars+1, tuple(c+c for c in p.clauses) + ((p.nvars+1,)*2,))
+        for q in (repeated, unary_case(24, 4, 832, "totalizer"), unary_case(24, 4, 832, "sinz")):
+            stats, _ = self.checked(q, True, seed=7401)
+            self.assertEqual(stats["path"], "affine")
+            self.assertEqual(stats["inputs"], 16 if q is repeated else 24)
+        multi = union(*(unary_case(16, 1, i+180, "totalizer") for i in range(5)))
+        stats, _ = self.checked(multi, True)
+        self.assertGreater(stats["inputs"], 64)
+        self.assertEqual(stats["path"], "affine")
+
+    def test_empty_overlap_and_masking(self):
+        p = assignment([range(3)]*4)
+        stats, proof = self.checked(CNF(12, p.clauses + ((),)), False)
+        self.assertEqual(stats["path"], "empty")
+        self.assertEqual(proof, b"0\n")
+        for q in (CNF(12, p.clauses + ((1,4,7,10),)), union(assignment([range(13)]*14), p)):
+            for mode in (False, True):
+                stats, _ = self.checked(q, False, lrat=mode)
+                self.assertEqual(stats["hall"], 4)
+
+    def test_extended_hall(self):
+        for p in (assignment([range(10)]*11),
+                  assignment([tuple(j for j in range(10) if j != i % 10) for i in range(11)])):
+            for mode in (False, True):
+                stats, _ = self.checked(disguise(p, 28), False, lrat=mode)
+                self.assertEqual(stats["hall"], 11)
+                self.assertLess(stats["proof_steps"], 2500)
+        stats, _ = self.checked(assignment([range(15)]*16), False, lrat=True)
+        self.assertEqual(stats["hall"], 16)
+
+    def test_local_parity_certificates(self):
+        star = CNF(4, tuple(c for i in range(2, 5) for c in xor_rows((1, i), 0)))
+        for n in (4, 6, 8, 12, 14, 30):
+            odd = union(star, cubic(n, n+1))
+            for mode in (False, True):
+                stats, _ = self.checked(odd, False, lrat=mode)
+                self.assertEqual(stats["path"], "graph")
+                self.assertEqual(stats["equations"], n)
+            self.checked(cubic(n, n+1, odd=False), True, lrat=True)
+        # Deleting one parity block opens this connected graph.
+        p = cubic(6, 19)
+        support = set(map(abs, p.clauses[0]))
+        self.checked(CNF(p.nvars,tuple(c for c in p.clauses if set(map(abs,c)) != support)), True)
+
+    def test_mixed_arity_graph(self):
+        # Exercise lower-degree merges and parallel edges on all charges.
+        for vertices in (((1,2,3), (3,4,5), (1,4), (2,5)),
+                         ((1,2,3), (1,2,4), (3,), (4,))):
+            for seed, rhs in enumerate(product((0,1), repeat=4)):
+                rows = [c for vs, b in zip(vertices, rhs) for c in xor_rows(vs,b)]
+                p = disguise(CNF(5, rows), seed)
+                expected = brute(p)
+                stats, _ = self.checked(p, expected, lrat=True)
+                self.assertEqual(stats["path"] == "graph", not expected)
+
+    def test_lrat_original_ids_and_tampering(self):
+        # A leading unit shortens later clauses while they are being added.
+        # Derived IDs must begin after ALL original clause numbers.
+        p = CNF(3, ((1,), (-1, 2), (-2, 3), (-3,), (-1, 2, 3)))
+        self.checked(p, False, "plain", lrat=True)
+        self.checked(CNF(1, ((),)), False, lrat=True)
+        with tempfile.TemporaryDirectory(dir=WORK) as tmp:
+            src, proof = Path(tmp)/"p.cnf", Path(tmp)/"bad.lrat"
+            src.write_bytes(dimacs(cubic(6, 17)))
+            proof.write_bytes(b"25 0 1 0\n")
+            with self.assertRaises(ValueError):
+                verify_lrat(src, proof, timeout=5)
 
     def test_python_frontend_with_same_reference(self):
         backend = executable("cadical")

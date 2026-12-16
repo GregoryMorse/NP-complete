@@ -60,13 +60,17 @@ int solve(int argc, char **argv) {
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
         if (arg == "--help") {
-            std::cout << "atlas-sat [--plain] [--no-affine] [--no-hall] [--no-guide] "
+            std::cout << "atlas-sat [--plain] [--no-affine] [--no-hall] [--guide] [--no-graph] [--phase] [--lrat] "
                          "[--seed=N] INPUT.cnf|- [NEW-PROOF.drat]\n";
             return 0;
         } else if (arg == "--version") {
-            std::cout << "Atlas SAT 0.1 / " << CaDiCaL::Solver::signature() << '\n';
+            std::cout << "Atlas SAT 0.2 / " << CaDiCaL::Solver::signature() << '\n';
             return 0;
-        } else if (arg == "--plain") opt.affine = opt.guide = opt.hall = false;
+        } else if (arg == "--plain") opt.affine = opt.guide = opt.hall = opt.graph = false;
+        else if (arg == "--guide") opt.guide = true;
+        else if (arg == "--lrat") opt.lrat = true;
+        else if (arg == "--phase") opt.phase = true;
+        else if (arg == "--no-graph") opt.graph = false;
         else if (arg == "--no-affine") opt.affine = false;
         else if (arg == "--no-hall") opt.hall = false;
         else if (arg == "--no-guide") opt.guide = false;
@@ -89,19 +93,24 @@ int solve(int argc, char **argv) {
     if (path && !proof) throw std::runtime_error("proof file must be new and writable");
     Stats s;
     Model m;
-    const bool hit = opt.affine && affine_model(p,m,s,opt.seed);
+    const auto empty = std::find_if(p.rows.begin(),p.rows.end(),[](const Row &r){return r.empty();});
+    const bool trivial = empty != p.rows.end();
+    if (trivial && proof) {
+        if (opt.lrat) std::fprintf(proof, "%zu 0 %zu 0\n",p.rows.size()+1,size_t(empty-p.rows.begin())+1);
+        else std::fputs("0\n",proof);
+    }
+    const bool graph = !trivial && opt.graph && parity_refutation(p,proof,opt.lrat,s);
+    const bool hit = !trivial && !graph && opt.affine && affine_model(p,m,s,opt);
     if (!hit && s.inputs) std::cout << "c proposal inputs " << s.inputs << " forms " << s.forms
                                    << " hypotheses " << s.hypotheses << " completions " << s.completions << std::endl;
-    int status = hit ? 10 : search(p,opt,m,s,proof,path);
+    int status = trivial || graph ? 20 : hit ? 10 : search(p,opt,m,s,proof,path);
     if (proof) {
-        // Explicit empty input clauses can make CaDiCaL's trace empty.
-        if (status == 20 && std::any_of(p.rows.begin(), p.rows.end(), [](const Row &r){return r.empty();}))
-            std::fputs("0\n",proof);
         bool failed = std::ferror(proof);
         if (std::fclose(proof) || failed) throw std::runtime_error("proof write failed");
     }
     if (status == 10 && !p.accepts(m)) throw std::logic_error("model failed original formula");
-    std::cout << "c path " << (hit ? "affine" : s.hall ? "hall" : "cdcl")
+    std::cout << "c path " << (trivial ? "empty" : graph ? "graph" : hit ? "affine" : s.hall ? "hall" : "cdcl")
+              << " equations " << s.graph << " flips " << s.flips << " phases " << s.phases
               << " parity " << s.parity << " inputs " << s.inputs << " forms " << s.forms
               << " hypotheses " << s.hypotheses << " completions " << s.completions
               << " groups " << s.groups << " columns " << s.columns << " hall " << s.hall

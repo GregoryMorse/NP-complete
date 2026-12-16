@@ -1,7 +1,9 @@
 #include "atlas.hpp"
 
 #include <array>
+#include <chrono>
 #include <map>
+#include <numeric>
 #include <random>
 
 namespace atlas {
@@ -76,13 +78,18 @@ void expand(const std::vector<Equation> &eqs, std::vector<Form> &forms, Row &kno
     }
 }
 
-// At a low-fanout interface, a single binary implication often links an
-// affine signal to a counter. Guess the value falsifying its binary literal.
-// This is a soft observation. No clause is added and no value is forced.
-std::vector<Form> observations(const Formula &p, const Row &known,
-                               const std::vector<Form> &forms, const std::vector<Equation> &eqs,
-                               int width) {
-    struct Occ { int degree = 0, binary = 0, sign = 0; };
+// Keep a separate 64-bit basis per connected XOR component. Explicit
+// constants can be shared across otherwise unrelated parity systems.
+struct Component {
+    int width = 0;
+    Row vars;
+    std::vector<Form> soft;
+    Bits best_word = 0;
+};
+
+void observations(const Formula &p, const Row &known, const std::vector<Form> &forms,
+                  const std::vector<Equation> &eqs, std::vector<Component> &components) {
+    struct Occ { int degree = 0, binary = 0, sign = 0, polarity = 0; };
     std::vector<Occ> occ(known.size());
     for (const auto &row : p.rows) {
         bool satisfied = false, mixed = false;
@@ -95,12 +102,14 @@ std::vector<Form> observations(const Formula &p, const Row &known,
         for (int l : row) {
             auto &o = occ[std::abs(l)];
             ++o.degree;
+            o.polarity |= l > 0 ? 1 : 2;
             if (row.size() == 2) { ++o.binary; o.sign = l; }
         }
     }
     auto candidate = [&](int v) {
         const auto &o = occ[v];
-        return known[v] && forms[v].bits && o.degree <= 2 && o.binary == 1;
+        return known[v] && forms[v].bits && o.binary &&
+               (o.polarity != 3 || (o.degree <= 2 && o.binary == 1));
     };
     // Two encodings of the same counter can expose different signals.
     // Prefer leaves of the induced XOR network over intermediate sums.
@@ -108,16 +117,25 @@ std::vector<Form> observations(const Formula &p, const Row &known,
     for (const auto &eq : eqs)
         if (eq.vars.size() == 3 && std::all_of(eq.vars.begin(),eq.vars.end(),candidate))
             for (int v : eq.vars) ++degree[v];
-    int leaves = 0;
-    for (int v = 1; v <= p.vars; ++v) if (candidate(v) && degree[v] <= 1) ++leaves;
-    std::vector<Form> soft;
-    for (int v = 1; v <= p.vars; ++v) {
-        if (!candidate(v) || (leaves >= width && degree[v] > 1)) continue;
-        auto f = forms[v];
-        f.bias ^= occ[v].sign < 0;
-        soft.push_back(f);
+    for (auto &comp : components) {
+        if (!comp.width || comp.width > 64) continue;
+        int leaves = 0, vote = 0;
+        for (int v : comp.vars) if (candidate(v)) {
+            if (degree[v] <= 1) ++leaves;
+            if (occ[v].degree > 1) vote += occ[v].polarity == 3 ? -1 : 1;
+        }
+        for (int v : comp.vars) {
+            if (!candidate(v) || (leaves >= comp.width && degree[v] > 1)) continue;
+            // Pure interfaces favor satisfying the crossing literal (unary
+            // counters). Mixed ripple gates favor falsifying the binary one.
+            // A single binary occurrence gives no polarity contrast.
+            // Use evidence from the other signals of this component.
+            auto f = forms[v];
+            bool pure = occ[v].degree == 1 ? vote >= 0 : occ[v].polarity != 3;
+            f.bias ^= (occ[v].sign < 0) ^ pure;
+            comp.soft.push_back(f);
+        }
     }
-    return soft;
 }
 
 // Random information sets over GF(2). A shuffled independent subset
@@ -165,12 +183,12 @@ struct Completion {
     }
 
     bool extend(const Formula &p, const Row &known, const std::vector<Form> &forms,
-                Bits x, Model &m) const {
+                const std::vector<Component> &components, const Row &root, Model &m) const {
         auto state = initial;
         auto queue = units;
         m.assign(p.vars + 1, 0);
         for (int v = 1; v <= p.vars; ++v)
-            if (known[v]) queue.push_back(forms[v].at(x) ? v : -v);
+            if (known[v]) queue.push_back(forms[v].at(components[root[v]].best_word) ? v : -v);
         for (size_t j = 0; j < queue.size(); ++j) {
             int l = queue[j], v = std::abs(l), sign = l > 0 ? 1 : -1;
             if (m[v] == sign) continue;
@@ -191,42 +209,104 @@ struct Completion {
 };
 } // namespace
 
-bool affine_model(const Formula &p, Model &model, Stats &st, uint32_t seed) {
-    if (p.vars > 30000 || p.rows.size() > 100000) return false;
-    Row degree(p.vars + 1);
+bool affine_model(const Formula &input, Model &model, Stats &st, Options &opt) {
+    if (input.vars > 30000 || input.rows.size() > 100000) return false;
+    using Clock = std::chrono::steady_clock;
+    const auto stop = Clock::now() + std::chrono::milliseconds(50);
+
+    // Deduplicate within each clause for recognition and propagation only.
+    // The original rows and their IDs remain intact for CDCL and proof checks.
+    Formula p;
+    p.vars = input.vars;
+    p.rows.reserve(input.rows.size());
+    Row seen(2*p.vars+2);
+    for (const auto &raw : input.rows) {
+        auto &row = p.rows.emplace_back();
+        row.reserve(raw.size());
+        for (int l : raw) {
+            int &stamp = seen[Completion::index(l)];
+            if (stamp == int(p.rows.size())) continue;
+            stamp = int(p.rows.size());
+            row.push_back(l);
+        }
+    }
+    Row degree(p.vars + 1), fixed(p.vars+1), root(p.vars+1);
     auto eqs = recover(p, degree);
     st.parity = int(eqs.size());
-    // A frequently reused constant is not an independent input.
-    for (const auto &eq : eqs) if (eq.vars.size() == 1) degree[eq.vars[0]] = 0;
-    Row known(p.vars + 1);
-    std::vector<Form> forms(p.vars + 1);
-    for (int v = 1; v <= p.vars; ++v) if (degree[v] >= 4) {
-        if (st.inputs == 64) return false;
-        forms[v].bits = Bits(1) << st.inputs++;
-        known[v] = 1;
+    for (const auto &eq : eqs) if (eq.vars.size() == 1) fixed[eq.vars[0]] = 1;
+    std::iota(root.begin(),root.end(),0);
+    auto find = [&](int v) {
+        while (v != root[v]) { root[v] = root[root[v]]; v = root[v]; }
+        return v;
+    };
+    for (const auto &eq : eqs) {
+        int rep = 0;
+        for (int v : eq.vars) if (!fixed[v]) {
+            if (!rep) rep = find(v);
+            else root[find(v)] = rep;
+        }
+    }
+    Row known(p.vars+1);
+    std::vector<Form> forms(p.vars+1);
+    std::vector<Component> components(p.vars+1);
+    Row active;
+    for (int v = 1; v <= p.vars; ++v) {
+        int r = root[v] = find(v);
+        auto &comp = components[r];
+        comp.vars.push_back(v);
+        if (!fixed[v] && degree[v] >= 4) {
+            if (!comp.width) active.push_back(r);
+            ++comp.width;
+        }
+    }
+    for (int r : active) {
+        auto &comp = components[r];
+        if (comp.width > 64) continue;
+        int i = 0;
+        for (int v : comp.vars) if (degree[v] >= 4 && !fixed[v]) {
+            forms[v].bits = Bits(1) << i++;
+            known[v] = 1;
+        }
+        st.inputs += comp.width;
     }
     if (!st.inputs) return false;
-    expand(eqs, forms, known);
-    auto soft = observations(p, known, forms, eqs, st.inputs);
-    st.forms = int(soft.size());
-    if (st.forms < st.inputs || st.forms > 512) return false;
-    std::mt19937_64 rng(seed);
-    int best = st.forms + 1, tied = 0;
+    expand(eqs,forms,known);
+    observations(p,known,forms,eqs,components);
+    std::mt19937_64 rng(opt.seed);
     const Completion completion(p);
     int64_t work = 4000000;
-    // Spend more effort only on overdetermined systems with redundant observations.
-    const int trials = st.forms >= st.inputs * 3 / 2 ? 4096 : 128;
-    for (int k = 0; k < trials && work > 0; ++k) {
-        Bits x = fit(soft, st.inputs, rng);
-        ++st.hypotheses;
-        int errors = 0;
-        for (auto f : soft) errors += f.at(x);
-        if (errors > best || (errors == best && tied >= 3)) continue;
-        if (errors < best) { best = errors; tied = 0; }
-        ++tied;
-        ++st.completions;
-        work -= completion.cost;
-        if (completion.extend(p, known, forms, x, model)) return true;
+    int rounds = 8192;
+    int share = std::max(1,4096/int(active.size()));
+    for (int r : active) {
+        auto &comp = components[r];
+        auto &soft = comp.soft;
+        if (int(soft.size()) < comp.width || soft.size() > 512) continue;
+        st.forms += int(soft.size());
+        const int trials = int(soft.size()) >= comp.width * 3 / 2 ? share : std::min(share,128);
+        int best = int(soft.size())+1, tied = 0;
+        // The opposite polarity is also a guess. No failed trial constrains
+        // CDCL, even when the optional phase suggestions are enabled.
+        for (int pass = 0; pass < 2; ++pass) {
+            if (pass) for (auto &f : soft) f.bias = !f.bias;
+            for (int k = 0; k < trials && rounds > 0 && work > 0; ++k) {
+                if (k % 64 == 0 && Clock::now() >= stop) { rounds = 0; break; }
+                --rounds;
+                Bits x = fit(soft,comp.width,rng);
+                ++st.hypotheses;
+                int errors = 0;
+                for (auto f : soft) errors += f.at(x);
+                if (errors > best || (errors == best && tied >= 3)) continue;
+                if (errors < best) { best = errors; tied = 0; }
+                ++tied;
+                ++st.completions;
+                comp.best_word = x;
+                work -= completion.cost;
+                if (completion.extend(p,known,forms,components,root,model)) return true;
+            }
+        }
+        if (opt.phase && best <= int(soft.size()))
+            for (int v : comp.vars) if (known[v] && forms[v].bits)
+                opt.hints.push_back(forms[v].at(comp.best_word) ? v : -v);
     }
     model.clear();
     return false;

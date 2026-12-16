@@ -13,7 +13,8 @@ int slot(int l) { return 2 * std::abs(l) + (l < 0); }
 // (-a OR -b) proves that a and b cannot be selected together, even for
 // signed literals. No semantic assumption about the input family is needed.
 struct Domains {
-    Rows rows, excluded;
+    Rows rows, excluded, candidates;
+    bool overlap = false;
     Row owner;
     std::unordered_set<uint64_t> pairs;
     int cells = 0;
@@ -35,9 +36,8 @@ struct Domains {
             }
         }
         if (pairs.size() < 6) return;
-        Rows candidates;
         for (const auto &c : p.rows) {
-            if (c.size() < 3 || c.size() > 16) continue;
+            if (c.size() < 3 || c.size() > 64) continue;
             if (std::any_of(c.begin(), c.end(), [&](int l) { return excluded[slot(l)].empty(); })) continue;
             Row sorted(c);
             std::sort(sorted.begin(), sorted.end(), [](int a, int b) { return std::abs(a) < std::abs(b); });
@@ -45,20 +45,27 @@ struct Domains {
                 return std::abs(a) == std::abs(b);
             }) == sorted.end()) candidates.push_back(std::move(sorted));
         }
-        std::sort(candidates.begin(), candidates.end(), [](const Row &a, const Row &b) {
-            return a.size() == b.size() ? a < b : a.size() > b.size();
+        select(false);
+    }
+    void select(bool narrow) {
+        rows.clear();
+        std::fill(owner.begin(),owner.end(),-1);
+        exact = true;
+        cells = 0;
+        std::sort(candidates.begin(), candidates.end(), [narrow](const Row &a, const Row &b) {
+            return a.size() == b.size() ? a < b : (narrow ? a.size() < b.size() : a.size() > b.size());
         });
         for (const auto &c : candidates) {
             if (std::any_of(c.begin(), c.end(), [&](int l) {
                 return owner[slot(l)] >= 0 || owner[slot(-l)] >= 0;
-            })) continue;
+            })) { overlap = true; continue; }
             for (int a : c) {
                 owner[slot(a)] = int(rows.size());
                 for (int b : c) if (a != b && !conflict(a,b)) exact = false;
             }
             rows.push_back(c);
             cells += int(c.size());
-            if (cells >= 4096) break;
+            if (cells >= 8192) break;
         }
     }
 };
@@ -137,18 +144,37 @@ struct Matching {
         st.hall = int(path.size());
     }
 
-    bool refute(FILE *proof, Stats &st) {
+    bool refute(FILE *proof, Stats &st, const Formula &p, bool lrat) {
         if (d.rows.empty() || d.rows.size() > 512) return false;
         partition();
         st.columns = int(columns.size());
+        Row best, neighborhood;
         for (size_t i = 0; i < d.rows.size(); ++i) {
             Row path, visited(columns.size());
             if (augment(int(i),path,visited)) continue;
-            if (path.size() > 13) return false;
-            certificate(path,visited,proof,st);
-            return true;
+            // Keep looking for a smaller deficit even after a failed match.
+            if (path.size() > 65 || (!best.empty() && path.size() >= best.size())) continue;
+            best = std::move(path);
+            neighborhood = std::move(visited);
+            if (best.size() <= 4) break;
         }
-        return false;
+        if (best.empty()) return false;
+        if (best.size() <= 8 && !lrat) certificate(best,neighborhood,proof,st);
+        else {
+            Row local(columns.size(), -1);
+            int n = 0;
+            for (size_t j = 0; j < neighborhood.size(); ++j) if (neighborhood[j]) local[j] = n++;
+            if (n + 1 != int(best.size())) throw std::logic_error("invalid deficit");
+            Rows x(n+1,Row(n));
+            for (int i = 0; i <= n; ++i) for (int v : d.rows[best[i]]) {
+                int j = local[col[slot(v)]];
+                if (j < 0 || x[i][j]) throw std::logic_error("invalid Hall column");
+                x[i][j] = v;
+            }
+            hall_extension(p,std::move(x),proof,lrat,st);
+            st.hall = n + 1;
+        }
+        return true;
     }
 };
 
@@ -185,7 +211,7 @@ public:
         if (budget <= 0) return 0;
         // Minimum remaining domain, then largest residual degree. Try
         // the value that rules out the fewest options in neighboring rows.
-        int best = 0, width = 17, degree = -1;
+        int best = 0, width = 65, degree = -1;
         for (const auto &row : d.rows) {
             int free = 0, cost = 0, choice = 0, cheapest = std::numeric_limits<int>::max();
             bool satisfied = false;
@@ -218,22 +244,39 @@ public:
 
 int search(const Formula &p, const Options &opt, Model &m, Stats &st, FILE *proof, const char *path) {
     Domains domains;
-    if (opt.hall || opt.guide) domains.recover(p);
+    const bool hall = opt.hall;
+    if (hall || opt.guide) domains.recover(p);
     st.groups = int(domains.rows.size());
-    if (opt.hall && Matching(domains).refute(proof,st)) return 20;
+    if (hall) {
+        if (Matching(domains).refute(proof,st,p,opt.lrat)) return 20;
+        // A wide overlapping clause may hide many disjoint narrow rows.
+        if (domains.overlap && domains.candidates.size() < 2048 &&
+            domains.candidates.front().size() != domains.candidates.back().size()) {
+            Domains alternate = domains;
+            alternate.select(true);
+            if (Matching(alternate).refute(proof,st,p,opt.lrat)) {
+                st.groups = int(alternate.rows.size());
+                return 20;
+            }
+        }
+    }
     Guide guide(domains,p.vars,st);
     CaDiCaL::Solver solver;
     solver.set("quiet",1);
     solver.set("seed",int(opt.seed));
     if (proof) {
+        if (opt.lrat) solver.set("lrat",1);
         solver.set("binary",0);
         if (!solver.trace_proof(proof,path)) throw std::runtime_error("cannot trace proof");
     }
     solver.resize(p.vars);
+    if (proof && opt.lrat) solver.reserve_input_ids(int(p.rows.size()));
     for (const auto &c : p.rows) {
         for (int l : c) solver.add(l);
         solver.add(0);
     }
+    for (int l : opt.hints) solver.phase(l);
+    st.phases = int(opt.hints.size());
     const bool live = opt.guide && domains.exact && domains.rows.size() >= 3 &&
                       domains.cells * 5 >= p.vars * 4;
     if (live) {

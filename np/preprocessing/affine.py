@@ -24,6 +24,9 @@ def equations(p: CNF):
 
 def recover(p: CNF):
     """Map variable numbers to (linear mask, constant) and propose soft equations."""
+    # The graph certificate module needs exact raw clauses. Normalize only
+    # for the SAT proposal, never for the shared equations() extractor.
+    p = CNF(p.nvars, tuple(tuple(dict.fromkeys(row)) for row in p.clauses))
     eqs = list(equations(p))
     counts = Counter(i for xs, _ in eqs if len(xs) == 3 for i in xs)
     fixed = {support[0] for support, _ in eqs if len(support) == 1}
@@ -46,7 +49,7 @@ def recover(p: CNF):
         if size == len(forms):
             break
 
-    degree, binary = Counter(), defaultdict(list)
+    degree, binary, signs = Counter(), defaultdict(list), defaultdict(set)
     for row in p.clauses:
         if all(abs(l) in forms for l in row):
             continue
@@ -54,16 +57,22 @@ def recover(p: CNF):
             continue
         for l in row:
             degree[abs(l)] += 1
+            signs[abs(l)].add(l < 0)
             if len(row) == 2:
                 binary[abs(l)].append(int(l < 0))
     frontier = {v for v,(mask,_) in forms.items()
-                if mask and degree[v] <= 2 and len(binary[v]) == 1}
+                if mask and binary[v] and (len(signs[v]) == 1 or
+                                          (degree[v] <= 2 and len(binary[v]) == 1))}
     # A running sum can feed the next gate as well as being the result
     # of the preceding one. Count incidence in the induced XOR network.
     depth = Counter(i for xs,_ in eqs if len(xs)==3 and set(xs) <= frontier for i in xs)
     leaves = {i for i in frontier if depth[i] <= 1}
     obs = leaves if len(leaves) >= len(sources) else frontier
-    soft = [(forms[v][0], forms[v][1] ^ binary[v][0]) for v in sorted(obs)]
+    vote = sum(1 if len(signs[v]) == 1 else -1 for v in frontier if degree[v] > 1)
+    soft = []
+    for v in sorted(obs):
+        pure = vote >= 0 if degree[v] == 1 else len(signs[v]) == 1
+        soft.append((forms[v][0], forms[v][1] ^ binary[v][0] ^ pure))
     return sources, forms, soft
 
 
@@ -94,11 +103,12 @@ def complete(p, forms, word):
         for row in p.clauses:
             if any(values.get(abs(l)) == (l > 0) for l in row):
                 continue
-            rest = [l for l in row if abs(l) not in values]
+            rest = {l for l in row if abs(l) not in values}
             if not rest:
                 return None
             if len(rest) == 1:
-                values[abs(rest[0])] = int(rest[0] > 0)
+                last = rest.pop()
+                values[abs(last)] = int(last > 0)
         if len(values) == size:
             model = tuple(bool(values.get(i)) for i in range(1, p.nvars+1))
             return model if p.accepts(model) else None

@@ -1,9 +1,9 @@
 # Proof-producing SAT solver
 
-**[Atlas SAT 0.1](native_sat/README.md)** is the current C++ experiment.
+**[Atlas SAT 0.2](native_sat/README.md)** is the current C++ experiment.
 It builds the reference CLI and solver from the same **CaDiCaL 3.1.0**
-objects. See the [public comparisons](native_sat/README.md#public-inputs-and-results)
-and [review questions](native_sat/AUDIT.md). The Python frontend below can
+objects. See the [public comparisons](native_sat/README.md#results-and-limitations)
+and [proof methods](native_sat/PROOFS.md). The Python frontend below can
 also run against that reference with `--cadical np/tmp/native-sat-v1/cadical.exe`.
 
 ## Python frontend and historical measurements

@@ -1,10 +1,11 @@
 # SAT solver targets and benchmarks
 
-The [first native comparison](native_sat/README.md) uses CaDiCaL 3.1.0,
-192 SATLIB inputs and a twelve-instance 2025 pilot. The next priorities
-are standard proof generation for parity graphs, generalization beyond a
-single noisy-parity generator and lower-cost live domain decisions.
-The [audit brief](native_sat/AUDIT.md) gives controls for each experiment.
+The [native comparison](native_sat/README.md) uses CaDiCaL 3.1.0,
+192 SATLIB inputs and a twelve-instance 2025 pilot. Atlas 0.2 adds
+[standard parity and Hall proofs](native_sat/PROOFS.md), tests multiple
+counter encodings and makes live domain decisions opt-in. The next
+priorities are an independent panel outside the pilot families, lowering
+recognition costs on easy inputs and reducing parity proof bytes and replay time.
 
 The goal is a competitive general-purpose SAT solver and a public set of challenges for testing what it learns from other domains. The [proof-producing CaDiCaL frontend](COMPETITIVE_SAT.md) has a certified arithmetic pass and an A/B benchmark. The [structural SAT prototype](STRUCTURAL_SAT.md) demonstrates checked graph deductions in DPLL. Add one structure-recovery or propagation pass at a time and compare it with the same solver with the pass disabled. [Existing gadget recovery](GADGET_UNFOLDING.md) · [IPASIR-UP user propagation](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SAT.2023.8)
 

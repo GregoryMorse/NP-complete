@@ -29,9 +29,8 @@ def solve(p: CNF) -> Answer:
     loose = []
     for i, (support, _) in enumerate(eqs):
         for v in support:
-            if degree[v] == 2:
-                return Answer()
-            degree[v] += 1
+            if degree[v] < 3:
+                degree[v] += 1
             ends[v] ^= i
     for v, d in enumerate(degree):
         if d == 1:
@@ -46,8 +45,14 @@ def solve(p: CNF) -> Answer:
             continue
         edge[root] = 0
         order = [root]
+        closed = bool(root)
         for i in order:
             for v in eqs[i][0]:
+                if degree[v] > 2:
+                    # An unsupported hyperedge can invalidate this component's
+                    # charge test, but cannot affect disjoint closed components.
+                    closed = False
+                    continue
                 other = ends[v] ^ i
                 if edge[other] < 0:
                     edge[other] = v
@@ -59,7 +64,7 @@ def solve(p: CNF) -> Answer:
                 v = edge[child]
                 model[v] = True
                 bit[ends[v] ^ child] ^= 1
-        if root and bit[root]:
+        if closed and bit[root]:
             return Answer(refutation=tuple(eqs[i] for i in order))
 
     candidate = tuple(model[1:])

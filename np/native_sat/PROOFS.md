@@ -1,0 +1,153 @@
+# Local proof generation for Atlas SAT 0.2
+
+Both native proof paths use **original DIMACS clause IDs**. Structural recognition
+is a search for a sufficient set of premises. A missed pattern leaves ordinary
+CDCL available. On a structural hit the solver can emit text DRAT or text LRAT.
+See [how to run and check a proof](README.md) and the [LRAT specification](https://www.cs.cmu.edu/~mheule/publications/lrat.pdf).
+
+## Odd parity components
+
+[parity.cpp](parity.cpp) groups clauses of width one through three by sorted
+variable support. Each sign mask records the ID of an input clause falsified
+by that one local valuation. A complete class of forbidden masks implies
+the opposite parity. Extra clauses, duplicate copies and original clause order
+do not affect this implication. A row containing repeated variable IDs is
+skipped in this extractor. The SAT sampler normalizes its own copy separately.
+
+Create a vertex per recovered equation. If a variable occurs in exactly two
+equations, it is an edge. Mark a component open if any incident variable
+has a different count. We can still refute a disjoint closed component.
+A closed component with an odd number of right-hand sides equal to one sums
+to **0 = 1** because each variable cancels twice. Extra non-parity clauses
+are irrelevant to this contradiction.
+
+### From that sum to an LRAT proof
+
+The problem is to avoid ever writing the XOR of all the variables crossing
+a large cut. We use short cycles and keep the active equations at width three
+or less. The [split, merge and collapse technique](https://drops.dagstuhl.de/storage/00lipics/lipics-vol377-sat2026/html/LIPIcs.SAT.2026.28/LIPIcs.SAT.2026.28.html)
+and [parity reordering](https://www.cs.cmu.edu/~mheule/publications/SAT2020-XOR.pdf)
+are related published approaches.
+
+1. For a vertex of degree one or two, merge it with a neighbor. Cancel all
+   shared edges and XOR the charges. The surviving equation has degree at
+   most three. The same operation collapses two cubic vertices sharing at
+   least two edges. Each forbidden point of the resulting equation is proved
+   from the two input equations by local unit propagation, splitting on a
+   remaining edge as necessary.
+2. Otherwise all active vertices are cubic. From any vertex, run breadth-first
+   search to the first non-tree edge. The two parent paths to their common
+   ancestor and the extra edge form a cycle. Distinct parallel edges give a
+   two-cycle. For longer cycles, take adjacent vertices with one common edge
+   x, adjacent cycle edges a and c, and off-cycle edges b and d. Write
+   their equations as
+
+   ```text
+   a XOR b XOR x = A
+   c XOR d XOR x = B
+   ```
+
+   Introduce a fresh z and replace the pair by
+
+   ```text
+   z XOR b XOR d = 0
+   z XOR a XOR c = A XOR B
+   ```
+
+   The four definition clauses have z as the first variable. The first
+   two have no opposing pivot occurrence. The next two have only
+   tautological resolvents with the first two. Thus their LRAT hints
+   consist only of the negative IDs of those opposing clauses.
+3. For each of the four forbidden assignments to (z,a,c), branch on b.
+   The definition fixes d, the first old equation fixes x, and the second
+   old equation conflicts. First emit the desired clause with b appended,
+   then the desired clause using that temporary clause as a reason for b.
+   This takes **four definition additions plus eight RUP additions per
+   rotation**. Delete the temporary and replaced clauses. A fresh variable
+   has exactly two active incident equations. Each rotation removes one
+   vertex from the selected cycle while keeping the number of active
+   vertices constant.
+4. Collapse the resulting parallel edges. A collapse or merge strictly
+   decreases the active vertex count. Components can split, but the XOR of
+   all active charges stays odd. A zero-variable equation with charge zero
+   can be discarded. Charge one yields the empty clause and finishes the
+   proof.
+
+The general local RUP routine only splits on unassigned variables in its
+two premises. If the stronger clause C OR v is available, falsifying C
+forces v, so the second branch proves C itself. The number of involved
+variables is bounded by a constant and all hint IDs point to live clauses.
+
+### Scope of the bound
+
+Let V be the initial number of equations in the selected closed component.
+A collision-free cubic breadth-first tree through depth h has
+1 + 3(2^h − 1) vertices. Thus a collision occurs at depth O(log(V+1))
+or earlier. The resulting cycle length is O(log(V+1)). Shortening that cycle
+takes at most its length minus two rotations before a merge, possibly fewer
+if extra parallel edges appear. There are at most V merges. The number of
+proof additions is therefore **O(V log(V+1))** with constant clause width
+and bounded hints per addition. This counts additions. Finding each cycle
+can visit a linear number of vertices, and decimal IDs take multiple bytes.
+This argument gives neither a near-linear time bound for the implementation
+nor a minimum proof length. It assumes the closed subcubic component has
+already been recognized. The current native prefilter requires at least
+four ternary clauses and, above 5,000 clauses, at least half the clauses
+ternary. It skips inputs over a million variables or 1.5 million clauses.
+
+## Signed Hall deficits
+
+The [matching pass](domains.cpp) finds disjoint mandatory rows. Columns
+are cliques of input binary exclusions. It tries a second row order when
+wider clauses crowd out narrower ones on modest candidate sets, and keeps
+a small failed augmentation instead of stopping at an oversized one.
+A failed augmentation witnesses k+1 rows whose choices all lie in k columns.
+Each cell contains at most one signed literal. The solver needs no
+within-row exclusivity. The present limits include 64 columns, 512 rows,
+12,000 variables and 90,000 clauses. Finding these sets remains heuristic.
+
+For small DRAT proofs (k ≤ 7) the original [subset RUP certificate](README.md#a-checkable-hall-certificate)
+is still available. Larger DRAT and all LRAT Hall proofs use [hall.cpp](hall.cpp),
+adapting [Grosof, Zhang and Heule](https://arxiv.org/abs/2207.11284) to the
+signed rectangle recovered from the input. One fresh false variable, justified
+by a vacuous RAT unit, pads all absent cells if necessary.
+
+### One shrinking step
+
+Number rows 0 through k and columns 0 through k−1. For each surviving cell
+(i,j) with i < k and j < k−1, set a = x(i,j), b = x(i,k−1) and c = x(k,j).
+Introduce v = y(i,j) with the intended meaning a OR (b AND c).
+Emit v OR ¬a and v OR ¬b OR ¬c first. Emit ¬v OR a OR b and ¬v OR a OR c
+unless i is the last surviving row. These reverse implications are needed
+only for earlier members of a column.
+
+- **New column exclusions.** When adding ¬v OR ¬u for an earlier cell
+  or a summary of earlier cells, pivot on ¬v. Its only two opposing clauses
+  are the forward implications. Assuming a excludes all earlier a's and
+  excludes c by the old column. Assuming b and c excludes all earlier b's
+  and a's. Either case forces all the earlier v's false. Both resolvents
+  follow by unit propagation. Summarize three previous choices by a fresh
+  variable equivalent to their disjunction whenever at least two more
+  choices remain. Pairwise exclusions within each group plus the summary
+  maintain propagation from any selected member to every other exclusion.
+- **New rows.** Falsifying the entire new row rules out all its surviving
+  old cells. The old row forces b, excluding x(k,k−1). The forward
+  implications now rule out every c as well, contradicting old row k.
+- **Termination.** Repeat until two rows each require the same single
+  column. Its exclusion proves the empty clause.
+
+There are O(k²) cells at each order and a bounded number of clauses per
+cell, giving **O(k³)** additions over all orders. LRAT reason lists can grow
+with k. For a full rectangle, set g₀ = 0. At order t and row i, add gᵢ
+exclusions. Increment the group size, replacing size three by one at a cost
+of four clauses if i + 2 < t. If rₜ replacements occur, the exact number
+of additions is
+
+```text
+1 + sum over t = 2..k of
+    [ t + (t−1) × (4t − 2 + sum over i = 0..t−1 of gᵢ + 4rₜ) ].
+```
+
+This includes the final empty clause. Add one for padding a sparse rectangle.
+For k = 10 the total is 2,092. These are counts for this implementation.
+The formulas and the traces provide no global optimality or novelty claim.

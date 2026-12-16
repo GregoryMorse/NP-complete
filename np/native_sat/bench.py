@@ -20,7 +20,8 @@ from .build import CADICAL, CHECKER, EXE, HERE, WORK, sha
 from .public import MANIFEST, cases
 
 FLAGS = {"cadical": ["-q", "--no-binary", "--modelalllits"], "plain": ["--plain"], "atlas": [],
-         "no-affine": ["--no-affine"], "no-guide": ["--no-guide"], "no-hall": ["--no-hall"]}
+         "guide": ["--guide"], "guided-no-hall": ["--guide", "--no-hall"],
+         "phase": ["--phase"], "no-graph": ["--no-graph"], "no-affine": ["--no-affine"], "no-guide": ["--no-guide"], "no-hall": ["--no-hall"]}
 
 
 def executable(engine):
@@ -76,8 +77,19 @@ def verify_model(data, lines):
         raise ValueError("invalid input clauses")
 
 
-def run(engine, src, data, proof, timeout, seed):
-    command = [executable(engine), *FLAGS[engine], "--seed=" + str(seed), src, proof]
+def checker(lrat):
+    return WORK / (("lrat-check" if lrat else "drat-trim") + EXE)
+
+
+def verify_lrat(src, proof, timeout=180):
+    result = subprocess.run([checker(True), src, proof], timeout=timeout, capture_output=True)
+    if result.returncode or b"c VERIFIED" not in result.stdout.splitlines():
+        raise ValueError(f"LRAT replay failed: {result.stdout[-480:]!r} {result.stderr[-240:]!r}")
+
+
+def run(engine, src, data, proof, timeout, seed, *, lrat=False):
+    mode = ["--lrat"] if lrat else []
+    command = [executable(engine), *FLAGS[engine], *mode, "--seed=" + str(seed), src, proof]
     start = time.perf_counter()
     try:
         proc = subprocess.run(command, capture_output=True, timeout=timeout)
@@ -101,11 +113,16 @@ def run(engine, src, data, proof, timeout, seed):
     elif proc.returncode == 20:
         if any(s.startswith("v ") for s in lines):
             raise ValueError("unexpected UNSAT witness")
-        verify_drat(WORK/("drat-trim"+EXE), src, proof, timeout=max(30, 5*timeout))
+        if lrat:
+            verify_lrat(src, proof, timeout=max(180, 5*timeout))
+        else:
+            verify_drat(checker(False), src, proof, timeout=max(30, 5*timeout))
         row["proof_bytes"] = proof.stat().st_size
     else:
         return row
     row["check_seconds"] = round(time.perf_counter()-start, 6)
+    if proc.returncode == 20:
+        row["proof_sha256"] = sha(proof)
     return row
 
 
@@ -129,6 +146,7 @@ def main():
     parser.add_argument("--only", help="substring of family/name")
     parser.add_argument("--timeout", type=float, default=2)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--lrat", action="store_true", help="request and replay text LRAT for every engine")
     parser.add_argument("--out", type=Path, required=True)
     opt = parser.parse_args()
     if not math.isfinite(opt.timeout) or opt.timeout <= 0 or not 0 <= opt.seed <= 2000000000:
@@ -138,9 +156,9 @@ def main():
     memory = limit_memory(1800)
     records = []
     rng = random.Random(opt.seed)
-    binary = {path.name: sha(path) for path in [executable(e) for e in opt.engines]+[WORK/("drat-trim"+EXE)]}
+    binary = {path.name: sha(path) for path in [executable(e) for e in opt.engines]+[checker(opt.lrat)]}
     sources = {p.name: sha(p) for p in sorted(HERE.iterdir()) if p.suffix in (".hpp",".cpp",".py",".json")}
-    report = dict(suite=opt.suite, only=opt.only, timeout=opt.timeout, seed=opt.seed, engines=opt.engines,
+    report = dict(suite=opt.suite, proof_format="LRAT" if opt.lrat else "DRAT", only=opt.only, timeout=opt.timeout, seed=opt.seed, engines=opt.engines,
                   host=platform.platform(), cpu=platform.processor(), python=platform.python_version(),
                   processors=os.cpu_count(), memory=memory, start=datetime.now(timezone.utc).isoformat(),
                   cadical=CADICAL, checker=CHECKER, sha256=binary, sources=sources,
@@ -156,9 +174,9 @@ def main():
             src = Path(tmp)/"input.cnf"
             src.write_bytes(data)
             for engine in order:
-                proof = Path(tmp)/(engine+".drat")
+                proof = Path(tmp)/(engine + (".lrat" if opt.lrat else ".drat"))
                 try:
-                    runs[engine] = run(engine,src,data,proof,opt.timeout,opt.seed)
+                    runs[engine] = run(engine,src,data,proof,opt.timeout,opt.seed,lrat=opt.lrat)
                 except Exception as exc:
                     raise RuntimeError(f"failed check for {family}/{name} ({engine})") from exc
                 proof.unlink(missing_ok=True)

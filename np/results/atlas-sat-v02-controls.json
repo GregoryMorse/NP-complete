@@ -1,0 +1,5126 @@
+{
+  "memory": {
+    "kind": "Windows Job Object commit limit",
+    "hard_bytes": 1800000000
+  },
+  "proof_format": "LRAT",
+  "order_seed": 9,
+  "sha256": {
+    "atlas-sat.exe": "dd5c4d0388461aaab8d38c5db0220e1e8812d7c854de5f872a9e70419fb0fa76",
+    "cadical.exe": "9572379a4f4e8bdbfd1d8874a8fddae76cf8ed673320531c7cb88406100ec495",
+    "lrat-check.exe": "0a342f6b5c37b628c5b78fb3216ac1ab722b0334d85d306c4fdca9723515d205",
+    "benchmark_atlas_v02.py": "014ee82b515fe9899a6f6610437679b3a174c263bed82fcf4b5519333a04d8b9",
+    "structure_cases.py": "17a50839036a961e51cc9337cb2265321ac3be16c7b29a54fc840ef9ac83f030",
+    "solver_cases.py": "2a938bbe980c8f4116901d0f0132dfd7ea1d90d6abf8602490663c29e1bea3a8",
+    "benchmark_atlas_generalization.py": "153f12d79956c81965a1405de467f269c1c26fdf9b521cf494dd492721e87d61"
+  },
+  "records": [
+    {
+      "family": "hall/full",
+      "name": "3",
+      "seed": 42,
+      "n": 12,
+      "m": 22,
+      "timeout": 15,
+      "sha256": "999822c98e2dad9caf810c5666166612b442689c50abdc8ffdea8c7c0607ed77",
+      "runs": {
+        "atlas": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.021157,
+          "par2": 0.021157,
+          "stats": {
+            "path": "hall",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 4,
+            "columns": 3,
+            "hall": 4,
+            "proof_steps": 39,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 1066,
+          "check_seconds": 0.023696,
+          "proof_sha256": "7411af03721a666b8d86b8d0b7d148f311f03f4f525b862757a3ee9337b99e80"
+        }
+      }
+    },
+    {
+      "family": "hall/full",
+      "name": "8",
+      "seed": 42,
+      "n": 72,
+      "m": 297,
+      "timeout": 15,
+      "sha256": "789421001a447d6d1e2ef377281b54e743d9721d5041f532b5b0a61dd0fd4bbb",
+      "runs": {
+        "atlas": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.039085,
+          "par2": 0.039085,
+          "stats": {
+            "path": "hall",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 9,
+            "columns": 8,
+            "hall": 9,
+            "proof_steps": 1024,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 56082,
+          "check_seconds": 0.034541,
+          "proof_sha256": "d1d756be7e0e41408fb2bab922eca8dc1d27e9f5184967d8f887ad56990112f4"
+        }
+      }
+    },
+    {
+      "family": "hall/sparse",
+      "name": "8",
+      "seed": 42,
+      "n": 63,
+      "m": 226,
+      "timeout": 15,
+      "sha256": "d88ba37ad8bbc639ff0a62a4d3c7c924822d6627593dbc57030c33381f930135",
+      "runs": {
+        "atlas": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.036691,
+          "par2": 0.036691,
+          "stats": {
+            "path": "hall",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 9,
+            "columns": 8,
+            "hall": 9,
+            "proof_steps": 1025,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 53435,
+          "check_seconds": 0.028391,
+          "proof_sha256": "cbb198d932323ce029e34e34ad46679e5b925bfe84fe91396ac8176f2b3666bc"
+        }
+      }
+    },
+    {
+      "family": "hall/full",
+      "name": "10",
+      "seed": 42,
+      "n": 110,
+      "m": 561,
+      "timeout": 15,
+      "sha256": "cc8c1d0e8c3e5efa427e30b65f866440a99a79ebf5daf1f10eaf0e082d0c3680",
+      "runs": {
+        "atlas": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.018709,
+          "par2": 0.018709,
+          "stats": {
+            "path": "hall",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 11,
+            "columns": 10,
+            "hall": 11,
+            "proof_steps": 2092,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 137360,
+          "check_seconds": 0.034683,
+          "proof_sha256": "854862cb5aedadec9eec07fcf7742755d966de52910c61c9ac3f2a99fc6d3a3a"
+        }
+      }
+    },
+    {
+      "family": "hall/sparse",
+      "name": "10",
+      "seed": 42,
+      "n": 99,
+      "m": 452,
+      "timeout": 15,
+      "sha256": "86e3866cb67694c814557a6a860fdd8dce139d5b7ebdaa2e6098652153db8353",
+      "runs": {
+        "atlas": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.032416,
+          "par2": 0.032416,
+          "stats": {
+            "path": "hall",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 11,
+            "columns": 10,
+            "hall": 11,
+            "proof_steps": 2093,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 135118,
+          "check_seconds": 0.038149,
+          "proof_sha256": "0ca409e62e0f3f35387ef42586843ec614f2f464932fba2dd05aec783b005957"
+        }
+      }
+    },
+    {
+      "family": "hall/full",
+      "name": "13",
+      "seed": 42,
+      "n": 182,
+      "m": 1197,
+      "timeout": 15,
+      "sha256": "263353af45b8472bcc03b4e6de36d15e38765ba88fc4299d27d75ecab92ada7f",
+      "runs": {
+        "atlas": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.046055,
+          "par2": 0.046055,
+          "stats": {
+            "path": "hall",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 14,
+            "columns": 13,
+            "hall": 14,
+            "proof_steps": 4794,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 373817,
+          "check_seconds": 0.070611,
+          "proof_sha256": "1fdc40b3ef4991b0ada3da7a72f8146b2680bd1c17189d4f503bb7b3f1023158"
+        }
+      }
+    },
+    {
+      "family": "hall/sparse",
+      "name": "13",
+      "seed": 42,
+      "n": 168,
+      "m": 1016,
+      "timeout": 15,
+      "sha256": "b0bab0cf91d6e9aab9f24b52d2d432b5f629b8ec3d54900d7744e638a348cd4f",
+      "runs": {
+        "atlas": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.045301,
+          "par2": 0.045301,
+          "stats": {
+            "path": "hall",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 14,
+            "columns": 13,
+            "hall": 14,
+            "proof_steps": 4795,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 372786,
+          "check_seconds": 0.149833,
+          "proof_sha256": "9cdb1b6dbad499687317d2d3b4d1b459aa62eb1603b31abcd4d3b78f0304fccb"
+        }
+      }
+    },
+    {
+      "family": "hall/full",
+      "name": "20",
+      "seed": 42,
+      "n": 420,
+      "m": 4221,
+      "timeout": 15,
+      "sha256": "4e93293571058d710e30e2aacbdb4968cc77f50882cf6cad76bcdd9f06757984",
+      "runs": {
+        "atlas": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.081654,
+          "par2": 0.081654,
+          "stats": {
+            "path": "hall",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 21,
+            "columns": 20,
+            "hall": 21,
+            "proof_steps": 18307,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 2113213,
+          "check_seconds": 0.196764,
+          "proof_sha256": "f98a77118e89411caba031ab1f2ee55d3d709909dc5b927e294f9a4f6f62368c"
+        }
+      }
+    },
+    {
+      "family": "hall/sparse",
+      "name": "20",
+      "seed": 42,
+      "n": 399,
+      "m": 3802,
+      "timeout": 15,
+      "sha256": "51ffcc8fffd172ad0950d2fa7c72f849815a12fff4a18abd015e1fcab3def928",
+      "runs": {
+        "atlas": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.093469,
+          "par2": 0.093469,
+          "stats": {
+            "path": "hall",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 21,
+            "columns": 20,
+            "hall": 21,
+            "proof_steps": 18308,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 2120610,
+          "check_seconds": 0.190033,
+          "proof_sha256": "1299815f0482df74cae2d52ed45bee9d6c8c1a7d2ab25fe874276a6d6c186424"
+        }
+      }
+    },
+    {
+      "family": "hall/full",
+      "name": "30",
+      "seed": 42,
+      "n": 930,
+      "m": 13981,
+      "timeout": 15,
+      "sha256": "61009249716842be8f6513a79408a61accae9bda36b8d012ae9c3d5998d2d4fc",
+      "runs": {
+        "atlas": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.370042,
+          "par2": 0.370042,
+          "stats": {
+            "path": "hall",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 31,
+            "columns": 30,
+            "hall": 31,
+            "proof_steps": 63647,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 10537157,
+          "check_seconds": 0.723949,
+          "proof_sha256": "00f4169f1f60f1bc430c2778cf38927418798da35502975892bf4614f7428900"
+        }
+      }
+    },
+    {
+      "family": "hall/full",
+      "name": "50",
+      "seed": 42,
+      "n": 2550,
+      "m": 63801,
+      "timeout": 15,
+      "sha256": "508490b917fc49816c2d9e9520ddce9f75003e41808dc4022e2e61e4de337d82",
+      "runs": {
+        "atlas": {
+          "status": "UNSATISFIABLE",
+          "seconds": 3.75213,
+          "par2": 3.75213,
+          "stats": {
+            "path": "hall",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 51,
+            "columns": 50,
+            "hall": 51,
+            "proof_steps": 301702,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 85727678,
+          "check_seconds": 4.902158,
+          "proof_sha256": "c943aae3a58ee29c87fc73e04632c188f64ad7df1943e689f8df6dcb34b85eff"
+        }
+      }
+    },
+    {
+      "family": "parity/odd",
+      "name": "10",
+      "seed": 29,
+      "n": 15,
+      "m": 40,
+      "timeout": 5,
+      "sha256": "431e12bb921e5ba473d446e79aada5cb804ed33c9e93a95896d4187dbd29bf70",
+      "runs": {
+        "atlas": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.02634,
+          "par2": 0.02634,
+          "stats": {
+            "path": "graph",
+            "equations": 10,
+            "flips": 4,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 84,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 2751,
+          "check_seconds": 0.038396,
+          "proof_sha256": "6fd9871bc6f128529170f9c2a4687ddcdd9f1fab5d9287c790af0cb45426702b"
+        }
+      }
+    },
+    {
+      "family": "parity/odd",
+      "name": "100",
+      "seed": 29,
+      "n": 150,
+      "m": 400,
+      "timeout": 5,
+      "sha256": "29033f5d071871909fc5ada8e99602bcc261f59864c6788cadb4580a5428cecf",
+      "runs": {
+        "atlas": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.030521,
+          "par2": 0.030521,
+          "stats": {
+            "path": "graph",
+            "equations": 100,
+            "flips": 166,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 2388,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 106920,
+          "check_seconds": 0.039192,
+          "proof_sha256": "df3f051735ca5670444698e241aaa02b9a35ce8fcb226aee486b52466700fd95"
+        }
+      }
+    },
+    {
+      "family": "parity/odd",
+      "name": "500",
+      "seed": 29,
+      "n": 750,
+      "m": 2000,
+      "timeout": 5,
+      "sha256": "ce28b42bc616f476c4af823e8d0bb71238b4eb507441f1a3ec5ffdc9604b6850",
+      "runs": {
+        "atlas": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.050492,
+          "par2": 0.050492,
+          "stats": {
+            "path": "graph",
+            "equations": 500,
+            "flips": 1483,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 19792,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 1030449,
+          "check_seconds": 0.11059,
+          "proof_sha256": "8b00ea222ea2a28c3f77f18dfe0857e7c54b17fd5cd65ae214c0e4ef3bfff76f"
+        }
+      }
+    },
+    {
+      "family": "parity/odd",
+      "name": "2000",
+      "seed": 29,
+      "n": 3000,
+      "m": 8000,
+      "timeout": 5,
+      "sha256": "843fd3a01e0d6de7f5c14e6b32673a92fafd45cb33ed8a18f4822a4e4bff483d",
+      "runs": {
+        "atlas": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.082752,
+          "par2": 0.082752,
+          "stats": {
+            "path": "graph",
+            "equations": 2000,
+            "flips": 8093,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 105112,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 5899495,
+          "check_seconds": 0.542366,
+          "proof_sha256": "48d34087eae7a8b305aa8c41a8ad9768808e4b763887421bb97414d41c113326"
+        }
+      }
+    },
+    {
+      "family": "parity/odd",
+      "name": "10000",
+      "seed": 29,
+      "n": 15000,
+      "m": 40000,
+      "timeout": 5,
+      "sha256": "565d875f67dc7f4047d3d1feb2fdcacfff56ac725227505e5838dbe7e32b4238",
+      "runs": {
+        "atlas": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.267743,
+          "par2": 0.267743,
+          "stats": {
+            "path": "graph",
+            "equations": 10000,
+            "flips": 52522,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 670260,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 42349392,
+          "check_seconds": 3.248694,
+          "proof_sha256": "58d1e4d4c797593024c52f281f91c4fe7c3d2cc304e9e2f6cf77b5572a402ee5"
+        }
+      }
+    },
+    {
+      "family": "parity/even",
+      "name": "10",
+      "seed": 29,
+      "n": 15,
+      "m": 40,
+      "timeout": 5,
+      "sha256": "6cb28c24b3739b189ee24bf910524ae46eb4a20f411a4fe891cfd25ee4aa52de",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.033891,
+          "par2": 0.033891,
+          "stats": {
+            "path": "cdcl",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 10,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 8.9e-05
+        }
+      }
+    },
+    {
+      "family": "parity/even",
+      "name": "20",
+      "seed": 29,
+      "n": 30,
+      "m": 80,
+      "timeout": 5,
+      "sha256": "bacaef14297b59f436ddbd546d2b045ef9eb601c8bdcd3fe535c7f333026d4e8",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.018263,
+          "par2": 0.018263,
+          "stats": {
+            "path": "cdcl",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 20,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.000106
+        }
+      }
+    },
+    {
+      "family": "parity/even",
+      "name": "30",
+      "seed": 29,
+      "n": 45,
+      "m": 120,
+      "timeout": 5,
+      "sha256": "4bb651cdabc5d53e19fa0eb3c48756d539064f765ee3a7fc62f12ff35d574692",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.017518,
+          "par2": 0.017518,
+          "stats": {
+            "path": "cdcl",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 30,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.000142
+        }
+      }
+    },
+    {
+      "family": "counter/ripple",
+      "name": "16201",
+      "seed": 16201,
+      "n": 1095,
+      "m": 4041,
+      "timeout": 2,
+      "sha256": "5af66528525263d4c38c196ebcfb57511827b3cbf34da882325ee26c72323f03",
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.016218,
+          "par2": 4
+        },
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.02031,
+          "par2": 0.02031,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 826,
+            "inputs": 24,
+            "forms": 50,
+            "hypotheses": 35,
+            "completions": 3,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.004242
+        }
+      }
+    },
+    {
+      "family": "counter/sinz",
+      "name": "16201",
+      "seed": 16201,
+      "n": 743,
+      "m": 2552,
+      "timeout": 2,
+      "sha256": "722e5207a98e11463eef5f59558a432614c71b10593a5809f5dfe9f15b87a58b",
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.128942,
+          "par2": 4
+        },
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.02246,
+          "par2": 0.02246,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 537,
+            "inputs": 24,
+            "forms": 48,
+            "hypotheses": 43,
+            "completions": 11,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.004319
+        }
+      }
+    },
+    {
+      "family": "counter/totalizer",
+      "name": "16201",
+      "seed": 16201,
+      "n": 716,
+      "m": 2529,
+      "timeout": 2,
+      "sha256": "ffab9ce51fd229f728e28463abc52d42609d759d34e91b4b2de13a8a2b200562",
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.018851,
+          "par2": 4
+        },
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.026799,
+          "par2": 0.026799,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 538,
+            "inputs": 24,
+            "forms": 48,
+            "hypotheses": 17,
+            "completions": 3,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.00418
+        }
+      }
+    },
+    {
+      "family": "residual/phases",
+      "name": "16201",
+      "seed": 16201,
+      "n": 718,
+      "m": 2530,
+      "timeout": 2,
+      "sha256": "c9a63e27e79dec293f3c393fbf732a85aa763b5048f0c3b36307e717ede2b305",
+      "runs": {
+        "phase": {
+          "status": "SATISFIABLE",
+          "seconds": 0.066697,
+          "par2": 0.066697,
+          "stats": {
+            "path": "cdcl",
+            "equations": 0,
+            "flips": 0,
+            "phases": 561,
+            "parity": 538,
+            "inputs": 24,
+            "forms": 48,
+            "hypotheses": 8192,
+            "completions": 5,
+            "groups": 21,
+            "columns": 61,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 178,
+            "decisions": 222
+          },
+          "check_seconds": 0.004313
+        },
+        "atlas": {
+          "status": "TIMEOUT",
+          "seconds": 2.010617,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "components/5x16",
+      "name": "16201",
+      "seed": 16201,
+      "n": 1371,
+      "m": 5004,
+      "timeout": 2,
+      "sha256": "e661a11dc526c6a3a5a67256e7f5852448a351350a00426545dac64da2ecbbd7",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.048728,
+          "par2": 0.048728,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 1136,
+            "inputs": 80,
+            "forms": 160,
+            "hypotheses": 6553,
+            "completions": 17,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.008715
+        }
+      }
+    },
+    {
+      "family": "components/unused",
+      "name": "16201",
+      "seed": 16201,
+      "n": 588,
+      "m": 2022,
+      "timeout": 2,
+      "sha256": "1928566b255d5a73356629dd4eddb1ce5a131f5ae95694e89efa6be20eefd324",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.04663,
+          "par2": 0.04663,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 426,
+            "inputs": 20,
+            "forms": 48,
+            "hypotheses": 2,
+            "completions": 2,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.002789
+        }
+      }
+    },
+    {
+      "family": "components/contradiction",
+      "name": "16201",
+      "seed": 16201,
+      "n": 589,
+      "m": 2024,
+      "timeout": 2,
+      "sha256": "71bf259bc596ec421f3e84b4c3fe2b5fb4cb8b0cde41cc5957c23737397a9832",
+      "runs": {
+        "phase": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.038606,
+          "par2": 0.038606,
+          "stats": {
+            "path": "graph",
+            "equations": 2,
+            "flips": 0,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 1,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 19,
+          "check_seconds": 0.030241,
+          "proof_sha256": "f66fcd4610ecbad468f932db9508ae9f462851d1cc3ff043fc207841a855f3a0"
+        }
+      }
+    },
+    {
+      "family": "counter/ripple",
+      "name": "16202",
+      "seed": 16202,
+      "n": 1088,
+      "m": 4013,
+      "timeout": 2,
+      "sha256": "fcfc13fdc1609f2541d0fdbd2425a7a477e545eb3e7e8d358ce84f4305223ef7",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.039376,
+          "par2": 0.039376,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 819,
+            "inputs": 24,
+            "forms": 50,
+            "hypotheses": 3,
+            "completions": 3,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.004264
+        },
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.02876,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "counter/sinz",
+      "name": "16202",
+      "seed": 16202,
+      "n": 736,
+      "m": 2524,
+      "timeout": 2,
+      "sha256": "815927300354dd926f9fc1940efd07419635dafc26ad84a13e23b29c02bb6666",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.048527,
+          "par2": 0.048527,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 530,
+            "inputs": 24,
+            "forms": 48,
+            "hypotheses": 32,
+            "completions": 6,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.00248
+        },
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.017499,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "counter/totalizer",
+      "name": "16202",
+      "seed": 16202,
+      "n": 709,
+      "m": 2501,
+      "timeout": 2,
+      "sha256": "67b40f6ffeadcff519b0547ecefa8fe47718d525fee5c02523fd008487890a70",
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.022295,
+          "par2": 4
+        },
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.02127,
+          "par2": 0.02127,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 531,
+            "inputs": 24,
+            "forms": 48,
+            "hypotheses": 16,
+            "completions": 4,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.004169
+        }
+      }
+    },
+    {
+      "family": "residual/phases",
+      "name": "16202",
+      "seed": 16202,
+      "n": 711,
+      "m": 2502,
+      "timeout": 2,
+      "sha256": "a54c3bc57b990ad71e98ba81140eff3980a21d99397bd298e40084319d023b3e",
+      "runs": {
+        "atlas": {
+          "status": "TIMEOUT",
+          "seconds": 2.017893,
+          "par2": 4
+        },
+        "phase": {
+          "status": "SATISFIABLE",
+          "seconds": 0.110073,
+          "par2": 0.110073,
+          "stats": {
+            "path": "cdcl",
+            "equations": 0,
+            "flips": 0,
+            "phases": 554,
+            "parity": 531,
+            "inputs": 24,
+            "forms": 48,
+            "hypotheses": 8192,
+            "completions": 6,
+            "groups": 23,
+            "columns": 65,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 1005,
+            "decisions": 1054
+          },
+          "check_seconds": 0.003896
+        }
+      }
+    },
+    {
+      "family": "components/5x16",
+      "name": "16202",
+      "seed": 16202,
+      "n": 1362,
+      "m": 4968,
+      "timeout": 2,
+      "sha256": "66666454ff33cfa63f96e3ca1de0a2d78c8a05b37d5b7d34af5bbc81c5ff6851",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.058129,
+          "par2": 0.058129,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 1127,
+            "inputs": 80,
+            "forms": 160,
+            "hypotheses": 6557,
+            "completions": 22,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.005777
+        }
+      }
+    },
+    {
+      "family": "components/unused",
+      "name": "16202",
+      "seed": 16202,
+      "n": 597,
+      "m": 2058,
+      "timeout": 2,
+      "sha256": "542db96d60e25ddb5111a3b85d5364d2ff6ca7a7c06105c171a47f8d9b9f4205",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.043634,
+          "par2": 0.043634,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 435,
+            "inputs": 20,
+            "forms": 48,
+            "hypotheses": 1,
+            "completions": 1,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.004412
+        }
+      }
+    },
+    {
+      "family": "components/contradiction",
+      "name": "16202",
+      "seed": 16202,
+      "n": 598,
+      "m": 2060,
+      "timeout": 2,
+      "sha256": "f65ee0368ee177656df0260c586665977cfa50c38cbbc354b68ce3bc2366b4a8",
+      "runs": {
+        "phase": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.0403,
+          "par2": 0.0403,
+          "stats": {
+            "path": "graph",
+            "equations": 2,
+            "flips": 0,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 1,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 19,
+          "check_seconds": 0.022138,
+          "proof_sha256": "f7dc7afde0333fd1929713e6cf30218e7642ce107468d9516343090faaff317e"
+        }
+      }
+    },
+    {
+      "family": "counter/ripple",
+      "name": "16203",
+      "seed": 16203,
+      "n": 1079,
+      "m": 3977,
+      "timeout": 2,
+      "sha256": "9ec818d2e82a7f8adad52fe64b19b90ddae388545b28d1728674195b8c3d8f65",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.033857,
+          "par2": 0.033857,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 810,
+            "inputs": 24,
+            "forms": 50,
+            "hypotheses": 23,
+            "completions": 9,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.00428
+        },
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.02142,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "counter/sinz",
+      "name": "16203",
+      "seed": 16203,
+      "n": 727,
+      "m": 2488,
+      "timeout": 2,
+      "sha256": "798e0268ba99c70be9fe63893560070cc7e05caf8e90c360e3e27a9e2fa5ffbe",
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.018418,
+          "par2": 4
+        },
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.021804,
+          "par2": 0.021804,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 521,
+            "inputs": 24,
+            "forms": 48,
+            "hypotheses": 1,
+            "completions": 1,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.00265
+        }
+      }
+    },
+    {
+      "family": "counter/totalizer",
+      "name": "16203",
+      "seed": 16203,
+      "n": 700,
+      "m": 2465,
+      "timeout": 2,
+      "sha256": "f2d4885e670ac71109ad7d05d0ee1da60ee2c82deed821efc2d27f7d4036f740",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.046297,
+          "par2": 0.046297,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 522,
+            "inputs": 24,
+            "forms": 48,
+            "hypotheses": 37,
+            "completions": 7,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.002934
+        },
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.02134,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "residual/phases",
+      "name": "16203",
+      "seed": 16203,
+      "n": 702,
+      "m": 2466,
+      "timeout": 2,
+      "sha256": "c7abcd2015994682ccebc953e3e5275790ad8b3948cd32a2d5957a0aed5ab30b",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.370593,
+          "par2": 0.370593,
+          "stats": {
+            "path": "cdcl",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 522,
+            "inputs": 24,
+            "forms": 48,
+            "hypotheses": 8192,
+            "completions": 9,
+            "groups": 23,
+            "columns": 66,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 6956,
+            "decisions": 13250
+          },
+          "check_seconds": 0.002498
+        },
+        "phase": {
+          "status": "SATISFIABLE",
+          "seconds": 0.095387,
+          "par2": 0.095387,
+          "stats": {
+            "path": "cdcl",
+            "equations": 0,
+            "flips": 0,
+            "phases": 545,
+            "parity": 522,
+            "inputs": 24,
+            "forms": 48,
+            "hypotheses": 8192,
+            "completions": 9,
+            "groups": 23,
+            "columns": 66,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 1174,
+            "decisions": 1216
+          },
+          "check_seconds": 0.002616
+        }
+      }
+    },
+    {
+      "family": "components/5x16",
+      "name": "16203",
+      "seed": 16203,
+      "n": 1362,
+      "m": 4968,
+      "timeout": 2,
+      "sha256": "ab8749d72ebc0173af1e26f2376e94bd13aa26584d54faeb90393f8fb9f70938",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.044461,
+          "par2": 0.044461,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 1127,
+            "inputs": 80,
+            "forms": 160,
+            "hypotheses": 6553,
+            "completions": 15,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.004926
+        }
+      }
+    },
+    {
+      "family": "components/unused",
+      "name": "16203",
+      "seed": 16203,
+      "n": 593,
+      "m": 2042,
+      "timeout": 2,
+      "sha256": "a39a8b50296b298b022ea75412c8fc547f4a85b992fe4b7e7f6ff237cbc49d77",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.032135,
+          "par2": 0.032135,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 431,
+            "inputs": 20,
+            "forms": 48,
+            "hypotheses": 4,
+            "completions": 3,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.002084
+        }
+      }
+    },
+    {
+      "family": "components/contradiction",
+      "name": "16203",
+      "seed": 16203,
+      "n": 594,
+      "m": 2044,
+      "timeout": 2,
+      "sha256": "4bf451e7334f12783a93cb8f5ba0f6aa03fd9f244ba7b1b458203da73106ed30",
+      "runs": {
+        "phase": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.034422,
+          "par2": 0.034422,
+          "stats": {
+            "path": "graph",
+            "equations": 2,
+            "flips": 0,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 1,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 19,
+          "check_seconds": 0.026942,
+          "proof_sha256": "5c85bd61e458763dc7feacf043efa410c9bb61935a2d7a31ee259819c5ccc6dc"
+        }
+      }
+    },
+    {
+      "family": "counter/ripple",
+      "name": "16204",
+      "seed": 16204,
+      "n": 1103,
+      "m": 4073,
+      "timeout": 2,
+      "sha256": "c25e3d3c571728deed22e91b8877513085bd9b23240f938a3d8ce079e9dce35c",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.032611,
+          "par2": 0.032611,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 834,
+            "inputs": 24,
+            "forms": 50,
+            "hypotheses": 3,
+            "completions": 3,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.00418
+        },
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.011596,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "counter/sinz",
+      "name": "16204",
+      "seed": 16204,
+      "n": 751,
+      "m": 2584,
+      "timeout": 2,
+      "sha256": "a8baf271e5b2a54926db1912469cbfdf71e60ceb7c5314e0d5a1b18d813904a3",
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.014183,
+          "par2": 4
+        },
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.028269,
+          "par2": 0.028269,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 545,
+            "inputs": 24,
+            "forms": 48,
+            "hypotheses": 13,
+            "completions": 5,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.005589
+        }
+      }
+    },
+    {
+      "family": "counter/totalizer",
+      "name": "16204",
+      "seed": 16204,
+      "n": 724,
+      "m": 2561,
+      "timeout": 2,
+      "sha256": "cf1f4925c8abc09b21d675b5416a8cfd43374a9b2badb774e11fef34ac28d0fd",
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.013084,
+          "par2": 4
+        },
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.026516,
+          "par2": 0.026516,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 546,
+            "inputs": 24,
+            "forms": 48,
+            "hypotheses": 44,
+            "completions": 5,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.002573
+        }
+      }
+    },
+    {
+      "family": "residual/phases",
+      "name": "16204",
+      "seed": 16204,
+      "n": 726,
+      "m": 2562,
+      "timeout": 2,
+      "sha256": "1ddf403d6a0799ad08030609021b18566dd64684ad1df7651d4fbf2989bddf8c",
+      "runs": {
+        "phase": {
+          "status": "SATISFIABLE",
+          "seconds": 0.126119,
+          "par2": 0.126119,
+          "stats": {
+            "path": "cdcl",
+            "equations": 0,
+            "flips": 0,
+            "phases": 569,
+            "parity": 546,
+            "inputs": 24,
+            "forms": 48,
+            "hypotheses": 8192,
+            "completions": 7,
+            "groups": 24,
+            "columns": 69,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 1008,
+            "decisions": 834
+          },
+          "check_seconds": 0.002544
+        },
+        "atlas": {
+          "status": "TIMEOUT",
+          "seconds": 2.001886,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "components/5x16",
+      "name": "16204",
+      "seed": 16204,
+      "n": 1347,
+      "m": 4908,
+      "timeout": 2,
+      "sha256": "67eecc938aca5a34c851fff31e472a0d104575316b7bb273c685cc31b78f3973",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.062251,
+          "par2": 0.062251,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 1112,
+            "inputs": 80,
+            "forms": 160,
+            "hypotheses": 6556,
+            "completions": 21,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.011039
+        }
+      }
+    },
+    {
+      "family": "components/unused",
+      "name": "16204",
+      "seed": 16204,
+      "n": 607,
+      "m": 2098,
+      "timeout": 2,
+      "sha256": "7c9d9cb18953cd49c9caf0c30d6764e1b44f61e6b1fa6532c97e3b3e7743fd55",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.04382,
+          "par2": 0.04382,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 445,
+            "inputs": 20,
+            "forms": 48,
+            "hypotheses": 4,
+            "completions": 2,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.003514
+        }
+      }
+    },
+    {
+      "family": "components/contradiction",
+      "name": "16204",
+      "seed": 16204,
+      "n": 608,
+      "m": 2100,
+      "timeout": 2,
+      "sha256": "a8e6663e871b55a863ebe44e128a8af1d27ebebfb4c76ce3876a75c1e19e386f",
+      "runs": {
+        "phase": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.043994,
+          "par2": 0.043994,
+          "stats": {
+            "path": "graph",
+            "equations": 2,
+            "flips": 0,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 1,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 19,
+          "check_seconds": 0.031675,
+          "proof_sha256": "90fde37019e065518df55f2960317ddfb53872b30d208030eb7b702667747f1a"
+        }
+      }
+    },
+    {
+      "family": "counter/ripple",
+      "name": "16205",
+      "seed": 16205,
+      "n": 1106,
+      "m": 4085,
+      "timeout": 2,
+      "sha256": "ff9cc59c5210a54e2e88ef126a5e61e574b96bd374affe3497552983f0ebc0ce",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.045095,
+          "par2": 0.045095,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 837,
+            "inputs": 24,
+            "forms": 50,
+            "hypotheses": 81,
+            "completions": 8,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.009553
+        },
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.018379,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "counter/sinz",
+      "name": "16205",
+      "seed": 16205,
+      "n": 754,
+      "m": 2596,
+      "timeout": 2,
+      "sha256": "d2ce56dbb5afcf8e6e47cc9ef8539f354f593fdef3b965917b8a6d47e7c7714c",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.04801,
+          "par2": 0.04801,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 548,
+            "inputs": 24,
+            "forms": 48,
+            "hypotheses": 3,
+            "completions": 2,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.005631
+        },
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.016827,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "counter/totalizer",
+      "name": "16205",
+      "seed": 16205,
+      "n": 727,
+      "m": 2573,
+      "timeout": 2,
+      "sha256": "31180507ec4a8d69e72426c0bcacb07ada0382e6ff09b00582d44b40756ff6ef",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.043699,
+          "par2": 0.043699,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 549,
+            "inputs": 24,
+            "forms": 48,
+            "hypotheses": 8,
+            "completions": 2,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.003344
+        },
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.009876,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "residual/phases",
+      "name": "16205",
+      "seed": 16205,
+      "n": 729,
+      "m": 2574,
+      "timeout": 2,
+      "sha256": "5475b2a3b24dda6d9ab74c513a285aa29b7bbd46e26c0fa53d50428dfbcab710",
+      "runs": {
+        "phase": {
+          "status": "SATISFIABLE",
+          "seconds": 0.064732,
+          "par2": 0.064732,
+          "stats": {
+            "path": "cdcl",
+            "equations": 0,
+            "flips": 0,
+            "phases": 572,
+            "parity": 549,
+            "inputs": 24,
+            "forms": 48,
+            "hypotheses": 8192,
+            "completions": 4,
+            "groups": 23,
+            "columns": 67,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 161,
+            "decisions": 217
+          },
+          "check_seconds": 0.003591
+        },
+        "atlas": {
+          "status": "TIMEOUT",
+          "seconds": 2.021124,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "components/5x16",
+      "name": "16205",
+      "seed": 16205,
+      "n": 1334,
+      "m": 4856,
+      "timeout": 2,
+      "sha256": "eb10fb0109da340902ddaf6998bfdf4599fc0cd4602be0d224081bd2afe1b59c",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.043372,
+          "par2": 0.043372,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 1099,
+            "inputs": 80,
+            "forms": 160,
+            "hypotheses": 6553,
+            "completions": 19,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.004841
+        }
+      }
+    },
+    {
+      "family": "components/unused",
+      "name": "16205",
+      "seed": 16205,
+      "n": 586,
+      "m": 2014,
+      "timeout": 2,
+      "sha256": "6c32d2470ca839e1ab4b2a7b8e6b2f130bbac631432e1c6d3c7a35c4bf660077",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.046907,
+          "par2": 0.046907,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 424,
+            "inputs": 20,
+            "forms": 48,
+            "hypotheses": 11,
+            "completions": 4,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.002045
+        }
+      }
+    },
+    {
+      "family": "components/contradiction",
+      "name": "16205",
+      "seed": 16205,
+      "n": 587,
+      "m": 2016,
+      "timeout": 2,
+      "sha256": "f59b7fcca8a2bfa8b427ffeada5c77fbbae064e2e9f3be87094d602526cf37ef",
+      "runs": {
+        "phase": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.037339,
+          "par2": 0.037339,
+          "stats": {
+            "path": "graph",
+            "equations": 2,
+            "flips": 0,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 1,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 19,
+          "check_seconds": 0.029974,
+          "proof_sha256": "27e3109590fc90b073e3c85ebdef570d40e9b3441f1920ca82c2a5e48369484c"
+        }
+      }
+    },
+    {
+      "family": "counter/ripple",
+      "name": "16206",
+      "seed": 16206,
+      "n": 1081,
+      "m": 3985,
+      "timeout": 2,
+      "sha256": "66b2643ad59f168bba94d8abf97823b70393eb9afa19368e23c15d9cc7d3e7e0",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.038021,
+          "par2": 0.038021,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 812,
+            "inputs": 24,
+            "forms": 50,
+            "hypotheses": 29,
+            "completions": 6,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.006414
+        },
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.015211,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "counter/sinz",
+      "name": "16206",
+      "seed": 16206,
+      "n": 729,
+      "m": 2496,
+      "timeout": 2,
+      "sha256": "5af2a679f7373a2b77266064d825cb0a807e658a5ce53ef72f34dcac92bf515f",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.045445,
+          "par2": 0.045445,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 523,
+            "inputs": 24,
+            "forms": 48,
+            "hypotheses": 50,
+            "completions": 6,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.00474
+        },
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.020209,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "counter/totalizer",
+      "name": "16206",
+      "seed": 16206,
+      "n": 702,
+      "m": 2473,
+      "timeout": 2,
+      "sha256": "4f48c5942ca28232f02479cc0b59a787cb6ed73fbf5aeafbb4172ee999ad8a67",
+      "runs": {
+        "cadical": {
+          "status": "TIMEOUT",
+          "seconds": 2.010303,
+          "par2": 4
+        },
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.025996,
+          "par2": 0.025996,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 524,
+            "inputs": 24,
+            "forms": 48,
+            "hypotheses": 5,
+            "completions": 3,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.005829
+        }
+      }
+    },
+    {
+      "family": "residual/phases",
+      "name": "16206",
+      "seed": 16206,
+      "n": 704,
+      "m": 2474,
+      "timeout": 2,
+      "sha256": "7c30c4fb597c6440176989b650f70235bc057f9592bd2e878ef77668bf824bf6",
+      "runs": {
+        "phase": {
+          "status": "SATISFIABLE",
+          "seconds": 0.076872,
+          "par2": 0.076872,
+          "stats": {
+            "path": "cdcl",
+            "equations": 0,
+            "flips": 0,
+            "phases": 547,
+            "parity": 524,
+            "inputs": 24,
+            "forms": 48,
+            "hypotheses": 8192,
+            "completions": 5,
+            "groups": 20,
+            "columns": 56,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 510,
+            "decisions": 560
+          },
+          "check_seconds": 0.002457
+        },
+        "atlas": {
+          "status": "TIMEOUT",
+          "seconds": 2.015554,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "components/5x16",
+      "name": "16206",
+      "seed": 16206,
+      "n": 1323,
+      "m": 4812,
+      "timeout": 2,
+      "sha256": "c604fdd5c9751297ffaada021771080b2b6b74445c3e2d1bf67e54490b2ffabc",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.054623,
+          "par2": 0.054623,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 1088,
+            "inputs": 80,
+            "forms": 160,
+            "hypotheses": 6553,
+            "completions": 15,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.00477
+        }
+      }
+    },
+    {
+      "family": "components/unused",
+      "name": "16206",
+      "seed": 16206,
+      "n": 590,
+      "m": 2030,
+      "timeout": 2,
+      "sha256": "1d2267ad67a760a76dab75c4457ebcb2a867dbe981e9e1ab4ab899aec93f8fbf",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.035028,
+          "par2": 0.035028,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 428,
+            "inputs": 20,
+            "forms": 48,
+            "hypotheses": 2,
+            "completions": 2,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.003251
+        }
+      }
+    },
+    {
+      "family": "components/contradiction",
+      "name": "16206",
+      "seed": 16206,
+      "n": 591,
+      "m": 2032,
+      "timeout": 2,
+      "sha256": "e61df0bd1d51b25c1ee319fc6fc8b07c802bc6ca48e2bc095f3c8efd78f9c61c",
+      "runs": {
+        "phase": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.030104,
+          "par2": 0.030104,
+          "stats": {
+            "path": "graph",
+            "equations": 2,
+            "flips": 0,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 1,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 19,
+          "check_seconds": 0.024317,
+          "proof_sha256": "29575b643bfb10f3f4be6df7845fc9083d2788105ba250e8a21d0aac46ad5464"
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/pigeon-hole",
+      "name": "hole10.cnf",
+      "seed": 0,
+      "n": 110,
+      "m": 561,
+      "timeout": 2,
+      "sha256": "f767ef34c08d06beea0c09203c3336745df3ab27e9d1bedae8ee9230799fde7e",
+      "runs": {
+        "atlas": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.035434,
+          "par2": 0.035434,
+          "stats": {
+            "path": "hall",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 11,
+            "columns": 10,
+            "hall": 11,
+            "proof_steps": 2092,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 137441,
+          "check_seconds": 0.037348,
+          "proof_sha256": "c32df4d73ea387d08a1acfd8402b197bfd1b29080959bbb34cfaa59107ff94dd"
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/pigeon-hole",
+      "name": "hole6.cnf",
+      "seed": 0,
+      "n": 42,
+      "m": 133,
+      "timeout": 2,
+      "sha256": "2bc4f52f9c6d539f06eccd940227e0524ccb5389555bd4fdd4875e3a78ed0b69",
+      "runs": {
+        "atlas": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.025114,
+          "par2": 0.025114,
+          "stats": {
+            "path": "hall",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 7,
+            "columns": 6,
+            "hall": 7,
+            "proof_steps": 401,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 18132,
+          "check_seconds": 0.031891,
+          "proof_sha256": "e94bdb5f881f5cae9424cfa944b35af370eb0e9551b1d446cb84eb1acb2423ae"
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/pigeon-hole",
+      "name": "hole7.cnf",
+      "seed": 0,
+      "n": 56,
+      "m": 204,
+      "timeout": 2,
+      "sha256": "45b6f11e737d6d311acb36f0177e7c7df4e7b31c61bf8098debcfd6c3eba2c3a",
+      "runs": {
+        "atlas": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.02622,
+          "par2": 0.02622,
+          "stats": {
+            "path": "hall",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 8,
+            "columns": 7,
+            "hall": 8,
+            "proof_steps": 666,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 32342,
+          "check_seconds": 0.032415,
+          "proof_sha256": "cc35298d0970976c117d6f11289a32ea65241ba802df79ac1e19dfa908efc204"
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/pigeon-hole",
+      "name": "hole8.cnf",
+      "seed": 0,
+      "n": 72,
+      "m": 297,
+      "timeout": 2,
+      "sha256": "6a4bd846bd5fbbefd3b6c1ba95273ee84567dd2aa2140fc6a1ef1e34e012bb1e",
+      "runs": {
+        "atlas": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.023908,
+          "par2": 0.023908,
+          "stats": {
+            "path": "hall",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 9,
+            "columns": 8,
+            "hall": 9,
+            "proof_steps": 1024,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 56069,
+          "check_seconds": 0.027228,
+          "proof_sha256": "145db620d70f3dac6da33c26fe39c959ba2772a0489f29aab6c75c187c292c8b"
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/pigeon-hole",
+      "name": "hole9.cnf",
+      "seed": 0,
+      "n": 90,
+      "m": 415,
+      "timeout": 2,
+      "sha256": "6c308081f1c233f276e5b62af5b73635dbcfd0a0a5f19d693d41237b2e293483",
+      "runs": {
+        "atlas": {
+          "status": "UNSATISFIABLE",
+          "seconds": 0.017682,
+          "par2": 0.017682,
+          "stats": {
+            "path": "hall",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 10,
+            "columns": 9,
+            "hall": 10,
+            "proof_steps": 1497,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "proof_bytes": 89104,
+          "check_seconds": 0.032699,
+          "proof_sha256": "5f3551177bd0d3f5c1bf69e59cb65d7c332b626a3c7e3c9e5e35e206f47da427"
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par16-1-c.cnf",
+      "seed": 0,
+      "n": 317,
+      "m": 1264,
+      "timeout": 2,
+      "sha256": "211704c929b00888a304ddb41dd2701cb10a8e7d2f800462dd51988cf8d309ba",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.035432,
+          "par2": 0.035432,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 270,
+            "inputs": 16,
+            "forms": 31,
+            "hypotheses": 2,
+            "completions": 2,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.001208
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par16-1.cnf",
+      "seed": 0,
+      "n": 1015,
+      "m": 3310,
+      "timeout": 2,
+      "sha256": "cc1deb0001622ee2587c4c762db5ba57b0cba41b08f3d2bc74cd18f174c26ce5",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.047389,
+          "par2": 0.047389,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 844,
+            "inputs": 16,
+            "forms": 32,
+            "hypotheses": 17,
+            "completions": 6,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.005951
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par16-2-c.cnf",
+      "seed": 0,
+      "n": 349,
+      "m": 1392,
+      "timeout": 2,
+      "sha256": "5b5dfa1acc2e5d0be8340699d8e16c112e1a260b427e790120f4194f90e1df3b",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.040926,
+          "par2": 0.040926,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 302,
+            "inputs": 16,
+            "forms": 31,
+            "hypotheses": 10,
+            "completions": 5,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.00215
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par16-2.cnf",
+      "seed": 0,
+      "n": 1015,
+      "m": 3374,
+      "timeout": 2,
+      "sha256": "5076811b9f260828c05955b8e6caa3617c48386558a92fe420f593e11af92478",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.04673,
+          "par2": 0.04673,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 844,
+            "inputs": 16,
+            "forms": 32,
+            "hypotheses": 10,
+            "completions": 4,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.004763
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par16-3-c.cnf",
+      "seed": 0,
+      "n": 334,
+      "m": 1332,
+      "timeout": 2,
+      "sha256": "973aa67b4b79968d85ead8a521ab67eab4125b3f729cba1c4fa3bee3f9e96cb5",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.040101,
+          "par2": 0.040101,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 287,
+            "inputs": 16,
+            "forms": 31,
+            "hypotheses": 9,
+            "completions": 4,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.001327
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par16-3.cnf",
+      "seed": 0,
+      "n": 1015,
+      "m": 3344,
+      "timeout": 2,
+      "sha256": "e4cf35020e3e2244777ddec14a0a972593b403d8711a97706f866755d41f6ee1",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.042252,
+          "par2": 0.042252,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 844,
+            "inputs": 16,
+            "forms": 32,
+            "hypotheses": 3,
+            "completions": 3,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.004905
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par16-4-c.cnf",
+      "seed": 0,
+      "n": 324,
+      "m": 1292,
+      "timeout": 2,
+      "sha256": "d5ebcc91ce278c440ccb8201db86fff31cde73fef174bd351b92759ecb3c403b",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.046872,
+          "par2": 0.046872,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 277,
+            "inputs": 16,
+            "forms": 31,
+            "hypotheses": 6,
+            "completions": 4,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.001985
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par16-4.cnf",
+      "seed": 0,
+      "n": 1015,
+      "m": 3324,
+      "timeout": 2,
+      "sha256": "36af04c22931b449c1ef7b988876ef8750a25cda7a7c55d7cd0b8f2e80ebe124",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.034593,
+          "par2": 0.034593,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 844,
+            "inputs": 16,
+            "forms": 32,
+            "hypotheses": 4,
+            "completions": 4,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.004078
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par16-5-c.cnf",
+      "seed": 0,
+      "n": 341,
+      "m": 1360,
+      "timeout": 2,
+      "sha256": "87fa60ad33184077021bacebc2fe4193419d2ba0321d55eb402e6e6c75f20fd5",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.039814,
+          "par2": 0.039814,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 294,
+            "inputs": 16,
+            "forms": 31,
+            "hypotheses": 3,
+            "completions": 3,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.001324
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par16-5.cnf",
+      "seed": 0,
+      "n": 1015,
+      "m": 3358,
+      "timeout": 2,
+      "sha256": "74d9996af3caa35b4adab08974ae5d977310aadc4f525f789368313d8d428099",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.03018,
+          "par2": 0.03018,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 844,
+            "inputs": 16,
+            "forms": 32,
+            "hypotheses": 2,
+            "completions": 2,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.003165
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par32-1-c.cnf",
+      "seed": 0,
+      "n": 1315,
+      "m": 5254,
+      "timeout": 2,
+      "sha256": "0a38ad29dd11854ed60972b6be7275f18e2f365b1870df2e57dcf09d5ad302a1",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.04318,
+          "par2": 0.04318,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 1158,
+            "inputs": 32,
+            "forms": 63,
+            "hypotheses": 93,
+            "completions": 6,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.005654
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par32-1.cnf",
+      "seed": 0,
+      "n": 3176,
+      "m": 10277,
+      "timeout": 2,
+      "sha256": "1077a58764066e30d81e08bea1710db413d23630ae63b408a2c329f23e1d944b",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.064976,
+          "par2": 0.064976,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 2765,
+            "inputs": 32,
+            "forms": 64,
+            "hypotheses": 172,
+            "completions": 9,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.014305
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par32-2-c.cnf",
+      "seed": 0,
+      "n": 1303,
+      "m": 5206,
+      "timeout": 2,
+      "sha256": "f510ed85c178da2af3269815e3fcdc0430453213fd2f312d3942f08e85cf9733",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.04566,
+          "par2": 0.04566,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 1146,
+            "inputs": 32,
+            "forms": 63,
+            "hypotheses": 66,
+            "completions": 8,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.011063
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par32-2.cnf",
+      "seed": 0,
+      "n": 3176,
+      "m": 10253,
+      "timeout": 2,
+      "sha256": "f2c65ae2fd4e19b85f7bb742c47f51cd0b7a3bc4d413c8e9116da927e6986321",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.068469,
+          "par2": 0.068469,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 2765,
+            "inputs": 32,
+            "forms": 64,
+            "hypotheses": 129,
+            "completions": 9,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.016566
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par32-3-c.cnf",
+      "seed": 0,
+      "n": 1325,
+      "m": 5294,
+      "timeout": 2,
+      "sha256": "8be28cb96efe03e0c5f283a2d87e600b65c64a18ec8d585fc21214e2aadbc552",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.054585,
+          "par2": 0.054585,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 1168,
+            "inputs": 32,
+            "forms": 63,
+            "hypotheses": 69,
+            "completions": 6,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.006223
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par32-3.cnf",
+      "seed": 0,
+      "n": 3176,
+      "m": 10297,
+      "timeout": 2,
+      "sha256": "19dcc49c1e7cace3c0aef0a323c62bbeb72c8806db0f74f54177238c84d14783",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.053591,
+          "par2": 0.053591,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 2765,
+            "inputs": 32,
+            "forms": 64,
+            "hypotheses": 150,
+            "completions": 7,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.013204
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par32-4-c.cnf",
+      "seed": 0,
+      "n": 1333,
+      "m": 5326,
+      "timeout": 2,
+      "sha256": "a537f3a80b799eb5ddab6805187fd3b9088fee5c3c7df3c340c3e4f8cb0dd067",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.047606,
+          "par2": 0.047606,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 1176,
+            "inputs": 32,
+            "forms": 63,
+            "hypotheses": 206,
+            "completions": 9,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.006079
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par32-4.cnf",
+      "seed": 0,
+      "n": 3176,
+      "m": 10313,
+      "timeout": 2,
+      "sha256": "f0c36d540c14dadf3def4f3b0c8de9d7d23d20eae641f3a3e7806b1b0195e139",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.069363,
+          "par2": 0.069363,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 2765,
+            "inputs": 32,
+            "forms": 64,
+            "hypotheses": 67,
+            "completions": 6,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.011707
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par32-5-c.cnf",
+      "seed": 0,
+      "n": 1339,
+      "m": 5350,
+      "timeout": 2,
+      "sha256": "8e9747450baf4632a24700509a11657b46c07f47e267ebfcc50ba1cd3b3e72fe",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.042737,
+          "par2": 0.042737,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 1182,
+            "inputs": 32,
+            "forms": 63,
+            "hypotheses": 45,
+            "completions": 10,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.00747
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par32-5.cnf",
+      "seed": 0,
+      "n": 3176,
+      "m": 10325,
+      "timeout": 2,
+      "sha256": "20b90fe391c5596434867f69907d00eb04316ddfd6a41dab04558906207724dd",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.046623,
+          "par2": 0.046623,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 2765,
+            "inputs": 32,
+            "forms": 64,
+            "hypotheses": 80,
+            "completions": 7,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.010342
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par8-1-c.cnf",
+      "seed": 0,
+      "n": 64,
+      "m": 254,
+      "timeout": 2,
+      "sha256": "abca849edb6a43f49099f8a57df12c493cc77e9db11a3854a3ea375fb85841e5",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.017221,
+          "par2": 0.017221,
+          "stats": {
+            "path": "cdcl",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 56,
+            "inputs": 8,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 7,
+            "columns": 21,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.000272
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par8-1.cnf",
+      "seed": 0,
+      "n": 350,
+      "m": 1149,
+      "timeout": 2,
+      "sha256": "399dd30dd1e53d7d766c73e99219975be520ba5880e45e1eed101cde0b648f1c",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.03343,
+          "par2": 0.03343,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 283,
+            "inputs": 8,
+            "forms": 16,
+            "hypotheses": 1,
+            "completions": 1,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.001086
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par8-2-c.cnf",
+      "seed": 0,
+      "n": 68,
+      "m": 270,
+      "timeout": 2,
+      "sha256": "59cd9697986bad905009856b4afbb5c35f5b04c0d5243a5988190ea654a1279e",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.016491,
+          "par2": 0.016491,
+          "stats": {
+            "path": "cdcl",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 60,
+            "inputs": 7,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 7,
+            "columns": 19,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 17,
+            "decisions": 21
+          },
+          "check_seconds": 0.000273
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par8-2.cnf",
+      "seed": 0,
+      "n": 350,
+      "m": 1157,
+      "timeout": 2,
+      "sha256": "f0df5c1b0bcbe6485e4e0b065ab7bef0dfb05a00fe658f478e91cda0991cf5e6",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.055933,
+          "par2": 0.055933,
+          "stats": {
+            "path": "cdcl",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 283,
+            "inputs": 7,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 41,
+            "columns": 123,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 12,
+            "decisions": 14
+          },
+          "check_seconds": 0.001128
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par8-3-c.cnf",
+      "seed": 0,
+      "n": 75,
+      "m": 298,
+      "timeout": 2,
+      "sha256": "293bfd4cd75a3c749f16a168b8459a96e6f61c3b6d2fd6aee6949e32a05f370e",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.030801,
+          "par2": 0.030801,
+          "stats": {
+            "path": "cdcl",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 67,
+            "inputs": 8,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 7,
+            "columns": 21,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 14,
+            "decisions": 20
+          },
+          "check_seconds": 0.000315
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par8-3.cnf",
+      "seed": 0,
+      "n": 350,
+      "m": 1171,
+      "timeout": 2,
+      "sha256": "80bd421374fd832e53ae11e2dba54da4c7dd5200f4d3ab6a61e94acc4e9abe50",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.029724,
+          "par2": 0.029724,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 283,
+            "inputs": 8,
+            "forms": 16,
+            "hypotheses": 1,
+            "completions": 1,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.001102
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par8-4-c.cnf",
+      "seed": 0,
+      "n": 67,
+      "m": 266,
+      "timeout": 2,
+      "sha256": "4e3f313858d6e6432194d9fce07dc1b326dd9a9014f4249001975fe2f3909fe4",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.019971,
+          "par2": 0.019971,
+          "stats": {
+            "path": "cdcl",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 59,
+            "inputs": 8,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 6,
+            "columns": 18,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 3,
+            "decisions": 9
+          },
+          "check_seconds": 0.000273
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par8-4.cnf",
+      "seed": 0,
+      "n": 350,
+      "m": 1155,
+      "timeout": 2,
+      "sha256": "a5613bf50799eafffe2714b7b70c543f1f673968313944bd215330215145b3d0",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.030727,
+          "par2": 0.030727,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 283,
+            "inputs": 8,
+            "forms": 16,
+            "hypotheses": 1,
+            "completions": 1,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.001133
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par8-5-c.cnf",
+      "seed": 0,
+      "n": 75,
+      "m": 298,
+      "timeout": 2,
+      "sha256": "bfa6c4e8fc13ead29e3eb16a37def412b1a78e43d1150c5ef04ae5e80b8690a6",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.028812,
+          "par2": 0.028812,
+          "stats": {
+            "path": "cdcl",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 67,
+            "inputs": 8,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 7,
+            "columns": 21,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 21,
+            "decisions": 22
+          },
+          "check_seconds": 0.000312
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/parity",
+      "name": "par8-5.cnf",
+      "seed": 0,
+      "n": 350,
+      "m": 1171,
+      "timeout": 2,
+      "sha256": "7128ac236347dac80daae4190d918f7154cc6225eec50c1ee6fe4e8e7553601a",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.032181,
+          "par2": 0.032181,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 283,
+            "inputs": 8,
+            "forms": 16,
+            "hypotheses": 2,
+            "completions": 2,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.001898
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/flat75-180",
+      "name": "flat75-1.cnf",
+      "seed": 0,
+      "n": 225,
+      "m": 840,
+      "timeout": 2,
+      "sha256": "3f85302c5531c201b08d4d97f3321b76e6469d151ee20ad203861ff61def4847",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.037395,
+          "par2": 0.037395,
+          "stats": {
+            "path": "cdcl",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 75,
+            "columns": 124,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 6,
+            "decisions": 23
+          },
+          "check_seconds": 0.000747
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/flat75-180",
+      "name": "flat75-2.cnf",
+      "seed": 0,
+      "n": 225,
+      "m": 840,
+      "timeout": 2,
+      "sha256": "9ea60c6c7e4267f690ca82c909eb37462dd10272de0c60b31696011a431cedd7",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.032463,
+          "par2": 0.032463,
+          "stats": {
+            "path": "cdcl",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 75,
+            "columns": 126,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 30,
+            "decisions": 53
+          },
+          "check_seconds": 0.000931
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/flat75-180",
+      "name": "flat75-3.cnf",
+      "seed": 0,
+      "n": 225,
+      "m": 840,
+      "timeout": 2,
+      "sha256": "bba6c1c6aa431c78da0015215e8aa39f1eec6308f2d59766ffb5599261b7c4f2",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.039103,
+          "par2": 0.039103,
+          "stats": {
+            "path": "cdcl",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 75,
+            "columns": 121,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 24,
+            "decisions": 39
+          },
+          "check_seconds": 0.00074
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/flat75-180",
+      "name": "flat75-4.cnf",
+      "seed": 0,
+      "n": 225,
+      "m": 840,
+      "timeout": 2,
+      "sha256": "a36cbdbd80afbcdcd38b98715bce0034d7e4e59e3eba09bf502fdc5beecfcada",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.030842,
+          "par2": 0.030842,
+          "stats": {
+            "path": "cdcl",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 75,
+            "columns": 120,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 42,
+            "decisions": 62
+          },
+          "check_seconds": 0.000699
+        }
+      }
+    },
+    {
+      "family": "replay/renamed/flat75-180",
+      "name": "flat75-5.cnf",
+      "seed": 0,
+      "n": 225,
+      "m": 840,
+      "timeout": 2,
+      "sha256": "2c3608184f2e91990fcab567d65e4a1ccd20575a0e14486566c2c8ae18ef1ce3",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.033432,
+          "par2": 0.033432,
+          "stats": {
+            "path": "cdcl",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 75,
+            "columns": 126,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 23,
+            "decisions": 47
+          },
+          "check_seconds": 0.000687
+        }
+      }
+    },
+    {
+      "family": "replay/development/16",
+      "name": "7401",
+      "seed": 7401,
+      "n": 613,
+      "m": 2224,
+      "timeout": 2,
+      "sha256": "2a80867bc5552ffc809079bfc1aacba23c737785368f34e466f4af3bc35218dc",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.031248,
+          "par2": 0.031248,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 432,
+            "inputs": 16,
+            "forms": 34,
+            "hypotheses": 3,
+            "completions": 2,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.002215
+        }
+      }
+    },
+    {
+      "family": "replay/development/16",
+      "name": "7402",
+      "seed": 7402,
+      "n": 583,
+      "m": 2104,
+      "timeout": 2,
+      "sha256": "2fb12ebd3463d99936b3317480432ee5a39a59c2272563f46f8948eeec16e0ac",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.026516,
+          "par2": 0.026516,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 402,
+            "inputs": 16,
+            "forms": 34,
+            "hypotheses": 22,
+            "completions": 5,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.002205
+        }
+      }
+    },
+    {
+      "family": "replay/development/16",
+      "name": "7403",
+      "seed": 7403,
+      "n": 591,
+      "m": 2136,
+      "timeout": 2,
+      "sha256": "a055aad44d13cc9509d93329a44e913c0578b27cb73077c2d7ad5759d49233c7",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.032621,
+          "par2": 0.032621,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 410,
+            "inputs": 16,
+            "forms": 34,
+            "hypotheses": 10,
+            "completions": 2,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.00225
+        }
+      }
+    },
+    {
+      "family": "replay/development/16",
+      "name": "7404",
+      "seed": 7404,
+      "n": 607,
+      "m": 2200,
+      "timeout": 2,
+      "sha256": "170e22d2e108bbb7c5e93f72b378bd2d999296457d120a4fdcba47a457c3f8c1",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.036145,
+          "par2": 0.036145,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 426,
+            "inputs": 16,
+            "forms": 34,
+            "hypotheses": 28,
+            "completions": 5,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.002175
+        }
+      }
+    },
+    {
+      "family": "replay/development/16",
+      "name": "7405",
+      "seed": 7405,
+      "n": 605,
+      "m": 2192,
+      "timeout": 2,
+      "sha256": "bef24e185e08dc8a832bc015e15725120a38a7ddf9fdb264789bcf7a94ecc314",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.061352,
+          "par2": 0.061352,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 424,
+            "inputs": 16,
+            "forms": 34,
+            "hypotheses": 20,
+            "completions": 4,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.002131
+        }
+      }
+    },
+    {
+      "family": "replay/development/16",
+      "name": "7406",
+      "seed": 7406,
+      "n": 606,
+      "m": 2196,
+      "timeout": 2,
+      "sha256": "56e6953d2c5e09dea00864db3116e1fadda4a7b0487ba30169210c3aa4859e40",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.037416,
+          "par2": 0.037416,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 425,
+            "inputs": 16,
+            "forms": 34,
+            "hypotheses": 6,
+            "completions": 3,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.002723
+        }
+      }
+    },
+    {
+      "family": "replay/development/32",
+      "name": "7401",
+      "seed": 7401,
+      "n": 1826,
+      "m": 6787,
+      "timeout": 2,
+      "sha256": "7b515e5d4a531f2d70ab569eb995e61f89bf98576ef89adeedf6fc65f3355151",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.043238,
+          "par2": 0.043238,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 1404,
+            "inputs": 32,
+            "forms": 66,
+            "hypotheses": 112,
+            "completions": 7,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.007728
+        }
+      }
+    },
+    {
+      "family": "replay/development/32",
+      "name": "7402",
+      "seed": 7402,
+      "n": 1864,
+      "m": 6939,
+      "timeout": 2,
+      "sha256": "31dcf5fc41e9f2bd453b4da93cbe9d93e0234804cd8658fdc655266287d9a661",
+      "runs": {
+        "atlas": {
+          "status": "TIMEOUT",
+          "seconds": 2.020548,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "replay/development/32",
+      "name": "7403",
+      "seed": 7403,
+      "n": 1793,
+      "m": 6655,
+      "timeout": 2,
+      "sha256": "aab49e87b2b8f08c9de3f5b2665e5f1a47fabb21b4ca58e26e23762b7d8ef9bd",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.053346,
+          "par2": 0.053346,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 1371,
+            "inputs": 32,
+            "forms": 66,
+            "hypotheses": 512,
+            "completions": 6,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.019
+        }
+      }
+    },
+    {
+      "family": "replay/development/32",
+      "name": "7404",
+      "seed": 7404,
+      "n": 1830,
+      "m": 6803,
+      "timeout": 2,
+      "sha256": "b86a8a8f94a377e49f1dcb7041f70da7332a1d979079748663e28e73df813660",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.05871,
+          "par2": 0.05871,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 1408,
+            "inputs": 32,
+            "forms": 66,
+            "hypotheses": 634,
+            "completions": 11,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.007543
+        }
+      }
+    },
+    {
+      "family": "replay/development/32",
+      "name": "7405",
+      "seed": 7405,
+      "n": 1854,
+      "m": 6899,
+      "timeout": 2,
+      "sha256": "33be4e730fef402d60082742fd8e6fb7696524c64732ee2008bdd4958ea2738b",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.076471,
+          "par2": 0.076471,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 1432,
+            "inputs": 32,
+            "forms": 66,
+            "hypotheses": 1669,
+            "completions": 15,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.007244
+        }
+      }
+    },
+    {
+      "family": "replay/development/32",
+      "name": "7406",
+      "seed": 7406,
+      "n": 1853,
+      "m": 6895,
+      "timeout": 2,
+      "sha256": "7076848e122ae575600b2482f59b17795f4e5d524b99ab4927dd41946272c2d9",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.064751,
+          "par2": 0.064751,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 1431,
+            "inputs": 32,
+            "forms": 66,
+            "hypotheses": 173,
+            "completions": 11,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.008837
+        }
+      }
+    },
+    {
+      "family": "replay/development/40",
+      "name": "7401",
+      "seed": 7401,
+      "n": 2621,
+      "m": 9840,
+      "timeout": 2,
+      "sha256": "28ba34cdf0ca375f98e7805ababcde6fd8fc20465278151f18663fa8a00d41a5",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.080047,
+          "par2": 0.080047,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 2095,
+            "inputs": 40,
+            "forms": 82,
+            "hypotheses": 909,
+            "completions": 11,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.017034
+        }
+      }
+    },
+    {
+      "family": "replay/development/40",
+      "name": "7402",
+      "seed": 7402,
+      "n": 2597,
+      "m": 9744,
+      "timeout": 2,
+      "sha256": "bf8d267b7f5b25d94dedb15124af97df4ae2c63bee5505f568d78ae29f11ba16",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.069756,
+          "par2": 0.069756,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 2071,
+            "inputs": 40,
+            "forms": 82,
+            "hypotheses": 163,
+            "completions": 10,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.017734
+        }
+      }
+    },
+    {
+      "family": "replay/development/40",
+      "name": "7403",
+      "seed": 7403,
+      "n": 2594,
+      "m": 9732,
+      "timeout": 2,
+      "sha256": "5cb74a3aa804312b7b6b221e1ee82901f3741ce7a135aa7b4ad66fe6c123eb6e",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.075192,
+          "par2": 0.075192,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 2068,
+            "inputs": 40,
+            "forms": 82,
+            "hypotheses": 9,
+            "completions": 5,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.021232
+        }
+      }
+    },
+    {
+      "family": "replay/development/40",
+      "name": "7404",
+      "seed": 7404,
+      "n": 2606,
+      "m": 9780,
+      "timeout": 2,
+      "sha256": "a958ab1e13d35a1dfb137b6a30977d4168cbc3086c8644c2e1c39e071da13fcd",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.174866,
+          "par2": 0.174866,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 2080,
+            "inputs": 40,
+            "forms": 82,
+            "hypotheses": 365,
+            "completions": 8,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.013202
+        }
+      }
+    },
+    {
+      "family": "replay/development/40",
+      "name": "7405",
+      "seed": 7405,
+      "n": 2555,
+      "m": 9576,
+      "timeout": 2,
+      "sha256": "d17bb9282f5bd1ff857b55011909a8b0f5bf8846c929f971dd9cadeb30142d09",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.083254,
+          "par2": 0.083254,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 2029,
+            "inputs": 40,
+            "forms": 82,
+            "hypotheses": 1672,
+            "completions": 9,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.023138
+        }
+      }
+    },
+    {
+      "family": "replay/development/40",
+      "name": "7406",
+      "seed": 7406,
+      "n": 2579,
+      "m": 9672,
+      "timeout": 2,
+      "sha256": "fd6c05d9d69a1a09480b04aa1db820344ea9e3cd068b517e01fead0c8c43bf6a",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.169445,
+          "par2": 0.169445,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 2053,
+            "inputs": 40,
+            "forms": 82,
+            "hypotheses": 705,
+            "completions": 7,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.013078
+        }
+      }
+    },
+    {
+      "family": "replay/holdout/16",
+      "name": "9101",
+      "seed": 9101,
+      "n": 610,
+      "m": 2212,
+      "timeout": 2,
+      "sha256": "401f7b31b743ecbefc7f11403b2a9a362776d136095a9e4be108605dd961183a",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.04482,
+          "par2": 0.04482,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 429,
+            "inputs": 16,
+            "forms": 34,
+            "hypotheses": 9,
+            "completions": 5,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.002083
+        }
+      }
+    },
+    {
+      "family": "replay/holdout/16",
+      "name": "9102",
+      "seed": 9102,
+      "n": 584,
+      "m": 2108,
+      "timeout": 2,
+      "sha256": "90a7717b26d4e6b764528e9c93e954b0efab221beb0b313cb000941407e40d5f",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.035299,
+          "par2": 0.035299,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 403,
+            "inputs": 16,
+            "forms": 34,
+            "hypotheses": 2,
+            "completions": 2,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.00206
+        }
+      }
+    },
+    {
+      "family": "replay/holdout/16",
+      "name": "9103",
+      "seed": 9103,
+      "n": 613,
+      "m": 2224,
+      "timeout": 2,
+      "sha256": "e888012dba757c7b89d8e2f27191f394ee8bc0226ad4f256ff1b659e3b09cfec",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.048185,
+          "par2": 0.048185,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 432,
+            "inputs": 16,
+            "forms": 34,
+            "hypotheses": 12,
+            "completions": 5,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.004769
+        }
+      }
+    },
+    {
+      "family": "replay/holdout/16",
+      "name": "9104",
+      "seed": 9104,
+      "n": 597,
+      "m": 2160,
+      "timeout": 2,
+      "sha256": "35fe3805d128ecc073d000781b487646f02f11fb06487af1555136475008f35f",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.035545,
+          "par2": 0.035545,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 416,
+            "inputs": 16,
+            "forms": 34,
+            "hypotheses": 11,
+            "completions": 4,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.002092
+        }
+      }
+    },
+    {
+      "family": "replay/holdout/16",
+      "name": "9105",
+      "seed": 9105,
+      "n": 587,
+      "m": 2120,
+      "timeout": 2,
+      "sha256": "d7d4519145d418b2126102590a0ccd735c7dfaf0e6043b1ca61ca1cfd9b820e9",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.043818,
+          "par2": 0.043818,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 406,
+            "inputs": 16,
+            "forms": 34,
+            "hypotheses": 5,
+            "completions": 3,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.003845
+        }
+      }
+    },
+    {
+      "family": "replay/holdout/16",
+      "name": "9106",
+      "seed": 9106,
+      "n": 599,
+      "m": 2168,
+      "timeout": 2,
+      "sha256": "368bd633a17425d864252c29992855c725f8dc31bc6faeeb9838c9f85ee7e43f",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.044798,
+          "par2": 0.044798,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 418,
+            "inputs": 16,
+            "forms": 34,
+            "hypotheses": 30,
+            "completions": 4,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.002057
+        }
+      }
+    },
+    {
+      "family": "replay/holdout/32",
+      "name": "9101",
+      "seed": 9101,
+      "n": 1827,
+      "m": 6791,
+      "timeout": 2,
+      "sha256": "8271ae0cc17afe7c63ab2ada3663a8b359f34fd3ecc8a9e1bb7b0979aeaff644",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.04506,
+          "par2": 0.04506,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 1405,
+            "inputs": 32,
+            "forms": 66,
+            "hypotheses": 54,
+            "completions": 5,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.009348
+        }
+      }
+    },
+    {
+      "family": "replay/holdout/32",
+      "name": "9102",
+      "seed": 9102,
+      "n": 1863,
+      "m": 6935,
+      "timeout": 2,
+      "sha256": "2116993a4c534fa2279c2cb071485ae7b42761fd1f7d57e8463a9b6e24876b3c",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.050825,
+          "par2": 0.050825,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 1441,
+            "inputs": 32,
+            "forms": 66,
+            "hypotheses": 216,
+            "completions": 5,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.011796
+        }
+      }
+    },
+    {
+      "family": "replay/holdout/32",
+      "name": "9103",
+      "seed": 9103,
+      "n": 1803,
+      "m": 6695,
+      "timeout": 2,
+      "sha256": "81e0036b009908e1a2850872af147bb3e7c5713e76d0070b444317e50b8999fe",
+      "runs": {
+        "atlas": {
+          "status": "TIMEOUT",
+          "seconds": 2.021967,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "replay/holdout/32",
+      "name": "9104",
+      "seed": 9104,
+      "n": 1809,
+      "m": 6719,
+      "timeout": 2,
+      "sha256": "3d966cc3696278784959ffd951dc3f209265594445066966cf2ecaf5a432f15e",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.057216,
+          "par2": 0.057216,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 1387,
+            "inputs": 32,
+            "forms": 66,
+            "hypotheses": 746,
+            "completions": 8,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.011394
+        }
+      }
+    },
+    {
+      "family": "replay/holdout/32",
+      "name": "9105",
+      "seed": 9105,
+      "n": 1848,
+      "m": 6875,
+      "timeout": 2,
+      "sha256": "aab7e6ab6894b6274bb86968f61770b8afc61740c97d809f88a97e107e091ae7",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.069213,
+          "par2": 0.069213,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 1426,
+            "inputs": 32,
+            "forms": 66,
+            "hypotheses": 139,
+            "completions": 8,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.012538
+        }
+      }
+    },
+    {
+      "family": "replay/holdout/32",
+      "name": "9106",
+      "seed": 9106,
+      "n": 1810,
+      "m": 6723,
+      "timeout": 2,
+      "sha256": "bec0539d3789e15fe428f549a4c5e98b9d08642537bdd782797d52193299da39",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.055168,
+          "par2": 0.055168,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 1388,
+            "inputs": 32,
+            "forms": 66,
+            "hypotheses": 670,
+            "completions": 7,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.00768
+        }
+      }
+    },
+    {
+      "family": "replay/holdout/40",
+      "name": "9101",
+      "seed": 9101,
+      "n": 2638,
+      "m": 9908,
+      "timeout": 2,
+      "sha256": "7d7f728c288f56b9f74c7e62efab29649b5d9a9fab24af7310e903cf34e3dda3",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.125973,
+          "par2": 0.125973,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 2112,
+            "inputs": 40,
+            "forms": 82,
+            "hypotheses": 900,
+            "completions": 13,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.013239
+        }
+      }
+    },
+    {
+      "family": "replay/holdout/40",
+      "name": "9102",
+      "seed": 9102,
+      "n": 2655,
+      "m": 9976,
+      "timeout": 2,
+      "sha256": "e5b65eb593891c61f4d2cd61cf67433531046471c22950e33d8721f402cd2740",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.056884,
+          "par2": 0.056884,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 2129,
+            "inputs": 40,
+            "forms": 82,
+            "hypotheses": 56,
+            "completions": 8,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.009841
+        }
+      }
+    },
+    {
+      "family": "replay/holdout/40",
+      "name": "9103",
+      "seed": 9103,
+      "n": 2607,
+      "m": 9784,
+      "timeout": 2,
+      "sha256": "3f5886f20f7202fdd7db2df4457f5d30dbced9fc496ce1f9d5385cb79d5d4883",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.04799,
+          "par2": 0.04799,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 2081,
+            "inputs": 40,
+            "forms": 82,
+            "hypotheses": 88,
+            "completions": 8,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.010096
+        }
+      }
+    },
+    {
+      "family": "replay/holdout/40",
+      "name": "9104",
+      "seed": 9104,
+      "n": 2568,
+      "m": 9628,
+      "timeout": 2,
+      "sha256": "666b9569cbaf0e282c65fe0facb53c9756566fe14fd969424043b42ca2425dca",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.050853,
+          "par2": 0.050853,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 2042,
+            "inputs": 40,
+            "forms": 82,
+            "hypotheses": 1037,
+            "completions": 6,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.010505
+        }
+      }
+    },
+    {
+      "family": "replay/holdout/40",
+      "name": "9105",
+      "seed": 9105,
+      "n": 2614,
+      "m": 9812,
+      "timeout": 2,
+      "sha256": "3cd1331014d7a1e218ba28d286c95c5d63a009059ea86cfef3b93ac06d64e234",
+      "runs": {
+        "atlas": {
+          "status": "TIMEOUT",
+          "seconds": 2.012657,
+          "par2": 4
+        }
+      }
+    },
+    {
+      "family": "replay/holdout/40",
+      "name": "9106",
+      "seed": 9106,
+      "n": 2602,
+      "m": 9764,
+      "timeout": 2,
+      "sha256": "8cf47fc8da8683cfb367556b2c55a1f29dc49803edd114c05c6ec427b9587f55",
+      "runs": {
+        "atlas": {
+          "status": "SATISFIABLE",
+          "seconds": 0.064203,
+          "par2": 0.064203,
+          "stats": {
+            "path": "affine",
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "parity": 2076,
+            "inputs": 40,
+            "forms": 82,
+            "hypotheses": 628,
+            "completions": 9,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "check_seconds": 0.011701
+        }
+      }
+    }
+  ],
+  "peak_bytes": 97304576,
+  "summary": {
+    "components/atlas": {
+      "SATISFIABLE": 12,
+      "par2": 0.559718,
+      "verified": 12
+    },
+    "components/phase": {
+      "UNSATISFIABLE": 6,
+      "par2": 0.224765,
+      "verified": 6
+    },
+    "components/5x16/atlas": {
+      "SATISFIABLE": 6,
+      "par2": 0.311564,
+      "verified": 6
+    },
+    "components/contradiction/phase": {
+      "UNSATISFIABLE": 6,
+      "par2": 0.224765,
+      "verified": 6
+    },
+    "components/unused/atlas": {
+      "SATISFIABLE": 6,
+      "par2": 0.248154,
+      "verified": 6
+    },
+    "counter/atlas": {
+      "SATISFIABLE": 18,
+      "par2": 0.614362,
+      "verified": 18
+    },
+    "counter/cadical": {
+      "TIMEOUT": 18,
+      "par2": 72,
+      "verified": 0
+    },
+    "counter/ripple/atlas": {
+      "SATISFIABLE": 6,
+      "par2": 0.20927,
+      "verified": 6
+    },
+    "counter/ripple/cadical": {
+      "TIMEOUT": 6,
+      "par2": 24,
+      "verified": 0
+    },
+    "counter/sinz/atlas": {
+      "SATISFIABLE": 6,
+      "par2": 0.214515,
+      "verified": 6
+    },
+    "counter/sinz/cadical": {
+      "TIMEOUT": 6,
+      "par2": 24,
+      "verified": 0
+    },
+    "counter/totalizer/atlas": {
+      "SATISFIABLE": 6,
+      "par2": 0.190577,
+      "verified": 6
+    },
+    "counter/totalizer/cadical": {
+      "TIMEOUT": 6,
+      "par2": 24,
+      "verified": 0
+    },
+    "hall/atlas": {
+      "UNSATISFIABLE": 11,
+      "par2": 4.536709,
+      "verified": 11
+    },
+    "hall/full/atlas": {
+      "UNSATISFIABLE": 7,
+      "par2": 4.328832,
+      "verified": 7
+    },
+    "hall/sparse/atlas": {
+      "UNSATISFIABLE": 4,
+      "par2": 0.207877,
+      "verified": 4
+    },
+    "parity/atlas": {
+      "UNSATISFIABLE": 5,
+      "par2": 0.52752,
+      "verified": 8,
+      "SATISFIABLE": 3
+    },
+    "parity/even/atlas": {
+      "SATISFIABLE": 3,
+      "par2": 0.069672,
+      "verified": 3
+    },
+    "parity/odd/atlas": {
+      "UNSATISFIABLE": 5,
+      "par2": 0.457848,
+      "verified": 5
+    },
+    "replay/atlas": {
+      "UNSATISFIABLE": 5,
+      "par2": 15.588187,
+      "verified": 73,
+      "SATISFIABLE": 68,
+      "TIMEOUT": 3
+    },
+    "replay/development/16/atlas": {
+      "SATISFIABLE": 6,
+      "par2": 0.225298,
+      "verified": 6
+    },
+    "replay/development/32/atlas": {
+      "SATISFIABLE": 5,
+      "par2": 4.296516,
+      "verified": 5,
+      "TIMEOUT": 1
+    },
+    "replay/development/40/atlas": {
+      "SATISFIABLE": 6,
+      "par2": 0.65256,
+      "verified": 6
+    },
+    "replay/holdout/16/atlas": {
+      "SATISFIABLE": 6,
+      "par2": 0.252465,
+      "verified": 6
+    },
+    "replay/holdout/32/atlas": {
+      "SATISFIABLE": 5,
+      "par2": 4.277482,
+      "verified": 5,
+      "TIMEOUT": 1
+    },
+    "replay/holdout/40/atlas": {
+      "SATISFIABLE": 5,
+      "par2": 4.345903,
+      "verified": 5,
+      "TIMEOUT": 1
+    },
+    "replay/renamed/flat75-180/atlas": {
+      "SATISFIABLE": 5,
+      "par2": 0.173235,
+      "verified": 5
+    },
+    "replay/renamed/parity/atlas": {
+      "SATISFIABLE": 30,
+      "par2": 1.23637,
+      "verified": 30
+    },
+    "replay/renamed/pigeon-hole/atlas": {
+      "UNSATISFIABLE": 5,
+      "par2": 0.128358,
+      "verified": 5
+    },
+    "residual/atlas": {
+      "TIMEOUT": 5,
+      "par2": 20.370593,
+      "verified": 1,
+      "SATISFIABLE": 1
+    },
+    "residual/phase": {
+      "SATISFIABLE": 6,
+      "par2": 0.53988,
+      "verified": 6
+    },
+    "residual/phases/atlas": {
+      "TIMEOUT": 5,
+      "par2": 20.370593,
+      "verified": 1,
+      "SATISFIABLE": 1
+    },
+    "residual/phases/phase": {
+      "SATISFIABLE": 6,
+      "par2": 0.53988,
+      "verified": 6
+    }
+  }
+}
