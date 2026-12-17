@@ -17,7 +17,9 @@ matching. It has no effect on the default solver.
 
 The [signed support experiment](../research/neon/SUPPORT.md) reproduces
 the [CFI refutation](../research/neon/CFI_SUPPORT.md) and can pass checked
-partial proofs to Atlas or CaDiCaL. It remains an opt-in research tool.
+partial proofs to Atlas or CaDiCaL. The [crafted GI follow-up](../research/neon/CRAFTED_GI.md)
+closes the other retired GI case by lifting a parity contradiction.
+Both remain opt-in research tools.
 
 **First extra solve on the 0.2 pilot.** A graph argument that previously
 needed a custom certificate now produces standard LRAT. On the 100,000-equation

@@ -779,7 +779,7 @@ bool screen(const char *file,Stats &st) {
     atlas::Dimacs in(file);
     st.vars=in.vars;
     st.clauses=in.clauses;
-    if (in.vars && in.clauses>=64LL*in.vars) {
+    if (in.vars && in.vars<=MAX_SLOTS && in.clauses>=64LL*in.vars) {
         int n=0, tokens=0;
         try {
             in.read([&](int l){
@@ -807,6 +807,7 @@ void solve(const char *file,const char *proof,std::string mode,Stats &st) {
     Graph g(file,st,st.priority);
     st.extract=seconds(t);
     if (!st.rows || mode=="scan") return;
+    if (mode=="auto" && (st.truncated || st.edges<64LL*st.rows)) return;
     if (!st.edges && std::all_of(g.opposite.begin(),g.opposite.end(),
                                 [](int x){return x<0;})) return;
     bool disjoint=true;

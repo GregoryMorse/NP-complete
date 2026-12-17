@@ -114,6 +114,9 @@ class GeneralSupport(unittest.TestCase):
         self.assertEqual(self.solve(padded, "priority", False)["units"], 1)
         self.assertEqual(self.solve(UNIT, "auto")["scans"], 0)
         self.assertFalse(self.solve([(1, 2, 3)]*600, "gate")["passed"])
+        sparse = self.solve(UNIT+[(-1, -4)]*600, "auto")
+        self.assertTrue(sparse["passed"])
+        self.assertEqual((sparse["calls"], sparse["steps"]), (0, 0))
 
     def test_signed_parity_projection(self):
         # The third choice of each short row has no support. The remaining
@@ -236,3 +239,65 @@ class Census(unittest.TestCase):
                     self.assertEqual(s[k], row["prefix_replay"][k])
             else:
                 self.assertNotIn("proof_sha256", row)
+
+    def test_crafted_certificate(self):
+        import hashlib
+        import lzma
+        from collections import Counter
+        here = Path(__file__).parent
+        study = json.loads((here/"support_study.json").read_bytes())["records"]
+        gi = next(x for x in study if x["gbd"].startswith("6ff70"))
+        auto = gi["auto"]
+        r = auto["residual"]
+        self.assertEqual((r["unary"]["active"], r["compacted"]["active"]), (35400, 10480))
+        self.assertEqual(r["compacted"]["widths"], {"2": 120, "32": 320})
+        eq = r["projection"]
+        self.assertEqual(len(eq), 10)
+        self.assertEqual(sum(row["rhs"] for row in eq) % 2, 1)
+        self.assertEqual(Counter(Counter(x for row in eq for x in row["literals"]).values()), {2: 30})
+        path = here/"crafted_original.lrat.xz"
+        with lzma.open(path) as f:
+            self.assertEqual(hashlib.file_digest(f, "sha256").hexdigest(), auto["proof_sha256"])
+        with lzma.open(path) as f:
+            count = 0
+            width = 0
+            for count, line in enumerate(f, 1):
+                fields = line.split()
+                k = fields.index(b"0") - 1
+                width = max(width, k)
+                self.assertEqual(int(fields[0]), auto["clauses"]+count)
+                self.assertLessEqual(max((abs(int(w)) for w in fields[1:k+1]), default=0), auto["vars"])
+                self.assertFalse(any(w.startswith(b"-") for w in fields[k+2:]))
+            self.assertEqual((count, width, k), (105997, 14, 0))
+
+    def test_routing(self):
+        here = Path(__file__).parent
+        routes = json.loads((here/"support_routing.json").read_bytes())["records"]
+        self.assertEqual(len(routes), 52)
+        self.assertEqual(sum(r["previous"] for r in routes), 4)
+        self.assertEqual([r["gbd"][:8] for r in routes if r["search"]["passed"]],
+                         ["0ed8c064", "6ff70a3a"])
+        for row in routes:
+            if row["search"]["passed"]:
+                self.assertEqual(len(row["repeats"]), 2)
+                for record in [row["search"], *row["repeats"]]:
+                    self.assertTrue(record["closed"])
+                    self.assertEqual(record["replay"]["exit"], 0)
+                    self.assertEqual(record["proof_sha256"], row["search"]["proof_sha256"])
+            else:
+                self.assertEqual(row["search"]["scans"], 0)
+
+    def test_matching_requires_cliques(self):
+        from np.research.neon.support_hall_residual import inspect
+        rows = [[1, 2], [3, 4], [5, 6, 7]]
+        adj = {x: [y for y in col if x != y] for col in ((1, 3, 5), (2, 4, 6), (7,)) for x in col}
+        report = inspect(rows, adj)
+        self.assertEqual(report["rounds"][0]["matching"]["choices"], 5)
+        adj[1].remove(5)
+        adj[5].remove(1)
+        with self.assertRaisesRegex(ValueError, "unverified exclusion clique"):
+            inspect(rows, adj)
+        here = Path(__file__).parent
+        saved = json.loads((here/"support_hall_residual.json").read_bytes())
+        self.assertTrue(saved["matches_certificate"])
+        self.assertEqual([r["propagated"]["choices"] for r in saved["rounds"]], [26584, 10480, 10480])

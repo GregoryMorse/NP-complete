@@ -3417,3 +3417,27 @@ whether passing proved clauses to CaDiCaL helps. The method stays opt-in.
 This is a candidate engineering result. The underlying filtering and
 resolution ideas have substantial prior art, and a general speedup remains
 unestablished.
+
+## RR132. Conditional support exposes a ten-equation parity refutation in crafted GI
+
+The [case study](research/neon/CRAFTED_GI.md) closes the remaining GI
+input from RR131, `6ff70a3aaf261b35b0b072f454a756be`. The
+[compressed LRAT proof](research/neon/crafted_original.lrat.xz) has
+105,997 RUP additions of width at most 14 with no new variables.
+Independent replay against all 11,133,828 original clauses succeeded.
+The [revised routing measurements](research/neon/support_routing.json)
+give median generation and checking times of 2.722 and 2.378 seconds.
+
+Unary support leaves 35,400 choices. Eight failed assumptions plus
+propagation leave 10,480. Independently, alternating perfect-matching
+filtering and unary propagation produces the identical signed set. The
+proof uses the failed assumptions. Thirty binary coordinates expose ten
+distinct six-bit parity equations. Every coordinate occurs twice and the
+right-hand sides sum to one modulo two. The last nine merges use 72,735
+ordinary RUP additions.
+
+This is a candidate engineering result on a known input. Novelty,
+optimality, and general performance remain open. The routing rule was
+revised after two false activations on this panel. The separate
+[units-only CDCL comparison](research/neon/support_unit_pairs.json)
+recovered a previously lost seed but added no solves over baseline.

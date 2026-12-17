@@ -1,5 +1,9 @@
 # Conditional support learning on signed DIMACS
 
+**Follow-up.** [RR132](CRAFTED_GI.md) closes the second GI case by
+conditional support and parity projection. The measurements below
+describe the earlier RR131 baseline.
+
 A [standalone C++17 prototype](support.cpp) regenerates [RR130](CFI_SUPPORT.md)
 byte for byte with **24 MiB generator peak RSS**. The specialized generator
 used 135.4 MiB. On the other graph-isomorphism input the new code
