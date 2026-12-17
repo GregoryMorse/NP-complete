@@ -24,6 +24,9 @@ The standalone research CLI still supports the earlier pure-RUP experiment.
 Use `--no-support` to disable just this path. Stdin, `--stream`, `--no-graph`
 and `--plain` also bypass it.
 
+See the [frozen 0.4 evaluation](../benchmarks/atlas04/README.md) for the
+paired ablation, fresh 60-family comparison and archived extension proof.
+
 **First extra solve on the 0.2 pilot.** A graph argument that previously
 needed a custom certificate now produces standard LRAT. On the 100,000-equation
 Tseitin case, Atlas took **3.980 s** including parsing and proof output.

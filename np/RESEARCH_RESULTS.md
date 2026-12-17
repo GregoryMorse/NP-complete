@@ -3441,3 +3441,27 @@ optimality, and general performance remain open. The routing rule was
 revised after two false activations on this panel. The separate
 [units-only CDCL comparison](research/neon/support_unit_pairs.json)
 recovered a previously lost seed but added no solves over baseline.
+
+## RR133. Compiling projected parity tables into a cubic LRAT refutation
+
+The [native compiler](native_sat/PROOFS.md#projected-parity-tables) turns the
+RR132 projection into ternary gates, then hands a dependency to RR127 or
+RR128. For a table on d ≥ 3 coordinates, splitting needs d−3 new variables,
+d−2 ternary equations and exactly 4(d−3) + 2^d − 8 additions. The
+[Lean proof](formal/NPFormal/ProjectedParity.lean) covers the signed truth
+values, the unique extension, enumeration of forbidden points and the
+addition recurrence. The separate LRAT check covers an emitted proof.
+
+On the [crafted GI case](benchmarks/atlas04/README.md#what-changed-in-04)
+the prefix is byte-identical through addition 33,262. Splitting costs
+680 additions. Contraction costs 612. The [extended proof](benchmarks/atlas04/crafted_extension.lrat.xz)
+uses 34,554 additions at width at most six, compared with RR132's
+105,997 at width at most fourteen. This reduction in length uses 68 fresh
+variables. Both versions remain available. Synthetic six-regular cores
+through 64 equations also pass independent replay.
+
+This is a candidate engineering result on a known input. The implementation
+retains a bounded projection search and a width-eight cap. Table materialization
+is exponential in arity. We have no proof of optimality, priority or a
+general bound for graph isomorphism. The [frozen five-engine evaluation](benchmarks/atlas04/RESULTS.md)
+separates the two known GI improvements from performance on other families.

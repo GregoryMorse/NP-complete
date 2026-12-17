@@ -272,3 +272,10 @@ remains bounded. The implementation accepts at most 50,000 projected
 tables, retains the eight-coordinate projection limit, and applies the
 existing elimination work cap. This removes the subset-DP limit for the
 native tail. It gives no general polynomial bound for GI or SAT.
+
+[ProjectedParity.lean](../formal/NPFormal/ProjectedParity.lean) proves
+the signed-coordinate equation, four-clause gate semantics, unique
+extension and the count above using an explicit enumeration of forbidden
+points. The C++ index arithmetic and LRAT emission remain outside the
+formalization. The [RR133 archive](../benchmarks/atlas04/README.md#what-changed-in-04)
+includes the independently checked trace and replay instructions.

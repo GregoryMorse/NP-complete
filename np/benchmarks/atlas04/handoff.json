@@ -1,0 +1,3940 @@
+{
+  "environment": {
+    "freeze": "a8594ebdb0b8d82c30e1e4a7a08e850a9d2d6b51e52f5ab43bae97f3185d9511",
+    "script": "bdb164c813fe7a3b677b07dab36f1218637a78183e50e5e3bb5ac916dd1cceaf",
+    "cpus": [
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63
+    ],
+    "cap": 1800000000,
+    "limit": 30,
+    "first": 5,
+    "seed": 0,
+    "order_seed": 410053
+  },
+  "records": [
+    {
+      "gbd": "115fa7f61704bc12b2373aa471bc434f",
+      "family": "circuit-multiplier",
+      "cpu": 44,
+      "engine": "handoff",
+      "start": "2026-12-17T20:12:40.072479+00:00",
+      "end": "2026-12-17T20:13:10.387176+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.002971,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 40067072
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.988695979118347,
+          "status": "TIMEOUT",
+          "seconds": 24.992971,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 128974848
+        }
+      ],
+      "seconds": 30.004275020881654,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 158261248,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "115fa7f61704bc12b2373aa471bc434f",
+      "family": "circuit-multiplier",
+      "cpu": 44,
+      "engine": "kissat",
+      "start": "2026-12-17T20:13:10.387800+00:00",
+      "end": "2026-12-17T20:13:40.625082+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.006537,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 148897792
+        }
+      ],
+      "seconds": 30.006537,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 184070144,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "115fa7f61704bc12b2373aa471bc434f",
+      "family": "circuit-multiplier",
+      "cpu": 44,
+      "engine": "atlas",
+      "start": "2026-12-17T20:13:40.625740+00:00",
+      "end": "2026-12-17T20:14:10.833514+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.006503,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 208445440
+        }
+      ],
+      "seconds": 30.006503,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 242790400,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "389bb0a8f3568f4bd0e71771df9093c5",
+      "family": "algorithm-equivalence-checking",
+      "cpu": 45,
+      "engine": "handoff",
+      "start": "2026-12-17T20:12:40.073419+00:00",
+      "end": "2026-12-17T20:13:10.395075+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.002582,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 54341632
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.989404246211052,
+          "status": "TIMEOUT",
+          "seconds": 24.992376,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 183500800
+        }
+      ],
+      "seconds": 30.002971753788948,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 213434368,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "389bb0a8f3568f4bd0e71771df9093c5",
+      "family": "algorithm-equivalence-checking",
+      "cpu": 45,
+      "engine": "atlas",
+      "start": "2026-12-17T20:13:10.395491+00:00",
+      "end": "2026-12-17T20:13:40.738230+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.005831,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 314179584
+        }
+      ],
+      "seconds": 30.005831,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 342523904,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "389bb0a8f3568f4bd0e71771df9093c5",
+      "family": "algorithm-equivalence-checking",
+      "cpu": 45,
+      "engine": "kissat",
+      "start": "2026-12-17T20:13:40.738906+00:00",
+      "end": "2026-12-17T20:14:10.951120+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.006374,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 225443840
+        }
+      ],
+      "seconds": 30.006374,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 260919296,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "84282cd481f7614f444951064c707030",
+      "family": "cryptography-simon",
+      "cpu": 46,
+      "engine": "atlas",
+      "start": "2026-12-17T20:12:40.073601+00:00",
+      "end": "2026-12-17T20:12:40.375677+00:00",
+      "status": "SAT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "SAT",
+          "seconds": 0.009397,
+          "exit_code": 10,
+          "output_bytes": 17781,
+          "trace_bytes": 6430,
+          "stats": {
+            "path": "cdcl",
+            "stream": 0,
+            "warmup": 256,
+            "scans": 0,
+            "residual": 0,
+            "match_hints": 0,
+            "load_us": 3398,
+            "solve_us": 4707,
+            "verify_us": 355,
+            "screen_us": 0,
+            "support_rows": 0,
+            "projected": 0,
+            "gates": 0,
+            "split_steps": 0,
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "core_rows": 0,
+            "copies": 0,
+            "copy_steps": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "claimed": "sat",
+          "certificate": "model",
+          "answer_sha256": "0e2a2e88d1dfe7338835f675ecbabd196f2f45d1ad7fb920a26658bccbfd3bdf",
+          "check_seconds": 0.008539
+        }
+      ],
+      "seconds": 0.009397,
+      "par2": 0.009397,
+      "oom": 0,
+      "cgroup_peak": 18997248,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "84282cd481f7614f444951064c707030",
+      "family": "cryptography-simon",
+      "cpu": 46,
+      "engine": "kissat",
+      "start": "2026-12-17T20:12:40.376407+00:00",
+      "end": "2026-12-17T20:12:40.563571+00:00",
+      "status": "SAT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "SAT",
+          "seconds": 0.004736,
+          "exit_code": 10,
+          "output_bytes": 17783,
+          "trace_bytes": 1571,
+          "claimed": "sat",
+          "certificate": "model",
+          "answer_sha256": "f9fc40d9bd9d6238160f42828604aa0e33475fd75c280231469ba5f44ceb819b",
+          "check_seconds": 0.009218
+        }
+      ],
+      "seconds": 0.004736,
+      "par2": 0.004736,
+      "oom": 0,
+      "cgroup_peak": 17203200,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "84282cd481f7614f444951064c707030",
+      "family": "cryptography-simon",
+      "cpu": 46,
+      "engine": "handoff",
+      "start": "2026-12-17T20:12:40.564198+00:00",
+      "end": "2026-12-17T20:12:40.756583+00:00",
+      "status": "SAT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "SAT",
+          "seconds": 0.010265,
+          "exit_code": 10,
+          "output_bytes": 17781,
+          "trace_bytes": 6430,
+          "stats": {
+            "path": "cdcl",
+            "stream": 0,
+            "warmup": 256,
+            "scans": 0,
+            "residual": 0,
+            "match_hints": 0,
+            "load_us": 3629,
+            "solve_us": 5059,
+            "verify_us": 358,
+            "screen_us": 0,
+            "support_rows": 0,
+            "projected": 0,
+            "gates": 0,
+            "split_steps": 0,
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "core_rows": 0,
+            "copies": 0,
+            "copy_steps": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "claimed": "sat",
+          "certificate": "model",
+          "answer_sha256": "53335eee607319e692f0c7547291fc81091a685e8f51e50fc1f190b6e2cf54af",
+          "check_seconds": 0.00898
+        }
+      ],
+      "seconds": 0.010265,
+      "par2": 0.010265,
+      "oom": 0,
+      "cgroup_peak": 18386944,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "0876c518e5653369e20fb1ee0bb8db40",
+      "family": "crafted-cec",
+      "cpu": 47,
+      "engine": "handoff",
+      "start": "2026-12-17T20:12:40.074565+00:00",
+      "end": "2026-12-17T20:13:00.053140+00:00",
+      "status": "SAT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.004625,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 23117824
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.990652687847614,
+          "status": "SAT",
+          "seconds": 14.609605,
+          "exit_code": 10,
+          "output_bytes": 193149,
+          "trace_bytes": 23516700,
+          "claimed": "sat",
+          "certificate": "model",
+          "answer_sha256": "f000cbb770d64888c18d39b7e4d4cba43f9dd8cc9a91bd52289e4f5794caa6d3",
+          "check_seconds": 0.071117
+        }
+      ],
+      "seconds": 19.618952312152388,
+      "par2": 19.618952312152388,
+      "oom": 0,
+      "cgroup_peak": 65347584,
+      "max_rss_bytes": 38100992
+    },
+    {
+      "gbd": "0876c518e5653369e20fb1ee0bb8db40",
+      "family": "crafted-cec",
+      "cpu": 47,
+      "engine": "kissat",
+      "start": "2026-12-17T20:13:00.053756+00:00",
+      "end": "2026-12-17T20:13:14.917683+00:00",
+      "status": "SAT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "SAT",
+          "seconds": 14.61221,
+          "exit_code": 10,
+          "output_bytes": 193149,
+          "trace_bytes": 23516700,
+          "claimed": "sat",
+          "certificate": "model",
+          "answer_sha256": "f000cbb770d64888c18d39b7e4d4cba43f9dd8cc9a91bd52289e4f5794caa6d3",
+          "check_seconds": 0.070212
+        }
+      ],
+      "seconds": 14.61221,
+      "par2": 14.61221,
+      "oom": 0,
+      "cgroup_peak": 56586240,
+      "max_rss_bytes": 26025984
+    },
+    {
+      "gbd": "0876c518e5653369e20fb1ee0bb8db40",
+      "family": "crafted-cec",
+      "cpu": 47,
+      "engine": "atlas",
+      "start": "2026-12-17T20:13:14.918258+00:00",
+      "end": "2026-12-17T20:13:45.114863+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.007467,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 108879872
+        }
+      ],
+      "seconds": 30.007467,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 153255936,
+      "max_rss_bytes": 38100992
+    },
+    {
+      "gbd": "539a1f4e4f7a95ab0ac55df50445cceb",
+      "family": "miter",
+      "cpu": 48,
+      "engine": "atlas",
+      "start": "2026-12-17T20:12:40.075190+00:00",
+      "end": "2026-12-17T20:13:10.414002+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.002791,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 306565120
+        }
+      ],
+      "seconds": 30.002791,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 334532608,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "539a1f4e4f7a95ab0ac55df50445cceb",
+      "family": "miter",
+      "cpu": 48,
+      "engine": "kissat",
+      "start": "2026-12-17T20:13:10.414671+00:00",
+      "end": "2026-12-17T20:13:40.751536+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.005931,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 142606336
+        }
+      ],
+      "seconds": 30.005931,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 168407040,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "539a1f4e4f7a95ab0ac55df50445cceb",
+      "family": "miter",
+      "cpu": 48,
+      "engine": "handoff",
+      "start": "2026-12-17T20:13:40.752340+00:00",
+      "end": "2026-12-17T20:14:10.969087+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.002856,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 55717888
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.988052422180772,
+          "status": "TIMEOUT",
+          "seconds": 24.99225,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 124780544
+        }
+      ],
+      "seconds": 30.004197577819227,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 152375296,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "9d7caee59e9d362d132f1cd785de8a0b",
+      "family": "core-based-generator",
+      "cpu": 49,
+      "engine": "kissat",
+      "start": "2026-12-17T20:12:40.075636+00:00",
+      "end": "2026-12-17T20:13:10.499004+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.021119,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 57671680
+        }
+      ],
+      "seconds": 30.021119,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 780173312,
+      "max_rss_bytes": 757944320
+    },
+    {
+      "gbd": "9d7caee59e9d362d132f1cd785de8a0b",
+      "family": "core-based-generator",
+      "cpu": 49,
+      "engine": "atlas",
+      "start": "2026-12-17T20:13:10.499511+00:00",
+      "end": "2026-12-17T20:13:34.016671+00:00",
+      "status": "OOM",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "ERROR",
+          "seconds": 23.127838,
+          "exit_code": -9,
+          "output_bytes": 0,
+          "trace_bytes": 25632768,
+          "detail": "[]"
+        }
+      ],
+      "seconds": 23.127838,
+      "par2": 60,
+      "oom": 1,
+      "cgroup_peak": 1799999488,
+      "max_rss_bytes": 1783508992
+    },
+    {
+      "gbd": "9d7caee59e9d362d132f1cd785de8a0b",
+      "family": "core-based-generator",
+      "cpu": 49,
+      "engine": "handoff",
+      "start": "2026-12-17T20:13:34.017548+00:00",
+      "end": "2026-12-17T20:14:04.389247+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.060223,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 462848
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.938592864200473,
+          "status": "TIMEOUT",
+          "seconds": 24.964081,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 46137344
+        }
+      ],
+      "seconds": 30.025488135799527,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 1317945344,
+      "max_rss_bytes": 1302999040
+    },
+    {
+      "gbd": "695d8f6a2ee6e89e5a4f5d94abc3aca6",
+      "family": "hamiltonian",
+      "cpu": 50,
+      "engine": "kissat",
+      "start": "2026-12-17T20:12:40.076469+00:00",
+      "end": "2026-12-17T20:12:40.446509+00:00",
+      "status": "SAT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "SAT",
+          "seconds": 0.074798,
+          "exit_code": 10,
+          "output_bytes": 1630,
+          "trace_bytes": 352379,
+          "claimed": "sat",
+          "certificate": "model",
+          "answer_sha256": "55fc6fca58cb19555ae1b3f1e06e9c287c4a22e33f077cd741a13fd9c0ea8f7d",
+          "check_seconds": 0.002505
+        }
+      ],
+      "seconds": 0.074798,
+      "par2": 0.074798,
+      "oom": 0,
+      "cgroup_peak": 17809408,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "695d8f6a2ee6e89e5a4f5d94abc3aca6",
+      "family": "hamiltonian",
+      "cpu": 50,
+      "engine": "atlas",
+      "start": "2026-12-17T20:12:40.447187+00:00",
+      "end": "2026-12-17T20:12:41.935994+00:00",
+      "status": "SAT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "SAT",
+          "seconds": 1.299801,
+          "exit_code": 10,
+          "output_bytes": 1967,
+          "trace_bytes": 12017830,
+          "stats": {
+            "path": "cdcl",
+            "stream": 0,
+            "warmup": 0,
+            "scans": 1,
+            "residual": 0,
+            "match_hints": 0,
+            "load_us": 2534,
+            "solve_us": 1251511,
+            "verify_us": 105,
+            "screen_us": 0,
+            "support_rows": 0,
+            "projected": 0,
+            "gates": 0,
+            "split_steps": 0,
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "core_rows": 0,
+            "copies": 0,
+            "copy_steps": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 46,
+            "columns": 98,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 47598,
+            "decisions": 73884
+          },
+          "claimed": "sat",
+          "certificate": "model",
+          "answer_sha256": "403e87d3ea1abe3ab5cfb61a658d4102cdf1dd31e1c74677ed34b03b1e675f55",
+          "check_seconds": 0.002901
+        }
+      ],
+      "seconds": 1.299801,
+      "par2": 1.299801,
+      "oom": 0,
+      "cgroup_peak": 30765056,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "695d8f6a2ee6e89e5a4f5d94abc3aca6",
+      "family": "hamiltonian",
+      "cpu": 50,
+      "engine": "handoff",
+      "start": "2026-12-17T20:12:41.937099+00:00",
+      "end": "2026-12-17T20:12:43.438852+00:00",
+      "status": "SAT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "SAT",
+          "seconds": 1.299257,
+          "exit_code": 10,
+          "output_bytes": 1967,
+          "trace_bytes": 12017830,
+          "stats": {
+            "path": "cdcl",
+            "stream": 0,
+            "warmup": 0,
+            "scans": 1,
+            "residual": 0,
+            "match_hints": 0,
+            "load_us": 2726,
+            "solve_us": 1263605,
+            "verify_us": 104,
+            "screen_us": 0,
+            "support_rows": 0,
+            "projected": 0,
+            "gates": 0,
+            "split_steps": 0,
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "core_rows": 0,
+            "copies": 0,
+            "copy_steps": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 46,
+            "columns": 98,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 47598,
+            "decisions": 73884
+          },
+          "claimed": "sat",
+          "certificate": "model",
+          "answer_sha256": "053e1d91e7bb895fd2e0c9c5579de48bea0ee346e0418be87fd187efde266a9b",
+          "check_seconds": 0.002725
+        }
+      ],
+      "seconds": 1.299257,
+      "par2": 1.299257,
+      "oom": 0,
+      "cgroup_peak": 30482432,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "16ff47a05b769ed6a04c7175cfc6da55",
+      "family": "circuit-equivalence-checking",
+      "cpu": 51,
+      "engine": "atlas",
+      "start": "2026-12-17T20:12:40.076696+00:00",
+      "end": "2026-12-17T20:13:10.402072+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.003271,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 215146496
+        }
+      ],
+      "seconds": 30.003271,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 243609600,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "16ff47a05b769ed6a04c7175cfc6da55",
+      "family": "circuit-equivalence-checking",
+      "cpu": 51,
+      "engine": "kissat",
+      "start": "2026-12-17T20:13:10.402714+00:00",
+      "end": "2026-12-17T20:13:40.758566+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.006387,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 126877696
+        }
+      ],
+      "seconds": 30.006387,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 156528640,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "16ff47a05b769ed6a04c7175cfc6da55",
+      "family": "circuit-equivalence-checking",
+      "cpu": 51,
+      "engine": "handoff",
+      "start": "2026-12-17T20:13:40.759240+00:00",
+      "end": "2026-12-17T20:14:10.967221+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.002801,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 39731200
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.990410624071956,
+          "status": "TIMEOUT",
+          "seconds": 24.993868,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 104857600
+        }
+      ],
+      "seconds": 30.003457375928043,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 137392128,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "8af30680e9329ae30c2cdbece636c470",
+      "family": "cryptography-simon",
+      "cpu": 52,
+      "engine": "kissat",
+      "start": "2026-12-17T20:12:40.080233+00:00",
+      "end": "2026-12-17T20:12:40.384115+00:00",
+      "status": "SAT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "SAT",
+          "seconds": 0.004774,
+          "exit_code": 10,
+          "output_bytes": 20566,
+          "trace_bytes": 1581,
+          "claimed": "sat",
+          "certificate": "model",
+          "answer_sha256": "c6e67a2881adb8e3d67ab6870c269859f78d641df9ee8ba8b553ea49436a09a1",
+          "check_seconds": 0.010572
+        }
+      ],
+      "seconds": 0.004774,
+      "par2": 0.004774,
+      "oom": 0,
+      "cgroup_peak": 17592320,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "8af30680e9329ae30c2cdbece636c470",
+      "family": "cryptography-simon",
+      "cpu": 52,
+      "engine": "handoff",
+      "start": "2026-12-17T20:12:40.384677+00:00",
+      "end": "2026-12-17T20:12:40.577461+00:00",
+      "status": "SAT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "SAT",
+          "seconds": 0.009988,
+          "exit_code": 10,
+          "output_bytes": 20506,
+          "trace_bytes": 6421,
+          "stats": {
+            "path": "cdcl",
+            "stream": 0,
+            "warmup": 256,
+            "scans": 0,
+            "residual": 0,
+            "match_hints": 0,
+            "load_us": 4090,
+            "solve_us": 5837,
+            "verify_us": 416,
+            "screen_us": 0,
+            "support_rows": 0,
+            "projected": 0,
+            "gates": 0,
+            "split_steps": 0,
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "core_rows": 0,
+            "copies": 0,
+            "copy_steps": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "claimed": "sat",
+          "certificate": "model",
+          "answer_sha256": "d1046f5e4d737060ac3ca4f57959521a81a72838874f9acc454c64bf19ff22c5",
+          "check_seconds": 0.010145
+        }
+      ],
+      "seconds": 0.009988,
+      "par2": 0.009988,
+      "oom": 0,
+      "cgroup_peak": 18755584,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "8af30680e9329ae30c2cdbece636c470",
+      "family": "cryptography-simon",
+      "cpu": 52,
+      "engine": "atlas",
+      "start": "2026-12-17T20:12:40.578140+00:00",
+      "end": "2026-12-17T20:12:40.765568+00:00",
+      "status": "SAT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "SAT",
+          "seconds": 0.009647,
+          "exit_code": 10,
+          "output_bytes": 20506,
+          "trace_bytes": 6421,
+          "stats": {
+            "path": "cdcl",
+            "stream": 0,
+            "warmup": 256,
+            "scans": 0,
+            "residual": 0,
+            "match_hints": 0,
+            "load_us": 4121,
+            "solve_us": 5859,
+            "verify_us": 431,
+            "screen_us": 0,
+            "support_rows": 0,
+            "projected": 0,
+            "gates": 0,
+            "split_steps": 0,
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "core_rows": 0,
+            "copies": 0,
+            "copy_steps": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "claimed": "sat",
+          "certificate": "model",
+          "answer_sha256": "b6ace39303c79927b3ec0e1f3a1537d0dd9acf0ee49a943b3d13569c95a64bbb",
+          "check_seconds": 0.010227
+        }
+      ],
+      "seconds": 0.009647,
+      "par2": 0.009647,
+      "oom": 0,
+      "cgroup_peak": 19136512,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "9a839badecb20dcf505ec79eedd3753a",
+      "family": "diagnosis",
+      "cpu": 53,
+      "engine": "handoff",
+      "start": "2026-12-17T20:12:40.077573+00:00",
+      "end": "2026-12-17T20:17:51.226489+00:00",
+      "status": "UNSAT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.016102,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 49713152
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.976527638733387,
+          "status": "UNSAT",
+          "seconds": 23.077167,
+          "exit_code": 20,
+          "output_bytes": 16,
+          "trace_bytes": 206025274,
+          "claimed": "unsat",
+          "certificate": "DRAT",
+          "answer_sha256": "bde6e1eede96772c07c8ce29fd18088863815bd043aa59a06f11f5838cf8a162",
+          "proof_sha256": "89bb63c5ab70bc2ae568828dd4645c340213bbd6577b77a2e582bb9f2add9cd3",
+          "check_seconds": 282.577865
+        }
+      ],
+      "seconds": 28.100639361266612,
+      "par2": 28.100639361266612,
+      "oom": 0,
+      "cgroup_peak": 421511168,
+      "max_rss_bytes": 197431296
+    },
+    {
+      "gbd": "9a839badecb20dcf505ec79eedd3753a",
+      "family": "diagnosis",
+      "cpu": 53,
+      "engine": "kissat",
+      "start": "2026-12-17T20:17:51.227087+00:00",
+      "end": "2026-12-17T20:22:47.340800+00:00",
+      "status": "UNSAT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "UNSAT",
+          "seconds": 20.321727,
+          "exit_code": 20,
+          "output_bytes": 16,
+          "trace_bytes": 206025274,
+          "claimed": "unsat",
+          "certificate": "DRAT",
+          "answer_sha256": "bde6e1eede96772c07c8ce29fd18088863815bd043aa59a06f11f5838cf8a162",
+          "proof_sha256": "89bb63c5ab70bc2ae568828dd4645c340213bbd6577b77a2e582bb9f2add9cd3",
+          "check_seconds": 275.449379
+        }
+      ],
+      "seconds": 20.321727,
+      "par2": 20.321727,
+      "oom": 0,
+      "cgroup_peak": 419835904,
+      "max_rss_bytes": 197431296
+    },
+    {
+      "gbd": "9a839badecb20dcf505ec79eedd3753a",
+      "family": "diagnosis",
+      "cpu": 53,
+      "engine": "atlas",
+      "start": "2026-12-17T20:22:47.341382+00:00",
+      "end": "2026-12-17T20:23:17.594482+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.015016,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 424714240
+        }
+      ],
+      "seconds": 30.015016,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 556503040,
+      "max_rss_bytes": 175661056
+    },
+    {
+      "gbd": "2925ee90763e08b2f7e79c7c713c86b9",
+      "family": "at-least-two-sol",
+      "cpu": 54,
+      "engine": "handoff",
+      "start": "2026-12-17T20:12:40.081508+00:00",
+      "end": "2026-12-17T20:13:10.456258+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.03831,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 23203840
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.95689228735864,
+          "status": "TIMEOUT",
+          "seconds": 24.977247,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 293601280
+        }
+      ],
+      "seconds": 30.020354712641357,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 700612608,
+      "max_rss_bytes": 675684352
+    },
+    {
+      "gbd": "2925ee90763e08b2f7e79c7c713c86b9",
+      "family": "at-least-two-sol",
+      "cpu": 54,
+      "engine": "kissat",
+      "start": "2026-12-17T20:13:10.456800+00:00",
+      "end": "2026-12-17T20:13:40.823693+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.017802,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 307232768
+        }
+      ],
+      "seconds": 30.017802,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 554721280,
+      "max_rss_bytes": 370515968
+    },
+    {
+      "gbd": "2925ee90763e08b2f7e79c7c713c86b9",
+      "family": "at-least-two-sol",
+      "cpu": 54,
+      "engine": "atlas",
+      "start": "2026-12-17T20:13:40.824354+00:00",
+      "end": "2026-12-17T20:14:11.114776+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.046797,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 372203520
+        }
+      ],
+      "seconds": 30.046797,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 1293168640,
+      "max_rss_bytes": 1112621056
+    },
+    {
+      "gbd": "334aa882de28856fc8c75885285d2a3c",
+      "family": "hamiltonian-cycle",
+      "cpu": 55,
+      "engine": "handoff",
+      "start": "2026-12-17T20:12:40.081419+00:00",
+      "end": "2026-12-17T20:13:10.404101+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.009948,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 33701888
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.98356508091092,
+          "status": "TIMEOUT",
+          "seconds": 24.987867,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 136314880
+        }
+      ],
+      "seconds": 30.00430191908908,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 196755456,
+      "max_rss_bytes": 74297344
+    },
+    {
+      "gbd": "334aa882de28856fc8c75885285d2a3c",
+      "family": "hamiltonian-cycle",
+      "cpu": 55,
+      "engine": "atlas",
+      "start": "2026-12-17T20:13:10.405326+00:00",
+      "end": "2026-12-17T20:13:40.772737+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.008761,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 262238208
+        }
+      ],
+      "seconds": 30.008761,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 348033024,
+      "max_rss_bytes": 84135936
+    },
+    {
+      "gbd": "334aa882de28856fc8c75885285d2a3c",
+      "family": "hamiltonian-cycle",
+      "cpu": 55,
+      "engine": "kissat",
+      "start": "2026-12-17T20:13:40.773271+00:00",
+      "end": "2026-12-17T20:14:10.981086+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.008299,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 149946368
+        }
+      ],
+      "seconds": 30.008299,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 209076224,
+      "max_rss_bytes": 44191744
+    },
+    {
+      "gbd": "5e933a625099cc1ec6a8299a7848a2ae",
+      "family": "hypertree-decomposition",
+      "cpu": 56,
+      "engine": "atlas",
+      "start": "2026-12-17T20:12:40.080719+00:00",
+      "end": "2026-12-17T20:12:46.813262+00:00",
+      "status": "OOM",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "ERROR",
+          "seconds": 6.0429,
+          "exit_code": -9,
+          "output_bytes": 0,
+          "trace_bytes": 0,
+          "detail": "[]"
+        }
+      ],
+      "seconds": 6.0429,
+      "par2": 60,
+      "oom": 1,
+      "cgroup_peak": 1799999488,
+      "max_rss_bytes": 1784553472
+    },
+    {
+      "gbd": "5e933a625099cc1ec6a8299a7848a2ae",
+      "family": "hypertree-decomposition",
+      "cpu": 56,
+      "engine": "handoff",
+      "start": "2026-12-17T20:12:46.814116+00:00",
+      "end": "2026-12-17T20:13:17.526470+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.139027,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 0
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.859957175329328,
+          "status": "TIMEOUT",
+          "seconds": 24.894015,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 44040192
+        }
+      ],
+      "seconds": 30.034057824670672,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 1561452544,
+      "max_rss_bytes": 1500745728
+    },
+    {
+      "gbd": "5e933a625099cc1ec6a8299a7848a2ae",
+      "family": "hypertree-decomposition",
+      "cpu": 56,
+      "engine": "kissat",
+      "start": "2026-12-17T20:13:17.527363+00:00",
+      "end": "2026-12-17T20:13:48.150200+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.036821,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 44040192
+        }
+      ],
+      "seconds": 30.036821,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 1561468928,
+      "max_rss_bytes": 1500565504
+    },
+    {
+      "gbd": "474e9594ec7885cb1bebf66073eb2de2",
+      "family": "fixed-shape-random",
+      "cpu": 57,
+      "engine": "handoff",
+      "start": "2026-12-17T20:12:40.081726+00:00",
+      "end": "2026-12-17T20:13:10.419711+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.002743,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 41824256
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.989285085350275,
+          "status": "TIMEOUT",
+          "seconds": 24.993248,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 235929600
+        }
+      ],
+      "seconds": 30.003962914649726,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 266797056,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "474e9594ec7885cb1bebf66073eb2de2",
+      "family": "fixed-shape-random",
+      "cpu": 57,
+      "engine": "kissat",
+      "start": "2026-12-17T20:13:10.420618+00:00",
+      "end": "2026-12-17T20:13:40.763193+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.006513,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 277872640
+        }
+      ],
+      "seconds": 30.006513,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 310083584,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "474e9594ec7885cb1bebf66073eb2de2",
+      "family": "fixed-shape-random",
+      "cpu": 57,
+      "engine": "atlas",
+      "start": "2026-12-17T20:13:40.763942+00:00",
+      "end": "2026-12-17T20:13:46.551930+00:00",
+      "status": "SAT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "SAT",
+          "seconds": 5.585626,
+          "exit_code": 10,
+          "output_bytes": 19583,
+          "trace_bytes": 47028802,
+          "stats": {
+            "path": "cdcl",
+            "stream": 0,
+            "warmup": 256,
+            "scans": 1,
+            "residual": 0,
+            "match_hints": 0,
+            "load_us": 3593,
+            "solve_us": 5562408,
+            "verify_us": 486,
+            "screen_us": 0,
+            "support_rows": 0,
+            "projected": 0,
+            "gates": 0,
+            "split_steps": 0,
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "core_rows": 0,
+            "copies": 0,
+            "copy_steps": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 136283,
+            "decisions": 1020060
+          },
+          "claimed": "sat",
+          "certificate": "model",
+          "answer_sha256": "78a68f1ecef0964dc564f3a40f0f34f6c873b147c3e32c8247fef9c958bcc6d9",
+          "check_seconds": 0.008493
+        }
+      ],
+      "seconds": 5.585626,
+      "par2": 5.585626,
+      "oom": 0,
+      "cgroup_peak": 70696960,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "3ef7fa06c6380f12cfe2970873da6fb1",
+      "family": "grs-fp-comm",
+      "cpu": 58,
+      "engine": "atlas",
+      "start": "2026-12-17T20:12:40.085297+00:00",
+      "end": "2026-12-17T20:13:10.447011+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.012917,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 444817408
+        }
+      ],
+      "seconds": 30.012917,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 580718592,
+      "max_rss_bytes": 149975040
+    },
+    {
+      "gbd": "3ef7fa06c6380f12cfe2970873da6fb1",
+      "family": "grs-fp-comm",
+      "cpu": 58,
+      "engine": "handoff",
+      "start": "2026-12-17T20:13:10.447612+00:00",
+      "end": "2026-12-17T20:13:40.769031+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.01145,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 78143488
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.975530279800296,
+          "status": "TIMEOUT",
+          "seconds": 24.987142,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 143654912
+        }
+      ],
+      "seconds": 30.011611720199703,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 231383040,
+      "max_rss_bytes": 149450752
+    },
+    {
+      "gbd": "3ef7fa06c6380f12cfe2970873da6fb1",
+      "family": "grs-fp-comm",
+      "cpu": 58,
+      "engine": "kissat",
+      "start": "2026-12-17T20:13:40.769434+00:00",
+      "end": "2026-12-17T20:14:10.983080+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.010538,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 176160768
+        }
+      ],
+      "seconds": 30.010538,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 256368640,
+      "max_rss_bytes": 75829248
+    },
+    {
+      "gbd": "b99ba7e9113280393c64863dfbfa2c3b",
+      "family": "mechanical-master-key",
+      "cpu": 59,
+      "engine": "handoff",
+      "start": "2026-12-17T20:12:40.084089+00:00",
+      "end": "2026-12-17T20:13:10.403505+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.002799,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 43438080
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.99053311534226,
+          "status": "TIMEOUT",
+          "seconds": 24.994388,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 112197632
+        }
+      ],
+      "seconds": 30.00385488465774,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 141582336,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "b99ba7e9113280393c64863dfbfa2c3b",
+      "family": "mechanical-master-key",
+      "cpu": 59,
+      "engine": "kissat",
+      "start": "2026-12-17T20:13:10.405007+00:00",
+      "end": "2026-12-17T20:13:40.762995+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.003188,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 128974848
+        }
+      ],
+      "seconds": 30.003188,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 161308672,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "b99ba7e9113280393c64863dfbfa2c3b",
+      "family": "mechanical-master-key",
+      "cpu": 59,
+      "engine": "atlas",
+      "start": "2026-12-17T20:13:40.763892+00:00",
+      "end": "2026-12-17T20:14:10.981297+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.003391,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 229859328
+        }
+      ],
+      "seconds": 30.003391,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 259670016,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "0ed8c06438673f179985a79b9d6a9fe4",
+      "family": "graph-isomorphism",
+      "cpu": 60,
+      "engine": "handoff",
+      "start": "2026-12-17T20:12:40.084919+00:00",
+      "end": "2026-12-17T20:12:48.714499+00:00",
+      "status": "UNSAT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "UNSAT",
+          "seconds": 3.645251,
+          "exit_code": 20,
+          "output_bytes": 379,
+          "trace_bytes": 95258903,
+          "stats": {
+            "path": "support",
+            "stream": 0,
+            "warmup": 0,
+            "scans": 0,
+            "residual": 0,
+            "match_hints": 0,
+            "load_us": 0,
+            "solve_us": 3612351,
+            "verify_us": 0,
+            "screen_us": 161,
+            "support_rows": 128,
+            "projected": 0,
+            "gates": 0,
+            "split_steps": 0,
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "core_rows": 0,
+            "copies": 0,
+            "copy_steps": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 86981,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "claimed": "unsat",
+          "certificate": "LRAT",
+          "answer_sha256": "75333dedb8cf792bbadb72430bf868ac82f78b9176c5b7bd80a7d29695061fb4",
+          "proof_sha256": "46e7f7ea9b067bef03b15e8d30344495911de75856727f7b5dda10f64547a463",
+          "check_seconds": 4.484001
+        }
+      ],
+      "seconds": 3.645251,
+      "par2": 3.645251,
+      "oom": 0,
+      "cgroup_peak": 431050752,
+      "max_rss_bytes": 319959040
+    },
+    {
+      "gbd": "0ed8c06438673f179985a79b9d6a9fe4",
+      "family": "graph-isomorphism",
+      "cpu": 60,
+      "engine": "kissat",
+      "start": "2026-12-17T20:12:48.715445+00:00",
+      "end": "2026-12-17T20:13:19.096077+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.009546,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 12582912
+        }
+      ],
+      "seconds": 30.009546,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 527228928,
+      "max_rss_bytes": 499343360
+    },
+    {
+      "gbd": "0ed8c06438673f179985a79b9d6a9fe4",
+      "family": "graph-isomorphism",
+      "cpu": 60,
+      "engine": "atlas",
+      "start": "2026-12-17T20:13:19.096969+00:00",
+      "end": "2026-12-17T20:13:28.420266+00:00",
+      "status": "UNSAT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "UNSAT",
+          "seconds": 4.359397,
+          "exit_code": 20,
+          "output_bytes": 379,
+          "trace_bytes": 95258903,
+          "stats": {
+            "path": "support",
+            "stream": 0,
+            "warmup": 0,
+            "scans": 0,
+            "residual": 0,
+            "match_hints": 0,
+            "load_us": 0,
+            "solve_us": 4328214,
+            "verify_us": 0,
+            "screen_us": 187,
+            "support_rows": 128,
+            "projected": 0,
+            "gates": 0,
+            "split_steps": 0,
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "core_rows": 0,
+            "copies": 0,
+            "copy_steps": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 86981,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "claimed": "unsat",
+          "certificate": "LRAT",
+          "answer_sha256": "c79f294f4fe8e06d339fdfe8a2a2b42cec06daa9ae10f46f7aea625225898482",
+          "proof_sha256": "46e7f7ea9b067bef03b15e8d30344495911de75856727f7b5dda10f64547a463",
+          "check_seconds": 4.487706
+        }
+      ],
+      "seconds": 4.359397,
+      "par2": 4.359397,
+      "oom": 0,
+      "cgroup_peak": 431247360,
+      "max_rss_bytes": 319959040
+    },
+    {
+      "gbd": "29b7d5a498eff7a98fcd03a273eaeba3",
+      "family": "hypertree-decomposition",
+      "cpu": 61,
+      "engine": "kissat",
+      "start": "2026-12-17T20:12:40.085690+00:00",
+      "end": "2026-12-17T20:13:10.872371+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.043101,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 62914560
+        }
+      ],
+      "seconds": 30.043101,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 1799999488,
+      "max_rss_bytes": 1758445568
+    },
+    {
+      "gbd": "29b7d5a498eff7a98fcd03a273eaeba3",
+      "family": "hypertree-decomposition",
+      "cpu": 61,
+      "engine": "atlas",
+      "start": "2026-12-17T20:13:10.873312+00:00",
+      "end": "2026-12-17T20:13:17.798180+00:00",
+      "status": "OOM",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "ERROR",
+          "seconds": 6.144527,
+          "exit_code": -9,
+          "output_bytes": 0,
+          "trace_bytes": 0,
+          "detail": "[]"
+        }
+      ],
+      "seconds": 6.144527,
+      "par2": 60,
+      "oom": 1,
+      "cgroup_peak": 1799999488,
+      "max_rss_bytes": 1783668736
+    },
+    {
+      "gbd": "29b7d5a498eff7a98fcd03a273eaeba3",
+      "family": "hypertree-decomposition",
+      "cpu": 61,
+      "engine": "handoff",
+      "start": "2026-12-17T20:13:17.798917+00:00",
+      "end": "2026-12-17T20:13:48.459304+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.129088,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 0
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.86992127262056,
+          "status": "TIMEOUT",
+          "seconds": 24.906318,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 62914560
+        }
+      ],
+      "seconds": 30.03639672737944,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 1797177344,
+      "max_rss_bytes": 1717092352
+    },
+    {
+      "gbd": "09befe1ffd4e02a988cadecd0a012261",
+      "family": "graceful-production",
+      "cpu": 62,
+      "engine": "handoff",
+      "start": "2026-12-17T20:12:40.086279+00:00",
+      "end": "2026-12-17T20:12:44.789618+00:00",
+      "status": "OOM",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "ERROR",
+          "seconds": 4.104052,
+          "exit_code": -9,
+          "output_bytes": 0,
+          "trace_bytes": 69632,
+          "detail": "[]"
+        }
+      ],
+      "seconds": 4.104052,
+      "par2": 60,
+      "oom": 1,
+      "cgroup_peak": 1799999488,
+      "max_rss_bytes": 1784680448
+    },
+    {
+      "gbd": "09befe1ffd4e02a988cadecd0a012261",
+      "family": "graceful-production",
+      "cpu": 62,
+      "engine": "atlas",
+      "start": "2026-12-17T20:12:44.790481+00:00",
+      "end": "2026-12-17T20:12:49.552743+00:00",
+      "status": "OOM",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "ERROR",
+          "seconds": 4.156977,
+          "exit_code": -9,
+          "output_bytes": 0,
+          "trace_bytes": 69632,
+          "detail": "[]"
+        }
+      ],
+      "seconds": 4.156977,
+      "par2": 60,
+      "oom": 1,
+      "cgroup_peak": 1799999488,
+      "max_rss_bytes": 1784455168
+    },
+    {
+      "gbd": "09befe1ffd4e02a988cadecd0a012261",
+      "family": "graceful-production",
+      "cpu": 62,
+      "engine": "kissat",
+      "start": "2026-12-17T20:12:49.553431+00:00",
+      "end": "2026-12-17T20:13:07.932127+00:00",
+      "status": "SAT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "SAT",
+          "seconds": 3.499479,
+          "exit_code": 10,
+          "output_bytes": 21522931,
+          "trace_bytes": 17542071,
+          "claimed": "sat",
+          "certificate": "model",
+          "answer_sha256": "a191e3cad0d67d1f5f02a0b85e2afb7924cd2cd931a0b917b7251736e5e73312",
+          "check_seconds": 14.129793
+        }
+      ],
+      "seconds": 3.499479,
+      "par2": 3.499479,
+      "oom": 0,
+      "cgroup_peak": 1219305472,
+      "max_rss_bytes": 1171083264
+    },
+    {
+      "gbd": "96977e8e00a3728097861502a449e343",
+      "family": "mechanical-master-key",
+      "cpu": 63,
+      "engine": "atlas",
+      "start": "2026-12-17T20:12:40.086874+00:00",
+      "end": "2026-12-17T20:13:10.420184+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.0084,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 222175232
+        }
+      ],
+      "seconds": 30.0084,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 253521920,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "96977e8e00a3728097861502a449e343",
+      "family": "mechanical-master-key",
+      "cpu": 63,
+      "engine": "kissat",
+      "start": "2026-12-17T20:13:10.421007+00:00",
+      "end": "2026-12-17T20:13:40.764142+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.007438,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 132120576
+        }
+      ],
+      "seconds": 30.007438,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 163901440,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "96977e8e00a3728097861502a449e343",
+      "family": "mechanical-master-key",
+      "cpu": 63,
+      "engine": "handoff",
+      "start": "2026-12-17T20:13:40.764532+00:00",
+      "end": "2026-12-17T20:14:10.967669+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.005874,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 44859392
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.985725892707705,
+          "status": "TIMEOUT",
+          "seconds": 24.989643,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 118489088
+        }
+      ],
+      "seconds": 30.003917107292295,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 152506368,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "1a92907cdec0528583a8f49a818b406d",
+      "family": "algorithm-equivalence-checking",
+      "cpu": 44,
+      "engine": "handoff",
+      "start": "2026-12-17T20:14:10.834129+00:00",
+      "end": "2026-12-17T20:14:41.040264+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.005461,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 57061376
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.986134808510542,
+          "status": "TIMEOUT",
+          "seconds": 24.99095,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 214958080
+        }
+      ],
+      "seconds": 30.00481519148946,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 246730752,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "1a92907cdec0528583a8f49a818b406d",
+      "family": "algorithm-equivalence-checking",
+      "cpu": 44,
+      "engine": "kissat",
+      "start": "2026-12-17T20:14:41.040881+00:00",
+      "end": "2026-12-17T20:15:11.252207+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.005903,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 260046848
+        }
+      ],
+      "seconds": 30.005903,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 292331520,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "1a92907cdec0528583a8f49a818b406d",
+      "family": "algorithm-equivalence-checking",
+      "cpu": 44,
+      "engine": "atlas",
+      "start": "2026-12-17T20:15:11.252927+00:00",
+      "end": "2026-12-17T20:15:41.479536+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.006019,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 356532224
+        }
+      ],
+      "seconds": 30.006019,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 384634880,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "9da32436de386f3b4f8e6ec1db552349",
+      "family": "hamiltonian-cycle",
+      "cpu": 45,
+      "engine": "atlas",
+      "start": "2026-12-17T20:14:10.951966+00:00",
+      "end": "2026-12-17T20:14:41.178950+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.010408,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 224804864
+        }
+      ],
+      "seconds": 30.010408,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 341073920,
+      "max_rss_bytes": 117047296
+    },
+    {
+      "gbd": "9da32436de386f3b4f8e6ec1db552349",
+      "family": "hamiltonian-cycle",
+      "cpu": 45,
+      "engine": "handoff",
+      "start": "2026-12-17T20:14:41.179447+00:00",
+      "end": "2026-12-17T20:15:11.392167+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.010129,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 25030656
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.985390895977616,
+          "status": "TIMEOUT",
+          "seconds": 24.991784,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 156237824
+        }
+      ],
+      "seconds": 30.006393104022383,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 254054400,
+      "max_rss_bytes": 103460864
+    },
+    {
+      "gbd": "9da32436de386f3b4f8e6ec1db552349",
+      "family": "hamiltonian-cycle",
+      "cpu": 45,
+      "engine": "kissat",
+      "start": "2026-12-17T20:15:11.392788+00:00",
+      "end": "2026-12-17T20:15:41.601123+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.008308,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 198180864
+        }
+      ],
+      "seconds": 30.008308,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 298500096,
+      "max_rss_bytes": 91582464
+    },
+    {
+      "gbd": "9b5f767eb5c14eb888d51acf70e045c8",
+      "family": "bitvector",
+      "cpu": 46,
+      "engine": "handoff",
+      "start": "2026-12-17T20:12:40.757164+00:00",
+      "end": "2026-12-17T20:13:19.453026+00:00",
+      "status": "UNSAT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.007083,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 73310208
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.982804531231523,
+          "status": "UNSAT",
+          "seconds": 19.453894,
+          "exit_code": 20,
+          "output_bytes": 16,
+          "trace_bytes": 158048807,
+          "claimed": "unsat",
+          "certificate": "DRAT",
+          "answer_sha256": "bde6e1eede96772c07c8ce29fd18088863815bd043aa59a06f11f5838cf8a162",
+          "proof_sha256": "59f668a3309d56f3b15b867b2adeea357c593b1a794f2b657cfb34f3f50db814",
+          "check_seconds": 13.914954
+        }
+      ],
+      "seconds": 24.471089468768476,
+      "par2": 24.471089468768476,
+      "oom": 0,
+      "cgroup_peak": 333115392,
+      "max_rss_bytes": 159297536
+    },
+    {
+      "gbd": "9b5f767eb5c14eb888d51acf70e045c8",
+      "family": "bitvector",
+      "cpu": 46,
+      "engine": "atlas",
+      "start": "2026-12-17T20:13:19.453690+00:00",
+      "end": "2026-12-17T20:13:36.636707+00:00",
+      "status": "UNSAT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "UNSAT",
+          "seconds": 13.953288,
+          "exit_code": 20,
+          "output_bytes": 385,
+          "trace_bytes": 204611481,
+          "stats": {
+            "path": "cdcl",
+            "stream": 0,
+            "warmup": 256,
+            "scans": 1,
+            "residual": 0,
+            "match_hints": 0,
+            "load_us": 11570,
+            "solve_us": 13937527,
+            "verify_us": 0,
+            "screen_us": 0,
+            "support_rows": 0,
+            "projected": 0,
+            "gates": 0,
+            "split_steps": 0,
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "core_rows": 0,
+            "copies": 0,
+            "copy_steps": 0,
+            "parity": 1,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 211176,
+            "decisions": 936448
+          },
+          "claimed": "unsat",
+          "certificate": "LRAT",
+          "answer_sha256": "52fb2df29dccb8b5d3e4a1c54c196353314300ea5d1c1cd262aab9e5f2fb83bb",
+          "proof_sha256": "579e8ce9f64a6d325109acf6ece8bc62792868bd367681a7a6ca76cb366655af",
+          "check_seconds": 2.876866
+        }
+      ],
+      "seconds": 13.953288,
+      "par2": 13.953288,
+      "oom": 0,
+      "cgroup_peak": 259837952,
+      "max_rss_bytes": 38916096
+    },
+    {
+      "gbd": "9b5f767eb5c14eb888d51acf70e045c8",
+      "family": "bitvector",
+      "cpu": 46,
+      "engine": "kissat",
+      "start": "2026-12-17T20:13:36.637690+00:00",
+      "end": "2026-12-17T20:14:10.241804+00:00",
+      "status": "UNSAT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "UNSAT",
+          "seconds": 19.40932,
+          "exit_code": 20,
+          "output_bytes": 16,
+          "trace_bytes": 158048807,
+          "claimed": "unsat",
+          "certificate": "DRAT",
+          "answer_sha256": "bde6e1eede96772c07c8ce29fd18088863815bd043aa59a06f11f5838cf8a162",
+          "proof_sha256": "59f668a3309d56f3b15b867b2adeea357c593b1a794f2b657cfb34f3f50db814",
+          "check_seconds": 13.884241
+        }
+      ],
+      "seconds": 19.40932,
+      "par2": 19.40932,
+      "oom": 0,
+      "cgroup_peak": 332992512,
+      "max_rss_bytes": 159301632
+    },
+    {
+      "gbd": "64cb3656e0c03b3db7033ee9b987f280",
+      "family": "edge-matching",
+      "cpu": 47,
+      "engine": "handoff",
+      "start": "2026-12-17T20:13:45.115471+00:00",
+      "end": "2026-12-17T20:14:15.324574+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.00621,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 68534272
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.983574053272605,
+          "status": "TIMEOUT",
+          "seconds": 24.988141,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 192937984
+        }
+      ],
+      "seconds": 30.004566946727394,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 228773888,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "64cb3656e0c03b3db7033ee9b987f280",
+      "family": "edge-matching",
+      "cpu": 47,
+      "engine": "atlas",
+      "start": "2026-12-17T20:14:15.325304+00:00",
+      "end": "2026-12-17T20:14:39.295126+00:00",
+      "status": "SAT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "SAT",
+          "seconds": 23.741824,
+          "exit_code": 10,
+          "output_bytes": 13705,
+          "trace_bytes": 315159447,
+          "stats": {
+            "path": "cdcl",
+            "stream": 0,
+            "warmup": 256,
+            "scans": 1,
+            "residual": 0,
+            "match_hints": 0,
+            "load_us": 6962,
+            "solve_us": 23697013,
+            "verify_us": 955,
+            "screen_us": 0,
+            "support_rows": 0,
+            "projected": 0,
+            "gates": 0,
+            "split_steps": 0,
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "core_rows": 0,
+            "copies": 0,
+            "copy_steps": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 151,
+            "columns": 1184,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 366542,
+            "decisions": 1671364
+          },
+          "claimed": "sat",
+          "certificate": "model",
+          "answer_sha256": "63b9b064c9572e967bdf2f3974c8bcc400af25474cf6302b8591fc1b3be41ba8",
+          "check_seconds": 0.018664
+        }
+      ],
+      "seconds": 23.741824,
+      "par2": 23.741824,
+      "oom": 0,
+      "cgroup_peak": 356360192,
+      "max_rss_bytes": 29077504
+    },
+    {
+      "gbd": "64cb3656e0c03b3db7033ee9b987f280",
+      "family": "edge-matching",
+      "cpu": 47,
+      "engine": "kissat",
+      "start": "2026-12-17T20:14:39.295761+00:00",
+      "end": "2026-12-17T20:15:09.513397+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.006727,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 230686720
+        }
+      ],
+      "seconds": 30.006727,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 271736832,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "4ba2c1aa580b6497df6baf5e7e2c87be",
+      "family": "at-least-two-sol",
+      "cpu": 48,
+      "engine": "kissat",
+      "start": "2026-12-17T20:14:10.969720+00:00",
+      "end": "2026-12-17T20:14:41.194261+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.006321,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 154140672
+        }
+      ],
+      "seconds": 30.006321,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 206045184,
+      "max_rss_bytes": 38518784
+    },
+    {
+      "gbd": "4ba2c1aa580b6497df6baf5e7e2c87be",
+      "family": "at-least-two-sol",
+      "cpu": 48,
+      "engine": "atlas",
+      "start": "2026-12-17T20:14:41.194860+00:00",
+      "end": "2026-12-17T20:15:11.430299+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.009241,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 281169920
+        }
+      ],
+      "seconds": 30.009241,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 359620608,
+      "max_rss_bytes": 71200768
+    },
+    {
+      "gbd": "4ba2c1aa580b6497df6baf5e7e2c87be",
+      "family": "at-least-two-sol",
+      "cpu": 48,
+      "engine": "handoff",
+      "start": "2026-12-17T20:15:11.431049+00:00",
+      "end": "2026-12-17T20:15:41.614666+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.009154,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 44294144
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.983014291152358,
+          "status": "TIMEOUT",
+          "seconds": 24.988451,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 122683392
+        }
+      ],
+      "seconds": 30.005436708847643,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 174489600,
+      "max_rss_bytes": 58531840
+    },
+    {
+      "gbd": "e7addace716ccd5c16ff9a5650869465",
+      "family": "crafted-cec",
+      "cpu": 49,
+      "engine": "handoff",
+      "start": "2026-12-17T20:14:04.390023+00:00",
+      "end": "2026-12-17T20:14:34.589135+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.007341,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 21217280
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.98816128075123,
+          "status": "TIMEOUT",
+          "seconds": 24.993178,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 54525952
+        }
+      ],
+      "seconds": 30.005016719248772,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 85581824,
+      "max_rss_bytes": 30408704
+    },
+    {
+      "gbd": "e7addace716ccd5c16ff9a5650869465",
+      "family": "crafted-cec",
+      "cpu": 49,
+      "engine": "atlas",
+      "start": "2026-12-17T20:14:34.589861+00:00",
+      "end": "2026-12-17T20:15:04.794644+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.007335,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 113094656
+        }
+      ],
+      "seconds": 30.007335,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 147787776,
+      "max_rss_bytes": 30408704
+    },
+    {
+      "gbd": "e7addace716ccd5c16ff9a5650869465",
+      "family": "crafted-cec",
+      "cpu": 49,
+      "engine": "kissat",
+      "start": "2026-12-17T20:15:04.795384+00:00",
+      "end": "2026-12-17T20:15:34.987910+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.006994,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 63963136
+        }
+      ],
+      "seconds": 30.006994,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 95117312,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "4c3001f8073986116d98084dde70da05",
+      "family": "fixed-shape-random",
+      "cpu": 50,
+      "engine": "kissat",
+      "start": "2026-12-17T20:12:43.439808+00:00",
+      "end": "2026-12-17T20:13:13.667184+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.006165,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 287309824
+        }
+      ],
+      "seconds": 30.006165,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 318337024,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "4c3001f8073986116d98084dde70da05",
+      "family": "fixed-shape-random",
+      "cpu": 50,
+      "engine": "atlas",
+      "start": "2026-12-17T20:13:13.668024+00:00",
+      "end": "2026-12-17T20:13:19.567481+00:00",
+      "status": "SAT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "SAT",
+          "seconds": 5.582654,
+          "exit_code": 10,
+          "output_bytes": 19271,
+          "trace_bytes": 43089458,
+          "stats": {
+            "path": "cdcl",
+            "stream": 0,
+            "warmup": 256,
+            "scans": 1,
+            "residual": 0,
+            "match_hints": 0,
+            "load_us": 3680,
+            "solve_us": 5574519,
+            "verify_us": 488,
+            "screen_us": 0,
+            "support_rows": 0,
+            "projected": 0,
+            "gates": 0,
+            "split_steps": 0,
+            "equations": 0,
+            "flips": 0,
+            "phases": 0,
+            "core_rows": 0,
+            "copies": 0,
+            "copy_steps": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 0,
+            "guided": 0,
+            "conflicts": 120283,
+            "decisions": 1082899
+          },
+          "claimed": "sat",
+          "certificate": "model",
+          "answer_sha256": "28bd2866558ca45051ba5bd1af685dab75a571affa13cde7accd9166e5e5bb66",
+          "check_seconds": 0.008377
+        }
+      ],
+      "seconds": 5.582654,
+      "par2": 5.582654,
+      "oom": 0,
+      "cgroup_peak": 66166784,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "4c3001f8073986116d98084dde70da05",
+      "family": "fixed-shape-random",
+      "cpu": 50,
+      "engine": "handoff",
+      "start": "2026-12-17T20:13:19.568379+00:00",
+      "end": "2026-12-17T20:13:49.779522+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.006287,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 40185856
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.98659243620932,
+          "status": "TIMEOUT",
+          "seconds": 24.989207,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 238026752
+        }
+      ],
+      "seconds": 30.00261456379068,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 273723392,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "b27017cae233481c679e3c3be6f00af8",
+      "family": "hardware-verification",
+      "cpu": 51,
+      "engine": "atlas",
+      "start": "2026-12-17T20:14:10.968431+00:00",
+      "end": "2026-12-17T20:14:41.393020+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.095941,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 413282304
+        }
+      ],
+      "seconds": 30.095941,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 1799999488,
+      "max_rss_bytes": 1765552128
+    },
+    {
+      "gbd": "b27017cae233481c679e3c3be6f00af8",
+      "family": "hardware-verification",
+      "cpu": 51,
+      "engine": "kissat",
+      "start": "2026-12-17T20:14:41.393758+00:00",
+      "end": "2026-12-17T20:15:11.819281+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.028731,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 528482304
+        }
+      ],
+      "seconds": 30.028731,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 1114329088,
+      "max_rss_bytes": 696078336
+    },
+    {
+      "gbd": "b27017cae233481c679e3c3be6f00af8",
+      "family": "hardware-verification",
+      "cpu": 51,
+      "engine": "handoff",
+      "start": "2026-12-17T20:15:11.820195+00:00",
+      "end": "2026-12-17T20:15:42.230148+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.074243,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 20770816
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.92124602943659,
+          "status": "TIMEOUT",
+          "seconds": 24.94819,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 467664896
+        }
+      ],
+      "seconds": 30.026943970563412,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 1149722624,
+      "max_rss_bytes": 1119150080
+    },
+    {
+      "gbd": "9ea8deb8313d93e60743638909f37d6c",
+      "family": "circuit-multiplier",
+      "cpu": 52,
+      "engine": "kissat",
+      "start": "2026-12-17T20:12:40.766322+00:00",
+      "end": "2026-12-17T20:13:10.964723+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.00665,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 112197632
+        }
+      ],
+      "seconds": 30.00665,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 142360576,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "9ea8deb8313d93e60743638909f37d6c",
+      "family": "circuit-multiplier",
+      "cpu": 52,
+      "engine": "atlas",
+      "start": "2026-12-17T20:13:10.965586+00:00",
+      "end": "2026-12-17T20:13:41.177205+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.006339,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 188239872
+        }
+      ],
+      "seconds": 30.006339,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 219058176,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "9ea8deb8313d93e60743638909f37d6c",
+      "family": "circuit-multiplier",
+      "cpu": 52,
+      "engine": "handoff",
+      "start": "2026-12-17T20:13:41.178134+00:00",
+      "end": "2026-12-17T20:14:11.370503+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.006169,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 42192896
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.98649448528886,
+          "status": "TIMEOUT",
+          "seconds": 24.990096,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 98566144
+        }
+      ],
+      "seconds": 30.003601514711143,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 128675840,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "22df1827e3253fc824cc7ce806d75e0a",
+      "family": "hamiltonian",
+      "cpu": 53,
+      "engine": "atlas",
+      "start": "2026-12-17T20:23:17.595036+00:00",
+      "end": "2026-12-17T20:23:47.804605+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.005556,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 234225664
+        }
+      ],
+      "seconds": 30.005556,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 259108864,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "22df1827e3253fc824cc7ce806d75e0a",
+      "family": "hamiltonian",
+      "cpu": 53,
+      "engine": "handoff",
+      "start": "2026-12-17T20:23:47.805186+00:00",
+      "end": "2026-12-17T20:24:15.724050+00:00",
+      "status": "SAT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.005217,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 46723072
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.987771520391107,
+          "status": "SAT",
+          "seconds": 22.717376,
+          "exit_code": 10,
+          "output_bytes": 2370,
+          "trace_bytes": 107471389,
+          "claimed": "sat",
+          "certificate": "model",
+          "answer_sha256": "fb2b28bda86fdd68760cbf9cd391c02ee71a19ad297277691a11f12cc9747910",
+          "check_seconds": 0.003432
+        }
+      ],
+      "seconds": 27.729604479608895,
+      "par2": 27.729604479608895,
+      "oom": 0,
+      "cgroup_peak": 130699264,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "22df1827e3253fc824cc7ce806d75e0a",
+      "family": "hamiltonian",
+      "cpu": 53,
+      "engine": "kissat",
+      "start": "2026-12-17T20:24:15.724563+00:00",
+      "end": "2026-12-17T20:24:38.485095+00:00",
+      "status": "SAT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "SAT",
+          "seconds": 22.567979,
+          "exit_code": 10,
+          "output_bytes": 2370,
+          "trace_bytes": 107471389,
+          "claimed": "sat",
+          "certificate": "model",
+          "answer_sha256": "fb2b28bda86fdd68760cbf9cd391c02ee71a19ad297277691a11f12cc9747910",
+          "check_seconds": 0.003416
+        }
+      ],
+      "seconds": 22.567979,
+      "par2": 22.567979,
+      "oom": 0,
+      "cgroup_peak": 130605056,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "ddc308b079b032211ac8e4ae136c2626",
+      "family": "core-based-generator",
+      "cpu": 54,
+      "engine": "handoff",
+      "start": "2026-12-17T20:14:11.115531+00:00",
+      "end": "2026-12-17T20:14:41.495952+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.074636,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 208896
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.924378033727407,
+          "status": "TIMEOUT",
+          "seconds": 24.952633,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 1048576
+        }
+      ],
+      "seconds": 30.02825496627259,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 1237295104,
+      "max_rss_bytes": 1222463488
+    },
+    {
+      "gbd": "ddc308b079b032211ac8e4ae136c2626",
+      "family": "core-based-generator",
+      "cpu": 54,
+      "engine": "atlas",
+      "start": "2026-12-17T20:14:41.496629+00:00",
+      "end": "2026-12-17T20:15:02.838957+00:00",
+      "status": "OOM",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "ERROR",
+          "seconds": 20.986649,
+          "exit_code": -9,
+          "output_bytes": 0,
+          "trace_bytes": 929792,
+          "detail": "[]"
+        }
+      ],
+      "seconds": 20.986649,
+      "par2": 60,
+      "oom": 1,
+      "cgroup_peak": 1799999488,
+      "max_rss_bytes": 1783955456
+    },
+    {
+      "gbd": "ddc308b079b032211ac8e4ae136c2626",
+      "family": "core-based-generator",
+      "cpu": 54,
+      "engine": "kissat",
+      "start": "2026-12-17T20:15:02.839621+00:00",
+      "end": "2026-12-17T20:15:33.258406+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.034448,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 2097152
+        }
+      ],
+      "seconds": 30.034448,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 911675392,
+      "max_rss_bytes": 896131072
+    },
+    {
+      "gbd": "31e843c53a76ff3961935ad55b953298",
+      "family": "circuit-equivalence-checking",
+      "cpu": 55,
+      "engine": "kissat",
+      "start": "2026-12-17T20:14:10.981929+00:00",
+      "end": "2026-12-17T20:14:41.186869+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.006291,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 125829120
+        }
+      ],
+      "seconds": 30.006291,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 154677248,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "31e843c53a76ff3961935ad55b953298",
+      "family": "circuit-equivalence-checking",
+      "cpu": 55,
+      "engine": "atlas",
+      "start": "2026-12-17T20:14:41.188077+00:00",
+      "end": "2026-12-17T20:15:11.417427+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.00621,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 222945280
+        }
+      ],
+      "seconds": 30.00621,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 250007552,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "31e843c53a76ff3961935ad55b953298",
+      "family": "circuit-equivalence-checking",
+      "cpu": 55,
+      "engine": "handoff",
+      "start": "2026-12-17T20:15:11.418146+00:00",
+      "end": "2026-12-17T20:15:41.593628+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.005976,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 37883904
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.987175296992064,
+          "status": "TIMEOUT",
+          "seconds": 24.991135,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 106954752
+        }
+      ],
+      "seconds": 30.003959703007936,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 135270400,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "6ff70a3aaf261b35b0b072f454a756be",
+      "family": "graph-isomorphism",
+      "cpu": 56,
+      "engine": "atlas",
+      "start": "2026-12-17T20:13:48.151110+00:00",
+      "end": "2026-12-17T20:13:54.458038+00:00",
+      "status": "UNSAT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "UNSAT",
+          "seconds": 3.492454,
+          "exit_code": 20,
+          "output_bytes": 385,
+          "trace_bytes": 15064132,
+          "stats": {
+            "path": "support",
+            "stream": 0,
+            "warmup": 0,
+            "scans": 0,
+            "residual": 0,
+            "match_hints": 0,
+            "load_us": 0,
+            "solve_us": 3440971,
+            "verify_us": 0,
+            "screen_us": 670,
+            "support_rows": 440,
+            "projected": 10,
+            "gates": 40,
+            "split_steps": 680,
+            "equations": 0,
+            "flips": 38,
+            "phases": 0,
+            "core_rows": 40,
+            "copies": 0,
+            "copy_steps": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 34554,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "claimed": "unsat",
+          "certificate": "LRAT",
+          "answer_sha256": "341611e42ab5ac0bacc7c005519decd30630a7fb66a182c5b7e254fe61170ba8",
+          "proof_sha256": "c54323a21ed81a3bc219c9fe3cf0a433ddfe769fd72675d3f13cd773ea590846",
+          "check_seconds": 2.449042
+        }
+      ],
+      "seconds": 3.492454,
+      "par2": 3.492454,
+      "oom": 0,
+      "cgroup_peak": 262737920,
+      "max_rss_bytes": 231714816
+    },
+    {
+      "gbd": "6ff70a3aaf261b35b0b072f454a756be",
+      "family": "graph-isomorphism",
+      "cpu": 56,
+      "engine": "handoff",
+      "start": "2026-12-17T20:13:54.458875+00:00",
+      "end": "2026-12-17T20:14:00.651502+00:00",
+      "status": "UNSAT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "UNSAT",
+          "seconds": 3.389752,
+          "exit_code": 20,
+          "output_bytes": 385,
+          "trace_bytes": 15064132,
+          "stats": {
+            "path": "support",
+            "stream": 0,
+            "warmup": 0,
+            "scans": 0,
+            "residual": 0,
+            "match_hints": 0,
+            "load_us": 0,
+            "solve_us": 3364818,
+            "verify_us": 0,
+            "screen_us": 947,
+            "support_rows": 440,
+            "projected": 10,
+            "gates": 40,
+            "split_steps": 680,
+            "equations": 0,
+            "flips": 38,
+            "phases": 0,
+            "core_rows": 40,
+            "copies": 0,
+            "copy_steps": 0,
+            "parity": 0,
+            "inputs": 0,
+            "forms": 0,
+            "hypotheses": 0,
+            "completions": 0,
+            "groups": 0,
+            "columns": 0,
+            "hall": 0,
+            "proof_steps": 34554,
+            "guided": 0,
+            "conflicts": 0,
+            "decisions": 0
+          },
+          "claimed": "unsat",
+          "certificate": "LRAT",
+          "answer_sha256": "1a57c1ffeabab7b65510fd87cf643b0051d68b7c1a2f340b3e7d5a31698d932f",
+          "proof_sha256": "c54323a21ed81a3bc219c9fe3cf0a433ddfe769fd72675d3f13cd773ea590846",
+          "check_seconds": 2.435393
+        }
+      ],
+      "seconds": 3.389752,
+      "par2": 3.389752,
+      "oom": 0,
+      "cgroup_peak": 262488064,
+      "max_rss_bytes": 231714816
+    },
+    {
+      "gbd": "6ff70a3aaf261b35b0b072f454a756be",
+      "family": "graph-isomorphism",
+      "cpu": 56,
+      "engine": "kissat",
+      "start": "2026-12-17T20:14:00.652401+00:00",
+      "end": "2026-12-17T20:14:31.055616+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.009545,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 305135616
+        }
+      ],
+      "seconds": 30.009545,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 510402560,
+      "max_rss_bytes": 266276864
+    },
+    {
+      "gbd": "cbd0933002d6c4ea99ceb47bb0c3f4c9",
+      "family": "edge-matching",
+      "cpu": 57,
+      "engine": "atlas",
+      "start": "2026-12-17T20:13:46.552850+00:00",
+      "end": "2026-12-17T20:14:16.807556+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.008335,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 433135616
+        }
+      ],
+      "seconds": 30.008335,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 498028544,
+      "max_rss_bytes": 57405440
+    },
+    {
+      "gbd": "cbd0933002d6c4ea99ceb47bb0c3f4c9",
+      "family": "edge-matching",
+      "cpu": 57,
+      "engine": "kissat",
+      "start": "2026-12-17T20:14:16.808442+00:00",
+      "end": "2026-12-17T20:14:47.066975+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.007589,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 484442112
+        }
+      ],
+      "seconds": 30.007589,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 548212736,
+      "max_rss_bytes": 50917376
+    },
+    {
+      "gbd": "cbd0933002d6c4ea99ceb47bb0c3f4c9",
+      "family": "edge-matching",
+      "cpu": 57,
+      "engine": "handoff",
+      "start": "2026-12-17T20:14:47.067679+00:00",
+      "end": "2026-12-17T20:15:17.308266+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.008119,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 62697472
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.981088917702436,
+          "status": "TIMEOUT",
+          "seconds": 24.986602,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 471859200
+        }
+      ],
+      "seconds": 30.005513082297565,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 532160512,
+      "max_rss_bytes": 49487872
+    },
+    {
+      "gbd": "65f7145996bbec02b90bd0fa64a20502",
+      "family": "bitvector",
+      "cpu": 58,
+      "engine": "handoff",
+      "start": "2026-12-17T20:14:10.983413+00:00",
+      "end": "2026-12-17T20:14:41.205515+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.025533,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 21372928
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.970263859257102,
+          "status": "TIMEOUT",
+          "seconds": 24.982847,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 98566144
+        }
+      ],
+      "seconds": 30.012583140742898,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 498958336,
+      "max_rss_bytes": 472403968
+    },
+    {
+      "gbd": "65f7145996bbec02b90bd0fa64a20502",
+      "family": "bitvector",
+      "cpu": 58,
+      "engine": "kissat",
+      "start": "2026-12-17T20:14:41.206161+00:00",
+      "end": "2026-12-17T20:15:11.433369+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.015141,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 122683392
+        }
+      ],
+      "seconds": 30.015141,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 326643712,
+      "max_rss_bytes": 203767808
+    },
+    {
+      "gbd": "65f7145996bbec02b90bd0fa64a20502",
+      "family": "bitvector",
+      "cpu": 58,
+      "engine": "atlas",
+      "start": "2026-12-17T20:15:11.433737+00:00",
+      "end": "2026-12-17T20:15:41.653490+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.025663,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 139001856
+        }
+      ],
+      "seconds": 30.025663,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 603287552,
+      "max_rss_bytes": 508588032
+    },
+    {
+      "gbd": "24075575c3dbd9e9eae948dd2241b029",
+      "family": "diagnosis",
+      "cpu": 59,
+      "engine": "atlas",
+      "start": "2026-12-17T20:14:10.982185+00:00",
+      "end": "2026-12-17T20:14:41.220765+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.022405,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 177455104
+        }
+      ],
+      "seconds": 30.022405,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 412385280,
+      "max_rss_bytes": 257536000
+    },
+    {
+      "gbd": "24075575c3dbd9e9eae948dd2241b029",
+      "family": "diagnosis",
+      "cpu": 59,
+      "engine": "handoff",
+      "start": "2026-12-17T20:14:41.221349+00:00",
+      "end": "2026-12-17T20:15:11.420053+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.018544,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 54587392
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.97224724665284,
+          "status": "TIMEOUT",
+          "seconds": 24.979728,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 104857600
+        }
+      ],
+      "seconds": 30.00748075334716,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 321675264,
+      "max_rss_bytes": 254607360
+    },
+    {
+      "gbd": "24075575c3dbd9e9eae948dd2241b029",
+      "family": "diagnosis",
+      "cpu": 59,
+      "engine": "kissat",
+      "start": "2026-12-17T20:15:11.420666+00:00",
+      "end": "2026-12-17T20:15:41.618928+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.010161,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 116391936
+        }
+      ],
+      "seconds": 30.010161,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 222601216,
+      "max_rss_bytes": 106926080
+    },
+    {
+      "gbd": "032941f5f28c9ac53fa1c80d35f3206f",
+      "family": "graceful-production",
+      "cpu": 60,
+      "engine": "atlas",
+      "start": "2026-12-17T20:13:28.421179+00:00",
+      "end": "2026-12-17T20:13:32.218457+00:00",
+      "status": "OOM",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "ERROR",
+          "seconds": 2.829634,
+          "exit_code": -9,
+          "output_bytes": 0,
+          "trace_bytes": 0,
+          "detail": "[]"
+        }
+      ],
+      "seconds": 2.829634,
+      "par2": 60,
+      "oom": 1,
+      "cgroup_peak": 1799999488,
+      "max_rss_bytes": 1784209408
+    },
+    {
+      "gbd": "032941f5f28c9ac53fa1c80d35f3206f",
+      "family": "graceful-production",
+      "cpu": 60,
+      "engine": "handoff",
+      "start": "2026-12-17T20:13:32.219433+00:00",
+      "end": "2026-12-17T20:13:35.979836+00:00",
+      "status": "OOM",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "ERROR",
+          "seconds": 2.779359,
+          "exit_code": -9,
+          "output_bytes": 0,
+          "trace_bytes": 0,
+          "detail": "[]"
+        }
+      ],
+      "seconds": 2.779359,
+      "par2": 60,
+      "oom": 1,
+      "cgroup_peak": 1799999488,
+      "max_rss_bytes": 1783975936
+    },
+    {
+      "gbd": "032941f5f28c9ac53fa1c80d35f3206f",
+      "family": "graceful-production",
+      "cpu": 60,
+      "engine": "kissat",
+      "start": "2026-12-17T20:13:35.980754+00:00",
+      "end": "2026-12-17T20:13:40.867584+00:00",
+      "status": "OOM",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "ERROR",
+          "seconds": 3.902905,
+          "exit_code": -9,
+          "output_bytes": 0,
+          "trace_bytes": 15728640,
+          "detail": "[]"
+        }
+      ],
+      "seconds": 3.902905,
+      "par2": 60,
+      "oom": 1,
+      "cgroup_peak": 1799999488,
+      "max_rss_bytes": 1781362688
+    },
+    {
+      "gbd": "56913ff910c49dd5010653720970d944",
+      "family": "grs-fp-comm",
+      "cpu": 61,
+      "engine": "atlas",
+      "start": "2026-12-17T20:13:48.460231+00:00",
+      "end": "2026-12-17T20:14:18.722408+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.011292,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 511995904
+        }
+      ],
+      "seconds": 30.011292,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 651661312,
+      "max_rss_bytes": 149942272
+    },
+    {
+      "gbd": "56913ff910c49dd5010653720970d944",
+      "family": "grs-fp-comm",
+      "cpu": 61,
+      "engine": "kissat",
+      "start": "2026-12-17T20:14:18.723290+00:00",
+      "end": "2026-12-17T20:14:48.960664+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.009138,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 156237824
+        }
+      ],
+      "seconds": 30.009138,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 215273472,
+      "max_rss_bytes": 73388032
+    },
+    {
+      "gbd": "56913ff910c49dd5010653720970d944",
+      "family": "grs-fp-comm",
+      "cpu": 61,
+      "engine": "handoff",
+      "start": "2026-12-17T20:14:48.961832+00:00",
+      "end": "2026-12-17T20:15:19.169444+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.011439,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 71413760
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.976333996281028,
+          "status": "TIMEOUT",
+          "seconds": 24.981696,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 140509184
+        }
+      ],
+      "seconds": 30.00536200371897,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 224956416,
+      "max_rss_bytes": 150978560
+    },
+    {
+      "gbd": "d672bdbca3b1fb26d585e78add79537e",
+      "family": "hardware-verification",
+      "cpu": 62,
+      "engine": "atlas",
+      "start": "2026-12-17T20:13:07.933019+00:00",
+      "end": "2026-12-17T20:13:38.185037+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.010261,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 326709248
+        }
+      ],
+      "seconds": 30.010261,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 430780416,
+      "max_rss_bytes": 110911488
+    },
+    {
+      "gbd": "d672bdbca3b1fb26d585e78add79537e",
+      "family": "hardware-verification",
+      "cpu": 62,
+      "engine": "kissat",
+      "start": "2026-12-17T20:13:38.185965+00:00",
+      "end": "2026-12-17T20:15:40.177859+00:00",
+      "status": "UNSAT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "UNSAT",
+          "seconds": 26.746965,
+          "exit_code": 20,
+          "output_bytes": 16,
+          "trace_bytes": 205819385,
+          "claimed": "unsat",
+          "certificate": "DRAT",
+          "answer_sha256": "bde6e1eede96772c07c8ce29fd18088863815bd043aa59a06f11f5838cf8a162",
+          "proof_sha256": "d48edc34d38bafd6bc3b7d1d33bb00b0698d62b21a6d7e043ade15260124f1bb",
+          "check_seconds": 94.892124
+        }
+      ],
+      "seconds": 26.746965,
+      "par2": 26.746965,
+      "oom": 0,
+      "cgroup_peak": 406077440,
+      "max_rss_bytes": 184594432
+    },
+    {
+      "gbd": "d672bdbca3b1fb26d585e78add79537e",
+      "family": "hardware-verification",
+      "cpu": 62,
+      "engine": "handoff",
+      "start": "2026-12-17T20:15:40.178939+00:00",
+      "end": "2026-12-17T20:17:13.520118+00:00",
+      "status": "UNSAT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.009769,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 55422976
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.981528317555785,
+          "status": "UNSAT",
+          "seconds": 22.924005,
+          "exit_code": 20,
+          "output_bytes": 16,
+          "trace_bytes": 205819385,
+          "claimed": "unsat",
+          "certificate": "DRAT",
+          "answer_sha256": "bde6e1eede96772c07c8ce29fd18088863815bd043aa59a06f11f5838cf8a162",
+          "proof_sha256": "d48edc34d38bafd6bc3b7d1d33bb00b0698d62b21a6d7e043ade15260124f1bb",
+          "check_seconds": 65.056978
+        }
+      ],
+      "seconds": 27.942476682444216,
+      "par2": 27.942476682444216,
+      "oom": 0,
+      "cgroup_peak": 406302720,
+      "max_rss_bytes": 184598528
+    },
+    {
+      "gbd": "1d90be3e37a42432d281cf6c1b8eae4b",
+      "family": "miter",
+      "cpu": 63,
+      "engine": "handoff",
+      "start": "2026-12-17T20:14:10.968599+00:00",
+      "end": "2026-12-17T20:14:41.187489+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 5,
+          "status": "TIMEOUT",
+          "seconds": 5.006777,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 59092992
+        },
+        {
+          "engine": "kissat",
+          "budget": 24.983371088281274,
+          "status": "TIMEOUT",
+          "seconds": 24.987941,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 125829120
+        }
+      ],
+      "seconds": 30.004569911718725,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 155033600,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "1d90be3e37a42432d281cf6c1b8eae4b",
+      "family": "miter",
+      "cpu": 63,
+      "engine": "atlas",
+      "start": "2026-12-17T20:14:41.188565+00:00",
+      "end": "2026-12-17T20:15:11.431856+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "atlas",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.00699,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 325959680
+        }
+      ],
+      "seconds": 30.00699,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 352108544,
+      "max_rss_bytes": 25165824
+    },
+    {
+      "gbd": "1d90be3e37a42432d281cf6c1b8eae4b",
+      "family": "miter",
+      "cpu": 63,
+      "engine": "kissat",
+      "start": "2026-12-17T20:15:11.432590+00:00",
+      "end": "2026-12-17T20:15:41.617981+00:00",
+      "status": "TIMEOUT",
+      "stages": [
+        {
+          "engine": "kissat",
+          "budget": 30,
+          "status": "TIMEOUT",
+          "seconds": 30.006287,
+          "exit_code": null,
+          "output_bytes": 0,
+          "trace_bytes": 149946368
+        }
+      ],
+      "seconds": 30.006287,
+      "par2": 60,
+      "oom": 0,
+      "cgroup_peak": 179499008,
+      "max_rss_bytes": 25165824
+    }
+  ]
+}

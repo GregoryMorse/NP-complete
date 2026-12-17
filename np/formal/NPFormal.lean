@@ -172,6 +172,7 @@ import NPFormal.ParitySumCell
 import NPFormal.ParityBounds
 import NPFormal.SumBit
 import NPFormal.ParityNative
+import NPFormal.ProjectedParity
 import NPFormal.ModularWords
 import NPFormal.WordBackends
 import NPFormal.WeightedAccumulator

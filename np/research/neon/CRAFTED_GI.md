@@ -1,5 +1,9 @@
 # A checked parity refutation of crafted_n10_d6_c4_num9
 
+The [Atlas 0.4 follow-up](../../benchmarks/atlas04/README.md#what-changed-in-04)
+retains this pure RUP variant and adds a shorter trace with fresh variables.
+The measurements below describe the original experiment.
+
 **Both graph-isomorphism cases in the retired panel now have replayable
 UNSAT proofs.** The new result is for GBD
 `6ff70a3aaf261b35b0b072f454a756be`. The [compressed certificate](crafted_original.lrat.xz)
@@ -246,4 +250,5 @@ on a retired benchmark. The approach combines established support filtering,
 conditional probing, parity and resolution ideas. See the [RR131 prior-art
 discussion](SUPPORT.md#prior-art-and-scope). Priority for the particular
 combination remains open. The results imply no general bound for graph
-isomorphism, and the activation rule still needs a held-out test.
+isomorphism. The revised 0.4 activation rule was subsequently tested in
+the [60-family evaluation](../../benchmarks/atlas04/RESULTS.md).
