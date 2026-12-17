@@ -4,6 +4,47 @@ The candidate is [Atlas SAT 0.2 at 2efba2d](https://github.com/GregoryMorse/NP-c
 All native solver files, the pilot manifest and prior results are unchanged.
 This directory is a separate benchmark harness.
 
+## Findings
+
+**Atlas 0.2, Atlas plain and CaDiCaL verified the same 20 of 120 trials.**
+That covers eight distinct inputs. Atlas used the CDCL path on all 20.
+Atlas and plain reported identical decision and conflict counts on every
+joint solve and identical proof hashes on the three UNSAT trials. Atlas
+was faster on six of the 20 and took 1.90 s more in total. The structural
+methods produced no additional solves here. We have no path counters for
+the timed-out searches.
+
+[Full tables by family, solver pair and seed](RESULTS.md) ·
+[Windows records](results.json) · [Linux memory study](MEMORY.md)
+
+Kissat verified 21 trials and AE-Kissat-MAB verified 18. The small
+difference in totals hides complementary solves. Atlas alone verified
+six trials against Kissat, five on `fixed-shape-random`. Kissat alone
+verified seven against Atlas, three on `graceful-production`. Together
+their verified outputs cover 27 of 120 input-seed pairs. That union uses
+both engines' full budgets. It does not measure a 30 s portfolio.
+CaDiCaL had the lowest total PAR-2, only 0.41 s ahead of Kissat over all
+120 trials. The 40 inputs and three repeated seeds cannot establish a
+general speed ranking.
+
+The 600 records include 82 checked models, nine accepted LRAT proofs and
+eight accepted DRAT proofs. There were 409 solver timeouts and 91 process
+errors. Of the errors, 88 reported allocation failures and three plain
+workers exited with `0xc00000fd` and no diagnostic. All 61 above-cap peak
+readings were on errors. One more trial (134) incurred the full penalty
+when AE-Kissat-MAB's 637,731,549-byte DRAT proof exceeded the independent
+300 s check deadline. No claim with incomplete checking received credit.
+
+The [protocol commit](https://github.com/GregoryMorse/NP-complete/tree/74ac614668250e158265f8dae039ebf7f59699b8/np/benchmarks/blind25)
+precedes publication of the results. The native source and binary hashes
+matched the 0.2 pilot. The SHA-256 of the completed Windows record is
+`49d5434e55a14efea96fb85f1c9ca9fd4de5b79d034c1267605b8ab32060de41`.
+
+```sh
+python -B -m np.benchmarks.blind25.report --verify np/benchmarks/blind25
+python -B -m unittest np.benchmarks.blind25.test_panel
+```
+
 ## Panel
 
 [selection.json](selection.json) is a byte-for-byte copy of the predeclared

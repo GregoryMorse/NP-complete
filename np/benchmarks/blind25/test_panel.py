@@ -117,6 +117,29 @@ class PanelTests(unittest.TestCase):
         for pair in report["summary"]["total"]["paired"]:
             self.assertEqual(pair["wins"]+pair["losses"]+pair["both_verified"]+pair["neither"],120)
 
+    def test_published_comparison(self):
+        path = HERE/"results.json"
+        if not path.exists():
+            self.skipTest("run has not been published")
+        self.assertEqual(sha(path),"49d5434e55a14efea96fb85f1c9ca9fd4de5b79d034c1267605b8ab32060de41")
+        report = json.loads(path.read_bytes())
+        self.assertTrue(report["environment"]["configuration"]["same_as_original"])
+        rows = report["records"]
+        verified = [r for r in rows if r["status"] in ("SAT","UNSAT")]
+        self.assertEqual(Counter(r["certificate"] for r in verified),{"model":82,"LRAT":9,"DRAT":8})
+        solved = {e:{(r["gbd"],r["seed"]):r for r in verified if r["engine"]==e} for e in ENGINES}
+        self.assertEqual(solved["atlas"].keys(),solved["cadical"].keys())
+        self.assertEqual(solved["atlas"].keys(),solved["plain"].keys())
+        self.assertEqual(len(solved["atlas"].keys() | solved["kissat"].keys()),27)
+        for key,row in solved["atlas"].items():
+            other = solved["plain"][key]
+            self.assertEqual(row["stats"]["path"],"cdcl")
+            for name in ("decisions","conflicts"):
+                self.assertEqual(row["stats"][name],other["stats"][name])
+            self.assertEqual(row.get("proof_sha256"),other.get("proof_sha256"))
+        over = [r for r in rows if r["peak_bytes"]>r["limit"]]
+        self.assertEqual(Counter(r["status"] for r in over),{"ERROR":61})
+
 
 if __name__ == "__main__":
     unittest.main()

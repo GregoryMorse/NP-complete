@@ -6,6 +6,7 @@ The main project catalogs NP and counting problems and develops efficient reduct
 
 - [Interactive Reduction Atlas and converter](np/atlas/README.md) · [Download the page](docs/atlas/index.html) to explore 2,500 ordered pairs and their Lean evidence offline. Import uses a browser Python runtime loaded on demand.
 - [Atlas SAT 0.2](np/native_sat/README.md) · C++ solver built on CaDiCaL 3.1.0, native LRAT and DRAT proofs, Python prototypes and checked public benchmarks
+- [Atlas SAT blind comparison](np/benchmarks/blind25/README.md) · 600 serial trials on 40 Main Track inputs and a separate [270-trial memory study](np/benchmarks/blind25/MEMORY.md)
 - [Study overview](np/README.md)
 - [Current verification and research status](np/STATUS.md)
 - [Research results](np/RESEARCH_RESULTS.md)
