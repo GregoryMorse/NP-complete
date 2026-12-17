@@ -35,6 +35,55 @@ SOLVER = executable("atlas")
 CHECKER = WORK / ("drat-trim" + EXE)
 
 
+def projected_instance(width=6, vertices=4, odd=True, seed=711):
+    """Signed, shuffled choice rows. The parity tables exist only implicitly."""
+    rng = Random(seed)
+    if vertices == 4:
+        # K4 and up to five additional coordinates of degree four.
+        labels = [[(min(i,j), max(i,j)) for j in range(4) if j != i]
+                  + [(4,j) for j in range(width-3)] for i in range(4)]
+    else:
+        # A connected simple 6-regular graph with a charge at vertex 0.
+        assert vertices >= 7 and width == 6
+        labels = [[tuple(sorted((i, (i+j) % vertices))) for j in (-3,-2,-1,1,2,3)]
+                  for i in range(vertices)]
+    domains, wide = {}, []
+    next_id = 1
+    for bit in sorted({v for row in labels for v in row}):
+        size = 10 if vertices == 4 else 3
+        domains[bit] = tuple(range(next_id, next_id+size))
+        next_id += size
+    clauses = list(domains.values())
+    for i, support in enumerate(labels):
+        rng.shuffle(support)
+        options = []
+        for mask in range(1 << width):
+            if mask.bit_count()%2 != int(odd and i == 0):
+                continue
+            x = next_id
+            next_id += 1
+            options.append(x)
+            clauses.extend((-x, -domains[v][1-((mask>>j)&1)]) for j, v in enumerate(support))
+        wide.append(options)
+        clauses.append(tuple(options))
+    # Unsupported padding forces the initial unary phase. Small cases also
+    # repeat a binary to pass the header predicate, without changing its graph.
+    for d in domains.values():
+        for v in d[2:]:
+            for row in (wide if vertices == 4 else wide[:1]):
+                clauses.extend((-v, -x) for x in row)
+    n = next_id-1
+    clauses.extend([clauses[-1]]*max(0, 64*n-len(clauses)))
+    permutation = list(range(1, n+1))
+    rng.shuffle(permutation)
+    renaming = [0]+[v*rng.choice((-1, 1)) for v in permutation]
+    rng.shuffle(clauses)
+    lines = [f"p cnf {n} {len(clauses)}"]
+    for row in clauses:
+        lines.append(" ".join(str(renaming[abs(v)]*(1 if v>0 else -1)) for v in row)+" 0")
+    return ("\n".join(lines)+"\n").encode("ascii")
+
+
 class PrototypeTests(unittest.TestCase):
     def test_v03_regression_record(self):
         from hashlib import sha256
@@ -217,6 +266,46 @@ class NativeTests(unittest.TestCase):
                 verify_drat(CHECKER,src,proof,timeout=10)
             fields = next(line for line in lines if line.startswith("c path ")).split()[1:]
             return dict(zip(fields[::2],fields[1::2],strict=True))
+
+    def test_projected_signed_tables(self):
+        for d in range(3, 9):
+            with self.subTest(width=d):
+                stats = self.checked_flags(projected_instance(d, seed=500+d))
+                self.assertEqual(stats["path"], "support")
+                self.assertEqual(int(stats["projected"]), 4)
+                self.assertEqual(int(stats["gates"]), 4*(d-2))
+                self.assertEqual(int(stats["split_steps"]), 4*((1 << d)-8+4*(d-3)))
+                self.assertEqual(int(stats["copies"]), d-3)
+        self.checked_flags(projected_instance(5), lrat=False)
+
+    def test_large_projected_cores(self):
+        for n in (16, 24, 64):
+            with self.subTest(vertices=n):
+                stats = self.checked_flags(projected_instance(vertices=n))
+                self.assertEqual(stats["path"], "support")
+                self.assertEqual(int(stats["projected"]), n)
+                self.assertEqual(int(stats["gates"]), 4*n)
+                self.assertEqual(int(stats["core_rows"]), 4*n)
+                self.assertEqual(int(stats["split_steps"]), 68*n)
+
+    def test_projection_fallback(self):
+        data = projected_instance(5, odd=False)
+        stats = self.checked_flags(data, sat=True)
+        self.assertNotEqual(stats["path"], "support")
+        self.assertGreater(int(stats["support_rows"]), 0)
+        # A contradiction in an ignored part must have a clean CDCL proof.
+        lines = data.splitlines()
+        head = lines[0].split()
+        n = int(head[2])+1
+        lines[0] = f"p cnf {n} {int(head[3])+66}".encode()
+        # Two opposite units, plus duplicates to retain the header density.
+        lines.extend([f"{n} 0".encode()]*65+[f"-{n} 0".encode()])
+        result = self.checked_flags(b"\n".join(lines)+b"\n")
+        self.assertGreater(int(result["support_rows"]), 0)
+        self.assertNotEqual(result["path"], "support")
+        for flags in (("--plain",), ("--stream",), ("--no-support",)):
+            s = self.checked_flags(data, *flags, sat=True)
+            self.assertEqual(int(s["support_rows"]), 0)
 
     def test_streaming_boundaries(self):
         for p in (CNF(0,()),CNF(0,((),)),CNF(3,((1,),(-1,2),(),(-3,))),

@@ -11,7 +11,7 @@ def run(solver, folder):
     prior = HERE/"support_census.json"
     old = {r["gbd"]: r for r in json.loads(prior.read_bytes())["records"]}
     checker = REFERENCE/"lrat-check"
-    sources = ("support.cpp", "support_lift.hpp", "support_study.py",
+    sources = ("support.cpp", "../../native_sat/support_engine.hpp", "../../native_sat/support_lift.hpp", "support_study.py",
                "support_census.py", "support_cdcl.py")
     report = dict(cap=CAP, solver=sha(solver), checker=sha(checker), linux=platform.release(),
                   prior=sha(prior), sources={p: sha(HERE/p) for p in sources}, records=[])

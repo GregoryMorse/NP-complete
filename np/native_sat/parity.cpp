@@ -1,6 +1,7 @@
 #include "atlas.hpp"
 
 #include <array>
+#include <climits>
 #include <charconv>
 #include <iterator>
 #include <utility>
@@ -24,7 +25,7 @@ struct Gate {
 
 struct Clause {
     int id = 0, n = 0;
-    std::array<int,7> lits{};
+    std::array<int,8> lits{};
     void push(int l) { lits.at(n++) = l; }
 };
 
@@ -56,7 +57,7 @@ struct Trace {
 
     void line(const Clause &c, const Row &hints, bool del = false) {
         if (!out) return;
-        // At most 7 literals, 15 local reasons, ID and terminators.
+        // At most 8 literals, 15 local reasons, ID and terminators.
         if (used + 512 > buf.size()) flush();
         char *p = buf.data()+used;
         auto put = [&](int v) {
@@ -262,6 +263,7 @@ std::vector<Gate> linear_core(const std::vector<Gate> &eq, int vars) {
     size_t work = 4000000;
     for (int i = 0; i < int(eq.size()); ++i) {
         Row row(eq[i].vars.begin(),eq[i].vars.begin()+eq[i].n);
+        std::sort(row.begin(),row.end());
         rhs[i] = eq[i].rhs;
         while (!row.empty() && pivot[row.back()] >= 0) {
             int k = pivot[row.back()];
@@ -495,7 +497,119 @@ struct Contraction {
     }
     bool finished = false;
 };
+// Normalize signed coordinates. A sign change permutes both the truth
+// points and their proof IDs. Gate rows must be sorted for linear_core.
+ParityTable normalize(ParityTable p, int vars, int last) {
+    const int d = int(p.vars.size());
+    if (d < 1 || d > 8 || int(p.ids.size()) != (1 << d) || (p.rhs & ~1))
+        throw std::invalid_argument("invalid projected parity table");
+    int neg = 0;
+    for (int j = 0; j < d; ++j) {
+        int x = p.vars[j];
+        if (!x || x < -vars || x > vars) throw std::invalid_argument("invalid parity literal");
+        for (int i = 0; i < j; ++i)
+            if (std::abs(p.vars[i]) == std::abs(x))
+                throw std::invalid_argument("repeated parity variable");
+        if (x < 0) neg |= 1 << j;
+        p.vars[j] = std::abs(x);
+    }
+    Row ids = p.ids;
+    for (int m = 0; m < (1 << d); ++m) {
+        bool forbidden = __builtin_parity(unsigned(m)) != p.rhs;
+        if (ids[m] < 0 || ids[m] > last || forbidden != (ids[m] != 0))
+            throw std::invalid_argument("incomplete projected parity table");
+        p.ids[m ^ neg] = ids[m];
+    }
+    p.rhs ^= __builtin_parity(unsigned(neg));
+    return p;
+}
+
+Gate sorted_gate(const ParityTable &p) {
+    Gate g;
+    g.rhs = p.rhs;
+    for (int v : p.vars) g.push(v);
+    std::sort(g.vars.begin(), g.vars.begin()+g.n);
+    for (int m = 0; m < (1 << g.n); ++m) {
+        int index = 0;
+        for (int i = 0; i < g.n; ++i)
+            for (int j = 0; j < g.n; ++j)
+                if (p.vars[i] == g.vars[j]) index |= ((m >> j) & 1) << i;
+        g.ids[m] = p.ids[index];
+    }
+    return g;
+}
+
+// Replace a,b by z=a XOR b. For each shortened clause C, splitting on
+// a needs two RUP additions. Under not-C and the chosen a, the definition
+// forces b. The old truth table then supplies the conflicting clause.
+void split_table(ParityTable p, Trace &t, std::vector<Gate> &eq) {
+    while (p.vars.size() > 3) {
+        Gate link;
+        int z = int(t.value.size());
+        t.value.push_back(0);
+        link.push(z); link.push(p.vars[0]); link.push(p.vars[1]);
+        t.define(link);
+        eq.push_back(link);
+        ParityTable shorter{{z},p.rhs,Row(p.ids.size()/2)};
+        shorter.vars.insert(shorter.vars.end(),p.vars.begin()+2,p.vars.end());
+        for (int m = 0; m < int(shorter.ids.size()); ++m) {
+            if (__builtin_parity(unsigned(m)) == p.rhs) continue;
+            Clause c;
+            for (int i = 0; i < int(shorter.vars.size()); ++i)
+                c.push((m >> i & 1) ? -shorter.vars[i] : shorter.vars[i]);
+            for (int a : {0,1}) {
+                int b = (m & 1) ^ a;
+                int def = link.ids[(m & 1) | (a << 1) | ((b ^ 1) << 2)];
+                int old = p.ids[((m & ~1) << 1) | a | (b << 1)];
+                Row hints;
+                if (a) hints.push_back(c.id);
+                else c.push(p.vars[0]);
+                hints.push_back(def);
+                hints.push_back(old);
+                c.id = ++t.id;
+                t.line(c,hints);
+                if (!a) --c.n;
+            }
+            shorter.ids[m] = c.id;
+        }
+        p = std::move(shorter);
+    }
+    eq.push_back(sorted_gate(p));
+}
 } // namespace
+
+bool projected_parity(const std::vector<ParityTable> &tables, int vars, int prefix_last,
+                      FILE *proof, bool lrat, Stats &st) {
+    // The dry run must succeed before the caller writes any prefix.
+    if (tables.empty() || tables.size() > 50000 || vars > 8000000 ||
+        prefix_last < 0 || prefix_last > INT_MAX-1000000000) return false;
+    Trace trace(proof,lrat,vars,prefix_last);
+    std::vector<Gate> eq;
+    for (const auto &p : tables)
+        split_table(normalize(p,vars,prefix_last),trace,eq);
+    st.projected = int(tables.size());
+    st.gates = int(eq.size());
+    st.split_steps = trace.id - prefix_last;
+    int n = int(trace.value.size())-1;
+    Contraction graph(std::move(eq),n);
+    if (graph.odd_component()) {
+        st.core_rows = int(graph.dense.size());
+        if (proof) graph.prove(trace,st);
+    } else {
+        auto core = linear_core(graph.eq,n);
+        if (core.empty()) return false;
+        st.core_rows = int(core.size());
+        if (proof) {
+            pair_incidences(core,trace,st);
+            Contraction paired(std::move(core),int(trace.value.size())-1);
+            if (!paired.odd_component()) throw std::logic_error("lost projected parity dependency");
+            paired.prove(trace,st);
+        }
+    }
+    trace.flush();
+    st.proof_steps = trace.id - prefix_last;
+    return true;
+}
 
 bool parity_refutation(const Formula &p, FILE *proof, const Options &opt, Stats &st,
                        const BeginProof &begin) {

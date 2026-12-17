@@ -27,12 +27,13 @@ int solve(int argc, char **argv) {
         std::string arg = argv[i];
         if (arg == "--help") {
             std::cout << "atlas-sat [--plain] [--no-affine] [--no-hall] [--guide] [--no-graph] [--phase] [--lrat] "
-                         "[--stream] [--after=N] [--match-phase] [--parity-core] [--seed=N] INPUT.cnf|- [NEW-PROOF.drat]\n";
+                         "[--stream] [--no-support] [--after=N] [--match-phase] [--parity-core] [--seed=N] INPUT.cnf|- [NEW-PROOF.drat]\n";
             return 0;
         } else if (arg == "--version") {
-            std::cout << "Atlas SAT 0.3 / " << CaDiCaL::Solver::signature() << '\n';
+            std::cout << "Atlas SAT 0.4 / " << CaDiCaL::Solver::signature() << '\n';
             return 0;
         } else if (arg == "--plain") opt.affine = opt.guide = opt.hall = opt.graph = false;
+        else if (arg == "--no-support") opt.support = false;
         else if (arg == "--stream") opt.stream = true;
         else if (arg == "--match-phase") opt.match_phase = true;
         else if (arg == "--parity-core") opt.parity_core = true;
@@ -69,7 +70,8 @@ int solve(int argc, char **argv) {
     if (path && !proof) throw std::runtime_error("proof file must be new and writable");
     Stats s;
     Model m;
-    int status = search(input,opt,m,s,proof.get(),path);
+    bool support = support_refutation(file,input.vars,input.clauses,proof.get(),opt,s);
+    int status = support ? 20 : search(input,opt,m,s,proof.get(),path);
     if (proof) {
         bool failed = std::ferror(proof.get());
         if (std::fclose(proof.release()) || failed) throw std::runtime_error("proof write failed");
@@ -78,11 +80,13 @@ int solve(int argc, char **argv) {
     if (status == 10 && !input.accepts(m)) throw std::logic_error("model failed original formula");
     const auto checked = Clock::now();
     auto micros = [](auto dt) { return std::chrono::duration_cast<std::chrono::microseconds>(dt).count(); };
-    std::cout << "c path " << (s.empty ? "empty" : s.graph ? "graph" : s.affine ? "affine" : s.hall ? "hall" : "cdcl")
+    std::cout << "c path " << (support ? "support" : s.empty ? "empty" : s.graph ? "graph" : s.affine ? "affine" : s.hall ? "hall" : "cdcl")
               << " stream " << s.streaming << " warmup " << s.warmup << " scans " << s.scans
               << " residual " << s.residual << " match_hints " << s.match_hints
               << " load_us " << s.load_us << " solve_us " << micros(solved-start)
               << " verify_us " << micros(checked-solved)
+              << " screen_us " << s.screen_us << " support_rows " << s.support
+              << " projected " << s.projected << " gates " << s.gates << " split_steps " << s.split_steps
               << " equations " << s.graph << " flips " << s.flips << " phases " << s.phases
               << " core_rows " << s.core_rows << " copies " << s.copies << " copy_steps " << s.copy_steps
               << " parity " << s.parity << " inputs " << s.inputs << " forms " << s.forms

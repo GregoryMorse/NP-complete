@@ -222,3 +222,53 @@ of additions is
 This includes the final empty clause. Add one for padding a sparse rectangle.
 For k = 10 the total is 2,092. These are counts for this implementation.
 The formulas and the traces provide no global optimality or novelty claim.
+
+## Projected parity tables
+
+The engine tries the signed support relaxation on regular files with at
+most 150,000 declared variables and at least 64 clauses per variable.
+At least 75% of the first 2,048 clauses examined within 65,536 tokens must
+be binary. Deep search requires complete extraction within the retained
+row and edge caps, with at least 64 distinct binary exclusions per retained
+row. The sample is smaller than the original 4,096-clause research screen.
+These are cost heuristics. The proof obligations are unchanged by selection.
+
+The [shared support engine](support_engine.hpp) and [projection](support_lift.hpp)
+use original clause IDs. For disjoint choice rows every inferred table
+lists a proof ID for each forbidden signed valuation. Negating a coordinate
+permutes the valuation indices and toggles the table charge. Permuting
+variables also permutes indices. Each literal is normalized before the
+table enters [the parity compiler](parity.cpp).
+
+For arity d from four through eight, introduce z = a XOR b for the
+first two variables. The four defining clauses are RAT with a fresh pivot,
+as in a rotation. To prove a shortened forbidden clause C on z and the
+remaining variables, add C or a, then C. Under the falsification of C,
+the first step assumes a false. The definition forces b and an original
+forbidden point closes the branch. For the second step the first addition
+forces a true. The same two-reason pattern now closes the other branch.
+
+Each split adds four definitions and twice as many RUP steps as there
+are forbidden valuations in the shortened table. After d−3 splits the
+original table is represented by d−2 ternary equations. For d ≥ 3 the
+split cost is exactly **4(d−3) + 2^d − 8** additions. The signed permutation
+and the final three-variable table itself cost zero. Singletons and pairs
+are already directly usable.
+
+The compiler first searches the resulting equations for a closed odd
+component. Otherwise RR128 can recover a dependency by bounded sparse
+elimination and pair its repeated incidences with equality aliases.
+RR127 then contracts the selected component. A dry run must locate a
+contradiction before any partial prefix is exported. A failed search hands
+the unmodified DIMACS to the remaining passes. For a successful plan,
+the suffix starts immediately after the final prefix ID. Fresh variables
+start above the full original DIMACS range.
+
+For bounded arity the extension overhead is linear in the table count.
+On a closed degree-two incidence core with G cubic gates, short-cycle
+contraction uses O(G log G) additions. The table expansion is exponential
+in arity, and the search for the projection and general linear dependencies
+remains bounded. The implementation accepts at most 50,000 projected
+tables, retains the eight-coordinate projection limit, and applies the
+existing elimination work cap. This removes the subset-DP limit for the
+native tail. It gives no general polynomial bound for GI or SAT.

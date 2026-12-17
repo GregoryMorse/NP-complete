@@ -1,0 +1,465 @@
+{
+  "snapshot": "6c3c9d90500f3e75b8965096dffedd625ac2ab4eb41bdc29f4a2d0d4530b7a51",
+  "track": "main_2025",
+  "excluded_families": [
+    "algorithm-equivalence-checking",
+    "argumentation",
+    "at-least-two-sol",
+    "belpyramid-puzzle",
+    "bitvector",
+    "circuit-equivalence-checking",
+    "circuit-multiplier",
+    "coloring",
+    "core-based-generator",
+    "crafted-cec",
+    "cryptography-simon",
+    "diagnosis",
+    "edge-matching",
+    "equivalence-checking",
+    "fixed-shape-random",
+    "graceful-production",
+    "graph-isomorphism",
+    "grs-fp-comm",
+    "hamiltonian",
+    "hamiltonian-cycle",
+    "hardware-model-checking",
+    "hardware-verification",
+    "hypertree-decomposition",
+    "mechanical-master-key",
+    "miter",
+    "p-center",
+    "planning",
+    "rooks",
+    "scheduling",
+    "school-timetabling",
+    "sudoku",
+    "tseitin-formulas"
+  ],
+  "order": "single-label first, salted SHA256 within strata, larger remaining quota first",
+  "seed": 0,
+  "solver_seconds": 60,
+  "checker_seconds": 300,
+  "cap_bytes": 12000000000,
+  "instances": [
+    {
+      "gbd": "2de9b79919882078aea76f297fc923e5",
+      "isohash": "f9136f9bf939d53672d63ae9f243b862",
+      "family": "unknown-cases",
+      "result": "sat",
+      "filename": "case11.normalised.cnf.xz"
+    },
+    {
+      "gbd": "a2ca167a8fdbf165f40b5d6dee94b040",
+      "isohash": "09599f93508549c8f7a1ee5e39929d74",
+      "family": "station-repacking",
+      "result": "sat",
+      "filename": "58-134003.cnf.xz"
+    },
+    {
+      "gbd": "ab02c7ef78bda1f427d5e3f1f26b1ae5",
+      "isohash": "a2c93f87e2aa1b997e91afc1aa50bcef",
+      "family": "sat-x",
+      "result": "sat",
+      "filename": "sum_of_three_cubes_906_known_representation.cnf.xz"
+    },
+    {
+      "gbd": "967b58fea99a99b8da592d3e2fe7139b",
+      "isohash": "5f89010313cba7e30771e1f4eb09db02",
+      "family": "unknown",
+      "result": "unsat",
+      "filename": "dubois50.cnf.mis-99.debugged.cnf.xz"
+    },
+    {
+      "gbd": "663bb5659e42c2c75f74354f48895302",
+      "isohash": "234c51f2a4a871445f31bf6e1fa1246e",
+      "family": "set-covering",
+      "result": "unsat",
+      "filename": "SCPC-500-13.cnf.xz"
+    },
+    {
+      "gbd": "b628043a07c5576dd6cd21c9d73a69e0",
+      "isohash": "1e93786699f0cab1ae3dbe4801c87f7a",
+      "family": "subset-cardinality",
+      "result": "unsat",
+      "filename": "fixedbandwidth-eq-37_shuffled.cnf.xz"
+    },
+    {
+      "gbd": "8e81131a0c4fbd01e90bb6e20d00c547",
+      "isohash": "463f922d74d7ed5444a5b6a4cd8d1750",
+      "family": "multiplier-equivalence-checking",
+      "result": "unsat",
+      "filename": "16_16_booth_dadda_origin_and_and_dadda_origin_bit28.cnf.xz"
+    },
+    {
+      "gbd": "04f43bb4a4f2c193a18e7195a4fd8e41",
+      "isohash": "89c6a862e18bad7c415a672bc34f8afa",
+      "family": "risc-instruction-removal-golcrest",
+      "result": "unsat",
+      "filename": "goldcrest-and-11.cnf.xz"
+    },
+    {
+      "gbd": "86173292a2c6a506acf27a81db853bb5",
+      "isohash": "d3e7c98010bea572f257b123332aac36",
+      "family": "ktf",
+      "result": "sat",
+      "filename": "ktf_TF-7.tf_3_0.06_113.cnf.xz"
+    },
+    {
+      "gbd": "482295be38dc1d63a16f3cf649ef7ef6",
+      "isohash": "677ca44e6855a4c19bf7d372db6edc98",
+      "family": "coloring-mycielski-graph",
+      "result": "unsat",
+      "filename": "myciel6-cn.used-as.sat04-319.cnf.xz"
+    },
+    {
+      "gbd": "22c8d6aa86d51e15ef5ab37479eda22b",
+      "isohash": "b67f5c82d57605a83da4a5e1fa6d1da9",
+      "family": "ordering-principle-xor",
+      "result": "unsat",
+      "filename": "xor_op_n40_d3.cnf.xz"
+    },
+    {
+      "gbd": "90bec6dcf2399d7c7f73acba44a8641e",
+      "isohash": "de7f57382c4a2ed99ea5e7b95d2d09cd",
+      "family": "multiplier-circuits",
+      "result": "sat",
+      "filename": "Wallace_Bits_Fast_8.cnf.cnf.xz"
+    },
+    {
+      "gbd": "7a044c997ede14d00002f1db39d45170",
+      "isohash": "e1f8890850509c7ab66abf755cf844f8",
+      "family": "sum-of-3-cubes",
+      "result": "sat",
+      "filename": "sum_of_3_cubes_37_bits_87.cnf.xz"
+    },
+    {
+      "gbd": "d07b717548b8c9c1477dd7f4a650bdf7",
+      "isohash": "2a1d2a435ead67ca32d373ddb2216ab7",
+      "family": "purdom-instances",
+      "result": "sat",
+      "filename": "544707209399nc.shuffled-as.sat03-1670.cnf.xz"
+    },
+    {
+      "gbd": "cdd89d1b9259dcf26d4a53ba94041e93",
+      "isohash": "f8f152d3076adde30cdecba901ca15bb",
+      "family": "stedman-triples",
+      "result": "sat",
+      "filename": "sted2_0x0_n219-342.cnf.xz"
+    },
+    {
+      "gbd": "0ae917c2e0c1d39cbe411c29b2f5ff08",
+      "isohash": "2635d2bb028b67585d821ffba537c4d6",
+      "family": "discrete-logarithm",
+      "result": "sat",
+      "filename": "dislog_a14_x14_n24.cnf.xz"
+    },
+    {
+      "gbd": "931621d9964e9d0cd1c4001822015c92",
+      "isohash": "ea06d77839c7ccddda14c3a6651dbd35",
+      "family": "influence-maximization",
+      "result": "sat",
+      "filename": "DLTM_twitter845_79_19.cnf.xz"
+    },
+    {
+      "gbd": "1c21a43aa1ad437e4a7e4eb5b9cd45a1",
+      "isohash": "d160d10fa980cc6fd95e4cab7d0bb78d",
+      "family": "md5-equivalence-checking",
+      "result": "sat",
+      "filename": "9.normalised.cnf.xz"
+    },
+    {
+      "gbd": "a2fe3213d50b3bc297e3f7606c921128",
+      "isohash": "a0a49c27e4be1d47496b28f4926bfd93",
+      "family": "puzzle",
+      "result": "sat",
+      "filename": "mp1-blockpuzzle_9x9_s1_free9.cnf.xz"
+    },
+    {
+      "gbd": "1e0d58c7e52319b3b17e343ec7ca6de5",
+      "isohash": "c6bf5bc239e71d42a8142d9b0e36564c",
+      "family": "quasigroup-completion",
+      "result": "unsat",
+      "filename": "QG7-gensys-icl006.sat05-3132.reshuffled-07.cnf.xz"
+    },
+    {
+      "gbd": "18d4124324b56e434118f9ef72198d84",
+      "isohash": "8f48367ecb89760cfb3c2cdad36eb3b8",
+      "family": "cellular-automata",
+      "result": "unsat",
+      "filename": "spg_300_300.cnf.xz"
+    },
+    {
+      "gbd": "5c29ccca91235475f762f4b106f804f2",
+      "isohash": "498f5e071772066882324bc45f14672e",
+      "family": "subgraph-isomorphism",
+      "result": "unsat",
+      "filename": "SGI_30_60_20_50_3-dir.shuffled-as.sat03-114.cnf.xz"
+    },
+    {
+      "gbd": "67aa1a256f92020dccdf66b235de3986",
+      "isohash": "28ec1b5853636a56cb52fe53a356bea6",
+      "family": "ensemble-computation",
+      "result": "sat",
+      "filename": "jkkk-one-one-10-34-sat.cnf.xz"
+    },
+    {
+      "gbd": "cb950b9accfb53eb98f77b0f995ac0ae",
+      "isohash": "5b7a299493e6bbb8585430b454aed87b",
+      "family": "relativized-pigeon-hole",
+      "result": "unsat",
+      "filename": "rphp5_050_shuffled.cnf.xz"
+    },
+    {
+      "gbd": "d9320e4dbba0f8bd699085f61a98ff5c",
+      "isohash": "b3c0813b289c14892fa1a819a63de1cd",
+      "family": "modcircuits",
+      "result": "unsat",
+      "filename": "mod4block_3vars_7gates.cnf.xz"
+    },
+    {
+      "gbd": "6ef090a10c10352090100af7b6654c31",
+      "isohash": "295aa8fbedb5c4f7d9c7136b875e8f8a",
+      "family": "summle",
+      "result": "sat",
+      "filename": "summle_X8638_steps7_I1-2-2-4-4-8-25-100.cnf.xz"
+    },
+    {
+      "gbd": "36ba44cf208034e2c8e84a1971b9bfd4",
+      "isohash": "e7feb9213eac0a41d075cfc5cd032ae8",
+      "family": "generic-csp",
+      "result": "sat",
+      "filename": "connm-ue-csp-sat-n1200-d-0.02-s405595518.shuffled-as.sat05-531.cnf.xz"
+    },
+    {
+      "gbd": "0c9bcbc815cf0f109b7aeef3fbffc42d",
+      "isohash": "a69f6a064a881e532cc88bd71b0c3aec",
+      "family": "minimal-disagreement-parity",
+      "result": "sat",
+      "filename": "par32-2.shuffled-as.sat03-1534.cnf.xz"
+    },
+    {
+      "gbd": "465795fa2641c616ce76de8501672a19",
+      "isohash": "e55b0ba2cf59a3bd336807bf5351d518",
+      "family": "waerden",
+      "result": "sat",
+      "filename": "VanDerWaerden_pd_2-3-27_663.cnf.xz"
+    },
+    {
+      "gbd": "2d0c041c0fe72dc32527bfbf34f63e61",
+      "isohash": "7f8b8eeb26095b7f790838711b64271c",
+      "family": "hgen",
+      "result": "sat",
+      "filename": "170223547.cnf.xz"
+    },
+    {
+      "gbd": "6d35bab4302bc221fa2c9234547b848b",
+      "isohash": "33fca59c851949fb0fe5eac35ca852bd",
+      "family": "clustered-random",
+      "result": "unsat",
+      "filename": "contest04-lksat-n1100-m7545-k4-l4-s310659001.sat05-524.reshuffled-07.cnf.xz"
+    },
+    {
+      "gbd": "fbdca334e6985cd2de8718b60695b5f6",
+      "isohash": "53da5eecffb035cebd14d953c3213cab",
+      "family": "multiplier-verification",
+      "result": "unsat",
+      "filename": "gm16sparrc.cnf.xz"
+    },
+    {
+      "gbd": "72a033a7a86f1b89b1bdd8e28a97ecdf",
+      "isohash": "643eb348c47953a4cc2bb1c7d90c436c",
+      "family": "random-csp",
+      "result": "sat",
+      "filename": "frb80-14-1.used-as.sat04-879.cnf.xz"
+    },
+    {
+      "gbd": "f4ca5fca83e870d2ed56f2b00b074ed4",
+      "isohash": "dc12923023c25d56f7cdad44e763cccb",
+      "family": "tournament",
+      "result": "sat",
+      "filename": "TT7F-33-24B.cnf.xz"
+    },
+    {
+      "gbd": "6147e666b75f603a4c4490d21ab654cd",
+      "isohash": "a9cb3be1d849afeec25439cb27f88a9e",
+      "family": "hidoku",
+      "result": "unsat",
+      "filename": "hid-uns-enc-6-1-0-0-0-0-14492.cnf.xz"
+    },
+    {
+      "gbd": "3f67f6767764855e516e5394be1145e5",
+      "isohash": "f14d1307b115e8e17334d6601680ff17",
+      "family": "grandtour-puzzle",
+      "result": "unsat",
+      "filename": "gto_p60c238-sc2018.cnf.xz"
+    },
+    {
+      "gbd": "9dcbf221b8d2bb01f30bcca283f3608d",
+      "isohash": "427676308f61059d133b30cd68db8523",
+      "family": "erdos-discrepancy",
+      "result": "sat",
+      "filename": "EDP3-11000.cnf.xz"
+    },
+    {
+      "gbd": "4c7e09f077026b9ee3900bfed6825fbb",
+      "isohash": "6eaa42e5de3dbb27eeb726bf7938b396",
+      "family": "pythagorean-triples",
+      "result": "sat",
+      "filename": "Ptn-7824-b19.cnf.xz"
+    },
+    {
+      "gbd": "c033577c6f5f9a1545537518af964305",
+      "isohash": "0622422811fae182963110ffd89884bf",
+      "family": "independent-set-reconfiguration",
+      "result": "sat",
+      "filename": "reconf10_73_queen13_2.cnf.xz"
+    },
+    {
+      "gbd": "59825ed96dc3bbdbd8789a4870b323ec",
+      "isohash": "2cafa87b6321f800d7823abcde66b240",
+      "family": "knights-problem",
+      "result": "sat",
+      "filename": "hcp_CP18_18.cnf.xz"
+    },
+    {
+      "gbd": "292bedf65cee7cc38fe8b2725eb50868",
+      "isohash": "412aa309cc022c2ebd91a01f6d20cb91",
+      "family": "coloring-clique",
+      "result": "unsat",
+      "filename": "cliquecoloring_n32_k5_c4.cnf.xz"
+    },
+    {
+      "gbd": "e7ee736cb1d140b3f70c6f519097aa32",
+      "isohash": "8c0a25b76ac31f564945ad11ce1602b9",
+      "family": "random-circuits",
+      "result": "sat",
+      "filename": "circuit_32in32out_with_64gates_7in7out_dist128_seed2.sanitized.cnf.xz"
+    },
+    {
+      "gbd": "533017e0f42d8246c7ae140313a84161",
+      "isohash": "1dcf2f5f4da2c317ea4c61b87975b58d",
+      "family": "baseball-lineup",
+      "result": "unsat",
+      "filename": "baseballcover12with25_and5positions.cnf.xz"
+    },
+    {
+      "gbd": "6f40bd5ac85e2a53b392d8f0369e7f1f",
+      "isohash": "3a40ce7d88e2894dbbdd37a0f386e76e",
+      "family": "pigeon-hole",
+      "result": "unsat",
+      "filename": "harder-fphp-016-015.sat05-1230.reshuffled-07.cnf.xz"
+    },
+    {
+      "gbd": "53c21f3e78f060883026b5a12ba691d8",
+      "isohash": "2bd5ea807bd218d714d8a8161158a5fd",
+      "family": "maximum-constraint-partition",
+      "result": "sat",
+      "filename": "maximum_constrained_partition_14_bits_n200.cnf.xz"
+    },
+    {
+      "gbd": "ad9eb96bac59319fc2f7daffd1f961f8",
+      "isohash": "51e3726afecfb8ba5fa32fd2fecbe3ac",
+      "family": "termination-analysis",
+      "result": "unsat",
+      "filename": "AProVE07-21.cnf.xz"
+    },
+    {
+      "gbd": "43687a48fb119ca61b47c2fc69a71e7d",
+      "isohash": "cbb0fa22c873921506ded00e87ce3714",
+      "family": "gray_codes",
+      "result": "unsat",
+      "filename": "manthey_single-ordered-initialized-w42-b8.cnf.xz"
+    },
+    {
+      "gbd": "780b0c9b5aed38a127f61c6aae7287aa",
+      "isohash": "0acefe841035a2670359fb68e6516e19",
+      "family": "rbsat",
+      "result": "sat",
+      "filename": "rbsat-v1375c111739gyes10.cnf.xz"
+    },
+    {
+      "gbd": "d421913def55cb5f7302ffe9918cc153",
+      "isohash": "4368d7830ca3a0efe47ddf6751e96222",
+      "family": "sorting-networks",
+      "result": "unsat",
+      "filename": "snw_16_8_preOpt_pre.cnf.xz"
+    },
+    {
+      "gbd": "82851650dea77d44864b3fd8ae387691",
+      "isohash": "c682d2426f7b5d1b34baacd727fcb3b8",
+      "family": "reg-n",
+      "result": "unsat",
+      "filename": "REGRandom-K3-L3-Seed30.sanitized.cnf.xz"
+    },
+    {
+      "gbd": "ad69e0a0880cd377e26260f7e4bc6d51",
+      "isohash": "2a96310f13c4edf5ed6a4afc906a52f0",
+      "family": "cril-misc",
+      "result": "unsat",
+      "filename": "g2-T49.2.0.cnf.xz"
+    },
+    {
+      "gbd": "b5431f41e3264c64508c30da215c69c6",
+      "isohash": "2060892e420e27fbef312a8ded361bdd",
+      "family": "random-graph-xorsat",
+      "result": "sat",
+      "filename": "mod2c-rand3bip-sat-250-3.shuffled-as.sat05-2535.cnf.xz"
+    },
+    {
+      "gbd": "1890f49a43a94b97828528b68c32b78e",
+      "isohash": "9108c03884869c20344bca9cfeeb0784",
+      "family": "fpga-routing",
+      "result": "unsat",
+      "filename": "homer11.shuffled.cnf.xz"
+    },
+    {
+      "gbd": "113e692e379518bc3277855277dcc1b8",
+      "isohash": "49410b891215cd693da01a492d3309de",
+      "family": "risc-instruction-removal-subrv",
+      "result": "unsat",
+      "filename": "oisc-subrv-sll-nested-8.cnf.xz"
+    },
+    {
+      "gbd": "847df6bb7bd0a8fcedb57e012cfe0014",
+      "isohash": "cf25c007224f96443655dfd20e14099d",
+      "family": "hardware-bmc",
+      "result": "unsat",
+      "filename": "valves-gates-1-k617-unsat.shuffled-as.sat03-412.cnf.xz"
+    },
+    {
+      "gbd": "59fc779feee4390b57502814d424e0d6",
+      "isohash": "58ae91232281cd528a92ac63b1bb3828",
+      "family": "random-modularity",
+      "result": "sat",
+      "filename": "jgiraldezlevy.2200.9086.08.40.149-sr2015.cnf.xz"
+    },
+    {
+      "gbd": "e207ba2df64495327f715e08155a220f",
+      "isohash": "bf51eb428b8e0ae89067d87e2a160039",
+      "family": "fermat",
+      "result": "sat",
+      "filename": "fermat-834855329100173267.cnf.xz"
+    },
+    {
+      "gbd": "45742d067cc851edc1201d8a02586eac",
+      "isohash": "64e6e974a0c3f193cb4b5897cf1d2890",
+      "family": "mutilated-chessboard",
+      "result": "unsat",
+      "filename": "mchess_20.cnf.xz"
+    },
+    {
+      "gbd": "99718c1729a8de3347a9946f1836421d",
+      "isohash": "95a2f73c3fb00052e83a98a42841cb6e",
+      "family": "cryptography",
+      "result": "unsat",
+      "filename": "bivium-39-200-0s0-0xdcfb6ab71951500b8e460045bd45afee15c87e08b0072eb174-43.cnf.xz"
+    },
+    {
+      "gbd": "1a9512580b2d946ebd41de4e8c08c42d",
+      "isohash": "74cc4df10903775cf846272e1bed71c6",
+      "family": "software-verification",
+      "result": "unsat",
+      "filename": "linked_list_swap_contents_safety_unwind50.cnf.xz"
+    }
+  ]
+}

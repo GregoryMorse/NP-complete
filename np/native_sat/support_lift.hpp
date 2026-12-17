@@ -177,7 +177,7 @@ struct Lift {
         return conflict>=0;
     }
     // Each equation stores a clause ID for every forbidden assignment.
-    struct Eq { List vars; int rhs=0; List ids; };
+    using Eq = atlas::ParityTable;
     static List deny(const List &vars,int mask) {
         List clause;
         for (size_t j=0;j<vars.size();++j)
@@ -380,7 +380,7 @@ struct Lift {
               cost[goal]==int(steps.size())-before);
     }
     std::string projection="[]";
-    bool run() {
+    bool run(std::vector<Eq> *tables_out) {
         for (int a=0;a<g.st.active;++a)
             need(g.incidence[a].size()==1 && g.opposite[a]<0);
         {
@@ -420,6 +420,10 @@ struct Lift {
             result<<"]}";
         }
         projection=result.str()+"]";
+        if (tables_out) {
+            *tables_out=std::move(eq);
+            return false; // The caller must certify cancellation before committing.
+        }
         close(eq);
         return true;
     }

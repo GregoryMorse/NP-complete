@@ -1,0 +1,49 @@
+{
+  "tools": {
+    "cadical": "d89eb33777cb7677c12284a988cd5a648c68d2b461d742295f261859ebffd78e",
+    "atlas-sat": "0d0465d9118b13dcd54fdeaf7aca43ec3e068a6f84fcdbc553b64bafe2805360",
+    "kissat-solver": "b485c3387d5f59c1fb9851759c808b725ae5649ad55dcf2cadfd8989be4f5f7d",
+    "ae-solver": "0c78d434ea28bc9ed30ac9424e863e58a0253df14f6294dd82adb22ddf5d7d28",
+    "drat-trim": "ec8e15ed62ef0dd6ce5d223e09efeab476efd966b0235ccd723a66851e0a4e85",
+    "lrat-check": "ba34dce3ca60fc21c20c122f97b9b70eebdec2afc34a5527a83de27bc22faee7"
+  },
+  "sources": {
+    "affine.cpp": "d667802200dfe9e2e0253e4f0e26c4ae6a19c24e26ab11025e8319f5e77c6298",
+    "atlas.hpp": "401cd8d802739f55b573587f2242d040900d4f9f6d3f99123232707cfa3b7c7a",
+    "build.py": "2463fc77cf37390150a457ddb8a26f516813b3471a1ae99f8c6744aa785223e5",
+    "domains.cpp": "4061eac4bffead1c063de486af871546ea236e30a9cc70bfceb073af30d70beb",
+    "hall.cpp": "d52475e77813e9fc635fa21c184bdf418ef02dc06eab5050f00f3d7a90d99fbd",
+    "input.hpp": "11cd712e28245b1c7bffe4920c065169a1b913dd4ffac8d02b4ed966c04e16d1",
+    "main.cpp": "037353ef86e46245c9012d56adfb6476aa54f45b54c83c678a87e868ca36a942",
+    "parity.cpp": "f6342e58dbfee86490dc836c5ed45f0448d2dab054ebb10b8721aebcaf8c3adf",
+    "support.cpp": "a8d2d2b1a2ea3a6f3203a90efbf52eb8e8876b55a798b9745979b6fbb4cf69e8",
+    "support_engine.hpp": "7d270ccd044708b1be79970e8a6696a965a733125b9ec87700c79eca120fa97a",
+    "support_lift.hpp": "da50130f1f06fe1595dab8dffd0f7188227b01268b264a3c5b680f8d1bd762b9"
+  },
+  "runner": "56f562e0c1f08a54c10f5a824bc77d4c5f26b6a2af7932c1fac4661524835340",
+  "reference": "56e86acad91e5e3430a0cfcf165b6e2ad2b18f23e51d2a6e195a8c057ad0e34a",
+  "selection": "c4ce236381d4482057b4a312832edf7bb5883e9d9d832b22c82b81ee9967f633",
+  "selector": "3c20df49f4223fc358b04d0c144f572f0914072915b9e4ff402bfb7a515cfc6f",
+  "regression": "7afe646043f5f4c52cce1fb440e66d45fab7ca16ca6d9c5f5dfe4ae058fe4c11",
+  "protocol": {
+    "track": "main_2025",
+    "families": 60,
+    "sat": 30,
+    "unsat": 30,
+    "excluded_families": 32,
+    "engines": [
+      "atlas",
+      "plain",
+      "cadical",
+      "kissat",
+      "ae"
+    ],
+    "seed": 0,
+    "order_seed": 410052,
+    "workers": 10,
+    "cap_bytes": 12000000000,
+    "solver_seconds": 60,
+    "checker_seconds": 300,
+    "scoring": "Count only validated models and replayed proofs. PAR-2 charges 120 s for every failure. No substitutions or tuning."
+  }
+}

@@ -1,4 +1,4 @@
-# Atlas SAT 0.3
+# Atlas SAT 0.4
 
 Atlas is a C++17 hybrid SAT solver built on [CaDiCaL 3.1.0](https://github.com/arminbiere/cadical/tree/rel-3.1.0).
 It reads ordinary DIMACS, checks candidate solutions against the input,
@@ -15,11 +15,14 @@ gates cannot solve them. A separate [Python prototype](../preprocessing/double_m
 recovers a matching problem with a 2-SAT subproblem for each fixed
 matching. It has no effect on the default solver.
 
-The [signed support experiment](../research/neon/SUPPORT.md) reproduces
-the [CFI refutation](../research/neon/CFI_SUPPORT.md) and can pass checked
-partial proofs to Atlas or CaDiCaL. The [crafted GI follow-up](../research/neon/CRAFTED_GI.md)
-closes the other retired GI case by lifting a parity contradiction.
-Both remain opt-in research tools.
+**The 0.4 default** screens dense, regular-file CNFs for signed choice
+rows before loading CDCL. It can finish the [shuffled CFI case](../research/neon/CFI_SUPPORT.md)
+with a pure RUP proof or contract [projected parity tables](../research/neon/CRAFTED_GI.md)
+via the [extension bridge](PROOFS.md#projected-parity-tables).
+A miss discards the entire plan, including partial units and binaries.
+The standalone research CLI still supports the earlier pure-RUP experiment.
+Use `--no-support` to disable just this path. Stdin, `--stream`, `--no-graph`
+and `--plain` also bypass it.
 
 **First extra solve on the 0.2 pilot.** A graph argument that previously
 needed a custom certificate now produces standard LRAT. On the 100,000-equation
@@ -74,7 +77,7 @@ below for bounded experiments.
   not recover arbitrary implicit parity constraints. This experiment
   postdates the measured 0.3 build.
 - `--plain` disables the structural passes. Individual switches are
-  `--no-graph`, `--no-affine` and `--no-hall`.
+  `--no-graph`, `--no-support`, `--no-affine` and `--no-hall`.
 - `--phase` gives CDCL tentative polarities after an unsuccessful affine
   completion. These hints add no clauses and freeze no variables.
 - `--guide` opts into live assignment-domain branching. Observing variables

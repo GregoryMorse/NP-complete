@@ -22,8 +22,8 @@ blind scores and all fresh panels remain unchanged.
 
 ## From 11 million binaries to ten equations
 
-The [general engine](support.cpp) uses signed choice rows and binary
-exclusions. The [projection code](support_lift.hpp) applies to disjoint
+The [general engine](../../native_sat/support_engine.hpp) uses signed choice rows and binary
+exclusions. The [projection code](../../native_sat/support_lift.hpp) applies to disjoint
 choice rows, with neither sign allowed to have its opposite active.
 It reads no instance name, graph metadata or known labeling.
 

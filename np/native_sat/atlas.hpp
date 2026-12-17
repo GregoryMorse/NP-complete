@@ -32,6 +32,7 @@ struct Stats {
     int groups = 0, columns = 0, hall = 0, proof_steps = 0, guided = 0;
     int graph = 0, flips = 0, phases = 0;
     int core_rows = 0, copies = 0, copy_steps = 0;
+    int screen_us = 0, support = 0, projected = 0, split_steps = 0, gates = 0;
     bool empty = false, affine = false;
     int streaming = 0, warmup = 0, scans = 0, residual = 0, match_hints = 0;
     int64_t conflicts = 0, decisions = 0, load_us = 0;
@@ -39,15 +40,20 @@ struct Stats {
 
 struct Options {
     bool affine = true, hall = true, guide = false, graph = true, lrat = false;
-    bool phase = false;
+    bool phase = false, support = true;
     bool stream = false, match_phase = false, parity_core = false;
     int after = -1;
     Row hints;
     uint32_t seed = 0;
 };
 
-// All candidate generators have a work limit. Only a verified original
-// model or a completed Hall refutation can bypass the CDCL solver.
+// All candidate generators have a work limit. A structural early exit needs
+// an original model or a complete refutation.
+// ids[m] is the original LRAT ID forbidding the signed truth point m.
+struct ParityTable { Row vars; int rhs=0; Row ids; };
+bool projected_parity(const std::vector<ParityTable> &, int vars, int prefix_last,
+                      FILE *, bool lrat, Stats &);
+bool support_refutation(const char *, int vars, int clauses, FILE *, const Options &, Stats &);
 void hall_extension(const Formula &, Rows, FILE *, bool lrat, Stats &);
 using BeginProof = std::function<void()>;
 bool parity_refutation(const Formula &, FILE *, const Options &, Stats &, const BeginProof &);
