@@ -103,3 +103,51 @@ invalidate resume. Use an empty `--directory` for a new run and pass the
 same directory to the reporter. Publishing requires every scheduled result.
 The offline report check recomputes scores and validates the recorded
 evidence. To independently replay the temporary certificates, rerun the solvers.
+
+## Separate Linux memory comparison
+
+The [results and interpretation](MEMORY.md) cover all 270 server trials.
+Raising the cap removed 84 kernel OOM kills. Only 24 became verified solves.
+
+[The memory driver](memory_study.py) tests whether the allocation failures
+seen during the Windows run persist at higher memory limits. This follow-up
+was designed after observing some Windows results. It covers **all nine**
+inputs of at least 100,000,000 uncompressed bytes, regardless of verdict or
+which engines failed. It does not change the original panel scores.
+
+The Linux host has 128 logical CPUs and about 251 GiB of RAM. The build used
+GCC and G++ 11.5.0 and Python 3.12.7. Each of six low-priority workers uses a
+different physical core. For each of the 135 input, seed and engine triples,
+the same core runs both budgets in pseudorandom order. Every trial runs in
+a fresh cgroup with swap disabled. Six simultaneous 12 GB limits total
+72 GB. The driver checks available memory, free space and load before each
+launch. Its capacity guard requires at least twice the maximum worker budget
+plus controller headroom. It pauses launches when the host is busy.
+
+Both runs in each pair use the same commands, 30 s solver limit and
+verification procedure as the Windows study. The comparison isolates the
+budget within this Linux setup. It cannot isolate the effect of memory by
+comparing across operating systems. Linux `memory.peak` includes charged
+file cache and kernel memory. The records also include the largest child
+RSS across solving and checking, the actual page-rounded limit, and the
+kernel's OOM kill count. Parallelism, file caching and host load can affect
+the measurements.
+
+Reproduce on an idle Linux host with cgroup v2, user systemd scopes, GCC,
+G++ and Python 3.12. The driver fetches only the nine locked inputs and
+resumes from checkpoints under `np/tmp/blind25/memory-pairs/`.
+
+```sh
+python3 -B -m np.native_sat.build --fetch
+python3 -B -m np.benchmarks.blind25.build --fetch
+systemd-run --user --scope -p MemoryMax=2G -p MemorySwapMax=0 -- nice -n 10 python3 -B -m np.benchmarks.blind25.memory_study
+python3 -B -m np.benchmarks.blind25.memory_study --verify np/tmp/blind25/memory-pairs/linux.json
+```
+
+The first server launch wrote no scored records. It exposed both an event
+parser error and the scope's default behavior of stopping the recorder on
+a solver OOM kill. The full run started afresh with line-based event parsing
+and `OOMPolicy=continue` for the recorder. The solver limits stayed in force.
+The Windows reporter also gained a diagnostic fix during the run. It now
+accepts above-cap peak measurements on uncredited trials so it can retain
+the original OS counters. It still rejects any credited result above the cap.

@@ -1,9 +1,12 @@
 """Protocol tests do not require downloads or invoke any solvers."""
 from collections import Counter
+from contextlib import redirect_stdout
+import io
 import json
 import unittest
 
 from .data import HERE, LOCK, locked, selection, sha
+from .memory_study import BUDGETS, WORKERS, pairs, summarize
 from .report import analyze, markdown, metrics, paired, validate
 from .run import digest, schedule
 from .trial import ENGINES
@@ -48,6 +51,37 @@ class PanelTests(unittest.TestCase):
         self.assertEqual(metrics(left)["verified"],3)
         self.assertEqual(metrics([])["par2_mean"],None)
 
+    def test_large_input_pairs(self):
+        study = pairs()
+        self.assertEqual(len(study),135)
+        large = {r["gbd"] for r in locked() if r["bytes"]>=100_000_000}
+        expected = [task for task in schedule() if task[0] in large]
+        self.assertEqual([x[:3] for x,y in study],expected)
+        self.assertEqual(len(set(expected)),135)
+        self.assertEqual(WORKERS*max(BUDGETS),72_000_000_000)
+        for x,y in study:
+            self.assertEqual(x[:3],y[:3])
+            self.assertEqual({x[3],y[3]},set(BUDGETS))
+
+    def test_linux_records_if_published(self):
+        path = HERE/"linux.json"
+        if not path.exists():
+            self.skipTest("server run has not been published")
+        self.assertEqual(sha(path),"53c23ddd9dd0f3e82a3f13c0225f092a99709e18d43cf35902f0f98823241615")
+        study = json.loads(path.read_bytes())
+        with redirect_stdout(io.StringIO()):
+            summarize(study)
+        rows = study["records"]
+        counts = Counter()
+        for i in range(0,len(rows),2):
+            low,high = sorted(rows[i:i+2],key=lambda r:r["budget"])
+            self.assertEqual(high["oom_kill"],0)
+            self.assertEqual(low["oom_kill"],int(low["status"]=="ERROR"))
+            counts[low["status"],high["status"]] += 1
+        self.assertEqual(counts,{("ERROR","SAT"):24,("ERROR","TIMEOUT"):60,
+                                 ("SAT","SAT"):6,("TIMEOUT","TIMEOUT"):42,
+                                 ("CHECK_TIMEOUT","CHECK_TIMEOUT"):3})
+
     def test_no_credit_for_malformed_proof_result(self):
         r = sample("atlas","x","UNSAT",2)
         r.update(limit=1800000000,started="a",finished="b",claimed="unsat",
@@ -60,6 +94,18 @@ class PanelTests(unittest.TestCase):
                        dict(seconds=31,par2=31),dict(status="ERROR")):
             with self.assertRaises(ValueError):
                 validate(r | change,task,"unsat")
+
+    def test_peak_above_cap_retained_only_for_misses(self):
+        task = ("x",0,"atlas")
+        r = sample("atlas","x","ERROR",1)
+        r.update(limit=1800000000,started="a",finished="b",peak_bytes=1811140608)
+        validate(r,task,"sat")
+        self.assertEqual(metrics([r])["total_job_peak_bytes"],1811140608)
+        self.assertEqual(metrics([r])["verified"],0)
+        with self.assertRaisesRegex(ValueError,"exceeds job budget"):
+            validate(r | dict(status="SAT",par2=1),task,"sat")
+        with self.assertRaises(ValueError):
+            validate(r | dict(limit=2000000000),task,"sat")
 
     def test_results_if_published(self):
         path = HERE/"results.json"

@@ -22,8 +22,12 @@ TARGET = "atlas"
 def validate(row, task, expected):
     if (row["gbd"],row["seed"],row["engine"]) != task:
         raise ValueError("trial order does not match the predeclared schedule")
-    if row["limit"] != BUDGET*1_000_000 or not 0 < row["solve_peak_bytes"] <= row["peak_bytes"] <= row["limit"]:
+    if row["limit"] != BUDGET*1_000_000 or not 0 < row["solve_peak_bytes"] <= row["peak_bytes"]:
         raise ValueError("invalid job memory accounting")
+    # Keep the OS high-water mark verbatim, including failed allocations.
+    # An over-limit peak must never earn solve credit.
+    if row["peak_bytes"] > row["limit"] and row["status"] in SOLVED:
+        raise ValueError("credited result exceeds job budget")
     if not 0 <= row["seconds"] or row["finished"] < row["started"]:
         raise ValueError("invalid time")
     status = row["status"]
@@ -172,6 +176,12 @@ def markdown(report):
         counts = " | ".join(str(g["engines"][engine]["verified"]) for g in result["seeds"].values())
         m = overall[engine]
         lines.append(f"| {LABEL[engine]} | {counts} | {m['instances_solved']} | {m['instances_all_seeds']} |")
+    above = [r for r in records if r["peak_bytes"] > r["limit"]]
+    if above:
+        lines += ["", "## Memory accounting", "",
+                  f"Windows recorded a peak above the configured 1,800 MB on {len(above)} trials. "
+                  "All received zero credit. Peaks are reported as measured, without clipping. "
+                  "The per-trial records include both the requested cap and observed peak."]
     errors = [r for r in records if r["status"] in UNSOLVED-{"TIMEOUT"}]
     if errors:
         lines += ["","## Other misses","",
