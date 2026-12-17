@@ -1,5 +1,8 @@
 # Atlas 0.3 engineering regression
 
+The [measured build is pinned at 641aebc](https://github.com/GregoryMorse/NP-complete/tree/641aebcba1aa5a40592d2d1a8721b3bb5fba2ccf/np/native_sat).
+It predates the optional parity-core experiment.
+
 **Streaming removed about 1.48 GB of peak cgroup memory on the largest
 input.** Median wall time fell by 3.80 seconds. The delayed policy skipped
 structural recognition on every `p-center` trial. This is a regression on

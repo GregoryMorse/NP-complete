@@ -38,6 +38,60 @@ A closed component with an odd number of right-hand sides equal to one sums
 to **0 = 1** because each variable cancels twice. Extra non-parity clauses
 are irrelevant to this contradiction.
 
+### Pairing a linear contradiction
+
+The optional `--parity-core` fallback starts from complete, explicit XOR
+encodings of width one through three in the **original** formula. It runs
+only after ordinary component recognition misses. For up to 100,000 input
+clauses it can bypass the density screen. It stops at 50,000 recovered
+equations or four million input entries to symmetric-difference operations.
+Budget exhaustion returns control to CDCL. The input and streaming limits
+still apply.
+
+Eliminate the largest remaining variable of a sorted row by XOR with an
+earlier pivot. Store each pivot use as an edge back to its row. If a
+zero row with right-hand side one appears, propagate selection bits
+backwards through this acyclic list, toggling each predecessor. The selected
+input equations XOR to `0 = 1`. Recheck every incidence and the total charge
+before accepting. The earlier pivot rows are linearly independent. The
+selected subset represents the unique expansion of the final left-hand
+side in that basis. This gives an inclusion-minimal dependency. Different
+orderings may give shorter cores.
+
+In this core, variable x occurs an even number d of times. Leave its first
+two appearances alone. For each additional pair introduce a distinct z and
+emit the two clauses `(-z OR x)` and `(z OR -x)`. The first is vacuous RAT
+on -z. The second has just one opposite pivot clause and its resolvent is
+a tautology. Now replace the pair of appearances by z. For each altered
+equation rewrite every forbidden-mask clause once, even if several variables
+changed. Under the negation of the rewritten clause, one defining clause
+per replaced literal forces the old variable's value. The original clause
+then conflicts. The LRAT hints are exactly those equality IDs followed by
+the original input ID. No elimination intermediate needs a proof clause.
+
+Let C be the sum of `d/2 - 1` over variables present in the core. For each
+touched equation i let aᵢ be its arity. The exact preparation cost is
+
+```text
+fresh variables = C
+proof additions = 2C + sum over touched i of 2^(aᵢ - 1) ≤ 10C
+```
+
+There are at most 2C touched equations. Every variable in the rewritten
+equations now has degree two. Their total charge remains odd, so at least
+one connected component has odd charge. The existing contraction proof can
+start there with its next fresh variable beyond all copies. For V selected
+equations of width at most three, C is at most 3V/2. The added prefix is
+linear and the existing O(V log(V+1)) bound on proof additions still applies.
+This bound excludes recognition, elimination, proof bytes and checking.
+
+The signed 50-row cycle with a shared hub in
+[the regression tests](../tests/test_native_sat.py) uses 24 copies, 240
+prefix additions and 760 total additions in the tested ordering. Both
+proof formats replay. The tests also cover odd degrees, satisfiable charges,
+multiple aliases in a row, irrelevant clauses, and random small systems
+checked by exhaustive truth tables.
+
 ### From that sum to an LRAT proof
 
 The problem is to avoid ever writing the XOR of all the variables crossing

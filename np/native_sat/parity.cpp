@@ -2,6 +2,8 @@
 
 #include <array>
 #include <charconv>
+#include <iterator>
+#include <utility>
 #include <stdexcept>
 
 namespace atlas {
@@ -249,13 +251,105 @@ std::vector<Gate> recover_graph(const Formula &p) {
     return eq;
 }
 
+// Sparse row reduction with a hard work cap. Track a DAG of pivot uses,
+// not a dense row-by-row provenance matrix. An empty result means either
+// no contradiction or budget exhaustion. In both cases CDCL continues.
+std::vector<Gate> linear_core(const std::vector<Gate> &eq, int vars) {
+    if (eq.size() > 50000) return {};
+    Row pivot(vars+1,-1);
+    Rows basis(eq.size()), used(eq.size());
+    Row rhs(eq.size());
+    size_t work = 4000000;
+    for (int i = 0; i < int(eq.size()); ++i) {
+        Row row(eq[i].vars.begin(),eq[i].vars.begin()+eq[i].n);
+        rhs[i] = eq[i].rhs;
+        while (!row.empty() && pivot[row.back()] >= 0) {
+            int k = pivot[row.back()];
+            size_t cost = row.size()+basis[k].size();
+            if (cost > work) return {};
+            work -= cost;
+            used[i].push_back(k);
+            Row tmp;
+            tmp.reserve(cost);
+            std::set_symmetric_difference(row.begin(),row.end(),basis[k].begin(),
+                                          basis[k].end(),std::back_inserter(tmp));
+            row.swap(tmp);
+            rhs[i] ^= rhs[k];
+        }
+        if (!row.empty()) {
+            pivot[row.back()] = i;
+            basis[i] = std::move(row);
+            continue;
+        }
+        if (!rhs[i]) continue;
+
+        // Replay the dependency in reverse order. Independently validate
+        // the odd charge and even multiplicity of each original variable.
+        Row take(i+1), check(vars+1);
+        take[i] = 1;
+        std::vector<Gate> core;
+        int charge = 0;
+        for (int j = i; j >= 0; --j) if (take[j]) {
+            for (int k : used[j]) take[k] ^= 1;
+            core.push_back(eq[j]);
+            for (int v : eq[j].vars) if (v) check[v] ^= 1;
+            charge ^= eq[j].rhs;
+        }
+        if (!charge || std::find(check.begin(),check.end(),1) != check.end())
+            throw std::logic_error("invalid parity dependency");
+        return core;
+    }
+    return {};
+}
+
+// Pair the incidences of each variable. Keep its first pair, then define
+// one fresh alias per extra pair. This is equality, not an XOR of copies.
+// All replacements in a gate are proved together, once per forbidden mask.
+void pair_incidences(std::vector<Gate> &core, Trace &t, Stats &st) {
+    Row count(t.value.size()), alias(t.value.size()), reason(t.value.size());
+    const int first = t.id;
+    for (auto &g : core) {
+        int refs[3]{};
+        bool changed = false;
+        for (int j = 0; j < g.n; ++j) {
+            int x = g.vars[j], index = count[x]++;
+            if (index < 2) continue;
+            if (!(index & 1)) {
+                Gate copy;
+                alias[x] = int(t.value.size());
+                t.value.push_back(0);
+                copy.push(alias[x]);
+                copy.push(x);
+                reason[x] = ++t.id;
+                t.line(clause(copy,1),{});              // -alias OR x
+                ++t.id;
+                t.line(clause(copy,2),{-reason[x]});    // alias OR -x
+                ++st.copies;
+            }
+            refs[j] = reason[x];
+            g.vars[j] = alias[x];
+            changed = true;
+        }
+        if (!changed) continue;
+        for (int b = 0; b < (1<<g.n); ++b) if (g.forbids(b)) {
+            Row hints;
+            for (int j = 0; j < g.n; ++j) if (refs[j])
+                hints.push_back(refs[j] + ((b>>j & 1) ? 0 : 1));
+            hints.push_back(g.ids[b]);
+            g.ids[b] = ++t.id;
+            t.line(clause(g,b),hints);
+        }
+    }
+    st.copy_steps = t.id-first;
+}
+
 // In a closed component every variable belongs to exactly two equations.
 // Store the XOR of their indices so an endpoint change takes constant time.
 struct Contraction {
     std::vector<Gate> eq;
     Row ends, parent, edge, stamp, dense, pos, small;
     int tick = 0;
-    explicit Contraction(const Formula &p) : eq(recover_graph(p)), ends(p.vars+1),
+    Contraction(std::vector<Gate> gates, int vars) : eq(std::move(gates)), ends(vars+1),
         parent(eq.size()), edge(eq.size()), stamp(eq.size()), pos(eq.size(),-1) {}
 
     void toggle(int i) {
@@ -403,17 +497,37 @@ struct Contraction {
 };
 } // namespace
 
-bool parity_refutation(const Formula &p, FILE *proof, bool lrat, Stats &st, const BeginProof &begin) {
+bool parity_refutation(const Formula &p, FILE *proof, const Options &opt, Stats &st,
+                       const BeginProof &begin) {
     if (p.vars > 1000000 || p.rows.size() > 1500000 || p.rows.size() < 2) return false;
-    size_t ternary = 0;
-    for (const auto &c : p.rows) if (c.size() == 3) ++ternary;
-    if (ternary < 4 || (p.rows.size() > 5000 && 2*ternary < p.rows.size())) return false;
-    Contraction graph(p);
-    if (!graph.odd_component()) return false;
+    bool extended = opt.parity_core && p.rows.size() <= 100000;
+    if (!extended) {
+        size_t ternary = 0;
+        for (const auto &c : p.rows) if (c.size() == 3) ++ternary;
+        if (ternary < 4 || (p.rows.size() > 5000 && 2*ternary < p.rows.size())) return false;
+    }
+    Contraction graph(recover_graph(p),p.vars);
+    if (!graph.odd_component()) {
+        if (!extended) return false;
+        auto core = linear_core(graph.eq,p.vars);
+        if (core.empty()) return false;
+        st.core_rows = int(core.size());
+        st.graph = st.core_rows;
+        if (!proof) return true;
+        begin();
+        Trace trace(proof,opt.lrat,p.vars,int(p.rows.size()));
+        pair_incidences(core,trace,st);
+        Contraction paired(std::move(core),int(trace.value.size())-1);
+        if (!paired.odd_component()) throw std::logic_error("missing paired parity component");
+        paired.prove(trace,st);
+        trace.flush();
+        st.proof_steps = trace.id - int(p.rows.size());
+        return true;
+    }
     st.graph = int(graph.dense.size());
     if (proof) {
         begin();
-        Trace trace(proof,lrat,p.vars,int(p.rows.size()));
+        Trace trace(proof,opt.lrat,p.vars,int(p.rows.size()));
         graph.prove(trace,st);
         trace.flush();
         st.proof_steps = trace.id - int(p.rows.size());

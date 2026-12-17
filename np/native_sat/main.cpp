@@ -27,7 +27,7 @@ int solve(int argc, char **argv) {
         std::string arg = argv[i];
         if (arg == "--help") {
             std::cout << "atlas-sat [--plain] [--no-affine] [--no-hall] [--guide] [--no-graph] [--phase] [--lrat] "
-                         "[--stream] [--after=N] [--match-phase] [--seed=N] INPUT.cnf|- [NEW-PROOF.drat]\n";
+                         "[--stream] [--after=N] [--match-phase] [--parity-core] [--seed=N] INPUT.cnf|- [NEW-PROOF.drat]\n";
             return 0;
         } else if (arg == "--version") {
             std::cout << "Atlas SAT 0.3 / " << CaDiCaL::Solver::signature() << '\n';
@@ -35,6 +35,7 @@ int solve(int argc, char **argv) {
         } else if (arg == "--plain") opt.affine = opt.guide = opt.hall = opt.graph = false;
         else if (arg == "--stream") opt.stream = true;
         else if (arg == "--match-phase") opt.match_phase = true;
+        else if (arg == "--parity-core") opt.parity_core = true;
         else if (arg.rfind("--after=",0) == 0) {
             opt.after = integer(arg.substr(8));
             if (opt.after < 0) throw std::invalid_argument("negative conflict budget");
@@ -58,7 +59,8 @@ int solve(int argc, char **argv) {
     if (opt.after > 0 && opt.guide) throw std::invalid_argument("live guide needs eager observation");
     if (opt.match_phase && (opt.guide || opt.after == 0))
         throw std::invalid_argument("matching phases need a CDCL warmup");
-    if (opt.stream && (opt.guide || opt.match_phase || opt.after >= 0))
+    if (opt.parity_core && !opt.graph) throw std::invalid_argument("parity core needs graph recognition");
+    if (opt.stream && (opt.guide || opt.match_phase || opt.parity_core || opt.after >= 0))
         throw std::invalid_argument("streaming bypasses structural options");
     using Clock = std::chrono::steady_clock;
     const auto start = Clock::now();
@@ -82,6 +84,7 @@ int solve(int argc, char **argv) {
               << " load_us " << s.load_us << " solve_us " << micros(solved-start)
               << " verify_us " << micros(checked-solved)
               << " equations " << s.graph << " flips " << s.flips << " phases " << s.phases
+              << " core_rows " << s.core_rows << " copies " << s.copies << " copy_steps " << s.copy_steps
               << " parity " << s.parity << " inputs " << s.inputs << " forms " << s.forms
               << " hypotheses " << s.hypotheses << " completions " << s.completions
               << " groups " << s.groups << " columns " << s.columns << " hall " << s.hall

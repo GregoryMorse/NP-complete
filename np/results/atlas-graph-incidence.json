@@ -1,0 +1,263 @@
+{
+  "script_sha256": "a73ebceaf9630281ab498d1532902035bc76e42897e5f310f70966067cae4e53",
+  "records": [
+    {
+      "gbd": "0ed8c06438673f179985a79b9d6a9fe4",
+      "filename": "cfi-rigid-s2-0064-04-or_2_shuffle_all.cnf.xz",
+      "sha256": "7f0930ded4fc4d1e1d93825b075117ae09b81074baaa785f67640d0b4958840e",
+      "n": 8192,
+      "m": 15027328,
+      "upper_bounds": {
+        "unit": 0,
+        "binary": 0,
+        "ternary": 0
+      },
+      "inconsistent_orientations": 0,
+      "long_degree_count": [
+        [
+          2,
+          8192
+        ]
+      ],
+      "incidence": {
+        "repeated_long_variables": 0,
+        "missing_exclusions": 8192,
+        "long_clauses": 128,
+        "component_sizes": [
+          128
+        ],
+        "bipartite": true,
+        "missing_parallel": 8192,
+        "missing_cross": 0,
+        "color_sizes": [
+          64,
+          64
+        ],
+        "pair_multiplicity": [
+          [
+            2,
+            4096
+          ]
+        ]
+      },
+      "width_negative_count": [
+        [
+          2,
+          0,
+          3711422
+        ],
+        [
+          2,
+          1,
+          7513500
+        ],
+        [
+          2,
+          2,
+          3802278
+        ],
+        [
+          128,
+          47,
+          1
+        ],
+        [
+          128,
+          50,
+          1
+        ],
+        [
+          128,
+          52,
+          2
+        ],
+        [
+          128,
+          53,
+          4
+        ],
+        [
+          128,
+          54,
+          4
+        ],
+        [
+          128,
+          55,
+          3
+        ],
+        [
+          128,
+          56,
+          1
+        ],
+        [
+          128,
+          57,
+          7
+        ],
+        [
+          128,
+          58,
+          8
+        ],
+        [
+          128,
+          59,
+          7
+        ],
+        [
+          128,
+          60,
+          4
+        ],
+        [
+          128,
+          61,
+          5
+        ],
+        [
+          128,
+          62,
+          9
+        ],
+        [
+          128,
+          63,
+          9
+        ],
+        [
+          128,
+          64,
+          8
+        ],
+        [
+          128,
+          65,
+          7
+        ],
+        [
+          128,
+          66,
+          5
+        ],
+        [
+          128,
+          67,
+          8
+        ],
+        [
+          128,
+          68,
+          8
+        ],
+        [
+          128,
+          69,
+          3
+        ],
+        [
+          128,
+          70,
+          7
+        ],
+        [
+          128,
+          71,
+          3
+        ],
+        [
+          128,
+          72,
+          3
+        ],
+        [
+          128,
+          73,
+          4
+        ],
+        [
+          128,
+          74,
+          1
+        ],
+        [
+          128,
+          76,
+          1
+        ],
+        [
+          128,
+          79,
+          2
+        ],
+        [
+          128,
+          80,
+          1
+        ],
+        [
+          128,
+          81,
+          1
+        ],
+        [
+          128,
+          82,
+          1
+        ]
+      ]
+    },
+    {
+      "gbd": "6ff70a3aaf261b35b0b072f454a756be",
+      "filename": "crafted_n10_d6_c4_num9.cnf.xz",
+      "sha256": "fa5f798fc77e1949b6813dfccfa11d0e924c0ad4d3fc24c8962081a26e118f30",
+      "n": 42048,
+      "m": 11133828,
+      "upper_bounds": {
+        "unit": 0,
+        "binary": 0,
+        "ternary": 0
+      },
+      "inconsistent_orientations": 0,
+      "long_degree_count": [
+        [
+          1,
+          42048
+        ]
+      ],
+      "incidence": {
+        "repeated_long_variables": 0,
+        "missing_exclusions": 2324704,
+        "long_clauses": 440
+      },
+      "width_negative_count": [
+        [
+          2,
+          2,
+          11133388
+        ],
+        [
+          24,
+          0,
+          24
+        ],
+        [
+          48,
+          0,
+          96
+        ],
+        [
+          64,
+          0,
+          64
+        ],
+        [
+          128,
+          0,
+          256
+        ]
+      ]
+    }
+  ]
+}

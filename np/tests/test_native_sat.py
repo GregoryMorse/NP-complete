@@ -254,6 +254,53 @@ class NativeTests(unittest.TestCase):
         self.checked_flags(dimacs(union(cubic(16,13,odd=False),assignment([range(6)]*6,exact=True))),
                            *flags,sat=True)
 
+    def test_paired_parity_core(self):
+        # A cycle with an extra shared variable. Each rim variable occurs
+        # twice and the hub occurs n times. Odd n leaves the hub free.
+        for n in (3,4,6,7,16,50):
+            for odd in (False,True):
+                rows = tuple(c for i in range(n) for c in
+                             xor_rows((1,i+2,(i+1)%n+2),int(odd and i==0)))
+                p = disguise(CNF(n+1,rows),n+12)
+                sat = bool(n%2) or not odd
+                for mode in (False,True):
+                    r = self.checked_flags(dimacs(p),"--parity-core",lrat=mode,sat=sat)
+                    if sat:
+                        self.assertEqual(r["core_rows"],"0")
+                    else:
+                        self.assertEqual(int(r["core_rows"]),n)
+                        self.assertEqual(int(r["copies"]),n//2-1)
+                        self.assertEqual(int(r["copy_steps"]),10*(n//2-1))
+                        if n==50:
+                            self.assertGreater(int(r["flips"]),0)
+
+    def test_shared_aliases_and_unrelated_clauses(self):
+        supports = [(1,2,3),(1,2,4),(1,3,5),(1,5,6),(2,6,7),(2,7,4)]
+        for seed in range(5):
+            rows = tuple(c for i,x in enumerate(supports) for c in xor_rows(x,int(i==seed)))
+            p = disguise(CNF(8,rows+((1,2,8),)+rows[:1]),seed)
+            self.assertFalse(brute(p))
+            for mode in (True,False):
+                r = self.checked_flags(dimacs(p),"--parity-core",lrat=mode)
+                self.assertEqual((r["core_rows"],r["copies"]),("6","2"))
+                self.assertLessEqual(int(r["copy_steps"]),20)
+            # Remove one entire gate. The remainder is satisfiable.
+            self.checked_flags(dimacs(CNF(7,rows[4:])),"--parity-core",sat=True)
+        mixed = CNF(8,rows+((8,-8),)*5200)
+        r = self.checked_flags(dimacs(mixed),"--parity-core","--after=0")
+        self.assertEqual(r["core_rows"],"6")
+
+    def test_small_linear_systems(self):
+        rng = Random(6903)
+        for trial in range(64):
+            n = rng.randint(3,8)
+            rows = []
+            for _ in range(rng.randint(2,2*n)):
+                vs = rng.sample(range(1,n+1),rng.randint(1,3))
+                rows.extend(xor_rows(vs,rng.randrange(2)))
+            p = disguise(CNF(n,tuple(rows)),trial)
+            self.checked_flags(dimacs(p),"--parity-core",lrat=bool(trial%2),sat=brute(p))
+
     def checked(self, p, expected, engine="atlas", seed=0, *, lrat=False):
         with tempfile.TemporaryDirectory(dir=WORK) as tmp:
             src, proof = Path(tmp)/"test.cnf", Path(tmp)/"test.drat"

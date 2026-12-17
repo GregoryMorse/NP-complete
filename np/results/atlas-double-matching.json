@@ -1,0 +1,19 @@
+{
+  "script": "6b56189281d588ce3bcb83d40a35d09006d2e886761bde9ef7c9a964f80bea59",
+  "implementation": "889ee76f99295899746838558fe2d5fef1eeb2fd1705255368c457d59c4a4387",
+  "records": [
+    {
+      "gbd": "0ed8c06438673f179985a79b9d6a9fe4",
+      "sha256": "7f0930ded4fc4d1e1d93825b075117ae09b81074baaa785f67640d0b4958840e",
+      "recognized": true,
+      "order": 64,
+      "variables": 128,
+      "clauses": 3360
+    },
+    {
+      "gbd": "6ff70a3aaf261b35b0b072f454a756be",
+      "sha256": "fa5f798fc77e1949b6813dfccfa11d0e924c0ad4d3fc24c8962081a26e118f30",
+      "recognized": false
+    }
+  ]
+}

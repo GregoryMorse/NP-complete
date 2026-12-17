@@ -264,7 +264,7 @@ void discard_prefix(FILE *proof) {
 int scan(const Formula &p, Options &opt, Model &m, Stats &st, FILE *proof,
          Domains &domains, const BeginProof &begin) {
     ++st.scans;
-    if (opt.graph && parity_refutation(p,proof,opt.lrat,st,begin)) return 20;
+    if (opt.graph && parity_refutation(p,proof,opt,st,begin)) return 20;
     if (opt.affine && affine_model(p,m,st,opt)) {
         st.affine = true;
         return 10;

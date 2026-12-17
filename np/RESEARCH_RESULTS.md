@@ -3288,3 +3288,83 @@ small groups for LRAT replay. At ten columns the grouped proof has 2,092
 additions versus 5,121 for the original subset proof. This supersedes
 the old size cap where the new method applies. See [derivation and scope](native_sat/PROOFS.md)
 and [checked controls](results/atlas-sat-v02-controls.json).
+
+## RR128. Pairing repeated parity incidences for the RR127 proof emitter
+
+The optional [native parity-core path](native_sat/parity.cpp) extracts a
+contradictory dependency by sparse elimination and verifies its original
+incidences. A variable of degree d in the dependency occurs an even number
+of times. Keep its first pair, then introduce one equality alias per
+additional pair. This leaves every edge at degree two in the selected
+equations, so RR127 can certify an odd component.
+
+With C aliases the preparation takes exactly two RAT additions per alias
+and one RUP addition per forbidden mask of each touched equation. Several
+replacements in a clause share the same RUP step. For arity at most three
+the total is at most 10C. [Proof and limits](native_sat/PROOFS.md#pairing-a-linear-contradiction).
+On a 50-row signed cycle with a shared hub the two checkers accepted
+24 aliases, 240 preparatory additions and 760 total additions in the
+tested order. [Regression tests](tests/test_native_sat.py) also compare
+small systems with exhaustive assignments. The contribution to investigate
+is the proof construction and accounting. Gaussian elimination and
+extension variables are established methods. Priority and optimality
+remain unexamined.
+
+## RR129. A model partition of the signed double-edge assignment encoding
+
+The [graph census](results/atlas-graph-incidence.json) covered both
+`graph-isomorphism` inputs in the retired blind25 panel. Neither contains
+explicit parity gates of arity one through three. In both, flipping a
+consistent set of variable signs makes every long clause positive and
+every binary clause negative. Such binary clauses cannot supply opposite
+sign masks on one support. There are no unit or ternary clauses.
+
+The shuffled CFI input `0ed8c06438673f179985a79b9d6a9fe4` contains 128
+long clauses of width 128 and 15,027,200 binary exclusions. Treat each
+long clause as a vertex. Each of the 8,192 variables occurs in exactly
+two distinct long clauses. Joining them yields a connected bipartite graph
+with 64 vertices per side, 4,096 distinct pairs and multiplicity two at
+every pair. Among same-row pairs of literals, all 8,192 missing exclusions
+counted with row multiplicity are parallel edges. Every pair of different
+neighbors has all its cross exclusions.
+
+**Count identity.** For a signed instance satisfying these guards on a
+doubled complete bipartite graph of order k per side, let Fπ be the 2-CNF
+on the 2k variables of a perfect matching π. For each matched cell keep
+the disjunction of its two literals. Retain the binary exclusions between
+selected variables and put all other oriented literals false. Then
+
+```text
+#SAT(F) = sum over permutations π of #2SAT(Fπ).
+```
+
+In any original model, each long clause must have at least one active
+neighbor and the cross exclusions allow only one. A true literal covers
+both its endpoints, so the active neighbor choices form a unique perfect
+matching. Restriction gives a model of its Fπ. Conversely the selected
+cell disjunctions cover every long clause, and setting every unselected
+oriented literal false satisfies all omitted exclusions. These two maps
+are mutual inverses. Both literals of a selected pair may be true if
+the exclusions permit it. Choosing a representative would lose models.
+
+For bπ distinct retained exclusions, Fπ has 2k variables, k + bπ clauses
+and 2(k + bπ) literal occurrences. A self-exclusion is stored as a repeated
+literal. The [guarded implementation](preprocessing/double_matching.py)
+recognized the CFI file and rejected the other input. The first matching
+in recovered row order gave [128 variables and 3,360 clauses](results/atlas-double-matching.json).
+[Tests](tests/test_double_matching.py) exhaust all 256 optional cross-edge
+exclusion masks on a signed doubled K₂,₂ and compare all 256 original
+assignments per mask with the disjoint union of both fibers. Without
+optional exclusions the count is 18. Extra tests cover self-exclusion,
+missing guards and model round trips.
+
+This is a candidate transfer from assignment and matching to SAT.
+The identity does not eliminate the k! possible matchings. A single
+2-SAT decision or refutation leaves the other fibers unresolved. Neither
+a proof of the whole CFI instance nor a novelty claim follows. A possible
+next test is to extract incompatible partial matchings from failed 2-SAT
+implication paths and check their explanations against original clauses.
+
+With the locked CNFs locally available, rerun `python -B -m np.tools.atlas_parity_census`
+and `python -B -m np.tools.check_double_matching`. Both server passes used
+one low-priority core and a 1 GiB memory cap.

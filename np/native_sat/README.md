@@ -9,6 +9,12 @@ driver, generators, independent model checks and experimental algorithms.
 early scan overhead measured in the [0.2 blind panel](../benchmarks/blind25/README.md).
 The [engineering regression](ENGINEERING.md) reuses known inputs.
 
+The follow-up [graph census and model partition](../RESEARCH_RESULTS.md#rr129-a-model-partition-of-the-signed-double-edge-assignment-encoding)
+explain why scanning the two graph-isomorphism inputs for explicit XOR
+gates cannot solve them. A separate [Python prototype](../preprocessing/double_matching.py)
+recovers a matching problem with a 2-SAT subproblem for each fixed
+matching. It has no effect on the default solver.
+
 **First extra solve on the 0.2 pilot.** A graph argument that previously
 needed a custom certificate now produces standard LRAT. On the 100,000-equation
 Tseitin case, Atlas took **3.980 s** including parsing and proof output.
@@ -56,6 +62,11 @@ below for bounded experiments.
   The traversal can omit eliminated variables. These suggestions neither
   justify clauses nor constitute a solution. Incompatible with `--guide`,
   `--stream` and `--after=0`.
+- `--parity-core` opts into [sparse elimination and incidence pairing](PROOFS.md#pairing-a-linear-contradiction)
+  after a graph miss. This accepts recovered equations of arity at most
+  three even when a variable occurs in more than two of them. It does
+  not recover arbitrary implicit parity constraints. This experiment
+  postdates the measured 0.3 build.
 - `--plain` disables the structural passes. Individual switches are
   `--no-graph`, `--no-affine` and `--no-hall`.
 - `--phase` gives CDCL tentative polarities after an unsuccessful affine
