@@ -43,7 +43,7 @@ def measure(command):
         start = time.perf_counter()
         stats = check_prefix(*map(Path, command[1:]))
         return dict(stats, seconds=round(time.perf_counter()-start, 6))
-    solver = command[-1] in {"scan", "3"}
+    solver = command[-1] in {"scan", "3", "gate", "auto", "units", "priority", "lift"}
     start = time.perf_counter()
     p = subprocess.run(command, capture_output=True, timeout=30 if solver else 300)
     dt = time.perf_counter() - start

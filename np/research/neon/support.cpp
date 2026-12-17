@@ -8,6 +8,8 @@
 #include <map>
 #include <numeric>
 #include <set>
+#include <sstream>
+#include <iterator>
 #include <unordered_map>
 #include <utility>
 
@@ -36,9 +38,15 @@ struct Stats {
     int units=0, pairs=0, steps=0, width=0, scans=0;
     bool sweep_limit=false, truncated=false, dense=false, exhausted=false, closed=false;
     double extract=0, plan=0, proof=0;
+    bool screened=false, passed=false, priority=false;
+    double screen=0;
+    int sample=0, sample_binary=0;
+    std::string residual="null";
     void print() const {
         std::cout << std::boolalpha << "{";
 #define FIELD(x) std::cout << "\"" #x "\":" << x << ","
+        FIELD(screened); FIELD(passed); FIELD(screen); FIELD(sample); FIELD(sample_binary);
+        FIELD(priority); FIELD(residual);
         FIELD(vars); FIELD(clauses); FIELD(eligible); FIELD(binaries); FIELD(edges);
         FIELD(active); FIELD(groups); FIELD(rows); FIELD(rounds); FIELD(calls);
         FIELD(rounds_changed); FIELD(requests); FIELD(units); FIELD(pairs);
@@ -89,7 +97,86 @@ struct Graph {
         });
     }
 
-    Graph(const char *file, Stats &s): path(file), st(s) {
+    void prioritize(atlas::Dimacs &in,List &buf,int &slots) {
+        // Only pay for the extra passes on the explicit priority path.
+        // Tier 0 has a binary neighbor for every choice, tier 1 for some.
+        std::vector<bool> supported(index.size());
+        int id=0;
+        in.read([&](int l){
+            if (l) { if (buf.size()<3) buf.push_back(l); return; }
+            if (buf.size()==2) {
+                ++st.binaries;
+                if (std::abs(buf[0])!=std::abs(buf[1]))
+                    for (int v:buf) supported[2*std::abs(v)+(v>0)]=true;
+            }
+            buf.clear();
+        });
+        for (int tier=0;tier<3;++tier) {
+            if (rows.size()>=MAX_ROWS || lit.size()>=MAX_SLOTS || slots>=1000000) {
+                st.truncated=true;
+                break;
+            }
+            ++st.scans;
+            atlas::Dimacs src(path);
+            id=0;
+            src.read([&](int l){
+                if (l) { if (buf.size()<=WIDTH) buf.push_back(l); return; }
+                ++id;
+                if (buf.size()>=3 && buf.size()<=WIDTH) {
+                    int n=0;
+                    for (int v:buf) n+=supported[2*std::abs(v)+(v<0)];
+                    if (tier==(n==int(buf.size())?0:n?1:2)) keep(id,buf,slots);
+                }
+                buf.clear();
+            });
+            if (tier<2 && st.truncated) break;
+        }
+    }
+
+    // Reindex live signed choices, discard dead edges and hash twins anew.
+    // Original DIMACS clause IDs and signs survive compaction.
+    Graph(const Graph &old,const List &unit,Stats &s): path(old.path),st(s) {
+        st.vars=old.st.vars;
+        st.clauses=old.st.clauses;
+        index.assign(old.index.size(),-1);
+        int slots=0;
+        for (const Row &r:old.rows) {
+            List v;
+            for (int x:r.choices)
+                for (int a:old.twins[x]) if (!unit[a]) v.push_back(old.lit[a]);
+            check(!v.empty());
+            keep(r.id,v,slots);
+        }
+        check(!st.truncated);
+        st.rows=int(rows.size());
+        st.active=int(lit.size());
+        st.dense=st.active<=12288;
+        if (st.dense) {
+            stride=(st.active+63)/64;
+            dense.resize(st.active*stride);
+        } else sparse.resize(st.active);
+        for (int i=0;i<st.active;++i) {
+            int a=old.lookup(lit[i]);
+            auto add=[&](int b){
+                if (unit[b]) return;
+                int j=lookup(old.lit[b]);
+                if (stride) dense[i*stride+j/64]|=bit(j);
+                else sparse[i].push_back(j);
+                if (i<j) ++st.edges;
+            };
+            if (old.stride) {
+                for (int j=0;j<old.stride;++j)
+                    for (Word w=old.dense[a*old.stride+j];w;w&=w-1)
+                        add(j*64+__builtin_ctzll(w));
+            } else {
+                for (int b:old.sparse[a]) add(b);
+                if (!stride) std::sort(sparse[i].begin(),sparse[i].end());
+            }
+        }
+        compress();
+    }
+
+    Graph(const char *file, Stats &s, bool priority=false): path(file), st(s) {
         atlas::Dimacs in(path);
         st.vars=in.vars;
         st.clauses=in.clauses;
@@ -101,7 +188,8 @@ struct Graph {
         index.assign(2*st.vars+2,-1);
         List buf;
         int id=0, slots=0;
-        in.read([&](int l) {
+        if (priority) prioritize(in,buf,slots);
+        else in.read([&](int l) {
             if (l) {
                 if (buf.size()<=WIDTH) buf.push_back(l);
                 return;
@@ -256,7 +344,7 @@ struct Search {
         fuel-=n;
         if (fuel<0) throw Stop{};
     }
-    explicit Search(Graph &graph):g(graph),st(g.st),initial(g.words),
+    explicit Search(Graph &graph, bool units_only=false):g(graph),st(g.st),initial(g.words),
         locations(st.groups),extra(st.groups),dead(st.groups) {
         for (auto &row:g.rows) {
             for (int j=0;j<int(row.choices.size());++j) {
@@ -266,7 +354,7 @@ struct Search {
             }
         }
         // Dense word masks for small instances, sparse occurrence lists otherwise.
-        if (int64_t(st.groups)*g.words<=6000000 && st.groups<=8192) {
+        if (!units_only && int64_t(st.groups)*g.words<=6000000 && st.groups<=8192) {
             masks.resize(size_t(st.groups)*g.words);
             for (int x=0;x<st.groups;++x) {
                 int a=g.twins[x][0];
@@ -478,7 +566,7 @@ struct Search {
         }
     }
 
-    void plan(int depth) {
+    void plan(int depth,bool units_only=false) {
         // Search the first (smallest) row iteratively. On a miss, keep
         // successes and sweep other choices at low depth while fuel lasts.
         int first=int(std::min_element(g.rows.begin(),g.rows.end(),[](auto &a,auto &b){
@@ -504,7 +592,7 @@ struct Search {
                     catch (const Stop &) { st.sweep_limit=true; }
                     fuel=std::max<int64_t>(0,fuel)+reserve;
                 }
-                if (batch.empty() && partial.empty()) probe(order,first,depth,batch);
+                if (!units_only && batch.empty() && partial.empty()) probe(order,first,depth,batch);
             } catch (const Stop &) { st.exhausted=true; }
             // No tree in this batch used any of these facts.
             for (auto &l:batch)
@@ -595,6 +683,11 @@ struct Trace {
         g(graph),src(sources),file(out),id(g.st.clauses) {}
 
     void line(const int *hints,int n) {
+        List goal;
+        for (int a:trail) goal.push_back(-g.lit[a]);
+        write(goal,hints,n);
+    }
+    void write(const List &goal,const int *hints,int n) {
         char buf[4096], *p=buf;
         auto put=[&](int x){
             auto r=std::to_chars(p,buf+sizeof(buf)-1,x);
@@ -603,7 +696,7 @@ struct Trace {
             *p++=' ';
         };
         put(id);
-        for (int a:trail) put(-g.lit[a]);
+        for (int a:goal) put(a);
         put(0);
         for (int j=0;j<n;++j) put(hints[j]);
         *p++='0'; *p++='\n';
@@ -611,9 +704,9 @@ struct Trace {
             throw std::runtime_error("cannot write LRAT");
         auto &s=g.st;
         ++s.steps;
-        s.width=std::max(s.width,int(trail.size()));
-        s.units+=trail.size()==1;
-        s.pairs+=trail.size()==2;
+        s.width=std::max(s.width,int(goal.size()));
+        s.units+=goal.size()==1;
+        s.pairs+=goal.size()==2;
     }
     int emit(const Node &t) {
         int hints[WIDTH+1], n=0;
@@ -677,22 +770,60 @@ struct Trace {
     }
 };
 
-void solve(const char *file,const char *proof,int depth,Stats &st) {
+#include "support_lift.hpp"
+
+// A routing heuristic, never a proof rule. Stop after a bounded sample.
+bool screen(const char *file,Stats &st) {
     auto t=Clock::now();
-    Graph g(file,st);
+    st.screened=true;
+    atlas::Dimacs in(file);
+    st.vars=in.vars;
+    st.clauses=in.clauses;
+    if (in.vars && in.clauses>=64LL*in.vars) {
+        int n=0, tokens=0;
+        try {
+            in.read([&](int l){
+                if (++tokens>65536) throw Stop{};
+                if (l) ++n;
+                else {
+                    st.sample_binary+=n==2;
+                    n=0;
+                    if (++st.sample==4096) throw Stop{};
+                }
+            });
+        } catch (const Stop &) {}
+        st.passed=st.sample && st.sample_binary*4>=3*st.sample;
+    }
+    st.screen=seconds(t);
+    return st.passed;
+}
+
+void solve(const char *file,const char *proof,std::string mode,Stats &st) {
+    if (mode=="auto" || mode=="gate") {
+        if (!screen(file,st) || mode=="gate") return;
+    }
+    auto t=Clock::now();
+    st.priority=mode=="priority";
+    Graph g(file,st,st.priority);
     st.extract=seconds(t);
-    if (!st.rows || depth<0) return;
+    if (!st.rows || mode=="scan") return;
     if (!st.edges && std::all_of(g.opposite.begin(),g.opposite.end(),
                                 [](int x){return x<0;})) return;
+    bool disjoint=true;
+    for (int a=0;a<st.active;++a)
+        if (g.incidence[a].size()!=1 || g.opposite[a]>=0) disjoint=false;
+    bool lift=mode=="lift" || (mode=="auto" && disjoint);
+    bool unary=mode=="units" || st.priority || lift;
+    int depth=unary?0:(mode=="auto"?3:mode[0]-'0');
     t=Clock::now();
     std::vector<Batch> plans;
     try {
-        Search s(g);
-        s.plan(depth);
+        Search s(g,unary);
+        s.plan(depth,unary);
         plans=std::move(s.batches);
     } catch (const Stop &) { st.exhausted=true; }
     st.plan=seconds(t);
-    if (plans.empty()) return;
+    if (plans.empty() && !lift) return;
     t=Clock::now();
     Sources sources(g);
     try {
@@ -702,10 +833,20 @@ void solve(const char *file,const char *proof,int depth,Stats &st) {
         st.exhausted=true;
         return;
     }
+    std::unique_ptr<Lift> extra;
+    if (lift && disjoint && !st.closed && !st.exhausted && !st.truncated) {
+        extra=std::make_unique<Lift>(g,sources,plans);
+        try { st.closed=extra->run(); }
+        catch (const Stop &) { st.exhausted=true; }
+        extra->report();
+    }
+    if (plans.empty() && (!extra || extra->steps.empty())) return;
     sources.recover();
     atlas::File out(std::fopen(proof,"wbx"),std::fclose);
     if (!out) throw std::runtime_error("proof path must be new and writable");
-    Trace(g,sources,out.get()).replay(plans);
+    Trace trace(g,sources,out.get());
+    trace.replay(plans);
+    if (extra) extra->emit(trace);
     if (std::fclose(out.release())) throw std::runtime_error("cannot close LRAT");
     st.proof=seconds(t);
 }
@@ -714,13 +855,12 @@ void solve(const char *file,const char *proof,int depth,Stats &st) {
 int main(int argc,char **argv) {
     try {
         if (argc<3 || argc>4)
-            throw std::invalid_argument("usage: support INPUT.cnf NEW.lrat [0|1|2|3|scan]");
+            throw std::invalid_argument("usage: support INPUT.cnf NEW.lrat [0|1|2|3|scan|gate|units|priority|lift|auto]");
         std::string option=argc==4?argv[3]:"3";
-        int depth=option=="scan"?-1:
-            (option.size()==1 && option[0]>='0' && option[0]<='3'?option[0]-'0':-2);
-        if (depth==-2) throw std::invalid_argument("bad search depth");
+        if (!std::set<std::string>{"0","1","2","3","scan","gate","units","priority","lift","auto"}.count(option))
+            throw std::invalid_argument("bad search mode");
         Stats stats;
-        solve(argv[1],argv[2],depth,stats);
+        solve(argv[1],argv[2],option,stats);
         stats.print();
         return stats.closed?20:0;
     } catch (const std::exception &e) {

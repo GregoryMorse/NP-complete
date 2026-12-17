@@ -105,6 +105,81 @@ class GeneralSupport(unittest.TestCase):
             rng.shuffle(rows)
             self.solve(rows)
 
+    def test_unary_and_priority(self):
+        for mode in ("units", "priority"):
+            s = self.solve(UNIT+[(1, 7, 8), (-2, -7), (-2, -8)], mode)
+            self.assertEqual((s["calls"], s["units"], s["pairs"]), (0, 2, 0))
+        padded = [(7, 8, 9)]*65536 + UNIT
+        self.assertEqual(self.solve(padded, "units", False)["units"], 0)
+        self.assertEqual(self.solve(padded, "priority", False)["units"], 1)
+        self.assertEqual(self.solve(UNIT, "auto")["scans"], 0)
+        self.assertFalse(self.solve([(1, 2, 3)]*600, "gate")["passed"])
+
+    def test_signed_parity_projection(self):
+        # The third choice of each short row has no support. The remaining
+        # six binary domains index two independently signed truth tables.
+        rng = Random(134)
+        for rhs in (0, 1):
+            small = [(3*i+1, 3*i+2, 3*i+3) for i in range(6)]
+            wide = [tuple(range(19, 51)), tuple(range(51, 83))]
+            rows = small+wide+[(-x, -c) for _, _, c in small for x in wide[0]]
+            for r, sign in zip(wide, (0, rhs)):
+                bits = [x for x in range(64) if x.bit_count()%2 == sign]
+                for x, b in zip(r, bits):
+                    rows.extend((-x, -v[1-(b >> j & 1)]) for j, v in enumerate(small))
+            rows += [rows[-1]]*5500
+            signs = [rng.choice((-1, 1)) for _ in range(83)]
+            rows = [tuple(l*signs[abs(l)] for l in row) for row in rows]
+            rng.shuffle(rows)
+            s = self.solve(rows, "auto", False)
+            self.assertTrue(s["passed"])
+            self.assertEqual(s["residual"]["bits"], 6)
+            self.assertEqual(s["residual"]["tables"], 2)
+            self.assertEqual(s["closed"], bool(rhs))
+            if rhs and CHECK.exists():
+                run = subprocess.run([CHECK, self.src, self.out], capture_output=True, timeout=5)
+                self.assertIn(b"c VERIFIED", run.stdout.splitlines())
+            if not rhs:
+                true = {v[0] for v in small} | {w[0] for w in wide}
+                model = sum(1 << (x-1) for x in range(1, 83) if (x in true) == (signs[x] > 0))
+                self.assertTrue(all(satisfied(c, model) for c in rows+self.lemmas))
+
+    def test_sparse_promotion_after_conditional_loss(self):
+        # Hypothesis 1 forces 4 and 7, which conflict. Dropping 1 then
+        # eliminates 254 alternatives in each padded domain.
+        rows = [(1, 2, 3), (4, 5, 6), (7, 8, 9), (-4, -7)]
+        rows += [(-1, -x) for x in (5, 6, 8, 9)]
+        for i in range(50):
+            choices = tuple(range(10+i*256, 266+i*256))
+            rows.append(choices)
+            rows.extend((-x, -y) for x in choices[2:] for y in (2, 3))
+        s = self.solve(rows, "lift", False)
+        self.assertFalse(s["closed"])
+        self.assertFalse(s["residual"]["unary"]["dense"])
+        self.assertTrue(s["residual"]["compacted"]["dense"])
+        self.assertIn((-1,), self.lemmas)
+        self.assertEqual(s["units"], 12701)
+
+    @unittest.skipUnless(CHECK.is_file() and (SUPPORT.parent/("support-reduce"+SUFFIX)).is_file(),
+                         "build the residual writer and checker")
+    def test_streamed_handoff(self):
+        from np.research.neon.support_residual import trial
+        reduce = SUPPORT.parent/("support-reduce"+SUFFIX)
+        # The learned unit -1 drops clauses, shortens clauses, and has to
+        # be restored if the residual solver picks a different value.
+        for extra, expected in (([(1, 7), (-1, 8)], "SAT"),
+                                ([(1,)], "UNSAT"),
+                                ([(1, 7), (-7, 8), (-8,)], "UNSAT"),
+                                ([(1, 9), (7, 8), (7, -8), (-7, 8), (-7, -8)], "UNSAT")):
+            s = self.solve(UNIT+extra, "units")
+            self.assertEqual(s["units"], 1)
+            work = self.root/str(self.i)
+            work.mkdir()
+            info = trial(self.src, self.out, reduce, BIN/("cadical"+SUFFIX), CHECK, work)
+            self.assertEqual(info["status"], expected)
+            self.assertGreater(info["shortened"], 0)
+            self.assertGreaterEqual(info["satisfied"], 3)
+
     def test_sparse_and_invalid(self):
         many = [tuple(range(i, i+3)) for i in range(7, 12310, 3)]
         s = self.solve(UNIT+many, verify=False)
