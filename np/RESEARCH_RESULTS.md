@@ -3398,3 +3398,22 @@ The [C++ prototype](research/neon/cfi_rup.cpp) ran in a median 1.978 s
 with a further 3.975 s for verification in three [same-input repetitions](research/neon/cfi_bench.json).
 It is a standalone refuter outside Atlas. The benchmark was already known
 during development. The original blind scores remain unchanged.
+
+## RR131. Signed conditional support with selective LRAT premise recovery
+
+The [generalized prototype](research/neon/SUPPORT.md) reproduces RR130's
+exact proof without assuming a doubled bipartite graph. It shares search
+only across literals with matching signed exclusions and row incidence,
+expands their proof obligations separately, and retrieves just the 659,536
+binary IDs cited from 15,027,200 exclusions. Peak generator RSS fell from
+135.4 MiB to 24 MiB. The new run took 2.509 seconds plus 4.006 seconds
+for independent replay. The specialized generator was faster.
+
+On the [52 retired inputs](research/neon/support_census.json), 30 other
+instances yielded independently checked partial proofs. The second GI
+instance supplied 6,648 units and 14,511 binary additions without closing
+the root. The [paired follow-up](research/neon/support_pairs.json) tests
+whether passing proved clauses to CaDiCaL helps. The method stays opt-in.
+This is a candidate engineering result. The underlying filtering and
+resolution ideas have substantial prior art, and a general speedup remains
+unestablished.

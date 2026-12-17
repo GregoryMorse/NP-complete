@@ -15,6 +15,10 @@ gates cannot solve them. A separate [Python prototype](../preprocessing/double_m
 recovers a matching problem with a 2-SAT subproblem for each fixed
 matching. It has no effect on the default solver.
 
+The [signed support experiment](../research/neon/SUPPORT.md) reproduces
+the [CFI refutation](../research/neon/CFI_SUPPORT.md) and can pass checked
+partial proofs to Atlas or CaDiCaL. It remains an opt-in research tool.
+
 **First extra solve on the 0.2 pilot.** A graph argument that previously
 needed a custom certificate now produces standard LRAT. On the 100,000-equation
 Tseitin case, Atlas took **3.980 s** including parsing and proof output.

@@ -1,0 +1,232 @@
+{
+  "census": "33ef4c6ce2629fcf1d38b6073c360d32f65a6244b4e2c2077693dabd88bc64cd",
+  "seconds": 5,
+  "cap": 1800000000,
+  "driver": "0fe197cfb465c5aa0f8a889b21869209b59c50bbdd3b0c5b7a788bf24a3fafd6",
+  "solver": "fbc2f87650adc30824a1cc95e2dbde969d3d44db4c73ba6ea2bfc5bcb8c48eba",
+  "records": [
+    {
+      "gbd": "062f58e44eb73f9274b57af5092cad90",
+      "family": "rooks",
+      "seed": 0,
+      "augmented": {
+        "status": "TIMEOUT",
+        "seconds": 5
+      },
+      "original": {
+        "status": "TIMEOUT",
+        "seconds": 5
+      }
+    },
+    {
+      "gbd": "0aa22564d00e9716519918d84b25c4a7",
+      "family": "sudoku",
+      "seed": 0,
+      "augmented": {
+        "status": "TIMEOUT",
+        "seconds": 5
+      },
+      "original": {
+        "status": "TIMEOUT",
+        "seconds": 5
+      }
+    },
+    {
+      "gbd": "16c999d046885c8e51f196e60c34d966",
+      "family": "planning",
+      "seed": 0,
+      "augmented": {
+        "status": "TIMEOUT",
+        "seconds": 5
+      },
+      "original": {
+        "status": "TIMEOUT",
+        "seconds": 5
+      }
+    },
+    {
+      "gbd": "00d5a43a481477fa4d56a2ce152a6cfb",
+      "family": "argumentation",
+      "seed": 0,
+      "original": {
+        "status": "TIMEOUT",
+        "seconds": 5
+      },
+      "augmented": {
+        "status": "TIMEOUT",
+        "seconds": 5
+      }
+    },
+    {
+      "gbd": "1a936d41e3439d602c3ddcf96458a38c",
+      "family": "p-center",
+      "seed": 0,
+      "augmented": {
+        "status": "UNSAT",
+        "seconds": 0.011082,
+        "proof": "0b48b47c0642dc7cf1c4c1a3c84358d64ab8aa49def05230a50bcd7803611576"
+      },
+      "original": {
+        "status": "UNSAT",
+        "seconds": 0.010757,
+        "proof": "bd009c54c7e678803b1fd87ac4fb028e208f1ba4bfa8ab71c1fd2203447b5886"
+      }
+    },
+    {
+      "gbd": "22df1827e3253fc824cc7ce806d75e0a",
+      "family": "hamiltonian",
+      "seed": 0,
+      "augmented": {
+        "status": "TIMEOUT",
+        "seconds": 5
+      },
+      "original": {
+        "status": "TIMEOUT",
+        "seconds": 5
+      }
+    },
+    {
+      "gbd": "22df1827e3253fc824cc7ce806d75e0a",
+      "family": "hamiltonian",
+      "seed": 1,
+      "augmented": {
+        "status": "TIMEOUT",
+        "seconds": 5
+      },
+      "original": {
+        "status": "TIMEOUT",
+        "seconds": 5
+      }
+    },
+    {
+      "gbd": "22df1827e3253fc824cc7ce806d75e0a",
+      "family": "hamiltonian",
+      "seed": 2,
+      "augmented": {
+        "status": "TIMEOUT",
+        "seconds": 5
+      },
+      "original": {
+        "status": "SAT",
+        "seconds": 0.710567
+      }
+    },
+    {
+      "gbd": "22df1827e3253fc824cc7ce806d75e0a",
+      "family": "hamiltonian",
+      "seed": 3,
+      "original": {
+        "status": "TIMEOUT",
+        "seconds": 5
+      },
+      "augmented": {
+        "status": "TIMEOUT",
+        "seconds": 5
+      }
+    },
+    {
+      "gbd": "22df1827e3253fc824cc7ce806d75e0a",
+      "family": "hamiltonian",
+      "seed": 4,
+      "original": {
+        "status": "TIMEOUT",
+        "seconds": 5
+      },
+      "augmented": {
+        "status": "TIMEOUT",
+        "seconds": 5
+      }
+    },
+    {
+      "gbd": "695d8f6a2ee6e89e5a4f5d94abc3aca6",
+      "family": "hamiltonian",
+      "seed": 0,
+      "augmented": {
+        "status": "SAT",
+        "seconds": 0.305001
+      },
+      "original": {
+        "status": "SAT",
+        "seconds": 1.160118
+      }
+    },
+    {
+      "gbd": "695d8f6a2ee6e89e5a4f5d94abc3aca6",
+      "family": "hamiltonian",
+      "seed": 1,
+      "augmented": {
+        "status": "SAT",
+        "seconds": 2.097383
+      },
+      "original": {
+        "status": "SAT",
+        "seconds": 0.874316
+      }
+    },
+    {
+      "gbd": "695d8f6a2ee6e89e5a4f5d94abc3aca6",
+      "family": "hamiltonian",
+      "seed": 2,
+      "original": {
+        "status": "SAT",
+        "seconds": 3.071324
+      },
+      "augmented": {
+        "status": "SAT",
+        "seconds": 0.195617
+      }
+    },
+    {
+      "gbd": "695d8f6a2ee6e89e5a4f5d94abc3aca6",
+      "family": "hamiltonian",
+      "seed": 3,
+      "original": {
+        "status": "SAT",
+        "seconds": 0.050328
+      },
+      "augmented": {
+        "status": "SAT",
+        "seconds": 0.862677
+      }
+    },
+    {
+      "gbd": "695d8f6a2ee6e89e5a4f5d94abc3aca6",
+      "family": "hamiltonian",
+      "seed": 4,
+      "augmented": {
+        "status": "SAT",
+        "seconds": 0.308542
+      },
+      "original": {
+        "status": "SAT",
+        "seconds": 0.050257
+      }
+    },
+    {
+      "gbd": "9da32436de386f3b4f8e6ec1db552349",
+      "family": "hamiltonian-cycle",
+      "seed": 0,
+      "augmented": {
+        "status": "TIMEOUT",
+        "seconds": 5
+      },
+      "original": {
+        "status": "TIMEOUT",
+        "seconds": 5
+      }
+    },
+    {
+      "gbd": "6ff70a3aaf261b35b0b072f454a756be",
+      "family": "graph-isomorphism",
+      "seed": 0,
+      "augmented": {
+        "status": "TIMEOUT",
+        "seconds": 5
+      },
+      "original": {
+        "status": "OOM",
+        "seconds": 5
+      }
+    }
+  ]
+}
