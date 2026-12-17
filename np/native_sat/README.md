@@ -1,23 +1,28 @@
-# Atlas SAT 0.2
+# Atlas SAT 0.3
 
 Atlas is a C++17 hybrid SAT solver built on [CaDiCaL 3.1.0](https://github.com/arminbiere/cadical/tree/rel-3.1.0).
 It reads ordinary DIMACS, checks candidate solutions against the input,
 and emits text LRAT or DRAT refutations. Python provides the benchmark
 driver, generators, independent model checks and experimental algorithms.
 
-**First extra solve on the 2025 pilot.** A graph argument that previously
+**The 0.3 input and search policy** addresses the memory pressure and
+early scan overhead measured in the [0.2 blind panel](../benchmarks/blind25/README.md).
+The [engineering regression](ENGINEERING.md) reuses known inputs.
+
+**First extra solve on the 0.2 pilot.** A graph argument that previously
 needed a custom certificate now produces standard LRAT. On the 100,000-equation
 Tseitin case, Atlas took **3.980 s** including parsing and proof output.
 The pinned upstream `lrat-check` took a further **40.084 s**. The proof
 contained 8,770,080 additions and occupied 630,386,223 bytes. Both solvers
 received the same five-second solve budget. This is a development result
-on a known timeout. The predeclared 40-instance review panel remains unused.
+on a known timeout. The 40-instance panel has since been evaluated.
 
 ## Run it
 
 From the repository root, use Python 3.11+ and a recent GCC/G++ with C++17.
 Tested on Windows 11 with Python 3.14.5 and MSYS2 UCRT64 GCC 16.1.0. Use
-UCRT64 on PATH or the default MSYS2 install. Other platforms are untested.
+UCRT64 on PATH or the default MSYS2 install. The 0.3 engineering study
+also used Linux with GCC and G++ 11.5.0.
 
 ```powershell
 python -B -m np.native_sat.build --fetch
@@ -34,6 +39,23 @@ folder retains the old v1 name for compatibility. Rebuild before testing.
 The command-line solver has no external time or memory limit. Use the driver
 below for bounded experiments.
 
+- `--stream` sends DIMACS literals directly to CaDiCaL. This is automatic
+  for files over 150 MB or beyond the enabled detectors' size limits
+  (at most 1.5 million clauses and one million variables). The model is
+  checked by rewinding the input. Pipes and stdin use a temporary file.
+  Keep the input file unchanged throughout a run.
+- `--after=N` allows N conflicts before scanning. Zero scans immediately.
+  The default is 256 on eligible inputs, except for at most 5,000 clauses,
+  all-ternary graph candidates and explicit live guidance. These scan
+  immediately. The structural passes use a flat literal buffer with clause
+  offsets. They unpack rows only for a scan. The remaining buffer is released
+  before unrestricted search. `--stream` bypasses this policy.
+- `--match-phase` requests a delayed scan even on small inputs. If the
+  warmup returns UNKNOWN, recover exact-one rows from a bounded traversal
+  of the current clauses and use a complete matching to suggest polarities.
+  The traversal can omit eliminated variables. These suggestions neither
+  justify clauses nor constitute a solution. Incompatible with `--guide`,
+  `--stream` and `--after=0`.
 - `--plain` disables the structural passes. Individual switches are
   `--no-graph`, `--no-affine` and `--no-hall`.
 - `--phase` gives CDCL tentative polarities after an unsuccessful affine
@@ -74,7 +96,7 @@ the solve limit for an unknown or timeout. Peak job usage on the modern
 pilot was 743 MB under the 1.8 GB Windows job limit. Proofs are temporary.
 Reports retain the hashes and byte counts.
 
-## Results and limitations
+## Historical 0.2 results and limitations
 
 | Inputs | Solve limit | CaDiCaL CLI | Atlas plain | Atlas default |
 | --- | ---: | ---: | ---: | ---: |

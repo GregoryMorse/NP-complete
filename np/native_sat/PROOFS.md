@@ -1,9 +1,26 @@
-# Local proof generation for Atlas SAT 0.2
+# Local proof generation for Atlas SAT
 
 Both native proof paths use **original DIMACS clause IDs**. Structural recognition
 is a search for a sufficient set of premises. A missed pattern leaves ordinary
 CDCL available. On a structural hit the solver can emit text DRAT or text LRAT.
 See [how to run and check a proof](README.md) and the [LRAT specification](https://www.cs.cmu.edu/~mheule/publications/lrat.pdf).
+
+## Delayed activation in 0.3
+
+The CDCL prefix and the independent structural proofs each start with
+the original input IDs. After a conflict-limited UNKNOWN, ordinary search
+resumes on the same solver with its trace intact. If a recognizer instead
+finds a complete refutation, it first closes the CDCL tracer and truncates
+the same open file. It then builds a standalone proof using original
+clauses. The code never appends a second proof using overlapping IDs.
+An original empty clause also gets an explicit one-step refutation after
+the entire file passes syntax and count checks.
+
+The optional residual matching pass issues phase hints only. Traversing the
+current clauses does not give a derivation of those clauses in the original
+proof namespace. Similarly an UNSAT answer under assumptions would need a
+checked discharge of the assumptions before any resulting nogood could
+be used in a standalone proof.
 
 ## Odd parity components
 

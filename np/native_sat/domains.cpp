@@ -1,5 +1,11 @@
-#include "atlas.hpp"
+#include "input.hpp"
+#ifdef _WIN32
+#include <io.h>
+#else
+#include <unistd.h>
+#endif
 #include "cadical.hpp"
+#include <chrono>
 
 #include <limits>
 #include <stdexcept>
@@ -144,7 +150,7 @@ struct Matching {
         st.hall = int(path.size());
     }
 
-    bool refute(FILE *proof, Stats &st, const Formula &p, bool lrat) {
+    bool refute(FILE *proof, Stats &st, const Formula &p, bool lrat, const BeginProof &begin) {
         if (d.rows.empty() || d.rows.size() > 512) return false;
         partition();
         st.columns = int(columns.size());
@@ -159,6 +165,7 @@ struct Matching {
             if (best.size() <= 4) break;
         }
         if (best.empty()) return false;
+        if (proof) begin();
         if (best.size() <= 8 && !lrat) certificate(best,neighborhood,proof,st);
         else {
             Row local(columns.size(), -1);
@@ -240,27 +247,119 @@ public:
     }
 };
 
-} // namespace
+// A delayed structural refutation is a new, standalone proof of the
+// ORIGINAL input. Close CDCL tracing and erase its prefix on the same
+// open handle. Never concatenate two LRAT ID spaces.
+void discard_prefix(FILE *proof) {
+    if (std::fflush(proof) || std::fseek(proof,0,SEEK_SET))
+        throw std::runtime_error("cannot rewind preliminary trace");
+#ifdef _WIN32
+    int failed = _chsize_s(_fileno(proof),0);
+#else
+    int failed = ftruncate(fileno(proof),0);
+#endif
+    if (failed) throw std::runtime_error("cannot truncate preliminary trace");
+}
 
-int search(const Formula &p, const Options &opt, Model &m, Stats &st, FILE *proof, const char *path) {
-    Domains domains;
-    const bool hall = opt.hall;
-    if (hall || opt.guide) domains.recover(p);
+int scan(const Formula &p, Options &opt, Model &m, Stats &st, FILE *proof,
+         Domains &domains, const BeginProof &begin) {
+    ++st.scans;
+    if (opt.graph && parity_refutation(p,proof,opt.lrat,st,begin)) return 20;
+    if (opt.affine && affine_model(p,m,st,opt)) {
+        st.affine = true;
+        return 10;
+    }
+    if (!opt.hall && !opt.guide) return 0;
+    domains.recover(p);
     st.groups = int(domains.rows.size());
-    if (hall) {
-        if (Matching(domains).refute(proof,st,p,opt.lrat)) return 20;
-        // A wide overlapping clause may hide many disjoint narrow rows.
-        if (domains.overlap && domains.candidates.size() < 2048 &&
-            domains.candidates.front().size() != domains.candidates.back().size()) {
-            Domains alternate = domains;
-            alternate.select(true);
-            if (Matching(alternate).refute(proof,st,p,opt.lrat)) {
-                st.groups = int(alternate.rows.size());
-                return 20;
-            }
+    if (!opt.hall) return 0;
+    if (Matching(domains).refute(proof,st,p,opt.lrat,begin)) return 20;
+    if (domains.overlap && domains.candidates.size() < 2048 &&
+        domains.candidates.front().size() != domains.candidates.back().size()) {
+        Domains alternate = domains;
+        alternate.select(true);
+        if (Matching(alternate).refute(proof,st,p,opt.lrat,begin)) {
+            st.groups = int(alternate.rows.size());
+            return 20;
         }
     }
-    Guide guide(domains,p.vars,st);
+    return 0;
+}
+
+// Traversal omits the extension stack. A matching here is only a phase
+// proposal, never a proof, complete model or reason to add a clause.
+class Residual : public CaDiCaL::ClauseIterator {
+public:
+    Formula p;
+    size_t literals = 0;
+    bool clause(const Row &c) override {
+        if (p.rows.size() >= 90000 || c.size() > 1000000-literals) return false;
+        for (int l : c) if (std::abs(l) > p.vars) return false;
+        literals += c.size();
+        p.rows.push_back(c);
+        return true;
+    }
+};
+
+void matching_phases(CaDiCaL::Solver &solver, int vars, Stats &st) {
+    if (vars > 12000) return;
+    Residual reduced;
+    reduced.p.vars = vars;
+    if (!solver.traverse_clauses(reduced)) return;
+    st.residual = int(reduced.p.rows.size());
+    Domains d;
+    d.recover(reduced.p);
+    if (!d.exact || d.rows.size()<3 || d.rows.size()>512) return;
+    Matching match(d);
+    match.partition();
+    for (size_t i = 0; i < d.rows.size(); ++i) {
+        Row path, seen(match.columns.size());
+        if (!match.augment(int(i),path,seen)) return;
+    }
+    for (size_t i = 0; i < d.rows.size(); ++i)
+        for (int x : d.rows[i]) {
+            int col = match.col[slot(x)];
+            solver.phase(match.mate[col] == int(i) ? x : -x);
+            ++st.match_hints;
+        }
+}
+} // namespace
+
+int search(Dimacs &src, Options &opt, Model &m, Stats &st, FILE *proof, const char *path) {
+    using Clock = std::chrono::steady_clock;
+    const auto start = Clock::now();
+    const bool eligible = (opt.graph && src.vars <= 1000000 && src.clauses <= 1500000)
+                       || (opt.affine && src.vars <= 30000 && src.clauses <= 100000)
+                       || ((opt.hall || opt.guide || opt.match_phase) &&
+                           src.vars <= 12000 && src.clauses <= 90000);
+    st.streaming = opt.stream || src.large || !eligible;
+    Arena arena;
+    Domains domains;
+    int delay = 0;
+    if (!st.streaming) {
+        arena.read(src);
+        if (arena.empty) {
+            st.empty = true;
+            if (proof) {
+                if (opt.lrat) std::fprintf(proof, "%d 0 %d 0\n",src.clauses+1,arena.empty);
+                else std::fputs("0\n",proof);
+            }
+            return 20;
+        }
+        // Keep small textbook instances and large all-ternary parity
+        // graphs on the original fast path. Explicit budgets override it.
+        bool eager = opt.guide || (!opt.match_phase && (src.clauses <= 5000 ||
+                     (opt.graph && arena.ternary == src.clauses)));
+        delay = opt.after >= 0 ? opt.after : (eager ? 0 : 256);
+        if (!delay) {
+            int ans = scan(arena.unpack(src.vars),opt,m,st,proof,domains,[]{});
+            if (ans) return ans;
+        }
+    }
+
+    const bool live = opt.guide && domains.exact && domains.rows.size() >= 3 &&
+                      domains.cells * 5 >= src.vars * 4;
+    Guide guide(domains,live ? src.vars : 0,st);
     CaDiCaL::Solver solver;
     solver.set("quiet",1);
     solver.set("seed",int(opt.seed));
@@ -269,24 +368,65 @@ int search(const Formula &p, const Options &opt, Model &m, Stats &st, FILE *proo
         solver.set("binary",0);
         if (!solver.trace_proof(proof,path)) throw std::runtime_error("cannot trace proof");
     }
-    solver.resize(p.vars);
-    if (proof && opt.lrat) solver.reserve_input_ids(int(p.rows.size()));
-    for (const auto &c : p.rows) {
-        for (int l : c) solver.add(l);
-        solver.add(0);
+    solver.resize(src.vars);
+    if (proof && opt.lrat) solver.reserve_input_ids(src.clauses);
+    if (st.streaming) {
+        int done = 0, empty = 0;
+        bool pending = false;
+        src.read([&](int l) {
+            if (!l && !pending && !empty) empty = done+1;
+            if (!empty) solver.add(l);
+            if (!l) ++done;
+            pending = l != 0;
+        });
+        // An original empty clause can leave the CDCL trace empty. Validate
+        // the entire input first, then cite the original clause directly.
+        if (empty) {
+            st.empty = true;
+            if (proof) {
+                solver.close_proof_trace();
+                discard_prefix(proof);
+                if (opt.lrat) std::fprintf(proof,"%lld 0 %d 0\n",1LL+src.clauses,empty);
+                else std::fputs("0\n",proof);
+            }
+            return 20;
+        }
+    } else for (int l : arena.literals) solver.add(l);
+    st.load_us = std::chrono::duration_cast<std::chrono::microseconds>(Clock::now()-start).count();
+
+    int result = 0;
+    if (delay) {
+        st.warmup = delay;
+        if (!solver.limit("conflicts",delay)) throw std::logic_error("conflict budget unavailable");
+        result = solver.solve();
+        if (!result) {
+            auto begin = [&]() {
+                if (!proof) return;
+                solver.close_proof_trace();
+                discard_prefix(proof);
+            };
+            int ans = scan(arena.unpack(src.vars),opt,m,st,proof,domains,begin);
+            if (ans) {
+                if (ans == 10 && proof) solver.close_proof_trace();
+                return ans;
+            }
+            if (opt.match_phase) matching_phases(solver,src.vars,st);
+        }
     }
-    for (int l : opt.hints) solver.phase(l);
-    st.phases = int(opt.hints.size());
-    const bool live = opt.guide && domains.exact && domains.rows.size() >= 3 &&
-                      domains.cells * 5 >= p.vars * 4;
-    if (live) {
-        solver.connect_external_propagator(&guide);
-        for (const auto &row : domains.rows) for (int l : row) solver.add_observed_var(std::abs(l));
+    arena = Arena{};
+    if (!live) domains = Domains{};
+    if (!result) {
+        for (int l : opt.hints) solver.phase(l);
+        st.phases = int(opt.hints.size());
+        if (live) {
+            solver.connect_external_propagator(&guide);
+            for (const auto &row : domains.rows) for (int l : row) solver.add_observed_var(std::abs(l));
+        }
+        result = solver.solve();
     }
-    int result = solver.solve();
     if (result == 10) {
-        m.resize(p.vars + 1);
-        for (int i = 1; i <= p.vars; ++i) m[i] = solver.val(i) > 0 ? 1 : -1;
+        m.resize(src.vars + 1);
+        for (int i = 1; i <= src.vars; ++i) m[i] = solver.val(i) > 0 ? 1 : -1;
     }
     st.conflicts = solver.get_statistic_value("conflicts");
     st.decisions = solver.get_statistic_value("decisions");

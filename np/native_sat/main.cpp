@@ -1,11 +1,10 @@
-#include "atlas.hpp"
+#include "input.hpp"
 #include "cadical.hpp"
 
 #include <charconv>
 #include <climits>
-#include <fstream>
+#include <chrono>
 #include <iostream>
-#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <string_view>
@@ -21,39 +20,6 @@ int integer(std::string_view word) {
     return value;
 }
 
-Formula read(std::istream &input) {
-    Formula p;
-    Row row;
-    std::string line;
-    int count = -1;
-    const char *spaces = " \t\r\n\f\v";
-    while (std::getline(input, line)) {
-        auto i = line.find_first_not_of(spaces);
-        if (i == std::string::npos || line[i] == 'c') continue;
-        if (line[i] == '%') break;
-        if (line[i] == 'p') {
-            std::istringstream header(line);
-            std::string label, kind, extra;
-            if (count != -1 || !(header >> label >> kind >> p.vars >> count) ||
-                label != "p" || kind != "cnf" || p.vars < 0 || p.vars > 100000000 ||
-                count < 0 || header >> extra) throw std::invalid_argument("invalid header");
-            continue;
-        }
-        if (count < 0) throw std::invalid_argument("missing header");
-        while (i != std::string::npos) {
-            size_t end = line.find_first_of(spaces,i);
-            int l = integer(std::string_view(line).substr(i,end-i));
-            if (std::abs(l) > p.vars) throw std::invalid_argument("literal out of range");
-            if (l) row.push_back(l);
-            else { p.rows.emplace_back(); p.rows.back().swap(row); }
-            i = line.find_first_not_of(spaces,end);
-        }
-    }
-    if (input.bad() || count < 0 || !row.empty() || p.rows.size() != size_t(count))
-        throw std::invalid_argument("incomplete or inconsistent DIMACS input");
-    return p;
-}
-
 int solve(int argc, char **argv) {
     Options opt;
     const char *file = nullptr, *path = nullptr;
@@ -61,12 +27,18 @@ int solve(int argc, char **argv) {
         std::string arg = argv[i];
         if (arg == "--help") {
             std::cout << "atlas-sat [--plain] [--no-affine] [--no-hall] [--guide] [--no-graph] [--phase] [--lrat] "
-                         "[--seed=N] INPUT.cnf|- [NEW-PROOF.drat]\n";
+                         "[--stream] [--after=N] [--match-phase] [--seed=N] INPUT.cnf|- [NEW-PROOF.drat]\n";
             return 0;
         } else if (arg == "--version") {
-            std::cout << "Atlas SAT 0.2 / " << CaDiCaL::Solver::signature() << '\n';
+            std::cout << "Atlas SAT 0.3 / " << CaDiCaL::Solver::signature() << '\n';
             return 0;
         } else if (arg == "--plain") opt.affine = opt.guide = opt.hall = opt.graph = false;
+        else if (arg == "--stream") opt.stream = true;
+        else if (arg == "--match-phase") opt.match_phase = true;
+        else if (arg.rfind("--after=",0) == 0) {
+            opt.after = integer(arg.substr(8));
+            if (opt.after < 0) throw std::invalid_argument("negative conflict budget");
+        }
         else if (arg == "--guide") opt.guide = true;
         else if (arg == "--lrat") opt.lrat = true;
         else if (arg == "--phase") opt.phase = true;
@@ -83,33 +55,32 @@ int solve(int argc, char **argv) {
         else throw std::invalid_argument("too many files");
     }
     if (!file) throw std::invalid_argument("input required, see --help");
-    std::ifstream input;
-    if (std::string(file) != "-") {
-        input.open(file);
-        if (!input) throw std::runtime_error("cannot open input");
-    }
-    auto p = read(input.is_open() ? input : std::cin);
-    FILE *proof = path ? std::fopen(path, "wbx") : nullptr;
+    if (opt.after > 0 && opt.guide) throw std::invalid_argument("live guide needs eager observation");
+    if (opt.match_phase && (opt.guide || opt.after == 0))
+        throw std::invalid_argument("matching phases need a CDCL warmup");
+    if (opt.stream && (opt.guide || opt.match_phase || opt.after >= 0))
+        throw std::invalid_argument("streaming bypasses structural options");
+    using Clock = std::chrono::steady_clock;
+    const auto start = Clock::now();
+    Dimacs input(file);
+    File proof(path ? std::fopen(path, "wbx") : nullptr, std::fclose);
     if (path && !proof) throw std::runtime_error("proof file must be new and writable");
     Stats s;
     Model m;
-    const auto empty = std::find_if(p.rows.begin(),p.rows.end(),[](const Row &r){return r.empty();});
-    const bool trivial = empty != p.rows.end();
-    if (trivial && proof) {
-        if (opt.lrat) std::fprintf(proof, "%zu 0 %zu 0\n",p.rows.size()+1,size_t(empty-p.rows.begin())+1);
-        else std::fputs("0\n",proof);
-    }
-    const bool graph = !trivial && opt.graph && parity_refutation(p,proof,opt.lrat,s);
-    const bool hit = !trivial && !graph && opt.affine && affine_model(p,m,s,opt);
-    if (!hit && s.inputs) std::cout << "c proposal inputs " << s.inputs << " forms " << s.forms
-                                   << " hypotheses " << s.hypotheses << " completions " << s.completions << std::endl;
-    int status = trivial || graph ? 20 : hit ? 10 : search(p,opt,m,s,proof,path);
+    int status = search(input,opt,m,s,proof.get(),path);
     if (proof) {
-        bool failed = std::ferror(proof);
-        if (std::fclose(proof) || failed) throw std::runtime_error("proof write failed");
+        bool failed = std::ferror(proof.get());
+        if (std::fclose(proof.release()) || failed) throw std::runtime_error("proof write failed");
     }
-    if (status == 10 && !p.accepts(m)) throw std::logic_error("model failed original formula");
-    std::cout << "c path " << (trivial ? "empty" : graph ? "graph" : hit ? "affine" : s.hall ? "hall" : "cdcl")
+    const auto solved = Clock::now();
+    if (status == 10 && !input.accepts(m)) throw std::logic_error("model failed original formula");
+    const auto checked = Clock::now();
+    auto micros = [](auto dt) { return std::chrono::duration_cast<std::chrono::microseconds>(dt).count(); };
+    std::cout << "c path " << (s.empty ? "empty" : s.graph ? "graph" : s.affine ? "affine" : s.hall ? "hall" : "cdcl")
+              << " stream " << s.streaming << " warmup " << s.warmup << " scans " << s.scans
+              << " residual " << s.residual << " match_hints " << s.match_hints
+              << " load_us " << s.load_us << " solve_us " << micros(solved-start)
+              << " verify_us " << micros(checked-solved)
               << " equations " << s.graph << " flips " << s.flips << " phases " << s.phases
               << " parity " << s.parity << " inputs " << s.inputs << " forms " << s.forms
               << " hypotheses " << s.hypotheses << " completions " << s.completions
@@ -119,7 +90,7 @@ int solve(int argc, char **argv) {
     std::cout << "s " << (status == 10 ? "SATISFIABLE" : status == 20 ? "UNSATISFIABLE" : "UNKNOWN") << '\n';
     if (status == 10) {
         std::cout << 'v';
-        for (int i = 1; i <= p.vars; ++i) {
+        for (int i = 1; i <= input.vars; ++i) {
             if (i > 1 && (i-1)%64 == 0) std::cout << "\nv";
             std::cout << ' ' << (m[i] > 0 ? i : -i);
         }

@@ -1,8 +1,9 @@
 # Frozen 2025 Main Track comparison
 
 The candidate is [Atlas SAT 0.2 at 2efba2d](https://github.com/GregoryMorse/NP-complete/tree/2efba2d3e461c42bc903ab22c94e60e9e63979df/np/native_sat).
-All native solver files, the pilot manifest and prior results are unchanged.
-This directory is a separate benchmark harness.
+For a fresh timed run use [the frozen benchmark tree at 0522d5e](https://github.com/GregoryMorse/NP-complete/tree/0522d5ee79408b1051bb973bc8c72375a919acb9).
+The timed runner deliberately rejects later solver sources. The archived
+records can still be checked offline on the current branch.
 
 ## Findings
 

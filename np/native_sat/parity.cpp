@@ -403,7 +403,7 @@ struct Contraction {
 };
 } // namespace
 
-bool parity_refutation(const Formula &p, FILE *proof, bool lrat, Stats &st) {
+bool parity_refutation(const Formula &p, FILE *proof, bool lrat, Stats &st, const BeginProof &begin) {
     if (p.vars > 1000000 || p.rows.size() > 1500000 || p.rows.size() < 2) return false;
     size_t ternary = 0;
     for (const auto &c : p.rows) if (c.size() == 3) ++ternary;
@@ -412,6 +412,7 @@ bool parity_refutation(const Formula &p, FILE *proof, bool lrat, Stats &st) {
     if (!graph.odd_component()) return false;
     st.graph = int(graph.dense.size());
     if (proof) {
+        begin();
         Trace trace(proof,lrat,p.vars,int(p.rows.size()));
         graph.prove(trace,st);
         trace.flush();

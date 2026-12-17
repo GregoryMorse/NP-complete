@@ -36,6 +36,43 @@ CHECKER = WORK / ("drat-trim" + EXE)
 
 
 class PrototypeTests(unittest.TestCase):
+    def test_v03_regression_record(self):
+        from hashlib import sha256
+        base = Path(__file__).parents[1]
+        raw = (base/"results"/"atlas-sat-v03-engineering.json").read_bytes()
+        self.assertEqual(sha256(raw).hexdigest(),
+                         "ddb67247ff72293edd8fd67dbed5999e75200129e252db3c5b1ade74e1bf4a76")
+        study = json.loads(raw)
+        env, rows = study["environment"], study["records"]
+        self.assertEqual(len(rows),61)
+        self.assertEqual(len({(r["gbd"],r["seed"],r["engine"],r["cap"]) for r in rows}),61)
+        self.assertEqual(sum(r["status"]=="SAT" for r in rows),18)
+        self.assertEqual(sum(r["status"]=="UNSAT" for r in rows),16)
+        killed = {e:set() for e in ("cadical","v02","v03")}
+        for r in rows:
+            family = env["cases"][r["gbd"]]["family"]
+            if r["oom_kills"]:
+                self.assertEqual(r["status"],"ERROR")
+                killed[r["engine"]].add(r["gbd"])
+            if r["status"] in ("SAT","UNSAT"):
+                self.assertEqual(r["status"].lower(),env["cases"][r["gbd"]]["expected"])
+                self.assertGreaterEqual(r["check_seconds"],0)
+                self.assertLessEqual(r["seconds"],30)
+                if r["status"]=="UNSAT":
+                    self.assertGreater(r["proof_bytes"],0)
+                    self.assertEqual(len(r["proof_sha256"]),64)
+            if r["engine"]!="v03" or "stats" not in r:
+                continue
+            stats = r["stats"]
+            if family=="p-center":
+                self.assertEqual((stats["warmup"],stats["scans"]),(256,0))
+            if family=="graceful-production":
+                self.assertEqual((stats["stream"],stats["conflicts"],stats["decisions"]),(1,0,0))
+            if family=="tseitin-formulas":
+                self.assertEqual((stats["path"],stats["proof_steps"]),("graph",8770080))
+        self.assertEqual(killed["v03"],killed["cadical"])
+        self.assertEqual((len(killed["v03"]),len(killed["v02"])),(8,9))
+
     def test_signed_parity_is_implied(self):
         for mask in range(256):
             rows = tuple(c for i, c in enumerate(CUBE) if mask >> i & 1)
@@ -164,6 +201,59 @@ class PrototypeTests(unittest.TestCase):
 
 @unittest.skipUnless(SOLVER.is_file() and CHECKER.is_file() and checker(True).is_file(), "build with python -m np.native_sat.build --fetch")
 class NativeTests(unittest.TestCase):
+    def checked_flags(self, data, *flags, sat=False, lrat=True):
+        with tempfile.TemporaryDirectory(dir=WORK) as tmp:
+            src, proof = Path(tmp)/"input.cnf", Path(tmp)/"proof"
+            src.write_bytes(data)
+            mode = ["--lrat"] if lrat else []
+            r = subprocess.run([SOLVER,*flags,*mode,src,proof],timeout=10,capture_output=True)
+            self.assertEqual(r.returncode,10 if sat else 20,r.stderr)
+            lines = r.stdout.decode("ascii").splitlines()
+            if sat:
+                verify_model(data,lines)
+            elif lrat:
+                verify_lrat(src,proof,timeout=10)
+            else:
+                verify_drat(CHECKER,src,proof,timeout=10)
+            fields = next(line for line in lines if line.startswith("c path ")).split()[1:]
+            return dict(zip(fields[::2],fields[1::2],strict=True))
+
+    def test_streaming_boundaries(self):
+        for p in (CNF(0,()),CNF(0,((),)),CNF(3,((1,),(-1,2),(),(-3,))),
+                  CNF(3,((1,),(-1,2),(-2,3),(-3,),(-1,2,3))),
+                  CNF(3,CUBE),CNF(3,CUBE[1:]),CNF(4,((1,1,-1),(3,3)))):
+            for mode in (False,True):
+                stats = self.checked_flags(dimacs(p),"--stream",sat=brute(p),lrat=mode)
+                self.assertEqual((stats["stream"],stats["scans"]),("1","0"))
+        prefix = b"p cnf 12345 2\r\nc "
+        data = prefix+b"x"*(65533-len(prefix))+b"\r\n-12345 0\n1\n2 0\n%\n0"
+        self.checked_flags(data,"--stream",sat=True)
+        for body in (b"0\n1 0\n",b"0\n#\n",b"- 0",b"1c 0",b"0 1",b"2147483648 0"):
+            r = subprocess.run([SOLVER,"--stream","-"],input=b"p cnf 1 1\n"+body,
+                               timeout=5,capture_output=True)
+            self.assertEqual(r.returncode,1)
+            self.assertNotIn(b"s ",r.stdout)
+
+    def test_delayed_proof_ownership(self):
+        for mode in (False,True):
+            for expected,p in (("hall",assignment([range(10)]*11)),("graph",cubic(80,13))):
+                stats = self.checked_flags(dimacs(p),"--after=1",lrat=mode)
+                self.assertEqual((stats["path"],stats["scans"]),(expected,"1"))
+            resume = self.checked_flags(dimacs(assignment([range(6)]*7)),
+                                        "--after=1","--no-hall",lrat=mode)
+            self.assertEqual((resume["path"],resume["scans"]),("cdcl","1"))
+        early = self.checked_flags(dimacs(CNF(2,((1,),(-1,2),(-2,)))),"--after=256")
+        self.assertEqual((early["warmup"],early["scans"]),("256","0"))
+
+    def test_residual_matching_phase_only(self):
+        instance = union(cubic(16,13),assignment([range(6)]*6,exact=True))
+        flags = ("--after=1","--match-phase","--no-graph","--no-hall")
+        r = self.checked_flags(dimacs(instance),*flags)
+        self.assertEqual(r["path"],"cdcl")
+        self.assertGreater(int(r["match_hints"]),0)
+        self.checked_flags(dimacs(union(cubic(16,13,odd=False),assignment([range(6)]*6,exact=True))),
+                           *flags,sat=True)
+
     def checked(self, p, expected, engine="atlas", seed=0, *, lrat=False):
         with tempfile.TemporaryDirectory(dir=WORK) as tmp:
             src, proof = Path(tmp)/"test.cnf", Path(tmp)/"test.drat"

@@ -5,7 +5,7 @@
 The main project catalogs NP and counting problems and develops efficient reductions, native solvers, and techniques that transfer between problem domains. The reduction library tracks exact witness counts, recoverable multiplicities, and output-size formulas. Python tests and Lean proofs document the scope of the claims.
 
 - [Interactive Reduction Atlas and converter](np/atlas/README.md) · [Download the page](docs/atlas/index.html) to explore 2,500 ordered pairs and their Lean evidence offline. Import uses a browser Python runtime loaded on demand.
-- [Atlas SAT 0.2](np/native_sat/README.md) · C++ solver built on CaDiCaL 3.1.0, native LRAT and DRAT proofs, Python prototypes and checked public benchmarks
+- [Atlas SAT 0.3](np/native_sat/README.md) · streaming DIMACS, delayed structural scans, native LRAT and DRAT proofs, and checked public benchmarks
 - [Atlas SAT blind comparison](np/benchmarks/blind25/README.md) · 600 serial trials on 40 Main Track inputs and a separate [270-trial memory study](np/benchmarks/blind25/MEMORY.md)
 - [Study overview](np/README.md)
 - [Current verification and research status](np/STATUS.md)
