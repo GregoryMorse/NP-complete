@@ -1,0 +1,23 @@
+{
+  "order": 64,
+  "disjoint_cell_pairs": 8128512,
+  "exclusions_per_pair": {
+    "0": 4629760,
+    "4": 3498752
+  },
+  "four_bit_patterns": {
+    "0": 4629760,
+    "15": 3498752
+  },
+  "first_matching": {
+    "0": 1192,
+    "4": 824
+  },
+  "first_matching_exclusions": 3296,
+  "tested_cells": 4096,
+  "failed_matching": 2432,
+  "input_sha256": "7f0930ded4fc4d1e1d93825b075117ae09b81074baaa785f67640d0b4958840e",
+  "seconds": 27.965263,
+  "implementation": "889ee76f99295899746838558fe2d5fef1eeb2fd1705255368c457d59c4a4387",
+  "script_sha256": "236b9b044ea0bb23813967091ed6639e63e88123e79362c296624f522c715e71"
+}

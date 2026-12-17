@@ -3368,3 +3368,33 @@ implication paths and check their explanations against original clauses.
 With the locked CNFs locally available, rerun `python -B -m np.tools.atlas_parity_census`
 and `python -B -m np.tools.check_double_matching`. Both server passes used
 one low-priority core and a 1 GiB memory cap.
+
+## RR130. A width-four RUP refutation of the shuffled CFI instance from RR129
+
+The [standalone study](research/neon/CFI_SUPPORT.md) closes the original
+15,027,328-clause instance `0ed8c06438673f179985a79b9d6a9fe4` with
+**86,981 RUP additions of width at most four**. The pinned LRAT checker
+accepted the [compressed certificate](research/neon/cfi_original.lrat.xz)
+after decompression against the original CNF. Both generators produce
+identical bytes. This is an upper bound on added width and proof length
+for one known instance. Priority, optimality and general performance
+remain open.
+
+All disjoint cell pairs have either all four exclusions or none. Within
+a cell both literals are free to be true. The raw unary and pair support
+tests make no progress. Conditioning on a cell and checking a necessary
+perfect matching instead removes 3,840 of 4,096 cells over three rounds.
+From that residual either another pair pass followed by unary pruning or
+an independently checked sum of twelve implied parity equations suffices.
+
+A more direct proof conditions on a root cell first. For each choice,
+search for an uncovered row whose children can all be refuted at bounded
+depth. The two literals of each cell share the search tree. Expand each
+separately in the trace, citing 128 individual reasons and one original
+long clause per step. No intermediate Hall or parity certificates, fresh
+variables, or trusted preprocessing are needed for replay.
+
+The [C++ prototype](research/neon/cfi_rup.cpp) ran in a median 1.978 s
+with a further 3.975 s for verification in three [same-input repetitions](research/neon/cfi_bench.json).
+It is a standalone refuter outside Atlas. The benchmark was already known
+during development. The original blind scores remain unchanged.

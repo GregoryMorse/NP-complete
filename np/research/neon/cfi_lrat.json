@@ -1,0 +1,33 @@
+{
+  "additions": 86981,
+  "width_histogram": {
+    "0": 1,
+    "1": 128,
+    "2": 5116,
+    "3": 79448,
+    "4": 2288
+  },
+  "hint_histogram": {
+    "129": 86981
+  },
+  "final_id": 15114309,
+  "input_sha256": "7f0930ded4fc4d1e1d93825b075117ae09b81074baaa785f67640d0b4958840e",
+  "input_clauses": 15027328,
+  "search_calls": 82706,
+  "depth_after_root": {
+    "2": 63,
+    "3": 1
+  },
+  "root": 0,
+  "proof_bytes": 95258903,
+  "proof_sha256": "46e7f7ea9b067bef03b15e8d30344495911de75856727f7b5dda10f64547a463",
+  "script_sha256": "41840d1992cf536e73816d780b91b6713aa058af8b35c3c6a55f1dc44a42f34f",
+  "seconds": {
+    "guard_and_quotient": 25.813204923644662,
+    "plan": 1.781254494562745,
+    "index": 16.225607404485345,
+    "emit": 7.57672044634819,
+    "total": 51.39678726904094
+  },
+  "max_rss_bytes": 170139648
+}

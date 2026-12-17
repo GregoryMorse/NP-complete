@@ -1,0 +1,104 @@
+{
+  "input_sha256": "7f0930ded4fc4d1e1d93825b075117ae09b81074baaa785f67640d0b4958840e",
+  "proof_sha256": "46e7f7ea9b067bef03b15e8d30344495911de75856727f7b5dda10f64547a463",
+  "generator_sha256": "63885b7964ec594dc1c038deb7b5a9882ce5abc5595773ee11a6da1ef72c34c5",
+  "checker_sha256": "22c6908ce130b46811951f8e85242f76f16cdfaa7558bdd8a3ae31266ce7107d",
+  "driver_sha256": "3bfb5d1b37e40b577d77573fa635a1b5c8e9e6dd8a7624165a60372876acad34",
+  "cap": 1800000000,
+  "linux": "5.14.0-687.36.1.el9_8.x86_64",
+  "python": "3.12.7",
+  "repeats": [
+    {
+      "generate": {
+        "seconds": 1.936171,
+        "max_rss_bytes": 141938688,
+        "group_peak": 243580928,
+        "exit": 20,
+        "stdout": [
+          "c search calls 82706 additions 86981",
+          "s UNSATISFIABLE"
+        ]
+      },
+      "replay": {
+        "seconds": 3.97073,
+        "max_rss_bytes": 320741376,
+        "group_peak": 329162752,
+        "exit": 0,
+        "stdout": [
+          "c topTable reallocation from 1024 to 1536",
+          "c increasing the number of buckets from 1024 to 1536",
+          "c topTable reallocation from 1536 to 2304",
+          "c increasing the number of buckets from 1536 to 2304",
+          "c parsed a formula with 8192 variables and 15027328 clauses",
+          "c VERIFIED",
+          "c allocated 2304 67622976 81920",
+          "c Added clauses = 15114309.  Deleted clauses = 0.  Max live clauses = 15114309",
+          "c verification time = 3.96 secs"
+        ]
+      }
+    },
+    {
+      "generate": {
+        "seconds": 1.977763,
+        "max_rss_bytes": 141942784,
+        "group_peak": 243576832,
+        "exit": 20,
+        "stdout": [
+          "c search calls 82706 additions 86981",
+          "s UNSATISFIABLE"
+        ]
+      },
+      "replay": {
+        "seconds": 3.981286,
+        "max_rss_bytes": 320737280,
+        "group_peak": 329175040,
+        "exit": 0,
+        "stdout": [
+          "c topTable reallocation from 1024 to 1536",
+          "c increasing the number of buckets from 1024 to 1536",
+          "c topTable reallocation from 1536 to 2304",
+          "c increasing the number of buckets from 1536 to 2304",
+          "c parsed a formula with 8192 variables and 15027328 clauses",
+          "c VERIFIED",
+          "c allocated 2304 67622976 81920",
+          "c Added clauses = 15114309.  Deleted clauses = 0.  Max live clauses = 15114309",
+          "c verification time = 3.97 secs"
+        ]
+      }
+    },
+    {
+      "generate": {
+        "seconds": 1.993311,
+        "max_rss_bytes": 141938688,
+        "group_peak": 243576832,
+        "exit": 20,
+        "stdout": [
+          "c search calls 82706 additions 86981",
+          "s UNSATISFIABLE"
+        ]
+      },
+      "replay": {
+        "seconds": 3.975236,
+        "max_rss_bytes": 320737280,
+        "group_peak": 329162752,
+        "exit": 0,
+        "stdout": [
+          "c topTable reallocation from 1024 to 1536",
+          "c increasing the number of buckets from 1024 to 1536",
+          "c topTable reallocation from 1536 to 2304",
+          "c increasing the number of buckets from 1536 to 2304",
+          "c parsed a formula with 8192 variables and 15027328 clauses",
+          "c VERIFIED",
+          "c allocated 2304 67622976 81920",
+          "c Added clauses = 15114309.  Deleted clauses = 0.  Max live clauses = 15114309",
+          "c verification time = 3.97 secs"
+        ]
+      }
+    }
+  ],
+  "controls": {
+    "sat_unknown": 255,
+    "unsat_verified": 1
+  },
+  "bad_trace_rejected": true
+}

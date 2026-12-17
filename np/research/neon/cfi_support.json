@@ -1,0 +1,36 @@
+{
+  "input": {
+    "sha256": "7f0930ded4fc4d1e1d93825b075117ae09b81074baaa785f67640d0b4958840e",
+    "variables": 8192,
+    "clauses": 15027328,
+    "binary_clauses": 15027200,
+    "coverage_rows": 128,
+    "packed_bytes": 8388608
+  },
+  "distinct_exclusions": 15027200,
+  "load_seconds": 20.134294,
+  "script_sha256": "49a19cc40b23159954099d4cece83cd2b6da70640903e12e10ba990c9111886e",
+  "python": "3.12.7",
+  "rounds": [
+    {
+      "round": 0,
+      "unary_seconds": 0.261734,
+      "unary_deletions": [],
+      "alive": 8192,
+      "widths": {
+        "128": 128
+      },
+      "original_exclusions": 15027200,
+      "total_exclusions": 15027200,
+      "binary_scc": {
+        "contradiction": false,
+        "empty_row": false,
+        "variables": 0
+      },
+      "new_pair_exclusions": 0,
+      "pair_seconds": 2.256796
+    }
+  ],
+  "stop": "fixed point",
+  "max_rss_bytes": 46137344
+}
