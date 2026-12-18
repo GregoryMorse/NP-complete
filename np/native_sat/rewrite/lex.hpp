@@ -370,6 +370,7 @@ struct Search {
 };
 
 #include "adaptive.hpp"
+#include "individualize.hpp"
 
 struct Compiler {
     Trace &t;
@@ -478,12 +479,20 @@ void rewrite(Trace &t,const Index &idx,const std::string &mode,const fs::path &d
     Search search(t,idx);
     Rows group=search.discover(adaptive ? 256 : 64);
     bool slice=false;
+    int ir=0;
     if (adaptive) {
         search.fuel=4000000;
         auto alt=Slice(search).discover();
         if (!alt.empty() && (group.size()<3 || alt.size()*alt[0].size()>group.size()*group[0].size())) {
             group.swap(alt);
             slice=true;
+        }
+        if (group.size()<3) {
+            search.fuel=4000000;
+            Individualize proposer{search};
+            group=proposer.discover();
+            ir=proposer.nodes;
+            slice=false;
         }
     }
     if (group.empty() || (adaptive && group.size()<3)) return;
@@ -519,7 +528,7 @@ void rewrite(Trace &t,const Index &idx,const std::string &mode,const fs::path &d
         auto ready=output(dir/"ready");
         ready << k << ' ' << r << ' ' << w << ' ' << passes << ' '
               << ranking.guard << ' ' << ranking.runner << ' ' << ranking.multiplicity
-              << ' ' << slice << '\n';
+              << ' ' << slice << ' ' << ir << '\n';
         ready.close();
     }
     Compiler(t,plan,group).compile(mode!="relabel",passes,w);

@@ -1,8 +1,8 @@
-// Model finders for small finite-field systems. Recognition may strengthen
-// the input, so these paths can only publish a checked SAT witness.
-#include "atlas.hpp"
+// Finite fields with checked models and bounded table-elimination proofs.
+#include "choices.hpp"
 #include <array>
 #include <map>
+#include <set>
 
 namespace atlas {
 namespace {
@@ -14,19 +14,21 @@ struct Line {
     int rhs = 0;
 };
 
-template<int P> struct Field {
+struct Field {
+    const int P;
     std::vector<Line> basis;
     int rank = 0, fuel = 4000000;
-    explicit Field(int n) : basis(n) {}
+    explicit Field(int n,int p=2) : P(p),basis(n) {}
 
     bool insert(Line a) {
         while (!a.terms.empty()) {
             auto [v,k] = a.terms.back();
             const auto &b = basis[v];
             if (b.terms.empty()) {
-                // In F2 and F3 every nonzero element is self-inverse.
-                for (auto &t : a.terms) t.second = (t.second*k)%P;
-                a.rhs = (a.rhs*k)%P;
+                int inv=1;
+                while ((inv*k)%P!=1) ++inv; // prime P, k nonzero
+                for (auto &t : a.terms) t.second = (t.second*inv)%P;
+                a.rhs = (a.rhs*inv)%P;
                 basis[v] = std::move(a);
                 ++rank;
                 return true;
@@ -80,7 +82,7 @@ bool shortened(const Formula &p, Model &m, Stats &st) {
         }
         if (a[0]!=a[1] && a[1]!=a[2]) groups[a] |= 1u<<mask;
     }
-    Field<2> field(p.vars);
+    Field field(p.vars);
     int partial=0, full=0;
     for (const auto &[a,bad]:groups) {
         int n=__builtin_popcount(bad);
@@ -112,87 +114,237 @@ bool shortened(const Formula &p, Model &m, Stats &st) {
     return false;
 }
 
-// A four-coordinate affine plane over F3 has 27 points out of 81.
-// Discover the plane from forbidden tuples. Permuting the three choices
-// in any row just changes the affine coordinates.
-bool ternary_domain(const Formula &p, Model &m, Stats &st) {
-    Rows choices;
-    Row owner(p.vars+1,-1), digit(p.vars+1);
-    for (const auto &r:p.rows) if (r.size()==3) {
-        for (int j=0;j<3;++j) {
-            int v=std::abs(r[j]);
-            if (owner[v]>=0) return false;
-            owner[v]=int(choices.size());
-            digit[v]=j;
+// A forbidden point stores its input clause ID. Row-local shuffling for
+// p>3 need not be affine. Recover digit order by conjugating a translation:
+// varying coordinate h from 0 to 1 induces a p-cycle on coordinate j
+// when the remaining free coordinate l has the same completion.
+struct Planes {
+    const choices::Cells &c;
+    int p;
+    Row ids, owner, pos;
+    Rows label;
+    using Tables=std::map<Row,Row>;
+    Tables db;
+    int budget=3000000;
+
+    Planes(const choices::Cells &c,int p):c(c),p(p),owner(c.p.vars+1,-1),pos(owner.size()) {}
+
+    int size(int n) {
+        int result=1;
+        while (n--) {
+            if (result>150000/p) throw choices::Limit{};
+            result*=p;
         }
-        choices.push_back(r);
+        if ((budget-=result)<0) throw choices::Limit{};
+        return result;
     }
-    if (choices.size()*3!=size_t(p.vars)) return false;
-    std::map<std::array<int,4>,std::array<bool,81>> groups;
-    for (const auto &row:p.rows) if (row.size()==4) {
-        std::array<Term,4> cells{};
-        for (int j=0;j<4;++j) {
-            int v=std::abs(row[j]);
-            if (choices[owner[v]][digit[v]]!=-row[j]) return false;
-            cells[j]={owner[v],digit[v]};
-        }
-        std::sort(cells.begin(),cells.end());
-        int index=0;
-        std::array<int,4> key{};
-        for (int j=3;j>=0;--j) {
-            key[j]=cells[j].first;
-            if (j<3 && key[j]==key[j+1]) return false;
-            index=index*3+cells[j].second;
-        }
-        groups[key][index]=true;
-    }
-    if (groups.empty()) return false;
-    Field<3> field(int(choices.size()));
-    for (const auto &[vars,bad]:groups) {
-        if (std::count(bad.begin(),bad.end(),true)!=54) return false;
-        bool found=false;
-        for (int mask=0;mask<8 && !found;++mask) {
-            Line eq;
-            for (int j=0;j<4;++j) eq.terms.emplace_back(vars[j],1+((mask<<1)>>j&1));
-            int rhs=-1;
-            for (int t=0;t<81;++t) if (!bad[t]) {
-                int sum=0, x=t;
-                for (const auto &a:eq.terms) { sum+=a.second*(x%3); x/=3; }
-                if (rhs<0) rhs=sum%3;
-                else if (rhs!=sum%3) { rhs=-1; break; }
+
+    bool extract() {
+        Row sign(owner.size());
+        for (const auto &r:c.p.rows) if (r.size()>=3)
+            for (int l:r) sign[std::abs(l)]=l>0 ? -1 : 1;
+        for (int id:c.ids) if (int(c.row(id).size())==p) {
+            for (int j=0;j<p;++j) {
+                int v=std::abs(c.row(id)[j]);
+                if (owner[v]>=0) return false;
+                owner[v]=int(ids.size());
+                pos[v]=j;
             }
-            if (rhs<0) continue;
-            eq.rhs=rhs;
-            if (!field.insert(std::move(eq))) return false;
-            found=true;
+            ids.push_back(id);
         }
-        if (!found) return false;
+        if (ids.empty() || int(ids.size())*p!=c.p.vars) return false;
+        // The complementary binary row is also an input EO clause.
+        if (p==2) for (int id=1;id<=int(c.p.rows.size());++id) {
+            const auto &r=c.row(id);
+            if (r.size()!=2) continue;
+            int x=std::abs(r[0]), y=std::abs(r[1]), i=owner[x];
+            if (x==y || owner[y]!=i || r[0]*sign[x]<=0 ||
+                c.row(ids[i])[pos[x]]!=-r[0] || c.row(ids[i])[pos[y]]!=-r[1]) continue;
+            ids[i]=id;
+            pos[x]=0; pos[y]=1;
+        }
+        for (int id=1;id<=int(c.p.rows.size());++id) {
+            const auto &r=c.row(id);
+            if (r.size()<3) continue;
+            if (id==ids[owner[std::abs(r.front())]]) continue;
+            if (r.size()>4) return false;
+            std::vector<Term> coords;
+            for (int l:r) {
+                int v=std::abs(l), i=owner[v];
+                if (c.row(ids[i])[pos[v]]!=-l) return false;
+                coords.emplace_back(i,pos[v]);
+            }
+            std::sort(coords.begin(),coords.end());
+            Row key;
+            int index=0;
+            for (auto [i,j]:coords) {
+                if (!key.empty() && key.back()==i) return false;
+                key.push_back(i);
+                index=index*p+j;
+            }
+            auto &bad=db[key];
+            if (bad.empty()) bad.resize(size(int(key.size())));
+            bad[index]=id;
+        }
+        label.resize(ids.size());
+        return !db.empty();
     }
-    Row x(choices.size());
-    if (!field.backfill(x)) return false;
-    Model candidate(p.vars+1);
-    for (int i=0;i<int(choices.size());++i) for (int j=0;j<3;++j) {
-        int l=choices[i][j];
-        candidate[std::abs(l)]=((x[i]==j)==(l>0))?1:-1;
+
+    bool plane(const Row &key,const Row &bad,Line &eq) {
+        const int n=int(key.size());
+        if (int(std::count(bad.begin(),bad.end(),0))*p!=int(bad.size())) return false;
+        Row stride(n,1);
+        for (int j=n-1;j>0;--j) stride[j-1]=p*stride[j];
+        for (int j=0;j<n;++j) {
+            auto &digits=label[key[j]];
+            if (!digits.empty()) continue;
+            int h=(j+1)%n, l=(j+2)%n;
+            Row pair[2]={Row(p,-1),Row(p,-1)};
+            for (int b:{0,1}) for (int x=0;x<p;++x) for (int y=0;y<p;++y)
+                if (!bad[x*stride[j]+b*stride[h]+y*stride[l]]) {
+                    if (pair[b][y]>=0) return false;
+                    pair[b][y]=x;
+                }
+            digits.assign(p,-1);
+            int x=0;
+            for (int d=0;d<p;++d) {
+                if (x<0 || digits[x]>=0) return false;
+                digits[x]=d;
+                auto it=std::find(pair[0].begin(),pair[0].end(),x);
+                if (it==pair[0].end()) return false;
+                x=pair[1][it-pair[0].begin()];
+            }
+            if (x) return false;
+        }
+        // Normalize the last coefficient to one. The origin and unit
+        // vectors determine all coefficients. Check every allowed tuple.
+        Row f(n,-1);
+        for (int t=0;t<int(bad.size());++t) if (!bad[t]) {
+            int sum=0,which=n-1;
+            for (int j=0;j<n-1;++j) {
+                int d=label[key[j]][t/stride[j]%p];
+                if (d) which=j;
+                sum+=d;
+            }
+            if (sum<=1) f[which]=label[key.back()][t%p];
+        }
+        if (std::find(f.begin(),f.end(),-1)!=f.end()) return false;
+        eq.rhs=f.back();
+        for (int j=0;j<n;++j) {
+            int a=j==n-1 ? 1 : (p+eq.rhs-f[j])%p;
+            if (!a) return false;
+            eq.terms.emplace_back(key[j],a);
+        }
+        for (int t=0;t<int(bad.size());++t) if (!bad[t]) {
+            int s=0;
+            for (int j=0;j<n;++j) s+=eq.terms[j].second*label[key[j]][t/stride[j]%p];
+            if (s%p!=eq.rhs) return false;
+        }
+        return true;
     }
-    if (!p.accepts(candidate)) return false;
-    st.field=3; st.rank=field.rank; st.projected=int(groups.size()); st.blocks=int(x.size());
-    m.swap(candidate);
-    return true;
-}
+
+    // Independent certificate path. Eliminate a small-scope variable
+    // by joining its incident forbidden tables. A projected point is
+    // impossible iff every value has a blocker. Those p clause IDs and
+    // the original choice clause are an exact RUP explanation.
+    bool eliminate(choices::Trace &t) {
+        Row values(ids.size());
+        while (!db.empty()) {
+            std::map<int,std::set<int>> scope;
+            for (const auto &entry:db) for (int i:entry.first) {
+                if ((budget-=int(entry.first.size()))<0) throw choices::Limit{};
+                scope[i].insert(entry.first.begin(),entry.first.end());
+            }
+            auto best=std::min_element(scope.begin(),scope.end(),[](auto &a,auto &b) {
+                return a.second.size()<b.second.size();
+            });
+            int v=best->first;
+            best->second.erase(v);
+            Row key(best->second.begin(),best->second.end());
+            Tables incident;
+            for (auto it=db.begin();it!=db.end();) {
+                if (std::binary_search(it->first.begin(),it->first.end(),v))
+                    incident.insert(db.extract(it++));
+                else ++it;
+            }
+            Row &result=db[key];
+            if (result.empty()) result.resize(size(int(key.size())));
+            for (int index=0;index<int(result.size());++index) if (!result[index]) {
+                int x=index;
+                for (auto it=key.rbegin();it!=key.rend();++it) { values[*it]=x%p; x/=p; }
+                Row hints;
+                for (int a=0;a<p;++a) {
+                    values[v]=a;
+                    for (const auto &[vars,block]:incident) {
+                        if ((budget-=int(vars.size()))<0) throw choices::Limit{};
+                        int pos=0;
+                        for (int i:vars) pos=pos*p+values[i];
+                        if (block[pos]) { hints.push_back(block[pos]); break; }
+                    }
+                    if (int(hints.size())!=a+1) break;
+                }
+                if (int(hints.size())!=p) continue;
+                hints.push_back(ids[v]);
+                Row clause;
+                for (int i:key) clause.push_back(-c.row(ids[i])[values[i]]);
+                result[index]=t.add(std::move(clause),std::move(hints));
+                if (key.empty()) return true;
+            }
+            if (std::none_of(result.begin(),result.end(),[](int id){return id;})) db.erase(key);
+        }
+        return false;
+    }
+
+    int solve(Model &m,Stats &st,FILE *proof,bool lrat) {
+        if (!extract()) return 0;
+        Field field(int(ids.size()),p);
+        int tables=int(db.size());
+        for (const auto &[key,bad]:db) {
+            Line eq;
+            bool full=std::count(bad.begin(),bad.end(),0)==0;
+            if (!full && !plane(key,bad,eq)) return 0;
+            if (full || !field.insert(std::move(eq))) {
+                if (field.fuel<0) return 0;
+                choices::Trace trace(c.p);
+                if (!eliminate(trace) || !trace.finish(proof,lrat,st)) return 0;
+                st.field=p; st.blocks=int(ids.size()); st.projected=tables;
+                return 20;
+            }
+        }
+        Row x(ids.size());
+        if (!field.backfill(x)) return 0;
+        Model candidate(c.p.vars+1);
+        for (int i=0;i<int(ids.size());++i) for (int j=0;j<p;++j) {
+            int l=c.row(ids[i])[j];
+            int digit=label[i].empty()?j:label[i][j];
+            candidate[std::abs(l)]=((x[i]==digit)==(l>0))?1:-1;
+        }
+        if (!c.p.accepts(candidate)) return 0;
+        st.field=p; st.rank=field.rank; st.projected=tables; st.blocks=int(ids.size());
+        m.swap(candidate);
+        return 10;
+    }
+};
 } // namespace
 
-bool field_model(const Formula &p, Model &m, Stats &st) {
-    if (!p.vars || p.vars>8192 || p.rows.empty() || p.rows.size()>100000) return false;
-    int widths[5]={};
+int field_scan(const Formula &p,Model &m,Stats &st,FILE *proof,bool lrat) {
+    if (!p.vars || p.vars>32000 || p.rows.empty() || p.rows.size()>160000) return 0;
+    int count[12]={};
     for (const auto &r:p.rows) {
-        if (r.empty() || r.size()>4) return false;
-        ++widths[r.size()];
+        if (r.empty() || r.size()>11) return 0;
+        ++count[r.size()];
     }
-    if (!widths[4] && widths[2] && widths[3]>=3)
-        return shortened(p,m,st);
-    if (widths[4]>=54 && widths[3]*3==p.vars)
-        return ternary_domain(p,m,st);
-    return false;
+    if (p.vars<=8192 && !count[4] && count[2] && count[3]>=3 && shortened(p,m,st)) return 10;
+    if (!count[2] || (count[3]+count[4]<2)) return 0;
+    try {
+        choices::Cells cells(p);
+        if (cells.ids.empty()) return 0;
+        if (count[1] && count[3] && choices::propagate(cells,st,proof,lrat)) return 20;
+        for (int prime:{2,3,5,7,11}) if (count[prime]*prime>=p.vars) {
+            int code=Planes(cells,prime).solve(m,st,proof,lrat);
+            if (code) return code;
+        }
+    } catch (const choices::Limit &) {}
+    return 0;
 }
 } // namespace atlas

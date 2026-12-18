@@ -132,3 +132,43 @@ more than 50,000 touched clauses. Rectangle growth uses at most 256 tails
 per seed, 64 literals, 512 candidates per tail, 4,096 committed rectangles
 and bounded work for scoring and intersections. These limits constrain
 the heuristic search. They do not establish completeness of recognition.
+
+## Atlas 1.0 symmetry proposals
+
+When neither direct block discovery nor the slice heuristic yields
+three blocks, automatic selection now tries
+[paired individualization and refinement](individualize.hpp). Two copies
+of the signed incidence structure start with the same colours. Mark a
+candidate transposition in opposite order on the two copies. Refine
+literal colours via their complements and incident clauses for six
+rounds. For a signed transposition, the paired colour signatures of a
+literal and its mate must be reversed. If the required mate remains
+ambiguous, individualize a candidate and recurse. Unchanged signatures
+default to the identity.
+
+The search caps depth at six, visits at most 120 nodes, and has a
+separate work counter. It considers seed classes of size 3–128, support
+up to 512 variables and at most 64 blocks. A hash collision can waste
+a trial. Every successful image must still pass the original
+[`Search::check`](lex.hpp) clause lookup. Intersect the moved supports
+of two compatible swaps to find a common block. Reject intersecting
+leaves and verify every exchange in the selected plan. Pure sign flips,
+arbitrary generators and all symmetries of a formula are outside the
+scope of this search.
+
+The `ready` file adds an `ir_nodes` field. A positive value on an applied
+plan identifies an IR proposal. The automatic screen also admits
+binary-heavy files up to 300,000 clauses with at most 12,000 variables
+if at least 90% of a sample of 128–512 lines looks binary. The 8 MB size
+gate and discovery deadline remain active.
+
+On three independent directed implication triangles the [regression
+test](../../tests/test_native_domains.py) checks every LRAT prefix hint
+and every used exchange. Signed shuffles preserve eight source models.
+Sorting leaves four distinct projected representatives. This is a
+decision reduction. Model counts need a separate orbit calculation.
+
+With `--backend cadical-factor` the factor adapter runs only on an
+untouched CaDiCaL fallback. Successful automatic rewrites always use
+plain CaDiCaL and a joined LRAT proof. With `--backend ae` untouched
+inputs use AE-Kissat-MAB and DRAT. See the [held-out comparison](../../benchmarks/atlas10/RESULTS.md).

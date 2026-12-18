@@ -1,0 +1,258 @@
+[
+  {
+    "input": {
+      "gbd": "f497bda3018958d7ba2d1cd99da3982e",
+      "isohash": "32934425a71645c65f55c4c779872e82",
+      "family": "graph-coloring",
+      "result": "unsat",
+      "filename": "adv_gc_n100_k12_UNSAT_s42.sanitized.cnf.xz",
+      "sha256": "7f9e30589bfdaa1ed3c35aa748ba391ee3ff31a3741c60fceca9d98a5bdcd8c5",
+      "bytes": 270603,
+      "n": 2300,
+      "m": 21816,
+      "xz_sha256": "ed0b175011e6412223dc99991527a61faff4f3b965c1cc1ceeab25421f47f81a",
+      "xz_bytes": 22100
+    },
+    "score": {
+      "mode": "auto",
+      "backend": "cadical",
+      "requested": "cadical",
+      "stage": "skip",
+      "rewrite_s": 0.016331614926457405,
+      "front_s": 0.016302235424518585,
+      "front_status": "UNKNOWN",
+      "path": "miss",
+      "status": "TIMEOUT",
+      "seconds": 2.001807790249586
+    }
+  },
+  {
+    "input": {
+      "gbd": "0be1e12a8e7282d1a4e389bb90f6dbc7",
+      "isohash": "e00905575ce250f56ba9b1a7fcf2c281",
+      "family": "or_randxor",
+      "result": "unsat",
+      "filename": "or_randxor_k3_n600_m600.cnf.xz",
+      "sha256": "d63fa30fbe7003f7a2eff5939ab29c6064819d818115b630f57228cc86eedce1",
+      "bytes": 164237,
+      "n": 1200,
+      "m": 8093,
+      "xz_sha256": "786457d1794145e40cc51d3d05499bbc60091d21642ba4ee36e68f3af7dff554",
+      "xz_bytes": 21568
+    },
+    "score": {
+      "mode": "auto",
+      "backend": "front",
+      "requested": "cadical",
+      "stage": "front",
+      "rewrite_s": 1.687556505203247e-06,
+      "front_s": 0.023894276469945908,
+      "front_status": "UNSAT",
+      "path": "or-parity",
+      "certificate": "LRAT",
+      "proof_bytes": 856585,
+      "check_s": 0.019821491092443466,
+      "sha256": "3e82d73b533f8059b9a217de1e71bdfa95a1c4a1235dcf519be268e310e879a0",
+      "status": "UNSAT",
+      "seconds": 0.02407108061015606
+    }
+  },
+  {
+    "input": {
+      "gbd": "01d6fa8efd18ebfecd06af408958477b",
+      "isohash": "89e6c0dfaac4291b05f6fab6cdb1bcb6",
+      "family": "lights-out",
+      "result": "sat",
+      "filename": "lightsout_sat_25_unbounded_direct_planted250_4_sat.sanitized.cnf.xz",
+      "sha256": "6be9bfe6b44454a061a2e93350f589643f8a16f5bca6babdaa50a2d3d7069361",
+      "bytes": 215499,
+      "n": 625,
+      "m": 9216,
+      "xz_sha256": "59704ea1179fc5eab68989230b53158a67fffb955a6780b2f93c0aea341a356b",
+      "xz_bytes": 20076
+    },
+    "score": {
+      "mode": "auto",
+      "backend": "front",
+      "requested": "cadical",
+      "stage": "front",
+      "rewrite_s": 1.2796372175216675e-06,
+      "front_s": 0.00826164148747921,
+      "front_status": "SAT",
+      "path": "factored",
+      "certificate": "model",
+      "check_s": 0.01064385287463665,
+      "sha256": "1179cb34adfc9a20a0df1e8d075148c34a61cdcb46b5219e7712a3236f071192",
+      "status": "SAT",
+      "seconds": 0.008355144411325455
+    }
+  },
+  {
+    "input": {
+      "gbd": "8d2dfc50c1759dc11a6564d5c368c6df",
+      "isohash": "f35841761091182f1ed516452e08199b",
+      "family": "equivalence-chain-principle",
+      "result": "unsat",
+      "filename": "FmlaImplyChain_3_7_8.sanitized.cnf.xz",
+      "sha256": "89d2c28ed9ea8f162692c1a008fffca4bdd88580716d9419bcbdcfb30aedfe4c",
+      "bytes": 2014707,
+      "n": 18718,
+      "m": 111923,
+      "xz_sha256": "0d1e1e3f000b0cb1b1df243e8b82f8b046b4251c502abb09af0926f43310dbba",
+      "xz_bytes": 135312
+    },
+    "score": {
+      "mode": "auto",
+      "backend": "front",
+      "requested": "cadical",
+      "stage": "front",
+      "rewrite_s": 1.1995434761047363e-06,
+      "front_s": 0.04681885242462158,
+      "front_status": "UNSAT",
+      "path": "cover",
+      "certificate": "LRAT",
+      "proof_bytes": 935035,
+      "check_s": 0.042972467839717865,
+      "sha256": "94cc9a5df5cd3ec7a542743df54316f43268f5094dfada5f357649820ee687f7",
+      "status": "UNSAT",
+      "seconds": 0.04696051403880119
+    }
+  },
+  {
+    "input": {
+      "gbd": "a110c13186ef5785df8da4bfa2ce9a6d",
+      "isohash": "bf8dffee13fc48c3d19c5f60769d4323",
+      "family": "xor-shifting",
+      "result": "sat",
+      "filename": "xorshift_r14_7.sanitized.cnf.xz",
+      "sha256": "4f64738b58e3343b2ba4bd8bc18e34ae61f76c97a489f9cb7b82253c90f71ec3",
+      "bytes": 161899,
+      "n": 2872,
+      "m": 10132,
+      "xz_sha256": "12825a3a2848a9b9048f5e76ec450a7171c88ad2e30f89f1f79a0b107fa42980",
+      "xz_bytes": 21704
+    },
+    "score": {
+      "mode": "auto",
+      "backend": "cadical",
+      "requested": "cadical",
+      "stage": "skip",
+      "rewrite_s": 0.03530970588326454,
+      "front_s": 0.0442366749048233,
+      "front_status": "UNKNOWN",
+      "path": "miss",
+      "status": "TIMEOUT",
+      "seconds": 2.001155972480774
+    }
+  },
+  {
+    "input": {
+      "gbd": "ab2ab3a0651f0f35ba319ad976b1b6fd",
+      "isohash": "fbce861cceb88b6f1689ce73a3f31890",
+      "family": "linear-equations",
+      "result": "sat",
+      "filename": "1.sanitized.cnf.xz",
+      "sha256": "ad83bf451395be3f2eb0cde669c90c31570519b3b2a1f0795fbc57e201a02d6b",
+      "bytes": 452836,
+      "n": 1200,
+      "m": 21040,
+      "xz_sha256": "f59350f6614c92c72cad9bf39f74d83804db10126d21e212858adcf4e4d4cd20",
+      "xz_bytes": 30604
+    },
+    "score": {
+      "mode": "auto",
+      "backend": "front",
+      "requested": "cadical",
+      "stage": "front",
+      "rewrite_s": 1.4007091522216797e-06,
+      "front_s": 0.021347012370824814,
+      "front_status": "SAT",
+      "path": "field3",
+      "certificate": "model",
+      "check_s": 0.018780725076794624,
+      "sha256": "7a63fefd122a8fe650c32dafd8bff44ef0c9c9e1d1b0e4595df95b7ca5366011",
+      "status": "SAT",
+      "seconds": 0.021455083042383194
+    }
+  },
+  {
+    "input": {
+      "gbd": "15456f0d13b26f0b4b21525ef7d0d711",
+      "isohash": "c00ee14b5d56a64003f84c8ac416ea21",
+      "family": "clique-formulas",
+      "result": "unsat",
+      "filename": "clique_n5_k10.sanitized.cnf.xz",
+      "sha256": "bef68708b5e9a9412fcf2128111c1442d5205bb33e0ba8a7a262048f4025d0b8",
+      "bytes": 232416,
+      "n": 450,
+      "m": 20035,
+      "xz_sha256": "1066d755132ccf69a4823d51d866a70dea0ef4a652eb49d5cb7266fc55d902e1",
+      "xz_bytes": 14188
+    },
+    "score": {
+      "mode": "auto",
+      "backend": "cadical",
+      "requested": "cadical",
+      "stage": "applied",
+      "rewrite_s": 0.1569256093353033,
+      "n": 450,
+      "m": 20035,
+      "variables": 5737,
+      "clauses": 21232,
+      "moves": 17,
+      "touched": 98719,
+      "additions": 232537,
+      "ties": 0,
+      "front_s": 0.012870227918028831,
+      "front_status": "UNKNOWN",
+      "path": "miss",
+      "k": 10,
+      "r": 45,
+      "width": 45,
+      "passes": 2,
+      "power": 44,
+      "runner": 44,
+      "multiplicity": 45,
+      "slice": 0,
+      "ir_nodes": 0,
+      "discovery_s": 0.03307441249489784,
+      "certificate": "LRAT",
+      "proof_bytes": 12752854,
+      "check_s": 0.16358722560107708,
+      "sha256": "5a9f77f4ac9144c4823c468a5780763b36468b066814e5dba089652a9988491b",
+      "status": "UNSAT",
+      "seconds": 0.28382348641753197
+    }
+  },
+  {
+    "input": {
+      "gbd": "f83424f869b61931d720f93e5a12df3c",
+      "isohash": "197c4f0a4b6ea6ecb18166fedd3f12fe",
+      "family": "sudoku-php",
+      "result": "unsat",
+      "filename": "php_sudoku_p20_h19.sanitized.cnf.xz",
+      "sha256": "0741e79862d49f1cf0fe2882ccb2de4e15800620e01df78bf96d1276ae9dbc54",
+      "bytes": 81831,
+      "n": 380,
+      "m": 7050,
+      "xz_sha256": "a67b045eca87cfb6046ceb5662e599bb6f7f6e1fba9b9b35f3383f81f2d23514",
+      "xz_bytes": 6164
+    },
+    "score": {
+      "mode": "auto",
+      "backend": "front",
+      "requested": "cadical",
+      "stage": "front",
+      "rewrite_s": 2.1010637283325195e-06,
+      "front_s": 0.02366398461163044,
+      "front_status": "UNSAT",
+      "path": "hall",
+      "certificate": "LRAT",
+      "proof_bytes": 1773183,
+      "check_s": 0.027788173407316208,
+      "sha256": "e019acc21832956b7b9f2629bc9d0a18d8ede52a828b06f489facbf2b6258524",
+      "status": "UNSAT",
+      "seconds": 0.02385902777314186
+    }
+  }
+]

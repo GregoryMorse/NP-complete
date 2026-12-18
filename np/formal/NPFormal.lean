@@ -177,6 +177,7 @@ import NPFormal.CertifiedRewrite
 import NPFormal.LexSelection
 import NPFormal.PartialSelection
 import NPFormal.OrProjection
+import NPFormal.ChoiceCover
 import NPFormal.BlockMultiplicity
 import NPFormal.ModularWords
 import NPFormal.WordBackends

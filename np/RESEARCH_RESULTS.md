@@ -3619,3 +3619,46 @@ These two instances account for both additional solves in the
 14/44 versus 12/44 for the same fallback with 0.8. The OR lift also
 reduced proof cost on a case AE already solved. These are implementation
 and benchmark findings. The panel was used in development.
+
+## RR142. Conditional covers for nested switch chains
+
+On the retired Main 2026 equivalence-chain principle, one common outer
+choice must survive while every middle bin retains some inner witness.
+A local switch can depend on that witness, an incoming middle switch must
+work for the entire source bin, and an outer switch must move all bins
+together. Branching only at the last kind of transition and merging
+equal images gives a small extended-resolution refutation. Only coverage
+and the incoming and shared implications enter the argument.
+
+The [independent reconstruction](benchmarks/atlas10/cover.py) matches
+the full multiset of 111,923 clauses on 18,718 variables. The [trace
+audit](benchmarks/atlas10/cover.json) finds zero binary input hints despite
+58,653 binary exclusions. For the complete k-way, d-round shape the
+[compiler](native_sat/flow.cpp) emits 3k^2 + 8k + 6 +
+(d-1)(3k^3 + 8k^2 + 2k + 3) additions and 1 + k + (d-1)(k^2 + k)
+fresh variables. The [Lean proof](formal/NPFormal/ChoiceCover.lean)
+checks the invariant, the guard conditions and the arithmetic recurrences.
+The [derivation](native_sat/PROOFS.md#exact-cascade-counts) spells out
+the shape assumptions. These are counts of the unsliced trace.
+
+At k=d=7, 8,837 additions and 344 fresh variables suffice. The timed
+development run took 47 ms, with 43 ms for LRAT replay. Keeping every
+definition and slicing away unused RUP steps separately gave 7,864
+additions and reduced maximum added width from 50 to 9. Both streams
+passed independent replay against the original. This is a candidate
+technique transfer from finite-domain reasoning to certified SAT. Its
+priority in the literature and proof-size optimality remain open.
+
+## RR143. Relabeling shuffled prime-field rows by matched completions
+
+Two slices of a one-hot affine table induce a translation in the hidden
+digit coordinate when paired by equal completion. Walking the resulting
+cycle recovers labels up to an affine change. The [implementation](native_sat/field.cpp)
+validates every table and uses original-CNF models or separately derived
+RUP refutations. The [tests](tests/test_native_domains.py) exercise
+signed permutations, consistent and inconsistent cycles at p in
+{2,3,5,7,11}, and arbitrary digit permutations at arity four. The
+[Lean lemma](formal/NPFormal/ChoiceCover.lean) checks the labeling law
+assuming a modular translation. The UNSAT emitter can grow exponentially
+in induced width. This records a working recognition and certification
+combination without a claim of first discovery.

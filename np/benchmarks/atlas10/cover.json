@@ -1,0 +1,21 @@
+{
+  "n": 18718,
+  "m": 111923,
+  "exact_multiset": true,
+  "additions": 8837,
+  "fresh": 344,
+  "max_width": 50,
+  "input_hint_widths": {
+    "1": 56,
+    "3": 43953,
+    "7": 2409
+  },
+  "sha256": "94cc9a5df5cd3ec7a542743df54316f43268f5094dfada5f357649820ee687f7",
+  "bytes": 935035,
+  "offline_slice": {
+    "additions": 7864,
+    "max_width": 9,
+    "sha256": "15d917140f2ba666894afe0a29f3885e93f0e89cbcfa04e196d8956a55397721",
+    "bytes": 760340
+  }
+}

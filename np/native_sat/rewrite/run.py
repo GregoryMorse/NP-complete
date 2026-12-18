@@ -53,7 +53,7 @@ def project(answer, info, mapping, target):
 
 ADAPTIVE = ("adaptive", "auto")
 CHAINS = ("lex", "chain", "relabel", *ADAPTIVE)
-DECISION = "k r width passes power runner multiplicity slice".split()
+DECISION = "k r width passes power runner multiplicity slice ir_nodes".split()
 
 
 def adaptive(src, root, cutoff, screen_ms, emit_ms, passes, width):
@@ -98,8 +98,9 @@ def screen(src):
         words = line.split()
         if words[:2] == [b"p", b"cnf"] and len(words) == 4:
             n, m = map(int, words[2:])
-            small = small and m <= 120_000
             sample = lines[i+1:i+513]
+            binary = len(sample)>=128 and sum(len(r.split())==3 for r in sample)*10>=9*len(sample)
+            small = small and (m<=120_000 or (n<=12_000 and m<=300_000 and binary))
             if (n and m >= 64*n and len(sample) >= 128 and
                     sum(len(r.split()) == 3 for r in sample)*10 >= 9*len(sample)):
                 return 4.0, small
@@ -111,8 +112,8 @@ def solve(src, dest, mode, backend, *, seconds=10, cap_ms=250, seed=0, check_sec
           screen_ms=90, emit_ms=1500, passes=0, width=0):
     """A cap miss discards the entire prefix and uses the original file."""
     src, dest = Path(src).resolve(strict=True), Path(dest)
-    if (mode not in MODES or backend not in ("cadical", "kissat", "ae") or
-            (backend=="ae" and mode not in ("stock","auto","adaptive")) or
+    if (mode not in MODES or backend not in ("cadical", "kissat", "ae", "cadical-factor") or
+            (backend in ("ae","cadical-factor") and mode not in ("stock","auto","adaptive")) or
             (mode == "structural" and backend != "kissat") or not src.is_file() or
             not all(math.isfinite(x) and x > 0 for x in (seconds, cap_ms, check_seconds, screen_ms, emit_ms)) or
             not 0 <= passes <= 256 or not 0 <= width <= 4096 or
@@ -162,6 +163,9 @@ def solve(src, dest, mode, backend, *, seconds=10, cap_ms=250, seed=0, check_sec
         info, mapping = metadata(root)
         if mode in CHAINS:
             backend = "cadical"
+    factor = mode=="factor" or backend=="cadical-factor"
+    if backend=="cadical-factor":
+        backend="cadical"
     fmt = "drat" if backend in ("kissat","ae") else "lrat"
     row = dict(mode=mode, backend=backend, requested=requested, stage=stage,
                rewrite_s=perf_counter()-before, **info, **extra)
@@ -172,7 +176,7 @@ def solve(src, dest, mode, backend, *, seconds=10, cap_ms=250, seed=0, check_sec
         target = root/"rewrite.cnf" if info else src
         if perf_counter() >= cutoff:
             return dict(row, status="TIMEOUT", seconds=perf_counter()-start)
-        status, _, _ = attempt(backend, target, job, cutoff, seed, options=options.get(mode, ()))
+        status, _, _ = attempt(backend, target, job, cutoff, seed, options=options.get("factor" if factor else mode, ()))
     proof, answer = job/"proof", job/"answer"
     if status == "UNSAT":
         if not proof.is_file() or not proof.stat().st_size:
@@ -190,7 +194,7 @@ def solve(src, dest, mode, backend, *, seconds=10, cap_ms=250, seed=0, check_sec
     elif status == "SAT" and info:
         project(answer, info, mapping, root/"decoded")
         answer = root/"decoded"
-    if mode == "factor" and backend == "cadical" and status in ("SAT", "UNSAT"):
+    if factor and backend == "cadical" and status in ("SAT", "UNSAT"):
         from .factor import order_rat, project_model
         if status == "SAT":
             project_model(src, answer, root/"original-model")
@@ -231,7 +235,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("src", type=Path)
     parser.add_argument("--mode", default="auto", choices=MODES)
-    parser.add_argument("--backend", choices=("cadical", "kissat", "ae"), default="cadical")
+    parser.add_argument("--backend", choices=("cadical", "kissat", "ae", "cadical-factor"), default="cadical")
     parser.add_argument("--seconds", type=float, default=60)
     parser.add_argument("--cap-ms", type=int, default=250)
     parser.add_argument("--screen-ms", type=int, default=90)

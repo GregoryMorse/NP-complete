@@ -128,8 +128,12 @@ int frontend(Dimacs &src, Options &opt, Model &m, Stats &st, FILE *proof) {
     auto formula = arena.unpack(src.vars);
     int result = scan(formula,opt,m,st,proof,domains,[]{});
     if (result || !opt.tables) return result;
-    if (opt.affine && field_model(formula,m,st)) return 10;
+    if (opt.affine) {
+        result=field_scan(formula,m,st,proof,opt.lrat);
+        if (result) return result;
+    }
     if (opt.graph && or_parity(formula,st,proof,opt.lrat)) return 20;
+    if (opt.affine && mixed_model(formula,m,st)) return 10;
     return 0;
 }
 } // namespace atlas

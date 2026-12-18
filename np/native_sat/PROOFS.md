@@ -450,3 +450,137 @@ the initial RUP hints and each group's internal propagation sequence.
 Replay against the original CNF is mandatory. The conversion time is
 charged to solving. The [measured comparison](../benchmarks/atlas09/RESULTS.md)
 retains the two unscored failures from before this adapter was installed.
+
+## Atlas 1.0 finite domains
+
+[Choices](choices.hpp) indexes signed input clauses of width 2 through
+11 with explicit pairwise exclusions. The same choice literal may have
+multiple owners. The [cover pass](flow.cpp) uses all incidences. The
+[field pass](field.cpp) requires a partition into rows of one common
+prime width. The frontend tries these after the earlier structural paths.
+Any partial trace is private to the attempt. The writer requires an
+empty last clause and replays positive RUP hints before publishing.
+Independent checking against the original input remains mandatory.
+
+### Transporting a cover
+
+One alternative, named by a literal q, carries a set of bins. A bin X
+records the certified clause `¬q ∨ ⋁X`. An additional clause asserts that
+some alternative is active. The initial cover has a fresh true selector
+(vacuous RAT) and one singleton bin per starting unit. A transition
+`¬g ∨ ¬x ∨ y` sends x to y under guard g. Choice rows supply disjunctions
+of guards. Their order and the numbering of states do not determine the
+argument. For every quoted transition the proof must find a clause ID.
+
+* **Local switches.** A state x may have its own guard row. Under x and
+  falsity of every possible target, its transitions force each guard false,
+  contradicting that row. Resolve one such result per state against the
+  old bin. Different states can use different rows.
+* **Incoming switches.** For a guard shared by all members of a source
+  bin, derive one guarded destination bin with the old bin and one arc
+  per source state. If every guard in some choice row covers the same
+  destination, that destination is covered regardless of which guard
+  holds. The contributing source bins can differ. The pass also constructs
+  a weaker union of images when it cannot keep as many separate bins.
+* **Shared switches.** When every bin uses the same row, branch on the
+  entire cover. For each g define a fresh z equivalent to q AND g using
+  two negative-pivot clauses and one reverse RAT clause with two
+  tautological resolvents. Transport every bin under z. Then derive
+  `¬q ∨ ⋁z`. Choosing a different outer branch for each bin would lose
+  the common witness.
+* **Merge.** Alternatives with identical sets of bins share a fresh
+  disjunction y of their selectors. Introduce `¬y ∨ ⋁z` by vacuous RAT
+  and `y ∨ ¬zᵢ` with that single RAT target. Falsity of a common bin
+  forces all z false, hence y false. The links and previous activity
+  clause imply activity of the new alternatives. A fully blocked bin in
+  every alternative yields the empty clause.
+
+The proof can exploit a relaxation. For the [retired chain](../benchmarks/atlas10/cover.json)
+none of the 58,653 binary exclusion clauses appears as a hint. Recognition
+still requires those exclusions. Branching and merging are bounded by
+128 layers, 64 active covers, 128 members per union, a work counter and
+a buffered proof limit of 120,000 additions and two million charged
+items. An exhausted bound returns no proof.
+
+### Exact cascade counts
+
+The [independent generator](../benchmarks/atlas10/cover.py) constructs
+d rounds on triples with k possible values per coordinate. Each round
+changes the last, middle and first coordinate in order. A symmetric
+switch matrix uses k(k+1)/2 alternatives and k choice rows. There are
+d(1+k+k²) matrices. The CNF has
+
+* (3d+1)k³ + d(1+k+k²)k(k+1)/2 variables
+* k+k² boundary units, 3dk⁴ guarded implications, and
+  d(1+k+k²)k(1+k(k−1)/2) choice and exclusion clauses.
+
+For a **complete** run of this shape let L=k(k+1), M=L+k, F=k(k+3)+1.
+The local and middle moves each handle k bins per alternative. The
+first costs L, the second M including the incoming projections.
+A fork costs F including its link. The first round starts from one
+alternative. Each later round handles k alternatives and merges k
+groups of k children, at k(1+2k) additions for the merge. Each round
+adds three activity clauses. Opening and closing cost k+1 each.
+
+| Quantity | Exact count for d ≥ 1 |
+|---|---|
+| Additions | 3k² + 8k + 6 + (d−1)(3k³ + 8k² + 2k + 3) |
+| Fresh variables | 1 + k + (d−1)(k² + k) |
+
+For k=d=7 this gives 8,837 additions and 344 fresh variables. The
+[Lean module](../formal/NPFormal/ChoiceCover.lean) proves the semantic
+moves, their iteration, the recurrence identities and the instance
+arithmetic. The formulas describe this emitter before optional offline
+trimming. They count lines, not bytes or hints. Native recognition,
+the correspondence to the emitted sequence, and optimality remain
+outside those Lean statements.
+
+### Permuted field tables
+
+For p in {2,3,5,7,11}, recognize forbidden tuples on three or four
+disjoint p-choice cells. A full affine equation with nonzero
+coefficients allows exactly p^(arity−1) tuples. Larger fields need more
+care with shuffled inputs. To label coordinate j, pick two other
+coordinates h and l. Hold all remaining coordinates fixed. Compare two
+slices at distinct choices of h, pairing the choices of j that have the
+same completion at l. In hidden affine coordinates this moves j by
+−a_h Δh / a_j, a nonzero translation. In a prime field the translation
+visits all p values. Label successive choices 0 through p−1 and require
+a complete cycle. The Lean relabeling lemma proves the affine walk
+conditional on the translation law. The native implementation checks
+the entire table even after finding a cycle.
+
+Normalize the last coefficient to one, infer the constant and remaining
+coefficients from the origin and basis vectors, then test every allowed
+point. The cardinality test makes this an equality of relations. Sparse
+elimination and back substitution produce a proposed model, checked
+against **all** original clauses. Extra restrictions can make this
+particular completion fail.
+
+On an inconsistent system the proof path uses a separate bounded
+variable elimination over forbidden tuples. For each assignment to the
+neighbours of a pivot, gather one blocker per pivot value, then cite
+the pivot choice row. This is a RUP derivation of the projected
+forbidden point. Continue until the empty point or a budget stop.
+The pivot heuristic minimizes the size of the joined scope. Work can
+grow exponentially in that scope. There is no assumption that a failed
+field solve alone certifies UNSAT. The [tests](../tests/test_native_domains.py)
+include both outcomes at every field size, projection replay in LRAT
+and DRAT, malformed tables and small exact model counts.
+
+### Mixed Boolean puzzle search
+
+[Mixed search](mixed.cpp) recognizes complete ternary parity tables.
+Units, binary clauses and remaining triples constrain them. Existing
+pivots are immutable. Each branch adds rows and assignments, then
+rolls both stacks back to their saved sizes on failure. Expanding
+pivots in the free coordinates reveals forced constants. Residual
+complementary binaries add linear equations. When propagation stalls,
+the solver branches on a frequent residual variable, weighting a binary
+three times as much as a triple.
+
+This model finder is limited to 4,096 variables, 25,000 input clauses,
+511 nodes, depth 32 and a work counter. A candidate is tested on the
+original CNF. Exhaustion, inconsistent equations and failed branches
+all leave the decision to the remaining solver. There is no UNSAT
+exit from this path.

@@ -38,7 +38,7 @@ int solve(int argc, char **argv) {
             return 0;
         } else if (arg == "--version") {
 #ifdef ATLAS_FRONT_ONLY
-            std::cout << "Atlas frontend 0.9\n";
+            std::cout << "Atlas frontend 1.0\n";
 #else
             std::cout << "Atlas SAT 0.5 / " << CaDiCaL::Solver::signature() << '\n';
 #endif
@@ -105,8 +105,9 @@ int solve(int argc, char **argv) {
     const auto checked = Clock::now();
     auto micros = [](auto dt) { return std::chrono::duration_cast<std::chrono::microseconds>(dt).count(); };
     std::cout << "c path " << (support ? "support" : s.empty ? "empty" : s.or_pairs ? "or-parity" :
-              s.field==3 ? "field3" : s.field==2 ? "shortened" : s.graph ? "graph" :
+              s.layers ? "cover" : s.mixed ? "mixed" : s.field==2 && s.blocks ? "field2" : s.field>3 ? "prime" : s.field==3 ? "field3" : s.field==2 ? "shortened" : s.graph ? "graph" :
               s.affine ? "affine" : s.hall ? "hall" : s.order ? "order" : s.factored ? "factored" : front ? "miss" : "cdcl")
+              << " layers " << s.layers << " mixed " << s.mixed << " nodes " << s.nodes
               << " field " << s.field << " partial " << s.partial << " or_pairs " << s.or_pairs << " or_steps " << s.or_steps
               << " wide " << s.wide << " blocks " << s.blocks << " rank " << s.rank
               << " order " << s.order << " incidence " << s.incidence

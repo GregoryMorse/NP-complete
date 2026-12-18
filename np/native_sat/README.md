@@ -1,5 +1,16 @@
 # Atlas SAT
 
+[Atlas 1.0](../benchmarks/atlas10/README.md) adds [finite-domain
+cover proofs, prime fields and mixed Boolean search](PROOFS.md#atlas-10-finite-domains)
+and [individualization and refinement](rewrite/README.md#atlas-10-symmetry-proposals)
+for signed block proposals. The [six-way comparison](../benchmarks/atlas10/RESULTS.md)
+uses 80 held-out instances. Run the controller with
+`python -m np.native_sat.rewrite.run input.cnf --mode auto`.
+Select the untouched backend with `--backend cadical` (default),
+`--backend cadical-factor`, `--backend kissat` or `--backend ae`.
+Completed symmetry rewrites always use plain CaDiCaL with LRAT.
+The separate native `atlas-sat` executable retains its existing default path.
+
 [Atlas 0.9](../benchmarks/atlas09/README.md) adds [finite-field model
 recovery and OR-to-parity proofs](PROOFS.md#finite-field-models-and-or-projection).
 The automatic block search also handles colour subsets and overlapping
