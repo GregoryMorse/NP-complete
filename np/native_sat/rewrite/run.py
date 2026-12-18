@@ -6,7 +6,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from time import perf_counter
+from time import perf_counter, sleep
 
 from np.competitive_sat import verify_drat
 from ..bench import checker, verify_lrat, verify_model
@@ -14,7 +14,7 @@ from ..build import sha
 from ..route import attempt
 from .build import BINARY
 
-MODES = ("stock", "factor", "structural", "bva", "sbva", "sym", "lex", "chain", "relabel")
+MODES = ("stock", "factor", "structural", "bva", "sbva", "sym", "lex", "chain", "relabel", "adaptive", "auto")
 FIELDS = "n m variables clauses moves touched additions ties".split()
 
 
@@ -51,44 +51,121 @@ def project(answer, info, mapping, target):
         print("v 0", file=out)
 
 
-def solve(src, dest, mode, backend, *, seconds=10, cap_ms=250, seed=0, check_seconds=120):
+ADAPTIVE = ("adaptive", "auto")
+CHAINS = ("lex", "chain", "relabel", *ADAPTIVE)
+DECISION = "k r width passes power runner multiplicity slice".split()
+
+
+def adaptive(src, root, cutoff, screen_ms, emit_ms, passes, width):
+    """Use a separate emission budget only once all required swaps are verified."""
+    argv = [BINARY, "adaptive", "lrat", src, root, str(passes), str(width)]
+    start = perf_counter()
+    screen = min(cutoff, start+screen_ms/1000)
+    deadline = screen
+    ready = root/"ready"
+    seen = None
+    with subprocess.Popen(argv) as child:
+        while True:
+            code = child.poll()
+            now = perf_counter()
+            if now > deadline:
+                if code is None:
+                    child.kill()
+                child.wait()
+                return "cap", {"limit": "discovery" if seen is None else "emission"}
+            if seen is None and ready.is_file():
+                seen = now
+                deadline = min(cutoff, seen+emit_ms/1000)
+            if code is not None:
+                if code:
+                    raise subprocess.CalledProcessError(code, argv)
+                break
+            sleep(min(0.001, deadline-now))
+    if not (root/"stats").exists():
+        return "skip", {}
+    if seen is None:
+        raise RuntimeError("rewrite finished without a verified plan")
+    info = dict(zip(DECISION, map(int, ready.read_text().split()), strict=True))
+    return "applied", dict(info, discovery_s=seen-start)
+
+
+def front_limit(src):
+    """Allow longer support search only on dense, predominantly binary inputs."""
+    with src.open("rb") as f:
+        lines = f.read(65536).splitlines()
+    for i, line in enumerate(lines):
+        words = line.split()
+        if words[:2] == [b"p", b"cnf"] and len(words) == 4:
+            n, m = map(int, words[2:])
+            sample = lines[i+1:i+513]
+            if (n and m >= 64*n and len(sample) >= 128 and
+                    sum(len(r.split()) == 3 for r in sample)*10 >= 9*len(sample)):
+                return 4.0
+            break
+    return 0.15
+
+
+def solve(src, dest, mode, backend, *, seconds=10, cap_ms=250, seed=0, check_seconds=120,
+          screen_ms=90, emit_ms=1500, passes=0, width=0):
     """A cap miss discards the entire prefix and uses the original file."""
     src, dest = Path(src).resolve(strict=True), Path(dest)
     if (mode not in MODES or backend not in ("cadical", "kissat") or
             (mode == "structural" and backend != "kissat") or not src.is_file() or
-            not all(math.isfinite(x) and x > 0 for x in (seconds, cap_ms, check_seconds)) or
+            not all(math.isfinite(x) and x > 0 for x in (seconds, cap_ms, check_seconds, screen_ms, emit_ms)) or
+            not 0 <= passes <= 256 or not 0 <= width <= 4096 or
+            ((passes or width) and mode not in ADAPTIVE) or
             not 0 <= seed <= 2_000_000_000):
         raise ValueError("invalid backend, input or limits")
     options = {"factor": ["--factor=true"], "structural": ["--factorstructural=true"]}
     dest.mkdir()
     root = dest/"work"
-    fmt = "lrat" if backend == "cadical" else "drat"
+    requested = backend
     start = perf_counter()
     cutoff = start+seconds
-    stage, info, mapping = "stock", {}, {}
-    if mode in ("bva", "sbva", "sym", "lex", "chain", "relabel"):
+    stage, info, mapping, extra = "stock", {}, {}, {}
+    status = None
+    if mode == "auto":
+        front = dest/"front"
+        front.mkdir()
+        front_status, end, stats = attempt("front", src, front, min(cutoff,start+front_limit(src)), seed)
+        extra.update(front_s=end-start, front_status=front_status, path=stats.get("path"))
+        if front_status in ("SAT", "UNSAT"):
+            job, status, stage, backend = front, front_status, "front", "front"
+        else:
+            shutil.rmtree(front)
+    before = perf_counter()
+    if not status and mode in ADAPTIVE:
+        stage, decision = adaptive(src, root, cutoff, screen_ms, emit_ms, passes, width)
+        extra.update(decision)
+    elif mode in ("bva", "sbva", "sym", "lex", "chain", "relabel"):
         deadline = min(cutoff, start+cap_ms/1000)
+        prefix_fmt = "lrat" if backend == "cadical" or mode in CHAINS else "drat"
         try:
-            subprocess.run([BINARY, mode, fmt, src, root], check=True,
+            subprocess.run([BINARY, mode, prefix_fmt, src, root], check=True,
                            timeout=max(0, deadline-perf_counter()))
             if perf_counter() > deadline:
                 stage = "cap"
             elif (root/"stats").exists():
-                info, mapping = metadata(root)
                 stage = "applied"
             else:
                 stage = "skip"
         except subprocess.TimeoutExpired:
             stage = "cap"
-    stage_time = perf_counter()-start
-    row = dict(mode=mode, backend=backend, stage=stage, rewrite_s=stage_time, **info)
-    root.mkdir(exist_ok=True)
-    job = root/"backend"
-    job.mkdir()
-    target = root/"rewrite.cnf" if info else src
-    if perf_counter() >= cutoff:
-        return dict(row, status="TIMEOUT", seconds=perf_counter()-start)
-    status, _, _ = attempt(backend, target, job, cutoff, seed, options=options.get(mode, ()))
+    if stage == "applied":
+        info, mapping = metadata(root)
+        if mode in CHAINS:
+            backend = "cadical"
+    fmt = "drat" if backend == "kissat" else "lrat"
+    row = dict(mode=mode, backend=backend, requested=requested, stage=stage,
+               rewrite_s=perf_counter()-before, **info, **extra)
+    if status is None:
+        root.mkdir(exist_ok=True)
+        job = root/"backend"
+        job.mkdir()
+        target = root/"rewrite.cnf" if info else src
+        if perf_counter() >= cutoff:
+            return dict(row, status="TIMEOUT", seconds=perf_counter()-start)
+        status, _, _ = attempt(backend, target, job, cutoff, seed, options=options.get(mode, ()))
     proof, answer = job/"proof", job/"answer"
     if status == "UNSAT":
         if not proof.is_file() or not proof.stat().st_size:
@@ -135,17 +212,23 @@ def solve(src, dest, mode, backend, *, seconds=10, cap_ms=250, seed=0, check_sec
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("src", type=Path)
-    parser.add_argument("--mode", required=True, choices=MODES)
+    parser.add_argument("--mode", default="auto", choices=MODES)
     parser.add_argument("--backend", choices=("cadical", "kissat"), default="cadical")
     parser.add_argument("--seconds", type=float, default=60)
     parser.add_argument("--cap-ms", type=int, default=250)
+    parser.add_argument("--screen-ms", type=int, default=90)
+    parser.add_argument("--emit-ms", type=int, default=1500)
+    parser.add_argument("--passes", type=int, default=0, help="maximum completed selection passes, 0 for automatic")
+    parser.add_argument("--width", type=int, default=0, help="key width, 0 for automatic")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--proof", type=Path)
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as work:
         dest = Path(work)/"result"
         row = solve(args.src, dest, args.mode, args.backend, seconds=args.seconds,
-                    cap_ms=args.cap_ms, seed=args.seed)
+                    cap_ms=args.cap_ms, seed=args.seed, screen_ms=args.screen_ms,
+                    emit_ms=args.emit_ms, passes=args.passes, width=args.width)
+        print("c backend", row["backend"], "path", row.get("path"), "width", row.get("width"), "passes", row.get("passes"))
         print("c rewrite", row["stage"], "moves", row.get("moves", 0), "seconds", row["rewrite_s"])
         if row["status"] == "SAT":
             with (dest/"answer").open(encoding="ascii") as f:

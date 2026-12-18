@@ -1,0 +1,59 @@
+[
+  {
+    "seed": 0,
+    "ordered": true,
+    "cnf": "1dd502af0cf39e62f926e2d1aee70753cf222788e7109b3daff9aafb14fa522c",
+    "prefix": "88ee66a083b327c3ab24997227177990a51fcb1cfe9c66414262787cc2c105df",
+    "prefix_bytes": 11594903,
+    "status": "UNSAT",
+    "seconds": 0.10121660493314266,
+    "sha256": "5a9f77f4ac9144c4823c468a5780763b36468b066814e5dba089652a9988491b"
+  },
+  {
+    "seed": 0,
+    "ordered": false,
+    "cnf": "77e3b850e6cacae9119c6ccadc8b4eb75da960cdec8369bb368ad593684a3ebb",
+    "prefix": "64df92eee3672599384feb5868f24fdb8c4ab2d11ee093dff77adef144a3bdb6",
+    "prefix_bytes": 11603293,
+    "status": "TIMEOUT",
+    "seconds": 10.002856872975826
+  },
+  {
+    "seed": 1,
+    "ordered": false,
+    "cnf": "77e3b850e6cacae9119c6ccadc8b4eb75da960cdec8369bb368ad593684a3ebb",
+    "prefix": "64df92eee3672599384feb5868f24fdb8c4ab2d11ee093dff77adef144a3bdb6",
+    "prefix_bytes": 11603293,
+    "status": "TIMEOUT",
+    "seconds": 10.002606879919767
+  },
+  {
+    "seed": 1,
+    "ordered": true,
+    "cnf": "1dd502af0cf39e62f926e2d1aee70753cf222788e7109b3daff9aafb14fa522c",
+    "prefix": "88ee66a083b327c3ab24997227177990a51fcb1cfe9c66414262787cc2c105df",
+    "prefix_bytes": 11594903,
+    "status": "UNSAT",
+    "seconds": 0.09294694475829601,
+    "sha256": "be952c2a7f63bd86376563fb16851264be5d6aeaf67c43506cc72248f72f99fd"
+  },
+  {
+    "seed": 2,
+    "ordered": true,
+    "cnf": "1dd502af0cf39e62f926e2d1aee70753cf222788e7109b3daff9aafb14fa522c",
+    "prefix": "88ee66a083b327c3ab24997227177990a51fcb1cfe9c66414262787cc2c105df",
+    "prefix_bytes": 11594903,
+    "status": "UNSAT",
+    "seconds": 0.09296564385294914,
+    "sha256": "be952c2a7f63bd86376563fb16851264be5d6aeaf67c43506cc72248f72f99fd"
+  },
+  {
+    "seed": 2,
+    "ordered": false,
+    "cnf": "77e3b850e6cacae9119c6ccadc8b4eb75da960cdec8369bb368ad593684a3ebb",
+    "prefix": "64df92eee3672599384feb5868f24fdb8c4ab2d11ee093dff77adef144a3bdb6",
+    "prefix_bytes": 11603293,
+    "status": "TIMEOUT",
+    "seconds": 10.00333021208644
+  }
+]

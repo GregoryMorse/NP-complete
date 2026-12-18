@@ -3556,3 +3556,32 @@ the sorted representative conditional on permutation symmetry. Sorting
 networks for symmetry proofs have [prior work](https://www.cs.cmu.edu/~mheule/publications/sbp.pdf).
 The result here concerns this implementation and experiment on selected
 inputs. It establishes neither priority nor performance on unseen families.
+
+## RR139. Partial signed block sorting on held-out clique formulas
+
+The [adaptive compiler](native_sat/rewrite/CHAIN.md#adaptive-partial-selection)
+compares w signed coordinates while transporting all r coordinates of
+each verified block. After p passes, p−1 adjacent comparisons and k−p
+star bounds suffice. [Lean](formal/NPFormal/PartialSelection.lean)
+checks this order invariant, lifts equal-key permutations to whole
+payloads, and proves satisfiability preservation assuming symmetry and
+the exchange count pk − p(p+1)/2. This does not imply parsimony.
+
+On the retired RR138 case the 50-block plan used w = 1 and p = 6.
+The [replayable certificate](benchmarks/atlas08/README.md#development-experiment)
+uses 262,411 prefix additions, down from 1,654,295. Shorter plans also
+verified. No minimum or algorithmic priority is claimed.
+
+On held-out GBD `15456f0d13b26f0b4b21525ef7d0d711` the automatic policy
+chose two full-width passes on ten 45-bit blocks. Atlas proved UNSAT in
+0.403 s plus 0.239 s for LRAT replay. Stock CaDiCaL timed out at 60 s.
+Kissat and AE also solved the case. In a separate [paired control](benchmarks/atlas08/control.json)
+all three ordered runs verified and all three runs with identical
+remapping and only the order clauses removed timed out in ten seconds.
+This gives evidence for an effect of partial ordering on a second family.
+The existing detector proposed the group.
+
+Across [44 Main 2026 cases](benchmarks/atlas08/RESULTS.md), Atlas verified
+8, CaDiCaL 5, Kissat 9 and AE 10. Only Atlas solved the selected Lights
+Out and Sudoku PHP cases. These came from earlier parity and Hall
+paths. Only one adaptive rewrite fired. The panel is now retired.

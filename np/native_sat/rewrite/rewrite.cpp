@@ -408,9 +408,9 @@ void join(const fs::path &dir) {
     out.close();
 }
 
-void rewrite(Dimacs &src, const fs::path &dir, const std::string &op, bool lr) {
+void rewrite(Dimacs &src, const fs::path &dir, const std::string &op, bool lr, int passes, int width) {
     if (src.large || src.clauses>2000000 || src.vars>2000000) return;
-    bool sorted=op=="lex" || op=="chain" || op=="relabel";
+    bool sorted=op=="adaptive" || op=="lex" || op=="chain" || op=="relabel";
     if (!sorted && op!="sym" && op!="sbva" && op!="bva") throw std::invalid_argument("unknown mode");
     Trace t(src,lr);
     Index index;
@@ -422,10 +422,10 @@ void rewrite(Dimacs &src, const fs::path &dir, const std::string &op, bool lr) {
         std::sort(c.begin(),c.end());
         for (int l:c) if (l>0 && std::binary_search(c.begin(),c.end(),-l)) return;
         if (std::adjacent_find(c.begin(),c.end())!=c.end() ||
-            !index.emplace(std::move(c),i).second) return;
+            (!index.emplace(std::move(c),i).second && op!="adaptive")) return;
     }
     t.proof=output(dir/"prefix");
-    if (sorted) lex::rewrite(t,index,op,dir);
+    if (sorted) lex::rewrite(t,index,op,dir,passes,width);
     else if (op=="sym") symmetry(t,index);
     else {
         index.clear();
@@ -438,10 +438,14 @@ void rewrite(Dimacs &src, const fs::path &dir, const std::string &op, bool lr) {
 int main(int argc,char **argv) {
     try {
         if (argc==3 && std::string(argv[1])=="join") join(argv[2]);
-        else if (argc==5 && (std::string(argv[2])=="lrat" || std::string(argv[2])=="drat")) {
+        else if ((argc==5 || (argc==7 && std::string(argv[1])=="adaptive")) && (std::string(argv[2])=="lrat" || std::string(argv[2])=="drat")) {
             if (!fs::create_directory(argv[4])) throw std::runtime_error("output already exists");
             atlas::Dimacs src(argv[3]);
-            rewrite(src,argv[4],argv[1],std::string(argv[2])=="lrat");
+            int p=argc==7 ? std::stoi(argv[5]) : 0, w=argc==7 ? std::stoi(argv[6]) : 0;
+            if (p<0 || w<0) throw std::invalid_argument("negative budget");
+            if (std::string(argv[1])=="adaptive" && std::string(argv[2])!="lrat")
+                throw std::invalid_argument("adaptive sorting requires LRAT");
+            rewrite(src,argv[4],argv[1],std::string(argv[2])=="lrat",p,w);
         } else throw std::invalid_argument("expected mode format input new-directory or join directory");
         return 0;
     } catch (const std::exception &e) {

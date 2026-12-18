@@ -42,8 +42,7 @@ struct Selector {
     Row g;
     Order forward, reverse;
 
-    Selector(Trace &t,const Row &x,const Row &y) {
-        int r=int(x.size());
+    Selector(Trace &t,const Row &x,const Row &y,int r) {
         g.resize(r);
         forward.clauses.resize(3*r-2);
         reverse.clauses.resize(3*r-2);
@@ -83,7 +82,7 @@ void split(Trace &t, int q, Row c, const Row &normal, Row swapped, Row &out) {
 // follows directly from the left-hand wire and every suffix is active.
 Order conditional(Trace &t,int q,const Wires &x,const Wires &y,
                   const Order *normal,const Order &swapped) {
-    int r=int(x.size());
+    int r=int(swapped.active.size());
     Order out;
     Wires flags(r);
     out.active.resize(r);
@@ -118,7 +117,7 @@ Order conditional(Trace &t,int q,const Wires &x,const Wires &y,
 // Y<=Z. The middle bit need never be guessed. Its forced value gives
 // both continuations whenever the composite clause demands one.
 Order transitive(Trace &t,const Row &x,const Row &z,const Order &a,const Order &b) {
-    int r=int(x.size());
+    int r=int(a.active.size());
     Order out;
     out.active.resize(r);
     Row gates(r);
@@ -296,7 +295,7 @@ struct Search {
         return group;
     }
 
-    Rows discover() {
+    Rows discover(size_t limit=64) {
         std::map<std::pair<int,U>,Row> buckets;
         for (int i=1;i<=t.m;++i) {
             const auto &r=t.db[i];
@@ -304,7 +303,7 @@ struct Search {
             U h=0;
             for (int l:r) h+=mix(colour[slot(l)]);
             auto &ids=buckets[{int(r.size()),h}];
-            if (ids.size()<64) ids.push_back(i);
+            if (ids.size()<limit) ids.push_back(i);
         }
         // Try choice clauses before the much more numerous binary exclusions.
         Rows best;
@@ -319,7 +318,7 @@ struct Search {
             for (size_t i=0;i+1<ids.size() && i<6;++i) {
                 Rows group{t.db[ids[i]]};
                 for (int x:group[0]) used[std::abs(x)]=true;
-                for (size_t j=i+1;j<ids.size() && group.size()<64;++j) {
+                for (size_t j=i+1;j<ids.size() && group.size()<limit;++j) {
                     const Row &cand=t.db[ids[j]];
                     if (std::any_of(cand.begin(),cand.end(),[&](int l){return used[std::abs(l)];})) continue;
                     if (++probes>1024 || fuel<=0) break;
@@ -347,13 +346,15 @@ struct Search {
                 }
                 for (const auto &row:group) for (int x:row) used[std::abs(x)]=false;
                 if (group.size()>=2 && group.size()>best.size()) best=std::move(group);
-                if (best.size()==64 || probes>1024 || fuel<=0) return best;
+                if (best.size()==limit || probes>1024 || fuel<=0) return best;
                 if (best.size()==ids.size()) break;
             }
         }
         return best;
     }
 };
+
+#include "adaptive.hpp"
 
 struct Compiler {
     Trace &t;
@@ -402,16 +403,16 @@ struct Compiler {
         return out;
     }
 
-    void compile(bool ordered) {
+    void compile(bool ordered,int passes,int width) {
         int k=int(row.size());
         std::vector<Order> bound(k);
         Row keep;
-        for (int i=0;i<k-1;++i) {
+        for (int i=0;i<passes;++i) {
             std::vector<Order> pair(k), decrease(k);
             Rows prior(k);
             for (int j=i+1;j<k;++j) {
                 Row a=row[i], b=row[j];
-                Selector cmp(t,a,b);
+                Selector cmp(t,a,b,width);
                 Wires lo=exchange(i,cmp.q(),a,b), hi=exchange(j,cmp.q(),b,a);
                 transport(plan.at({i,j}),cmp);
                 for (int p:{i,j}) for (int x:block[p]) {
@@ -438,7 +439,10 @@ struct Compiler {
                 }
             }
         }
-        keep.insert(keep.end(),bound.back().clauses.begin(),bound.back().clauses.end());
+        // The last selected minimum bounds every unselected row. No
+        // comparison between two members of the tail is required.
+        for (int j=passes;j<k;++j)
+            keep.insert(keep.end(),bound[j].clauses.begin(),bound[j].clauses.end());
         std::vector<bool> retain(t.last()+1);
         for (int i=1;i<=t.m;++i) retain[live[i]]=true;
         // The relabel control has the identical remapped clauses and header.
@@ -453,27 +457,59 @@ struct Compiler {
     }
 };
 
-void rewrite(Trace &t,const Index &idx,const std::string &mode,const fs::path &dir) {
+void rewrite(Trace &t,const Index &idx,const std::string &mode,const fs::path &dir,
+             int max_passes,int width) {
+    const bool adaptive=mode=="adaptive";
     Search search(t,idx);
-    Rows group=search.discover();
-    if (group.empty()) return;
+    Rows group=search.discover(adaptive ? 256 : 64);
+    bool slice=false;
+    if (adaptive) {
+        search.fuel=4000000;
+        auto alt=Slice(search).discover();
+        if (!alt.empty() && (group.size()<3 || alt.size()*alt[0].size()>group.size()*group[0].size())) {
+            group.swap(alt);
+            slice=true;
+        }
+    }
+    if (group.empty() || (adaptive && group.size()<3)) return;
     if (mode=="lex") group.resize(2);
     int k=int(group.size()), r=int(group.front().size());
+    Ranking ranking=adaptive ? rank(search,group) : Ranking{r};
+    int w=width ? std::min(r,width) : ranking.width;
     Plan plan;
-    int total=0;
+    int total=0, passes=0;
     search.fuel=16000000;
-    for (int i=0;i<k;++i) for (int j=i+1;j<k;++j) {
-        auto &act=plan[{i,j}];
-        if (!search.check(group[i],group[j],act)) return;
-        total+=int(act.ids.size());
-        if (total>700000) return;
+    // The first pass certifies all star generators. Hence every pair
+    // touches the same number of clauses. Still check each used swap.
+    int first=0;
+    int limit=max_passes ? std::min(max_passes,k-1) : k-1;
+    for (int i=0;i<limit;++i) {
+        if (adaptive && i) {
+            auto next=counts(k,r,w,i+1,0);
+            if (int64_t(next.moves)*first>120000 ||
+                next.additions+2LL*next.moves*first>450000) break;
+        }
+        for (int j=i+1;j<k;++j) {
+            auto &act=plan[{i,j}];
+            if (!search.check(group[i],group[j],act)) return;
+            if (i==0 && j==1) first=int(act.ids.size());
+            total+=int(act.ids.size());
+            if (total>(adaptive?120000:700000)) return;
+        }
+        ++passes;
     }
-    int n=k*(k-1)/2, d=(k-1)*(k-2)/2, e=(k-2)*(k-2);
-    int cost=n*(24*r-11)+d*(19*r-15)+e*(6*r-5)+2*total;
-    if (cost>2500000) return;
-    Compiler(t,plan,group).compile(mode!="relabel");
-    if (t.moves!=n || t.last()-t.m!=cost || t.touched!=total ||
-        t.vars-t.n!=3*r*n+(r-1)*(n+2*d+e))
+    Budget cost=counts(k,r,w,passes,total);
+    if (cost.additions>(adaptive?450000:2500000)) return;
+    if (adaptive) {
+        auto ready=output(dir/"ready");
+        ready << k << ' ' << r << ' ' << w << ' ' << passes << ' '
+              << ranking.guard << ' ' << ranking.runner << ' ' << ranking.multiplicity
+              << ' ' << slice << '\n';
+        ready.close();
+    }
+    Compiler(t,plan,group).compile(mode!="relabel",passes,w);
+    if (t.moves!=cost.moves || t.last()-t.m!=cost.additions || t.touched!=total ||
+        t.vars-t.n!=cost.fresh)
         throw std::logic_error("lex proof accounting");
     auto out=output(dir/"blocks");
     for (auto &row:group) { write_row(out,row); out << '\n'; }

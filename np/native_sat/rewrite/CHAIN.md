@@ -11,12 +11,14 @@ python -m np.native_sat.rewrite.run input.cnf --mode chain --cap-ms 5000 --backe
 python -m unittest np.tests.test_native_chain
 ```
 
-The overall solver limit defaults to 60 seconds. The rewrite cap defaults
+The overall solver limit defaults to 60 seconds. The fixed-mode rewrite cap defaults
 to 250 ms, which is too short for the 50-block example. We used 5,000 ms
 for the comparative runs. An expired cap discards the whole rewrite.
 
 | Mode | Backend constraints |
 | --- | --- |
+| `auto` | Try the 0.5 frontend, then adaptive selection, then CDCL |
+| `adaptive` | Compare selected key bits, exchange whole blocks, keep partial bounds |
 | `sym` | Original 0.6 detector and one signed bit comparison |
 | `lex` | First pair of the new group, all r key bits |
 | `chain` | All k blocks in ascending lexicographic order |
@@ -151,3 +153,74 @@ d−1 output compositions and max(0,d−2) path compositions, giving E in
 total. Lean checks the triangular and square sums. The compiler checks
 the aggregate emitted counts and the tests independently count the
 touched clauses, including repetitions across exchanges.
+
+## Adaptive partial selection
+
+The [0.8 experiment](../../benchmarks/atlas08/README.md) separates block
+size r, key width w and pass count p. Every exchange still transports all
+r variables and every touched original clause. Only the selector and
+order witnesses see the first w ranked bits. For 1 ≤ p < k keep adjacent
+links from block 1 through block p and the k−p bounds from block p to
+every remaining block. For p = 1 this is a star. For p = k−1 this gives
+the full chain. No order within the remaining tail is required.
+
+The [Lean proof](../../formal/NPFormal/PartialSelection.lean) equates
+these retained bounds to taking p successive suffix minima. It lifts
+the permutation of potentially equal keys to a permutation of the whole
+payload, proves equisatisfiability assuming block invariance, and counts
+exchanges. A short key or partial sort may leave multiple representatives
+of an orbit. This rewrite has no constant model-count divisor.
+
+### Proposing a group
+
+The [adaptive search](adaptive.hpp) tries up to 256 blocks in the original
+search and also tries up to 32 high-incidence seed clauses of length 3–64
+with uniform signed colour. For a candidate transposition it propagates
+pairs through incident clauses with unique matching signatures. A tag
+combines literal colour with the ID of a unique seed clause containing
+the variable, when available. Ambiguous alignments can miss symmetries.
+Disjoint slices sharing the same first block form a candidate. The first
+pass checks the star generators by original clause images, which suffices
+to generate the symmetric group. Every other exchange used in the proof
+is also checked. Hashes, traversal order and ranking scores alone never
+authorize moving a clause.
+
+Rank a coordinate by the sum over its two polarities of distinct *other*
+block variables forced in one binary step. Break ties by lower multiplicity
+of its orientation-independent colour, then larger cross-block incidence
+(weight four for a binary, one otherwise). A top coordinate with multiplicity
+one and score at least two gets w = 1 if it beats the runner-up on score
+or the runner-up colour repeats. Otherwise use w = r. This is a heuristic.
+On the retired relativized pigeonhole input the winning score and runner-up
+are **both five**. The colour tie-break makes the difference.
+
+### Exact counts for this compiler
+
+Let T sum original clause incidences per exchange, counting a clause once
+per exchange even if both blocks occur. Define
+
+- N = pk − p(p+1)/2 exchanges,
+- A = N − p decreases and B = N − (k−1) prior lower bounds,
+- E = 2N − 3p + [p = k−1] backward transitive compositions.
+
+| Quantity | Exact value |
+|---|---|
+| Prefix additions | N(8r+16w−11) + A(9w−7) + B(10w−8) + E(6w−5) + 2T |
+| Fresh variables | N(2r+w) + (w−1)(N+A+B+E) |
+| Backend clauses | m + (k−1)(3w−2) |
+
+For a pass with j exchanges the two backwards walks use j−1 and
+max(0,j−2) compositions. Their sum over the passes yields E. The
+implementation checks its emitted counts. With w = r and p = k−1
+these reduce to the full-chain formulas above.
+
+Adaptive plans use k ≥ 3 and cap T at 120,000 and additions at 450,000.
+Estimate the next complete pass using the first swap's touched count.
+Full symmetry makes the counts uniform on a duplicate-free input.
+Repeated clause copies may have different multiplicities, so the exact
+limits are checked again. A failed plan is discarded. The controller
+allows 90 ms for discovery and a separate 1,500 ms for emission after
+the plan is checked. These are elapsed-time guards subject to process
+startup and scheduling jitter. The original global deadline still applies.
+Use `--passes` to bound p or `--width` to select w up to r. Both default
+to zero for automatic choice.

@@ -1,5 +1,13 @@
 # Certified symmetry and clause factoring
 
+The [0.8 controller](../../benchmarks/atlas08/README.md) defaults to
+`--mode auto`. Select `--mode adaptive` to skip the structural frontend,
+or `--mode stock` for the unmodified backend. The adaptive compiler,
+`lex`, `chain` and `relabel` route every completed rewrite to CaDiCaL
+for LRAT even when the requested fallback was Kissat. Use revision
+`1762ba5` to reproduce the historical 0.7 Kissat chain experiment.
+Build `python -m np.native_sat.build --frontend-only` as well for `auto`.
+
 See [certified block sorting](CHAIN.md) for the later `lex`, `chain`
 and `relabel` modes. The one-bit proof and counts below apply to `sym`.
 

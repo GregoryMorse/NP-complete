@@ -175,6 +175,7 @@ import NPFormal.ParityNative
 import NPFormal.ProjectedParity
 import NPFormal.CertifiedRewrite
 import NPFormal.LexSelection
+import NPFormal.PartialSelection
 import NPFormal.BlockMultiplicity
 import NPFormal.ModularWords
 import NPFormal.WordBackends

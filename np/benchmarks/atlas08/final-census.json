@@ -1,0 +1,162 @@
+[
+  {
+    "family": "coloring-mycielski-graph",
+    "gbd": "482295be38dc1d63a16f3cf649ef7ef6",
+    "seconds": 0.031832700595259666
+  },
+  {
+    "family": "fpga-routing",
+    "gbd": "1890f49a43a94b97828528b68c32b78e",
+    "seconds": 0.031593406572937965,
+    "n": 220,
+    "m": 1122,
+    "variables": 3904,
+    "clauses": 1402,
+    "moves": 55,
+    "touched": 10560,
+    "additions": 46045,
+    "ties": 0,
+    "k": 11,
+    "r": 10,
+    "width": 10,
+    "passes": 10,
+    "power": 0,
+    "runner": 0,
+    "multiplicity": 10,
+    "slice": 0,
+    "support": 110,
+    "prefix_sha256": "56d28e078320664df75468bafd0cf6df0bc05312ec7f023f6b77f488e0838a8e",
+    "prefix_bytes": 2048768,
+    "cnf_sha256": "422c44f7ee5b2ffdecdb7af713d9b26cb3579207a2137ae342ebc9dd50074244"
+  },
+  {
+    "family": "generic-csp",
+    "gbd": "36ba44cf208034e2c8e84a1971b9bfd4",
+    "seconds": 0.03175069950520992
+  },
+  {
+    "family": "grandtour-puzzle",
+    "gbd": "3f67f6767764855e516e5394be1145e5",
+    "seconds": 0.007592290639877319
+  },
+  {
+    "family": "hgen",
+    "gbd": "2d0c041c0fe72dc32527bfbf34f63e61",
+    "seconds": 0.0034962277859449387
+  },
+  {
+    "family": "hidoku",
+    "gbd": "6147e666b75f603a4c4490d21ab654cd",
+    "seconds": 0.007471129298210144
+  },
+  {
+    "family": "maximum-constraint-partition",
+    "gbd": "53c21f3e78f060883026b5a12ba691d8",
+    "seconds": 0.11371067725121975
+  },
+  {
+    "family": "mutilated-chessboard",
+    "gbd": "45742d067cc851edc1201d8a02586eac",
+    "seconds": 0.00776718370616436
+  },
+  {
+    "family": "ordering-principle-xor",
+    "gbd": "22c8d6aa86d51e15ef5ab37479eda22b",
+    "seconds": 0.16408387571573257
+  },
+  {
+    "family": "pigeon-hole",
+    "gbd": "6f40bd5ac85e2a53b392d8f0369e7f1f",
+    "seconds": 0.16414749994874,
+    "n": 240,
+    "m": 3496,
+    "variables": 13004,
+    "clauses": 4141,
+    "moves": 120,
+    "touched": 77640,
+    "additions": 242170,
+    "ties": 0,
+    "k": 16,
+    "r": 15,
+    "width": 15,
+    "passes": 15,
+    "power": 14,
+    "runner": 14,
+    "multiplicity": 15,
+    "slice": 0,
+    "support": 240,
+    "prefix_sha256": "2af59dd60cbf4f7186d16fefa103906deb8da94da32b2bac0393bfa0efc1d3c9",
+    "prefix_bytes": 12090216,
+    "cnf_sha256": "c08aa76a7b369a5a039c20cb6ceff459c2cc10abd742529fab85a4211fa1ceba"
+  },
+  {
+    "family": "purdom-instances",
+    "gbd": "d07b717548b8c9c1477dd7f4a650bdf7",
+    "seconds": 0.01567455194890499
+  },
+  {
+    "family": "quasigroup-completion",
+    "gbd": "1e0d58c7e52319b3b17e343ec7ca6de5",
+    "seconds": 0.06383978575468063
+  },
+  {
+    "family": "random-csp",
+    "gbd": "72a033a7a86f1b89b1bdd8e28a97ecdf",
+    "seconds": 0.06369296088814735
+  },
+  {
+    "family": "reg-n",
+    "gbd": "82851650dea77d44864b3fd8ae387691",
+    "seconds": 0.2141292728483677
+  },
+  {
+    "family": "relativized-pigeon-hole",
+    "gbd": "cb950b9accfb53eb98f77b0f995ac0ae",
+    "seconds": 0.264475604519248,
+    "n": 500,
+    "m": 5705,
+    "variables": 6359,
+    "clauses": 5754,
+    "moves": 279,
+    "touched": 118575,
+    "additions": 262411,
+    "ties": 0,
+    "k": 50,
+    "r": 10,
+    "width": 1,
+    "passes": 6,
+    "power": 5,
+    "runner": 5,
+    "multiplicity": 1,
+    "slice": 0,
+    "support": 500,
+    "prefix_sha256": "ed678bf86508cf4007a1630e292e73e657fd77bcc5a6fc0036bd6b7df8e4df07",
+    "prefix_bytes": 16881496,
+    "cnf_sha256": "ee7ef749f1a093bbe308d36a3170e505601871b08218f0f60ef69373b5b1eb42"
+  },
+  {
+    "family": "set-covering",
+    "gbd": "663bb5659e42c2c75f74354f48895302",
+    "seconds": 0.01569645293056965
+  },
+  {
+    "family": "subgraph-isomorphism",
+    "gbd": "5c29ccca91235475f762f4b106f804f2",
+    "seconds": 0.06382453255355358
+  },
+  {
+    "family": "subset-cardinality",
+    "gbd": "b628043a07c5576dd6cd21c9d73a69e0",
+    "seconds": 0.007802806794643402
+  },
+  {
+    "family": "tournament",
+    "gbd": "f4ca5fca83e870d2ed56f2b00b074ed4",
+    "seconds": 0.364275973290205
+  },
+  {
+    "family": "waerden",
+    "gbd": "465795fa2641c616ce76de8501672a19",
+    "seconds": 0.06386805512011051
+  }
+]

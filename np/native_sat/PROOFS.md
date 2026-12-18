@@ -1,5 +1,11 @@
 # Local proof generation for Atlas SAT
 
+The [adaptive compiler](rewrite/CHAIN.md#adaptive-partial-selection)
+keeps a chain of selected minima and a final star over the unsorted
+tail. The [0.8 replay](../benchmarks/atlas08/replay.py) rebuilds its
+prefix, checks the combined digest and runs `lrat-check` against the
+original formula. A capped partial proof is never used as a premise.
+
 Both native proof paths use **original DIMACS clause IDs**. Structural recognition
 is a search for a sufficient set of premises. A missed pattern leaves ordinary
 CDCL available. On a structural hit the solver can emit text DRAT or text LRAT.

@@ -1,4 +1,12 @@
-# Atlas SAT 0.5
+# Atlas SAT
+
+The [0.8 controller](../benchmarks/atlas08/README.md) runs the standalone
+structural frontend, then tries a [partial signed block sort](rewrite/CHAIN.md#adaptive-partial-selection)
+before one uninterrupted CDCL call. A completed chain uses CaDiCaL for
+LRAT. The [held-out comparison](../benchmarks/atlas08/RESULTS.md)
+reports all 176 trials. The existing native `atlas-sat` entry point is
+unchanged. To run the controller, use the [build instructions](../benchmarks/atlas08/README.md#reproduction)
+and `python -m np.native_sat.rewrite.run input.cnf --mode auto`.
 
 Atlas is a C++17 hybrid SAT solver built on [CaDiCaL 3.1.0](https://github.com/arminbiere/cadical/tree/rel-3.1.0).
 It reads ordinary DIMACS, checks candidate solutions against the input,
