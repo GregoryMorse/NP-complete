@@ -3465,3 +3465,44 @@ retains a bounded projection search and a width-eight cap. Table materialization
 is exponential in arity. We have no proof of optimality, priority or a
 general bound for graph isomorphism. The [frozen five-engine evaluation](benchmarks/atlas04/RESULTS.md)
 separates the two known GI improvements from performance on other families.
+
+## RR134. Recovering a full-rank system and counting its original preimages
+
+On retired GBD `b5431f41e3264c64508c30da215c69c6`, the [table
+scanner](native_sat/tables.cpp) recovers 250 Boolean coordinates from
+352 variables. None of the 250 local tables is an ordinary XOR equation
+on its raw literals. The compressed system has rank 250. The [independent
+count check](benchmarks/atlas05/count.py) finds 190 singleton preimages
+and 60 preimages of size three. The original CNF therefore has exactly
+**3^60 satisfying assignments**. [Lean](formal/NPFormal/BlockMultiplicity.lean)
+proves the product rule conditional on injectivity and correct centering.
+The [benchmark authors](https://www.cs.helsinki.fi/u/mjarvisa/papers/hjkn.sat05benchmarks.pdf)
+describe the AND substitution. The engineering result is automatic recovery
+from shuffled signed tables, with a checked original witness and count.
+It does not establish a uniform multiplicity for general nonlinear substitution.
+
+## RR135. Demand-driven LRAT lifting of XOR-substituted predecessor rows
+
+The [order compiler](native_sat/order.cpp) refutes retired GBD
+`22c8d6aa86d51e15ef5ab37479eda22b`. It locates 1,560 XOR coordinates
+and 40 predecessor rows, reconstructs needed clauses by splitting on
+their preimages and eliminates rows by RUP. The [LRAT trace](benchmarks/atlas05/certificates/ordering-principle-xor.lrat.xz)
+has 16,732 additions against 477,680 original clauses. The grouped
+frontend and the ordinary unordered path generate byte-identical proofs.
+
+## RR136. A sparse Hall proof for two-incidence choice encodings
+
+On retired GBD `45742d067cc851edc1201d8a02586eac`, an alternating
+search finds 199 rows with 198 possible columns. Eliminating occupied
+pivots creates new cells only on crossed neighborhoods. The resulting
+[LRAT proof](benchmarks/atlas05/certificates/mutilated-chessboard.lrat.xz)
+uses 69,054 additions. This extends the implementation's former 64-column
+ceiling for eligible sparse rectangles. [Proof details and prior work](native_sat/PROOFS.md#table-and-incidence-proofs)
+describe the new path.
+
+RR134–136 are reproducible observations on selected development inputs.
+We make no priority, optimality or competition ranking claim. The
+[matched controls](benchmarks/atlas05/README.md#separating-the-pause-from-inference)
+also explain why two earlier CDCL wins should be separated from structural
+inference. The pause-only variant reproduced the conflict and decision
+counts of the delayed-scan solver on all five swings.

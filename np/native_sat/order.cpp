@@ -1,6 +1,8 @@
 #include "tables.hpp"
+#include "input.hpp"
 
 #include <array>
+#include <charconv>
 #include <stdexcept>
 #include <unordered_map>
 
@@ -10,8 +12,9 @@ namespace {
 // coordinates. Keep it only when every underlying preimage is forbidden.
 struct Premise {
     const Table *table;
-    Row bits;       // 1-based block numbers
-    Row forbidden;  // raw XOR values in block order
+    std::array<int,3> bits{};       // 1-based block numbers
+    std::array<int,3> forbidden{};  // raw XOR values in block order
+    int size=0;
     int id=0;
 };
 struct Rule { int consequence, premise; };
@@ -28,9 +31,11 @@ struct Order {
     bool recover(const Index &index) {
         if (b.vars.size()<3 || b.vars.size()>4096) return false;
         for (const auto &block : b.vars) if (block.size()!=2) return false;
+        premises.reserve(index.size());
+        rules.reserve(index.size());
         for (const Table &t : index) {
             if (t.vars.size()!=4 && t.vars.size()!=6) return false;
-            Premise row{&t,{},{}};
+            Premise row{&t};
             int first = __builtin_ctzll(t.bad);
             if (__builtin_popcountll(t.bad)!=(1<<(t.vars.size()/2))) return false;
             for (size_t j=0; j<t.vars.size(); ++j) {
@@ -41,8 +46,8 @@ struct Order {
                 int bit = __builtin_parity(unsigned(mask & first));
                 for (uint64_t m=t.bad; m; m&=m-1)
                     if (__builtin_parity(unsigned(mask & __builtin_ctzll(m)))!=bit) return false;
-                row.bits.push_back(a+1);
-                row.forbidden.push_back(bit);
+                row.bits[row.size]=a+1;
+                row.forbidden[row.size++]=bit;
                 // Binary exclusions determine a consistent sign convention.
                 if (t.vars.size()==4) {
                     if (flip[a+1]!=-1) return false;
@@ -54,14 +59,15 @@ struct Order {
         if (std::find(flip.begin()+1,flip.end(),-1)!=flip.end()) return false;
         for (int i=0; i<int(premises.size()); ++i) {
             const auto &p = premises[i];
-            Row neg, pos;
-            for (size_t j=0; j<p.bits.size(); ++j) {
-                int a = p.bits[j];
-                (flip[a]^p.forbidden[j] ? neg : pos).push_back(a);
+            int neg[3]{}, n=0, head=0;
+            for (int j=0; j<p.size; ++j) {
+                int a=p.bits[j];
+                if (flip[a]^p.forbidden[j]) neg[n++]=a;
+                else head=a;
             }
-            if (neg.empty()) seeds.push_back(i);
-            else if (neg.size()!=2 ||
-                     !rules.emplace(key(neg[0],neg[1]),Rule{pos.empty()?0:pos[0],i}).second)
+            if (!n && p.size==3) seeds.push_back(i);
+            else if (n!=2 ||
+                     !rules.emplace(key(neg[0],neg[1]),Rule{head,i}).second)
                 return false;
         }
         if (seeds.size()<3 || seeds.size()>80) return false;
@@ -90,18 +96,30 @@ struct Writer {
     bool lrat;
     int base, id;
     std::vector<std::array<int,8>> defs;
-    Writer(Order &o, const Formula &p, FILE *out, bool lrat)
-        : o(o), out(out), lrat(lrat), base(p.vars), id(int(p.rows.size())), defs(o.flip.size()) {}
+    Writer(Order &o, int vars, int count, FILE *out, bool lrat)
+        : o(o), out(out), lrat(lrat), base(vars), id(count), defs(o.flip.size()) {}
     int emit(const Row &clause, const Row &hints) {
         ++id;
         if (out) {
-            if (lrat) std::fprintf(out,"%d ",id);
-            for (int x : clause) std::fprintf(out,"%d ",x);
+            // The search bounds both the widest row and the longest
+            // hint chain by the number of seeds plus a constant.
+            char line[2304], *end=line;
+            auto put=[&](int x){
+                auto r=std::to_chars(end,line+sizeof(line)-1,x);
+                if (r.ec!=std::errc{}) throw std::logic_error("order proof line overflow");
+                end=r.ptr;
+                *end++=' ';
+            };
+            if (lrat) put(id);
+            for (int x : clause) put(x);
+            put(0);
             if (lrat) {
-                std::fputs("0 ",out);
-                for (int h : hints) std::fprintf(out,"%d ",h);
+                for (int h : hints) put(h);
+                put(0);
             }
-            std::fputs("0\n",out);
+            end[-1]='\n';
+            if (std::fwrite(line,1,end-line,out)!=size_t(end-line))
+                throw std::runtime_error("order proof write failed");
         }
         return id;
     }
@@ -119,7 +137,7 @@ struct Writer {
     // For z fixed to its forbidden value, split on a. The definition
     // forces b. The first child's clause forces a in the second child.
     int split(const Premise &p, int j, int mask, Row &clause, Row hints, Row gates) {
-        if (j==int(p.bits.size())) {
+        if (j==p.size) {
             hints.insert(hints.end(),gates.begin(),gates.end());
             int old=p.table->ids[mask];
             if (!old) throw std::logic_error("incomplete XOR preimage");
@@ -145,7 +163,7 @@ struct Writer {
         auto &p=o.premises[i];
         if (!p.id) {
             Row c;
-            for (size_t j=0; j<p.bits.size(); ++j) {
+            for (int j=0; j<p.size; ++j) {
                 int v=p.bits[j];
                 c.push_back((p.forbidden[j]^o.flip[v]) ? -base-v : base+v);
             }
@@ -160,7 +178,8 @@ struct Writer {
         Rows incoming;
         Row why;
         for (int i : o.seeds) {
-            incoming.push_back(o.premises[i].bits);
+            const auto &bits=o.premises[i].bits;
+            incoming.emplace_back(bits.begin(),bits.end());
             why.push_back(lift(i));
         }
         // Eliminate row r. If row i chose v from r, every possible y
@@ -203,19 +222,62 @@ struct Writer {
 };
 } // namespace
 
-bool ordering(const Formula &p, const Index &index, const Blocks &b, Stats &st,
+bool ordering(int vars, int count, const Index &index, const Blocks &b, Stats &st,
               FILE *proof, bool lrat, const BeginProof &begin) {
     Order order(b);
     if (!order.recover(index)) return false;
-    Writer plan(order,p,nullptr,lrat);
+    Writer plan(order,vars,count,nullptr,lrat);
     if (!plan.prove()) return false;
     st.order=int(order.seeds.size());
     if (proof) {
         begin();
-        Writer replay(order,p,proof,lrat);
+        Writer replay(order,vars,count,proof,lrat);
         if (!replay.prove() || replay.id!=plan.id) throw std::logic_error("order replay diverged");
-        st.proof_steps=replay.id-int(p.rows.size());
+        st.proof_steps=replay.id-count;
     }
+    return true;
+}
+
+// Some encoders put the complete preimage of a clause in consecutive
+// rows. Check the arity, variable set and every sign mask in one pass
+// over flat storage. On any mismatch the unordered collector still runs.
+bool grouped_order(int vars, const Arena &arena, Stats &st, FILE *proof, bool lrat) {
+    const int count=int(arena.offsets.size())-1;
+    if (count<8 || count>600000 || vars>50000) return false;
+    Index index;
+    index.reserve(std::min(count/8,75000));
+    Row slot(vars+1);
+    for (int i=0; i<count;) {
+        int n=int(arena.offsets[i+1]-arena.offsets[i])-1;
+        if ((n!=4 && n!=6) || index.size()>=75000) return false;
+        int runs=1<<(n/2);
+        if (runs>count-i) return false;
+        Table t;
+        t.vars.reserve(n);
+        for (int j=0;j<n;++j) t.vars.push_back(std::abs(arena.literals[arena.offsets[i]+j]));
+        std::sort(t.vars.begin(),t.vars.end());
+        for (int j=0;j<n;++j) slot[t.vars[j]]=1<<j;
+        t.ids.resize(1<<n);
+        for (int q=0;q<runs;++q,++i) {
+            if (int(arena.offsets[i+1]-arena.offsets[i])!=n+1) return false;
+            int seen=0, m=0;
+            for (int j=0;j<n;++j) {
+                int x=arena.literals[arena.offsets[i]+j];
+                int bit=slot[std::abs(x)];
+                seen |= bit;
+                if (x<0) m |= bit;
+            }
+            if (seen+1!=(1<<n) || t.ids[m]) return false;
+            t.ids[m]=i+1;
+            t.bad |= uint64_t(1)<<m;
+        }
+        for (int v : t.vars) slot[v]=0;
+        index.push_back(std::move(t));
+    }
+    Blocks b(vars,index);
+    if (!ordering(vars,count,index,b,st,proof,lrat,[]{})) return false;
+    ++st.scans;
+    st.blocks=int(b.vars.size());
     return true;
 }
 } // namespace atlas::tables

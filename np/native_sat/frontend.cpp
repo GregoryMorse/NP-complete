@@ -1,5 +1,6 @@
 #include "domains.hpp"
 #include "input.hpp"
+#include "tables.hpp"
 
 namespace atlas {
 bool eligible(const Dimacs &src, const Options &opt) {
@@ -122,6 +123,7 @@ int frontend(Dimacs &src, Options &opt, Model &m, Stats &st, FILE *proof) {
         }
         return 20;
     }
+    if (opt.graph && opt.tables && tables::grouped_order(src.vars,arena,st,proof,opt.lrat)) return 20;
     Domains domains;
     return scan(arena.unpack(src.vars),opt,m,st,proof,domains,[]{});
 }

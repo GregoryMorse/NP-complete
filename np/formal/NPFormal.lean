@@ -173,6 +173,7 @@ import NPFormal.ParityBounds
 import NPFormal.SumBit
 import NPFormal.ParityNative
 import NPFormal.ProjectedParity
+import NPFormal.BlockMultiplicity
 import NPFormal.ModularWords
 import NPFormal.WordBackends
 import NPFormal.WeightedAccumulator

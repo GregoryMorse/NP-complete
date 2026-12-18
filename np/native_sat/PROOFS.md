@@ -279,3 +279,87 @@ extension and the count above using an explicit enumeration of forbidden
 points. The C++ index arithmetic and LRAT emission remain outside the
 formalization. The [RR133 archive](../benchmarks/atlas04/README.md#what-changed-in-04)
 includes the independently checked trace and replay instructions.
+
+## Table and incidence proofs
+
+### Direct tables and disjoint coordinates
+
+The [small-table scanner](tables.cpp) indexes normalized clauses on at
+most six variables by the assignment each clause forbids. It retains
+original clause IDs, rejects repeated variables within a premise and
+counts duplicate points once. A parity equation needs every point
+of the forbidden parity. Extra points do not invalidate a subformula
+refutation. The projected-parity compiler above accepts the resulting
+tables, including short neighbors. A failed dry run emits nothing.
+
+For model generation, equality of table incidence proposes disjoint
+blocks. Write f for the forbidden predicate of a table, and define
+g_B(u) = f(u,0 outside B) XOR f(0). For every local assignment check
+f(x) = f(0) XOR the XOR of all incident g_B(x_B). Require the same
+nonconstant g_B on every occurrence of B. The allowed combinations
+then solve a linear system on block outputs. A zero output has the
+all-zero local representative. A one output has a representative from
+the measured truth table. Reconstruct the original model and check
+the complete CNF, including clauses skipped during indexing. Failure
+at any step is a miss. See [the witness count](../benchmarks/atlas05/README.md#counting-the-original-witnesses)
+for the stronger full-rank case.
+
+### XOR-substituted predecessors
+
+The [order compiler](order.cpp) pairs variables with identical incidence.
+For every compressed clause on k pairs, k in {2,3}, it demands all 2^k
+preimages of a single forbidden XOR pattern. Binary exclusions fix the
+sign convention. Define each signed XOR using four RAT clauses. To cite
+a compressed premise, falsify it and split on the first input in each
+pair. The gate fixes its partner. A complete branch cites an original
+clause. The first child's clause forces the opposite branch, giving
+2^k RUP additions for that premise. Premises are lifted only on use.
+
+A row R_i lists possible predecessors. Suppose v in R_i points from
+the row r being removed. For every y in R_r there must be a binary
+exclusion of v and y or a clause saying v and y imply t. Replace
+R_i by R_i without v, extended by these t. Under the falsification
+of the replacement, the old row forces v. The cited rules force all
+y false. R_r conflicts. This yields a single RUP addition. A candidate
+ordering is only a way to find these hints. The dry run must reach
+an empty row. The proof uses no premise about a named order or a file ID.
+
+The standalone frontend first checks for consecutive preimage groups in
+flat storage. It validates the variable sets, uniqueness of masks and
+complete preimage relation. Otherwise the general collector groups by
+variable set, regardless of row ordering. The current strategy requires
+binary exclusions, ternary rules and ternary starting rows, with at most
+4,096 pairs and 80 starting rows. For background on ordering formulas,
+see [Elffers et al.](https://jakobnordstrom.se/docs/publications/PracticalCDCLinsights_IJCAI.pdf).
+
+### Sparse Hall rectangles
+
+The [incidence pass](frontend.cpp) treats signed choices as edges between
+two rows. Both ends are original clauses with explicit pairwise exclusions.
+Reject non-bipartite components, repeated neighbors and ambiguous edges.
+Use one side as required rows and the other as capacity-one columns.
+An unsuccessful matching search supplies a deficit of k+1 rows on k
+columns. The selected premises alone suffice. Binary choice rows can be
+essential for corners of a board.
+
+The [sparse certificate](hall.cpp) picks an occupied pivot at row r and
+column c minimizing (degree(r)−1)(degree(c)−1). Delete r and c. For
+each remaining row i incident to c and each column j incident to r,
+write a=x_ij, b=x_ic and y=x_rj. Define v as a OR (b AND y), omitting
+a when absent. Other cells keep their existing literals. Fresh positive
+clauses give a → v and (b AND y) → v. The reverse clauses are RAT.
+For a mutex of v and another new cell u in column j, resolve against
+those two positive clauses. If a holds, the old column excludes both
+the old cell of u and y. If b and y hold, column c excludes the other
+route through c and column j excludes the old cell of u. Either way
+the backward definition forces u false. Unchanged cells use the old
+column mutex directly.
+
+Negating a new row forces all its old off-pivot choices false, so the
+old row forces b. The pivot column excludes the pivot and the forward
+clauses exclude every other cell of row r. This is a RUP conflict.
+An empty replacement row finishes the proof. Only affected cells and
+mutexes get new IDs. Preflight restricts this path to 255 columns and
+a fill and pair-work budget. The dense grouped certificate above remains
+available separately. Extended-resolution chessboard proofs have prior
+art, including [Bryant and Heule's BDD construction](https://arxiv.org/abs/2105.00885).

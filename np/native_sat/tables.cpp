@@ -186,7 +186,7 @@ int table_scan(const Formula &p, const Options &opt, Model &m, Stats &st,
         st.factored = true;
         return 10;
     }
-    if (opt.graph && tables::ordering(p,index,b,st,proof,opt.lrat,begin)) return 20;
+    if (opt.graph && tables::ordering(p.vars,int(p.rows.size()),index,b,st,proof,opt.lrat,begin)) return 20;
     return 0;
 }
 } // namespace atlas

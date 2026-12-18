@@ -1,9 +1,52 @@
-# Atlas SAT 0.4
+# Atlas SAT 0.5
 
 Atlas is a C++17 hybrid SAT solver built on [CaDiCaL 3.1.0](https://github.com/arminbiere/cadical/tree/rel-3.1.0).
 It reads ordinary DIMACS, checks candidate solutions against the input,
 and emits text LRAT or DRAT refutations. Python provides the benchmark
 driver, generators, independent model checks and experimental algorithms.
+
+**Atlas 0.5** adds [a standalone structural frontend](frontend.cpp),
+complete width-4 through width-6 parity extraction, model reconstruction
+from disjoint nonlinear coordinates, proofs for XOR-substituted orderings,
+and sparse Hall proofs for two-incidence choices. The [targeted
+study](../benchmarks/atlas05/README.md) includes all six checked
+certificates, an exact count and a control for interrupting CDCL.
+All inputs in this study were already known.
+
+### Standalone structural frontend
+
+The standalone binary builds without a CDCL dependency. It checks a
+candidate model against the original input. Exit 20 still requires proof
+replay. A miss returns UNKNOWN (exit 0) with an empty proof. The usual
+integrated binary exposes the same mode through `--frontend`.
+
+```sh
+python -B -m np.native_sat.build --frontend-only
+np/tmp/native-sat-v1/atlas-front --lrat input.cnf new.lrat
+```
+
+For a timed frontend followed by a single backend, build the native
+tools and checkers first. Kissat uses the pinned blind25 build.
+
+```sh
+python -B -m np.native_sat.build --fetch
+python -B -m np.benchmarks.blind25.build --fetch
+python -B -m np.native_sat.route input.cnf --backend kissat --front-ms 100 --seconds 60 --proof-prefix answer
+```
+
+The [driver](route.py) accepts `cadical` (default), `kissat` or `none`.
+Use `--front-ms 0` for backend alone. The process deadline covers startup,
+parsing and proof generation. A timeout kills and reaps the child, then
+discards the partial proof. On a miss or timeout the backend receives
+the untouched original formula and remaining time. Failures of checking
+or protocol abort. Verification time is separate. Verified refutations
+use `.lrat` for Atlas and CaDiCaL, `.drat` for Kissat. Use external memory
+limits. The 100 ms setting can miss expensive cases such as the two GI
+proofs, so this policy is opt-in. The integrated CLI keeps its CDCL engine.
+
+The integrated CLI also accepts `--no-tables` to skip the new table and
+incidence passes, `--resume-only` for the 256-conflict control without
+structural scans, and `--checkpoint` for a flushed pre-search statistics line.
 
 **The 0.3 input and search policy** addresses the memory pressure and
 early scan overhead measured in the [0.2 blind panel](../benchmarks/blind25/README.md).

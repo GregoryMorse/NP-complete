@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from threading import Timer
 from time import perf_counter
 
 from np.competitive_sat import verify_drat
@@ -27,11 +28,16 @@ def attempt(engine, src, dest, deadline, seed):
     argv = [BINARIES[engine], *FLAGS[engine], f"--seed={seed}", src, dest/"proof"]
     code = None
     with (dest/"answer").open("xb") as out, (dest/"error").open("xb") as err:
-        try:
-            code = subprocess.run(argv, stdout=out, stderr=err,
-                                  timeout=max(0, deadline-perf_counter())).returncode
-        except subprocess.TimeoutExpired:
-            pass
+        # Timed wait() can poll at 50 ms intervals. A blocking wait plus
+        # watchdog avoids discarding a fast result on a short budget.
+        with subprocess.Popen(argv, stdout=out, stderr=err) as child:
+            timer = Timer(max(0, deadline-perf_counter()), child.kill)
+            timer.start()
+            try:
+                code = child.wait()
+            finally:
+                timer.cancel()
+                timer.join()
     end = perf_counter()
     if code is None or end>deadline:
         return "TIMEOUT", end, {}

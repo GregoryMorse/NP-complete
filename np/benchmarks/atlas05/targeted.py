@@ -58,4 +58,4 @@ if __name__=="__main__":
     group=Path("/sys/fs/cgroup") / Path("/proc/self/cgroup").read_text().strip().split("::")[1].lstrip("/")
     if not 0 <= 1_800_000_000-int((group/"memory.max").read_text()) < os.sysconf("SC_PAGE_SIZE"):
         raise ValueError("use an isolated 1.8 GB scope")
-    run(WORK/"targeted05")
+    run(WORK/"final05")
