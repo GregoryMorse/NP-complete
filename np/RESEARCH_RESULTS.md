@@ -3529,3 +3529,30 @@ in DRAT and structural BVA have [prior work](native_sat/rewrite/README.md).
 These cases already had direct proofs. Neither external rewrite increased
 the verified solve count in the [paired comparison](benchmarks/atlas06/README.md).
 There is no claim of algorithmic priority or a solver speedup.
+
+## RR138. A checked 50-block sort for relativized pigeonhole
+
+On retired GBD `cb950b9accfb53eb98f77b0f995ac0ae`, expanding a signed
+choice clause along its binary neighbors exposed 50 disjoint blocks of
+ten variables. We checked all 1,225 transpositions. The
+[min-extraction compiler](native_sat/rewrite/CHAIN.md) transports earlier
+lower bounds using conditional and conjunctive suffix witnesses. The
+seed-0 LRAT prefix has 1,654,295 additions and the CDCL suffix adds 354.
+All three CaDiCaL seeds verified, with median solve and assembly time
+1.186 seconds and separate replay time 1.307 seconds. Each stock,
+relabel-only and single-comparison control timed out at ten seconds on
+that input. The Kissat chain exceeded the DRAT checker budget.
+
+An [additional control](benchmarks/atlas07/README.md#why-the-first-bit-matters)
+kept only the 49 first-bit comparisons after the full prefix. Those alone
+sufficed on all three seeds. Matching all 5,705 input clauses explains
+why ordering the activation flags makes a split at the fifth flag enough
+to expose a five-into-four pigeonhole contradiction in either branch.
+This is a candidate for a shorter certificate. The minimum is unknown.
+
+The [Lean module](formal/NPFormal/LexSelection.lean) checks selector and
+order semantics, transitive witnesses, min-extraction and uniqueness of
+the sorted representative conditional on permutation symmetry. Sorting
+networks for symmetry proofs have [prior work](https://www.cs.cmu.edu/~mheule/publications/sbp.pdf).
+The result here concerns this implementation and experiment on selected
+inputs. It establishes neither priority nor performance on unseen families.

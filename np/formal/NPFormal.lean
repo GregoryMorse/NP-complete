@@ -174,6 +174,7 @@ import NPFormal.SumBit
 import NPFormal.ParityNative
 import NPFormal.ProjectedParity
 import NPFormal.CertifiedRewrite
+import NPFormal.LexSelection
 import NPFormal.BlockMultiplicity
 import NPFormal.ModularWords
 import NPFormal.WordBackends

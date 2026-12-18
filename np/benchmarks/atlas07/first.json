@@ -1,0 +1,71 @@
+[
+  {
+    "family": "fpga-routing",
+    "seed": 0,
+    "comparisons": 10,
+    "status": "TIMEOUT",
+    "seconds": 10.00139806419611
+  },
+  {
+    "family": "pigeon-hole",
+    "seed": 0,
+    "comparisons": 15,
+    "status": "TIMEOUT",
+    "seconds": 10.0031145978719
+  },
+  {
+    "family": "relativized-pigeon-hole",
+    "seed": 0,
+    "comparisons": 49,
+    "status": "UNSAT",
+    "seconds": 1.198121940717101,
+    "check_s": 1.2810350265353918,
+    "sha256": "853bf94d45a8d9324f54eaf01e9a26523cd7e15de8e18bbd001158ff757c6dda"
+  },
+  {
+    "family": "fpga-routing",
+    "seed": 1,
+    "comparisons": 10,
+    "status": "TIMEOUT",
+    "seconds": 10.002017613500357
+  },
+  {
+    "family": "pigeon-hole",
+    "seed": 1,
+    "comparisons": 15,
+    "status": "TIMEOUT",
+    "seconds": 10.003075789660215
+  },
+  {
+    "family": "relativized-pigeon-hole",
+    "seed": 1,
+    "comparisons": 49,
+    "status": "UNSAT",
+    "seconds": 1.2008306607604027,
+    "check_s": 1.2844107989221811,
+    "sha256": "853bf94d45a8d9324f54eaf01e9a26523cd7e15de8e18bbd001158ff757c6dda"
+  },
+  {
+    "family": "fpga-routing",
+    "seed": 2,
+    "comparisons": 10,
+    "status": "TIMEOUT",
+    "seconds": 10.002579862251878
+  },
+  {
+    "family": "pigeon-hole",
+    "seed": 2,
+    "comparisons": 15,
+    "status": "TIMEOUT",
+    "seconds": 10.002878423780203
+  },
+  {
+    "family": "relativized-pigeon-hole",
+    "seed": 2,
+    "comparisons": 49,
+    "status": "UNSAT",
+    "seconds": 1.1970448028296232,
+    "check_s": 1.2990100402384996,
+    "sha256": "853bf94d45a8d9324f54eaf01e9a26523cd7e15de8e18bbd001158ff757c6dda"
+  }
+]

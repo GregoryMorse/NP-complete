@@ -14,7 +14,7 @@ from ..build import sha
 from ..route import attempt
 from .build import BINARY
 
-MODES = ("stock", "factor", "structural", "bva", "sbva", "sym")
+MODES = ("stock", "factor", "structural", "bva", "sbva", "sym", "lex", "chain", "relabel")
 FIELDS = "n m variables clauses moves touched additions ties".split()
 
 
@@ -66,7 +66,7 @@ def solve(src, dest, mode, backend, *, seconds=10, cap_ms=250, seed=0, check_sec
     start = perf_counter()
     cutoff = start+seconds
     stage, info, mapping = "stock", {}, {}
-    if mode in ("bva", "sbva", "sym"):
+    if mode in ("bva", "sbva", "sym", "lex", "chain", "relabel"):
         deadline = min(cutoff, start+cap_ms/1000)
         try:
             subprocess.run([BINARY, mode, fmt, src, root], check=True,

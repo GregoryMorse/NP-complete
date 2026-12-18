@@ -94,6 +94,8 @@ struct Trace {
     }
 };
 
+#include "lex.hpp"
+
 // Check the entire action, including signs and setwise-fixed touched clauses.
 // Hashes only propose permutations. Index lookups compare the full sorted row.
 bool involution(Trace &t, const Index &index, const Row &perm, int a) {
@@ -408,7 +410,8 @@ void join(const fs::path &dir) {
 
 void rewrite(Dimacs &src, const fs::path &dir, const std::string &op, bool lr) {
     if (src.large || src.clauses>2000000 || src.vars>2000000) return;
-    if (op!="sym" && op!="sbva" && op!="bva") throw std::invalid_argument("unknown mode");
+    bool sorted=op=="lex" || op=="chain" || op=="relabel";
+    if (!sorted && op!="sym" && op!="sbva" && op!="bva") throw std::invalid_argument("unknown mode");
     Trace t(src,lr);
     Index index;
     int64_t total=0;
@@ -422,7 +425,8 @@ void rewrite(Dimacs &src, const fs::path &dir, const std::string &op, bool lr) {
             !index.emplace(std::move(c),i).second) return;
     }
     t.proof=output(dir/"prefix");
-    if (op=="sym") symmetry(t,index);
+    if (sorted) lex::rewrite(t,index,op,dir);
+    else if (op=="sym") symmetry(t,index);
     else {
         index.clear();
         Rectangles(t,op=="sbva").run();

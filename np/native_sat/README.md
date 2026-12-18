@@ -5,6 +5,12 @@ It reads ordinary DIMACS, checks candidate solutions against the input,
 and emits text LRAT or DRAT refutations. Python provides the benchmark
 driver, generators, independent model checks and experimental algorithms.
 
+The [0.7 signed block sorter](rewrite/CHAIN.md) is available separately
+with `--mode chain`. Its [checked 50-block refutation](../benchmarks/atlas07/README.md)
+solves a retired relativized pigeonhole input that previously timed out on
+all five engines. The comparison used a five-second rewrite cap. The
+standalone 0.5 frontend and solver defaults are unchanged.
+
 **Atlas 0.5** adds [a standalone structural frontend](frontend.cpp),
 complete width-4 through width-6 parity extraction, model reconstruction
 from disjoint nonlinear coordinates, proofs for XOR-substituted orderings,

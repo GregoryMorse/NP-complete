@@ -1,0 +1,147 @@
+[
+  {
+    "family": "coloring-mycielski-graph",
+    "gbd": "482295be38dc1d63a16f3cf649ef7ef6",
+    "seconds": 0.03186628594994545
+  },
+  {
+    "family": "fpga-routing",
+    "gbd": "1890f49a43a94b97828528b68c32b78e",
+    "seconds": 0.03169914148747921,
+    "n": 220,
+    "m": 1122,
+    "variables": 3904,
+    "clauses": 1402,
+    "moves": 55,
+    "touched": 10560,
+    "additions": 46045,
+    "ties": 0,
+    "k": 11,
+    "r": 10,
+    "support": 110,
+    "prefix_sha256": "56d28e078320664df75468bafd0cf6df0bc05312ec7f023f6b77f488e0838a8e",
+    "prefix_bytes": 2048768,
+    "blocks_sha256": "ba45716b517f912d6dc92d68f106cd506dbd0d88241fc17ae07e51f631b3f603",
+    "cnf_sha256": "422c44f7ee5b2ffdecdb7af713d9b26cb3579207a2137ae342ebc9dd50074244"
+  },
+  {
+    "family": "generic-csp",
+    "gbd": "36ba44cf208034e2c8e84a1971b9bfd4",
+    "seconds": 0.015616467222571373
+  },
+  {
+    "family": "grandtour-puzzle",
+    "gbd": "3f67f6767764855e516e5394be1145e5",
+    "seconds": 0.007448920980095863
+  },
+  {
+    "family": "hgen",
+    "gbd": "2d0c041c0fe72dc32527bfbf34f63e61",
+    "seconds": 0.0034856796264648438
+  },
+  {
+    "family": "hidoku",
+    "gbd": "6147e666b75f603a4c4490d21ab654cd",
+    "seconds": 0.007485480979084969
+  },
+  {
+    "family": "maximum-constraint-partition",
+    "gbd": "53c21f3e78f060883026b5a12ba691d8",
+    "seconds": 0.031671661883592606
+  },
+  {
+    "family": "mutilated-chessboard",
+    "gbd": "45742d067cc851edc1201d8a02586eac",
+    "seconds": 0.0035287123173475266
+  },
+  {
+    "family": "ordering-principle-xor",
+    "gbd": "22c8d6aa86d51e15ef5ab37479eda22b",
+    "seconds": 0.16394978389143944
+  },
+  {
+    "family": "pigeon-hole",
+    "gbd": "6f40bd5ac85e2a53b392d8f0369e7f1f",
+    "seconds": 0.16428104974329472,
+    "n": 240,
+    "m": 3496,
+    "variables": 13004,
+    "clauses": 4141,
+    "moves": 120,
+    "touched": 77640,
+    "additions": 242170,
+    "ties": 0,
+    "k": 16,
+    "r": 15,
+    "support": 240,
+    "prefix_sha256": "2af59dd60cbf4f7186d16fefa103906deb8da94da32b2bac0393bfa0efc1d3c9",
+    "prefix_bytes": 12090216,
+    "blocks_sha256": "6a68799256dc9bfe340a9f500613b00a6b53e5f93bc40d92dc8e63c48ce3e00f",
+    "cnf_sha256": "c08aa76a7b369a5a039c20cb6ceff459c2cc10abd742529fab85a4211fa1ceba"
+  },
+  {
+    "family": "purdom-instances",
+    "gbd": "d07b717548b8c9c1477dd7f4a650bdf7",
+    "seconds": 0.015759389847517014
+  },
+  {
+    "family": "quasigroup-completion",
+    "gbd": "1e0d58c7e52319b3b17e343ec7ca6de5",
+    "seconds": 0.007530767470598221
+  },
+  {
+    "family": "random-csp",
+    "gbd": "72a033a7a86f1b89b1bdd8e28a97ecdf",
+    "seconds": 0.007676791399717331
+  },
+  {
+    "family": "reg-n",
+    "gbd": "82851650dea77d44864b3fd8ae387691",
+    "seconds": 0.21405373513698578
+  },
+  {
+    "family": "relativized-pigeon-hole",
+    "gbd": "cb950b9accfb53eb98f77b0f995ac0ae",
+    "seconds": 1.1663754787296057,
+    "n": 500,
+    "m": 5705,
+    "variables": 90179,
+    "clauses": 7077,
+    "moves": 1225,
+    "touched": 520625,
+    "additions": 1654295,
+    "ties": 0,
+    "k": 50,
+    "r": 10,
+    "support": 500,
+    "prefix_sha256": "7133e06d4dc539b8321b2a9e3b4dfcd953aac1fdcda52a2bf105f25e9739d55f",
+    "prefix_bytes": 112544632,
+    "blocks_sha256": "2a3e01246dec5c2b9edf1651a2588092711359e2e687649a2f7a3627da80d1c4",
+    "cnf_sha256": "57729009174ff78c1d52f1eed72db6b221f6542f1c49d0829e54fa1fdcda45d2"
+  },
+  {
+    "family": "set-covering",
+    "gbd": "663bb5659e42c2c75f74354f48895302",
+    "seconds": 0.015872061252593994
+  },
+  {
+    "family": "subgraph-isomorphism",
+    "gbd": "5c29ccca91235475f762f4b106f804f2",
+    "seconds": 0.06377261318266392
+  },
+  {
+    "family": "subset-cardinality",
+    "gbd": "b628043a07c5576dd6cd21c9d73a69e0",
+    "seconds": 0.007748771458864212
+  },
+  {
+    "family": "tournament",
+    "gbd": "f4ca5fca83e870d2ed56f2b00b074ed4",
+    "seconds": 0.3642366584390402
+  },
+  {
+    "family": "waerden",
+    "gbd": "465795fa2641c616ce76de8501672a19",
+    "seconds": 0.0640005674213171
+  }
+]

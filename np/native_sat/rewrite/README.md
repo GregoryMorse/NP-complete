@@ -1,5 +1,8 @@
 # Certified symmetry and clause factoring
 
+See [certified block sorting](CHAIN.md) for the later `lex`, `chain`
+and `relabel` modes. The one-bit proof and counts below apply to `sym`.
+
 These are opt-in experiments for Atlas 0.6. They leave the default solver and
 the standalone 0.5 frontend unchanged. The [paired measurements](../../benchmarks/atlas06/README.md)
 include a loss on a case solved by stock CaDiCaL.

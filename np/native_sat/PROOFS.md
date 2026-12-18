@@ -9,6 +9,10 @@ The separate [certified rewrite tool](rewrite/README.md) derives an
 equisatisfiable backend input and maps its proof back to original IDs.
 Two [joined LRAT certificates](../benchmarks/atlas06/README.md#signed-involutions-followed-by-hall)
 exercise a signed comparison followed by the Hall proof generator.
+The [signed block sorter](rewrite/CHAIN.md) gives explicit LRAT hints for
+transporting prior comparisons, including a transitive witness for each
+suffix. [Rebuild the three joined proofs](../benchmarks/atlas07/README.md#reproduction)
+from the original DIMACS and the archived suffixes.
 
 ## Delayed activation in 0.3
 
