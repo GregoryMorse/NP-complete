@@ -3770,3 +3770,38 @@ arm verified 14, versus 13 for both Kissat and CaDiCaL. A single
 school-timetabling instance accounts for that gap. The pilot used
 one seed, ten SAT and ten UNSAT cases from familiar families. A later
 explicit parity-core check of a shared miss is separate from all scores.
+
+## RR151. Certified circular packing by guarded Hall contractions
+
+Two previously timed-out [cyclic anti-bandwidth formulas](benchmarks/atlas13/README.md)
+had 12 mutually conflicting compressed rows. In one case 11 columns
+gave an immediate 4,631-addition LRAT proof. In the other, 12 columns
+left a square. Splitting into 35 bins and trying each possible anchor
+gave 35 guarded 11-by-10 Hall proofs. Each anchor shares the bin and
+window exclusions. The exact [size formula](native_sat/PROOFS.md#circular-packing)
+predicted 286,348 additions. Both archived proof digests reproduced
+and passed independent checking. This is an unscored development
+result. Priority and optimality are open.
+
+## RR152. Rank and occurrence certificates for bounded cover division
+
+A forward sequential counter with u ranks and m demands of maximum
+input occurrence d yields a contradiction when m > du. Distinguish
+repeated occurrences by adding a tag to each rank. An input may help
+satisfy multiple demands, but each rank and tag pair serves at most
+one demand. [Implementation](native_sat/threshold.cpp) and
+[Lean invariants](formal/NPFormal/WindowHall.lean) support the restricted
+cut. The ten-demand, three-use, three-selection fixture used 4,721
+additions. The [exact dual check](benchmarks/atlas13/check_cover.py)
+also shows why a single cover LP bound is insufficient for the
+retired 63-choice benchmark. No public solve gain is claimed.
+
+## RR153. Span selection for sparse modular certificates
+
+For the RR148 compiler only the sum of hyperedge spans varies with
+row order. Reversing any order preserves that sum exactly. Comparing
+the original BFS with degree-ordered BFS and DFS from each root
+on sparse components reduced the [121-row tree fixture](tests/test_native_windows.py)
+from 85,131 to 24,651 additions. The 253-row case went from a
+formula-predicted 356,171 to a checked 55,643. This is a synthetic
+measurement of an ordering heuristic. No minimum layout claim is made.

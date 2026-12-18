@@ -64,7 +64,7 @@ Column reduce(Emit &t,int k,const Column &a,const Column &b,Rows &forward) {
 
 } // namespace
 
-void certify(Emit &t,const Rows &x,Row alo,const Rows &exclude) {
+int certify(Emit &t,const Rows &x,Row alo,const Rows &exclude,int assumption) {
     int n=int(x[0].size());
     std::vector<Column> columns;
     for (int j=0;j<n;++j) {
@@ -99,12 +99,14 @@ void certify(Emit &t,const Rows &x,Row alo,const Rows &exclude) {
             if (i) hints.push_back(last.up[i]);
             hints.push_back(neg[i]);
             hints.push_back(alo[k]);
+            if (assumption) goal.push_back(-assumption);
             alo[i]=t.add(goal,hints);
         }
         columns.swap(next);
     }
-    t.add({},{alo[0],alo[1],columns[0].mutex[1]});
-    t.flush();
+    int last=t.add(assumption?Row{-assumption}:Row{},{alo[0],alo[1],columns[0].mutex[1]});
+    if (!assumption) t.flush();
+    return last;
 }
 
 namespace {

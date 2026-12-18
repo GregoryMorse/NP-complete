@@ -14,7 +14,7 @@ struct Emit {
     size_t used=0;
 
     void flush() {
-        if (std::fwrite(data,1,used,f)!=used) throw std::runtime_error("Hall write failed");
+        if (used && std::fwrite(data,1,used,f)!=used) throw std::runtime_error("Hall write failed");
         used=0;
     }
     void number(int n) {
@@ -38,8 +38,21 @@ struct Emit {
     }
 };
 
+struct Disjunction {
+    int bit=0,back=0;
+    Row hits;
+    void define(Emit &t,Row members) {
+        bit=++t.vars;
+        members.insert(members.begin(),-bit);
+        back=t.add(members);
+        for (size_t j=1;j<members.size();++j)
+            hits.push_back(t.add({bit,-members[j]},{-back}));
+    }
+};
 
 // x is a (k+1)-by-k rectangle, exclude[j] lists the column mutex IDs
 // for i=1..k, r=0..i-1, in that order.
-void certify(Emit &,const Rows &,Row,const Rows &);
+// With assumption a, the supplied row clauses include -a. Exclusions
+// and all extension definitions are unconditional. Returns the last ID.
+int certify(Emit &,const Rows &,Row,const Rows &,int assumption=0);
 } // namespace atlas

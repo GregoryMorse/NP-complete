@@ -180,6 +180,7 @@ import NPFormal.OrProjection
 import NPFormal.ChoiceCover
 import NPFormal.HallPrefix
 import NPFormal.ModularSweep
+import NPFormal.WindowHall
 import NPFormal.BlockMultiplicity
 import NPFormal.ModularWords
 import NPFormal.WordBackends

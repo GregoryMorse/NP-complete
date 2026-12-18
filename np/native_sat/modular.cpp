@@ -11,6 +11,65 @@ namespace {
 uint64_t pair_key(int a,int b) { return Domains::key(std::min(a,b),std::max(a,b)); }
 using Pairs=std::unordered_map<uint64_t,int>;
 
+// component already has BFS order. Compare it with degree-ordered BFS
+// and DFS using the actual hyperedge spans (not graph bandwidth).
+// Reversing any order leaves every span unchanged.
+void order_rows(Row &component,const Row &literals,Rows &incident) {
+    int n=int(component.size());
+    int64_t links=0;
+    for (int x:literals) {
+        int64_t size=incident[slot(x)].size();
+        links+=size*(size-1);
+    }
+    if (links>32*n || n<5) return;
+    Rows adj(n);
+    for (int x:literals) {
+        const Row &edge=incident[slot(x)];
+        for (int i:edge) for (int j:edge) if (i!=j) adj[i].push_back(j);
+    }
+    for (Row &a:adj) {
+        std::sort(a.begin(),a.end());
+        a.erase(std::unique(a.begin(),a.end()),a.end());
+    }
+    for (Row &a:adj) std::stable_sort(a.begin(),a.end(),[&](int i,int j){
+        return adj[i].size()<adj[j].size();
+    });
+    Row best(n),pos(n),used(n);
+    std::iota(best.begin(),best.end(),0);
+    auto score=[&](const Row &rank) {
+        int sum=0;
+        for (int x:literals) {
+            int lo=n,hi=0;
+            for (int i:incident[slot(x)]) {
+                lo=std::min(lo,rank[i]);
+                hi=std::max(hi,rank[i]);
+            }
+            sum+=hi-lo;
+        }
+        return sum;
+    };
+    int cost=score(best);
+    for (int root=0;root<n;++root) for (bool dfs:{false,true}) {
+        std::fill(used.begin(),used.end(),0);
+        int next=0;
+        Row queue{root};
+        for (size_t j=0;j<queue.size();) {
+            int i=dfs?queue.back():queue[j++];
+            if (dfs) queue.pop_back();
+            if (used[i]) continue;
+            used[i]=1;
+            pos[i]=next++;
+            if (dfs) queue.insert(queue.end(),adj[i].rbegin(),adj[i].rend());
+            else queue.insert(queue.end(),adj[i].begin(),adj[i].end());
+        }
+        int trial=score(pos);
+        if (trial<cost) { best=pos; cost=trial; }
+    }
+    Row old=component;
+    for (int i=0;i<n;++i) component[best[i]]=old[i];
+    for (int x:literals) for (int &i:incident[slot(x)]) i=best[i];
+}
+
 struct Prefix {
     int bit=0, zero=0;
     Row inputs, back, up, hit;
@@ -212,10 +271,11 @@ bool modular_cover(const Formula &p,Stats &st,FILE *f,bool lrat) {
         if (divisor<=1 || n%divisor==0 || n>256) continue;
         while (q<=16 && (divisor%q || !(n%q))) ++q;
         if (q>16) continue;
+        for (int x:literals) for (int &r:incident[slot(x)]) r=local[r];
+        order_rows(component,literals,incident);
         int64_t work=0;
         for (int x:literals) {
             auto &rows=incident[slot(x)];
-            for (int &r:rows) r=local[r];
             std::sort(rows.begin(),rows.end());
             work+=int64_t(q)*(rows.back()-rows.front()+1);
         }

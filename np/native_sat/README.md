@@ -1,5 +1,11 @@
 # Atlas SAT
 
+[Atlas 1.3 development](../benchmarks/atlas13/README.md) adds guarded
+Hall proofs for circular packing, a sequential counter division rule
+and sparse modular row ordering. The two cyclic anti-bandwidth proofs
+are retired-input results. The [longer comparison](../benchmarks/atlas13/LONG.md)
+has a metadata selection and no scores yet.
+
 [Atlas 1.2](../benchmarks/atlas12/README.md) adds modular counting
 certificates, streaming clique-colouring projection, grouped Hall
 choices and propagation-certified capacity bounds. On a

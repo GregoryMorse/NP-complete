@@ -1,0 +1,84 @@
+{
+  "front": "4c433830d207f1a5125557565ffb1476a6491c0863d5596832d66912f52c8408",
+  "checker": "ee95b802b7fc2dad4c8f83589fc40bab5a522abec073ec70384862571ee8f472",
+  "records": [
+    {
+      "gbd": "c300445f0f756c8f5d6571ebf0bb6edc",
+      "path": "window-hall",
+      "seconds": 0.8859142549335957,
+      "peak_kib": 228788,
+      "status": "UNSAT",
+      "check_s": 3.052321672439575,
+      "check_peak_kib": 170952,
+      "steps": 286348,
+      "bytes": 56747509,
+      "sha256": "41f2c46f2405e1afa7e6d6173d2f67abdc7762eff6fd0dc6dd87ed34a4846735",
+      "clique": 12,
+      "hall": 11,
+      "anchors": 35,
+      "windows": 12,
+      "widths": {
+        "1": 210,
+        "2": 7595340,
+        "3": 347340,
+        "12": 420,
+        "420": 420
+      }
+    },
+    {
+      "gbd": "dbbcaa7797145dfddfa4fe73ce91fdec",
+      "path": "window-hall",
+      "seconds": 0.510390842333436,
+      "peak_kib": 158160,
+      "status": "UNSAT",
+      "check_s": 2.294846722856164,
+      "check_peak_kib": 168720,
+      "steps": 4631,
+      "bytes": 253278,
+      "sha256": "29e305768cf613cb01a0bfa426a01616d167ee8d8bf465a6cc111c61fdb8f5a1",
+      "clique": 12,
+      "hall": 12,
+      "anchors": 0,
+      "windows": 11,
+      "widths": {
+        "1": 210,
+        "2": 7603140,
+        "3": 346920,
+        "11": 420,
+        "420": 420
+      }
+    },
+    {
+      "gbd": "166e1e5a9f63fcf94ddae8533fa2a090",
+      "path": "miss",
+      "seconds": 0.013871436938643456,
+      "peak_kib": 19272,
+      "status": "UNKNOWN",
+      "widths": {
+        "2": 1614,
+        "3": 800,
+        "4": 317
+      }
+    },
+    {
+      "gbd": "37c88155822f1934a190dd6f4614f0ce",
+      "path": "miss",
+      "seconds": 0.005706015974283218,
+      "peak_kib": 3072,
+      "status": "UNKNOWN",
+      "widths": {
+        "1": 292,
+        "2": 375863,
+        "3": 5515300,
+        "4": 183776,
+        "5": 157694,
+        "6": 172323,
+        "7": 113011,
+        "8": 55164,
+        "9": 17971,
+        "10": 3916,
+        "11": 348
+      }
+    }
+  ]
+}

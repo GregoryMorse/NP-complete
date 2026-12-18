@@ -112,9 +112,32 @@ int scan(const Formula &p, Options &opt, Model &m, Stats &st, FILE *proof,
 // Structural-only entry point. UNKNOWN leaves the output stream untouched.
 // A model still needs the ordinary independent check in the caller.
 int frontend(Dimacs &src, Options &opt, Model &m, Stats &st, FILE *proof) {
-    if (src.large || !eligible(src,opt)) return 0;
+    if (src.large) return 0;
+    bool regular=eligible(src,opt);
+    if (!regular && (!opt.tables || !opt.hall || src.vars>1000000 ||
+        src.clauses<=1500000 || src.clauses>10000000)) return 0;
     Arena arena;
-    arena.read(src);
+    if (regular) arena.read(src);
+    else {
+        // Large packing candidates must start with a mix of units and
+        // binary implications. Give unrelated inputs back after a sample.
+        struct Skip {};
+        int units=0, binary=0;
+        try {
+            src.read([&](int x){
+                if (arena.literals.size()>=40000000) throw Skip{};
+                arena.literals.push_back(x);
+                if (x) return;
+                auto w=arena.literals.size()-arena.offsets.back()-1;
+                units+=w==1;
+                binary+=w==2;
+                arena.offsets.push_back(uint32_t(arena.literals.size()));
+                if (arena.offsets.size()==513 && (units<16 || binary<128 ||
+                        units+binary<500)) throw Skip{};
+            });
+        } catch (Skip &) { return 0; }
+        return circle_hall(arena,src.vars,st,proof,opt.lrat)?20:0;
+    }
     if (arena.empty) {
         st.empty = true;
         if (proof) {
@@ -123,6 +146,8 @@ int frontend(Dimacs &src, Options &opt, Model &m, Stats &st, FILE *proof) {
         }
         return 20;
     }
+    if (opt.hall && opt.tables && arena.ternary &&
+        circle_hall(arena,src.vars,st,proof,opt.lrat)) return 20;
     if (opt.graph && opt.tables && tables::grouped_order(src.vars,arena,st,proof,opt.lrat)) return 20;
     Domains domains;
     auto formula = arena.unpack(src.vars);
@@ -136,6 +161,7 @@ int frontend(Dimacs &src, Options &opt, Model &m, Stats &st, FILE *proof) {
     if (opt.hall && formula.rows.size()<=30000 &&
         clique_hall(formula,st,proof,opt.lrat)) return 20;
     if (opt.hall && lifted_hall(formula,st,proof,opt.lrat)) return 20;
+    if (opt.hall && threshold_cover(formula,st,proof,opt.lrat)) return 20;
     if (opt.affine) {
         result=field_scan(formula,m,st,proof,opt.lrat);
         if (result) return result;

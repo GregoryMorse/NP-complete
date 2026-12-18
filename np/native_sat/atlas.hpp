@@ -28,6 +28,7 @@ struct Formula {
 };
 
 struct Stats {
+    int windows = 0, anchors = 0, divisor = 0;
     int modulus = 0, twins = 0, bounds = 0;
     int clique = 0, capacity = 0, lifted = 0;
     int layers = 0, mixed = 0, nodes = 0;
@@ -71,11 +72,14 @@ int field_scan(const Formula &, Model &, Stats &, FILE *, bool);
 bool lifted_hall(const Formula &,Stats &,FILE *,bool);
 bool projected_hall(const Formula &,Stats &,FILE *,bool);
 bool modular_cover(const Formula &,Stats &,FILE *,bool);
+bool threshold_cover(const Formula &,Stats &,FILE *,bool);
 bool clique_hall(const Formula &,Stats &,FILE *,bool);
 bool mixed_model(const Formula &, Model &, Stats &);
 bool or_parity(const Formula &, Stats &, FILE *, bool);
 int table_scan(const Formula &, const Options &, Model &, Stats &, FILE *, const BeginProof &);
 class Dimacs;
+struct Arena;
+bool circle_hall(const Arena &,int,Stats &,FILE *,bool);
 int frontend(Dimacs &, Options &, Model &, Stats &, FILE *);
 int search(Dimacs &, Options &, Model &, Stats &, FILE *, const char *);
 } // namespace atlas

@@ -797,3 +797,98 @@ totalizer. Search tries capacities 1 through 3, at most 25 demands,
 and one member of each resource per demand. It can miss valid systems
 with ambiguous rows or shared auxiliary variables. It does not implement
 arbitrary weighted cutting planes or general division.
+
+## Atlas 1.3 guarded windows and division
+
+### Conditional Hall
+
+The [dense compiler](dense_hall.cpp) accepts a common assumption a.
+Every initial row is guarded by ¬a. All exclusions and auxiliary
+definitions are unconditional. Every contracted row retains ¬a, so
+negating that row supplies a for exactly the old RUP hints. The final
+clause is ¬a. The number of additions is unchanged from RR145. The
+ordinary unguarded call still ends with the empty clause.
+
+### Circular packing
+
+[window.cpp](window.cpp) scans the flat arena. It looks for n wide
+clauses of width n and n disjoint compressed rows of width k. The
+wide clauses only propose an order. Pairwise exclusions between the
+aligned compressed alternatives give a row graph. A clique on k+1
+rows is a direct Hall witness. When there are just k rows in the
+candidate clique, expand each compressed alternative along a tree of
+implications u → (v ∨ w). The proof uses those implications in reverse
+tree order to establish coverage, without assuming the reverse gate.
+
+For maximum expanded group size D, take g = gcd(n,D), b = n/g, h = D/g.
+Each row has b consecutive bins of g leaves. Require (k−1)h < b < kh.
+A bin is a fresh disjunction. For every pair of rows, every bin and
+every relative offset from 1−h through h−1, check a binary implication
+path from each leaf to the negation of each opposite leaf. Save the
+union of the relevant paths in propagation order. These give one
+exclusion per leaf against the opposite bin and one exclusion between
+the bins. All planning must finish before the first proof addition.
+
+Each h consecutive bins form a window. Precompute the windows for
+every start and each non-anchor row. Exclusions between corresponding
+windows follow by resolving the bin exclusions against the two OR
+definitions. Under a chosen anchor bin s, the available offsets are
+h through b−h. Windows starting at s + rh for r = 1 through k−2 cover
+these offsets. Use the already excluded offsets and the forward OR
+implications to prove each guarded row. The k−1 remaining rows cannot
+fit k−2 windows. Derive ¬anchor for each s, then use the anchor
+disjunction.
+
+For H(t) = (11t³−6t²−2t)/3, the exact addition count is
+
+| Part | Additions |
+|---|---:|
+| Bin definitions and row coverage | kb(g+1)+k |
+| Bin exclusions | C(k,2)b(2h−1)(g+1) |
+| Window definitions | (k−1)b(h+1) |
+| Window exclusions | C(k−1,2)b(h+1) |
+| Guarded rows, Hall contractions and final conflict | b(k−1+H(k−2))+1 |
+
+Fresh variables total kb + (k−1)b + b·2((k−2)³−(k−2))/3. Path lengths
+affect proof bytes. The detector has order, search and memory limits.
+Examples include n ≤ 640, 4 ≤ k ≤ 20, h ≤ 10 and b ≤ 120 for the
+anchored route. On large files the first 512 clauses must include at
+least 16 units, 128 binaries and 500 units or binaries in total.
+Inputs above 150 MB or ten million clauses skip this route. Ordinary
+small inputs still use the standard frontend deadline.
+
+### Repeated choices and division
+
+[threshold.cpp](threshold.cpp) considers m equal-width demands, with
+each signed input in at most d of them. A selection of x inputs covers
+at most dx demands. Thus x ≥ ⌈m/d⌉. For a common positive coefficient
+d, the integer lower bound is (m+d−1) div d. Rounding down m/d loses
+information whenever m has a remainder.
+
+The recognizer seeks a sequential counter for u = (m−1) div d. The
+only requirements are certified propagation of thresholds through
+each input, increment on selection and exclusion of overflow. A true
+input takes rank j when previous threshold j−1 holds and threshold j
+does not. Threshold zero is true. High thresholds beyond the prefix
+length are treated as false. Negating all available ranks forces the
+previous flags in sequence and leads to overflow or the last rank.
+Taking rank j forces threshold j at every later input. Two distinct
+inputs therefore cannot occupy that rank. This argument permits
+spurious high flags in a one-way encoding.
+
+Give each demand containing a particular input a distinct occurrence
+index in 0 through d−1. For the first du+1 demands form a rectangle
+with du columns indexed by rank and occurrence. Cells are disjunctions
+of rank witnesses and may be empty. A repeated input never contributes
+to the same column twice. Other pairs are excluded by rank propagation.
+Apply the ordinary dense Hall proof. The detector tries widths 4–16,
+5–64 demands, at most 100 inputs, 2 ≤ u ≤ 24 and du ≤ 48, with further
+size and incidence limits. The actual clauses supplying each threshold
+transition are mandatory. This is a restricted cover cut.
+
+[WindowHall.lean](../formal/NPFormal/WindowHall.lean) checks the
+offset argument, the guarded rectangle, the two example counts,
+ceiling division, the gap and rank lemmas and the slot injection.
+It does not verify C++ extraction, arbitrary LRAT files or optimality.
+The [recorded replays](../benchmarks/atlas13/README.md) and small
+LRAT and DRAT tests cover executable certificates.

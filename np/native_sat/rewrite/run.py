@@ -101,6 +101,11 @@ def screen(src):
             sample = lines[i+1:i+513]
             binary = len(sample)>=128 and sum(len(r.split())==3 for r in sample)*10>=9*len(sample)
             small = small and (m<=120_000 or (n<=12_000 and m<=300_000 and binary))
+            if n<=1_000_000 and 1_500_000<m<=10_000_000 and len(sample)==512:
+                units=sum(len(row.split())==2 for row in sample)
+                pairs=sum(len(row.split())==3 for row in sample)
+                if units>=16 and pairs>=128 and units+pairs>=500:
+                    return 2.0, False
             if (n and m >= 64*n and len(sample) >= 128 and
                     sum(len(r.split()) == 3 for r in sample)*10 >= 9*len(sample)):
                 return 4.0, small
