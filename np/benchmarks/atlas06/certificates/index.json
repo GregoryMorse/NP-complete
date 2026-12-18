@@ -1,0 +1,40 @@
+[
+  {
+    "family": "fpga-routing",
+    "gbd": "1890f49a43a94b97828528b68c32b78e",
+    "n": 220,
+    "m": 1122,
+    "variables": 241,
+    "clauses": 1123,
+    "moves": 1,
+    "touched": 192,
+    "additions": 469,
+    "ties": 0,
+    "support": 20,
+    "total_additions": 2561,
+    "trace_bytes": 159439,
+    "trace_sha256": "e48cf5d90fcf8dbf08eb5cb3db0820ef3c8a6e7d7fb41d3adfb7abb5e668de7c",
+    "archive": "fpga-routing.lrat.xz",
+    "digest": "80ac53d48d2ac3d50749577f1b93ef8125a36e0397fd359dd694fb8c1c0b19f5",
+    "backend": "hall"
+  },
+  {
+    "family": "pigeon-hole",
+    "gbd": "6f40bd5ac85e2a53b392d8f0369e7f1f",
+    "n": 240,
+    "m": 3496,
+    "variables": 271,
+    "clauses": 3497,
+    "moves": 1,
+    "touched": 647,
+    "additions": 1419,
+    "ties": 0,
+    "support": 30,
+    "total_additions": 8919,
+    "trace_bytes": 729435,
+    "trace_sha256": "21692712b902f36a56fed94038420acfb5262ea3f2eb2253fb5c24d65c21aab4",
+    "archive": "pigeon-hole.lrat.xz",
+    "digest": "c613ffae9c02542311e74f9a4316ea15bfc6fd8cbddff582e06bd0e22f17dd7d",
+    "backend": "hall"
+  }
+]

@@ -1,0 +1,123 @@
+# Certified symmetry and clause factoring
+
+These are opt-in experiments for Atlas 0.6. They leave the default solver and
+the standalone 0.5 frontend unchanged. The [paired measurements](../../benchmarks/atlas06/README.md)
+include a loss on a case solved by stock CaDiCaL.
+
+Build the [pinned tools](../README.md) first. From the repository root run
+
+```sh
+python -m np.native_sat.build --dependencies-only
+python -m np.benchmarks.blind25.build
+python -m np.native_sat.rewrite.build
+python -m np.native_sat.rewrite.run input.cnf --mode sym --backend cadical --proof answer.lrat
+python -m np.native_sat.rewrite.run input.cnf --mode sbva --backend kissat --proof answer.drat
+python -m unittest np.tests.test_native_rewrite
+```
+
+The driver accepts `--mode stock`, `factor` (enable built-in factoring),
+`structural` (Kissat's built-in structural tie-break), `bva`, `sbva` and
+`sym`. The latter three run a separate C++17 process. A skipped rewrite
+or a miss on `--cap-ms` (default 250) passes the original input to the
+backend. The overall `--seconds` limit includes startup, rewriting, backend
+search and model or proof assembly. Independent checking follows. A checker
+timeout is UNKNOWN. A rejected proof or model raises an error. Only verified
+answers can produce exit 10 or 20.
+
+## One signed involution
+
+[Heule, Hunt and Wetzler](https://www.cs.cmu.edu/~mheule/publications/sbp.pdf)
+gave an earlier treatment of symmetry breaking in DRAT. Here the compiler
+derives one comparison in fresh coordinates. It assumes no general PR rule
+and makes no claim that an arbitrary lex-leader is RUP or RAT.
+
+Try swapping two disjoint rows whose choices are paired by a perfect
+matching of binary exclusions. For a matched pair of signed literals the
+relative sign determines how their underlying variables map. Other
+candidates come from individual variable transpositions and two copies of
+signed incidence refinement rooted at the candidate variables. Refinement
+is a heuristic. Accept only if the action commutes with negation, squares
+to the identity, and the sorted image of every touched clause is an input
+clause. No single-variable sign flips. At most one comparison per invocation.
+
+Let σ move s underlying variables and touch t clauses, counting clauses
+fixed as sets. Let h count moved literal occurrences in these clauses.
+Choose a positive moved variable a and b = σ(a), possibly negative.
+Introduce q and one y per moved variable x. Write σ(x) for the corresponding
+signed **input** literal. The RAT pivot is always the first literal below.
+
+```text
+q ↔ a ∧ ¬b             (-q a)       (-q -b)        (q -a b)
+y ↔ if q then σ(x)    (-y q x)     (-y -q σ(x))
+         else x        ( y q -x)    ( y -q -σ(x))
+```
+
+For each block the first two clauses are vacuous RAT. Each remaining clause
+lists the two negative IDs of that block's first clauses. The resolvents
+are tautologies. For each touched input clause C let D replace moved
+variables by y with signs preserved. Derive D ∨ q by RUP using the normal
+gate implications and C. Derive D by RUP using the split just derived,
+the swapped implications and σ(C). With D = ¬y(a) ∨ y(b) perform the same
+two steps using the selector definition, extending y to signed literals.
+Under a violation, q false contradicts q ∨ ¬a ∨ b. With q true the swapped
+value of a forces b, contradicting ¬q ∨ ¬b.
+
+Delete the t original touched clauses, all definitions and all split clauses.
+The backend receives m+1 clauses with header bound n+s+1. The proof uses
+exactly **s+1 fresh variables, 4s+2t+5 additions, 4s+2t+4 deleted IDs and
+4s+2h+3t+8 hint entries** (excluding deletion IDs and terminators).
+This is an accounting identity for this compiler. It gives no minimum.
+
+On SAT, read the moved variables from y and the others directly. Conversely
+every input model can be mapped to an ordered model by applying σ iff q.
+The [Lean module](../../formal/NPFormal/CertifiedRewrite.lean) proves this
+under a symmetry hypothesis, including gate semantics. For signed actions
+use the signed literal set as the coordinate type. The finite permutation
+check, sign conventions, parser and hint generation are tested separately.
+
+## Clause rectangles
+
+For every original clause of width 2–8, index each possible residual
+disjunction after removing one literal. Greedily grow a rectangle of r
+literals Lᵢ and c common tails Rⱼ. Only commit when rc > r+c. Each original
+clause can be used once. Derived clauses do not seed later rectangles.
+
+1. Add (z ∨ Rⱼ) for each tail by vacuous RAT on fresh z.
+2. Add (¬z ∨ Lᵢ). For every opposing clause the RAT hint pair is its
+   negative ID and the positive ID of (Lᵢ ∨ Rⱼ). The latter is the resolvent.
+3. Delete the rc original clauses. Each rectangle uses one fresh variable,
+   r+c additions, 2rc hints and saves rc−r−c clauses.
+
+The `sbva` mode uses the [three-hop heuristic of Haberlandt, Green and
+Heule](https://doi.org/10.4230/LIPIcs.SAT.2023.10) when candidates tie
+on the number of retained tails. A loop-free edge weight counts shared
+input clauses regardless of sign. Three sparse multiplications compute
+the score on the original graph. The `bva` control uses the same search
+and literal order without these scores. The bounded single pass differs
+from a full iterative SBVA implementation.
+
+Given a satisfying assignment, z can be true exactly when every Lᵢ is true
+and false exactly when every Rⱼ is true. Both extensions are possible.
+Lean proves existence and the condition for two extensions. Neither
+rewrite is suitable as a general constant-divisor counting reduction.
+In particular, symmetry can eliminate models and leave unused header
+variables free.
+
+## Proof handoff and limits
+
+Deletion makes the backend's input exactly the live clause set. Extra
+premises can invalidate RAT steps. The rewritten DIMACS uses increasing
+live IDs. The joiner maps backend input IDs through that list and offsets
+derived IDs by the last prefix ID minus the new input count. It translates
+positive hints, negative RAT hints and deletions, preserving signs and order.
+Literal fields keep their DIMACS numbers. DRAT concatenates directly.
+Every final proof is checked against the **original** CNF. Small-case tests
+also replay every prefix step, including steps unused by the backend.
+
+Skip over 150 MB, two million declared variables or clauses, 1.2 million
+literal occurrences, empty or tautological clauses, repeated literals or
+duplicate clauses. Symmetry rejects moved units, support over 4,096 and
+more than 50,000 touched clauses. Rectangle growth uses at most 256 tails
+per seed, 64 literals, 512 candidates per tail, 4,096 committed rectangles
+and bounded work for scoring and intersections. These limits constrain
+the heuristic search. They do not establish completeness of recognition.

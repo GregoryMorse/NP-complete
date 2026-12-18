@@ -23,9 +23,9 @@ FLAGS = {"front": ["--lrat"], "cadical": ["-q", "--no-binary", "--modelalllits",
          "kissat": ["--no-binary"]}
 
 
-def attempt(engine, src, dest, deadline, seed):
+def attempt(engine, src, dest, deadline, seed, *, options=()):
     """Each attempt has private streams. Kill and reap on a wall timeout."""
-    argv = [BINARIES[engine], *FLAGS[engine], f"--seed={seed}", src, dest/"proof"]
+    argv = [BINARIES[engine], *FLAGS[engine], *options, f"--seed={seed}", src, dest/"proof"]
     code = None
     with (dest/"answer").open("xb") as out, (dest/"error").open("xb") as err:
         # Timed wait() can poll at 50 ms intervals. A blocking wait plus

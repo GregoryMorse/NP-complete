@@ -5,6 +5,11 @@ is a search for a sufficient set of premises. A missed pattern leaves ordinary
 CDCL available. On a structural hit the solver can emit text DRAT or text LRAT.
 See [how to run and check a proof](README.md) and the [LRAT specification](https://www.cs.cmu.edu/~mheule/publications/lrat.pdf).
 
+The separate [certified rewrite tool](rewrite/README.md) derives an
+equisatisfiable backend input and maps its proof back to original IDs.
+Two [joined LRAT certificates](../benchmarks/atlas06/README.md#signed-involutions-followed-by-hall)
+exercise a signed comparison followed by the Hall proof generator.
+
 ## Delayed activation in 0.3
 
 The CDCL prefix and the independent structural proofs each start with

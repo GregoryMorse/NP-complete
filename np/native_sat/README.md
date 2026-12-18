@@ -13,6 +13,12 @@ study](../benchmarks/atlas05/README.md) includes all six checked
 certificates, an exact count and a control for interrupting CDCL.
 All inputs in this study were already known.
 
+The [0.6 rewrite experiments](rewrite/README.md) add opt-in signed
+symmetry comparisons and bounded clause factoring with LRAT and DRAT
+handoff. The [20-family comparison](../benchmarks/atlas06/README.md)
+found no net solve gain. The 0.5 defaults and the next blind panel
+remain unchanged.
+
 ### Standalone structural frontend
 
 The standalone binary builds without a CDCL dependency. It checks a

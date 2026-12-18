@@ -3506,3 +3506,26 @@ We make no priority, optimality or competition ranking claim. The
 also explain why two earlier CDCL wins should be separated from structural
 inference. The pause-only variant reproduced the conflict and decision
 counts of the delayed-scan solver on all five swings.
+
+## RR137. Signed row swaps composed with Hall refutations
+
+On two retired Main 2025 inputs, a perfect matching of binary exclusions
+between two rows proposes an involution even when individual choices
+use opposite signs. The compiler checks every affected clause before
+deriving one ordering comparison in fresh coordinates. For support s
+and t affected clauses the [specific construction](native_sat/rewrite/README.md)
+uses s+1 fresh variables and 4s+2t+5 LRAT additions. These are exact
+implementation counts. Minimality is open.
+
+The [joined certificates](benchmarks/atlas06/certificates/index.json)
+for FPGA routing and pigeonhole use 469 and 1,419 prefix additions
+respectively, followed by Hall refutations. Both replay against the
+original CNFs. [Lean](formal/NPFormal/CertifiedRewrite.lean) checks
+the semantic implication assuming symmetry, the gate definitions and
+the separate BVA projection and double-extension condition.
+
+The result is a reproducible integration experiment. Symmetry breaking
+in DRAT and structural BVA have [prior work](native_sat/rewrite/README.md).
+These cases already had direct proofs. Neither external rewrite increased
+the verified solve count in the [paired comparison](benchmarks/atlas06/README.md).
+There is no claim of algorithmic priority or a solver speedup.
