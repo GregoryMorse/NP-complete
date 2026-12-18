@@ -1,5 +1,6 @@
 // Standalone equisatisfiable rewriting. Only the checked wrapper publishes answers.
 #include "../input.hpp"
+#include <array>
 #include <fstream>
 #include <map>
 #include <numeric>

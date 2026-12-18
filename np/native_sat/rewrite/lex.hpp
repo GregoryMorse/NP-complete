@@ -190,6 +190,21 @@ struct Search {
             perm[std::abs(x)]=x>0 ? y : -y;
             perm[std::abs(y)]=y>0 ? x : -x;
         }
+        auto clear=[&] {
+            for (const Row *r:{&a,&b}) for (int x:*r) perm[std::abs(x)]=0;
+        };
+        // Reject failed images before materialising high-degree supports.
+        // A pass here never authorises an exchange without the full test.
+        for (int x:a) {
+            const Row &ids=incident[std::abs(x)];
+            if (ids.size()<32) continue;
+            for (int id:{ids.front(),ids[ids.size()/2],ids.back()}) {
+                Row c=t.db[id];
+                for (int &l:c) if (int v=perm[std::abs(l)]) l=l>0 ? v : -v;
+                std::sort(c.begin(),c.end());
+                if (!index.count(c)) { clear(); return false; }
+            }
+        }
         for (const Row *r:{&a,&b}) for (int x:*r) {
             const Row &ids=incident[std::abs(x)];
             act.ids.insert(act.ids.end(),ids.begin(),ids.end());
@@ -206,7 +221,7 @@ struct Search {
             if (found==index.end()) break;
             act.images.push_back(found->second);
         }
-        for (const Row *r:{&a,&b}) for (int x:*r) perm[std::abs(x)]=0;
+        clear();
         return act.ids.size()==act.images.size();
     }
 

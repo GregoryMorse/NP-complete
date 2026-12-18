@@ -89,27 +89,30 @@ def adaptive(src, root, cutoff, screen_ms, emit_ms, passes, width):
     return "applied", dict(info, discovery_s=seen-start)
 
 
-def front_limit(src):
-    """Allow longer support search only on dense, predominantly binary inputs."""
+def screen(src):
+    """Return frontend seconds and eligibility for the automatic block scan."""
     with src.open("rb") as f:
         lines = f.read(65536).splitlines()
+    small = src.stat().st_size <= 8_000_000
     for i, line in enumerate(lines):
         words = line.split()
         if words[:2] == [b"p", b"cnf"] and len(words) == 4:
             n, m = map(int, words[2:])
+            small = small and m <= 120_000
             sample = lines[i+1:i+513]
             if (n and m >= 64*n and len(sample) >= 128 and
                     sum(len(r.split()) == 3 for r in sample)*10 >= 9*len(sample)):
-                return 4.0
+                return 4.0, small
             break
-    return 0.15
+    return 0.15, small
 
 
 def solve(src, dest, mode, backend, *, seconds=10, cap_ms=250, seed=0, check_seconds=120,
           screen_ms=90, emit_ms=1500, passes=0, width=0):
     """A cap miss discards the entire prefix and uses the original file."""
     src, dest = Path(src).resolve(strict=True), Path(dest)
-    if (mode not in MODES or backend not in ("cadical", "kissat") or
+    if (mode not in MODES or backend not in ("cadical", "kissat", "ae") or
+            (backend=="ae" and mode not in ("stock","auto","adaptive")) or
             (mode == "structural" and backend != "kissat") or not src.is_file() or
             not all(math.isfinite(x) and x > 0 for x in (seconds, cap_ms, check_seconds, screen_ms, emit_ms)) or
             not 0 <= passes <= 256 or not 0 <= width <= 4096 or
@@ -124,17 +127,21 @@ def solve(src, dest, mode, backend, *, seconds=10, cap_ms=250, seed=0, check_sec
     cutoff = start+seconds
     stage, info, mapping, extra = "stock", {}, {}, {}
     status = None
+    eligible = True
     if mode == "auto":
         front = dest/"front"
         front.mkdir()
-        front_status, end, stats = attempt("front", src, front, min(cutoff,start+front_limit(src)), seed)
+        allowance, eligible = screen(src)
+        front_status, end, stats = attempt("front", src, front, min(cutoff,start+allowance), seed)
         extra.update(front_s=end-start, front_status=front_status, path=stats.get("path"))
         if front_status in ("SAT", "UNSAT"):
             job, status, stage, backend = front, front_status, "front", "front"
         else:
             shutil.rmtree(front)
     before = perf_counter()
-    if not status and mode in ADAPTIVE:
+    if not status and not eligible:
+        stage = "size"
+    elif not status and mode in ADAPTIVE:
         stage, decision = adaptive(src, root, cutoff, screen_ms, emit_ms, passes, width)
         extra.update(decision)
     elif mode in ("bva", "sbva", "sym", "lex", "chain", "relabel"):
@@ -155,7 +162,7 @@ def solve(src, dest, mode, backend, *, seconds=10, cap_ms=250, seed=0, check_sec
         info, mapping = metadata(root)
         if mode in CHAINS:
             backend = "cadical"
-    fmt = "drat" if backend == "kissat" else "lrat"
+    fmt = "drat" if backend in ("kissat","ae") else "lrat"
     row = dict(mode=mode, backend=backend, requested=requested, stage=stage,
                rewrite_s=perf_counter()-before, **info, **extra)
     if status is None:
@@ -213,7 +220,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("src", type=Path)
     parser.add_argument("--mode", default="auto", choices=MODES)
-    parser.add_argument("--backend", choices=("cadical", "kissat"), default="cadical")
+    parser.add_argument("--backend", choices=("cadical", "kissat", "ae"), default="cadical")
     parser.add_argument("--seconds", type=float, default=60)
     parser.add_argument("--cap-ms", type=int, default=250)
     parser.add_argument("--screen-ms", type=int, default=90)

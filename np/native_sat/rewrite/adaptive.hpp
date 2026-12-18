@@ -70,26 +70,61 @@ struct Slice {
     }
 
     Rows discover() {
-        Row seeds;
+        // A fixed value can distinguish part of a choice clause without
+        // destroying the symmetry on the remaining values. Keep each
+        // same-colour subset, and build ownership only at its active width.
+        struct Seed { int id, degree; Row values; };
+        std::vector<Seed> seeds;
+        std::array<Row,65> bucket;
         for (int id=1;id<=s.t.m;++id) {
             const auto &r=s.t.db[id];
             if (r.size()<3 || r.size()>64) continue;
-            U h=s.colour[slot(r.front())];
-            if (!std::all_of(r.begin(),r.end(),[&](int l){return s.colour[slot(l)]==h;})) continue;
-            seeds.push_back(id);
-            for (int l:r) {
-                int &v=owner[std::abs(l)];
-                v=v ? -1 : id;
+            Row sorted=r;
+            auto colour=[&](int l){return s.colour[slot(l)];};
+            std::stable_sort(sorted.begin(),sorted.end(),[&](int a,int b){
+                return colour(a)<colour(b);
+            });
+            for (size_t i=0,j;i<sorted.size();i=j) {
+                j=i+1;
+                while (j<sorted.size() && colour(sorted[i])==colour(sorted[j])) ++j;
+                if (j-i<3) continue;
+                bucket[j-i].push_back(int(seeds.size()));
+                int degree=int(s.incident[std::abs(sorted[i])].size());
+                seeds.push_back({id,degree,Row(sorted.begin()+i,sorted.begin()+j)});
             }
         }
-        auto degree=[&](int i){return s.incident[std::abs(s.t.db[i].front())].size();};
-        std::stable_sort(seeds.begin(),seeds.end(),[&](int i,int j){return degree(i)>degree(j);});
+        // Try high-degree cells first. A variable can have many owners.
+        // Prefer a narrow clause, then larger degree and earlier input ID.
+        // These are alignment hints. No owner can waive exact validation.
+        Row order(seeds.size());
+        std::iota(order.begin(),order.end(),0);
+        std::stable_sort(order.begin(),order.end(),[&](int a,int b){
+            return seeds[a].degree>seeds[b].degree;
+        });
+        int active=-1;
+        Row marked;
+        auto fill=[&](int width) {
+            if (active==width) return;
+            for (int i:marked) owner[i]=0;
+            marked.clear();
+            active=width;
+            auto priority=[&](int i) {
+                const Seed &c=seeds[i];
+                return std::make_tuple(s.t.db[c.id].size(),-c.degree,c.id);
+            };
+            for (int i:bucket[width]) for (int l:seeds[i].values) {
+                int v=std::abs(l);
+                if (!owner[v]) marked.push_back(v);
+                if (!owner[v] || priority(i)<priority(owner[v]-1)) owner[v]=i+1;
+            }
+        };
         Rows best;
         int tried=0;
-        for (int id:seeds) {
+        for (int i:order) {
             if (fuel<=0 || s.fuel<=0 || tried++>=32) break;
             Rows group;
-            const auto &seed=s.t.db[id];
+            const auto &seed=seeds[i].values;
+            fill(int(seed.size()));
             for (size_t j=1;j<seed.size() && fuel>0;++j) {
                 Row a,b;
                 if (!propagate(seed[0],seed[j],a,b)) continue;

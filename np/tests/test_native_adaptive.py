@@ -132,15 +132,17 @@ class Adaptive(unittest.TestCase):
         self.assertEqual((row["stage"],row["backend"],row["status"]),("cap","kissat","SAT"))
         self.src.write_bytes(encode(20,pigeon(4)))
         # Separate the routing assertion from process cold-start variance.
-        with patch.object(run,"front_limit",return_value=2.0):
+        with patch.object(run,"screen",return_value=(2.0,True)):
             row = run.solve(self.src,self.target(),"auto","kissat")
         self.assertEqual((row["stage"],row["status"],row["certificate"]),("front","UNSAT","LRAT"))
 
     def test_screen_and_overrides(self):
         self.src.write_bytes(b"p cnf 2 128\n"+b"1 2 0\n"*128)
-        self.assertEqual(run.front_limit(self.src),4.0)
+        self.assertEqual(run.screen(self.src),(4.0,True))
         self.src.write_bytes(b"p cnf 3 128\n"+b"1 2 0\n"*128)
-        self.assertEqual(run.front_limit(self.src),0.15)
+        self.assertEqual(run.screen(self.src),(0.15,True))
+        self.src.write_bytes(b"p cnf 200000 120001\n")
+        self.assertEqual(run.screen(self.src),(0.15,False))
         for opts in (dict(width=-1),dict(passes=257),dict(screen_ms=0),dict(emit_ms=float("nan"))):
             with self.assertRaises(ValueError):
                 run.solve(self.src,self.target(),"auto","cadical",**opts)
