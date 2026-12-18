@@ -1,0 +1,109 @@
+{
+  "revision": "31d436e",
+  "binaries": {
+    "front": "a2d5b41d1ed415cbec53fbd4919ad982af1973d3e08f0b05ab675ac19274e4f7",
+    "rewrite": "60980910b506f511e8d7e2324ffc0bfe6c764c40f7c9a570c85c34ba18c44b6b",
+    "cadical": "4a0e59c6fed208ae47067cd7b8d954cf64372bced8f46b09e8666a1c586ee9f7",
+    "checker": "91666db1453a46cd1d974a42651fbdf0f5456ba152889d7e2e8f61686f914edf"
+  },
+  "shard": 0,
+  "records": [
+    {
+      "gbd": "8e1cdc28bad48753110be5bd578cb934",
+      "family": "linear-equations",
+      "result": {
+        "mode": "auto",
+        "backend": "front",
+        "requested": "cadical",
+        "stage": "front",
+        "rewrite_s": 1.1399388313293457e-06,
+        "front_s": 0.01945212110877037,
+        "front_status": "SAT",
+        "path": "field3",
+        "certificate": "model",
+        "check_s": 0.018697716295719147,
+        "sha256": "afe10888d4bc31d8cfbe5bfc9124780eebcc703ede6ed8c00888a38afa42a95c",
+        "status": "SAT",
+        "seconds": 0.0195932537317276
+      }
+    },
+    {
+      "gbd": "3c4ac805726d78a869ff8116ee3533db",
+      "family": "fpga-routing",
+      "result": {
+        "mode": "auto",
+        "backend": "front",
+        "requested": "cadical",
+        "stage": "front",
+        "rewrite_s": 1.0989606380462646e-06,
+        "front_s": 0.005114620551466942,
+        "front_status": "UNSAT",
+        "path": "hall",
+        "certificate": "LRAT",
+        "proof_bytes": 202587,
+        "check_s": 0.007927780970931053,
+        "sha256": "be7cb71ba23d01d05d8b5816ddf1bcf35754b6378f0fe8fbb56d9cb1ad1832ee",
+        "status": "UNSAT",
+        "seconds": 0.005265392363071442
+      }
+    },
+    {
+      "gbd": "43d40ced32b5be08814ef24f97379654",
+      "family": "sudoku-php",
+      "result": {
+        "mode": "auto",
+        "backend": "front",
+        "requested": "cadical",
+        "stage": "front",
+        "rewrite_s": 1.2796372175216675e-06,
+        "front_s": 0.007585456594824791,
+        "front_status": "UNSAT",
+        "path": "hall",
+        "certificate": "LRAT",
+        "proof_bytes": 509568,
+        "check_s": 0.012428611516952515,
+        "sha256": "3ca98271560fa14dece27011f964fc6d1bfa27fc06eaf310f23f939d068cf094",
+        "status": "UNSAT",
+        "seconds": 0.007761949673295021
+      }
+    },
+    {
+      "gbd": "2d89fda1bd6a761ca5e2f4bb89202681",
+      "family": "linear-equations",
+      "result": {
+        "mode": "auto",
+        "backend": "front",
+        "requested": "cadical",
+        "stage": "front",
+        "rewrite_s": 1.4398247003555298e-06,
+        "front_s": 0.019075732678174973,
+        "front_status": "SAT",
+        "path": "field3",
+        "certificate": "model",
+        "check_s": 0.018485035747289658,
+        "sha256": "3fca01528732a0e998b4658d62e944e7c15ecb8042ad1ea043d32f0e7ec17dfb",
+        "status": "SAT",
+        "seconds": 0.019229445606470108
+      }
+    },
+    {
+      "gbd": "65ee6b49612eccb7d213e4d950f23677",
+      "family": "lights-out",
+      "result": {
+        "mode": "auto",
+        "backend": "front",
+        "requested": "cadical",
+        "stage": "front",
+        "rewrite_s": 5.997717380523682e-07,
+        "front_s": 0.006248136982321739,
+        "front_status": "SAT",
+        "path": "factored",
+        "certificate": "model",
+        "check_s": 0.0072601307183504105,
+        "sha256": "d3298f4f34b54a50af1b6d41e9e5a7fdc7290a6d72f40599940c29111c6da352",
+        "status": "SAT",
+        "seconds": 0.0063284095376729965
+      }
+    }
+  ]
+}

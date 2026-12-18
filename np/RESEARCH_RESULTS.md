@@ -3662,3 +3662,20 @@ signed permutations, consistent and inconsistent cycles at p in
 assuming a modular translation. The UNSAT emitter can grow exponentially
 in induced width. This records a working recognition and certification
 combination without a claim of first discovery.
+
+## RR144. Six-way held-out evaluation and previous-release control
+
+The [frozen 480-trial comparison](benchmarks/atlas10/RESULTS.md)
+covers 80 new Main 2026 inputs across 63 labels. With the same AE
+fallback, Atlas verified 27 versus 20, with seven wins and no losses.
+Five wins were structural. The other two used unmodified AE near
+the cutoff. With plain CaDiCaL Atlas verified 24 versus 17, with
+six structural wins and one fallback win. Factoring on untouched
+CaDiCaL inputs dropped the combined result to 21.
+
+All six structural successes replayed on 0.9 in a [separate positive
+control](benchmarks/atlas10/README.md#what-can-be-attributed-to-10).
+The three LRAT proofs matched byte for byte. The run supports the
+existing cross-domain mechanisms on new instances. It does not show
+a new held-out solve from RR142, IR or mixed search, nor estimate
+the 0.9 score on the other 74 instances.

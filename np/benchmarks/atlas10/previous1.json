@@ -1,0 +1,49 @@
+{
+  "revision": "31d436e",
+  "binaries": {
+    "front": "a2d5b41d1ed415cbec53fbd4919ad982af1973d3e08f0b05ab675ac19274e4f7",
+    "rewrite": "60980910b506f511e8d7e2324ffc0bfe6c764c40f7c9a570c85c34ba18c44b6b",
+    "cadical": "4a0e59c6fed208ae47067cd7b8d954cf64372bced8f46b09e8666a1c586ee9f7",
+    "checker": "91666db1453a46cd1d974a42651fbdf0f5456ba152889d7e2e8f61686f914edf"
+  },
+  "shard": 1,
+  "records": [
+    {
+      "gbd": "cb2e8b7fada420c5046f587ea754d052",
+      "family": "clique-formulas",
+      "result": {
+        "mode": "auto",
+        "backend": "cadical",
+        "requested": "cadical",
+        "stage": "applied",
+        "rewrite_s": 0.11081993766129017,
+        "n": 180,
+        "m": 3160,
+        "variables": 5687,
+        "clauses": 3628,
+        "moves": 45,
+        "touched": 41400,
+        "additions": 120109,
+        "ties": 0,
+        "front_s": 0.005675775930285454,
+        "front_status": "UNKNOWN",
+        "path": "miss",
+        "k": 10,
+        "r": 18,
+        "width": 18,
+        "passes": 9,
+        "power": 17,
+        "runner": 17,
+        "multiplicity": 18,
+        "slice": 0,
+        "discovery_s": 0.012237612158060074,
+        "certificate": "LRAT",
+        "proof_bytes": 5764540,
+        "check_s": 0.11415868066251278,
+        "sha256": "343c421841d75af6c9c7050d56f2e062241b971024eab64c22e7465e0d33d451",
+        "status": "UNSAT",
+        "seconds": 0.12792130932211876
+      }
+    }
+  ]
+}
