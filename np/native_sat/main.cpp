@@ -1,5 +1,7 @@
 #include "input.hpp"
+#ifndef ATLAS_FRONT_ONLY
 #include "cadical.hpp"
+#endif
 
 #include <charconv>
 #include <climits>
@@ -22,17 +24,30 @@ int integer(std::string_view word) {
 
 int solve(int argc, char **argv) {
     Options opt;
+#ifdef ATLAS_FRONT_ONLY
+    bool front = true;
+#else
+    bool front = false;
+#endif
     const char *file = nullptr, *path = nullptr;
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
         if (arg == "--help") {
-            std::cout << "atlas-sat [--plain] [--no-affine] [--no-hall] [--guide] [--no-graph] [--phase] [--lrat] "
+            std::cout << "atlas-sat [--frontend] [--resume-only] [--checkpoint] [--no-tables] [--plain] [--no-affine] [--no-hall] [--guide] [--no-graph] [--phase] [--lrat] "
                          "[--stream] [--no-support] [--after=N] [--match-phase] [--parity-core] [--seed=N] INPUT.cnf|- [NEW-PROOF.drat]\n";
             return 0;
         } else if (arg == "--version") {
-            std::cout << "Atlas SAT 0.4 / " << CaDiCaL::Solver::signature() << '\n';
+#ifdef ATLAS_FRONT_ONLY
+            std::cout << "Atlas frontend 0.5\n";
+#else
+            std::cout << "Atlas SAT 0.5 / " << CaDiCaL::Solver::signature() << '\n';
+#endif
             return 0;
         } else if (arg == "--plain") opt.affine = opt.guide = opt.hall = opt.graph = false;
+        else if (arg == "--frontend") front = true;
+        else if (arg == "--resume-only") opt.resume_only = true;
+        else if (arg == "--checkpoint") opt.checkpoint = true;
+        else if (arg == "--no-tables") opt.tables = false;
         else if (arg == "--no-support") opt.support = false;
         else if (arg == "--stream") opt.stream = true;
         else if (arg == "--match-phase") opt.match_phase = true;
@@ -63,6 +78,9 @@ int solve(int argc, char **argv) {
     if (opt.parity_core && !opt.graph) throw std::invalid_argument("parity core needs graph recognition");
     if (opt.stream && (opt.guide || opt.match_phase || opt.parity_core || opt.after >= 0))
         throw std::invalid_argument("streaming bypasses structural options");
+    if ((front || opt.resume_only) && (opt.after>=0 || opt.guide || opt.phase || opt.match_phase ||
+            opt.stream || (front && opt.resume_only)))
+        throw std::invalid_argument("conflicting frontend or CDCL options");
     using Clock = std::chrono::steady_clock;
     const auto start = Clock::now();
     Dimacs input(file);
@@ -70,8 +88,14 @@ int solve(int argc, char **argv) {
     if (path && !proof) throw std::runtime_error("proof file must be new and writable");
     Stats s;
     Model m;
-    bool support = support_refutation(file,input.vars,input.clauses,proof.get(),opt,s);
-    int status = support ? 20 : search(input,opt,m,s,proof.get(),path);
+    bool support = !opt.resume_only && support_refutation(file,input.vars,input.clauses,proof.get(),opt,s);
+    int status = 20;
+    if (!support) {
+        if (front) status = frontend(input,opt,m,s,proof.get());
+#ifndef ATLAS_FRONT_ONLY
+        else status = search(input,opt,m,s,proof.get(),path);
+#endif
+    }
     if (proof) {
         bool failed = std::ferror(proof.get());
         if (std::fclose(proof.release()) || failed) throw std::runtime_error("proof write failed");
@@ -80,7 +104,9 @@ int solve(int argc, char **argv) {
     if (status == 10 && !input.accepts(m)) throw std::logic_error("model failed original formula");
     const auto checked = Clock::now();
     auto micros = [](auto dt) { return std::chrono::duration_cast<std::chrono::microseconds>(dt).count(); };
-    std::cout << "c path " << (support ? "support" : s.empty ? "empty" : s.graph ? "graph" : s.affine ? "affine" : s.hall ? "hall" : "cdcl")
+    std::cout << "c path " << (support ? "support" : s.empty ? "empty" : s.graph ? "graph" : s.affine ? "affine" : s.hall ? "hall" : s.order ? "order" : s.factored ? "factored" : front ? "miss" : "cdcl")
+              << " wide " << s.wide << " blocks " << s.blocks << " rank " << s.rank
+              << " order " << s.order << " incidence " << s.incidence
               << " stream " << s.streaming << " warmup " << s.warmup << " scans " << s.scans
               << " residual " << s.residual << " match_hints " << s.match_hints
               << " load_us " << s.load_us << " solve_us " << micros(solved-start)

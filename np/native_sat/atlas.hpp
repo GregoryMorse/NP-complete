@@ -30,6 +30,8 @@ struct Formula {
 struct Stats {
     int parity = 0, inputs = 0, forms = 0, hypotheses = 0, completions = 0;
     int groups = 0, columns = 0, hall = 0, proof_steps = 0, guided = 0;
+    int wide = 0, blocks = 0, rank = 0, order = 0, incidence = 0;
+    bool factored = false;
     int graph = 0, flips = 0, phases = 0;
     int core_rows = 0, copies = 0, copy_steps = 0;
     int screen_us = 0, support = 0, projected = 0, split_steps = 0, gates = 0;
@@ -40,6 +42,7 @@ struct Stats {
 
 struct Options {
     bool affine = true, hall = true, guide = false, graph = true, lrat = false;
+    bool resume_only = false, checkpoint = false, tables = true;
     bool phase = false, support = true;
     bool stream = false, match_phase = false, parity_core = false;
     int after = -1;
@@ -56,8 +59,11 @@ bool projected_parity(const std::vector<ParityTable> &, int vars, int prefix_las
 bool support_refutation(const char *, int vars, int clauses, FILE *, const Options &, Stats &);
 void hall_extension(const Formula &, Rows, FILE *, bool lrat, Stats &);
 using BeginProof = std::function<void()>;
+bool sparse_hall(const Formula &, Rows, FILE *, bool, Stats &, const BeginProof &);
 bool parity_refutation(const Formula &, FILE *, const Options &, Stats &, const BeginProof &);
 bool affine_model(const Formula &, Model &, Stats &, Options &);
+int table_scan(const Formula &, const Options &, Model &, Stats &, FILE *, const BeginProof &);
 class Dimacs;
+int frontend(Dimacs &, Options &, Model &, Stats &, FILE *);
 int search(Dimacs &, Options &, Model &, Stats &, FILE *, const char *);
 } // namespace atlas

@@ -1,6 +1,8 @@
 #include "atlas.hpp"
 
 #include <charconv>
+#include <climits>
+#include <map>
 #include <stdexcept>
 
 namespace atlas {
@@ -128,7 +130,8 @@ void premises(const Formula &p, const Rows &x, Rows &amo, Rows &at_least) {
         if (c.size() == 2) {
             int j = column[slot(-c[0])];
             if (j >= 0 && j == column[slot(-c[1])] && c[0] != c[1]) amo[j].push_back(r+1);
-        } else if (c.size() >= 3) {
+        }
+        if (c.size() >= 2) {
             int i = row[slot(c.front())];
             if (i < 0 || !at_least[i].empty() || int(c.size()) != size[i]) continue;
             Row expected;
@@ -194,4 +197,108 @@ void hall_extension(const Formula &p, Rows x, FILE *proof, bool lrat, Stats &st)
     t.rup({},{&at_least[0],&at_least[1],&amo[0]});
     t.flush();
 }
+
+// Eliminate one occupied pivot (r,c) at a time. Only neighbors of r
+// crossed with neighbors of c need new cells. A preflight caps both fill
+// and pair work before taking ownership of a delayed proof stream.
+namespace {
+struct Pivot { int r,c; Row across,down; };
+bool plan_sparse(Rows x, std::vector<Pivot> &plan, int &cells) {
+    int n=int(x.size())-1;
+    Row live(n+1,1);
+    int64_t budget=500000;
+    while (true) {
+        Row rd(n+1),cd(n);
+        for (int i=0;i<=n;++i) for (int j=0;j<n;++j)
+            if (x[i][j]) { ++rd[i]; ++cd[j]; }
+        for (int i=0;i<=n;++i) if (live[i] && !rd[i]) return true;
+        int r=-1,c=-1,score=INT_MAX;
+        for (int i=0;i<=n;++i) for (int j=0;j<n;++j) if (x[i][j]) {
+            int fill=(rd[i]-1)*(cd[j]-1);
+            if (fill<score) { score=fill; r=i; c=j; }
+        }
+        if (r<0) return false;
+        Pivot step{r,c,{},{}};
+        for (int j=0;j<n;++j) if (j!=c && x[r][j]) step.across.push_back(j);
+        for (int i=0;i<=n;++i) if (i!=r && x[i][c]) step.down.push_back(i);
+        for (int i : step.down) for (int j : step.across) {
+            ++cells;
+            budget-=4+cd[j]+int(step.down.size());
+            if (budget<0) return false;
+            x[i][j]=1;
+        }
+        for (auto &row : x) row[c]=0;
+        x[r].assign(n,0);
+        live[r]=0;
+        plan.push_back(std::move(step));
+    }
+}
+} // namespace
+
+bool sparse_hall(const Formula &p, Rows x, FILE *proof, bool lrat,
+                 Stats &st, const BeginProof &begin) {
+    const int n=int(x.size())-1;
+    if (n<1 || n>255) return false;
+    int cells=0;
+    std::vector<Pivot> plan;
+    if (!plan_sparse(x,plan,cells)) return false;
+    if (!proof) return true;
+    Rows old(n),alo(n+1);
+    premises(p,x,old,alo);
+    for (const auto &ids : alo) if (ids.empty()) return false;
+    auto edge=[](int a,int b){return std::pair{std::min(a,b),std::max(a,b)};};
+    std::map<std::pair<int,int>,int> exclusion;
+    for (const auto &ids : old) for (int k : ids) {
+        const Row &cl=p.rows[k-1];
+        exclusion.emplace(edge(-cl[0],-cl[1]),k);
+    }
+    begin();
+    HallTrace t(p,proof,lrat,st,p.vars+cells);
+    int fresh=p.vars;
+    for (auto &[r,c,across,down] : plan) {
+        Rows forward(n+1);
+        for (int j : across) {
+            int y=x[r][j];
+            Row next(n+1);
+            Rows pos(n+1),back(n+1);
+            for (int i : down) {
+                int a=x[i][j], b=x[i][c], v=next[i]=++fresh;
+                // v <-> a OR (b AND y), omitting a if the cell is absent.
+                if (a) pos[i].push_back(t.rat({v,-a}));
+                pos[i].push_back(t.rat({v,-b,-y}));
+                for (int z : {b,y})
+                    back[i].push_back(t.rat(a ? Row{-v,a,z} : Row{-v,z},pos[i]));
+                forward[i].insert(forward[i].end(),pos[i].begin(),pos[i].end());
+            }
+            // Only mutexes touching a new literal change. Resolving on
+            // that literal uses at most four old mutexes and two definitions.
+            for (int i : down) for (int k=0;k<=n;++k) {
+                if (k==r || (next[k] && k<=i)) continue;
+                int a=x[i][j], b=x[k][j], u=next[k]?next[k]:b;
+                if (!u) continue;
+                Row ids;
+                auto use=[&](int v,int w){
+                    if (v && w) ids.push_back(exclusion.at(edge(v,w)));
+                };
+                use(a,b); use(a,y); use(y,b);
+                if (next[k]) use(x[i][c],x[k][c]);
+                int v=next[i];
+                exclusion[edge(v,u)]=t.rat({-v,-u},pos[i],{&ids,&back[k]});
+            }
+            for (int i : down) x[i][j]=next[i];
+        }
+        for (int i : down) {
+            Row pivot{exclusion.at(edge(x[i][c],x[r][c]))};
+            x[i][c]=0;
+            Row goal;
+            for (int v : x[i]) if (v) goal.push_back(v);
+            int k=t.rup(goal,{&forward[i],&alo[i],&pivot,&alo[r]});
+            if (goal.empty()) { t.flush(); return true; }
+            alo[i]={k};
+        }
+        x[r].assign(n,0);
+    }
+    throw std::logic_error("sparse Hall plan lost its deficit");
+}
+
 } // namespace atlas

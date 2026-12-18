@@ -88,16 +88,23 @@ def main():
     parser.add_argument("--fetch", action="store_true")
     parser.add_argument("--jobs", type=int, choices=[1, 2], default=2)
     parser.add_argument("--dependencies-only", action="store_true")
+    parser.add_argument("--frontend-only", action="store_true", help="build without a CDCL dependency")
     args = parser.parse_args()
     limit_memory(1800)
     cc, cxx = os.environ.get("CC", "gcc"), os.environ.get("CXX", "g++")
     if os.name == "nt" and not shutil.which(cxx):
         os.environ["PATH"] = r"C:\msys64\ucrt64\bin;" + os.environ["PATH"]
-    src, checker = (sources(pin, args.fetch) for pin in PINS)
     flags = ["-O2", "-DNDEBUG", "-DNBUILD", "-DNUNLOCKED"]
     if os.name == "nt":
         flags.append("-mno-ms-bitfields")
     libs = ["-static", "-lpsapi"] if os.name == "nt" else ["-pthread"]
+    if args.frontend_only:
+        WORK.mkdir(parents=True, exist_ok=True)
+        core = sorted(p for p in HERE.glob("*.cpp") if p.name != "domains.cpp")
+        subprocess.run([cxx, "-std=c++17", "-Wall", "-Wextra", "-Wpedantic", *flags,
+                        "-DATLAS_FRONT_ONLY", *core, "-o", WORK / ("atlas-front"+EXE), *libs], check=True)
+        return
+    src, checker = (sources(pin, args.fetch) for pin in PINS)
     version = subprocess.check_output([cxx, "--version"], text=True).splitlines()[0]
     print(version, flush=True)
     stamp = hashlib.sha256((version + repr(flags) + CADICAL + 'win-ptr1-reserve-ids1').encode()).hexdigest()[:14]

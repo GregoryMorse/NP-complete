@@ -30,7 +30,7 @@ def executable(engine):
 
 def verify_model(data, lines):
     """Stream original DIMACS. Never accept a missing, repeated or out-of-range bit."""
-    src = io.BytesIO(data)
+    src = data if hasattr(data, "read") else io.BytesIO(data)
     head = []
     for line in src:
         head = line.split()
