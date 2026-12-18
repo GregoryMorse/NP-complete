@@ -1,0 +1,11 @@
+{
+  "gbd": "32e344a5ab3af245f982678d2b751c6d",
+  "status": "UNSAT",
+  "steps": 9456,
+  "core": 882,
+  "sha256": "bcb8605e19be967be12aab03495d9697d0ee360527783767032eede0f935259b",
+  "seconds": 0.00810098834335804,
+  "check_s": 0.0181523859500885,
+  "cap": 0.15,
+  "binary": "b0ca15eb7380af63e4eede5b53769de92e6e832390215081a65c058d1b3cb135"
+}

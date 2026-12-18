@@ -124,4 +124,17 @@ class Counting(unittest.TestCase):
         for seed in (None,4):
             st=self.checked(encode(3,eq+[[1],[-2]],seed),10)
             self.assertEqual(int(st['rank']),3)
-            self.checked(encode(3,eq+[[1],[-1]],seed),0)
+            self.checked(encode(3,eq+[[1],[-1]],seed),20)
+
+    def test_auto_parity_dependency(self):
+        # A third incidence on variable 1 hides the dependency from
+        # the ordinary degree-two component check.
+        xor=lambda a,b,c: table([a,b,c],lambda v:sum(v)%2)
+        rows=xor(1,2,3)+xor(1,4,5)+[[1],[2],[3]]
+        for seed in (None,7):
+            data=encode(5,rows,seed)
+            self.assertGreater(int(self.checked(data,20)["core_rows"]),0)
+            self.checked(data,20,lrat=False)
+            self.checked(data,0,args=("--no-tables",))
+            self.checked(encode(5,rows+[[4,5]],seed),0)
+            self.checked(encode(5,rows[:-1]+[[-3]],seed),10)

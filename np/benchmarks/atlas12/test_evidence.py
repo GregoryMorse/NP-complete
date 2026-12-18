@@ -26,6 +26,7 @@ class Evidence(unittest.TestCase):
         self.assertTrue(panel.EXCLUDE.isdisjoint(x["family"] for x in cases))
         previous = [x for p in (panel.old,panel.previous_panel.previous_panel,panel.previous_panel)
                     for i in [0,1] for x in p.cases(i)]
+        self.assertLessEqual({x["family"] for x in cases},{x["family"] for x in previous})
         for tag in ("gbd","isohash"):
             seen = {x[tag] for x in cases}
             self.assertEqual(len(seen),20)
@@ -150,6 +151,11 @@ class Evidence(unittest.TestCase):
         probe=next(x for x in evidence if x.get("option")=="--parity-core")
         self.assertEqual(probe["status"],"UNSAT")
         self.assertEqual([x["status"] for x in rows if x["gbd"]==probe["gbd"]],["TIMEOUT"]*7)
+        auto=read("automatic.json")
+        for key in ("gbd","status","steps","core","sha256"):
+            self.assertEqual(auto[key],probe[key])
+        self.assertLessEqual(auto["seconds"],auto["cap"])
+        self.assertGreater(auto["check_s"],0)
 
     def test_report(self):
         self.assertEqual((HERE/"RESULTS.md").read_text(encoding="utf-8"),report.render())

@@ -130,6 +130,7 @@ int frontend(Dimacs &src, Options &opt, Model &m, Stats &st, FILE *proof) {
         clique_hall(formula,st,proof,opt.lrat)) return 20;
     if (opt.hall && opt.tables && modular_cover(formula,st,proof,opt.lrat)) return 20;
     if (opt.hall && opt.tables && projected_hall(formula,st,proof,opt.lrat)) return 20;
+    opt.unit_parity = opt.tables && formula.vars<=8192 && formula.rows.size()<=100000;
     int result = scan(formula,opt,m,st,proof,domains,[]{});
     if (result || !opt.tables) return result;
     if (opt.hall && formula.rows.size()<=30000 &&

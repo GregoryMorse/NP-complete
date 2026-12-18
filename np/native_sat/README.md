@@ -8,6 +8,10 @@ verified 13 versus 11 for 1.1 + CaDiCaL. Count and exam scheduling
 provided the two new proofs. Atlas + AE verified 14 and Atlas +
 Kissat verified 13.
 
+The [1.2.1 frontend](../benchmarks/atlas12/README.md#automatic-replay-in-121)
+automatically checks small systems of units and complete ternary XOR
+tables for a contradictory linear combination. The 1.2 scores stay frozen.
+
 [Atlas 1.1](../benchmarks/atlas11/README.md) adds [streaming Hall
 proofs and derived choice systems](PROOFS.md#atlas-11-certified-hall-reductions),
 [local symmetry refinement](rewrite/README.md#atlas-11-local-refinement)

@@ -622,6 +622,16 @@ bool parity_refutation(const Formula &p, FILE *proof, const Options &opt, Stats 
     }
     Contraction graph(recover_graph(p),p.vars);
     if (!graph.odd_component()) {
+        if (!extended && opt.unit_parity) {
+            // Every recovered row uses distinct input IDs. Require the
+            // entire input to consist of units and full ternary tables.
+            size_t units=0, tables=0;
+            for (const Gate &g:graph.eq) {
+                if (g.n==1) ++units;
+                if (g.n==3) ++tables;
+            }
+            extended=units && tables && units+4*tables==p.rows.size();
+        }
         if (!extended) return false;
         auto core = linear_core(graph.eq,p.vars);
         if (core.empty()) return false;

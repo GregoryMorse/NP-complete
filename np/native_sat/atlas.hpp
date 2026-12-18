@@ -49,6 +49,7 @@ struct Options {
     bool resume_only = false, checkpoint = false, tables = true;
     bool phase = false, support = true;
     bool stream = false, match_phase = false, parity_core = false;
+    bool unit_parity = false;
     int after = -1;
     Row hints;
     uint32_t seed = 0;

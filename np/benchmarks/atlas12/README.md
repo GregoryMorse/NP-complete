@@ -36,6 +36,22 @@ check 9,456 LRAT additions. The file has 576 units and 7,596 ternaries.
 The recovered odd dependency contains 882 equations. This is a separate
 experiment on a retired input. It has no effect on the table or PAR-2.
 
+### Automatic replay in 1.2.1
+
+The [frozen 1.2 commit](https://github.com/GregoryMorse/NP-complete/commit/f78e3ddeef236b9258625a3a00292c8744d3e1ea)
+preserves the scored code. The subsequent frontend tries the extra
+parity pass automatically when units and complete ternary XOR tables
+together cover the entire input. It needs both types, the default
+graph and table scans, at most 8,192 variables and at most 100,000
+clauses. The graph scan's existing filters still apply. The broader
+`--parity-core` mode remains opt-in.
+
+On this one retired Lights Out case the [automatic replay](automatic.json)
+generated the identical proof in 8.10 ms under the usual 150 ms cap.
+Independent checking took 18.15 ms. This result is unscored. With the
+expanded input in the cache and the checker installed, run
+`python3 -m np.benchmarks.atlas12.automatic PATH_TO_FRONTEND` to repeat it.
+
 ## Development checks
 
 The [seven targeted cases](retired12.json) come from the 1.1 panel.
