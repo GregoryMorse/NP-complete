@@ -1,0 +1,30 @@
+[
+  {
+    "gbd": "981b0e855eed536df112bf2e4ff98807",
+    "k": 12,
+    "steps": 6040,
+    "proof_bytes": 250787,
+    "sha256": "29c36e0fd664467dcfd24681372deedae2a7c687325872d000a91b485d91f89f"
+  },
+  {
+    "gbd": "ff706804d01ac07e8b8502de6331f2de",
+    "k": 15,
+    "steps": 11915,
+    "proof_bytes": 502985,
+    "sha256": "e569fb7a183018fea88c446ce40a218e09384d15cf17c39b621f74620799f7a4"
+  },
+  {
+    "gbd": "1a3bef9e03bab1ed4e9e34506d72a451",
+    "k": 24,
+    "steps": 49520,
+    "proof_bytes": 2437717,
+    "sha256": "3cf443db1098ea4f9a88fd426d76cea019c131ee056ae3bd51b7688e80bdd38a"
+  },
+  {
+    "gbd": "a95f0373ebf724f474fcc9ccd7197bd9",
+    "k": 30,
+    "steps": 97180,
+    "proof_bytes": 4702201,
+    "sha256": "758016284bc8d72cafb85bf1fc421c72cce8189237de93680c621327920974ac"
+  }
+]

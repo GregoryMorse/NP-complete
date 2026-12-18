@@ -172,3 +172,41 @@ With `--backend cadical-factor` the factor adapter runs only on an
 untouched CaDiCaL fallback. Successful automatic rewrites always use
 plain CaDiCaL and a joined LRAT proof. With `--backend ae` untouched
 inputs use AE-Kissat-MAB and DRAT. See the [held-out comparison](../../benchmarks/atlas10/RESULTS.md).
+
+## Atlas 1.1 local refinement
+
+The [IR proposer](individualize.hpp) now starts from the common signed
+colouring and records where the two individualized copies differ.
+At each of six rounds it visits clauses incident to those variables,
+once per clause using a timestamp. Equal signatures send no messages.
+Only touched literals are updated. When a vertex has equal signatures
+again it reverts to its shared baseline colour. On descent the proposer
+reapplies the pinned pairs, without copying two whole colour arrays at
+every recursive node. The four initial global rounds in `Search` remain.
+
+This local procedure can discard common refinements. It is an incomplete
+proposal heuristic. The unchanged signed clause check still verifies
+each exchange before the LRAT compiler may act.
+
+Every initial class of size at least three may seed a probe. Each class
+tries at most 64 candidate mates against its first member, with the
+existing overall limits on nodes, recursion and fuel. Up to 4,096 moved
+variables are allowed. The temporary `ir` file records search nodes,
+clause visits, remaining fuel and proposed block count. Its visits count
+a joint scan of both signatures once and exclude the shared initial
+colouring and the final exact checks.
+
+The original disjoint-block compiler can handle a useful subgroup of
+pair-indexed actions. For vertex permutations on edges, fix three
+vertices a, b and c. The block of a contains edge bc and all edges
+from a to vertices outside the triple. Define the other two blocks
+cyclically. They are disjoint, and swapping two blocks realizes the
+corresponding vertex exchange. An exchange introducing a fourth vertex
+can change the anchor, so this construction does not sort the full
+pair-indexed group. An isolated swap still fails the automatic
+three-block requirement.
+
+[Tests](../../tests/test_native_hall11.py) exercise the edge action,
+a 129-variable colour class and an exchange moving 514 variables.
+Discovery success alone is not a solve. The original model or joined
+proof remains the acceptance criterion.

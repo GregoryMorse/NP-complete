@@ -584,3 +584,124 @@ This model finder is limited to 4,096 variables, 25,000 input clauses,
 original CNF. Exhaustion, inconsistent equations and failed branches
 all leave the decision to the remaining solver. There is no UNSAT
 exit from this path.
+
+## Atlas 1.1 certified Hall reductions
+
+### From a row clique to a dense rectangle
+
+The [dense recognizer](dense_hall.cpp) groups disjoint signed choice rows
+of equal width k, including rows with no within-row exclusions. It considers
+a row pair when every choice on either side has a binary conflict on the
+other. This is only a candidate edge. For a growing clique it aligns each
+row to a fixed anchor, requires a bijection and checks **every** aligned
+cross-row pair against an input binary. A locally complete but globally
+inconsistent permutation is insufficient. Only k+1 aligned rows are
+needed. The greedy search is incomplete and can also miss alignments
+when one choice has several conflicts in the same row.
+
+The index stores at most 25 million choice-row entries, with up to 1,600
+rows in a width class and 3 ≤ k ≤ 80. The dense path has a separate work
+counter. It runs before general matching above 90,000 clauses and after
+the previous passes on smaller inputs. A large input with signs of dense
+choices may use a 600 ms frontend budget. The existing high-density
+four-second allowance still takes precedence.
+
+### Prefix certificate
+
+For a column with entries x₀ through xₖ, introduce prefixes Pᵢ for the
+disjunction through xᵢ. P₀ is just x₀. A binary OR costs three definition
+clauses. The input pairwise exclusions and the reverse definitions imply
+each exclusion of xᵢ by Pᵢ₋₁. The first is already an input clause.
+A backward pass derives that the last entry excludes every earlier prefix.
+
+Contract the last row and column as in the earlier Hall construction.
+For a surviving column let aᵢ be its old entries, c its last entry and
+bᵢ the entries of the removed column. The new cell is
+
+    yᵢ = aᵢ OR (bᵢ AND c).
+
+Let A, B and Q be the prefixes of a, b and y. Maintain two summaries
+
+    Qᵢ implies Aᵢ OR Bᵢ
+    Qᵢ implies Aᵢ OR c.
+
+To add the exclusion of yᵢ by Qᵢ₋₁, pivot on negative yᵢ immediately
+after its two forward definitions. There are exactly two RAT targets.
+
+1. Assuming aᵢ gives both ¬Aᵢ₋₁ and ¬c. The second summary contradicts
+   Qᵢ₋₁. The LRAT hints use the old prefix mutex, the forward implication
+   to Aᵢ, its exclusion of c and the preceding summary.
+2. Assuming bᵢ and c gives ¬Bᵢ₋₁ and ¬Aᵢ₋₁. The first summary contradicts
+   Qᵢ₋₁ using three hints.
+
+After the mutex, add the two reverse definitions and advance the two
+summaries. The final entry needs only its forward definitions and mutex.
+To derive the new row disjunction, falsifying all its y entries falsifies
+every a entry and forces b. The forward definitions now falsify every c.
+The old last entry is also false by the removed column's prefix mutex,
+contradicting the old last row. At width one, two units conflict.
+
+Initialization costs 4k(k−1) additions over the original k columns.
+A contraction at width j uses j−1 last-column exclusions, j row lines
+and j−1 surviving columns at 11j−14 additions per column. Including the
+final empty clause, the exact totals for this dense compiler are
+
+| Quantity | Count |
+|---|---|
+| Additions | (11k³ − 6k² − 2k)/3 |
+| Fresh variables | (2k³ − 2k)/3 |
+
+The implementation streams hints and stores the current columns.
+The [Lean module](../formal/NPFormal/HallPrefix.lean) checks the prefix
+implications, exclusion, row preservation, pigeonhole contradiction and
+both recurrence identities. The result is a size formula for this compiler.
+There is no minimality claim or formal verification of the C++ emitter.
+
+### Projecting a chosen clique onto its colours
+
+The [projection](lifted_hall.cpp) recovers slot choices Xᵢᵥ, vertex
+colours Cᵥₕ and signed edge literals. Equal selected vertices conflict
+directly. Different vertices selected by two slots force an edge.
+Equal colours on those vertices force its negation. Incidence and
+palette alignment follow these clauses, independent of DIMACS names.
+
+Introduce Zᵢᵥₕ for Xᵢᵥ AND Cᵥₕ and Yᵢₕ for the disjunction of those
+products over v. Colour rows imply the Y row under each possible
+selection, so the selector row proves the Y row unconditionally.
+Fix h and two slots. Each pair of products is incompatible by one
+of the two conflicts above. Resolve away both vertex choices to obtain
+the Y-column exclusion. The recovered rectangle enters the existing
+Hall compiler with all prefix IDs still live.
+
+For k colours, k+1 slots and n vertices, the unsliced prefix adds
+(k+1)(k(4n+1)+n+1) lines for the products, aggregates and row coverage
+plus k times binomial(k+1,2) times (n²+n+1) lines for exclusions.
+The proof of the projected contradiction in Lean assumes only coverage,
+distinct selected vertices and the two edge implications.
+
+### Explicit capacitated Hall sets
+
+For disjoint demands, detect resources by shared forbidden tuples of
+size b+1, with b from 1 through 3. Use an augmenting path search on b
+copies of each resource. A failed augmentation identifies a deficient
+subset. The certifier expands just that subset into a rectangle with
+one column per available slot.
+
+For each choice x, process slots in order. A fresh variable z is true
+exactly when x is true, the slot has no earlier occupant and x has no
+earlier slot. The forward clause is vacuous RAT on fresh z. Each reverse
+clause resolves tautologically with it. These definitions supply the
+slot exclusions. To prove that a selected x gets a slot, assume it gets
+none. Each slot must have an earlier occupant. Enumerate these with
+bounded RUP steps. A repeated occupant violates a definition. Distinct
+occupants together with x require the original forbidden tuple. A
+missing tuple stops that proof attempt. A full slot set contradicts
+the capacity by the Lean theorem `full`.
+
+This path supports explicit forbidden tuples with a common capacity
+within each resource, a unique demand occurrence per choice, and at most
+one choice of that resource per demand. The projected deficit is capped
+at 24 slots. The prefix shares the bounded trace buffer with finite-domain
+proofs. All positive hints are replayed and the resulting rectangle
+is checked before emitting any prefix. Sequential and totalizer counters
+remain outside this recognizer.

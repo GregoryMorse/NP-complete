@@ -93,10 +93,11 @@ bool shortened(const Formula &p, Model &m, Stats &st) {
         if (!field.insert(std::move(eq))) return false;
         if (n==3) ++partial; else ++full;
     }
-    if (!partial || p.vars-field.rank>12) return false;
+    bool pure=!partial && full && 4*full==int(p.rows.size()) && size_t(full)==groups.size();
+    if (!pure && (!partial || p.vars-field.rank>12)) return false;
     Row bits(p.vars);
     Model candidate(p.vars+1);
-    int trials = std::min(1<<(p.vars-field.rank),4000000/int(p.rows.size()+p.vars));
+    int trials = pure ? 1 : std::min(1<<(p.vars-field.rank),4000000/int(p.rows.size()+p.vars));
     for (int t=0;t<trials;++t) {
         int mask=t;
         for (int i=0;i<p.vars;++i) if (field.basis[i].terms.empty()) {
@@ -334,7 +335,7 @@ int field_scan(const Formula &p,Model &m,Stats &st,FILE *proof,bool lrat) {
         if (r.empty() || r.size()>11) return 0;
         ++count[r.size()];
     }
-    if (p.vars<=8192 && !count[4] && count[2] && count[3]>=3 && shortened(p,m,st)) return 10;
+    if (p.vars<=8192 && !count[4] && (count[2] || count[3]==int(p.rows.size())) && count[3]>=3 && shortened(p,m,st)) return 10;
     if (!count[2] || (count[3]+count[4]<2)) return 0;
     try {
         choices::Cells cells(p);

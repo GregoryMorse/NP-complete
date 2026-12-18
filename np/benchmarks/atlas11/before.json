@@ -1,0 +1,379 @@
+[
+  {
+    "family": "graph-coloring",
+    "gbd": "6ddda96839bb24cd7389d5556d3ab16d",
+    "n": 25920,
+    "m": 562074,
+    "eligible": false
+  },
+  {
+    "family": "diagnosis",
+    "gbd": "1f81f7e009f501014cb23a8c2d41836f",
+    "n": 381708,
+    "m": 1632906,
+    "eligible": false
+  },
+  {
+    "family": "allowable-seqence",
+    "gbd": "6f1b15ebd0ac13c05fb052e5b0453f64",
+    "n": 190686,
+    "m": 3046181,
+    "eligible": false
+  },
+  {
+    "family": "xor-shifting",
+    "gbd": "ad5b80bb4d1b60bee12163df25846801",
+    "n": 1866,
+    "m": 6990,
+    "eligible": true,
+    "seconds": 0.06390559487044811
+  },
+  {
+    "family": "quantum-kochen-specker",
+    "gbd": "6add7e416c1126607afeb2666af330ac",
+    "n": 2240,
+    "m": 53398,
+    "eligible": false
+  },
+  {
+    "family": "ntil",
+    "gbd": "75b23436a531bbc4004f43009cb4546e",
+    "n": 462,
+    "m": 670840,
+    "eligible": false
+  },
+  {
+    "family": "boxfolding",
+    "gbd": "147ae051ca727d5b2af87223b2299fbe",
+    "n": 9612,
+    "m": 210064,
+    "eligible": false
+  },
+  {
+    "family": "allowable-seqence",
+    "gbd": "3b0eeddcabf36da8642c5774ac67680c",
+    "n": 895911,
+    "m": 15332669,
+    "eligible": false
+  },
+  {
+    "family": "gray_codes",
+    "gbd": "c261941bfec8b89d75fee1a66a839169",
+    "n": 13176,
+    "m": 108264,
+    "eligible": true,
+    "seconds": 0.16392452828586102
+  },
+  {
+    "family": "chnl",
+    "gbd": "2027301e88cb029e4b47b747da8a180a",
+    "n": 5100,
+    "m": 127602,
+    "eligible": false
+  },
+  {
+    "family": "sorting-networks",
+    "gbd": "626c368587dd880086afc7b3fa1e6f27",
+    "n": 70899,
+    "m": 2799064,
+    "eligible": false
+  },
+  {
+    "family": "chnl",
+    "gbd": "bcdc894819cf050e57849fe84a1e8cc4",
+    "n": 4040,
+    "m": 202202,
+    "eligible": false
+  },
+  {
+    "family": "termination-analysis",
+    "gbd": "0cab9100cdd8505069301d658d085899",
+    "n": 7502,
+    "m": 28770,
+    "eligible": true,
+    "seconds": 0.06391655467450619
+  },
+  {
+    "family": "datapath-equivalence-checking",
+    "gbd": "2a38c5d48846ee1c35c4c40938082a16",
+    "n": 1757,
+    "m": 7469,
+    "eligible": true,
+    "seconds": 0.06397942081093788
+  },
+  {
+    "family": "subgraph-isomorphism",
+    "gbd": "5f65b4cceeb01c56e037df144309b29e",
+    "n": 105,
+    "m": 42884,
+    "eligible": true,
+    "seconds": 0.06384852528572083
+  },
+  {
+    "family": "influence-maximization",
+    "gbd": "3005623c4df6f5056a41a26d0f173e70",
+    "n": 19830,
+    "m": 118322,
+    "eligible": true,
+    "seconds": 0.11410216055810452
+  },
+  {
+    "family": "ensemble-computation",
+    "gbd": "5cae5c0629ce1c724746af890410cfc1",
+    "n": 17543,
+    "m": 115918,
+    "eligible": true,
+    "seconds": 0.11404244042932987
+  },
+  {
+    "family": "software-verification",
+    "gbd": "878bcc11e1e243680f7946bcf428f465",
+    "n": 1509852,
+    "m": 15518860,
+    "eligible": false
+  },
+  {
+    "family": "circuit-equivalence-checking",
+    "gbd": "fbf3b9f8a03a1efedae3da04622fe96e",
+    "n": 4322,
+    "m": 18949,
+    "eligible": true,
+    "seconds": 0.03175950050354004
+  },
+  {
+    "family": "clique-coloring",
+    "gbd": "5d06225b27017e9a703f10cb577cf3bf",
+    "n": 625,
+    "m": 17432,
+    "eligible": true,
+    "seconds": 0.2640408705919981,
+    "plan": [
+      7,
+      25,
+      25,
+      3,
+      24,
+      24,
+      25,
+      0,
+      0
+    ]
+  },
+  {
+    "family": "grs-fp-comm",
+    "gbd": "40ae60a61929b6bfa2ac99ab4b9a0f7e",
+    "n": 688704,
+    "m": 1988478,
+    "eligible": false
+  },
+  {
+    "family": "random-graph-xorsat",
+    "gbd": "75429ff7acb5acb597abe01aa745c2a6",
+    "n": 250,
+    "m": 1000,
+    "eligible": true,
+    "seconds": 0.007778884842991829
+  },
+  {
+    "family": "algebra",
+    "gbd": "a42230be4432b010789b6f97b090343c",
+    "n": 70863,
+    "m": 328719,
+    "eligible": false
+  },
+  {
+    "family": "count",
+    "gbd": "fbd9968f5067604694f11f14c07c5527",
+    "n": 990,
+    "m": 42615,
+    "eligible": true,
+    "seconds": 0.06366749480366707
+  },
+  {
+    "family": "cardinality-constraints",
+    "gbd": "166e1e5a9f63fcf94ddae8533fa2a090",
+    "n": 851,
+    "m": 2731,
+    "eligible": true,
+    "seconds": 0.06407440826296806
+  },
+  {
+    "family": "exam-scheduling",
+    "gbd": "92b22042a950db2a9841f08d169d1bb5",
+    "n": 6300,
+    "m": 497790,
+    "eligible": false
+  },
+  {
+    "family": "software-verification",
+    "gbd": "5220b0e01fb49440531004bebbafbc44",
+    "n": 5465836,
+    "m": 33618370,
+    "eligible": false
+  },
+  {
+    "family": "cril-misc",
+    "gbd": "59b585a33d30e6b7a476ed52a3f0384d",
+    "n": 3151111,
+    "m": 10869059,
+    "eligible": false
+  },
+  {
+    "family": "ntil",
+    "gbd": "fed1f1b55b33c7e0f8356832d571b0bf",
+    "n": 420,
+    "m": 541603,
+    "eligible": false
+  },
+  {
+    "family": "polynomial-multiplication",
+    "gbd": "3e44926d72e94f5ceccbb69de24033b2",
+    "n": 1206085,
+    "m": 3943811,
+    "eligible": false
+  },
+  {
+    "family": "cyclic-anti-bandwidth",
+    "gbd": "31fa00368fc99b15c33c04eb6b257deb",
+    "n": 639465,
+    "m": 5076917,
+    "eligible": false
+  },
+  {
+    "family": "algorithm-equivalence-checking",
+    "gbd": "824cd6f379c23cc863e501e397092cb9",
+    "n": 4367,
+    "m": 17158,
+    "eligible": true,
+    "seconds": 0.06366819143295288
+  },
+  {
+    "family": "multiplier-circuit-miters",
+    "gbd": "5f81a94799858590a2bc96db917bf894",
+    "n": 2565,
+    "m": 8255,
+    "eligible": true,
+    "seconds": 0.06387903541326523
+  },
+  {
+    "family": "xor-shifting",
+    "gbd": "d10b8bcd1bb5977c5ffe2d1859e4335f",
+    "n": 2965,
+    "m": 10504,
+    "eligible": true,
+    "seconds": 0.06382474303245544
+  },
+  {
+    "family": "baseball-lineup",
+    "gbd": "180e6d8b61fe6bab26126b78591e324e",
+    "n": 3587746,
+    "m": 7175318,
+    "eligible": false
+  },
+  {
+    "family": "scheduling",
+    "gbd": "372021735d9e46002b862aa2a038a818",
+    "n": 12159,
+    "m": 53307,
+    "eligible": true,
+    "seconds": 0.11385943740606308
+  },
+  {
+    "family": "multiplier-circuit-miters",
+    "gbd": "8e5da99e8323af36e983a99b4df03b92",
+    "n": 2500,
+    "m": 8085,
+    "eligible": true,
+    "seconds": 0.031643109396100044
+  },
+  {
+    "family": "boxfolding",
+    "gbd": "2563ea83d8508d635cc034d80014cd72",
+    "n": 9612,
+    "m": 210064,
+    "eligible": false
+  },
+  {
+    "family": "datapath-equivalence-checking",
+    "gbd": "27495ba0093076d2e39a9b218e521ee2",
+    "n": 644,
+    "m": 2619,
+    "eligible": true,
+    "seconds": 0.0034946128726005554
+  },
+  {
+    "family": "baseball-lineup",
+    "gbd": "b54b26f38d40a687b6277c49cf85de69",
+    "n": 3560698,
+    "m": 7121306,
+    "eligible": false
+  },
+  {
+    "family": "sudoku",
+    "gbd": "7fe153ced2c966dcdeb42b6714b4d6b7",
+    "n": 842026,
+    "m": 2262695,
+    "eligible": false
+  },
+  {
+    "family": "social-golfer",
+    "gbd": "337ee3de87f824f99508e65faa6e1a0b",
+    "n": 11244,
+    "m": 100513,
+    "eligible": true,
+    "seconds": 0.16401570104062557
+  },
+  {
+    "family": "subgraph-isomorphism",
+    "gbd": "3598c10125496ad7218852effc5c711f",
+    "n": 660,
+    "m": 56654,
+    "eligible": true,
+    "seconds": 0.06393377669155598
+  },
+  {
+    "family": "multiplier-equivalence-checking",
+    "gbd": "fac2035ba83ac2d0c2d67509d3f82b94",
+    "n": 2777,
+    "m": 9204,
+    "eligible": true,
+    "seconds": 0.06389880739152431
+  },
+  {
+    "family": "knights-problem",
+    "gbd": "4551c996fc6f5fbe62b43076abb25077",
+    "n": 126152,
+    "m": 1297025,
+    "eligible": false
+  },
+  {
+    "family": "oddball-weighing",
+    "gbd": "2c458ef30d7b670f143d6c6e175e3ee9",
+    "n": 88944,
+    "m": 35644937,
+    "eligible": false
+  },
+  {
+    "family": "stedman-triples",
+    "gbd": "91e0db01b254eb78f6643328045bfeb9",
+    "n": 1841,
+    "m": 35939,
+    "eligible": true,
+    "seconds": 0.06386098451912403
+  },
+  {
+    "family": "coloring",
+    "gbd": "83ced7d9ee8058c52c9a68ded7fad0a5",
+    "n": 160,
+    "m": 21744,
+    "eligible": true,
+    "seconds": 0.1139058880507946
+  },
+  {
+    "family": "bitvector",
+    "gbd": "cc436db9fe0278663ce376e068069815",
+    "n": 249327,
+    "m": 746444,
+    "eligible": false
+  }
+]

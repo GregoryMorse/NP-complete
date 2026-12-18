@@ -89,8 +89,7 @@ struct Trace {
         }
         return true;
     }
-    bool finish(FILE *file,bool lrat,Stats &st) const {
-        if (steps.empty() || !steps.back().clause.empty() || !replay()) return false;
+    void write(FILE *file,bool lrat) const {
         int id=offset;
         if (file) for (const auto &s:steps) {
             if (lrat) std::fprintf(file,"%d ",++id);
@@ -101,6 +100,10 @@ struct Trace {
             }
             std::fputs("0\n",file);
         }
+    }
+    bool finish(FILE *file,bool lrat,Stats &st) const {
+        if (steps.empty() || !steps.back().clause.empty() || !replay()) return false;
+        write(file,lrat);
         st.proof_steps=int(steps.size());
         return true;
     }

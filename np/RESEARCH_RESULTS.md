@@ -3679,3 +3679,52 @@ The three LRAT proofs matched byte for byte. The run supports the
 existing cross-domain mechanisms on new instances. It does not show
 a new held-out solve from RR142, IR or mixed search, nor estimate
 the 0.9 score on the other 74 instances.
+
+## RR145. Prefix summaries for dense Hall certificates
+
+A [streaming compiler](native_sat/dense_hall.cpp) maintains two implications
+per prefix of each surviving column during rectangle contraction. These
+suffice for the two RAT resolvents of a new exclusion with four and
+three positive hints respectively. For k+1 rows and k slots the compiler
+uses exactly (11k^3-6k^2-2k)/3 additions and (2k^3-2k)/3 fresh variables.
+The [derivation](native_sat/PROOFS.md#prefix-certificate) includes initial
+prefix construction and the final contradiction. [Lean](formal/NPFormal/HallPrefix.lean)
+checks the implications, deficit and arithmetic. The exact counts apply
+to this implementation. Minimality and literature priority are open.
+
+On the [retired development cases](benchmarks/atlas11/README.md#retired-cases),
+a greedy clique search with exact column alignment led to independently
+checked proofs for graph coloring, exam scheduling and two channel-routing
+formulas. The 70-slot case took about 225 ms to emit a 67,149,776-byte trace.
+
+## RR146. Two certified lifts into Hall matching
+
+The [projection](native_sat/lifted_hall.cpp) composes vertex selection
+and vertex colour through products and disjunctions. The signed edge
+implications supply the projected column exclusions. On the retired
+25-vertex clique-colouring formula this yields a seven-by-six Hall
+rectangle and a checked refutation in about 111 ms of solve time.
+
+A second lift allocates slots to explicitly bounded resources. A
+failed augmentation isolates a deficit and a bounded proof by cases
+rules out overflow. Small tests cover mixed capacities up to three.
+The channel benchmarks needed only ordinary binary exclusions. No
+empirical competition win is attributed to the capacity lift here.
+These are candidate implementation results, without a priority claim.
+
+## RR147. Four held-out gains from clique-Hall with the backend fixed
+
+The [360-trial study](benchmarks/atlas11/RESULTS.md) compared the
+frozen 1.0 and 1.1 controllers with plain CaDiCaL on 60 unseen Main
+2026 instances across 27 previously seen labels. Both verified the
+same ten SAT answers. UNSAT rose from five to nine with no losses.
+The four new cases were three colouring inputs and one channel-routing
+input. All four also timed out in each of the three stock engines.
+
+The [regenerated certificates](benchmarks/atlas11/confirmed.json)
+match both 1.1 configurations by SHA-256. For 12, 15, 24 and 30 slots
+the measured LRAT additions were 6,040, 11,915, 49,520 and 97,180,
+respectively, matching RR145. All four passed independent replay.
+The projected and capacitated lifts in RR146 and the new local symmetry
+search had no incremental solves here. This is a one-seed comparison
+at a 60-second solver limit.

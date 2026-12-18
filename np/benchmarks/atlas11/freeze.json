@@ -1,0 +1,106 @@
+{
+  "sources": {
+    "np/benchmarks/atlas08/selection.json": "5228ef9299756454717d1ea265ec3a063169aab5ee68e6ddf9afda175bfd7180",
+    "np/benchmarks/atlas08/panel.py": "614218a1f15482d348c7b219edb6d232335075ac3ae0bcfdadf37f7dd6ec522a",
+    "np/benchmarks/atlas08/run.py": "a2ccc11b7aaadb9a0b43b26dc82095d6bd2fbaee70c4c142dd355292779d1850",
+    "np/competitive_sat.py": "a738d3cd117362ba8aa410d717f48b33bbdaea687b91ee7085cb586cd3b24f71",
+    "np/benchmarks/blind25/build.py": "c59ddb97f243c5f5066b7ef6570f788b2b80864a329d70b1f38d2a028698bedc",
+    "np/benchmarks/blind25/data.py": "dee017493ec2d5005bc36221b59da3e97cd129763c2d9dd09d33cca64c93042b",
+    "np/benchmarks/atlas04/panel.py": "3c20df49f4223fc358b04d0c144f572f0914072915b9e4ff402bfb7a515cfc6f",
+    "np/native_sat/bench.py": "a677eb9e2902329f77e793d8d2ad115692dff4faaa2d561c7cf66742307b90c1",
+    "np/native_sat/build.py": "ca49d40e5032bcbfb21c2a4e92444e53e197699fb4e301ccb59b8bfb84bb9f8d",
+    "np/native_sat/public.py": "80cb85aceceefd580ad740206366c7fe02f03709b1dd8d699c4e52ea6d5411cd",
+    "np/native_sat/route.py": "5c5bfb78763d72b6fae6636688827e40fbb58b359d6d8e7f5e3fe61bf7293885",
+    "np/native_sat/rewrite/run.py": "56309868485b16d837702657f3c7855cd79b59b8624ec7cb63b2bff70a9e1a7d",
+    "np/native_sat/rewrite/build.py": "7ab8ae134fdf75731e2140def1093374c8d0c195d125ddc5241e83ecf79ec976",
+    "np/optimality/memory.py": "7b6e2379566e9dce19063bbb9a7e48e5203dd50707c1c573b333cf5033fb09de",
+    "np/native_sat/affine.cpp": "d667802200dfe9e2e0253e4f0e26c4ae6a19c24e26ab11025e8319f5e77c6298",
+    "np/native_sat/dense_hall.cpp": "498a821e956877ec030ccfe3dbef77a8bc4e24b2e3f208f7bb9a9aecf3aa9c27",
+    "np/native_sat/domains.cpp": "9da6c754b9c1a3964b4500f414cc7d3e9b45d5d572bcfde6dc4b59806235eadd",
+    "np/native_sat/field.cpp": "d6620ab1b9feafe4f7bdc9942d794066b3c0b636309c06345f491b8464c64ce1",
+    "np/native_sat/flow.cpp": "60c7d40be9f236a773c80a99a75d20cb7f985f01c2d342d5d2bae3db68f52786",
+    "np/native_sat/frontend.cpp": "f2da738bde842b85f99b7f95201feee7b56960b9f52bf4f46dc870c254593066",
+    "np/native_sat/hall.cpp": "ab9c582429e88ae39a7613851c8fb2d75e24610afbf561a08f464fde201890e7",
+    "np/native_sat/lifted_hall.cpp": "4c678173b8f3e1e7b4beb8c80f63adaa18ae70feb2f8f71bb0ffc8fc473da139",
+    "np/native_sat/main.cpp": "0a9411ebf200bad771348027af7e977cb32af2d36175bbd80d7c132003b29746",
+    "np/native_sat/mixed.cpp": "f0cb9d677146ac136223296bea7b3856f86c2fe23adc0527a8ca106e5fc34553",
+    "np/native_sat/or_parity.cpp": "57249acdf473a1e68496387d4594c1ad2c48cd848608e173a011bec153a99f17",
+    "np/native_sat/order.cpp": "50b89f3ca8edccafc4802cf4532a4bdb44a8f4472ff6a592518e0a5dbaedcc37",
+    "np/native_sat/parity.cpp": "f6342e58dbfee86490dc836c5ed45f0448d2dab054ebb10b8721aebcaf8c3adf",
+    "np/native_sat/support.cpp": "a8d2d2b1a2ea3a6f3203a90efbf52eb8e8876b55a798b9745979b6fbb4cf69e8",
+    "np/native_sat/tables.cpp": "8ae6e0221383fa34af914d8d32dc0d2e34c0b2e05608ca449fad82cb4a382f2d",
+    "np/native_sat/atlas.hpp": "7a1420932db586b9cfcf38b8fa4f50b5e18fa5dc978521e0d4499517dce0e486",
+    "np/native_sat/choices.hpp": "68700a2682ddd5cdd7ac5b2b75c6b1703147d297f63443d04e6d680dee051dcd",
+    "np/native_sat/domains.hpp": "7e69d82fad0950f6449d97c81199d2235902164b0fd65ac01d7d2addc7cc98f6",
+    "np/native_sat/input.hpp": "11cd712e28245b1c7bffe4920c065169a1b913dd4ffac8d02b4ed966c04e16d1",
+    "np/native_sat/support_engine.hpp": "7d270ccd044708b1be79970e8a6696a965a733125b9ec87700c79eca120fa97a",
+    "np/native_sat/support_lift.hpp": "da50130f1f06fe1595dab8dffd0f7188227b01268b264a3c5b680f8d1bd762b9",
+    "np/native_sat/tables.hpp": "e553f3480ee876135264b08270129303666c9c9d2f68ab85ae60f2a33944da0a",
+    "np/native_sat/rewrite/rewrite.cpp": "35f1f26cf159426a47f422fb95ef79f7b8b4eeb9df469d85cef7b1bb08e08faf",
+    "np/native_sat/rewrite/adaptive.hpp": "3ffab84679c77a81afa548874382126e3d4613192ad97bb4876fb6cc995274a0",
+    "np/native_sat/rewrite/individualize.hpp": "9d990cc4d8d9c550c8ead20921e7ce91841580797762ed80af659fbebc49eef8",
+    "np/native_sat/rewrite/lex.hpp": "4df043b302c9a10ae5c483dd80e7be69618f4d89162969023302af663646fed6",
+    "np/benchmarks/atlas11/run.py": "a5685992bbb33aab446d2d308b67c049dbbd9631d33f57b02ccb3cb54992c63c",
+    "np/benchmarks/atlas11/selection.json": "886ab834ebe6783308dbd1da0a465409e0cda605804f63391cc6dd567dce2026",
+    "np/benchmarks/atlas11/panel.py": "1bdc445b62794b5ba8f0e93528289e308b3546ca41952bf3b178ec9f97a4f39b",
+    "np/native_sat/rewrite/factor.py": "62191ef9aceb154c56a2f931354b117914f6d03279eb968c6d77afe6d270c9f9",
+    "np/benchmarks/atlas10/freeze.json": "658fd59f054fdf38641725d63321089bcd7da50512b2f081472a48cec53e0496",
+    "np/benchmarks/atlas10/panel.py": "45ef752de54879051e2ece9c0d523eff2b00557bc32fbb73b6e47d9f0abcc935",
+    "np/benchmarks/atlas10/selection.json": "de2edc40b5fd73648845954cacf62205d9dffe4cc44f2997a2ea2e122c8f12e0"
+  },
+  "binaries": {
+    "atlas-front": "b7c190a6124ee1ce2b8bd85e984b71c2083d05f63b79a865642a8da5eae9f7b2",
+    "cadical": "4a0e59c6fed208ae47067cd7b8d954cf64372bced8f46b09e8666a1c586ee9f7",
+    "kissat-solver": "579bc4d375b82e76449b22d1a61769707175388b1a7650425a8bb7168ea26c52",
+    "ae-solver": "c828c33cbba170c10d7636caa605df58adb3a0586f88d393a4535046e63d0df7",
+    "lrat-check": "91666db1453a46cd1d974a42651fbdf0f5456ba152889d7e2e8f61686f914edf",
+    "drat-trim": "0a04cf569617c69e1b4099d23f26f336624a38f545c3969dfc1f5a949a553776",
+    "atlas-rewrite": "32a5e42ac79f964e17e3f32bddfb538ce48a8c51fe8f2ad2d8c66f44e5ce5c4f"
+  },
+  "order_seed": 1101726,
+  "solver_seed": 0,
+  "cap_bytes": 12000000000,
+  "seconds": 60,
+  "check_seconds": 300,
+  "engines": [
+    "cadical",
+    "kissat",
+    "ae",
+    "atlas",
+    "previous",
+    "atlas-ae"
+  ],
+  "workers": 10,
+  "policy": "Six matched arms. Auto uses plain CaDiCaL LRAT on all successful rewrites.",
+  "previous": {
+    "atlas-front": "d78605fecda5cccb7b40fcf2f83dfcda09b241a25ca5ea97d5be53238c930bef",
+    "atlas-rewrite": "a3feed738b304880a0f3f50d3b1cc65f6fa0c5bd393108e0295d48df4f44d6d5",
+    "run.py": "091f61b7d6118ec1baaf7a442b91768653a6731f8e467e77be7a03723dd23a3b"
+  },
+  "variants": {
+    "cadical": [
+      "stock",
+      "cadical"
+    ],
+    "kissat": [
+      "stock",
+      "kissat"
+    ],
+    "ae": [
+      "stock",
+      "kissat"
+    ],
+    "atlas": [
+      "auto",
+      "cadical"
+    ],
+    "previous": [
+      "auto",
+      "cadical"
+    ],
+    "atlas-ae": [
+      "auto",
+      "kissat"
+    ]
+  }
+}

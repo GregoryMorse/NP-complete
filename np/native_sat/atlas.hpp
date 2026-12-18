@@ -28,6 +28,7 @@ struct Formula {
 };
 
 struct Stats {
+    int clique = 0, capacity = 0, lifted = 0;
     int layers = 0, mixed = 0, nodes = 0;
     int field = 0, partial = 0, or_pairs = 0, or_steps = 0;
     int parity = 0, inputs = 0, forms = 0, hypotheses = 0, completions = 0;
@@ -65,6 +66,8 @@ bool sparse_hall(const Formula &, Rows, FILE *, bool, Stats &, const BeginProof 
 bool parity_refutation(const Formula &, FILE *, const Options &, Stats &, const BeginProof &);
 bool affine_model(const Formula &, Model &, Stats &, Options &);
 int field_scan(const Formula &, Model &, Stats &, FILE *, bool);
+bool lifted_hall(const Formula &,Stats &,FILE *,bool);
+bool clique_hall(const Formula &,Stats &,FILE *,bool);
 bool mixed_model(const Formula &, Model &, Stats &);
 bool or_parity(const Formula &, Stats &, FILE *, bool);
 int table_scan(const Formula &, const Options &, Model &, Stats &, FILE *, const BeginProof &);

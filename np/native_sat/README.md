@@ -1,5 +1,15 @@
 # Atlas SAT
 
+[Atlas 1.1](../benchmarks/atlas11/README.md) adds [streaming Hall
+proofs and derived choice systems](PROOFS.md#atlas-11-certified-hall-reductions),
+[local symmetry refinement](rewrite/README.md#atlas-11-local-refinement)
+and direct model recovery for complete ternary XOR systems. The automatic
+controller retains plain CaDiCaL as the default. Use `--backend ae` for
+AE-Kissat-MAB on untouched inputs. Completed rewrites still use LRAT.
+On [60 held-out inputs](../benchmarks/atlas11/RESULTS.md), Atlas 1.1
+verified 21 with AE and 19 with CaDiCaL. Against the frozen 1.0
+CaDiCaL configuration, clique-Hall accounted for all four extra solves.
+
 [Atlas 1.0](../benchmarks/atlas10/README.md) adds [finite-domain
 cover proofs, prime fields and mixed Boolean search](PROOFS.md#atlas-10-finite-domains)
 and [individualization and refinement](rewrite/README.md#atlas-10-symmetry-proposals)

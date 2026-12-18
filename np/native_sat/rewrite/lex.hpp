@@ -489,9 +489,11 @@ void rewrite(Trace &t,const Index &idx,const std::string &mode,const fs::path &d
         }
         if (group.size()<3) {
             search.fuel=4000000;
-            Individualize proposer{search};
+            Individualize proposer(search);
             group=proposer.discover();
             ir=proposer.nodes;
+            auto log=output(dir/"ir");
+            log << ir << ' ' << proposer.scanned << ' ' << proposer.fuel << ' ' << group.size() << '\n';
             slice=false;
         }
     }

@@ -1,0 +1,940 @@
+{
+  "retired": [
+    {
+      "gbd": "6ddda96839bb24cd7389d5556d3ab16d",
+      "family": "graph-coloring",
+      "widths": {
+        "2": 561210,
+        "30": 864
+      },
+      "status": "UNSAT",
+      "seconds": 0.09544468857347965,
+      "cap": 0.6,
+      "path": "clique-hall",
+      "counts": {
+        "clique": 31,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 31,
+        "rank": 0,
+        "proof_steps": 97180,
+        "projected": 0
+      },
+      "certificate": "LRAT",
+      "check_s": 0.17297223582863808,
+      "sha256": "9e7db0fead367248169cff826b12de02c24945a62736b5528318ac27aa971e8c",
+      "bytes": 4806895
+    },
+    {
+      "gbd": "1f81f7e009f501014cb23a8c2d41836f",
+      "family": "diagnosis",
+      "status": "UNKNOWN",
+      "seconds": 0.002693239599466324,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "6f1b15ebd0ac13c05fb052e5b0453f64",
+      "family": "allowable-seqence",
+      "status": "UNKNOWN",
+      "seconds": 0.002079147845506668,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "ad5b80bb4d1b60bee12163df25846801",
+      "family": "xor-shifting",
+      "widths": {
+        "1": 32,
+        "2": 756,
+        "3": 6202
+      },
+      "dag": {
+        "inputs": 32,
+        "units": 32,
+        "nonlinear_depth": 65,
+        "depth": 93,
+        "max_direct_nonlinear_fanout": 2,
+        "xor": 1456,
+        "binary_backed": 378
+      },
+      "status": "UNKNOWN",
+      "seconds": 0.03338136896491051,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "6add7e416c1126607afeb2666af330ac",
+      "family": "quantum-kochen-specker",
+      "status": "UNKNOWN",
+      "seconds": 0.08325359039008617,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "75b23436a531bbc4004f43009cb4546e",
+      "family": "ntil",
+      "status": "UNKNOWN",
+      "seconds": 0.20775450579822063,
+      "cap": 4.0,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "147ae051ca727d5b2af87223b2299fbe",
+      "family": "boxfolding",
+      "status": "UNKNOWN",
+      "seconds": 0.051152680069208145,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "3b0eeddcabf36da8642c5774ac67680c",
+      "family": "allowable-seqence",
+      "status": "UNKNOWN",
+      "seconds": 0.002897152677178383,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "c261941bfec8b89d75fee1a66a839169",
+      "family": "gray_codes",
+      "status": "UNKNOWN",
+      "seconds": 0.03605200909078121,
+      "cap": 0.6,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "2027301e88cb029e4b47b747da8a180a",
+      "family": "chnl",
+      "widths": {
+        "2": 127500,
+        "50": 102
+      },
+      "status": "UNSAT",
+      "seconds": 0.05984203703701496,
+      "cap": 0.6,
+      "path": "clique-hall",
+      "counts": {
+        "clique": 51,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 51,
+        "rank": 0,
+        "proof_steps": 453300,
+        "projected": 0
+      },
+      "certificate": "LRAT",
+      "check_s": 0.30542776733636856,
+      "sha256": "35ec5b560b384c0b98875739c478f3223b87f16f0594331d3ea6ccad1c62df2f",
+      "bytes": 22482640
+    },
+    {
+      "gbd": "626c368587dd880086afc7b3fa1e6f27",
+      "family": "sorting-networks",
+      "status": "UNKNOWN",
+      "seconds": 0.002706289291381836,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "bcdc894819cf050e57849fe84a1e8cc4",
+      "family": "chnl",
+      "widths": {
+        "2": 202000,
+        "20": 202
+      },
+      "status": "UNSAT",
+      "seconds": 0.027231158688664436,
+      "cap": 0.6,
+      "path": "clique-hall",
+      "counts": {
+        "clique": 21,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 21,
+        "rank": 0,
+        "proof_steps": 28520,
+        "projected": 0
+      },
+      "certificate": "LRAT",
+      "check_s": 0.06016409210860729,
+      "sha256": "a1b3dd036afa9856df6b63644f43f4d503fe62a8c1a03d6877b274161b538afd",
+      "bytes": 1320225
+    },
+    {
+      "gbd": "0cab9100cdd8505069301d658d085899",
+      "family": "termination-analysis",
+      "status": "UNKNOWN",
+      "seconds": 0.038221800699830055,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 1,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "2a38c5d48846ee1c35c4c40938082a16",
+      "family": "datapath-equivalence-checking",
+      "status": "UNKNOWN",
+      "seconds": 0.009649932384490967,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 6,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "5f65b4cceeb01c56e037df144309b29e",
+      "family": "subgraph-isomorphism",
+      "status": "UNKNOWN",
+      "seconds": 0.01561238057911396,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 21,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "3005623c4df6f5056a41a26d0f173e70",
+      "family": "influence-maximization",
+      "status": "UNKNOWN",
+      "seconds": 0.04993313178420067,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "5cae5c0629ce1c724746af890410cfc1",
+      "family": "ensemble-computation",
+      "status": "UNKNOWN",
+      "seconds": 0.08052925020456314,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "878bcc11e1e243680f7946bcf428f465",
+      "family": "software-verification",
+      "status": "UNKNOWN",
+      "seconds": 0.002198612317442894,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "fbf3b9f8a03a1efedae3da04622fe96e",
+      "family": "circuit-equivalence-checking",
+      "status": "UNKNOWN",
+      "seconds": 0.026370707899332047,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 1,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "5d06225b27017e9a703f10cb577cf3bf",
+      "family": "clique-coloring",
+      "widths": {
+        "2": 3000,
+        "3": 14400,
+        "6": 25,
+        "25": 7
+      },
+      "status": "UNSAT",
+      "seconds": 0.10857703164219856,
+      "cap": 0.15,
+      "path": "colour-hall",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 25,
+        "hall": 7,
+        "rank": 0,
+        "proof_steps": 86851,
+        "projected": 0
+      },
+      "certificate": "LRAT",
+      "check_s": 0.07370827905833721,
+      "sha256": "2b56cc5eff47e6b406336e902907d99c5e7dc00207d203910f8b888c0e393cbb",
+      "bytes": 5166387
+    },
+    {
+      "gbd": "40ae60a61929b6bfa2ac99ab4b9a0f7e",
+      "family": "grs-fp-comm",
+      "status": "UNKNOWN",
+      "seconds": 0.0027230996638536453,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "75429ff7acb5acb597abe01aa745c2a6",
+      "family": "random-graph-xorsat",
+      "widths": {
+        "3": 1000
+      },
+      "status": "SAT",
+      "seconds": 0.0034839529544115067,
+      "cap": 0.15,
+      "path": "xor",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 250,
+        "proof_steps": 0,
+        "projected": 250
+      },
+      "certificate": "model",
+      "check_s": 0.000967223197221756,
+      "sha256": "a7c90795fa775c052a8b7b5b4078a1d41689e82cb839ebbece0f18f5f6671564",
+      "bytes": 1529
+    },
+    {
+      "gbd": "a42230be4432b010789b6f97b090343c",
+      "family": "algebra",
+      "status": "UNKNOWN",
+      "seconds": 0.036041148006916046,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "fbd9968f5067604694f11f14c07c5527",
+      "family": "count",
+      "status": "UNKNOWN",
+      "seconds": 0.025162167847156525,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "166e1e5a9f63fcf94ddae8533fa2a090",
+      "family": "cardinality-constraints",
+      "widths": {
+        "2": 1614,
+        "3": 800,
+        "4": 317
+      },
+      "status": "UNKNOWN",
+      "seconds": 0.007335517555475235,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "92b22042a950db2a9841f08d169d1bb5",
+      "family": "exam-scheduling",
+      "widths": {
+        "2": 497700,
+        "70": 90
+      },
+      "status": "UNSAT",
+      "seconds": 0.22903048805892467,
+      "cap": 4.0,
+      "path": "clique-hall",
+      "counts": {
+        "clique": 71,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 71,
+        "rank": 0,
+        "proof_steps": 1247820,
+        "projected": 0
+      },
+      "certificate": "LRAT",
+      "check_s": 0.8645507227629423,
+      "sha256": "01e6de9fb78e2344d841eaa5f995e7a792300df90461357946e067a1383e4659",
+      "bytes": 67149776
+    },
+    {
+      "gbd": "5220b0e01fb49440531004bebbafbc44",
+      "family": "software-verification",
+      "status": "UNKNOWN",
+      "seconds": 0.0026733893901109695,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "59b585a33d30e6b7a476ed52a3f0384d",
+      "family": "cril-misc",
+      "status": "UNKNOWN",
+      "seconds": 0.001955335959792137,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "fed1f1b55b33c7e0f8356832d571b0bf",
+      "family": "ntil",
+      "status": "UNKNOWN",
+      "seconds": 0.1716066263616085,
+      "cap": 4.0,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "3e44926d72e94f5ceccbb69de24033b2",
+      "family": "polynomial-multiplication",
+      "status": "UNKNOWN",
+      "seconds": 0.0027368105947971344,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "31fa00368fc99b15c33c04eb6b257deb",
+      "family": "cyclic-anti-bandwidth",
+      "status": "UNKNOWN",
+      "seconds": 0.0023080240935087204,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "824cd6f379c23cc863e501e397092cb9",
+      "family": "algorithm-equivalence-checking",
+      "status": "UNKNOWN",
+      "seconds": 0.023518545553088188,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "5f81a94799858590a2bc96db917bf894",
+      "family": "multiplier-circuit-miters",
+      "status": "UNKNOWN",
+      "seconds": 0.06661451607942581,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "d10b8bcd1bb5977c5ffe2d1859e4335f",
+      "family": "xor-shifting",
+      "widths": {
+        "1": 32,
+        "2": 2520,
+        "3": 7952
+      },
+      "dag": {
+        "inputs": 32,
+        "units": 32,
+        "nonlinear_depth": 72,
+        "depth": 104,
+        "max_direct_nonlinear_fanout": 2,
+        "xor": 1673,
+        "binary_backed": 1260
+      },
+      "status": "UNKNOWN",
+      "seconds": 0.04506737180054188,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "180e6d8b61fe6bab26126b78591e324e",
+      "family": "baseball-lineup",
+      "status": "UNKNOWN",
+      "seconds": 0.0021774806082248688,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "372021735d9e46002b862aa2a038a818",
+      "family": "scheduling",
+      "status": "UNKNOWN",
+      "seconds": 0.06216670200228691,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "8e5da99e8323af36e983a99b4df03b92",
+      "family": "multiplier-circuit-miters",
+      "status": "UNKNOWN",
+      "seconds": 0.11061328463256359,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "2563ea83d8508d635cc034d80014cd72",
+      "family": "boxfolding",
+      "status": "UNKNOWN",
+      "seconds": 0.05181660130620003,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "27495ba0093076d2e39a9b218e521ee2",
+      "family": "datapath-equivalence-checking",
+      "status": "UNKNOWN",
+      "seconds": 0.0047481004148721695,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 7,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "b54b26f38d40a687b6277c49cf85de69",
+      "family": "baseball-lineup",
+      "status": "UNKNOWN",
+      "seconds": 0.002418195828795433,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "7fe153ced2c966dcdeb42b6714b4d6b7",
+      "family": "sudoku",
+      "status": "UNKNOWN",
+      "seconds": 0.0020909383893013,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "337ee3de87f824f99508e65faa6e1a0b",
+      "family": "social-golfer",
+      "status": "UNKNOWN",
+      "seconds": 0.0608912818133831,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "3598c10125496ad7218852effc5c711f",
+      "family": "subgraph-isomorphism",
+      "status": "UNKNOWN",
+      "seconds": 0.05300767533481121,
+      "cap": 4.0,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "fac2035ba83ac2d0c2d67509d3f82b94",
+      "family": "multiplier-equivalence-checking",
+      "status": "UNKNOWN",
+      "seconds": 0.1114406418055296,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "4551c996fc6f5fbe62b43076abb25077",
+      "family": "knights-problem",
+      "status": "TIMEOUT",
+      "seconds": 0.15749827772378922,
+      "cap": 0.15
+    },
+    {
+      "gbd": "2c458ef30d7b670f143d6c6e175e3ee9",
+      "family": "oddball-weighing",
+      "status": "UNKNOWN",
+      "seconds": 0.003186635673046112,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "91e0db01b254eb78f6643328045bfeb9",
+      "family": "stedman-triples",
+      "status": "UNKNOWN",
+      "seconds": 0.021969620138406754,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "83ced7d9ee8058c52c9a68ded7fad0a5",
+      "family": "coloring",
+      "status": "UNKNOWN",
+      "seconds": 0.008008398115634918,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    },
+    {
+      "gbd": "cc436db9fe0278663ce376e068069815",
+      "family": "bitvector",
+      "status": "UNKNOWN",
+      "seconds": 0.06589397601783276,
+      "cap": 0.15,
+      "path": "miss",
+      "counts": {
+        "clique": 0,
+        "capacity": 0,
+        "lifted": 0,
+        "hall": 0,
+        "rank": 0,
+        "proof_steps": 0,
+        "projected": 0
+      }
+    }
+  ],
+  "prior": {
+    "gbd": "a110c13186ef5785df8da4bfa2ce9a6d",
+    "family": "xor-shifting",
+    "widths": {
+      "1": 32,
+      "2": 2520,
+      "3": 7580
+    },
+    "dag": {
+      "inputs": 32,
+      "units": 32,
+      "nonlinear_depth": 72,
+      "depth": 96,
+      "max_direct_nonlinear_fanout": 2,
+      "xor": 1580,
+      "binary_backed": 1260
+    },
+    "status": "UNKNOWN",
+    "seconds": 0.04427747800946236,
+    "cap": 0.15,
+    "path": "miss",
+    "counts": {
+      "clique": 0,
+      "capacity": 0,
+      "lifted": 0,
+      "hall": 0,
+      "rank": 0,
+      "proof_steps": 0,
+      "projected": 0
+    }
+  }
+}

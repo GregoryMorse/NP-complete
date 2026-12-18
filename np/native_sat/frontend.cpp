@@ -126,8 +126,13 @@ int frontend(Dimacs &src, Options &opt, Model &m, Stats &st, FILE *proof) {
     if (opt.graph && opt.tables && tables::grouped_order(src.vars,arena,st,proof,opt.lrat)) return 20;
     Domains domains;
     auto formula = arena.unpack(src.vars);
+    if (opt.hall && opt.tables && formula.rows.size()>90000 &&
+        clique_hall(formula,st,proof,opt.lrat)) return 20;
     int result = scan(formula,opt,m,st,proof,domains,[]{});
     if (result || !opt.tables) return result;
+    if (opt.hall && formula.rows.size()<=90000 &&
+        clique_hall(formula,st,proof,opt.lrat)) return 20;
+    if (opt.hall && lifted_hall(formula,st,proof,opt.lrat)) return 20;
     if (opt.affine) {
         result=field_scan(formula,m,st,proof,opt.lrat);
         if (result) return result;
