@@ -705,3 +705,95 @@ at 24 slots. The prefix shares the bounded trace buffer with finite-domain
 proofs. All positive hints are replayed and the resulting rectangle
 is checked before emitting any prefix. Sequential and totalizer counters
 remain outside this recognizer.
+
+## Atlas 1.2 modular counting
+
+The [sweep](modular.cpp) consumes a connected set of input clauses.
+Every pair of choices in each row has a binary exclusion. Each signed
+literal x is a separate column, with incidence count h(x). Soundness
+does not require the columns to be independent. If q divides every
+h(x), the sum of all row totals is zero modulo q. Exactly one choice
+per row makes that sum n, the number of rows. A nonzero n modulo q is
+a contradiction. The recognizer selects the first suitable divisor in
+2 through 16. It checks full rows of width 3 through 256 and limits a
+component to 256 rows. These are engineering bounds.
+
+### Forward residue flags
+
+At cut i between rows, F(i,r) indicates that the running count may
+have residue r. Only the following implications are required.
+
+- Start with F(0,0) and forbid F(n,n mod q).
+- For each row bit p and residue r, F(i,r) and p=b imply F(i+1,r+b).
+  Residue indices wrap modulo q.
+
+Initially every row prefix is false and only residue zero is active
+at every cut. Fresh unit clauses set this state. Processing x appends
+it to each incident row's prefix OR. A RUP exclusion of x against the
+previous prefix uses the original pair exclusions, the initial false
+unit and the OR definitions. Consequently the prefix increases by
+exactly x, with no carry.
+
+Between the first and last incident rows, suppose j incidences precede
+a cut. Define each new flag by a fresh multiplexor. When x is false it
+copies the old flag r. When x is true it copies the old flag r−j.
+At the last cut the shift is h(x) mod q = 0, so no change is needed
+there or beyond. To re-establish a transition, first guard it by ¬x.
+Under x, the entering flag recovers the old residue. The old row bit
+is zero for touched rows and unchanged elsewhere. The previous
+transition and the output multiplexor propagate the new residue.
+For a touched row and b=0 the OR implication already supplies the guard.
+Under the negated unguarded goal the guard forces x false, so one more
+RUP step reuses the old transition. Thus no exactly-one clauses over
+the flags are necessary. At the end, each original row forces its final
+prefix true. Following n transitions reaches the forbidden flag.
+
+For a column whose extreme incident rows differ by d, the four costs
+are 4h for OR updates, 4qd for multiplexors, 2q(d+1) for transitions,
+and 2q(d+1)−qh for guards. Including initialization, final row units
+and the empty clause, the exact totals are
+
+| Quantity | Count |
+|---|---|
+| Additions | q(3n+1)+2n+1 + Σₓ [4h(x)+8qd(x)+4q−qh(x)] |
+| Fresh variables | q(n+1)+n + Σₓ [h(x)+qd(x)] |
+
+Each original pair must still be found. The number of hints in one
+prefix exclusion grows with prefix length. Linear additions per row
+for prefix ORs therefore do not imply linear total hint bytes.
+
+[Lean](../formal/NPFormal/ModularSweep.lean) checks the prefix arithmetic,
+rotation, transition transport, final obstruction and the interchange
+of the two incidence sums. The recognizer, hint IDs and cost accounting
+remain executable code. [Evidence tests](../benchmarks/atlas12/test_evidence.py)
+check the formula on the three retired complete hypergraphs.
+
+### Projection, grouped choices and counters
+
+The [projector](lifted_hall.cpp) now buffers the product and row
+definitions, checks them by propagation, and checks every cross-row
+pair before sending any clauses to the output stream. It repeats
+the deterministic pair lookups to stream exclusions and passes just
+their IDs to the dense Hall tail. Its prefix count is unchanged.
+The new tail adds (11k³−6k²−2k)/3 clauses. The screening cost estimate
+k²(k+1)n² is capped at two million. The implementation retains finite
+limits on the definitions it buffers.
+
+A second route groups choices by cross-row exclusion components and
+introduces a disjunction for each group in a row. A group can contain
+several simultaneous true literals. Its disjunction excludes the
+corresponding disjunction of another row only if all cross pairs have
+original exclusions. A missing pair aborts the attempt. The resulting
+rectangle uses the same dense proof tail.
+
+The counter route removes a proposed family of disjoint demand clauses
+and finds connected components of the remaining clauses. A candidate
+resource upper bound b requires a propagation conflict for **every**
+(b+1)-subset of that resource's input choices. Ordered input IDs
+certify these exclusions by RUP, after which the existing capacitated
+Hall translation proves a deficit. This uses only the proven upper
+bound. It does not infer a lower bound or equivalence from a one-sided
+totalizer. Search tries capacities 1 through 3, at most 25 demands,
+and one member of each resource per demand. It can miss valid systems
+with ambiguous rows or shared auxiliary variables. It does not implement
+arbitrary weighted cutting planes or general division.

@@ -105,7 +105,7 @@ def screen(src):
                     sum(len(r.split()) == 3 for r in sample)*10 >= 9*len(sample)):
                 return 4.0, small
             # Dense choice problems may need to stream a large Hall trace.
-            if n<=100_000 and 90_000<m<=800_000 and (binary or any(
+            if n<=100_000 and 30_000<m<=800_000 and (binary or any(
                     17<=len(line.split())<=81 for line in sample)):
                 return 0.6, small
             break

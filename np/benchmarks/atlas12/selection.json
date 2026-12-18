@@ -1,0 +1,171 @@
+{
+  "previous": "6c3c9d90500f3e75b8965096dffedd625ac2ab4eb41bdc29f4a2d0d4530b7a51",
+  "current": "fd35d08a982d9850c051e83e1997f2165ccb2bcce37a7ce5ff0db271f411667b",
+  "retired": "5228ef9299756454717d1ea265ec3a063169aab5ee68e6ddf9afda175bfd7180",
+  "retired10": "de2edc40b5fd73648845954cacf62205d9dffe4cc44f2997a2ea2e122c8f12e0",
+  "retired11": "886ab834ebe6783308dbd1da0a465409e0cda605804f63391cc6dd567dce2026",
+  "excluded": [
+    "circuit-multiplier",
+    "cryptography",
+    "cryptography-ascon",
+    "cryptography-cbmc",
+    "cryptography-simon",
+    "ecc-equivalence-checking",
+    "fermat",
+    "md5-equivalence-checking",
+    "minimal-disagreement-parity",
+    "minimum-disagreement-parity",
+    "multiplier-circuit-miters",
+    "multiplier-circuits",
+    "multiplier-equivalence-checking",
+    "prime-factoring",
+    "satcoin",
+    "syndrome-decoding",
+    "unknown",
+    "van-der-waerden",
+    "xor-shifting"
+  ],
+  "source": "https://benchmark-database.de/?context=cnf&track=main_2026",
+  "instances": [
+    {
+      "gbd": "30c6fa5c4f5910029b782b712844c93a",
+      "isohash": "4536086f362a3d11e319339229b2c04e",
+      "family": "linear-equations",
+      "result": "sat",
+      "filename": "6.sanitized.cnf.xz"
+    },
+    {
+      "gbd": "aa62e8cb5d38ac1b2d9eeeb8394eadeb",
+      "isohash": "3e621e149f038666a125e3b6d3ca8a40",
+      "family": "allowable-seqence",
+      "result": "sat",
+      "filename": "as-p87-l30-o6-rot-II-5678-i.sanitized.cnf.xz"
+    },
+    {
+      "gbd": "2b8cac8e1f5cad04696004e7fbf5cf2e",
+      "isohash": "6e78cae496b8b2a2617427678ceac72c",
+      "family": "ntil",
+      "result": "sat",
+      "filename": "ntil-90d-34.sanitized.cnf.xz"
+    },
+    {
+      "gbd": "4430d3502b0b5e6f4ed473437519e609",
+      "isohash": "cbfc5e4ffe927e4707393c2f0b6b4070",
+      "family": "allowable-seqence",
+      "result": "sat",
+      "filename": "as-p123-l39-o0-rot-II-4682-i.sanitized.cnf.xz"
+    },
+    {
+      "gbd": "48432767076e402d2accbf2da7260885",
+      "isohash": "cac9c7bd69b4898f7c30a44241253983",
+      "family": "school-timetabling",
+      "result": "unsat",
+      "filename": "schooltt-5-3-8-2-4-5-10-0.1-0.2-seed2.sanitized.cnf.xz"
+    },
+    {
+      "gbd": "826a01aaab9f98e8fb6d3fbbf349078b",
+      "isohash": "b9c305c7bb612aeb6b56a5ad9b8a65b9",
+      "family": "graph-coloring",
+      "result": "unsat",
+      "filename": "adv_gc_n300_k13_UNSAT_s42.sanitized.cnf.xz"
+    },
+    {
+      "gbd": "15e666a42158e3304fc3979de28a5e44",
+      "isohash": "5832d6019891b4af8e79c97117e9ef92",
+      "family": "graph-coloring",
+      "result": "unsat",
+      "filename": "adv_gc_n200_k12_UNSAT_s42.sanitized.cnf.xz"
+    },
+    {
+      "gbd": "aa4e80476e6a6ea1034e303e6b2e46dc",
+      "isohash": "73b93ea37c4cc4c42f257d0a012fbf05",
+      "family": "exam-scheduling",
+      "result": "unsat",
+      "filename": "exam_75_70.sanitized.cnf.xz"
+    },
+    {
+      "gbd": "ee44c3f464238366729bf2cb16eb412a",
+      "isohash": "669320938d1a41c56e133aff20673759",
+      "family": "stable-semantics",
+      "result": "sat",
+      "filename": "n384p5q2_vh.af_138.sanitized.cnf.xz"
+    },
+    {
+      "gbd": "8db998d5fd64f85a1847115208f73873",
+      "isohash": "44bb97d3abd1c7adc37c3b841a1467c3",
+      "family": "stable-semantics",
+      "result": "sat",
+      "filename": "Medium-result_b14.af_285.sanitized.cnf.xz"
+    },
+    {
+      "gbd": "aca9f4faabeb57a57c678d55f5bbd2f4",
+      "isohash": "9ca099dc99a1fa6e3e82511e3351cf57",
+      "family": "linear-equations",
+      "result": "sat",
+      "filename": "12.sanitized.cnf.xz"
+    },
+    {
+      "gbd": "dbbcaa7797145dfddfa4fe73ce91fdec",
+      "isohash": "e5012693b9f34568a68c85d406f71da8",
+      "family": "cyclic-anti-bandwidth",
+      "result": "unsat",
+      "filename": "cabp-M-bcsstk06.mtx.rnd-k39.sanitized.cnf.xz"
+    },
+    {
+      "gbd": "c300445f0f756c8f5d6571ebf0bb6edc",
+      "isohash": "d2a5066864d6d62866b41a641e44e31c",
+      "family": "cyclic-anti-bandwidth",
+      "result": "unsat",
+      "filename": "cabp-M-bcsstk06.mtx.rnd-k36.sanitized.cnf.xz"
+    },
+    {
+      "gbd": "32e344a5ab3af245f982678d2b751c6d",
+      "isohash": "69cb2e5bb0293f36d053bbfa3695beb5",
+      "family": "lights-out",
+      "result": "unsat",
+      "filename": "lightsout_sat_24_unbounded_totalizer_corner_0_unsat.sanitized.cnf.xz"
+    },
+    {
+      "gbd": "af8248aa34c4803bfc0add954cf2e620",
+      "isohash": "8726b0f7845c0c3bba76a04947a5623d",
+      "family": "argumentation",
+      "result": "sat",
+      "filename": "sembuster_4200.af_72.sanitized.cnf.xz"
+    },
+    {
+      "gbd": "3b608084b3caae2e9517a2d58cdcd275",
+      "isohash": "55565057ade507c94fa409d9549e7237",
+      "family": "argumentation",
+      "result": "sat",
+      "filename": "Medium-result_b9.af_268.sanitized.cnf.xz"
+    },
+    {
+      "gbd": "5d8b47745dba3fe50f9c8712be389cd5",
+      "isohash": "ba9ffae572316eb5d3c4f2732055eb0b",
+      "family": "exam-scheduling",
+      "result": "unsat",
+      "filename": "mexam_25_20_2.sanitized.cnf.xz"
+    },
+    {
+      "gbd": "0efcbd10294eb001b16b4d126923372f",
+      "isohash": "81deeef64dce494fe5a20b648a0e140d",
+      "family": "lights-out",
+      "result": "unsat",
+      "filename": "lightsout_sat_23_unbounded_direct_random50_2_unsat.sanitized.cnf.xz"
+    },
+    {
+      "gbd": "dc691557cfebca28aefe7360768389e5",
+      "isohash": "b09351eea52bd0aa108a4349f1f0875f",
+      "family": "ntil",
+      "result": "sat",
+      "filename": "ntil-90d-48.sanitized.cnf.xz"
+    },
+    {
+      "gbd": "58eaf62034046ed4fc52562869569b44",
+      "isohash": "0486c5f42a799df77d29b636fee0c8f5",
+      "family": "count",
+      "result": "unsat",
+      "filename": "count_p2_M41.sanitized.cnf.xz"
+    }
+  ]
+}

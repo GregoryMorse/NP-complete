@@ -1,0 +1,115 @@
+{
+  "sources": {
+    "np/benchmarks/atlas08/selection.json": "5228ef9299756454717d1ea265ec3a063169aab5ee68e6ddf9afda175bfd7180",
+    "np/benchmarks/atlas08/panel.py": "614218a1f15482d348c7b219edb6d232335075ac3ae0bcfdadf37f7dd6ec522a",
+    "np/benchmarks/atlas08/run.py": "a2ccc11b7aaadb9a0b43b26dc82095d6bd2fbaee70c4c142dd355292779d1850",
+    "np/competitive_sat.py": "a738d3cd117362ba8aa410d717f48b33bbdaea687b91ee7085cb586cd3b24f71",
+    "np/benchmarks/blind25/build.py": "c59ddb97f243c5f5066b7ef6570f788b2b80864a329d70b1f38d2a028698bedc",
+    "np/benchmarks/blind25/data.py": "dee017493ec2d5005bc36221b59da3e97cd129763c2d9dd09d33cca64c93042b",
+    "np/benchmarks/atlas04/panel.py": "3c20df49f4223fc358b04d0c144f572f0914072915b9e4ff402bfb7a515cfc6f",
+    "np/native_sat/bench.py": "a677eb9e2902329f77e793d8d2ad115692dff4faaa2d561c7cf66742307b90c1",
+    "np/native_sat/build.py": "ca49d40e5032bcbfb21c2a4e92444e53e197699fb4e301ccb59b8bfb84bb9f8d",
+    "np/native_sat/public.py": "80cb85aceceefd580ad740206366c7fe02f03709b1dd8d699c4e52ea6d5411cd",
+    "np/native_sat/route.py": "5c5bfb78763d72b6fae6636688827e40fbb58b359d6d8e7f5e3fe61bf7293885",
+    "np/native_sat/rewrite/run.py": "73865fb97e6cf9f0fd0f270a939028db56e0dd2065ca97703f3d0ef5ff6a8984",
+    "np/native_sat/rewrite/build.py": "7ab8ae134fdf75731e2140def1093374c8d0c195d125ddc5241e83ecf79ec976",
+    "np/optimality/memory.py": "7b6e2379566e9dce19063bbb9a7e48e5203dd50707c1c573b333cf5033fb09de",
+    "np/native_sat/affine.cpp": "d667802200dfe9e2e0253e4f0e26c4ae6a19c24e26ab11025e8319f5e77c6298",
+    "np/native_sat/dense_hall.cpp": "599e3cad691e1a8f03cbcda6e1954c25bb306338477b13e3220e96e3a73daaf4",
+    "np/native_sat/domains.cpp": "9da6c754b9c1a3964b4500f414cc7d3e9b45d5d572bcfde6dc4b59806235eadd",
+    "np/native_sat/field.cpp": "8adbf49949fca8b26d8b96c2711ff6a6f817d505bd26ebeea7e833c86f16cba9",
+    "np/native_sat/flow.cpp": "60c7d40be9f236a773c80a99a75d20cb7f985f01c2d342d5d2bae3db68f52786",
+    "np/native_sat/frontend.cpp": "d69846021d49b722e399a0991deff90d49fb47407749cc5750f376460ddcbb10",
+    "np/native_sat/hall.cpp": "ab9c582429e88ae39a7613851c8fb2d75e24610afbf561a08f464fde201890e7",
+    "np/native_sat/lifted_hall.cpp": "f2745658b3ceae1a918ec238a85756534602f8f7d4e05914ce0c8b5d4d147661",
+    "np/native_sat/main.cpp": "97b7c80d319449c8c5c9c042e66f3b70d13b5f6ded16bfecf63fdb76a3a60d81",
+    "np/native_sat/mixed.cpp": "f0cb9d677146ac136223296bea7b3856f86c2fe23adc0527a8ca106e5fc34553",
+    "np/native_sat/modular.cpp": "379fd514b12354db767101e21ab305ce4d3f834b560e667c940d0f8dac2144a7",
+    "np/native_sat/or_parity.cpp": "57249acdf473a1e68496387d4594c1ad2c48cd848608e173a011bec153a99f17",
+    "np/native_sat/order.cpp": "50b89f3ca8edccafc4802cf4532a4bdb44a8f4472ff6a592518e0a5dbaedcc37",
+    "np/native_sat/parity.cpp": "f6342e58dbfee86490dc836c5ed45f0448d2dab054ebb10b8721aebcaf8c3adf",
+    "np/native_sat/support.cpp": "a8d2d2b1a2ea3a6f3203a90efbf52eb8e8876b55a798b9745979b6fbb4cf69e8",
+    "np/native_sat/tables.cpp": "8ae6e0221383fa34af914d8d32dc0d2e34c0b2e05608ca449fad82cb4a382f2d",
+    "np/native_sat/atlas.hpp": "b33744560e682f3a4a3ad99781cf8fb427dbf70433d163fe0294f3fa8e2e062c",
+    "np/native_sat/choices.hpp": "68700a2682ddd5cdd7ac5b2b75c6b1703147d297f63443d04e6d680dee051dcd",
+    "np/native_sat/domains.hpp": "7e69d82fad0950f6449d97c81199d2235902164b0fd65ac01d7d2addc7cc98f6",
+    "np/native_sat/input.hpp": "11cd712e28245b1c7bffe4920c065169a1b913dd4ffac8d02b4ed966c04e16d1",
+    "np/native_sat/stream.hpp": "36a8c4801d748c175b01dad4e6a51d952d632001a6713d54d41901413e75e0b5",
+    "np/native_sat/support_engine.hpp": "7d270ccd044708b1be79970e8a6696a965a733125b9ec87700c79eca120fa97a",
+    "np/native_sat/support_lift.hpp": "da50130f1f06fe1595dab8dffd0f7188227b01268b264a3c5b680f8d1bd762b9",
+    "np/native_sat/tables.hpp": "e553f3480ee876135264b08270129303666c9c9d2f68ab85ae60f2a33944da0a",
+    "np/native_sat/rewrite/rewrite.cpp": "35f1f26cf159426a47f422fb95ef79f7b8b4eeb9df469d85cef7b1bb08e08faf",
+    "np/native_sat/rewrite/adaptive.hpp": "3ffab84679c77a81afa548874382126e3d4613192ad97bb4876fb6cc995274a0",
+    "np/native_sat/rewrite/individualize.hpp": "9d990cc4d8d9c550c8ead20921e7ce91841580797762ed80af659fbebc49eef8",
+    "np/native_sat/rewrite/lex.hpp": "4df043b302c9a10ae5c483dd80e7be69618f4d89162969023302af663646fed6",
+    "np/benchmarks/atlas12/run.py": "bee094699184f59104cd7676e6696349073f126797e16522ee771893fc4c18f9",
+    "np/benchmarks/atlas12/selection.json": "a543ddb98577092976a20d521aa20820b5e06022c4282ab30b9a835c39c9468d",
+    "np/benchmarks/atlas12/panel.py": "b99d84dbda85fac213c931d09c52ef1146257e854e9b3057fe6476255db6d95e",
+    "np/benchmarks/atlas11/run.py": "a5685992bbb33aab446d2d308b67c049dbbd9631d33f57b02ccb3cb54992c63c",
+    "np/benchmarks/atlas11/panel.py": "1bdc445b62794b5ba8f0e93528289e308b3546ca41952bf3b178ec9f97a4f39b",
+    "np/benchmarks/atlas10/panel.py": "45ef752de54879051e2ece9c0d523eff2b00557bc32fbb73b6e47d9f0abcc935",
+    "np/native_sat/rewrite/factor.py": "62191ef9aceb154c56a2f931354b117914f6d03279eb968c6d77afe6d270c9f9",
+    "np/benchmarks/atlas11/freeze.json": "821417caebc3e95fd2a0d7647b542fd54b07cc261c34e34e34eebffadbdefc50",
+    "np/benchmarks/atlas11/selection.json": "886ab834ebe6783308dbd1da0a465409e0cda605804f63391cc6dd567dce2026"
+  },
+  "binaries": {
+    "atlas-front": "0530df6809aa7a245f35bf2ad56d13f1b9e8e2aaa9430a3318ab71c923fc2d45",
+    "cadical": "e395e5d7e4e2104a2a4ce1ed7939180926b334f5771cb72c95551326dcca8e6c",
+    "kissat-solver": "c2f6ba5104ce8b66a22c722ddd1545eec20affa640fd151b378225c708e55687",
+    "ae-solver": "60f1bcee6ebad2a45fb007694034366c01e93f1841eb1668e940debb1346e031",
+    "lrat-check": "bcfd9e63b3a05ded7198875dd31e7f5aaa6fb122d8dc133cdd06507b66520cb9",
+    "drat-trim": "62edef0ac9fa44af3756b4243b31e4933148b0c8da4b73ae506278c76b1a9b21",
+    "atlas-rewrite": "32a5e42ac79f964e17e3f32bddfb538ce48a8c51fe8f2ad2d8c66f44e5ce5c4f"
+  },
+  "order_seed": 1201726,
+  "solver_seed": 0,
+  "cap_bytes": 12000000000,
+  "seconds": 60,
+  "check_seconds": 300,
+  "engines": [
+    "cadical",
+    "kissat",
+    "ae",
+    "atlas",
+    "previous",
+    "atlas-ae",
+    "atlas-kissat"
+  ],
+  "workers": 10,
+  "policy": "Seven matched arms. Auto uses plain CaDiCaL LRAT on all successful rewrites.",
+  "previous": {
+    "atlas-front": "b7c190a6124ee1ce2b8bd85e984b71c2083d05f63b79a865642a8da5eae9f7b2",
+    "atlas-rewrite": "32a5e42ac79f964e17e3f32bddfb538ce48a8c51fe8f2ad2d8c66f44e5ce5c4f",
+    "run.py": "56309868485b16d837702657f3c7855cd79b59b8624ec7cb63b2bff70a9e1a7d"
+  },
+  "variants": {
+    "cadical": [
+      "stock",
+      "cadical"
+    ],
+    "kissat": [
+      "stock",
+      "kissat"
+    ],
+    "ae": [
+      "stock",
+      "kissat"
+    ],
+    "atlas": [
+      "auto",
+      "cadical"
+    ],
+    "previous": [
+      "auto",
+      "cadical"
+    ],
+    "atlas-ae": [
+      "auto",
+      "kissat"
+    ],
+    "atlas-kissat": [
+      "auto",
+      "kissat"
+    ]
+  }
+}

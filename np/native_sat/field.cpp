@@ -83,6 +83,14 @@ bool shortened(const Formula &p, Model &m, Stats &st) {
         if (a[0]!=a[1] && a[1]!=a[2]) groups[a] |= 1u<<mask;
     }
     Field field(p.vars);
+    int units=0;
+    for (const auto &row:p.rows) if (row.size()==1) {
+        Line eq;
+        eq.rhs=row[0]>0;
+        eq.terms.emplace_back(std::abs(row[0])-1,1);
+        if (!field.insert(std::move(eq))) return false;
+        ++units;
+    }
     int partial=0, full=0;
     for (const auto &[a,bad]:groups) {
         int n=__builtin_popcount(bad);
@@ -93,7 +101,7 @@ bool shortened(const Formula &p, Model &m, Stats &st) {
         if (!field.insert(std::move(eq))) return false;
         if (n==3) ++partial; else ++full;
     }
-    bool pure=!partial && full && 4*full==int(p.rows.size()) && size_t(full)==groups.size();
+    bool pure=!partial && full && 4*full+units==int(p.rows.size()) && size_t(full)==groups.size();
     if (!pure && (!partial || p.vars-field.rank>12)) return false;
     Row bits(p.vars);
     Model candidate(p.vars+1);
@@ -335,7 +343,8 @@ int field_scan(const Formula &p,Model &m,Stats &st,FILE *proof,bool lrat) {
         if (r.empty() || r.size()>11) return 0;
         ++count[r.size()];
     }
-    if (p.vars<=8192 && !count[4] && (count[2] || count[3]==int(p.rows.size())) && count[3]>=3 && shortened(p,m,st)) return 10;
+    if (p.vars<=8192 && !count[4] && (count[2] || count[3]+count[1]==int(p.rows.size()))
+            && count[3]>=3 && shortened(p,m,st)) return 10;
     if (!count[2] || (count[3]+count[4]<2)) return 0;
     try {
         choices::Cells cells(p);

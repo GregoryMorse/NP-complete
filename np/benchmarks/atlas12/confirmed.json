@@ -1,0 +1,41 @@
+[
+  {
+    "gbd": "5d8b47745dba3fe50f9c8712be389cd5",
+    "steps": 42401,
+    "proof_bytes": 1753225,
+    "sha256": "2ae545412dae81f5405fa82a4f25378a09ecadbb1a72dc5f5064dfcde1e3f5c1",
+    "path": "twin-hall",
+    "modulus": 0,
+    "groups": 25,
+    "columns": 40,
+    "twins": 20,
+    "hall": 21
+  },
+  {
+    "gbd": "58eaf62034046ed4fc52562869569b44",
+    "steps": 193851,
+    "proof_bytes": 9020566,
+    "sha256": "457f94d1ee35821f7fdd960728eb166d1e72b857b8fe81ed9405d94ec6a89e9a",
+    "path": "modular",
+    "modulus": 2,
+    "groups": 41,
+    "columns": 820,
+    "twins": 0,
+    "hall": 0
+  },
+  {
+    "gbd": "32e344a5ab3af245f982678d2b751c6d",
+    "option": "--parity-core",
+    "widths": {
+      "1": 576,
+      "3": 7596
+    },
+    "seconds": 0.008225154131650925,
+    "status": "UNSAT",
+    "steps": 9456,
+    "core": 882,
+    "sha256": "bcb8605e19be967be12aab03495d9697d0ee360527783767032eede0f935259b",
+    "proof_bytes": 505580,
+    "check_s": 0.019326165318489075
+  }
+]

@@ -1,5 +1,13 @@
 # Atlas SAT
 
+[Atlas 1.2](../benchmarks/atlas12/README.md) adds modular counting
+certificates, streaming clique-colouring projection, grouped Hall
+choices and propagation-certified capacity bounds. On a
+[20-input pilot](../benchmarks/atlas12/RESULTS.md), 1.2 + CaDiCaL
+verified 13 versus 11 for 1.1 + CaDiCaL. Count and exam scheduling
+provided the two new proofs. Atlas + AE verified 14 and Atlas +
+Kissat verified 13.
+
 [Atlas 1.1](../benchmarks/atlas11/README.md) adds [streaming Hall
 proofs and derived choice systems](PROOFS.md#atlas-11-certified-hall-reductions),
 [local symmetry refinement](rewrite/README.md#atlas-11-local-refinement)

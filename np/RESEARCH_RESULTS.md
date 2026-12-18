@@ -3728,3 +3728,45 @@ respectively, matching RR145. All four passed independent replay.
 The projected and capacitated lifts in RR146 and the new local symmetry
 search had no incremental solves here. This is a one-seed comparison
 at a 60-second solver limit.
+
+## RR148. Forward residue flags for modular exact-one certificates
+
+The [modular sweep](native_sat/modular.cpp) processes signed columns
+of a recovered exact-one incidence system. A column that meets h rows
+with extreme indices d apart rotates d internal cuts. A multiple of q
+incidences leaves the final cut unchanged. Only forward reachability
+of the residue flags is needed. A guard for the false value of each
+touched new row bit can reuse an OR implication. This implementation
+uses 4h + 8qd + 4q - qh additions per column, plus q(3n+1)+2n+1 per
+n-row certificate. The [proof notes](native_sat/PROOFS.md#atlas-12-modular-counting)
+explain hint growth. [Lean](formal/NPFormal/ModularSweep.lean) checks
+the modular obstruction and transport lemmas. The size formula is
+specific to this construction. Optimality and priority are open.
+
+For the [development inputs](benchmarks/atlas12/retired12.json) with
+25 and 33 points paired and 19 points grouped into triples, the proofs
+used 45,403, 102,347 and 247,308 additions. The [held-out 41-point
+case](benchmarks/atlas12/confirmed.json) used 193,851. All matched the
+formula and passed independent LRAT replay.
+
+## RR149. Grouped choices and streaming Hall projection
+
+The [grouped-choice route](native_sat/lifted_hall.cpp) proves one
+exclusion between two group disjunctions from all cross-pair exclusions.
+It requires no uniqueness inside a group. On two exam-scheduling cases
+the compiler obtained 21-by-20 deficits, with 42,401 additions apiece.
+The same dense tail now accepts streamed exclusions between projected
+colour products. The 25-vertex, seven-colour clique case required
+133,460 prefix additions and 1,155 tail additions. These are engineering
+results with no literature-priority claim.
+
+## RR150. Matched seven-arm pilot on 20 new instances
+
+The [140-trial pilot](benchmarks/atlas12/RESULTS.md) yielded two wins
+and no losses for 1.2 against 1.1 with the same CaDiCaL backend. RR148
+and RR149 each contributed one new refutation. All three 1.2 arms
+generated the same proof digest for each of those two inputs. The AE
+arm verified 14, versus 13 for both Kissat and CaDiCaL. A single
+school-timetabling instance accounts for that gap. The pilot used
+one seed, ten SAT and ten UNSAT cases from familiar families. A later
+explicit parity-core check of a shared miss is separate from all scores.

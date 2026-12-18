@@ -28,6 +28,7 @@ struct Formula {
 };
 
 struct Stats {
+    int modulus = 0, twins = 0, bounds = 0;
     int clique = 0, capacity = 0, lifted = 0;
     int layers = 0, mixed = 0, nodes = 0;
     int field = 0, partial = 0, or_pairs = 0, or_steps = 0;
@@ -67,6 +68,8 @@ bool parity_refutation(const Formula &, FILE *, const Options &, Stats &, const 
 bool affine_model(const Formula &, Model &, Stats &, Options &);
 int field_scan(const Formula &, Model &, Stats &, FILE *, bool);
 bool lifted_hall(const Formula &,Stats &,FILE *,bool);
+bool projected_hall(const Formula &,Stats &,FILE *,bool);
+bool modular_cover(const Formula &,Stats &,FILE *,bool);
 bool clique_hall(const Formula &,Stats &,FILE *,bool);
 bool mixed_model(const Formula &, Model &, Stats &);
 bool or_parity(const Formula &, Stats &, FILE *, bool);

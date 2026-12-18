@@ -1,0 +1,20 @@
+{
+  "archive_status": "collected",
+  "freeze_sha256": "418912eff0ee962082279ce1fe476b5812b2716a970b46d04e79d30c4409cfb6",
+  "shards": [
+    {
+      "shard": 0,
+      "inputs_sha256": "9458a76c790b650f1c48e29957ce799bd1430b3f1396b8db701da5fff51658b2",
+      "file": "results12-0.json",
+      "trial_log_lines": 70,
+      "sha256": "1188f67f9b0d58605b4083941f77389f2df7a27705c4585f7831739f61360df0"
+    },
+    {
+      "shard": 1,
+      "inputs_sha256": "79454596513582928e541c7e9cae30c8f9d51fd3363a8a27a1324a975fe75021",
+      "file": "results12-1.json",
+      "trial_log_lines": 70,
+      "sha256": "a69047bdc8c6b4ceb0500d92b93ff04114a4b01d4978c4a94d4035a942cdf5c8"
+    }
+  ]
+}

@@ -2,42 +2,11 @@
 // verified before the first extension. Prefixes avoid repeated searches
 // through the complete pairwise input during rectangle contraction.
 #include "domains.hpp"
-#include <charconv>
+#include "stream.hpp"
 #include <numeric>
 
 namespace atlas {
 namespace {
-struct Emit {
-    FILE *f;
-    bool lrat;
-    int id,vars;
-    char data[65536];
-    size_t used=0;
-
-    void flush() {
-        if (std::fwrite(data,1,used,f)!=used) throw std::runtime_error("Hall write failed");
-        used=0;
-    }
-    void number(int n) {
-        if (used+16>sizeof(data)) flush();
-        auto end=std::to_chars(data+used,data+used+12,n).ptr;
-        *end++=' ';
-        used=size_t(end-data);
-    }
-    int add(const Row &cl,const Row &h={}) {
-        ++id;
-        if (lrat) number(id);
-        for (int l:cl) number(l);
-        number(0);
-        if (lrat) {
-            for (int x:h) number(x);
-            number(0);
-        }
-        data[used-1]='\n';
-        return id;
-    }
-};
-
 // For a column x[0..k], p[i] abbreviates x[0] OR ... OR x[i].
 // mutex[i] forbids p[i-1] together with x[i]. No prefix at k is needed.
 struct Column {
@@ -93,6 +62,8 @@ Column reduce(Emit &t,int k,const Column &a,const Column &b,Rows &forward) {
     return y;
 }
 
+} // namespace
+
 void certify(Emit &t,const Rows &x,Row alo,const Rows &exclude) {
     int n=int(x[0].size());
     std::vector<Column> columns;
@@ -136,6 +107,7 @@ void certify(Emit &t,const Rows &x,Row alo,const Rows &exclude) {
     t.flush();
 }
 
+namespace {
 // A directed entry stores one excluded alternative of a target row.
 // A missing or ambiguous match may hide a clique. Emission requires
 // every individual aligned pair to have an original binary clause.
