@@ -1,0 +1,12 @@
+{
+  "binary-tree-parity": {
+    "rank": 1019,
+    "subsumed": 165,
+    "free": 4,
+    "models": 1
+  },
+  "equivalence-chain-principle": {
+    "exact_one_rows": 2793,
+    "all_negative_binaries": 58653
+  }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "family": "linear-equations",
+    "sha256": "f9f65b27b17e25f973fc52eccb3847aaf9cd55ee0f34ef4c7bc7c8ed64feb4a8",
+    "projected": 360,
+    "rank": 360,
+    "partial": 0,
+    "hypotheses": 0,
+    "or_pairs": 0,
+    "or_steps": 0,
+    "core_rows": 0,
+    "copies": 0,
+    "flips": 0,
+    "proof_steps": 0
+  }
+]

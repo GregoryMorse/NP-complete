@@ -1,0 +1,10 @@
+{
+  "family": "or_randxor",
+  "status": "UNSAT",
+  "solve": 16.661126835271716,
+  "raw": "c10b80d037bfae3172b3c023e5e1365c3d7f5f51ebc91253b8e2ba113c06e93b",
+  "changed": 394,
+  "check": 2.986178820952773,
+  "sha256": "0386736b2497503c53bcc05cbd25062590d4b98b8dec9c11203b1a6eac38aa23",
+  "bytes": 243393887
+}

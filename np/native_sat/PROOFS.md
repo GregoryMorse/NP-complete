@@ -378,3 +378,75 @@ mutexes get new IDs. Preflight restricts this path to 255 columns and
 a fill and pair-work budget. The dense grouped certificate above remains
 available separately. Extended-resolution chessboard proofs have prior
 art, including [Bryant and Heule's BDD construction](https://arxiv.org/abs/2105.00885).
+
+## Finite-field models and OR projection
+
+The [0.9 regression study](../benchmarks/atlas09/README.md) adds two
+model proposers and a direct LRAT/DRAT proof path to `atlas-front`.
+The original structural passes run first. The integrated `atlas-sat`
+CDCL binary retains its previous schedule.
+
+### Two bounded model finders
+
+[Field elimination](field.cpp) stores sparse rows and normalizes a
+nonzero pivot by multiplying by itself in GF(2) or GF(3). The highest
+numbered variable is the pivot. Back substitution in increasing order
+uses only previously determined coordinates. Neither model proposer
+reports UNSAT. Exhausting the work budget returns control to the solver.
+
+* For ternary clauses, group by unsigned support. When three or four
+  forbidden points all have the same parity, tentatively complete
+  that parity and row-reduce. With at most twelve free bits enumerate
+  candidates within a work limit. A missing fourth point can remove
+  a valid assignment from the search. Check every proposed witness
+  against **all** input clauses, including the binary residual.
+* For disjoint signed triples, propose a one-hot assignment. Map the
+  three literal positions to 0, 1, 2. Each negative four-tuple forbids
+  one of 81 assignments to four cells. For supports with 54 distinct
+  forbidden points try the eight nonzero coefficient patterns modulo
+  scaling. A candidate linear form with one common value on every
+  remaining point defines an affine plane. It has exactly 27 points
+  because the fourth coefficient is nonzero. Assign free trits zero
+  and check the decoded model in the original CNF.
+
+### Reversing OR substitution with certificates
+
+[The projector](or_parity.cpp) proposes signed pairs (a,b) using exact
+occurrence lists of their literals. Every active variable must have
+an unambiguous owner. Each reduced support must contain three distinct
+pairs and one complete forbidden parity. These tests alone cannot
+authorize an inference. The projector must find all branches below
+every reduced clause by exact signed lookup.
+
+Introduce the fresh variable z for a ∨ b. Add (z ∨ ¬a) and (z ∨ ¬b)
+by vacuous RAT, followed by (¬z ∨ a ∨ b) with both previous IDs as
+negative RAT hints. Both resolvents are tautologies. To replace a
+positive pair by z, assuming ¬z propagates ¬a and ¬b and the old
+clause conflicts. To replace a negative pair, derive D ∨ ¬a and
+D ∨ ¬b from their subtrees. Together with the definition these imply
+D ∨ ¬z by RUP. Both children retain every deeper macro literal.
+Missing leaves abort a dry run before any proof bytes are written.
+
+For q negative literals in a projected clause the binary tree has
+2^q−1 internal additions. Each of its 2^q leaves needs one additional
+step if a positive coordinate is present. With three negative literals
+the leaf already has an input ID. Summing over the four clauses of a
+ternary equation costs 22 additions when the forbidden points have even
+parity and 16 for odd parity. For B introduced pairs, E even tables and
+O odd tables, the exact prefix length is **3B + 22E + 16O**. Pass the
+derived clause IDs and updated variable and clause bounds to
+[projected parity cancellation](parity.cpp). The [Lean development](../formal/NPFormal/OrProjection.lean)
+checks the definition, recursive collapse and counts. The signed-pair
+detector, ID matching and proof emission remain outside the formal proof.
+
+### Factor output compatibility
+
+The separate [factor adapter](rewrite/factor.py) projects CaDiCaL
+`--modelalllits` answers to original DIMACS variable IDs for
+`--mode factor --backend cadical`. Original variables must still be
+assigned once and the model must satisfy the input. For LRAT, negative
+IDs begin RAT groups. Order groups by increasing absolute ID, preserving
+the initial RUP hints and each group's internal propagation sequence.
+Replay against the original CNF is mandatory. The conversion time is
+charged to solving. The [measured comparison](../benchmarks/atlas09/RESULTS.md)
+retains the two unscored failures from before this adapter was installed.

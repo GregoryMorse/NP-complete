@@ -1,5 +1,21 @@
 # Atlas SAT
 
+[Atlas 0.9](../benchmarks/atlas09/README.md) adds [finite-field model
+recovery and OR-to-parity proofs](PROOFS.md#finite-field-models-and-or-projection).
+The automatic block search also handles colour subsets and overlapping
+choice clauses. With the optional AE-Kissat-MAB fallback it verified
+14/44 cases on the retired panel. This is a regression result.
+Build the [controller and pinned references](../benchmarks/atlas08/README.md#reproduction),
+then run
+
+```sh
+python -m np.native_sat.rewrite.run input.cnf --mode auto --backend ae --proof result.proof
+```
+
+The default fallback remains CaDiCaL. The controller checks structural
+and rewritten refutations as LRAT, and untouched Kissat or AE
+refutations as DRAT. The standalone `atlas-sat` binary remains separate.
+
 The [0.8 controller](../benchmarks/atlas08/README.md) runs the standalone
 structural frontend, then tries a [partial signed block sort](rewrite/CHAIN.md#adaptive-partial-selection)
 before one uninterrupted CDCL call. A completed chain uses CaDiCaL for

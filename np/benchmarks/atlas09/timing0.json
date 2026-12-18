@@ -1,0 +1,212 @@
+[
+  {
+    "gbd": "12ac1c71ff0405cc150c2a2db6c4a255",
+    "family": "exam-scheduling",
+    "us": [
+      {
+        "trace": 25613,
+        "index": 60145,
+        "refine": 8510,
+        "incident": 5787,
+        "initial": 213743,
+        "slices": 388
+      },
+      {
+        "trace": 25800,
+        "index": 59485,
+        "refine": 8439,
+        "incident": 5812,
+        "initial": 210870,
+        "slices": 380
+      },
+      {
+        "trace": 26022,
+        "index": 61016,
+        "refine": 8510,
+        "incident": 6001,
+        "initial": 214789,
+        "slices": 383
+      }
+    ]
+  },
+  {
+    "gbd": "e55a49d8065d65650f24c0f3ecef30b6",
+    "family": "maxsat-optimum",
+    "us": [
+      {
+        "trace": 30752,
+        "index": 58312,
+        "refine": 22178,
+        "incident": 16721,
+        "initial": 144688,
+        "slices": 24794
+      },
+      {
+        "trace": 30587,
+        "index": 58737,
+        "refine": 22078,
+        "incident": 16714,
+        "initial": 144417,
+        "slices": 24400
+      },
+      {
+        "trace": 30470,
+        "index": 58085,
+        "refine": 22554,
+        "incident": 17041,
+        "initial": 144109,
+        "slices": 23456
+      }
+    ]
+  },
+  {
+    "gbd": "74931e82fd208ed949fa44bccd80df6b",
+    "family": "subsumptiontest",
+    "us": [
+      {
+        "trace": 244857
+      },
+      {
+        "trace": 243637
+      },
+      {
+        "trace": 245383
+      }
+    ]
+  },
+  {
+    "gbd": "1236c1406a2749b8022b5196e93de589",
+    "family": "ntil",
+    "us": [
+      {
+        "trace": 20929,
+        "index": 35664,
+        "refine": 6862,
+        "incident": 3825,
+        "initial": 338781,
+        "slices": 2916
+      },
+      {
+        "trace": 21458,
+        "index": 36617,
+        "refine": 6861,
+        "incident": 3876,
+        "initial": 338349,
+        "slices": 2852
+      },
+      {
+        "trace": 20997,
+        "index": 36748,
+        "refine": 6909,
+        "incident": 3895,
+        "initial": 337860,
+        "slices": 2807
+      }
+    ]
+  },
+  {
+    "gbd": "f497bda3018958d7ba2d1cd99da3982e",
+    "family": "graph-coloring",
+    "us": [
+      {
+        "trace": 2015,
+        "index": 3425,
+        "refine": 665,
+        "incident": 585,
+        "initial": 6006,
+        "slices": 654
+      },
+      {
+        "trace": 2015,
+        "index": 3440,
+        "refine": 672,
+        "incident": 612,
+        "initial": 6162,
+        "slices": 663
+      },
+      {
+        "trace": 1962,
+        "index": 3524,
+        "refine": 673,
+        "incident": 578,
+        "initial": 6328,
+        "slices": 676
+      }
+    ]
+  },
+  {
+    "gbd": "f8443057c188f6c9cfb711ff3d4aa6ff",
+    "family": "quantum-kochen-specker",
+    "us": [
+      {
+        "trace": 137162
+      },
+      {
+        "trace": 140250
+      },
+      {
+        "trace": 138875
+      }
+    ]
+  },
+  {
+    "gbd": "2c4491c50d4df86e7c1838083cedc703",
+    "family": "boxfolding",
+    "us": [
+      {
+        "trace": 28357,
+        "index": 43713,
+        "refine": 10618,
+        "incident": 6326,
+        "initial": 156774,
+        "slices": 188403
+      },
+      {
+        "trace": 28461,
+        "index": 45166,
+        "refine": 10743,
+        "incident": 6409,
+        "initial": 155453,
+        "slices": 189604
+      },
+      {
+        "trace": 27918,
+        "index": 43230,
+        "refine": 10687,
+        "incident": 6378,
+        "initial": 156110,
+        "slices": 189309
+      }
+    ]
+  },
+  {
+    "gbd": "d8225a58e2ca7c2fb93c533f406c02d5",
+    "family": "antibandwidth",
+    "us": [
+      {
+        "trace": 15708,
+        "index": 34295,
+        "refine": 7327,
+        "incident": 6014,
+        "initial": 30554,
+        "slices": 1931
+      },
+      {
+        "trace": 15689,
+        "index": 32544,
+        "refine": 7355,
+        "incident": 5994,
+        "initial": 30338,
+        "slices": 1917
+      },
+      {
+        "trace": 15938,
+        "index": 34136,
+        "refine": 7540,
+        "incident": 6281,
+        "initial": 30611,
+        "slices": 1916
+      }
+    ]
+  }
+]

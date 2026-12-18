@@ -1,0 +1,30 @@
+[
+  {
+    "family": "or_randxor",
+    "sha256": "3e82d73b533f8059b9a217de1e71bdfa95a1c4a1235dcf519be268e310e879a0",
+    "projected": 600,
+    "rank": 0,
+    "partial": 0,
+    "hypotheses": 0,
+    "or_pairs": 572,
+    "or_steps": 13158,
+    "core_rows": 190,
+    "copies": 29,
+    "flips": 396,
+    "proof_steps": 18916
+  },
+  {
+    "family": "binary-tree-parity",
+    "sha256": "04f102c5b585d9384627dd54a227af7e01895eabe26feefb2503b5239ae0ad25",
+    "projected": 1022,
+    "rank": 1019,
+    "partial": 165,
+    "hypotheses": 6,
+    "or_pairs": 0,
+    "or_steps": 0,
+    "core_rows": 0,
+    "copies": 0,
+    "flips": 0,
+    "proof_steps": 0
+  }
+]

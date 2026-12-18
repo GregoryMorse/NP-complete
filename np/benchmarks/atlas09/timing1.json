@@ -1,0 +1,197 @@
+[
+  {
+    "gbd": "757d64688ac60cba697a980dfbbf5075",
+    "family": "chnl",
+    "us": [
+      {
+        "trace": 29159,
+        "index": 64730,
+        "refine": 7795,
+        "incident": 4944,
+        "initial": 632716,
+        "slices": 136407
+      },
+      {
+        "trace": 29122,
+        "index": 64943,
+        "refine": 7844,
+        "incident": 4898,
+        "initial": 654398,
+        "slices": 137799
+      },
+      {
+        "trace": 29054,
+        "index": 65243,
+        "refine": 7738,
+        "incident": 4913,
+        "initial": 648957,
+        "slices": 137533
+      }
+    ]
+  },
+  {
+    "gbd": "2b35377a7b95f24449a3b607b61fff05",
+    "family": "agile",
+    "us": [
+      {
+        "trace": 15477,
+        "index": 23184,
+        "refine": 5327,
+        "incident": 5952,
+        "initial": 22810,
+        "slices": 1870
+      },
+      {
+        "trace": 15462,
+        "index": 23156,
+        "refine": 5396,
+        "incident": 6012,
+        "initial": 22627,
+        "slices": 1869
+      },
+      {
+        "trace": 15549,
+        "index": 23726,
+        "refine": 5334,
+        "incident": 5992,
+        "initial": 22875,
+        "slices": 1902
+      }
+    ]
+  },
+  {
+    "gbd": "97af3e49faef7cf67794928b6690b67c",
+    "family": "stable-semantics",
+    "us": [
+      {
+        "trace": 80446
+      },
+      {
+        "trace": 81323
+      },
+      {
+        "trace": 81107
+      }
+    ]
+  },
+  {
+    "gbd": "b358bf7111086fd6d60b11c2f01465b8",
+    "family": "automata-synchronization",
+    "us": [
+      {
+        "trace": 21040,
+        "index": 28227,
+        "refine": 8440,
+        "incident": 7782,
+        "initial": 4067,
+        "slices": 779
+      },
+      {
+        "trace": 20546,
+        "index": 27177,
+        "refine": 8344,
+        "incident": 7828,
+        "initial": 4001,
+        "slices": 780
+      },
+      {
+        "trace": 20462,
+        "index": 27489,
+        "refine": 8376,
+        "incident": 7790,
+        "initial": 4056,
+        "slices": 770
+      }
+    ]
+  },
+  {
+    "gbd": "dc7817dfa2817916b266c1cfacd2ee66",
+    "family": "ramsey",
+    "us": [
+      {
+        "trace": 26944,
+        "index": 31838,
+        "refine": 9883,
+        "incident": 5808,
+        "initial": 55882,
+        "slices": 5152
+      },
+      {
+        "trace": 26624,
+        "index": 31103,
+        "refine": 9863,
+        "incident": 5730,
+        "initial": 53903,
+        "slices": 4802
+      },
+      {
+        "trace": 26818,
+        "index": 31022,
+        "refine": 9879,
+        "incident": 5741,
+        "initial": 54065,
+        "slices": 4522
+      }
+    ]
+  },
+  {
+    "gbd": "8f5bca645bd8738eb74c2e1dc284774a",
+    "family": "social-golfer",
+    "us": [
+      {
+        "trace": 24345,
+        "index": 36623,
+        "refine": 8954,
+        "incident": 8325,
+        "initial": 151355,
+        "slices": 117390
+      },
+      {
+        "trace": 24405,
+        "index": 36376,
+        "refine": 9042,
+        "incident": 8373,
+        "initial": 151514,
+        "slices": 117443
+      },
+      {
+        "trace": 24727,
+        "index": 36679,
+        "refine": 9031,
+        "incident": 8408,
+        "initial": 151720,
+        "slices": 117625
+      }
+    ]
+  },
+  {
+    "gbd": "123c397f55eeae78c45e8d973b8e9dce",
+    "family": "bioinformatics",
+    "us": [
+      {
+        "trace": 14942,
+        "index": 20700,
+        "refine": 3634,
+        "incident": 2022,
+        "initial": 95383,
+        "slices": 2089
+      },
+      {
+        "trace": 15173,
+        "index": 20636,
+        "refine": 3599,
+        "incident": 2002,
+        "initial": 96842,
+        "slices": 2130
+      },
+      {
+        "trace": 14668,
+        "index": 20317,
+        "refine": 3603,
+        "incident": 2010,
+        "initial": 95882,
+        "slices": 2113
+      }
+    ]
+  }
+]

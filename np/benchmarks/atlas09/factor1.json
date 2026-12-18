@@ -1,0 +1,8 @@
+{
+  "family": "cardinality-constraints",
+  "status": "SAT",
+  "seconds": 0.7298285439610481,
+  "variables": 647,
+  "extra": 102,
+  "projected": true
+}

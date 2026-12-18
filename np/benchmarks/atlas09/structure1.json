@@ -1,0 +1,12 @@
+{
+  "xor-shifting": {
+    "binary_backed_gates": 1260
+  },
+  "linear-equations": {
+    "cells": 400,
+    "planes": 360,
+    "rank": 360,
+    "free": 40,
+    "models": 12157665459056928801
+  }
+}

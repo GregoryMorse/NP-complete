@@ -156,6 +156,13 @@ touched clauses, including repetitions across exchanges.
 
 ## Adaptive partial selection
 
+For the [0.9 controller](../../benchmarks/atlas09/README.md), automatic
+block discovery runs after the structural frontend on inputs up to
+120,000 clauses and 8 MB. These are heuristic screening limits. Use
+`--mode adaptive` to try the block compiler directly on larger inputs.
+An applied rewrite always uses CaDiCaL. The fallback can be CaDiCaL,
+Kissat or AE-Kissat-MAB.
+
 The [0.8 experiment](../../benchmarks/atlas08/README.md) separates block
 size r, key width w and pass count p. Every exchange still transports all
 r variables and every touched original clause. Only the selector and
@@ -174,11 +181,13 @@ of an orbit. This rewrite has no constant model-count divisor.
 ### Proposing a group
 
 The [adaptive search](adaptive.hpp) tries up to 256 blocks in the original
-search and also tries up to 32 high-incidence seed clauses of length 3–64
-with uniform signed colour. For a candidate transposition it propagates
+search and also tries up to 32 high-incidence same-colour seeds inside clauses of length 3–64.
+The 0.8 search required monochromatic clauses. The 0.9 search keeps
+any subset of at least three literals sharing the same signed colour. For a candidate transposition it propagates
 pairs through incident clauses with unique matching signatures. A tag
-combines literal colour with the ID of a unique seed clause containing
-the variable, when available. Ambiguous alignments can miss symmetries.
+combines literal colour with a candidate owner tag at the active seed
+width. Conflicting owners are ranked by shorter clause, then higher
+degree and earlier input ID. Ambiguous alignments can miss symmetries.
 Disjoint slices sharing the same first block form a candidate. The first
 pass checks the star generators by original clause images, which suffices
 to generate the symmetric group. Every other exchange used in the proof

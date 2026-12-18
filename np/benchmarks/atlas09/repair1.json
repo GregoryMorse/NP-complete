@@ -1,0 +1,8 @@
+{
+  "family": "cardinality-constraints",
+  "status": "SAT",
+  "solve": 0.7267233561724424,
+  "check": 0.0034199021756649017,
+  "sha256": "8f547264f2d17d94b3064a03b8a7e2f6a538aaeba2e1538f776e091a3628173c",
+  "bytes": 2961
+}

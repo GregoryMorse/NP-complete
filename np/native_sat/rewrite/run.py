@@ -190,6 +190,17 @@ def solve(src, dest, mode, backend, *, seconds=10, cap_ms=250, seed=0, check_sec
     elif status == "SAT" and info:
         project(answer, info, mapping, root/"decoded")
         answer = root/"decoded"
+    if mode == "factor" and backend == "cadical" and status in ("SAT", "UNSAT"):
+        from .factor import order_rat, project_model
+        if status == "SAT":
+            project_model(src, answer, root/"original-model")
+            answer = root/"original-model"
+        else:
+            try:
+                row["rat_reordered"] = order_rat(proof, root/"ordered.lrat", cutoff)
+            except TimeoutError:
+                return dict(row, status="TIMEOUT", seconds=perf_counter()-start)
+            proof = root/"ordered.lrat"
     elapsed = perf_counter()-start
     if status in ("TIMEOUT", "UNKNOWN") or elapsed > seconds:
         return dict(row, status="TIMEOUT", seconds=elapsed)
