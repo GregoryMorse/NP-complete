@@ -1,4 +1,10 @@
-# Atlas 2.0 development
+# Atlas 2.0
+
+[Binary Hall and production proof I/O](BINARY_HALL.md) cover the direct
+and difference-witness decoders and the checked 23-to-22 refutation.
+The [six-arm pilot](panel/RESULTS.md) compares 1.3, the RR156 frontend
+and 2.0 on 17 inputs from nine additional family labels. The three
+versions solved the same seven inputs at fixed CaDiCaL.
 
 The [three previously unused interval submissions](CHOICE.md) all
 have independently verified component-Hall proofs. That study also
@@ -17,7 +23,7 @@ in 19–98 ms per input. The [frozen evaluation](../atlas13/RESULTS.md)
 had 140 solver timeouts in this family, seven configurations per case.
 
 These are targeted follow-ups after reading the results. They leave the
-original scores intact. A broader multi-family evaluation remains open.
+original scores intact. The pilot above uses a separate input set.
 
 ## Interval matching
 

@@ -3896,3 +3896,31 @@ by an independent root proof and rejected the damaged control. All 21
 discharges used original live premises. The active run ended UNKNOWN.
 These observations establish proof feasibility and leave incremental
 search benefit open.
+
+## RR159. Binary choices as certified Hall rows
+
+The [binary Hall compiler](benchmarks/atlas20/BINARY_HALL.md) recovers
+aligned slots from direct forbidden point pairs or signed one-way
+difference witnesses. Pruned prefix covers and one RUP step per
+same-slot pair feed the existing RR145 contraction. If C and D count
+retained first-level and deeper nodes and I counts internal nodes
+including roots across k+1 rows, the emitted addition count is exactly
+`2C + 3D + I + (25k^3 - 9k^2 - 4k)/6`. The [Lean development](formal/NPFormal/BinaryHall.lean)
+proves the conditional rules and count identity. No claim of historical
+priority or optimal proof size is made.
+
+All seven 300 s arms previously timed out on the 23-to-22 binary
+pigeonhole case fa5c6d67. Three replays produced the same 47,881
+additions and 8,280 fresh variables in median 12.07 ms with 41.25 ms
+independent checking. Constructed 64-slot direct and difference
+encodings both took 1,114,615 additions at width six. The equivalent
+eight-bit difference test stays under the cap with prefix bans and
+declines with individual point bans.
+
+The [102-trial pilot](benchmarks/atlas20/panel/RESULTS.md) found no
+incremental solves among 17 cases across nine additional family labels.
+At fixed CaDiCaL, 1.3, RR156 and 2.0 solved the same seven. RR156
+reduced an existing perfect-matching certificate from 964,765 to
+284,117 bytes. Binary Hall did not fire. With the 2.0 frontend,
+Kissat solved eight cases with two gains and one loss versus CaDiCaL.
+This comparison changes the backend and proof format.

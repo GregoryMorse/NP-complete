@@ -1,14 +1,20 @@
 # Atlas SAT
 
-[Live search and binary proof experiments](../benchmarks/atlas20/LIVE.md)
-are opt-in. The experimental `atlas-live` driver imports learned units
+[Atlas 2.0](../benchmarks/atlas20/BINARY_HALL.md) decodes direct and
+difference-witness binary all-different encodings into certified Hall
+proofs. The retired 23-to-22 binary pigeonhole example took 12.07 ms
+plus 41.25 ms for independent checking. In the [17-case
+pilot](../benchmarks/atlas20/panel/RESULTS.md), all three frontend
+versions solved the same seven inputs with a fixed CaDiCaL backend.
+
+[Live search](../benchmarks/atlas20/LIVE.md) remains opt-in. The experimental `atlas-live` driver imports learned units
 and binary clauses and can return checked Hall and graph-parity clauses
 under signed decision prefixes. Its small controls passed. It added no
 verified solves in the short retired eight-case probe. A separate
 [choice study](../benchmarks/atlas20/CHOICE.md) verified 21 guarded
 clauses on one graph. The proofs used only input premises.
 
-[Atlas 2.0 development](../benchmarks/atlas20/README.md) adds signed
+[The first Atlas 2.0 study](../benchmarks/atlas20/README.md) adds signed
 exclusion-component matching to the automatic frontend. It refuted
 all 20 retired interval-matching cases in 19–98 ms each with independent
 LRAT replay. The same study measures checker and memory limits on two
@@ -116,23 +122,33 @@ np/tmp/native-sat-v1/atlas-front --lrat input.cnf new.lrat
 ```
 
 For a timed frontend followed by a single backend, build the native
-tools and checkers first. Kissat uses the pinned blind25 build.
+tools and checkers first. Rebuild both on Windows for binary-safe DRAT.
 
 ```sh
 python -B -m np.native_sat.build --fetch
-python -B -m np.benchmarks.blind25.build --fetch
+python -B -m np.native_sat.build_backends --fetch
 python -B -m np.native_sat.route input.cnf --backend kissat --front-ms 100 --seconds 60 --proof-prefix answer
 ```
 
-The [driver](route.py) accepts `cadical` (default), `kissat` or `none`.
+The [driver](route.py) accepts `cadical` (default), `kissat`, `ae` or `none`.
 Use `--front-ms 0` for backend alone. The process deadline covers startup,
 parsing and proof generation. A timeout kills and reaps the child, then
 discards the partial proof. On a miss or timeout the backend receives
 the untouched original formula and remaining time. Failures of checking
-or protocol abort. Verification time is separate. Verified refutations
-use `.lrat` for Atlas and CaDiCaL, `.drat` for Kissat. Use external memory
-limits. The 100 ms setting can miss expensive cases such as the two GI
-proofs, so this policy is opt-in. The integrated CLI keeps its CDCL engine.
+or protocol abort. Verification time is separate. Use external memory limits.
+
+The frontend always emits text LRAT. On backend fallback the default
+`--proof-mode auto` uses binary LRAT for CaDiCaL when the decoder is
+installed, or binary DRAT for Kissat and AE. The [proof
+adapter](proof_io.py) gives Linux cache advice for completed 64 MiB
+blocks where supported. Select `binary` to omit advice, `binary-drop`
+to request binary output with advice, or `text` for the older format.
+Published certificates use `.blrat`, `.bdrat`, `.lrat` or `.drat`. Allow
+scratch space for a temporary text copy during binary LRAT checking.
+
+The default 100 ms frontend budget can miss larger binary Hall and GI
+proofs. Use `--front-ms 1000` for the Atlas 2.0 pilot setting. The
+integrated CLI keeps its CDCL engine.
 
 The integrated CLI also accepts `--no-tables` to skip the new table and
 incidence passes, `--resume-only` for the 256-conflict control without

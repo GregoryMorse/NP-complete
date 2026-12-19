@@ -181,12 +181,12 @@ class FrontTests(unittest.TestCase):
             src=tmp/"in.cnf"
             src.write_bytes(encode(2,[(1,2)]))
             actual=route.attempt
-            def interrupted(engine,src,folder,deadline,seed):
+            def interrupted(engine,src,folder,deadline,seed,**kw):
                 if engine=="front":
                     (folder/"proof").write_text("interrupted")
                     return "TIMEOUT",deadline,{}
                 self.assertFalse((folder.parent/"front").exists())
-                return actual(engine,src,folder,deadline,seed)
+                return actual(engine,src,folder,deadline,seed,**kw)
             with patch.object(route,"attempt",interrupted):
                 row=route.solve(src,tmp/"solve")
                 self.assertEqual(row["status"],"SAT")

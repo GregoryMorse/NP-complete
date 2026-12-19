@@ -37,6 +37,7 @@ struct Stats {
     int groups = 0, columns = 0, hall = 0, proof_steps = 0, guided = 0;
     int wide = 0, blocks = 0, rank = 0, order = 0, incidence = 0;
     int components = 0, sparse_cells = 0;
+    int bit_width = 0, differences = 0, decoder = 0, mutexes = 0, bit_fresh = 0;
     bool factored = false;
     int graph = 0, flips = 0, phases = 0;
     int core_rows = 0, copies = 0, copy_steps = 0;
@@ -75,6 +76,7 @@ bool projected_hall(const Formula &,Stats &,FILE *,bool);
 bool modular_cover(const Formula &,Stats &,FILE *,bool);
 bool threshold_cover(const Formula &,Stats &,FILE *,bool);
 bool clique_hall(const Formula &,Stats &,FILE *,bool);
+bool binary_hall(const Formula &,Stats &,FILE *,bool);
 bool mixed_model(const Formula &, Model &, Stats &);
 bool or_parity(const Formula &, Stats &, FILE *, bool);
 int table_scan(const Formula &, const Options &, Model &, Stats &, FILE *, const BeginProof &);

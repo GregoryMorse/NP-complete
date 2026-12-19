@@ -1,5 +1,11 @@
 # Local proof generation for Atlas SAT
 
+[Binary Hall](../benchmarks/atlas20/BINARY_HALL.md#certificate) supplies
+row covers and pair exclusions to [the dense Hall
+compiler](dense_hall.cpp). Its [Lean module](../formal/NPFormal/BinaryHall.lean)
+proves the logical interface and the addition count. The emitted
+certificates are checked separately against the input CNF.
+
 The [adaptive compiler](rewrite/CHAIN.md#adaptive-partial-selection)
 keeps a chain of selected minima and a final star over the unsorted
 tail. The [0.8 replay](../benchmarks/atlas08/replay.py) rebuilds its

@@ -1,0 +1,57 @@
+{
+  "binaries": {
+    "13": "4c433830d207f1a5125557565ffb1476a6491c0863d5596832d66912f52c8408",
+    "156": "ee409dea4d724cd6aca9c868bc2205f8223e73cc833eddfb8271740392b3ee54",
+    "20": "ecbe14c453f21e622dd56db38aeab1d64ad50c46918b3d9a1f21397b635a448c",
+    "solver": "e395e5d7e4e2104a2a4ce1ed7939180926b334f5771cb72c95551326dcca8e6c",
+    "kissat": "c2f6ba5104ce8b66a22c722ddd1545eec20affa640fd151b378225c708e55687",
+    "lrat": "bcfd9e63b3a05ded7198875dd31e7f5aaa6fb122d8dc133cdd06507b66520cb9",
+    "drat": "62edef0ac9fa44af3756b4243b31e4933148b0c8da4b73ae506278c76b1a9b21",
+    "decode": "9d86a612186049b8a7205eabe668c0bbf0aaf4cf0624183c33a098a3755bbd04"
+  },
+  "sources": {
+    "run.py": "f1d030adacb2c5edc3273043c54e1d69ff60a85e7d35785569195506715f9765",
+    "select_cases.py": "c455b1956932fdb948f6ef016b57b3e3d101f2a1b778e9e317146bbac869bbce",
+    "route.py": "31e727017f5dbc7abc10aaf15df984a39f87437894bb84fcc60cd95ae9e517e2",
+    "proof_io.py": "80c3ad6f199c2d6fcd5bdaf04096322a3077b7aeee437583289c3a0928691008"
+  },
+  "selection": "0961ef5dc12beb897620f33b273d04a03b22b5980bc9c1c2a7ce5b95cc9bd7a4",
+  "front_ms": 1000,
+  "seconds": 60,
+  "check_s": 180,
+  "bytes": 6000000000,
+  "seed": 0,
+  "advice_bytes": 67108864,
+  "arms": {
+    "13": [
+      "13",
+      "cadical",
+      "binary-drop"
+    ],
+    "156": [
+      "156",
+      "cadical",
+      "binary-drop"
+    ],
+    "20": [
+      "20",
+      "cadical",
+      "binary-drop"
+    ],
+    "20-binary": [
+      "20",
+      "cadical",
+      "binary"
+    ],
+    "20-text": [
+      "20",
+      "cadical",
+      "text"
+    ],
+    "20-kissat": [
+      "20",
+      "kissat",
+      "binary-drop"
+    ]
+  }
+}

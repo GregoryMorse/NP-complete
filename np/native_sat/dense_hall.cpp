@@ -64,8 +64,11 @@ Column reduce(Emit &t,int k,const Column &a,const Column &b,Rows &forward) {
 
 } // namespace
 
-int certify(Emit &t,const Rows &x,Row alo,const Rows &exclude,int assumption) {
+int certify(Emit &t,const CertifiedChoices &choices,int assumption) {
+    const Rows &x=choices.cells;
     int n=int(x[0].size());
+    Row alo;
+    for (int i=0;i<=n;++i) alo.push_back(choices.row_alo(i));
     std::vector<Column> columns;
     for (int j=0;j<n;++j) {
         Column a(n);
@@ -73,10 +76,10 @@ int certify(Emit &t,const Rows &x,Row alo,const Rows &exclude,int assumption) {
             a.x[i]=x[i][j];
             if (i<n) a.extend(t,i);
             if (!i) continue;
-            if (i==1) a.mutex[i]=exclude[j][0];
+            if (i==1) a.mutex[i]=choices.slot_mutex(i,0,j);
             else {
                 Row hints;
-                for (int r=0;r<i;++r) hints.push_back(exclude[j][i*(i-1)/2+r]);
+                for (int r=0;r<i;++r) hints.push_back(choices.slot_mutex(i,r,j));
                 for (int r=1;r<i;++r) hints.push_back(a.back[r]);
                 a.mutex[i]=t.add({-a.x[i],-a.p[i-1]},hints);
             }

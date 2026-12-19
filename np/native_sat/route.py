@@ -10,6 +10,7 @@ from threading import Timer
 from time import perf_counter
 
 from np.competitive_sat import verify_drat
+from . import proof_io
 from .bench import checker, verify_lrat, verify_model
 from .build import EXE, WORK, sha
 
@@ -23,13 +24,17 @@ FLAGS = {"front": ["--lrat"], "cadical": ["-q", "--no-binary", "--modelalllits",
          "kissat": ["--no-binary"]}
 
 
-def attempt(engine, src, dest, deadline, seed, *, options=()):
+def attempt(engine, src, dest, deadline, seed, *, options=(), proof_mode="text"):
     """Each attempt has private streams. Kill and reap on a wall timeout."""
     if engine=="ae":
         from np.benchmarks.blind25.build import binary
         exe, flags = binary("ae"), FLAGS["kissat"]
     else:
         exe, flags = BINARIES[engine], FLAGS[engine]
+    mode = proof_io.policy(engine,proof_mode)
+    if mode!="text":
+        flags=[f for f in flags if f!="--no-binary"]
+    io_stats = {}
     argv = [exe, *flags, *options, f"--seed={seed}", src, dest/"proof"]
     code = None
     with (dest/"answer").open("xb") as out, (dest/"error").open("xb") as err:
@@ -39,13 +44,14 @@ def attempt(engine, src, dest, deadline, seed, *, options=()):
             timer = Timer(max(0, deadline-perf_counter()), child.kill)
             timer.start()
             try:
-                code = child.wait()
+                code = (proof_io.wait(child,dest/"proof",io_stats)
+                        if mode=="binary-drop" else child.wait())
             finally:
                 timer.cancel()
                 timer.join()
     end = perf_counter()
     if code is None or end>deadline:
-        return "TIMEOUT", end, {}
+        return "TIMEOUT", end, io_stats
     labels = {10: b"SATISFIABLE", 20: b"UNSATISFIABLE", 0: b"UNKNOWN"}
     statuses, stats = [], {}
     with (dest/"answer").open("rb") as f:
@@ -63,13 +69,15 @@ def attempt(engine, src, dest, deadline, seed, *, options=()):
             raise RuntimeError(f"{engine} exit {code}, {statuses!r}, {f.read(400)!r}")
     if code == 0 and (dest/"proof").exists() and (dest/"proof").stat().st_size:
         raise RuntimeError("unexpected proof prefix on UNKNOWN")
+    stats.update(io_stats)
     return {10: "SAT", 20: "UNSAT", 0: "UNKNOWN"}[code], end, stats
 
 
-def solve(src, dest, *, backend="cadical", front_ms=100, seconds=60, seed=0, check_seconds=300):
+def solve(src, dest, *, backend="cadical", front_ms=100, seconds=60, seed=0, check_seconds=300,
+          proof_mode="auto"):
     """Write the final attempt to a new directory. No preprocessor output reaches CDCL."""
     src, dest = Path(src).resolve(strict=True), Path(dest)
-    if (backend not in ("cadical", "kissat", "none") or not src.is_file() or
+    if (backend not in ("cadical", "kissat", "ae", "none") or proof_mode not in proof_io.MODES or not src.is_file() or
             not 0 <= seed <= 2_000_000_000 or front_ms < 0 or seconds <= 0 or check_seconds <= 0 or
             not all(math.isfinite(x) for x in (seconds, front_ms, check_seconds)) or
             (backend == "none" and not front_ms)):
@@ -85,8 +93,9 @@ def solve(src, dest, *, backend="cadical", front_ms=100, seconds=60, seed=0, che
         deadline = min(cutoff,first+front_ms/1000) if engine=="front" else cutoff
         stage = dest/engine
         stage.mkdir()
-        status, end, stats = attempt(engine,src,stage,deadline,seed)
-        stages.append(dict(engine=engine, status=status, seconds=end-start, stats=stats))
+        mode=proof_io.policy(engine,proof_mode)
+        status, end, stats = attempt(engine,src,stage,deadline,seed,proof_mode=mode)
+        stages.append(dict(engine=engine, status=status, seconds=end-start, stats=stats, proof_mode=mode))
         if status in ("TIMEOUT", "UNKNOWN"):
             # Never reuse, publish or append to a partial trace.
             shutil.rmtree(stage)
@@ -101,7 +110,12 @@ def solve(src, dest, *, backend="cadical", front_ms=100, seconds=60, seed=0, che
         else:
             if not proof.is_file() or not proof.stat().st_size:
                 raise ValueError("missing UNSAT certificate")
-            if engine=="kissat":
+            row["binary"]=mode!="text"
+            if row["binary"]:
+                lrat=engine=="cadical"
+                row.update(proof_io.check(src,proof,lrat,check_seconds))
+                row["certificate"]="LRAT" if lrat else "DRAT"
+            elif engine in ("kissat","ae"):
                 verify_drat(checker(False), src, proof, timeout=check_seconds)
                 row["certificate"]="DRAT"
             else:
@@ -117,16 +131,17 @@ def solve(src, dest, *, backend="cadical", front_ms=100, seconds=60, seed=0, che
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("src", type=Path)
-    parser.add_argument("--backend", choices=("cadical","kissat","none"), default="cadical")
+    parser.add_argument("--backend", choices=("cadical","kissat","ae","none"), default="cadical")
     parser.add_argument("--front-ms", type=int, default=100)
     parser.add_argument("--seconds", type=float, default=60)
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--proof-prefix", type=Path, help="save a verified .lrat or .drat file")
+    parser.add_argument("--proof-mode",choices=proof_io.MODES,default="auto")
+    parser.add_argument("--proof-prefix", type=Path, help="save the verified proof (.lrat, .drat, .blrat or .bdrat)")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as work:
         dest=Path(work)/"result"
         result=solve(args.src, dest, backend=args.backend, front_ms=args.front_ms,
-                     seconds=args.seconds, seed=args.seed)
+                     seconds=args.seconds, seed=args.seed, proof_mode=args.proof_mode)
         for stage in result["stages"]:
             print("c stage", stage["engine"], stage["status"], f"{stage['seconds']:.6f}")
         if result["status"]=="SAT":
@@ -138,7 +153,8 @@ def main():
             return 10
         if result["status"]=="UNSAT":
             if args.proof_prefix:
-                path=Path(f"{args.proof_prefix}.{result['certificate'].lower()}")
+                ext=("b" if result["binary"] else "")+result["certificate"].lower()
+                path=Path(f"{args.proof_prefix}.{ext}")
                 with (dest/result["engine"]/"proof").open("rb") as source, path.open("xb") as out:
                     shutil.copyfileobj(source,out)
             print("c verified",result["certificate"])

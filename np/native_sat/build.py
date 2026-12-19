@@ -78,6 +78,12 @@ def sources(pin, fetch):
                     data = data.replace(b"solver (0), time_limit (-1),", b"solver (0),")
                     data = data.replace(b"#ifndef QUIET\n  if (!res && Signal::received () == SIGALRM",
                                         b"#if !defined(QUIET) && !defined(_WIN32)\n  if (!res && Signal::received () == SIGALRM")
+                if os.name == "nt" and file.name == "drat-trim.c":
+                    # Windows text mode treats byte 0x1a as end-of-file.
+                    old = b'S.proofFile = fopen (argv[2], "r");'
+                    if data.count(old) != 2:
+                        raise ValueError("unexpected DRAT input interface")
+                    data = data.replace(old, b'S.proofFile = fopen (argv[2], "rb");')
                 if not file.exists() or file.read_bytes() != data:
                     file.write_bytes(data)
     return root
@@ -100,8 +106,11 @@ def main():
     if os.name == "nt":
         flags.append("-mno-ms-bitfields")
     libs = ["-static", "-lpsapi"] if os.name == "nt" else ["-pthread"]
+    WORK.mkdir(parents=True, exist_ok=True)
+    if not args.live_only:
+        subprocess.run([cxx, "-std=c++17", *flags, HERE/"proof"/"decode.cpp",
+                        "-o", WORK/("atlas-decode"+EXE), *libs], check=True)
     if args.frontend_only:
-        WORK.mkdir(parents=True, exist_ok=True)
         core = sorted(p for p in HERE.glob("*.cpp") if p.name != "domains.cpp")
         subprocess.run([cxx, "-std=c++17", "-Wall", "-Wextra", "-Wpedantic", *flags,
                         "-DATLAS_FRONT_ONLY", *core, "-o", WORK / ("atlas-front"+EXE), *libs], check=True)

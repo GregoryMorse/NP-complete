@@ -50,9 +50,23 @@ struct Disjunction {
     }
 };
 
-// x is a (k+1)-by-k rectangle, exclude[j] lists the column mutex IDs
-// for i=1..k, r=0..i-1, in that order.
+// Borrowed for one synchronous contraction. The supplying representation
+// must justify a disjunction per row and every cross-row slot exclusion.
+// No within-row uniqueness is required. IDs may be input or derived.
+struct CertifiedChoices {
+    const Rows &cells;
+    const Row &rows;
+    const Rows &mutex;
+    int row_alo(int i) const { return rows.at(i); }
+    int slot_mutex(int i,int r,int j) const { // r < i
+        return mutex.at(j).at(i*(i-1)/2+r);
+    }
+};
+
 // With assumption a, the supplied row clauses include -a. Exclusions
 // and all extension definitions are unconditional. Returns the last ID.
-int certify(Emit &,const Rows &,Row,const Rows &,int assumption=0);
+int certify(Emit &,const CertifiedChoices &,int assumption=0);
+inline int certify(Emit &t,const Rows &x,const Row &alo,const Rows &exclude,int assumption=0) {
+    return certify(t,CertifiedChoices{x,alo,exclude},assumption);
+}
 } // namespace atlas
