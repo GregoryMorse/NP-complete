@@ -999,7 +999,7 @@ management or the upstream solver.
 
 ### Prototype bounds
 
-At most 30,000 variables and 250,000 original clauses. A live database
+By default, at most 30,000 variables and 250,000 original clauses. A live database
 over 500,000 clauses or 12 million literal occurrences, or a proof over
 two million labels at a callback, terminates the experiment with an
 error. The local adapter skips redundant clauses wider than two and
@@ -1008,3 +1008,33 @@ and applies further recognizer limits. The default 20 ms per prefix
 is cooperative. Local compilation, replay preparation and external
 callbacks can overrun it. The complete [evaluation](../benchmarks/atlas20/LIVE.md)
 keeps the active, observation-only and plain variants separate.
+
+The [choice study](../benchmarks/atlas20/CHOICE.md) allows depths
+through eight. With `--wide` the limits are one million variables,
+2.5 million input rows, 3.5 million live clauses, 25 million live
+literal occurrences, eight million labels at a callback and 250,000
+staged additions. The file-size and row-width checks still apply.
+Snapshots above 100,000 variables or 800,000 clauses are filtered to
+candidate variables. The filter discards an entire clause if any
+variable lies outside the selection. The remaining variables are
+numbered densely. Proof import inverts the numbering and shifts new
+variables above all earlier global variables. An empty selection or
+a cap yields no conclusion about the original formula.
+
+With `--screen`, [candidate selection](live/candidates.hpp) runs
+before attaching the propagator. It looks for cross-row exclusion
+support, small heterogeneous choices and at least three distinct
+same-parity ternary patterns on a triple. Only selected variables
+are observed at positive depth. An empty selection leaves the
+propagator detached. Decisions on other variables are omitted from
+guards. Each imported proof still has to work from just its own
+guard and the live proof premises. Neither the screen nor the solver
+trail can supply a free premise.
+
+With `--verbose`, a reverse walk follows signed hint IDs from the
+conclusion through the staged additions. The resulting premise counts
+exclude unused staged consequences. Derived units and binaries also
+carry the solver ID, proof label, redundancy flag and signed literals.
+Derived includes simplification and previous external transactions.
+Establishing that a particular clause was indispensable would require
+a separate deletion test.

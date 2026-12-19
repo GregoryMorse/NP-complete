@@ -1,0 +1,44 @@
+{
+  "plan": "4e54d8672027a161f6953c61cbdc5cc77690d205354b3e39f53435cf693483bf",
+  "instances": [
+    {
+      "gbd": "493b58a97c1163e322d83b43ee56ca7a",
+      "isohash": "a0a44f40c4406b18bac632cee2e6c45f",
+      "family": "interval-matching",
+      "filename": "intervals728.cnf.xz",
+      "result": "unknown",
+      "sha256": "f66a0c6e6efb486f7287bb4784cdf05dbc6074f35db4c7a3c8b0dadfb625186e",
+      "bytes": 667762,
+      "n": 2396,
+      "m": 54292,
+      "xz_sha256": "5e818c567891bd4357cc40c7e27d494933f0d734aafd0ab8cbea12413fa6fafd",
+      "xz_bytes": 96156
+    },
+    {
+      "gbd": "84491ba01fca2e9175200b682db72be5",
+      "isohash": "2242d2e526cce486295e524c716c8072",
+      "family": "interval-matching",
+      "filename": "intervals599.cnf.xz",
+      "result": "unknown",
+      "sha256": "84dd7b768964839e04d695d170dd34a52161ff4dec86501747d9cd11554057aa",
+      "bytes": 756533,
+      "n": 2646,
+      "m": 61128,
+      "xz_sha256": "53a2bd330c6468d435b2137d6d7619f0a76620b996ee1129234a4f0ad0893629",
+      "xz_bytes": 114744
+    },
+    {
+      "gbd": "9ccc46595ac115a637d8cc23cbbb8960",
+      "isohash": "74d2d3102369d6d4912ce4dc7de14f25",
+      "family": "interval-matching",
+      "filename": "intervals435.cnf.xz",
+      "result": "unknown",
+      "sha256": "796195ddc55c6d84650bb1ba99aa9e7f3223b4f82c0cc03325f64bcf7ae8aeeb",
+      "bytes": 671352,
+      "n": 2497,
+      "m": 54840,
+      "xz_sha256": "bec61fd411a449fbc148f754bb53d6aa5493d759853a1717f943390abe04100a",
+      "xz_bytes": 103220
+    }
+  ]
+}

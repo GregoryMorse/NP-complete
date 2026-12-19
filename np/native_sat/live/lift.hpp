@@ -1,5 +1,5 @@
 #pragma once
-#include "../components.hpp"
+#include "candidates.hpp"
 #include "../input.hpp"
 #include <chrono>
 #include <map>
@@ -21,16 +21,17 @@ struct Attempt {
     std::vector<Step> steps;
     std::string kind;
     int units=0, binaries=0;
-    static constexpr int limit=50000;
+    int limit=50000;
+    int slices=0, selected=0;
     struct Budget {};
 
     Attempt(int vars,int last,int high,Row g,Clock::time_point until)
         : n(vars),base(last),fresh(high),guard(std::move(g)),deadline(until) {}
     void budget() const {
-        if (Clock::now()>=deadline || steps.size()>=limit) throw Budget{};
+        if (Clock::now()>=deadline || steps.size()>=size_t(limit)) throw Budget{};
     }
     int add(Row clause,Row hints) {
-        if ((steps.size()&127)==0 || steps.size()>=limit) budget();
+        if ((steps.size()&127)==0 || steps.size()>=size_t(limit)) budget();
         for (int l:guard) clause.push_back(-l);
         steps.push_back({std::move(clause),std::move(hints)});
         return base+int(steps.size());
@@ -38,10 +39,11 @@ struct Attempt {
 
     // Local compilers number their inputs 1..m. Relocate every addition,
     // map signed LRAT targets and reserve fresh extension variables globally.
-    void read_proof(FILE *f,Row labels) {
+    void read_proof(FILE *f,Row labels,const Row &original) {
         if (std::fflush(f) || std::fseek(f,0,SEEK_SET))
             throw std::runtime_error("cannot rewind local certificate");
-        int shift=fresh-n, id=0;
+        int bound=original.empty()?n:int(original.size())-1;
+        int shift=fresh-bound, id=0;
         bool closed=false;
         while (std::fscanf(f,"%d",&id)==1) {
             // Parity contraction can discard old gate IDs. The outer
@@ -64,7 +66,8 @@ struct Attempt {
                 if (!a) break;
                 int v=std::abs(a);
                 if (part==&h) v=labels.at(v);
-                else if (v>n) { v+=shift; fresh=std::max(fresh,v); }
+                else if (v>bound) { v+=shift; fresh=std::max(fresh,v); }
+                else if (!original.empty()) v=original.at(v);
                 part->push_back(a>0?v:-v);
             }
             closed=c.empty();
@@ -73,9 +76,39 @@ struct Attempt {
         if (!closed || std::ferror(f)) throw std::logic_error("missing local contradiction");
     }
 
-    bool compile(const Formula &p,const Row &labels) {
+    // Large diagnostic snapshots exceed both Hall recognizers' bounds.
+    // Drop whole clauses only. Dense local numbering is undone on import,
+    // including the shift of all fresh RAT pivots past the global maximum.
+    bool slice(const Formula &p,const Row &labels) {
+        ++slices;
+        Candidates picked(p);
+        budget();
+        if (!picked.count) return false;
+        if (picked.count>100000) throw Budget{};
+        Row original{0}, ids{0};
+        for (int v=1;v<=n;++v) if (picked.marked[v]) {
+            picked.marked[v]=int(original.size());
+            original.push_back(v);
+        }
+        Formula local{picked.count,{}};
+        for (size_t i=0;i<p.rows.size();++i) {
+            if ((i&4095)==0) budget();
+            auto &c=p.rows[i];
+            if (std::any_of(c.begin(),c.end(),[&](int x){return !picked.marked[std::abs(x)];}))
+                continue;
+            local.rows.emplace_back();
+            for (int x:c) local.rows.back().push_back(x<0?-picked.marked[-x]:picked.marked[x]);
+            ids.push_back(labels[i+1]);
+            if (local.rows.size()>800000) throw Budget{};
+        }
+        selected+=int(local.rows.size());
+        return compile(local,ids,original);
+    }
+
+    bool compile(const Formula &p,const Row &labels,const Row &original={}) {
         if (p.rows.empty()) return false;
         budget();
+        if (p.vars>100000 || p.rows.size()>800000) return slice(p,labels);
         Stats st;
         Options opt;
         opt.lrat=opt.parity_core=true;
@@ -97,18 +130,17 @@ struct Attempt {
         };
         if (!run(nullptr)) return false;
         budget();
-        if (st.sparse_cells>limit/3 || st.clique>25 || st.graph>512) throw Budget{};
+        if (st.sparse_cells>limit/3 || st.clique>(limit>50000?40:25) || st.graph>512) throw Budget{};
         File file(std::tmpfile(),std::fclose);
         if (!file) throw std::runtime_error("cannot create temporary proof");
         st=Stats{};
         if (!run(file.get())) throw std::logic_error("lost structural witness");
-        read_proof(file.get(),labels);
+        read_proof(file.get(),labels,original);
         budget();
         return true;
     }
 
     bool search(const Database &db) {
-        if (db.size()>500000 || n>30000) return false;
         Model val(n+1);
         for (int l:guard) val[std::abs(l)]=l>0?1:-1;
         Formula raw{n,{}};

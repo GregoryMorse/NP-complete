@@ -1,0 +1,53 @@
+{
+  "old": "567bce8",
+  "current": "8ea79ad",
+  "url": "https://benchmark-database.de/?context=cnf&family=interval-matching",
+  "metadata": "f8c0103b9308d932b8b3644f78412cbd8d41f7e347ac8c643af80bf198494554",
+  "binaries": {
+    "front": "ee409dea4d724cd6aca9c868bc2205f8223e73cc833eddfb8271740392b3ee54",
+    "cadical": "e395e5d7e4e2104a2a4ce1ed7939180926b334f5771cb72c95551326dcca8e6c",
+    "kissat": "c2f6ba5104ce8b66a22c722ddd1545eec20affa640fd151b378225c708e55687",
+    "ae": "60f1bcee6ebad2a45fb007694034366c01e93f1841eb1668e940debb1346e031",
+    "drat": "62edef0ac9fa44af3756b4243b31e4933148b0c8da4b73ae506278c76b1a9b21",
+    "lrat": "bcfd9e63b3a05ded7198875dd31e7f5aaa6fb122d8dc133cdd06507b66520cb9",
+    "atlas13": "4c433830d207f1a5125557565ffb1476a6491c0863d5596832d66912f52c8408",
+    "atlas20": "ee409dea4d724cd6aca9c868bc2205f8223e73cc833eddfb8271740392b3ee54",
+    "decoder": "64484cc25a23afe85f080d9c5f2ea8353e9cd35a719838020f4f0713912f0239"
+  },
+  "runner": "50418eaaacbe6b8ca91ac6be673b8585086198ee3776e45e1155570fd68832ac",
+  "instances": [
+    {
+      "gbd": "493b58a97c1163e322d83b43ee56ca7a",
+      "isohash": "a0a44f40c4406b18bac632cee2e6c45f",
+      "family": "interval-matching",
+      "filename": "intervals728.cnf.xz",
+      "result": "unknown"
+    },
+    {
+      "gbd": "84491ba01fca2e9175200b682db72be5",
+      "isohash": "2242d2e526cce486295e524c716c8072",
+      "family": "interval-matching",
+      "filename": "intervals599.cnf.xz",
+      "result": "unknown"
+    },
+    {
+      "gbd": "9ccc46595ac115a637d8cc23cbbb8960",
+      "isohash": "74d2d3102369d6d4912ce4dc7de14f25",
+      "family": "interval-matching",
+      "filename": "intervals435.cnf.xz",
+      "result": "unknown"
+    }
+  ],
+  "front_ms": 1000,
+  "seconds": 300,
+  "check_seconds": 600,
+  "bytes": 4000000000,
+  "advice_bytes": 67108864,
+  "seed": 0,
+  "backends": [
+    "cadical",
+    "kissat",
+    "ae"
+  ],
+  "scope": "front only, then untouched binary fallback. No rewrites or live probes."
+}

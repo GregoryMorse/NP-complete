@@ -1,0 +1,489 @@
+{
+  "binary": "e656234ada55c6f70eb305d042e44067695fa9e6b3726329991540bffa97e3c4",
+  "seconds": 150,
+  "budget": 10500,
+  "cases": [
+    {
+      "key": "7fe153ce",
+      "mode": "root",
+      "cpu": 58,
+      "elapsed": 40.95210278779268,
+      "cap_us": 8000000,
+      "code": 0,
+      "bytes": 208856997,
+      "attached": 1,
+      "observed": 0,
+      "probes": 1,
+      "hits": 0,
+      "expired": 0,
+      "scan_us": 2750127,
+      "learned": 634281,
+      "conflicts": 10500,
+      "decisions": 67282,
+      "scans": [
+        {
+          "conflicts": 10000,
+          "guard": [],
+          "live": 1775388,
+          "result": "miss",
+          "us": 2750127,
+          "slices": 2,
+          "selected": 0,
+          "units": 459,
+          "binaries": 367747
+        }
+      ],
+      "status": "UNKNOWN"
+    },
+    {
+      "key": "7fe153ce",
+      "mode": "observe0",
+      "cpu": 58,
+      "elapsed": 37.94078550115228,
+      "cap_us": 8000000,
+      "code": 0,
+      "bytes": 208856997,
+      "attached": 1,
+      "observed": 0,
+      "probes": 1,
+      "hits": 0,
+      "expired": 0,
+      "scan_us": 0,
+      "learned": 634281,
+      "conflicts": 10500,
+      "decisions": 67282,
+      "scans": [
+        {
+          "conflicts": 10000,
+          "guard": [],
+          "live": 1775388
+        }
+      ],
+      "status": "UNKNOWN"
+    },
+    {
+      "key": "7fe153ce",
+      "mode": "depth4",
+      "cpu": 59,
+      "elapsed": 55.71885035559535,
+      "cap_us": 8000000,
+      "code": 0,
+      "bytes": 61375082,
+      "attached": 1,
+      "observed": 842026,
+      "probes": 5,
+      "hits": 0,
+      "expired": 0,
+      "scan_us": 9557906,
+      "learned": 198775,
+      "conflicts": 10501,
+      "decisions": 97864,
+      "scans": [
+        {
+          "conflicts": 10023,
+          "guard": [],
+          "live": 2296635,
+          "result": "miss",
+          "us": 1697979,
+          "slices": 2,
+          "selected": 0,
+          "units": 443,
+          "binaries": 120974
+        },
+        {
+          "conflicts": 10023,
+          "guard": [
+            20
+          ],
+          "live": 2296635,
+          "result": "miss",
+          "us": 1952800,
+          "slices": 2,
+          "selected": 0,
+          "units": 443,
+          "binaries": 120969
+        },
+        {
+          "conflicts": 10023,
+          "guard": [
+            20,
+            -132
+          ],
+          "live": 2296635,
+          "result": "miss",
+          "us": 1964288,
+          "slices": 2,
+          "selected": 0,
+          "units": 443,
+          "binaries": 120958
+        },
+        {
+          "conflicts": 10023,
+          "guard": [
+            20,
+            -132,
+            -99
+          ],
+          "live": 2296635,
+          "result": "miss",
+          "us": 1972712,
+          "slices": 2,
+          "selected": 0,
+          "units": 443,
+          "binaries": 120952
+        },
+        {
+          "conflicts": 10023,
+          "guard": [
+            20,
+            -132,
+            -99,
+            -81175
+          ],
+          "live": 2296635,
+          "result": "miss",
+          "us": 1970127,
+          "slices": 2,
+          "selected": 0,
+          "units": 443,
+          "binaries": 120952
+        }
+      ],
+      "status": "UNKNOWN"
+    },
+    {
+      "key": "7fe153ce",
+      "mode": "observe4",
+      "cpu": 59,
+      "elapsed": 43.77654764987528,
+      "cap_us": 8000000,
+      "code": 0,
+      "bytes": 61375082,
+      "attached": 1,
+      "observed": 842026,
+      "probes": 5,
+      "hits": 0,
+      "expired": 0,
+      "scan_us": 0,
+      "learned": 198775,
+      "conflicts": 10501,
+      "decisions": 97864,
+      "scans": [
+        {
+          "conflicts": 10023,
+          "guard": [],
+          "live": 2296635
+        },
+        {
+          "conflicts": 10023,
+          "guard": [
+            20
+          ],
+          "live": 2296635
+        },
+        {
+          "conflicts": 10023,
+          "guard": [
+            20,
+            -132
+          ],
+          "live": 2296635
+        },
+        {
+          "conflicts": 10023,
+          "guard": [
+            20,
+            -132,
+            -99
+          ],
+          "live": 2296635
+        },
+        {
+          "conflicts": 10023,
+          "guard": [
+            20,
+            -132,
+            -99,
+            -81175
+          ],
+          "live": 2296635
+        }
+      ],
+      "status": "UNKNOWN"
+    },
+    {
+      "key": "7fe153ce",
+      "mode": "depth8",
+      "cpu": 60,
+      "elapsed": 63.99355345591903,
+      "cap_us": 8000000,
+      "code": 0,
+      "bytes": 61375082,
+      "attached": 1,
+      "observed": 842026,
+      "probes": 9,
+      "hits": 0,
+      "expired": 0,
+      "scan_us": 17697109,
+      "learned": 198775,
+      "conflicts": 10501,
+      "decisions": 97864,
+      "scans": [
+        {
+          "conflicts": 10023,
+          "guard": [],
+          "live": 2296635,
+          "result": "miss",
+          "us": 1710187,
+          "slices": 2,
+          "selected": 0,
+          "units": 443,
+          "binaries": 120974
+        },
+        {
+          "conflicts": 10023,
+          "guard": [
+            20
+          ],
+          "live": 2296635,
+          "result": "miss",
+          "us": 1977149,
+          "slices": 2,
+          "selected": 0,
+          "units": 443,
+          "binaries": 120969
+        },
+        {
+          "conflicts": 10023,
+          "guard": [
+            20,
+            -132
+          ],
+          "live": 2296635,
+          "result": "miss",
+          "us": 1979533,
+          "slices": 2,
+          "selected": 0,
+          "units": 443,
+          "binaries": 120958
+        },
+        {
+          "conflicts": 10023,
+          "guard": [
+            20,
+            -132,
+            -99
+          ],
+          "live": 2296635,
+          "result": "miss",
+          "us": 1977648,
+          "slices": 2,
+          "selected": 0,
+          "units": 443,
+          "binaries": 120952
+        },
+        {
+          "conflicts": 10023,
+          "guard": [
+            20,
+            -132,
+            -99,
+            -81175
+          ],
+          "live": 2296635,
+          "result": "miss",
+          "us": 1977897,
+          "slices": 2,
+          "selected": 0,
+          "units": 443,
+          "binaries": 120952
+        },
+        {
+          "conflicts": 10023,
+          "guard": [
+            20,
+            -132,
+            -99,
+            -81175,
+            683942
+          ],
+          "live": 2296635,
+          "result": "miss",
+          "us": 2001875,
+          "slices": 2,
+          "selected": 0,
+          "units": 443,
+          "binaries": 120952
+        },
+        {
+          "conflicts": 10023,
+          "guard": [
+            20,
+            -132,
+            -99,
+            -81175,
+            683942,
+            -107
+          ],
+          "live": 2296635,
+          "result": "miss",
+          "us": 2012288,
+          "slices": 2,
+          "selected": 0,
+          "units": 443,
+          "binaries": 120946
+        },
+        {
+          "conflicts": 10023,
+          "guard": [
+            20,
+            -132,
+            -99,
+            -81175,
+            683942,
+            -107,
+            -101
+          ],
+          "live": 2296635,
+          "result": "miss",
+          "us": 2034142,
+          "slices": 2,
+          "selected": 0,
+          "units": 443,
+          "binaries": 120938
+        },
+        {
+          "conflicts": 10023,
+          "guard": [
+            20,
+            -132,
+            -99,
+            -81175,
+            683942,
+            -107,
+            -101,
+            -542419
+          ],
+          "live": 2296635,
+          "result": "miss",
+          "us": 2026390,
+          "slices": 2,
+          "selected": 0,
+          "units": 443,
+          "binaries": 120938
+        }
+      ],
+      "status": "UNKNOWN"
+    },
+    {
+      "key": "7fe153ce",
+      "mode": "observe8",
+      "cpu": 60,
+      "elapsed": 42.92033426463604,
+      "cap_us": 8000000,
+      "code": 0,
+      "bytes": 61375082,
+      "attached": 1,
+      "observed": 842026,
+      "probes": 9,
+      "hits": 0,
+      "expired": 0,
+      "scan_us": 0,
+      "learned": 198775,
+      "conflicts": 10501,
+      "decisions": 97864,
+      "scans": [
+        {
+          "conflicts": 10023,
+          "guard": [],
+          "live": 2296635
+        },
+        {
+          "conflicts": 10023,
+          "guard": [
+            20
+          ],
+          "live": 2296635
+        },
+        {
+          "conflicts": 10023,
+          "guard": [
+            20,
+            -132
+          ],
+          "live": 2296635
+        },
+        {
+          "conflicts": 10023,
+          "guard": [
+            20,
+            -132,
+            -99
+          ],
+          "live": 2296635
+        },
+        {
+          "conflicts": 10023,
+          "guard": [
+            20,
+            -132,
+            -99,
+            -81175
+          ],
+          "live": 2296635
+        },
+        {
+          "conflicts": 10023,
+          "guard": [
+            20,
+            -132,
+            -99,
+            -81175,
+            683942
+          ],
+          "live": 2296635
+        },
+        {
+          "conflicts": 10023,
+          "guard": [
+            20,
+            -132,
+            -99,
+            -81175,
+            683942,
+            -107
+          ],
+          "live": 2296635
+        },
+        {
+          "conflicts": 10023,
+          "guard": [
+            20,
+            -132,
+            -99,
+            -81175,
+            683942,
+            -107,
+            -101
+          ],
+          "live": 2296635
+        },
+        {
+          "conflicts": 10023,
+          "guard": [
+            20,
+            -132,
+            -99,
+            -81175,
+            683942,
+            -107,
+            -101,
+            -542419
+          ],
+          "live": 2296635
+        }
+      ],
+      "status": "UNKNOWN"
+    }
+  ]
+}

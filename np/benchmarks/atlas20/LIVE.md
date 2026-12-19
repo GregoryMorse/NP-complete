@@ -1,5 +1,9 @@
 # Atlas 2.0 experiments with binary proofs and live search
 
+The [follow-up](CHOICE.md) checks the first guarded clauses found on
+a real coloring instance, tests selective observation and reports the
+remaining three interval submissions separately.
+
 These follow-ups use [retired public instances](../atlas13/RESULTS.md).
 The [production frontend](README.md) remains unchanged in behaviour.
 The two new paths are experiments. Neither changes the frozen scores.

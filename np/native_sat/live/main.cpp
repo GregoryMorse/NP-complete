@@ -11,7 +11,7 @@ namespace atlas::live {
 struct Config {
     std::string mode="active";
     Row milestones{10000,50000,200000}, prefer;
-    bool verbose=false;
+    bool verbose=false, wide=false, screen=false;
     int depth=4, budget_us=20000, stop=0;
 };
 
@@ -42,7 +42,8 @@ struct Bridge : CaDiCaL::Tracer, CaDiCaL::ExternalPropagator {
         live_literals+=c.size();
         if (!db.emplace(id,Premise{label,c,derived,id>m}).second)
             throw std::logic_error("duplicate active clause");
-        if (db.size()>500000 || live_literals>12000000 || out.id>2000000) throw std::runtime_error("live prototype cap");
+        if (db.size()>(cfg.wide?3500000u:500000u) || live_literals>(cfg.wide?25000000:12000000)
+            || out.id>(cfg.wide?8000000:2000000)) throw std::runtime_error("live prototype cap");
     }
     void add_original_clause(int64_t id,bool,const Row &c,bool restored) override {
         if (restored) throw std::logic_error("restoration unsupported");
@@ -106,6 +107,26 @@ struct Bridge : CaDiCaL::Tracer, CaDiCaL::ExternalPropagator {
                 return x;
         return 0;
     }
+    // Resolve only the structural suffix. Report the exact frontier of
+    // CDCL premises cited by the final clause, excluding staged dead ends.
+    void support(const Attempt &a) const {
+        std::set<int> used{a.base+int(a.steps.size())};
+        for (int j=int(a.steps.size());j;--j) if (used.erase(a.base+j))
+            for (int h:a.steps[j-1].hints) used.insert(std::abs(h));
+        int originals=0, derived=0, short_count=0;
+        for (const auto &[id,p]:db) if (used.erase(p.label)) {
+            if (!p.derived) { ++originals; continue; }
+            ++derived;
+            if (p.clause.size()>2) continue;
+            ++short_count;
+            std::cout<<"c cited "<<id<<" label "<<p.label<<" redundant "<<p.redundant<<" clause";
+            for (int l:p.clause) std::cout<<" "<<l;
+            std::cout<<" 0\n";
+        }
+        if (!used.empty()) throw std::logic_error("unmapped structural dependency");
+        std::cout<<"c support original "<<originals<<" derived "<<derived<<" short "<<short_count<<"\n";
+    }
+
     bool probe(int depth,int64_t conflicts) {
         Row g(decisions.begin(),decisions.begin()+depth);
         if (!g.empty() && !seen.insert(g).second) return false;
@@ -113,17 +134,23 @@ struct Bridge : CaDiCaL::Tracer, CaDiCaL::ExternalPropagator {
         if (cfg.verbose) {
             std::cout<<"c probe "<<conflicts<<" decisions";
             for (int l:g) std::cout<<" "<<l;
-            std::cout<<" 0 live "<<db.size()<<"\n";
+            std::cout<<" 0 live "<<db.size()<<"\n"<<std::flush;
         }
         if (cfg.mode=="observer") return false;
         auto start=Clock::now();
         Attempt a(n,out.id,next_var,g,start+std::chrono::microseconds(cfg.budget_us));
-        bool ok=false;
+        if (cfg.wide) a.limit=250000;
+        bool ok=false, capped=false;
         try {
             ok=a.search(db);
             a.budget();
-        } catch (const Attempt::Budget &) { ++expired; ok=false; }
-        micros+=std::chrono::duration_cast<std::chrono::microseconds>(Clock::now()-start).count();
+        } catch (const Attempt::Budget &) { ++expired; ok=false; capped=true; }
+        auto elapsed=std::chrono::duration_cast<std::chrono::microseconds>(Clock::now()-start).count();
+        micros+=elapsed;
+        if (cfg.verbose)
+            std::cout<<"c scan "<<(ok?"hit":capped?"cap":"miss")<<" us "<<elapsed
+                     <<" slices "<<a.slices<<" selected "<<a.selected
+                     <<" units "<<a.units<<" binaries "<<a.binaries<<"\n"<<std::flush;
         if (!ok) return false;
         for (int l:g) queue.push_back(-l);
         if (a.steps.empty() || a.steps.back().clause!=queue)
@@ -133,6 +160,7 @@ struct Bridge : CaDiCaL::Tracer, CaDiCaL::ExternalPropagator {
                  <<" steps "<<a.steps.size()<<" guard";
         for (int l:g) std::cout<<" "<<l;
         std::cout<<" 0\n";
+        if (cfg.verbose) support(a);
         pending=std::move(a.steps);
         next_var=a.fresh;
         return true;
@@ -163,7 +191,8 @@ struct Bridge : CaDiCaL::Tracer, CaDiCaL::ExternalPropagator {
 
 int run(const char *src,const char *dst,Config cfg) {
     Dimacs input(src);
-    if (input.large || input.vars>30000 || input.clauses>250000) throw std::runtime_error("input exceeds prototype bounds");
+    if (input.large || input.vars>(cfg.wide?1000000:30000) || input.clauses>(cfg.wide?2500000:250000))
+        throw std::runtime_error("input exceeds prototype bounds");
     for (int l:cfg.prefer) if (!l || l>input.vars || l< -input.vars || !cfg.depth)
         throw std::invalid_argument("invalid preferred decision");
     File file(std::fopen(dst,"wbx"),std::fclose);
@@ -188,10 +217,26 @@ int run(const char *src,const char *dst,Config cfg) {
         }
         else { p.rows.push_back(std::move(row)); row.clear(); }
     });
-    if (cfg.mode!="plain") {
-        s.connect_external_propagator(&b);
-        if (cfg.depth) for (int i=1;i<=input.vars;++i) s.add_observed_var(i);
+    bool attach=cfg.mode!="plain";
+    Row watch;
+    if (attach && cfg.screen) {
+        auto start=Clock::now();
+        Candidates c(p);
+        attach=c.count>0;
+        watch=std::move(c.marked);
+        for (int x:cfg.prefer) if (!watch[std::abs(x)])
+            throw std::invalid_argument("preferred decision outside observed subset");
+        auto us=std::chrono::duration_cast<std::chrono::microseconds>(Clock::now()-start).count();
+        std::cout<<"c screen candidates "<<c.count<<" uniform "<<c.uniform<<" irregular "<<c.irregular
+                 <<" tables "<<c.tables<<" us "<<us<<"\n";
     }
+    int observed=0;
+    if (attach) {
+        s.connect_external_propagator(&b);
+        if (cfg.depth) for (int i=1;i<=input.vars;++i)
+            if (watch.empty() || watch[i]) { s.add_observed_var(i); ++observed; }
+    }
+    if (cfg.verbose) std::cout<<"c attach "<<attach<<" observed "<<observed<<"\n"<<std::flush;
     if (cfg.stop) s.limit("conflicts",cfg.stop);
     int status=s.solve();
     if (status==10) {
@@ -213,7 +258,7 @@ int run(const char *src,const char *dst,Config cfg) {
              <<" scan_us "<<b.micros<<" learned "<<b.learned
              <<" conflicts "<<s.get_statistic_value("conflicts")
              <<" decisions "<<s.get_statistic_value("decisions")<<"\n";
-    if (cfg.mode!="plain") s.disconnect_external_propagator();
+    if (attach) s.disconnect_external_propagator();
     std::cout<<"s "<<(status==20?"UNSATISFIABLE":status==10?"SATISFIABLE":"UNKNOWN")<<"\n";
     return status;
 }
@@ -226,6 +271,8 @@ int main(int argc,char **argv) try {
     for (int i=1;i<argc-2;++i) {
         std::string arg=argv[i];
         if (arg=="--verbose") cfg.verbose=true;
+        else if (arg=="--wide") cfg.wide=true;
+        else if (arg=="--screen") cfg.screen=true;
         else if (arg=="--plain") cfg.mode="plain";
         else if (arg=="--observer") cfg.mode="observer";
         else if (arg.rfind("--prefer=",0)==0) cfg.prefer.push_back(std::stoi(arg.substr(9)));
@@ -235,7 +282,7 @@ int main(int argc,char **argv) try {
         else if (arg.rfind("--stop=",0)==0) cfg.stop=std::stoi(arg.substr(7));
         else throw std::invalid_argument(arg);
     }
-    if (cfg.depth<0 || cfg.depth>6 || cfg.budget_us<=0 || cfg.milestones.front()<0 || cfg.stop<0)
+    if (cfg.depth<0 || cfg.depth>8 || cfg.budget_us<=0 || cfg.milestones.front()<0 || cfg.stop<0)
         throw std::invalid_argument("invalid probe bounds");
     return run(argv[argc-2],argv[argc-1],cfg);
 } catch (const std::exception &e) {

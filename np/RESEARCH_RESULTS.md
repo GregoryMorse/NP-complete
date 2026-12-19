@@ -3875,3 +3875,24 @@ probes in the longer-budget arm completed. The separate binary-file
 experiment reproduced every complete text proof by digest. File advice
 lowered charged file memory on the large case without recovering a
 verified DRAT solve. Both experiments remain outside default routing.
+
+## RR158. Signed Hall proofs for the remaining interval submissions
+
+[The three unused submissions](benchmarks/atlas20/CHOICE.md) in the
+23-entry GBD family snapshot all had status unknown. The RR156 frontend
+certified UNSAT on intervals728, intervals599 and intervals435 in median
+24.18, 38.63 and 83.54 ms. Their deficient sets contain 44, 51 and 73
+demands respectively, each with one fewer slot. Complete models after
+168 individual demand deletions establish necessity in the original
+CNFs. Nine frozen 1.3 frontend plus backend comparisons timed out at
+300 s. These results extend the empirical coverage of RR156 to new
+instances of a known family. No claim is made about prior solutions
+outside the snapshot or performance on unrelated families.
+
+In a separate [guarded replay](benchmarks/atlas20/replay.json), RR157
+emitted 21 conditional clique-Hall clauses at depths one through eight
+on a retired coloring instance. The checker accepted the prefix followed
+by an independent root proof and rejected the damaged control. All 21
+discharges used original live premises. The active run ended UNKNOWN.
+These observations establish proof feasibility and leave incremental
+search benefit open.

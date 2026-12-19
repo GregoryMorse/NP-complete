@@ -4,13 +4,17 @@
 are opt-in. The experimental `atlas-live` driver imports learned units
 and binary clauses and can return checked Hall and graph-parity clauses
 under signed decision prefixes. Its small controls passed. It added no
-verified solves in the short retired eight-case probe.
+verified solves in the short retired eight-case probe. A separate
+[choice study](../benchmarks/atlas20/CHOICE.md) verified 21 guarded
+clauses on one graph. The proofs used only input premises.
 
 [Atlas 2.0 development](../benchmarks/atlas20/README.md) adds signed
 exclusion-component matching to the automatic frontend. It refuted
 all 20 retired interval-matching cases in 19–98 ms each with independent
 LRAT replay. The same study measures checker and memory limits on two
-hash table safety cases. A fresh comparison is still pending.
+hash table safety cases. All three [previously unused interval
+submissions](../benchmarks/atlas20/CHOICE.md) closed in 24–84 ms
+by median time per instance. The comparison covers one family.
 
 [Atlas 1.3](../benchmarks/atlas13/README.md) adds guarded Hall proofs for
 circular packing, a sequential counter division rule and sparse modular

@@ -30,6 +30,7 @@ class LiveTests(unittest.TestCase):
                                     capture_output=True,timeout=15)
             self.assertEqual(result.returncode, expected, (result.stderr, rows[:4]))
             lines = result.stdout.decode().splitlines()
+            self.trace = lines
             if expected==20:
                 route.verify_lrat(src,proof,timeout=15)
             elif expected==10:
@@ -90,6 +91,49 @@ class LiveTests(unittest.TestCase):
         self.checked(0,[[]],20)
         self.checked(1,[[1,-1],[1,1]],10)
         self.checked(1,[[1],[-1]],20)
+
+    def test_selective_observation_and_no_attachment(self):
+        n,rows=choices([range(6)]*7)
+        opts=["--screen","--verbose","--depth=8"]
+        hooks,_=self.checked(n+3,[*rows,[n+1,n+2],[n+2,n+3]],20,*opts)
+        self.assertIn("clique",hooks[0])
+        self.assertIn(f"c attach 1 observed {n}", self.trace)
+        self.assertTrue(any("derived 0 short 0" in s for s in self.trace))
+        # A single choice with a pairwise AMO is not cross-row support.
+        self.checked(3,[[1,2,3],[-1,-2],[-1,-3],[-2,-3]],10,*opts)
+        self.assertIn("c attach 0 observed 0", self.trace)
+        # Repetition of the same ternary does not make an XOR table.
+        self.checked(3,[[1,2,3]]*4,10,*opts)
+        self.assertIn("c attach 0 observed 0", self.trace)
+        self.checked(4,[[1,2,3],[-1,-2,3],[-1,2,-3]],10,*opts)
+        self.assertIn("c attach 1 observed 3", self.trace)
+
+    def test_cited_binary_and_sparse_relocation(self):
+        n,rows=choices([range(6)]*7)
+        a,b=rows.pop(7)
+        rows.extend([[a,b,n+1],[a,b,-n-1]])
+        # Sparse signed variables near the top of the DIMACS range. The
+        # decoder has to unmap both the premise bits and new extensions.
+        def image(x):
+            return (1 if x>0 else -1)*(100002-abs(x))
+        cnf=[[image(x) for x in c] for c in rows]
+        hooks,_=self.checked(100001,cnf,20,"--wide","--screen","--verbose","--first=1",
+                             f"--prefer={image(-a)}",f"--prefer={image(-b)}")
+        self.assertIn("clique",hooks[0])
+        cited=[s.split() for s in self.trace if s.startswith("c cited ")]
+        self.assertEqual(len(cited),1)
+        self.assertEqual(set(map(int,cited[0][8:-1])),{image(a),image(b)})
+        self.assertTrue(any("slices 1" in s for s in self.trace))
+        self.assertTrue(any("derived 1 short 1" in s for s in self.trace))
+
+    def test_slice_drops_whole_clauses_only(self):
+        n,rows=choices([range(6)]*7)
+        # A free literal in one mutex restores satisfiability. Filtering
+        # just the extra literal would reintroduce a false Hall core.
+        cnf=[list(c) for c in rows]
+        cnf[7].append(n+1)
+        self.checked(100001,cnf,10,"--wide","--verbose")
+        self.assertTrue(any("slices 1" in s for s in self.trace))
 
     def test_small_random_models_and_proofs(self):
         rng=Random(156)

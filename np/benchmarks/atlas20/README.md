@@ -1,4 +1,11 @@
-# Atlas 2.0 development on retired inputs
+# Atlas 2.0 development
+
+The [three previously unused interval submissions](CHOICE.md) all
+have independently verified component-Hall proofs. That study also
+measures guarded learning on real choice problems and five CaDiCaL
+memory configurations.
+
+## Initial study on retired inputs
 
 The [binary proof and live-search follow-up](LIVE.md) covers matched
 DRAT and LRAT traces, page-cache advice and the experimental guarded
@@ -10,7 +17,7 @@ in 19–98 ms per input. The [frozen evaluation](../atlas13/RESULTS.md)
 had 140 solver timeouts in this family, seven configurations per case.
 
 These are targeted follow-ups after reading the results. They leave the
-original scores intact. There is no 2.0 held-out score yet.
+original scores intact. A broader multi-family evaluation remains open.
 
 ## Interval matching
 

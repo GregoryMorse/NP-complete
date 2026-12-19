@@ -23,6 +23,13 @@ SOLVERS = [(SMALL, "ae"), (SMALL, "kissat"), (BIG, "ae"), (BIG, "cadical-lrat"),
            (SMALL, "cadical-none")]
 
 
+TUNING = {"cadical-lrat-bin-control-drop": [],
+          "cadical-lrat-bin-tight-drop": ["--reduceint=5"],
+          "cadical-lrat-bin-noelim-drop": ["--elim=false"],
+          "cadical-lrat-bin-noarena-drop": ["--arena=false"],
+          "cadical-lrat-bin-combined-drop": ["--reduceint=5", "--elim=false", "--arena=false"]}
+
+
 def budget(mode):
     return 20_000_000_000 if mode.endswith("-20") else LIMIT
 
@@ -31,6 +38,7 @@ def command(key, mode, check):
     src = base.cnf(CASES[key]["gbd"])
     proof = ROOT / f"{key}-{mode}.proof"
     binary = "-bin" in mode
+    flags = TUNING.get(mode, [])
     mode = mode.split("-bin")[0].removesuffix("-20")
     if check:
         lr = mode == "cadical-lrat"
@@ -50,7 +58,7 @@ def command(key, mode, check):
         args = [BIN[mode], "--no-binary"]
     if binary:
         args.remove("--no-binary")
-    return args + ["--seed=0", src] + ([] if mode == "cadical-none" else [proof])
+    return args + flags + ["--seed=0", src] + ([] if mode == "cadical-none" else [proof])
 
 
 def trial(key, mode, check, cpu):
