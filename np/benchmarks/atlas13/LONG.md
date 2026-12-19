@@ -1,9 +1,8 @@
 # Longer evaluation plan
 
-**Status — metadata only.** No new input has been downloaded or timed
-as part of this plan. The solver release and execution environment are
-still to be frozen. [long_plan.json](long_plan.json) fixes the selection
-and primary settings. Its SHA-256 is
+**Frozen protocol.** [long_plan.json](long_plan.json) fixes the selection
+and primary settings. It was committed before acquiring any inputs.
+Its SHA-256 is
 `6394c613a7728e20dbb7ec53c9954c008db5c6774ca799dd1fbf00563af0a06a`.
 
 ## Sampling
@@ -31,7 +30,7 @@ these four families alone account for 78/115 cases. Exact label
 separation does not establish mathematical independence or exclude
 exposure by published solvers. These are historical benchmarks.
 
-## Protocol to freeze before retrieving the formulas
+## Preregistered protocol
 
 * Use the seven arms listed in the plan. The direct release comparison
   fixes CaDiCaL and compares the upcoming frontend with the 1.2.1
@@ -66,3 +65,42 @@ The solve-only ceiling is 67.1 CPU-hours, or about 3.4 hours at 20
 fully occupied lanes before checking, imbalance and downloads. The
 combined deadline ceiling is 201.25 lane-hours. A single seed and a
 300-second budget still leave competition-scale behavior uncertain.
+
+## Execution record
+
+The [binary and source freeze](long_freeze.json) pins Atlas 1.3 at
+`567bce8` and 1.2.1 at `723d000`. Both Linux hosts built the same nine
+executables from the pinned sources. All five stock and checker binaries
+match the [1.2 archive](../atlas12/freeze.json). Each host passed 14
+synthetic preflight trials covering both answers on every arm. Before
+acquisition both produced the same freeze digest on 2026-12-19 at
+02:25 UTC, `d6ec34c96ac6de55029420fa1b6fa4e16daf2e10421581ab3b383f1445728bc2`.
+
+The [runner](long_run.py) places one case per lane and executes all seven
+arms sequentially on that core. It starts each trial in a new cgroup
+with swap disabled and a kernel-rounded limit of 11,999,997,952 bytes.
+Ten distinct physical cores per host reserve at most 120 GB, below half
+of either server's RAM. The previous release supplies its own frontend,
+rewrite binary and controller. Other shared dependencies are unchanged.
+The [build script](build_long.sh) normalizes compiler paths. The old
+sources go under `old/np/native_sat` in a clean tree of the current
+release. Use the pinned archives from the native and blind25 builders.
+
+For replication, copy the evaluation scripts and metadata into this
+tree. Use a separate directory for each shard and the same working
+directory for the modules and builds. Set i to 0 or 1. Compare both
+freezes before acquisition and both input locks before starting.
+
+```sh
+bash np/benchmarks/atlas13/build_long.sh
+python3 -B -m np.benchmarks.atlas13.long_run smoke
+python3 -B -m np.benchmarks.atlas13.long_run freeze
+python3 -B -m np.benchmarks.atlas13.long_run lock "$i"
+digest=$(sha256sum "np/benchmarks/atlas13/long_inputs$i.json" | cut -d' ' -f1)
+python3 -B -m np.benchmarks.atlas13.long_run start "$i" "$digest"
+```
+
+The freeze command creates a new file exclusively. Use it in a fresh
+replication tree without the archived `long_freeze.json`. Results are
+written under `np/tmp/blind25/long_results$i.json`. Preserve the original
+archive separately.
