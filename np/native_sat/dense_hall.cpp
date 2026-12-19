@@ -201,7 +201,7 @@ struct Graph {
 } // namespace
 
 bool clique_hall(const Formula &p,Stats &st,FILE *proof,bool lrat,const BeginProof &begin) {
-    if (p.vars>100000 || p.rows.size()>800000) return false;
+    if (p.vars>100000 || p.rows.size()>1500000) return false;
     Rows rows(81);
     int binary=0;
     for (int id=1;id<=int(p.rows.size());++id) {
@@ -209,9 +209,13 @@ bool clique_hall(const Formula &p,Stats &st,FILE *proof,bool lrat,const BeginPro
         if (k==2) ++binary;
         if (k>=3 && k<=80) rows[k].push_back(id);
     }
+    // Graph::build indexes the input once per viable width.
+    size_t scan_budget=8000000;
     for (int k=3;k<=80;++k) {
         int n=int(rows[k].size());
         if (n<=k || n>1600 || int64_t(n)*n*k>25000000 || binary<k*k*(k+1)/2) continue;
+        if (p.rows.size()>scan_budget) break;
+        scan_budget-=p.rows.size();
         Graph graph(p,rows[k],k);
         if (!graph.build()) continue;
         Row order(n);

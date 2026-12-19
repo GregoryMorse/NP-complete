@@ -1,5 +1,12 @@
 # Atlas SAT
 
+[Atlas 2.4](../benchmarks/atlas24/README.md) adds two bounded transition
+searches to `atlas-front`. Both models pass original-clause checks.
+Small disjoint meets can emit pure RUP proofs. Use `--no-planning`
+to disable the searches. A wider clique-Hall scan independently closes
+the Petri-net coloring case. The separate Cube driver now offers binary
+LRAT with replay via `--binary path/to/atlas-decode`.
+
 The [2.3 planning experiment](../benchmarks/atlas23/README.md)
 produced independently checked LRAT refutations of both retired
 17-turn Cube cases. It runs separately from the default frontend.

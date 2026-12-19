@@ -1,0 +1,106 @@
+{
+  "emitter": "ee6cb981dbfa31f956a167ebd7b46a24e36afd9ca2e1aa2a9d95a7205bd911c1",
+  "checker": "ee95b802b7fc2dad4c8f83589fc40bab5a522abec073ec70384862571ee8f472",
+  "raw": false,
+  "cases": {
+    "446faa6735e7611dddf64e64162d0156": {
+      "input": "f1c8b0678ae84700bdd5c753e475c41e186df350dd07f98b886400be699c361d",
+      "index": "5b203d465c34db0e07ed7f6b43663067aa04a1ecdfc6900b64bdf450c22f0223",
+      "proof": "20f4c7d549d27292e823833c9c7a732731d7de4872cebf6ace64ff9f661b74c5",
+      "n": 3090,
+      "m": 62778,
+      "decode_s": 8.234673824161291,
+      "decoded": "d1505969ba586e2af08d8209ace0b19417e5f149b6fabbb849436bcf1cd6d6b8",
+      "decoded_bytes": 2350310530,
+      "stages": {
+        "suffix": {
+          "additions": 34310,
+          "fresh": 6373,
+          "hints": 333785,
+          "bytes": 1405197
+        },
+        "join": {
+          "front": 577368,
+          "back": 5137992,
+          "nodes": 501221,
+          "exceptions": 677,
+          "pairs": 2642,
+          "leaves": 109568
+        },
+        "tree": {
+          "additions": 2089802,
+          "fresh": 510138,
+          "hints": 25989205,
+          "bytes": 106636887
+        },
+        "future": {
+          "additions": 7882896,
+          "fresh": 510138,
+          "hints": 219329058,
+          "bytes": 971626130
+        },
+        "final": {
+          "additions": 8690906,
+          "fresh": 510138,
+          "hints": 259624470,
+          "bytes": 1138022774
+        }
+      },
+      "index_s": 0.44703747145831585,
+      "emit_s": 10.151321534067392,
+      "check_s": 23.921686021611094,
+      "verdict": "VERIFIED",
+      "rejected_hint": 1
+    },
+    "047c92e7c0a36a23d8107f4313517719": {
+      "input": "add984633b57eb8ab7e83f5c4e3217cb12c20e0bb83c1bf148d6240ad3ec2ec2",
+      "index": "d5a71390956b5d78a18b5221415ac474ec3a7df8ec2b73bd932f8d16bbb7f4e0",
+      "proof": "2565b1a2191cc6797cb6ec9613bbcc39035c6e43994701e8b644cf0e55eed930",
+      "n": 3066,
+      "m": 62609,
+      "decode_s": 1.6037931721657515,
+      "decoded": "b3ec1eb6197a36e43b7ca3fb2e58ed3a2cfd42e1f76661730877b723833e66b7",
+      "decoded_bytes": 446901849,
+      "stages": {
+        "suffix": {
+          "additions": 29981,
+          "fresh": 6373,
+          "hints": 307604,
+          "bytes": 1273693
+        },
+        "join": {
+          "front": 577368,
+          "back": 384912,
+          "nodes": 101057,
+          "exceptions": 60,
+          "pairs": 218,
+          "leaves": 38888
+        },
+        "tree": {
+          "additions": 434008,
+          "fresh": 107638,
+          "hints": 8955436,
+          "bytes": 31972949
+        },
+        "future": {
+          "additions": 907350,
+          "fresh": 107638,
+          "hints": 23593600,
+          "bytes": 84369536
+        },
+        "final": {
+          "additions": 1713152,
+          "fresh": 107638,
+          "hints": 55959973,
+          "bytes": 203033883
+        }
+      },
+      "index_s": 0.4504674207419157,
+      "emit_s": 1.706765204668045,
+      "check_s": 4.765871359035373,
+      "verdict": "VERIFIED",
+      "rejected_hint": 1
+    }
+  },
+  "decoder": "9d86a612186049b8a7205eabe668c0bbf0aaf4cf0624183c33a098a3755bbd04"
+}

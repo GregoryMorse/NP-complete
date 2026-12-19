@@ -1,5 +1,14 @@
 # Local proof generation for Atlas SAT
 
+[Transition search](planning.cpp) checks models on the original input.
+For small disjoint meets it proposes partial assignments on cut wires.
+Every suffix is excluded under each assignment by unit propagation.
+Action case splits prove the cut clauses. The prefix cases then close
+against these clauses. The [replay notes](../benchmarks/atlas24/README.md)
+document work limits, the extra strict RUP checker and both mutation
+controls. [Lean](../formal/NPFormal/TransitionSearch.lean) proves local
+preimage, transport, word composition and case elimination rules.
+
 [Planning separators](../benchmarks/atlas23/README.md) close two
 retired Cube formulas with RAT definitions and RUP case splits.
 The [standalone driver](../benchmarks/atlas23/certify.py) requires

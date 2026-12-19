@@ -28,6 +28,7 @@ struct Formula {
 };
 
 struct Stats {
+    int separators = 0, horizon = 0, wires = 0, forward_states = 0, backward_states = 0, reset_tries = 0;
     int windows = 0, anchors = 0, divisor = 0;
     int modulus = 0, twins = 0, bounds = 0;
     int clique = 0, capacity = 0, lifted = 0;
@@ -56,7 +57,7 @@ struct Options {
     bool phase = false, support = true;
     bool stream = false, match_phase = false, parity_core = false;
     bool unit_parity = false;
-    bool discover = true;
+    bool discover = true, planning = true;
     int after = -1;
     Row hints;
     uint32_t seed = 0;
@@ -84,6 +85,7 @@ bool threshold_cover(const Formula &,Stats &,FILE *,bool);
 bool clique_hall(const Formula &,Stats &,FILE *,bool,const BeginProof &begin={});
 bool binary_hall(const Formula &,Stats &,FILE *,bool);
 bool discover_matching(const Formula &,Stats &,FILE *,bool);
+int planning_scan(const Formula &, Model &, Stats &, FILE *, bool);
 bool mixed_model(const Formula &, Model &, Stats &);
 bool or_parity(const Formula &, Stats &, FILE *, bool);
 int table_scan(const Formula &, const Options &, Model &, Stats &, FILE *, const BeginProof &);

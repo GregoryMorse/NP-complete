@@ -4026,3 +4026,35 @@ traces verified and the checker rejected all four corrupted controls.
 The potential contribution is the combination of signed local tests,
 selective exact-word retention and short proof hints. No priority,
 global size optimum or general planning speedup is established.
+
+## RR166. Recovering active-set preimages from layered SAT
+
+[Atlas 2.4](benchmarks/atlas24/README.md) recovered 1,521 binary
+letter choices acting on 40 states. Pulling a singleton back via the
+larger preimage, with image size as a tie-breaker, gave a complete
+model of b358bf71 in 25.6 ms. An independent pass checked all 123,981
+clauses. The earlier 0.8 panel timed out on this input on all four
+arms. The candidate contribution is the recovery and model transfer
+from one-way CNF implications. The greedy strategy is incomplete.
+
+## RR167. Bounded raw-wire joins and replayed cut clauses
+
+[Signed wire transfers](native_sat/planning.cpp) recover positive
+action disjunctions or four conjunctions of two selectors. The
+[retired replay](benchmarks/atlas24/replay.json) solved 53d23b2b with
+a 14+4+14 split in 1.949 s. The search kept 279,396 and 153,123 states.
+A verifier checked all 92,000 input clauses. On six small UNSAT controls
+the same search proposed partial middle-layer assignments, then discharged
+the action cases on each side in pure RUP. Both independent checkers
+verified the originals. [Strict replay](benchmarks/atlas24/rup.py)
+rejected both wrong and missing final hints on every control. The pinned
+lrat-check rejected the wrong hints but accepted the missing ones.
+[Lean](formal/NPFormal/TransitionSearch.lean) covers the underlying
+preimage, concatenation, sign, separation and case rules. The proof
+compiler has bounded synthetic evidence. No general planning complexity
+bound or novelty priority is claimed.
+
+The other new frontend solve, e823071e, came from widening the RR145
+scan under an explicit work limit. Both archived RR164/165 Cube proofs
+[replayed from binary](benchmarks/atlas24/binary-proofs.json) with
+byte-identical decoded hashes, saving 51.6% and 54.6% of the stored bytes.

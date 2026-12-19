@@ -1,5 +1,9 @@
 # Atlas 2.3 experiment · Two LRAT refutations for bounded Cube planning
 
+For binary LRAT, append `--binary np/tmp/native-sat-v1/atlas-decode`
+to the driver command. See the [binary replay](../atlas24/README.md#binary-cube-proofs)
+for required disk space, decoded hashes and timing.
+
 The two [previously diagnosed formulas](../atlas22/README.md) now have
 **independently verified UNSAT proofs against the original DIMACS**.
 Both had timed out across all six arms of the [retired 2.0 pilot](../atlas20/panel/RESULTS.md).

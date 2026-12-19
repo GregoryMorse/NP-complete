@@ -33,7 +33,7 @@ int solve(int argc, char **argv) {
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
         if (arg == "--help") {
-            std::cout << "atlas-sat [--frontend] [--resume-only] [--checkpoint] [--no-tables] [--no-discovery] [--plain] [--no-affine] [--no-hall] [--guide] [--no-graph] [--phase] [--lrat] "
+            std::cout << "atlas-sat [--frontend] [--resume-only] [--checkpoint] [--no-tables] [--no-discovery] [--no-planning] [--plain] [--no-affine] [--no-hall] [--guide] [--no-graph] [--phase] [--lrat] "
                          "[--stream] [--no-support] [--after=N] [--match-phase] [--parity-core] [--seed=N] INPUT.cnf|- [NEW-PROOF.drat]\n";
             return 0;
         } else if (arg == "--version") {
@@ -47,6 +47,7 @@ int solve(int argc, char **argv) {
         else if (arg == "--frontend") front = true;
         else if (arg == "--resume-only") opt.resume_only = true;
         else if (arg == "--checkpoint") opt.checkpoint = true;
+        else if (arg == "--no-planning") opt.planning = false;
         else if (arg == "--no-tables") opt.tables = false;
         else if (arg == "--no-discovery") opt.discover = false;
         else if (arg == "--no-support") opt.support = false;
@@ -105,7 +106,8 @@ int solve(int argc, char **argv) {
     if (status == 10 && !input.accepts(m)) throw std::logic_error("model failed original formula");
     const auto checked = Clock::now();
     auto micros = [](auto dt) { return std::chrono::duration_cast<std::chrono::microseconds>(dt).count(); };
-    std::cout << "c path " << (support ? "support" : s.empty ? "empty" : s.or_pairs ? "or-parity" :
+    std::cout << "c path " << (support ? "support" : s.empty ? "empty" :
+              s.separators ? "separator" : s.reset_tries ? "synchronization" : s.horizon ? "planning" : s.or_pairs ? "or-parity" :
               s.recovered && s.components ? "implied-component" : s.recovered && s.clique ? "implied-clique" :
               s.recovered && s.field ? "implied-field" : s.odd ? "tutte" : s.closure && s.modulus ? "implied-modular" : s.closure ? "implied-hall" :
               s.windows ? "window-hall" : s.divisor ? "threshold" : s.modulus ? "modular" :
@@ -113,6 +115,8 @@ int solve(int argc, char **argv) {
               s.clique ? "clique-hall" : s.capacity ? "capacity" : s.lifted ? "colour-hall" :
               s.layers ? "cover" : s.mixed ? "mixed" : s.field==2 && s.blocks ? "field2" : s.field>3 ? "prime" : s.field==3 ? "field3" : s.field==2 ? (s.partial ? "shortened" : "xor") : s.graph ? "graph" :
               s.affine ? "affine" : s.hall ? "hall" : s.order ? "order" : s.factored ? "factored" : front ? "miss" : "cdcl")
+              << " separators " << s.separators << " horizon " << s.horizon << " wires " << s.wires << " reset_tries " << s.reset_tries
+              << " forward_states " << s.forward_states << " backward_states " << s.backward_states
               << " windows " << s.windows << " anchors " << s.anchors << " divisor " << s.divisor
               << " modulus " << s.modulus << " twins " << s.twins << " bounds " << s.bounds
               << " clique " << s.clique << " capacity " << s.capacity << " lifted " << s.lifted

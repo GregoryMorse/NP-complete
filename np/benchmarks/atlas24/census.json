@@ -1,0 +1,115 @@
+{
+  "53d23b2b464a5c041114eb1f00cc4b81": {
+    "widths": {
+      "2": 22840,
+      "6": 3732,
+      "27": 18,
+      "1": 1,
+      "3": 65408,
+      "17": 1
+    },
+    "explicit_eo": {},
+    "split_fanout": {
+      "27,27,27,27": 32
+    },
+    "implication_eo": {},
+    "signed_copy_guards": {
+      "1": 32640,
+      "6": 620,
+      "3": 40,
+      "8": 7440,
+      "4": 480
+    },
+    "binary_action_pairs": 0,
+    "split_selectors": 32
+  },
+  "b358bf7111086fd6d60b11c2f01465b8": {
+    "widths": {
+      "3": 121600,
+      "2": 2381
+    },
+    "explicit_eo": {},
+    "split_fanout": {},
+    "implication_eo": {},
+    "signed_copy_guards": {},
+    "binary_action_pairs": 1520,
+    "split_selectors": 0
+  },
+  "744199dff0b9d2fc6f3f5b73d0f924c1": {
+    "widths": {
+      "3": 10961,
+      "2": 19806,
+      "1": 24,
+      "12": 1
+    },
+    "explicit_eo": {
+      "3": 20
+    },
+    "split_fanout": {
+      "0,0,0,1": 12,
+      "0,0,0,0": 12
+    },
+    "implication_eo": {
+      "3": 1124
+    },
+    "signed_copy_guards": {
+      "1": 1150,
+      "2": 286
+    },
+    "binary_action_pairs": 543,
+    "split_selectors": 24
+  },
+  "e4058a36518bf65fac7b0b866f139235": {
+    "widths": {
+      "2": 3918,
+      "30": 24,
+      "1": 16,
+      "132": 1
+    },
+    "explicit_eo": {},
+    "split_fanout": {},
+    "implication_eo": {},
+    "signed_copy_guards": {},
+    "binary_action_pairs": 0,
+    "split_selectors": 0,
+    "placements": {
+      "patterns": 24,
+      "starts": 30,
+      "positions": 33,
+      "width": 4
+    }
+  },
+  "e823071e58960a155122139ab4d0f44a": {
+    "widths": {
+      "1": 1,
+      "2": 824321,
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "6": 1,
+      "7": 1,
+      "8": 1,
+      "9": 1,
+      "10": 1,
+      "11": 1,
+      "12": 1,
+      "13": 1,
+      "14": 1,
+      "15": 1,
+      "16": 307
+    },
+    "explicit_eo": {},
+    "split_fanout": {},
+    "implication_eo": {},
+    "signed_copy_guards": {},
+    "binary_action_pairs": 0,
+    "split_selectors": 0,
+    "coloring": {
+      "slots": 16,
+      "vertices": 322,
+      "edges": 51520,
+      "nonedges": 161,
+      "maximum_clique": 161
+    }
+  }
+}

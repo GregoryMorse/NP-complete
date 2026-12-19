@@ -63,7 +63,7 @@ def report(stderr):
     return stages
 
 
-def certify(src, emitter, checker, output=None, expected=None, negative=False, raw=False):
+def certify(src, emitter, checker, output=None, expected=None, negative=False, raw=False, decoder=None):
     if output is not None:
         require(not output.exists(), "proof destination exists")
     original = digest(src)
@@ -80,14 +80,24 @@ def certify(src, emitter, checker, output=None, expected=None, negative=False, r
                 print(*record,file=f)
         t1 = perf_counter()
         with idx.open("rb") as i, proof.open("wb") as o:
-            run = subprocess.run([emitter,*(["--raw"] if raw else [])],stdin=i,stdout=o,stderr=subprocess.PIPE,
+            flags = (["--raw"] if raw else [])+(["--binary"] if decoder else [])
+            run = subprocess.run([emitter,*flags],stdin=i,stdout=o,stderr=subprocess.PIPE,
                                  check=True,timeout=180)
         t2 = perf_counter()
         stages = report(run.stderr)
         require(stages["final"]["bytes"]==proof.stat().st_size, "trace size mismatch")
+        encoded = proof
+        extra = {}
+        if decoder:
+            proof = work/"decoded.lrat"
+            with encoded.open("rb") as i, proof.open("xb") as o:
+                subprocess.run([decoder,str(header["m"])],stdin=i,stdout=o,
+                               check=True,timeout=120)
+            extra = dict(decode_s=perf_counter()-t2,decoded=digest(proof),
+                         decoded_bytes=proof.stat().st_size)
         elapsed = verify(checker,src,proof)
         require(digest(src)==original, "input changed during replay")
-        rec = dict(input=original, index=digest(idx), proof=digest(proof), **header,
+        rec = dict(input=original, index=digest(idx), proof=digest(encoded), **header, **extra,
                    stages=stages, index_s=t1-t0, emit_s=t2-t1, check_s=elapsed,
                    verdict="VERIFIED")
         if negative:
@@ -112,7 +122,7 @@ def certify(src, emitter, checker, output=None, expected=None, negative=False, r
             rec["rejected_hint"] = other
         if output is not None:
             # Temporary file is on the same volume. Never replace another file.
-            os.link(proof,output)
+            os.link(encoded,output)
         return rec
 
 
@@ -122,30 +132,38 @@ def main():
     parser.add_argument("--proof",type=Path)
     parser.add_argument("--panel",action="store_true")
     parser.add_argument("--raw",action="store_true",help="uncompressed ablation")
+    parser.add_argument("--binary",metavar="DECODER",type=Path,help="write binary LRAT and replay via atlas-decode")
     parser.add_argument("--emit",type=Path,default=Path("emit"))
     parser.add_argument("--check",type=Path,default=Path("lrat-check"))
     args = parser.parse_args()
     emitter,checker = args.emit.resolve(strict=True),args.check.resolve(strict=True)
+    decoder = args.binary.resolve(strict=True) if args.binary else None
     if args.panel:
         if args.cnf or args.proof:
             parser.error("--panel uses cases/<gbd>.cnf and discards proofs")
         data = dict(emitter=digest(emitter),checker=digest(checker),raw=args.raw,cases={})
+        name_out = "raw.json" if args.raw else "proofs.json"
+        if decoder:
+            data["decoder"] = digest(decoder)
+            reference = json.loads(Path(__file__).with_name(name_out).read_bytes())
         for item in json.loads(LOCK.read_bytes())["instances"]:
             if item["family"]!="rubikcube":
                 continue
             name = item["gbd"]
             src = Path("cases")/(name+".cnf")
-            record = certify(src,emitter,checker,expected=item["sha256"],negative=True,raw=args.raw)
+            record = certify(src,emitter,checker,expected=item["sha256"],negative=True,raw=args.raw,decoder=decoder)
+            if decoder:
+                require(record["decoded"]==reference["cases"][name]["proof"], "replay differs from text archive")
             data["cases"][name] = record
             print(name,record["verdict"],record["proof"],flush=True)
         require(len(data["cases"])==2,"incomplete run")
-        with Path("raw.json" if args.raw else "proofs.json").open("x",encoding="ascii",newline="\n") as dst:
+        with Path(("binary-" if decoder else "")+name_out).open("x",encoding="ascii",newline="\n") as dst:
             json.dump(data,dst,indent=2)
             dst.write("\n")
     else:
         if args.cnf is None:
             parser.error("supply a CNF or use --panel")
-        print(json.dumps(certify(args.cnf,emitter,checker,args.proof,raw=args.raw),indent=2))
+        print(json.dumps(certify(args.cnf,emitter,checker,args.proof,raw=args.raw,decoder=decoder),indent=2))
 
 
 if __name__=="__main__":

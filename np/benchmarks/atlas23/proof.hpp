@@ -10,6 +10,11 @@
 #include <stdexcept>
 #include <utility>
 #include <vector>
+#ifdef __linux__
+#include <fcntl.h>
+#include <unistd.h>
+#include <sys/stat.h>
+#endif
 
 namespace plan {
 using namespace std;
@@ -38,25 +43,49 @@ struct Proof {
     long long hints=0,bytes=0;
     char buf[1<<16];
     int used=0;
+    bool binary=false;
+    long long advised=0;
     void flush() {
         check(fwrite(buf,1,used,stdout)==size_t(used),"write error");
         bytes+=used;
+#ifdef __linux__
+        constexpr long long block=64LL<<20;
+        if (binary && bytes-advised>=block) {
+            struct stat st{};
+            int fd=fileno(stdout);
+            if (!fstat(fd,&st) && S_ISREG(st.st_mode)) {
+                check(!fflush(stdout) && !fdatasync(fd),"flush error");
+                check(!posix_fadvise(fd,advised,block,POSIX_FADV_DONTNEED),"fadvise error");
+            }
+            advised+=block;
+        }
+#endif
         used=0;
     }
     void number(int n) {
         if (used+16>=int(sizeof buf)) flush();
+        if (binary) {
+            uint32_t v=uint32_t(n<0 ? -int64_t(n) : n)*2u+(n<0);
+            while (v>=128) { buf[used++]=char(128|(v&127)); v>>=7; }
+            buf[used++]=char(v);
+            return;
+        }
         auto result=to_chars(buf+used,buf+sizeof buf-1,n);
         check(result.ec==errc{},"integer conversion");
         used=int(result.ptr-buf);
         buf[used++]=' ';
     }
     int add(const Row &clause,const Row &why={}) {
+        if (binary) {
+            if (used==int(sizeof buf)) flush();
+            buf[used++]='a';
+        }
         number(++id);
         for (int x:clause) number(x);
         number(0);
         for (int i:why) number(i);
         number(0);
-        buf[used-1]='\n';
+        if (!binary) buf[used-1]='\n';
         hints+=why.size();
         return id;
     }

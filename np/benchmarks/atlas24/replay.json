@@ -1,0 +1,277 @@
+{
+  "prior": "5075e3add52b1e35552c264fece6c20b8bc4873ea1fc16ea27d16d00a54fb136",
+  "current": "c1e5038dc55aa213b0ab9afad8fad7a22be857535b306cc4feceea47ebdf3a1d",
+  "checker": "ee95b802b7fc2dad4c8f83589fc40bab5a522abec073ec70384862571ee8f472",
+  "cases": {
+    "53d23b2b464a5c041114eb1f00cc4b81": {
+      "input": "3a0bde709baf8ed32a666ea83187821c1393e9eb85b5e037b8c61009bb464982",
+      "arms": {
+        "prior": {
+          "path": "miss",
+          "seconds": 0.06848561018705368,
+          "blocks": 24552,
+          "scans": 1,
+          "solve_us": 65040,
+          "parity": 16321
+        },
+        "disabled": {
+          "path": "miss",
+          "seconds": 0.06782344356179237,
+          "blocks": 24552,
+          "scans": 1,
+          "solve_us": 64438,
+          "parity": 16321
+        },
+        "current": {
+          "path": "planning",
+          "seconds": 1.9488398469984531,
+          "horizon": 32,
+          "wires": 130,
+          "forward_states": 279396,
+          "backward_states": 153123,
+          "nodes": 11993120,
+          "solve_us": 1938257,
+          "verify_us": 4542,
+          "checked": "model",
+          "clauses": 92000,
+          "model": "54d7620f5b75e067e1cb8440ae4750f4bffa4ab34050f796d811b707777bc9af"
+        }
+      }
+    },
+    "b358bf7111086fd6d60b11c2f01465b8": {
+      "input": "4dd6731df2df2c354b0fdba1cf6a40c54eb601b712fbdc7b7c5ea91ad19ef831",
+      "arms": {
+        "prior": {
+          "path": "miss",
+          "seconds": 0.02578202821314335,
+          "scans": 1,
+          "solve_us": 22599
+        },
+        "disabled": {
+          "path": "miss",
+          "seconds": 0.024128874763846397,
+          "scans": 1,
+          "solve_us": 21892
+        },
+        "current": {
+          "path": "synchronization",
+          "seconds": 0.025577565655112267,
+          "horizon": 1521,
+          "wires": 40,
+          "reset_tries": 1,
+          "solve_us": 15337,
+          "verify_us": 5162,
+          "checked": "model",
+          "clauses": 123981,
+          "model": "972911866d8ea71bfa14345a1782a07192e31ca59fa4f495fda9de25f4d6b6f1"
+        }
+      }
+    },
+    "744199dff0b9d2fc6f3f5b73d0f924c1": {
+      "input": "475d2416aa85aa4f2e2ab9b652226e818823fce6de1357ac7e042f78e6cee6f3",
+      "arms": {
+        "prior": {
+          "path": "miss",
+          "seconds": 0.032032523304224014,
+          "scans": 1,
+          "solve_us": 28853,
+          "parity": 363,
+          "groups": 2078
+        },
+        "disabled": {
+          "path": "miss",
+          "seconds": 0.03030323050916195,
+          "scans": 1,
+          "solve_us": 28480,
+          "parity": 363,
+          "groups": 2078
+        },
+        "current": {
+          "path": "miss",
+          "seconds": 0.03638623654842377,
+          "scans": 1,
+          "solve_us": 34883,
+          "parity": 363,
+          "groups": 2078
+        }
+      }
+    },
+    "e4058a36518bf65fac7b0b866f139235": {
+      "input": "5a4a390a2fc89e4504777d7eb9277aab5b9adfa1689f703300c8ec6c9029db4f",
+      "arms": {
+        "prior": {
+          "path": "miss",
+          "seconds": 0.004733895882964134,
+          "scans": 1,
+          "solve_us": 3463,
+          "parity": 16,
+          "groups": 24,
+          "columns": 720
+        },
+        "disabled": {
+          "path": "miss",
+          "seconds": 0.00472259521484375,
+          "scans": 1,
+          "solve_us": 3458,
+          "parity": 16,
+          "groups": 24,
+          "columns": 720
+        },
+        "current": {
+          "path": "miss",
+          "seconds": 0.0047323256731033325,
+          "scans": 1,
+          "solve_us": 3394,
+          "parity": 16,
+          "groups": 24,
+          "columns": 720
+        }
+      }
+    },
+    "e823071e58960a155122139ab4d0f44a": {
+      "input": "3b5771af83ee9367714c8d4be2dc8c8a483e147cb0e459cadd2731b0bfbe8199",
+      "arms": {
+        "prior": {
+          "path": "miss",
+          "seconds": 0.18527751229703426,
+          "scans": 1,
+          "solve_us": 181033,
+          "screen_us": 157,
+          "support_rows": 320
+        },
+        "disabled": {
+          "path": "clique-hall",
+          "seconds": 0.19666464067995548,
+          "clique": 17,
+          "solve_us": 192119,
+          "screen_us": 164,
+          "support_rows": 320,
+          "hall": 17,
+          "proof_steps": 14496,
+          "checked": "LRAT",
+          "check_s": 0.1734192594885826,
+          "proof": "dde9ef6c6f8f352e654f57869b5702d46e1f43671fa0ea8ce78c33ddbe662b9a",
+          "bytes": 668722
+        },
+        "current": {
+          "path": "clique-hall",
+          "seconds": 0.19581443816423416,
+          "clique": 17,
+          "solve_us": 191313,
+          "screen_us": 156,
+          "support_rows": 320,
+          "hall": 17,
+          "proof_steps": 14496,
+          "checked": "LRAT",
+          "check_s": 0.17165442556142807,
+          "proof": "dde9ef6c6f8f352e654f57869b5702d46e1f43671fa0ea8ce78c33ddbe662b9a",
+          "bytes": 668722
+        }
+      }
+    }
+  },
+  "controls": {
+    "direct-2-sat": {
+      "input": "19fc0b7be79daae6ac1ec41e3828878f0260d0224474c93f51ee2433ccaad73d",
+      "path": "planning",
+      "checked": "model"
+    },
+    "direct-2-unsat": {
+      "input": "6119854ef0af1ef5afefb9340b63472c09a25db2aa5e2b834862b781b73b1a06",
+      "path": "separator",
+      "checked": "LRAT",
+      "proof": "c0fb5aa55ba5346a52630680428f8af370164f7abca6c92feff6762f249112bc",
+      "steps": 25,
+      "cuts": 4,
+      "strict": true,
+      "strict_rejections": 2,
+      "stripped": "accepted",
+      "wrong": "rejected"
+    },
+    "direct-5-sat": {
+      "input": "e8dcedd39079d0fe3fe6bfbccbb46521d71944015bca2f7627a3252676b8199f",
+      "path": "planning",
+      "checked": "model"
+    },
+    "direct-5-unsat": {
+      "input": "277716735314ffd859e8f06bf527cde5ddd045891409502275e0ab1b39fee4c8",
+      "path": "separator",
+      "checked": "LRAT",
+      "proof": "96b621c1f80ceaecd4d2d13add30dd34643d645d9c45a31609063768bc4f6465",
+      "steps": 361,
+      "cuts": 4,
+      "strict": true,
+      "strict_rejections": 2,
+      "stripped": "accepted",
+      "wrong": "rejected"
+    },
+    "direct-6-sat": {
+      "input": "1c5836c969332e10537b8577caac15243acc1907a3a768684f69417e40769e1e",
+      "path": "planning",
+      "checked": "model"
+    },
+    "direct-6-unsat": {
+      "input": "6e915787dde69046820c50096496f0c293339f6cd855f668aa303cca13ec9cea",
+      "path": "separator",
+      "checked": "LRAT",
+      "proof": "1217e446b2790d7b74aa113de8a0b328b76a8e6317e7e56d8d75198b1ead9b87",
+      "steps": 425,
+      "cuts": 4,
+      "strict": true,
+      "strict_rejections": 2,
+      "stripped": "accepted",
+      "wrong": "rejected"
+    },
+    "gates-2-sat": {
+      "input": "ee821c675258a75030053357db5c2362bba0aadbe0f84cc3161cc7f4a703e029",
+      "path": "planning",
+      "checked": "model"
+    },
+    "gates-2-unsat": {
+      "input": "74d8dab007c070a9b9850a885c02dc11bee12e3c9bfacba4230f3c498a02148d",
+      "path": "separator",
+      "checked": "LRAT",
+      "proof": "6a1d2158823c2a01de1b0a9316bfabda7982d3c7ce9a115cfec4637b75d07e64",
+      "steps": 35,
+      "cuts": 4,
+      "strict": true,
+      "strict_rejections": 2,
+      "stripped": "accepted",
+      "wrong": "rejected"
+    },
+    "gates-5-sat": {
+      "input": "18ef67d300456989df32af8c2c1c7e9ffd009d56929010a97672ce0ca5a3f9ae",
+      "path": "planning",
+      "checked": "model"
+    },
+    "gates-5-unsat": {
+      "input": "1d5ecf051bbf62b36b1531eba1906d6731b86ee682b7bf50c59de333572ab73d",
+      "path": "separator",
+      "checked": "LRAT",
+      "proof": "5d1885b1f0d753f10ff12f1c67b371748195f062362e8bc1da69b4256de7a717",
+      "steps": 539,
+      "cuts": 4,
+      "strict": true,
+      "strict_rejections": 2,
+      "stripped": "accepted",
+      "wrong": "rejected"
+    },
+    "gates-6-sat": {
+      "input": "cae2f01c380e00c005addb916e39d9aba75bedf51b3aaab5a3ef5eadda2a33f4",
+      "path": "planning",
+      "checked": "model"
+    },
+    "gates-6-unsat": {
+      "input": "89d7da65b6ae45b510f8a02ee5b2633ab3c07c4fb8b36c71dadaf3aaa4ae0fea",
+      "path": "separator",
+      "checked": "LRAT",
+      "proof": "e69582372dcd36c855fc05c0cb3fe10da52e7f96a7fe4a30dd2a9a1049591ac1",
+      "steps": 635,
+      "cuts": 4,
+      "strict": true,
+      "strict_rejections": 2,
+      "stripped": "accepted",
+      "wrong": "rejected"
+    }
+  }
+}

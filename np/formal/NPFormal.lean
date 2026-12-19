@@ -184,6 +184,7 @@ import NPFormal.ComponentHall
 import NPFormal.MatchingDiscovery
 import NPFormal.PlanningProjection
 import NPFormal.PlanningSeparator
+import NPFormal.TransitionSearch
 import NPFormal.LiveGuard
 import NPFormal.ModularSweep
 import NPFormal.WindowHall

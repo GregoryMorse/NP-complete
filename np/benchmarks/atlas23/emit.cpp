@@ -378,9 +378,14 @@ int main(int argc,char **argv) {
         plan::check(_setmode(_fileno(stdout),_O_BINARY)!=-1,"binary proof output");
 #endif
         plan::Proof p;
+        bool raw=false;
+        for (int i=1;i<argc;++i) {
+            std::string_view arg(argv[i]);
+            if (arg=="--raw") raw=true;
+            else if (arg=="--binary") p.binary=true;
+            else plan::check(false,"usage: emit [--raw] [--binary] < input.idx > proof.lrat");
+        }
         plan::System s(p);
-        bool raw=argc==2 && std::string_view(argv[1])=="--raw";
-        plan::check(raw || argc==1,"usage: emit [--raw] < input.idx > proof.lrat");
         plan::Meet meet(s,raw);
         meet.run();
     } catch (const std::exception &e) {
