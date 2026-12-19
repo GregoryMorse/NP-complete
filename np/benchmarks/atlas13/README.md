@@ -1,5 +1,11 @@
 # Atlas 1.3 development results
 
+The [300-second evaluation](RESULTS.md) is complete. Atlas 1.3 with
+CaDiCaL scored 59/115, up one over the frozen 1.2.1 control on a
+backend-only cutoff crossing. See [findings and research priorities](FINDINGS.md)
+and the [offline comparison](compare.html). The development cases below
+are separate from all 805 scored trials.
+
 Both cyclic anti-bandwidth formulas that timed out on every arm of the
 [1.2 pilot](../atlas12/RESULTS.md) now have independently checked
 refutations. These are development results on retired inputs. The 1.2

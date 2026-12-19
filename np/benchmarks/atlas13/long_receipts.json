@@ -1,0 +1,25 @@
+{
+  "plan_sha256": "6394c613a7728e20dbb7ec53c9954c008db5c6774ca799dd1fbf00563af0a06a",
+  "freeze_sha256": "d6ec34c96ac6de55029420fa1b6fa4e16daf2e10421581ab3b383f1445728bc2",
+  "freeze_commit": "f8611dc08ce62b981a08ebb6bdcd3cd6919ae4ef",
+  "shards": [
+    {
+      "shard": 0,
+      "file": "long_results0.json",
+      "sha256": "bf1fbd9a86709d91cf0ddb668fa32b542a9734ab620c9c4f7ee6036642d4b41d",
+      "inputs_sha256": "facca18fbe71c4d25fcd089034bb967e8b52b12fcadb495280944d3ac8560194",
+      "trial_log_lines": 406,
+      "recorded_utc": "2026-12-19T05:04:57Z",
+      "archive_mtime_unix": 1797656421
+    },
+    {
+      "shard": 1,
+      "file": "long_results1.json",
+      "sha256": "34ec8f94ffd0bb790c23b5e128a37c715ed508cb2e03b7fd6cb39996c186e5a3",
+      "inputs_sha256": "0da4e5c2a16767dc2c8a032c7a16b3bb584e46c5ea78de26bf04558a6aac356a",
+      "trial_log_lines": 399,
+      "recorded_utc": "2026-12-19T05:04:56Z",
+      "archive_mtime_unix": 1797656367
+    }
+  ]
+}

@@ -1,5 +1,10 @@
 # Longer evaluation plan
 
+**Completed.** The [scoreboard](RESULTS.md) covers 805 trials across
+all 115 inputs. [Receipts](long_receipts.json) identify both archives.
+Each freeze was checked again on its host after the trials. The two
+result digests were recorded before retrieving either archive.
+
 **Frozen protocol.** [long_plan.json](long_plan.json) fixes the selection
 and primary settings. It was committed before acquiring any inputs.
 Its SHA-256 is
