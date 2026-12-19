@@ -1,0 +1,262 @@
+{
+  "binary": "10d12877c713b5cb7a40d852d16aef364f5669588f738e6f4ab74eb107394a22",
+  "checker": "4d6ca7c8f571cee09e37688d5aadf021741965976e2d5733c8b8fe48a79d9850",
+  "cases": [
+    {
+      "kind": "component",
+      "case": "learnt-unit",
+      "first": 1,
+      "prefer": [
+        -37
+      ],
+      "arms": {
+        "plain": {
+          "status": "VERIFIED",
+          "sha256": "5404b5ba939027ecb4472c66c34444e0dd7d7800ff8bca11a980d0aaf7b4f14f",
+          "bytes": 19333,
+          "conflicts": 263,
+          "decisions": 326,
+          "hooks": []
+        },
+        "observer": {
+          "status": "VERIFIED",
+          "sha256": "a5447064cb83c71528533fd15c0c34478cb55d192190667e52da3cbf936af298",
+          "bytes": 25845,
+          "conflicts": 306,
+          "decisions": 407,
+          "hooks": []
+        },
+        "active": {
+          "status": "VERIFIED",
+          "sha256": "af2ca8140c181857f2c088fae46f3942c3f5812376d32c721353ecb76efbdd2b",
+          "bytes": 10472,
+          "conflicts": 1,
+          "decisions": 1,
+          "hooks": [
+            "c hook component conflicts 1 depth 0 units 1 binaries 0 steps 342 guard 0"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "component",
+      "case": "two-branches",
+      "first": 0,
+      "prefer": [
+        37
+      ],
+      "arms": {
+        "plain": {
+          "status": "VERIFIED",
+          "sha256": "76f2416587d2e7c94e05ec95cc91b2144d3acc983a0123710ace2553c3fcfd4d",
+          "bytes": 41860,
+          "conflicts": 514,
+          "decisions": 638,
+          "hooks": []
+        },
+        "observer": {
+          "status": "VERIFIED",
+          "sha256": "646a0306f60daf9c1cd6bf2e55ff01fcc8fbe82a3954baa3b84d8b704dc52a92",
+          "bytes": 43696,
+          "conflicts": 511,
+          "decisions": 624,
+          "hooks": []
+        },
+        "active": {
+          "status": "VERIFIED",
+          "sha256": "8a1f37ab078327c6b1653d60a72d846fed3a2cdd550822904e01bf44b38b68e9",
+          "bytes": 19718,
+          "conflicts": 0,
+          "decisions": 1,
+          "hooks": [
+            "c hook component conflicts 0 depth 1 units 0 binaries 0 steps 245 guard 37 0",
+            "c hook component conflicts 0 depth 0 units 1 binaries 0 steps 342 guard 0"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "clique",
+      "case": "learnt-unit",
+      "first": 1,
+      "prefer": [
+        -43
+      ],
+      "arms": {
+        "plain": {
+          "status": "VERIFIED",
+          "sha256": "fc83d210a89969104955d1739bedf1ccec2b309760e94fdb4c024846b094a796",
+          "bytes": 85245,
+          "conflicts": 932,
+          "decisions": 1094,
+          "hooks": []
+        },
+        "observer": {
+          "status": "VERIFIED",
+          "sha256": "cdf29d99ac3950c1a0abe95a8d78985bd1a2d8afca61034b2258556d7bd24980",
+          "bytes": 97794,
+          "conflicts": 1052,
+          "decisions": 1369,
+          "hooks": []
+        },
+        "active": {
+          "status": "VERIFIED",
+          "sha256": "551db2759ddfb8a611c8df49e6c9d5d0f6fa737c2c7cd4f3e53f7dff34bc7110",
+          "bytes": 24060,
+          "conflicts": 1,
+          "decisions": 1,
+          "hooks": [
+            "c hook clique conflicts 1 depth 0 units 1 binaries 0 steps 849 guard 0"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "clique",
+      "case": "two-branches",
+      "first": 0,
+      "prefer": [
+        43
+      ],
+      "arms": {
+        "plain": {
+          "status": "VERIFIED",
+          "sha256": "56e032365ab5259f3b4329fd26d4eb3e470ae3c790ff261caabde0bcfabf0c0f",
+          "bytes": 167190,
+          "conflicts": 1834,
+          "decisions": 2213,
+          "hooks": []
+        },
+        "observer": {
+          "status": "VERIFIED",
+          "sha256": "ed9ffc7689c6971378f5750cc70225afd60111be9b746f86ece4c0bbf41efec3",
+          "bytes": 169571,
+          "conflicts": 1856,
+          "decisions": 2246,
+          "hooks": []
+        },
+        "active": {
+          "status": "VERIFIED",
+          "sha256": "fd1204571f640572b034d7a2a9df59b8f9def16ca187bb952b9c0358970a397a",
+          "bytes": 51081,
+          "conflicts": 0,
+          "decisions": 1,
+          "hooks": [
+            "c hook clique conflicts 0 depth 1 units 0 binaries 0 steps 716 guard 43 0",
+            "c hook clique conflicts 0 depth 0 units 1 binaries 0 steps 849 guard 0"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "clique",
+      "case": "learnt-binary",
+      "first": 1,
+      "prefer": [
+        1,
+        7
+      ],
+      "arms": {
+        "plain": {
+          "status": "VERIFIED",
+          "sha256": "db51a374e7a09db1ced1010d28f816ff54f3cd1dd800310794e4f1522af724c7",
+          "bytes": 73369,
+          "conflicts": 908,
+          "decisions": 1159,
+          "hooks": []
+        },
+        "observer": {
+          "status": "VERIFIED",
+          "sha256": "168ce630fb1b96eb8f1be894405c7a6ff44e2e9bb65017a2c3ad2888578b3092",
+          "bytes": 81440,
+          "conflicts": 967,
+          "decisions": 1257,
+          "hooks": []
+        },
+        "active": {
+          "status": "VERIFIED",
+          "sha256": "a2470bfc3551a6c68e32f45fd36825d770576bc980ef805aa7b8f3796564c86d",
+          "bytes": 20843,
+          "conflicts": 1,
+          "decisions": 2,
+          "hooks": [
+            "c hook clique conflicts 1 depth 0 units 0 binaries 1 steps 716 guard 0"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "parity",
+      "case": "learnt-unit",
+      "first": 1,
+      "prefer": [
+        -7
+      ],
+      "arms": {
+        "plain": {
+          "status": "VERIFIED",
+          "sha256": "5a9b763764d2abcf7b5e89e9134ce6d82fa1b2ef269c9ba00c69549b6302bd0e",
+          "bytes": 307,
+          "conflicts": 12,
+          "decisions": 8,
+          "hooks": []
+        },
+        "observer": {
+          "status": "VERIFIED",
+          "sha256": "6f0f997292ac4de2d3f4205963ae6477d90b028bdea6ec8f60f22388d524693f",
+          "bytes": 311,
+          "conflicts": 10,
+          "decisions": 9,
+          "hooks": []
+        },
+        "active": {
+          "status": "VERIFIED",
+          "sha256": "3af2808c45b85d0e3de706eddbd6dc0410831a33d8ccd4609852ee2168c6363c",
+          "bytes": 856,
+          "conflicts": 1,
+          "decisions": 1,
+          "hooks": [
+            "c hook parity conflicts 1 depth 0 units 1 binaries 0 steps 40 guard 0"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "parity",
+      "case": "two-branches",
+      "first": 0,
+      "prefer": [
+        7
+      ],
+      "arms": {
+        "plain": {
+          "status": "VERIFIED",
+          "sha256": "ebce0bdf49ec6cae4753730092603146f67a7260f6db1933303e4869da66de83",
+          "bytes": 535,
+          "conflicts": 17,
+          "decisions": 15,
+          "hooks": []
+        },
+        "observer": {
+          "status": "VERIFIED",
+          "sha256": "452d156a9857803715fecb30df1998d09db7070af74b568248a6495fab21dec2",
+          "bytes": 587,
+          "conflicts": 20,
+          "decisions": 15,
+          "hooks": []
+        },
+        "active": {
+          "status": "VERIFIED",
+          "sha256": "3e6ba5cf03e14f8c45de242381cca6dd0c4a1df85c815b635b49ee93d8377186",
+          "bytes": 1431,
+          "conflicts": 0,
+          "decisions": 1,
+          "hooks": [
+            "c hook parity conflicts 0 depth 1 units 0 binaries 0 steps 24 guard 7 0",
+            "c hook parity conflicts 0 depth 0 units 1 binaries 0 steps 40 guard 0"
+          ]
+        }
+      }
+    }
+  ]
+}

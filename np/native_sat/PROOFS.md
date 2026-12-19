@@ -946,3 +946,65 @@ row and preservation of row coverage and mutexes under a pivot. The code
 for extraction, plan selection, accounting and hint generation remains
 outside this Lean result. The [replay records](../benchmarks/atlas20/README.md)
 use the original formula as the checker input.
+
+## Atlas 2.0 experimental live clauses
+
+Build with `python -B -m np.native_sat.build --live-only`. The separate
+`atlas-live` program connects a CaDiCaL 3.1.0 proof tracer to an
+IPASIR-UP propagator. It requires a new LRAT output path. Use the
+existing checker on the original CNF for every UNSAT result. SAT models
+are evaluated on the original formula before returning. UNKNOWN may
+leave a proof prefix, which cannot certify an answer.
+
+### Maintaining the proof
+
+Reserve the m input IDs. Each live solver ID maps to an external clause
+and a proof label. A derived CDCL step translates each antecedent through
+this map. A deletion makes the premise unavailable to the next snapshot.
+The emitted trace can retain it. Extra clauses leave previously valid
+RUP derivations valid, and the structural RAT steps pivot on extension
+variables fresh to that transaction. The driver disables CDCL factoring,
+rejects solver RAT witnesses, restored originals, unexpected extension
+variables and unmapped antecedents. It supports a single solve call.
+
+Let D be the decisions in a prefix and G the disjunction of their
+negations. Discard clauses satisfied by D and remove falsified guard
+literals. A residual clause C with source ID i needs no extra premise.
+When replaying a guarded RUP step the checker assumes the negation of
+G, which leaves precisely C in i. A shortened clause using additional
+unit propagation needs the unit reasons followed by i. We give each
+shortening its own label. Dropping entire clauses is safe for a
+refutation of this relaxation.
+
+The [adapter](live/lift.hpp) accepts local text LRAT from component
+Hall, clique Hall or graph parity. It maps premise and derived IDs,
+including the signs of negative RAT targets. It shifts each new variable
+above all preceding proof variables. Each addition C becomes C ∨ G with
+the old pivot first. For RUP the guard is false by assumption. For
+extension RAT every opposite-pivot clause was introduced in this same
+transaction. Its resolvent carries the same G and the original local
+check still applies. The final empty clause therefore becomes G. At
+depth zero G is empty. Failed or expired transactions are discarded
+before supplying any clause.
+
+CaDiCaL reports a submitted external clause as a new original. The
+[bridge](live/main.cpp) accepts this event only if its literals match
+both the supplied clause and the last derived clause in the pending
+transaction. It emits that transaction and maps the new solver ID to
+its final proof label. The checker receives no additional axiom.
+[LiveGuard.lean](../formal/NPFormal/LiveGuard.lean) proves conditional
+discharge, preservation of live models and extension existence outside
+the prefix. It does not formalize LRAT syntax, callback ordering, ID
+management or the upstream solver.
+
+### Prototype bounds
+
+At most 30,000 variables and 250,000 original clauses. A live database
+over 500,000 clauses or 12 million literal occurrences, or a proof over
+two million labels at a callback, terminates the experiment with an
+error. The local adapter skips redundant clauses wider than two and
+any row wider than 512. It limits a transaction to 50,000 additions
+and applies further recognizer limits. The default 20 ms per prefix
+is cooperative. Local compilation, replay preparation and external
+callbacks can overrun it. The complete [evaluation](../benchmarks/atlas20/LIVE.md)
+keeps the active, observation-only and plain variants separate.

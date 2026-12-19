@@ -1,5 +1,11 @@
 # Atlas SAT
 
+[Live search and binary proof experiments](../benchmarks/atlas20/LIVE.md)
+are opt-in. The experimental `atlas-live` driver imports learned units
+and binary clauses and can return checked Hall and graph-parity clauses
+under signed decision prefixes. Its small controls passed. It added no
+verified solves in the short retired eight-case probe.
+
 [Atlas 2.0 development](../benchmarks/atlas20/README.md) adds signed
 exclusion-component matching to the automatic frontend. It refuted
 all 20 retired interval-matching cases in 19–98 ms each with independent

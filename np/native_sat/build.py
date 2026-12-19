@@ -87,8 +87,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fetch", action="store_true")
     parser.add_argument("--jobs", type=int, choices=[1, 2], default=2)
-    parser.add_argument("--dependencies-only", action="store_true")
-    parser.add_argument("--frontend-only", action="store_true", help="build without a CDCL dependency")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--live-only", action="store_true", help="build the experimental LRAT inprocessor")
+    modes.add_argument("--dependencies-only", action="store_true")
+    modes.add_argument("--frontend-only", action="store_true", help="build without a CDCL dependency")
     args = parser.parse_args()
     limit_memory(1800)
     cc, cxx = os.environ.get("CC", "gcc"), os.environ.get("CXX", "g++")
@@ -121,6 +123,12 @@ def main():
     files = sorted(p for p in src.iterdir() if p.suffix in (".cpp", ".c") and p.name != "mobical.cpp")
     with ThreadPoolExecutor(args.jobs) as pool:
         objects = list(pool.map(compile_unit, files))
+    if args.live_only:
+        objects.remove(obj / "cadical.o")
+        core = [HERE / name for name in ("live/main.cpp", "hall.cpp", "dense_hall.cpp", "parity.cpp")]
+        subprocess.run([cxx, "-std=c++17", "-Wall", "-Wextra", "-Wpedantic", *flags,
+                        "-I", src, *core, *objects, "-o", WORK / ("atlas-live"+EXE), *libs], check=True)
+        return
     baseline = WORK / ("cadical" + EXE)
     subprocess.run([cxx, *objects, "-o", baseline, *libs], check=True)
     subprocess.run([baseline, "--version"], check=True)

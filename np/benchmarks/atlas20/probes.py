@@ -30,13 +30,16 @@ def budget(mode):
 def command(key, mode, check):
     src = base.cnf(CASES[key]["gbd"])
     proof = ROOT / f"{key}-{mode}.proof"
-    mode = mode.removesuffix("-20")
+    binary = "-bin" in mode
+    mode = mode.split("-bin")[0].removesuffix("-20")
     if check:
         lr = mode == "cadical-lrat"
         if mode == "cadical-none" or (lr and check != "default"):
             raise ValueError(mode)
         tool = BIN["lrat" if lr else "drat"]
-        return [tool, src, proof] + (["-f"] if check == "forward" else [])
+        if lr and binary:
+            proof = proof.with_suffix(".lrat")
+        return [tool, src, proof] + (["-i"] if binary and not lr else []) + (["-f"] if check == "forward" else [])
     if proof.exists():
         raise FileExistsError(proof)
     if mode.startswith("cadical"):
@@ -45,6 +48,8 @@ def command(key, mode, check):
             args.append("--lrat")
     else:
         args = [BIN[mode], "--no-binary"]
+    if binary:
+        args.remove("--no-binary")
     return args + ["--seed=0", src] + ([] if mode == "cadical-none" else [proof])
 
 
@@ -59,6 +64,10 @@ def trial(key, mode, check, cpu):
     cmd = command(key, mode, check)
     log = ROOT / f"{key}-{mode}-{check or 'solve'}.log"
     samples = []
+    advised = 0
+    advice_s = 0.
+    block = 64 << 20
+    dropping = not check and mode.endswith("-drop")
     timeout = CHECK if check else SOLVE
     with log.open("xb") as out:
         start = time.monotonic()
@@ -75,6 +84,17 @@ def trial(key, mode, check, cpu):
             if now-start >= len(samples)*10:
                 m = dict(line.split() for line in (group/"memory.stat").read_text().splitlines())
                 samples.append([round(now-start, 3), int(m["anon"]), int(m["file"])])
+            if dropping and Path(cmd[-1]).exists():
+                # Sync the solver's own completed blocks only. Keep the last
+                # open block out of the advice range. Charge time to solving.
+                end = Path(cmd[-1]).stat().st_size // block * block
+                if end > advised:
+                    before = time.monotonic()
+                    with open(cmd[-1], "r+b", buffering=0) as proof:
+                        os.fdatasync(proof.fileno())
+                        os.posix_fadvise(proof.fileno(), advised, end-advised, os.POSIX_FADV_DONTNEED)
+                    advised = end
+                    advice_s += time.monotonic()-before
             try:
                 p.wait(timeout=min(1., deadline-now))
             except subprocess.TimeoutExpired:
@@ -95,6 +115,8 @@ def trial(key, mode, check, cpu):
         status = "UNSAT_REPORTED" if p.returncode == 20 and b"s UNSATISFIABLE" in lines else "ERROR"
     result = dict(key=key, mode=mode, action=check or "solve", cpu=cpu, seconds=elapsed,
                   status=status, code=p.returncode, peak=peak, rss=rss, samples=samples)
+    if dropping:
+        result.update(advised=advised, advice_s=advice_s)
     if not check and not mode.startswith("cadical-none") and Path(cmd[-1]).exists():
         result["bytes"] = Path(cmd[-1]).stat().st_size
     if check:
@@ -115,6 +137,44 @@ def launch(item):
     base.save(name, record)
     print(name, record["status"], round(record["seconds"], 3), record["rss"], flush=True)
     return record
+
+
+def binary_probe(drat_only=False):
+    """Private clean directory. At most ten concurrent 12 GB scopes."""
+    ROOT.mkdir(exist_ok=True)
+    freeze = json.loads((HERE/"long_freeze.json").read_bytes())
+    for name in ("cadical","ae","kissat","drat","lrat"):
+        if sha(BIN[name]) != freeze["binaries"][BIN[name].name]:
+            raise RuntimeError(name)
+    for k in (SMALL, BIG):
+        if sha(base.cnf(CASES[k]["gbd"])) != CASES[k]["sha256"]:
+            raise RuntimeError(k)
+    total = int(Path("/proc/meminfo").read_text().split("MemTotal:")[1].split()[0])*1024
+    if 2*(10*LIMIT+2_000_000_000) > total:
+        raise RuntimeError("aggregate cap exceeds half host")
+    jobs = [(SMALL,"ae-bin"), (SMALL,"kissat-bin"), (BIG,"ae-bin"),
+            (BIG,"ae-bin-drop"), (SMALL,"cadical-lrat-bin"),
+            (BIG,"cadical-lrat-bin"), (BIG,"cadical-lrat-bin-drop")]
+    if drat_only:
+        jobs = jobs[:4]
+    def run(job):
+        i, (key, mode) = job
+        r = launch((key, mode, "", 44+i))
+        if r["status"] != "UNSAT_REPORTED":
+            return
+        path = ROOT/f"{key}-{mode}.proof"
+        with path.open("rb") as f:
+            if f.read(1) not in (b"a", b"d"):
+                raise RuntimeError("expected binary proof")
+        if mode.startswith("cadical"):
+            return  # independent decoding and LRAT replay in the audit step
+        checks = [(key, mode, "default", 44+i)]
+        if i < 3:
+            checks.append((key,mode,"forward",51+i))
+        with ThreadPoolExecutor(2) as pool:
+            list(pool.map(launch, checks))
+    with ThreadPoolExecutor(len(jobs)) as pool:
+        list(pool.map(run, enumerate(jobs)))
 
 
 def headroom():
@@ -157,6 +217,8 @@ def probe():
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "worker":
         print(json.dumps(trial(*sys.argv[2:5],int(sys.argv[5]))))
+    elif sys.argv[1:] == ["binary"]:
+        binary_probe()
     elif sys.argv[1:] == ["headroom"]:
         headroom()
     else:

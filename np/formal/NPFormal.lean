@@ -180,6 +180,7 @@ import NPFormal.OrProjection
 import NPFormal.ChoiceCover
 import NPFormal.HallPrefix
 import NPFormal.ComponentHall
+import NPFormal.LiveGuard
 import NPFormal.ModularSweep
 import NPFormal.WindowHall
 import NPFormal.StabilizerPrefix

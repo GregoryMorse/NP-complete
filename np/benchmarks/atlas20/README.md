@@ -1,5 +1,9 @@
 # Atlas 2.0 development on retired inputs
 
+The [binary proof and live-search follow-up](LIVE.md) covers matched
+DRAT and LRAT traces, page-cache advice and the experimental guarded
+CaDiCaL driver. The following results establish the earlier controls.
+
 All 20 interval-matching instances have a root Hall contradiction.
 The automatic frontend emitted 20 independently checked LRAT proofs
 in 19–98 ms per input. The [frozen evaluation](../atlas13/RESULTS.md)

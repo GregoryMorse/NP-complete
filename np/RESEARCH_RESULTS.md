@@ -3854,3 +3854,24 @@ is the signed component extraction paired with sparse certification and
 the reproducible diagnosis of this family. Priority remains unassessed.
 All 140 historical trials timed out. These targeted results leave that
 frozen evaluation unchanged.
+
+## RR157. Discharging live structural refutations through IPASIR-UP
+
+The experimental [live proof bridge](native_sat/live/main.cpp) maps a
+solver's external-clause event to the conclusion of an LRAT transaction.
+The transaction uses live clause IDs, appends the negated decision
+prefix to every local addition and allocates disjoint extension ranges.
+[Lean](formal/NPFormal/LiveGuard.lean) checks the semantic guard rule.
+The candidate contribution is the particular composition with the Atlas
+Hall and graph-parity compilers. Priority has not been assessed.
+
+All 21 [constructed proofs](benchmarks/atlas20/fixtures.json) checked
+against their original input. On a deliberately hidden exclusion the
+observer needed 967 conflicts. The active driver used the first learned
+binary to complete a 716-addition clique Hall proof. In the short
+[48-run diagnostic](benchmarks/atlas20/LIVE.md) on eight retired misses,
+no additional solve or structural hit was recorded. All 90 recorded
+probes in the longer-budget arm completed. The separate binary-file
+experiment reproduced every complete text proof by digest. File advice
+lowered charged file memory on the large case without recovering a
+verified DRAT solve. Both experiments remain outside default routing.
