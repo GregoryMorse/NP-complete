@@ -1,5 +1,12 @@
 # Local proof generation for Atlas SAT
 
+[Projected choices](../benchmarks/atlas22/README.md) use RR160 paths
+between rows for Hall witnesses and within rows for one-hot field
+recognition. The Hall prefix replays before commitment. The field
+eliminator cites the original clauses without a path prefix. The
+[Lean module](../formal/NPFormal/PlanningProjection.lean) proves
+one-hot uniqueness and the separate bounded planning lemmas.
+
 [Matching discovery](../benchmarks/atlas21/README.md) supplies a delayed
 RUP prefix to sparse Hall and modular counting. [Odd-component sweeps](modular.cpp)
 also feed dense Hall through the same certified choices as binary Hall.

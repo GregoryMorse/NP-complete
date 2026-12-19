@@ -3961,3 +3961,38 @@ and 20,000 sampled graphs. Constructed triangle examples replay at
 evidence. The public case in RR160 did not need a non-bipartite cut.
 The candidate contribution is the certificate composition and
 accounting. Historical priority and optimality are open.
+
+## RR162. Implication recovery for Hall and finite-field rows
+
+[Three consumers](benchmarks/atlas22/README.md#rr162--three-uses-of-a-signed-implication-path)
+reuse RR160. Cross-row paths supply a delayed RUP prefix for component
+and clique Hall, including singleton demands. Within-row paths recognize
+one-hot field digits. The field UNSAT proof uses the original row
+disjunctions and forbidden tuples directly. On SAT a bounded binary
+completion assigns auxiliaries before the original model check.
+
+On [36 constructed inputs](benchmarks/atlas22/projection.json) with
+sequential, mixed and three-edge encodings, the standalone frontend
+produced 21 replayed LRAT refutations and 15 checked models. The frozen
+2.1 and discovery-off controls returned UNKNOWN on all 36. Both public
+matching proofs were preserved byte for byte. The candidate contribution
+is the reuse of the same projection across proof and model consumers.
+There is no new held-out result or claim of historical priority.
+
+## RR163. An empty phase boundary in two retired planning encodings
+
+[Signed permutations recovered from two Cube CNFs](benchmarks/atlas22/README.md#rr163--why-both-cube-plans-fail)
+give 17 face selections and 102 conditional turn rows each. Both inputs
+pass the orientation and permutation tests. All 190 independent piece
+pairs reach their respective goals. Yet even after relaxing the prefix
+to arbitrary turns, the admissible forward and backward sets are disjoint.
+For 446faa67 at most 11 initial turns require at least 9 restricted turns
+afterwards, against 6 available. For 047c92e7 at most 10 initial turns
+require at least 12 restricted turns, against 7 available. [Longer walks](benchmarks/atlas22/study.json)
+reach all 144 goal bits in 20 and 22 turns respectively.
+
+[Lean](formal/NPFormal/PlanningProjection.lean) covers the one-hot,
+projection, distance and disjointness rules. This is a computational
+diagnosis of the phase budgets. It does not establish unrestricted
+distances. The finite searches and decoder are outside the Lean proof.
+Both formulas remain UNKNOWN in the frontend without an LRAT certificate.

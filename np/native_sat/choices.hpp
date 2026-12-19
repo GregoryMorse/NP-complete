@@ -9,6 +9,9 @@ struct Cells {
     const Formula &p;
     Rows owners;
     Row ids;
+    Cells(const Formula &p,Row choices):p(p),owners(2*p.vars+2),ids(std::move(choices)) {
+        for (int id:ids) for (int x:row(id)) owners[slot(x)].push_back(id);
+    }
     explicit Cells(const Formula &p):p(p),owners(2*p.vars+2) {
         std::unordered_set<uint64_t> pairs;
         for (const auto &r:p.rows) if (r.size()==2)

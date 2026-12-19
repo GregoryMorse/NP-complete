@@ -157,7 +157,7 @@ struct Graph {
         return true;
     }
 
-    bool try_root(int start,Stats &st,FILE *proof,bool lrat) {
+    bool try_root(int start,Stats &st,FILE *proof,bool lrat,const BeginProof &begin) {
         Row cand=adj[start], alo{ids[start]};
         Rows x{row(start)}, exclude(k);
         while (int(x.size())<=k) {
@@ -189,6 +189,7 @@ struct Graph {
         }
         st.clique=st.hall=k+1;
         if (proof) {
+            if (begin) begin();
             int first=int(p.rows.size());
             Emit t{proof,lrat,first,p.vars,{}};
             certify(t,x,alo,exclude);
@@ -199,7 +200,7 @@ struct Graph {
 };
 } // namespace
 
-bool clique_hall(const Formula &p,Stats &st,FILE *proof,bool lrat) {
+bool clique_hall(const Formula &p,Stats &st,FILE *proof,bool lrat,const BeginProof &begin) {
     if (p.vars>100000 || p.rows.size()>800000) return false;
     Rows rows(81);
     int binary=0;
@@ -220,7 +221,7 @@ bool clique_hall(const Formula &p,Stats &st,FILE *proof,bool lrat) {
         });
         for (int i:order) {
             if (graph.work<0 || int(graph.adj[i].size())<k) break;
-            if (graph.try_root(i,st,proof,lrat)) return true;
+            if (graph.try_root(i,st,proof,lrat,begin)) return true;
         }
     }
     return false;

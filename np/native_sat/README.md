@@ -1,5 +1,12 @@
 # Atlas SAT
 
+[Atlas 2.2](../benchmarks/atlas22/README.md) extends implication-path
+discovery to component Hall, clique Hall and finite-field rows. On
+constructed cases it produced 21 checked LRAT proofs and 15 verified
+models. Both previous matching certificates are unchanged. The separate
+Cube planning study explains two failed phase budgets. Atlas still
+reports UNKNOWN on those inputs.
+
 [Atlas 2.1](../benchmarks/atlas21/README.md) derives missing exclusions
 from signed implication paths. This closed the retired 19-to-18 matching
 case in 7.84 ms plus 9.64 ms for LRAT replay. The new odd-component

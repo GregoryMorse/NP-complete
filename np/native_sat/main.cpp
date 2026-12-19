@@ -38,7 +38,7 @@ int solve(int argc, char **argv) {
             return 0;
         } else if (arg == "--version") {
 #ifdef ATLAS_FRONT_ONLY
-            std::cout << "Atlas frontend 2.1\n";
+            std::cout << "Atlas frontend 2.2\n";
 #else
             std::cout << "Atlas SAT 0.5 / " << CaDiCaL::Solver::signature() << '\n';
 #endif
@@ -106,7 +106,8 @@ int solve(int argc, char **argv) {
     const auto checked = Clock::now();
     auto micros = [](auto dt) { return std::chrono::duration_cast<std::chrono::microseconds>(dt).count(); };
     std::cout << "c path " << (support ? "support" : s.empty ? "empty" : s.or_pairs ? "or-parity" :
-              s.odd ? "tutte" : s.closure && s.modulus ? "implied-modular" : s.closure ? "implied-hall" :
+              s.recovered && s.components ? "implied-component" : s.recovered && s.clique ? "implied-clique" :
+              s.recovered && s.field ? "implied-field" : s.odd ? "tutte" : s.closure && s.modulus ? "implied-modular" : s.closure ? "implied-hall" :
               s.windows ? "window-hall" : s.divisor ? "threshold" : s.modulus ? "modular" :
               s.bit_width ? "binary-hall" : s.components ? "component-hall" : s.twins ? "twin-hall" : s.bounds ? "counter-hall" :
               s.clique ? "clique-hall" : s.capacity ? "capacity" : s.lifted ? "colour-hall" :
@@ -122,6 +123,7 @@ int solve(int argc, char **argv) {
               << " components " << s.components << " sparse_cells " << s.sparse_cells
               << " closure " << s.closure << " implied " << s.implied << " longest " << s.longest
               << " normalized " << s.normalized << " aliases " << s.aliases << " barrier " << s.barrier
+              << " recovered " << s.recovered << " auxiliary " << s.auxiliary
               << " odd " << s.odd << " parity_steps " << s.parity_steps
               << " bit_width " << s.bit_width << " differences " << s.differences
               << " decoder " << s.decoder << " mutexes " << s.mutexes << " bit_fresh " << s.bit_fresh

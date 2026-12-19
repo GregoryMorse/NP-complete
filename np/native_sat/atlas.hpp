@@ -38,6 +38,7 @@ struct Stats {
     int wide = 0, blocks = 0, rank = 0, order = 0, incidence = 0;
     int components = 0, sparse_cells = 0;
     int closure = 0, implied = 0, longest = 0, normalized = 0, aliases = 0;
+    int recovered = 0, auxiliary = 0;
     int barrier = 0, odd = 0, parity_steps = 0;
     int bit_width = 0, differences = 0, decoder = 0, mutexes = 0, bit_fresh = 0;
     bool factored = false;
@@ -73,13 +74,14 @@ using BeginProof = std::function<void()>;
 bool sparse_hall(const Formula &, Rows, FILE *, bool, Stats &, const BeginProof &);
 bool parity_refutation(const Formula &, FILE *, const Options &, Stats &, const BeginProof &);
 bool affine_model(const Formula &, Model &, Stats &, Options &);
-int field_scan(const Formula &, Model &, Stats &, FILE *, bool);
+int field_scan(const Formula &, Model &, Stats &, FILE *, bool, bool discover);
+bool implied_hall(const Formula &, Stats &, FILE *, bool);
 bool lifted_hall(const Formula &,Stats &,FILE *,bool);
 bool projected_hall(const Formula &,Stats &,FILE *,bool);
 bool modular_cover(const Formula &,Stats &,FILE *,bool,
                    const Row *active=nullptr,const BeginProof &begin={});
 bool threshold_cover(const Formula &,Stats &,FILE *,bool);
-bool clique_hall(const Formula &,Stats &,FILE *,bool);
+bool clique_hall(const Formula &,Stats &,FILE *,bool,const BeginProof &begin={});
 bool binary_hall(const Formula &,Stats &,FILE *,bool);
 bool discover_matching(const Formula &,Stats &,FILE *,bool);
 bool mixed_model(const Formula &, Model &, Stats &);

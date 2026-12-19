@@ -1,5 +1,6 @@
 // Recover matching constraints independently of the encoding of each AMO.
 #include "barrier.hpp"
+#include "components.hpp"
 #include "implications.hpp"
 
 namespace atlas::choices {
@@ -209,5 +210,58 @@ bool discover_matching(const Formula &p,Stats &st,FILE *proof,bool lrat) {
         } catch (const choices::Limit &) {}
     }
     return false;
+}
+
+// For disjoint choices the signed projection can recover nonuniform
+// resource columns and fixed-width conflict cliques. Skip overlap only
+// in the affected width group. All published IDs refer to the full CNF.
+bool implied_hall(const Formula &p,Stats &st,FILE *f,bool lrat) {
+    if (p.vars>32000 || p.rows.size()>100000) return false;
+    int cells=0,binaries=0;
+    Rows buckets(81);
+    Row ids;
+    for (int id=1;id<=int(p.rows.size());++id) {
+        size_t k=p.rows[id-1].size();
+        if (k==2) { ++binaries; continue; }
+        if (!k || k>512 || (cells+=int(k))>16384) return false;
+        ids.push_back(id);
+        if (k>=3 && k<=80) buckets[k].push_back(id);
+    }
+    if (ids.size()<2 || binaries<2) return false;
+    Row owners(2*p.vars+2,-1);
+    auto disjoint=[&](const Row &rows) {
+        std::fill(owners.begin(),owners.end(),-1);
+        for (int id:rows) for (int x:p.rows[id-1]) {
+            if (owners[slot(x)]>=0 || owners[slot(-x)]>=0) return false;
+            owners[slot(x)]=id;
+        }
+        return true;
+    };
+    bool all=ids.size()<=512 && disjoint(ids);
+    if (!all) {
+        Row selected;
+        for (int k=3;k<=80;++k) if (int(buckets[k].size())>k && disjoint(buckets[k])) {
+            // Different widths can share variables. Pick the largest
+            // eligible set, never overwriting an owner's row.
+            if (buckets[k].size()>selected.size()) selected=buckets[k];
+        }
+        if (selected.empty() || !disjoint(selected)) return false;
+    }
+    try {
+        choices::Implications facts(p);
+        facts.build_binary();
+        facts.project(owners);
+        if (!facts.expanded) return false;
+        Formula q=facts.materialize();
+        BeginProof begin=[&]{facts.trace.write(f,lrat);};
+        Stats hit=st;
+        if (!clique_hall(q,hit,f,lrat,begin) &&
+            (!all || !component_hall(q,hit,f,lrat,begin))) return false;
+        hit.recovered=hit.implied=hit.closure=facts.expanded;
+        hit.longest=facts.depth;
+        hit.proof_steps+=hit.closure;
+        st=hit;
+        return true;
+    } catch (const choices::Limit &) { return false; }
 }
 } // namespace atlas

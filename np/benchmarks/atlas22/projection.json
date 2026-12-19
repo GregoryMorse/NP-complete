@@ -1,0 +1,1056 @@
+{
+  "previous": "cf4f892c0ee34f90f9b117d72d16256a8c334f316892c51414569260ae94bdeb",
+  "current": "5075e3add52b1e35552c264fece6c20b8bc4873ea1fc16ea27d16d00a54fb136",
+  "checker": "bcfd9e63b3a05ded7198875dd31e7f5aaa6fb122d8dc133cdd06507b66520cb9",
+  "cases": [
+    {
+      "name": "clique-mixed",
+      "sha256": "de571c0f77bc05fe8970b950fa60019525071221b4703d5badce2ec42386ad90",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-clique",
+          "clique": 4,
+          "blocks": 28,
+          "closure": 12,
+          "implied": 12,
+          "longest": 4,
+          "recovered": 12,
+          "scans": 1,
+          "groups": 1,
+          "columns": 9,
+          "hall": 4,
+          "proof_steps": 91,
+          "checked": "LRAT",
+          "proof": "c9b2ce14fa4a7b626fb01928a5c2fd35d8f0940a678b556c05d949fa73d893c9"
+        }
+      }
+    },
+    {
+      "name": "clique-path",
+      "sha256": "ed9dcd87153330bc8bb80ccb8e74e34047bb44da2322af5bebe25b8142b165cc",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-clique",
+          "clique": 4,
+          "blocks": 49,
+          "closure": 18,
+          "implied": 18,
+          "longest": 3,
+          "recovered": 18,
+          "scans": 1,
+          "groups": 1,
+          "columns": 12,
+          "hall": 4,
+          "proof_steps": 97,
+          "checked": "LRAT",
+          "proof": "9fcc5fe4f67efc6cea78f4013c0fa08c2e3efdb7254091cef9e9b7ddf8cfc1f4"
+        }
+      }
+    },
+    {
+      "name": "clique-sequential",
+      "sha256": "cf7f62265ebfdfd4363434b8a6f9c009ce34550844e7d7b54084eb568f3f3e9c",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-clique",
+          "clique": 4,
+          "blocks": 22,
+          "closure": 18,
+          "implied": 18,
+          "longest": 4,
+          "recovered": 18,
+          "scans": 1,
+          "groups": 1,
+          "columns": 12,
+          "hall": 4,
+          "proof_steps": 97,
+          "checked": "LRAT",
+          "proof": "05fd36b8aa4c20a599efb6e0ac7482d40099e28400911747968d57632aaa06ea"
+        }
+      }
+    },
+    {
+      "name": "component-mixed",
+      "sha256": "4c83df9c33131f19da7ee9caffd98024aa834c5411a717e62833fdabcba68bce",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-component",
+          "blocks": 36,
+          "components": 4,
+          "sparse_cells": 8,
+          "closure": 22,
+          "implied": 22,
+          "longest": 5,
+          "recovered": 22,
+          "scans": 1,
+          "parity": 1,
+          "groups": 5,
+          "columns": 4,
+          "hall": 5,
+          "proof_steps": 71,
+          "checked": "LRAT",
+          "proof": "2ba4fe8d101409f1bfa99000293727e48cefb1ad02fc7c2b46a83cb5fcdec6e2"
+        }
+      }
+    },
+    {
+      "name": "component-path",
+      "sha256": "60a67475a5a28addbfc29a4d36c79d169a3c67eeccecf92b996303b12d1baf68",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-component",
+          "blocks": 73,
+          "components": 4,
+          "sparse_cells": 8,
+          "closure": 28,
+          "implied": 28,
+          "longest": 3,
+          "recovered": 28,
+          "scans": 1,
+          "parity": 1,
+          "groups": 5,
+          "columns": 4,
+          "hall": 5,
+          "proof_steps": 77,
+          "checked": "LRAT",
+          "proof": "471ffa98cb1dfc55c4c8491054e7b56e0d026a9ee5be9579897ec727e2374832"
+        }
+      }
+    },
+    {
+      "name": "component-sequential",
+      "sha256": "3723568ecdcf8b451ceac2c37ec5f6450703afaa6a78140960ae7c5c8bbb7bdf",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-component",
+          "blocks": 30,
+          "components": 4,
+          "sparse_cells": 8,
+          "closure": 28,
+          "implied": 28,
+          "longest": 5,
+          "recovered": 28,
+          "scans": 1,
+          "parity": 1,
+          "groups": 5,
+          "columns": 4,
+          "hall": 5,
+          "proof_steps": 77,
+          "checked": "LRAT",
+          "proof": "fe9d156060b907bb8ed2bd6497a2239d6368c6afce815225350436f7ae5847b9"
+        }
+      }
+    },
+    {
+      "name": "field-11-sat-mixed",
+      "sha256": "95b880b1c39cd5489fbd0f7f4724deb7a78f31d90e667d968db27da3616788f1",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 11,
+          "blocks": 5,
+          "rank": 3,
+          "recovered": 220,
+          "auxiliary": 240,
+          "scans": 1,
+          "projected": 4,
+          "groups": 5,
+          "columns": 55,
+          "checked": "model"
+        }
+      }
+    },
+    {
+      "name": "field-11-sat-path",
+      "sha256": "d84aa06fb24cd6205ff0e62c057cd4ba042c4c9f62f50c4064a04d1db9cc9eae",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 11,
+          "blocks": 5,
+          "rank": 3,
+          "recovered": 275,
+          "auxiliary": 550,
+          "scans": 1,
+          "projected": 4,
+          "groups": 5,
+          "columns": 55,
+          "checked": "model"
+        }
+      }
+    },
+    {
+      "name": "field-11-sat-sequential",
+      "sha256": "672dc321d7c1b98f36ae68e6aa4b7307c37c07b58158d8d03d597d4ac23a7cef",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 11,
+          "blocks": 5,
+          "rank": 3,
+          "recovered": 275,
+          "auxiliary": 50,
+          "scans": 1,
+          "projected": 4,
+          "groups": 5,
+          "columns": 55,
+          "checked": "model"
+        }
+      }
+    },
+    {
+      "name": "field-11-unsat-mixed",
+      "sha256": "3f017f95b74704c0400ccfe8d3329dabb515fc894bd48c7f5ab554dfa640e7ee",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 11,
+          "blocks": 5,
+          "recovered": 220,
+          "auxiliary": 240,
+          "scans": 1,
+          "projected": 4,
+          "groups": 5,
+          "columns": 55,
+          "proof_steps": 2674,
+          "checked": "LRAT",
+          "proof": "b11c25999e840621c5bab594fda55fafe995666e968128e6ba63fb33ad29281d"
+        }
+      }
+    },
+    {
+      "name": "field-11-unsat-path",
+      "sha256": "8eaef30503c5b2d9d91f9d8310bff4d3742f2cfb8d93afc8033996643fc26699",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 11,
+          "blocks": 5,
+          "recovered": 275,
+          "auxiliary": 550,
+          "scans": 1,
+          "projected": 4,
+          "groups": 5,
+          "columns": 55,
+          "proof_steps": 2674,
+          "checked": "LRAT",
+          "proof": "7ca121cc35882db13e9a1c531d4c8d5b6490da33a80f066ca09bfb8e98575777"
+        }
+      }
+    },
+    {
+      "name": "field-11-unsat-sequential",
+      "sha256": "d39eee9d2e1b623582520e2e381d1bdcc364f47520eb7244a8260fb49d81af4e",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 11,
+          "blocks": 5,
+          "recovered": 275,
+          "auxiliary": 50,
+          "scans": 1,
+          "projected": 4,
+          "groups": 5,
+          "columns": 55,
+          "proof_steps": 1464,
+          "checked": "LRAT",
+          "proof": "54804fc51d38c61f6edaecacb45dcb02a8e4c37701c80850689c4924127e24d9"
+        }
+      }
+    },
+    {
+      "name": "field-2-sat-mixed",
+      "sha256": "a67b99eb74768fd4725f05b2b6983cad2c14ed06b78a4d22801307c928d8bbca",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 2,
+          "blocks": 5,
+          "rank": 3,
+          "recovered": 4,
+          "auxiliary": 6,
+          "scans": 1,
+          "projected": 4,
+          "parity": 1,
+          "groups": 2,
+          "columns": 5,
+          "checked": "model"
+        }
+      }
+    },
+    {
+      "name": "field-2-sat-path",
+      "sha256": "1b67c6422563beffdd3a1c47ab9df584bd1ccdbf0d6d992a713b095a97852e5e",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 2,
+          "blocks": 5,
+          "rank": 3,
+          "recovered": 5,
+          "auxiliary": 10,
+          "scans": 1,
+          "projected": 4,
+          "groups": 2,
+          "columns": 4,
+          "checked": "model"
+        }
+      }
+    },
+    {
+      "name": "field-2-sat-sequential",
+      "sha256": "7bcbfded6b0653d36ecc2d0aec8c6c36e07fe2d52c92300f87f583dfb3f9bba5",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 2,
+          "blocks": 5,
+          "rank": 3,
+          "recovered": 5,
+          "auxiliary": 5,
+          "scans": 1,
+          "projected": 4,
+          "groups": 2,
+          "columns": 4,
+          "checked": "model"
+        }
+      }
+    },
+    {
+      "name": "field-2-unsat-mixed",
+      "sha256": "d02986181e9251b6996bdd46745300588c43ca4f0d8f696a83ba4507939d204b",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 2,
+          "blocks": 5,
+          "recovered": 4,
+          "auxiliary": 6,
+          "scans": 1,
+          "projected": 4,
+          "parity": 1,
+          "groups": 2,
+          "columns": 5,
+          "proof_steps": 15,
+          "checked": "LRAT",
+          "proof": "a6160bffce6a651113bc6c079b9d9bc9bc0ce5af3f447856085754b46a18624d"
+        }
+      }
+    },
+    {
+      "name": "field-2-unsat-path",
+      "sha256": "28655aafdffe678d987567f112af341916d741e867aac8e0e7223e8833de2777",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 2,
+          "blocks": 5,
+          "recovered": 5,
+          "auxiliary": 10,
+          "scans": 1,
+          "projected": 4,
+          "groups": 2,
+          "columns": 4,
+          "proof_steps": 15,
+          "checked": "LRAT",
+          "proof": "535c34707ad3805ee180ab3c0bc2560b8e8e8450e42a1791e57942d824825a49"
+        }
+      }
+    },
+    {
+      "name": "field-2-unsat-sequential",
+      "sha256": "8f960a571df7d211869f18fd5a43114a40c0ceb5da6f2ef5adbea9597082a006",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 2,
+          "blocks": 5,
+          "recovered": 5,
+          "auxiliary": 5,
+          "scans": 1,
+          "projected": 4,
+          "groups": 2,
+          "columns": 5,
+          "proof_steps": 19,
+          "checked": "LRAT",
+          "proof": "3925cce9332d8d5a170288659e9ab6777dc8e5fcdae7c6882b6bb9256d578f7d"
+        }
+      }
+    },
+    {
+      "name": "field-3-sat-mixed",
+      "sha256": "9a351af1e3d9c401d148bb7d86546172152f28e374ef359a662018ae08ed9c7a",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 3,
+          "blocks": 5,
+          "rank": 3,
+          "recovered": 12,
+          "auxiliary": 16,
+          "scans": 1,
+          "projected": 4,
+          "groups": 5,
+          "columns": 15,
+          "checked": "model"
+        }
+      }
+    },
+    {
+      "name": "field-3-sat-path",
+      "sha256": "2f34f3061e4e28f5ee9ea620a3cfb253775956c4d1f649dce333e68c9a697d68",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 3,
+          "blocks": 5,
+          "rank": 3,
+          "recovered": 15,
+          "auxiliary": 30,
+          "scans": 1,
+          "projected": 4,
+          "groups": 5,
+          "columns": 15,
+          "checked": "model"
+        }
+      }
+    },
+    {
+      "name": "field-3-sat-sequential",
+      "sha256": "08e2ff3119a6dbd5c8400d85f3286119d95e7bfe6065c248a4d435fe59cde3b0",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 3,
+          "blocks": 5,
+          "rank": 3,
+          "recovered": 15,
+          "auxiliary": 10,
+          "scans": 1,
+          "projected": 4,
+          "groups": 5,
+          "columns": 15,
+          "checked": "model"
+        }
+      }
+    },
+    {
+      "name": "field-3-unsat-mixed",
+      "sha256": "022ffeb277746fb51e1b14d17c5beb2d1673c482722ea3b68a2705aeb38a6ee7",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 3,
+          "blocks": 5,
+          "recovered": 12,
+          "auxiliary": 16,
+          "scans": 1,
+          "projected": 4,
+          "groups": 5,
+          "columns": 15,
+          "proof_steps": 40,
+          "checked": "LRAT",
+          "proof": "831be0874b3a0dc493775d38a4eced0d2fb67d61ac5c8d1cbe3705db8253476e"
+        }
+      }
+    },
+    {
+      "name": "field-3-unsat-path",
+      "sha256": "a29c96724b3bd148ee6850795ca1fc628a3c6cf644e6d75d14e310b82e40fe24",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 3,
+          "blocks": 5,
+          "recovered": 15,
+          "auxiliary": 30,
+          "scans": 1,
+          "projected": 4,
+          "groups": 5,
+          "columns": 15,
+          "proof_steps": 58,
+          "checked": "LRAT",
+          "proof": "89718f0b0532ecffa132a476e3df67109b61439cc4809166fd2da889763a9126"
+        }
+      }
+    },
+    {
+      "name": "field-3-unsat-sequential",
+      "sha256": "734bde856d7ee252bbbdf006069cd21cb4177b104aecf2079ef4124a06bcb402",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 3,
+          "blocks": 5,
+          "recovered": 15,
+          "auxiliary": 10,
+          "scans": 1,
+          "projected": 4,
+          "groups": 5,
+          "columns": 15,
+          "proof_steps": 40,
+          "checked": "LRAT",
+          "proof": "5e8113b08a24bccd7e6b0c2e39f3977ff71e5f59a0463aeee6662a4e7f52575b"
+        }
+      }
+    },
+    {
+      "name": "field-5-sat-mixed",
+      "sha256": "2fb8d498d2645686380356506e74dd8f1b126cd8778b35abd42b1051eff13019",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 5,
+          "blocks": 5,
+          "rank": 3,
+          "recovered": 40,
+          "auxiliary": 48,
+          "scans": 1,
+          "projected": 4,
+          "groups": 5,
+          "columns": 25,
+          "checked": "model"
+        }
+      }
+    },
+    {
+      "name": "field-5-sat-path",
+      "sha256": "45498a643c1d534528cc7923b723bf572a5b76ae44e7c01b47b332af589b4099",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 5,
+          "blocks": 5,
+          "rank": 3,
+          "recovered": 50,
+          "auxiliary": 100,
+          "scans": 1,
+          "projected": 4,
+          "groups": 5,
+          "columns": 25,
+          "checked": "model"
+        }
+      }
+    },
+    {
+      "name": "field-5-sat-sequential",
+      "sha256": "cc6a010a80a59ea3fc04312bb5c361314c6c8e9304ad2f30a0c4835b362fc7f3",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 5,
+          "blocks": 5,
+          "rank": 3,
+          "recovered": 50,
+          "auxiliary": 20,
+          "scans": 1,
+          "projected": 4,
+          "groups": 5,
+          "columns": 25,
+          "checked": "model"
+        }
+      }
+    },
+    {
+      "name": "field-5-unsat-mixed",
+      "sha256": "dc301b8c23c758d0806bedb9b1464afcada0173fbc2a0b1bb4d7ed1a2d4f818e",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 5,
+          "blocks": 5,
+          "recovered": 40,
+          "auxiliary": 48,
+          "scans": 1,
+          "projected": 4,
+          "groups": 5,
+          "columns": 25,
+          "proof_steps": 156,
+          "checked": "LRAT",
+          "proof": "a601d4d8ea3a495329fba9afd998f0c93e2113f77e709a23035bb63455e17867"
+        }
+      }
+    },
+    {
+      "name": "field-5-unsat-path",
+      "sha256": "5571d3007e71f86960ad45eb261119d0559ca47f5eb6d1dec389a7cc4a9abc89",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 5,
+          "blocks": 5,
+          "recovered": 50,
+          "auxiliary": 100,
+          "scans": 1,
+          "projected": 4,
+          "groups": 5,
+          "columns": 25,
+          "proof_steps": 156,
+          "checked": "LRAT",
+          "proof": "9835c59720fd77a3c2e20009634c950029abb2d563a9ff750ccd2d7ae5fe3c03"
+        }
+      }
+    },
+    {
+      "name": "field-5-unsat-sequential",
+      "sha256": "ef6bc1395c20c8707bbb81f0f2683fbb03fb0cd62d8f0f6b077d817bdf37eab0",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 5,
+          "blocks": 5,
+          "recovered": 50,
+          "auxiliary": 20,
+          "scans": 1,
+          "projected": 4,
+          "groups": 5,
+          "columns": 25,
+          "proof_steps": 156,
+          "checked": "LRAT",
+          "proof": "d6648c000c636d2becfc0cb95fe74f7ac9caef59c5804ebc39e22d590aeba4d8"
+        }
+      }
+    },
+    {
+      "name": "field-7-sat-mixed",
+      "sha256": "49e12e06ee721cb1cc87d337d3243b82c269c7cc1092842060f3716f9376eaf6",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 7,
+          "blocks": 5,
+          "rank": 3,
+          "recovered": 84,
+          "auxiliary": 96,
+          "scans": 1,
+          "projected": 4,
+          "groups": 5,
+          "columns": 35,
+          "checked": "model"
+        }
+      }
+    },
+    {
+      "name": "field-7-sat-path",
+      "sha256": "0da3ca48653974a69012226f4a11735b2df2d24fb08935c3680c502894416800",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 7,
+          "blocks": 5,
+          "rank": 3,
+          "recovered": 105,
+          "auxiliary": 210,
+          "scans": 1,
+          "projected": 4,
+          "groups": 5,
+          "columns": 35,
+          "checked": "model"
+        }
+      }
+    },
+    {
+      "name": "field-7-sat-sequential",
+      "sha256": "12337f804ce48b27fffde0ea03fa7999734f5d787ee918657b5ec43e1434e688",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 7,
+          "blocks": 5,
+          "rank": 3,
+          "recovered": 105,
+          "auxiliary": 30,
+          "scans": 1,
+          "projected": 4,
+          "groups": 5,
+          "columns": 35,
+          "checked": "model"
+        }
+      }
+    },
+    {
+      "name": "field-7-unsat-mixed",
+      "sha256": "7533581f0b6e9b4632ef44e24748e3829a4a0a361268ce4eaf96a26e74daffcb",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 7,
+          "blocks": 5,
+          "recovered": 84,
+          "auxiliary": 96,
+          "scans": 1,
+          "projected": 4,
+          "groups": 5,
+          "columns": 35,
+          "proof_steps": 400,
+          "checked": "LRAT",
+          "proof": "3413272747a495d7a7834eb4376db3bcce025dd9942b8f878fb2ceff4013d712"
+        }
+      }
+    },
+    {
+      "name": "field-7-unsat-path",
+      "sha256": "2a0701d58b1ba569543e572fbdb6a02c397605d01f4335d797b653c2cbc05c06",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 7,
+          "blocks": 5,
+          "recovered": 105,
+          "auxiliary": 210,
+          "scans": 1,
+          "projected": 4,
+          "groups": 5,
+          "columns": 35,
+          "proof_steps": 400,
+          "checked": "LRAT",
+          "proof": "981560494b1b76d5c8fcbc1d7f6d7ed74056bcd8088a130620fb91c116b8bb5a"
+        }
+      }
+    },
+    {
+      "name": "field-7-unsat-sequential",
+      "sha256": "4fba1968c42593235dd71401f61d6d44dde34df11352687c373b2476d5dc50f6",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-field",
+          "field": 7,
+          "blocks": 5,
+          "recovered": 105,
+          "auxiliary": 30,
+          "scans": 1,
+          "projected": 4,
+          "groups": 5,
+          "columns": 35,
+          "proof_steps": 694,
+          "checked": "LRAT",
+          "proof": "2fb936b8830c8e15b3ebae05673b73c96ad8817742594a6efe78533c4c1eccf9"
+        }
+      }
+    },
+    {
+      "name": "912b89dd471295d3c72c66d0192dff72",
+      "sha256": "418a1da6eb88de838143e577941405b96da81da80526fdc920e6c839c7f6a990",
+      "runs": {
+        "21": {
+          "path": "implied-hall",
+          "blocks": 340,
+          "sparse_cells": 809,
+          "closure": 472,
+          "implied": 472,
+          "longest": 12,
+          "scans": 1,
+          "groups": 19,
+          "columns": 18,
+          "hall": 19,
+          "proof_steps": 8398,
+          "checked": "LRAT",
+          "proof": "65e3cfa0bd03385b2ac902de575aeec489fa138f9abd94ae740d47593109b505"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "implied-hall",
+          "blocks": 340,
+          "sparse_cells": 809,
+          "closure": 472,
+          "implied": 472,
+          "longest": 12,
+          "scans": 1,
+          "groups": 19,
+          "columns": 18,
+          "hall": 19,
+          "proof_steps": 8398,
+          "checked": "LRAT",
+          "proof": "65e3cfa0bd03385b2ac902de575aeec489fa138f9abd94ae740d47593109b505"
+        }
+      }
+    },
+    {
+      "name": "116bae11adddfa555f2e21f8ee678de5",
+      "sha256": "c63b1100de905a57cfee1c7eee061db6300bf52298b42983423f9449f4d23608",
+      "runs": {
+        "21": {
+          "path": "component-hall",
+          "components": 17,
+          "sparse_cells": 642,
+          "groups": 18,
+          "columns": 17,
+          "hall": 18,
+          "proof_steps": 6291,
+          "checked": "LRAT",
+          "proof": "415921d0f329acc10a0df8c8b74071bd0f6de67adcbf2ab4d46726b3dedd8260"
+        },
+        "off": {
+          "path": "component-hall",
+          "components": 17,
+          "sparse_cells": 642,
+          "groups": 18,
+          "columns": 17,
+          "hall": 18,
+          "proof_steps": 6291,
+          "checked": "LRAT",
+          "proof": "415921d0f329acc10a0df8c8b74071bd0f6de67adcbf2ab4d46726b3dedd8260"
+        },
+        "22": {
+          "path": "component-hall",
+          "components": 17,
+          "sparse_cells": 642,
+          "groups": 18,
+          "columns": 17,
+          "hall": 18,
+          "proof_steps": 6291,
+          "checked": "LRAT",
+          "proof": "415921d0f329acc10a0df8c8b74071bd0f6de67adcbf2ab4d46726b3dedd8260"
+        }
+      }
+    },
+    {
+      "name": "446faa6735e7611dddf64e64162d0156",
+      "sha256": "f1c8b0678ae84700bdd5c753e475c41e186df350dd07f98b886400be699c361d",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "miss"
+        }
+      }
+    },
+    {
+      "name": "047c92e7c0a36a23d8107f4313517719",
+      "sha256": "add984633b57eb8ab7e83f5c4e3217cb12c20e0bb83c1bf148d6240ad3ec2ec2",
+      "runs": {
+        "21": {
+          "path": "miss"
+        },
+        "off": {
+          "path": "miss"
+        },
+        "22": {
+          "path": "miss"
+        }
+      }
+    }
+  ]
+}

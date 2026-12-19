@@ -21,7 +21,7 @@ class Implications {
     }
 
     // One BFS per source. Reconstruct only paths requested by a witness.
-    void visit(int source) {
+    Row visit(int source) {
         ++epoch;
         Row q{source};
         seen[slot(source)]=epoch;
@@ -38,6 +38,7 @@ class Implications {
                 q.push_back(y);
             }
         }
+        return q;
     }
 
     int path(int a,int b,int &source) {
@@ -196,6 +197,85 @@ public:
             }
             ids.push_back(id);
         }
+    }
+
+    // Unmodified input graph for consumers that retain the raw choice
+    // clauses, including mandatory singleton rows.
+    void build_binary() {
+        for (int id=1;id<=trace.offset;++id) {
+            const Row &c=p.rows[id-1];
+            if (c.size()!=2 || std::abs(c[0])==std::abs(c[1])) continue;
+            link(-c[0],c[1],id);
+            link(-c[1],c[0],id);
+        }
+    }
+
+    // Only selected literals can be endpoints. All intermediates,
+    // including signed counter auxiliaries, remain available on paths.
+    void project(const Row &owner) {
+        for (int v=1;v<=p.vars;++v) for (int a:{v,-v}) {
+            int r=owner[slot(a)];
+            if (r<0) continue;
+            for (int b:visit(a)) {
+                int s=owner[slot(-b)];
+                if (s<=r || excludes(a,-b)) continue;
+                int source=a;
+                int id=path(a,b,source);
+                ++expanded;
+                depth=std::max(depth,int(trace.steps[id-trace.offset-1].hints.size()));
+            }
+        }
+    }
+
+    // Semantic one-hot recognition does not itself need an LRAT prefix.
+    // Field elimination cites only the original row and forbidden tuples.
+    bool amo(const Row &xs) {
+        for (size_t i=1;i<xs.size();++i) {
+            bool searched=false;
+            for (size_t j=0;j<i;++j) {
+                if (std::abs(xs[i])==std::abs(xs[j])) return false;
+                if (excludes(xs[i],xs[j])) continue;
+                if (!searched) { visit(xs[i]); searched=true; }
+                if (seen[slot(-xs[j])]!=epoch) return false;
+            }
+        }
+        return true;
+    }
+
+    // Extend fixed field digits through a residual 2-CNF. Try either
+    // polarity of an unset bit and roll back a contradictory closure.
+    bool complete(Model &candidate) {
+        Model a(p.vars+1);
+        Row trail;
+        auto force=[&](int x) {
+            int v=std::abs(x), sign=x>0?1:-1;
+            if (a[v]) return a[v]==sign;
+            a[v]=int8_t(sign);
+            trail.push_back(x);
+            return true;
+        };
+        auto propagate=[&](size_t i) {
+            for (;i<trail.size();++i) {
+                const auto &adj=graph[slot(trail[i])];
+                charge(1+int(adj.size()));
+                for (auto e:adj) if (!force(e.to)) return false;
+            }
+            return true;
+        };
+        for (int v=1;v<=p.vars;++v) if (candidate[v] && !force(v*candidate[v])) return false;
+        for (const auto &c:p.rows) if (c.size()==1 && !force(c.front())) return false;
+        if (!propagate(0)) return false;
+        for (int v=1;v<=p.vars;++v) if (!a[v]) {
+            size_t mark=trail.size();
+            if (force(-v) && propagate(mark)) continue;
+            while (trail.size()>mark) {
+                a[std::abs(trail.back())]=0;
+                trail.pop_back();
+            }
+            if (!force(v) || !propagate(mark)) return false;
+        }
+        candidate.swap(a);
+        return true;
     }
 
     bool excludes(int x,int y) const { return direct.count(Domains::key(x,-y)); }
