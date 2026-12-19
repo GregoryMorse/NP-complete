@@ -4058,3 +4058,23 @@ The other new frontend solve, e823071e, came from widening the RR145
 scan under an explicit work limit. Both archived RR164/165 Cube proofs
 [replayed from binary](benchmarks/atlas24/binary-proofs.json) with
 byte-identical decoded hashes, saving 51.6% and 54.6% of the stored bytes.
+
+## RR168. First occurrences and reserved slots for ordered coverage
+
+[Atlas 2.5](benchmarks/atlas25/README.md) extracted six groups from
+binary implication paths on 24 rows of 30 placements. The step after
+each group's last selected start is reserved, with a sentinel at the end.
+A single guarded RR145 proof rules out a second idle slot. This yields
+a reusable bound for aligned rows even when placements can repeat.
+
+The [retired e4058a36 replay](benchmarks/atlas25/results.json) closed
+in 60.4 ms with 49 nodes and 146,730 additions. Both lrat-check and
+[strict independent replay](benchmarks/atlas25/strict.py) verified it.
+Removing the final blocking clause restored exactly the normalized
+33-letter word. A shortened 29-start version closed at the root.
+All 96 setup scheduling controls matched exhaustive enumeration.
+[Lean](formal/NPFormal/OrderedPacking.lean) covers the selected-start
+and reserved-slot argument under explicit premises. The proposed
+contribution is this proof compilation and its transfer between ordered
+CNFs. No historical priority, novelty of the minimum word, or general
+ATSP complexity improvement is claimed.

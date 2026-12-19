@@ -1,5 +1,4 @@
-// Model finders for bounded transition systems. The only success
-// criterion is satisfaction of the complete original input.
+// Bounded transition systems. Return only complete models or proved conflicts.
 #include "stream.hpp"
 #include <array>
 #include <map>
@@ -555,6 +554,25 @@ struct Planner {
             }
             if (!target) return false;
         }
+        // Only a complete, oriented chain with actual transfers across
+        // every adjacent frame qualifies for the longer wall budget.
+        int last=0;
+        for (int t=0;t<int(order.size());++t) {
+            const auto &f=frames[order[t]];
+            const auto &src=wires[t];
+            if (src.size()!=wires[t+1].size() || t-last>=32) return false;
+            for (int k=0;k<f.count;++k) {
+                for (auto [x,y]:f.moves[k].copy)
+                    if (std::binary_search(src.begin(),src.end(),std::abs(x))==
+                        std::binary_search(src.begin(),src.end(),std::abs(y))) return false;
+                for (int x:f.moves[k].requires_true)
+                    if (!std::binary_search(f.wires.begin(),f.wires.end(),std::abs(x))) return false;
+            }
+            State pinned{};
+            if (pins(root,wires[t+1],pinned)) last=t+1;
+        }
+        std::fputs("c transport-ready\n",stdout);
+        std::fflush(stdout);
         // A fully pinned internal state separates two independent word
         // searches. Partial pins filter both forward and reverse images.
         Row q=units;

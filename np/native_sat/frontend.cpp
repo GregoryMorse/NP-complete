@@ -152,6 +152,10 @@ int frontend(Dimacs &src, Options &opt, Model &m, Stats &st, FILE *proof) {
     if (opt.graph && opt.tables && tables::grouped_order(src.vars,arena,st,proof,opt.lrat)) return 20;
     Domains domains;
     auto formula = arena.unpack(src.vars);
+    if (opt.tables && opt.hall && opt.packing) {
+        int result=packing_scan(formula,m,st,proof,opt.lrat);
+        if (result) return result;
+    }
     if (opt.tables && opt.graph && opt.planning) {
         int result=planning_scan(formula,m,st,proof,opt.lrat);
         if (result) return result;

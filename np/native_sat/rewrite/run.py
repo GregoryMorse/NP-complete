@@ -145,7 +145,10 @@ def solve(src, dest, mode, backend, *, seconds=10, cap_ms=250, seed=0, check_sec
         front = dest/"front"
         front.mkdir()
         allowance, eligible = screen(src)
-        front_status, end, stats = attempt("front", src, front, min(cutoff,start+allowance), seed)
+        front_status, end, stats = attempt("front", src, front, min(cutoff,start+allowance), seed,
+                                           completion_deadline=min(cutoff,start+3.0))
+        if stats.get("planning_extension"):
+            extra["planning_extension"]=1
         extra.update(front_s=end-start, front_status=front_status, path=stats.get("path"))
         if front_status in ("SAT", "UNSAT"):
             job, status, stage, backend = front, front_status, "front", "front"

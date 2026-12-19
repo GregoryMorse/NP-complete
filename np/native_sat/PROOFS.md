@@ -1,5 +1,13 @@
 # Local proof generation for Atlas SAT
 
+[Ordered packing](packing.cpp) selects first occurrences with fresh
+prefixes, then reserves one slot after each group's last selected start.
+A guarded Hall proof excludes excess idle slots before case splitting.
+[Evidence and limits](../benchmarks/atlas25/README.md) include a second
+checker for all ordered RUP hints and opposite-pivot clauses. The
+[Lean lemmas](../formal/NPFormal/OrderedPacking.lean) connect the
+sentinel and idle-slot count to Hall.
+
 [Transition search](planning.cpp) checks models on the original input.
 For small disjoint meets it proposes partial assignments on cut wires.
 Every suffix is excluded under each assignment by unit propagation.

@@ -6,7 +6,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from threading import Timer
+from threading import Event, Timer
 from time import perf_counter
 
 from np.competitive_sat import verify_drat
@@ -24,7 +24,8 @@ FLAGS = {"front": ["--lrat"], "cadical": ["-q", "--no-binary", "--modelalllits",
          "kissat": ["--no-binary"]}
 
 
-def attempt(engine, src, dest, deadline, seed, *, options=(), proof_mode="text"):
+def attempt(engine, src, dest, deadline, seed, *, options=(), proof_mode="text",
+            completion_deadline=None):
     """Each attempt has private streams. Kill and reap on a wall timeout."""
     if engine=="ae":
         from np.benchmarks.blind25.build import binary
@@ -41,12 +42,32 @@ def attempt(engine, src, dest, deadline, seed, *, options=(), proof_mode="text")
         # Timed wait() can poll at 50 ms intervals. A blocking wait plus
         # watchdog avoids discarding a fast result on a short budget.
         with subprocess.Popen(argv, stdout=out, stderr=err) as child:
-            timer = Timer(max(0, deadline-perf_counter()), child.kill)
+            stopped = Event()
+
+            def expire():
+                nonlocal deadline
+                # One read at the discovery deadline. Never poll quick
+                # misses or grant the extension for a backend process.
+                if engine=="front" and completion_deadline and completion_deadline>deadline:
+                    try:
+                        with (dest/"answer").open("rb") as stream:
+                            ready = stream.readline(64).rstrip()==b"c transport-ready"
+                    except OSError:
+                        ready = False
+                    if ready:
+                        deadline = completion_deadline
+                        io_stats["planning_extension"] = 1
+                        if stopped.wait(max(0,deadline-perf_counter())):
+                            return
+                child.kill()
+
+            timer = Timer(max(0, deadline-perf_counter()), expire)
             timer.start()
             try:
                 code = (proof_io.wait(child,dest/"proof",io_stats)
                         if mode=="binary-drop" else child.wait())
             finally:
+                stopped.set()
                 timer.cancel()
                 timer.join()
     end = perf_counter()
@@ -74,12 +95,12 @@ def attempt(engine, src, dest, deadline, seed, *, options=(), proof_mode="text")
 
 
 def solve(src, dest, *, backend="cadical", front_ms=100, seconds=60, seed=0, check_seconds=300,
-          proof_mode="auto"):
+          proof_mode="auto", planning_ms=3000):
     """Write the final attempt to a new directory. No preprocessor output reaches CDCL."""
     src, dest = Path(src).resolve(strict=True), Path(dest)
     if (backend not in ("cadical", "kissat", "ae", "none") or proof_mode not in proof_io.MODES or not src.is_file() or
-            not 0 <= seed <= 2_000_000_000 or front_ms < 0 or seconds <= 0 or check_seconds <= 0 or
-            not all(math.isfinite(x) for x in (seconds, front_ms, check_seconds)) or
+            not 0 <= seed <= 2_000_000_000 or front_ms < 0 or planning_ms < 0 or seconds <= 0 or check_seconds <= 0 or
+            not all(math.isfinite(x) for x in (seconds, front_ms, planning_ms, check_seconds)) or
             (backend == "none" and not front_ms)):
         raise ValueError("invalid input, backend or budget")
     dest.mkdir()
@@ -94,7 +115,8 @@ def solve(src, dest, *, backend="cadical", front_ms=100, seconds=60, seed=0, che
         stage = dest/engine
         stage.mkdir()
         mode=proof_io.policy(engine,proof_mode)
-        status, end, stats = attempt(engine,src,stage,deadline,seed,proof_mode=mode)
+        status, end, stats = attempt(engine,src,stage,deadline,seed,proof_mode=mode,
+                                     completion_deadline=min(cutoff,first+planning_ms/1000))
         stages.append(dict(engine=engine, status=status, seconds=end-start, stats=stats, proof_mode=mode))
         if status in ("TIMEOUT", "UNKNOWN"):
             # Never reuse, publish or append to a partial trace.
@@ -133,6 +155,8 @@ def main():
     parser.add_argument("src", type=Path)
     parser.add_argument("--backend", choices=("cadical","kissat","ae","none"), default="cadical")
     parser.add_argument("--front-ms", type=int, default=100)
+    parser.add_argument("--planning-ms", type=int, default=3000,
+                        help="total frontend time after transport recognition (0 disables extension)")
     parser.add_argument("--seconds", type=float, default=60)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--proof-mode",choices=proof_io.MODES,default="auto")
@@ -141,7 +165,7 @@ def main():
     with tempfile.TemporaryDirectory() as work:
         dest=Path(work)/"result"
         result=solve(args.src, dest, backend=args.backend, front_ms=args.front_ms,
-                     seconds=args.seconds, seed=args.seed, proof_mode=args.proof_mode)
+                     seconds=args.seconds, seed=args.seed, proof_mode=args.proof_mode, planning_ms=args.planning_ms)
         for stage in result["stages"]:
             print("c stage", stage["engine"], stage["status"], f"{stage['seconds']:.6f}")
         if result["status"]=="SAT":

@@ -1,5 +1,11 @@
 # Atlas SAT
 
+[Atlas 2.5](../benchmarks/atlas25/README.md) adds a certified
+ordered packing pass for aligned demands with tight changeover gaps.
+Use `--no-packing` for the previous behavior. Verified transport chains
+can use up to three seconds total within the controller's overall limit.
+Use `--planning-ms 0` in `route.py` for the fixed frontend cutoff.
+
 [Atlas 2.4](../benchmarks/atlas24/README.md) adds two bounded transition
 searches to `atlas-front`. Both models pass original-clause checks.
 Small disjoint meets can emit pure RUP proofs. Use `--no-planning`
