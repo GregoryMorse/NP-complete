@@ -14,7 +14,7 @@ from ..build import sha
 from ..route import attempt
 from .build import BINARY
 
-MODES = ("stock", "factor", "structural", "bva", "sbva", "sym", "lex", "chain", "relabel", "adaptive", "auto")
+MODES = ("stock", "factor", "structural", "bva", "sbva", "sym", "lex", "chain", "relabel", "adaptive", "auto", "pairs", "pairs-relabel")
 FIELDS = "n m variables clauses moves touched additions ties".split()
 
 
@@ -51,14 +51,15 @@ def project(answer, info, mapping, target):
         print("v 0", file=out)
 
 
-ADAPTIVE = ("adaptive", "auto")
+PAIR_MODES = ("pairs", "pairs-relabel")
+ADAPTIVE = ("adaptive", "auto", *PAIR_MODES)
 CHAINS = ("lex", "chain", "relabel", *ADAPTIVE)
 DECISION = "k r width passes power runner multiplicity slice ir_nodes".split()
 
 
-def adaptive(src, root, cutoff, screen_ms, emit_ms, passes, width):
+def adaptive(src, root, cutoff, screen_ms, emit_ms, passes, width, mode="adaptive"):
     """Use a separate emission budget only once all required swaps are verified."""
-    argv = [BINARY, "adaptive", "lrat", src, root, str(passes), str(width)]
+    argv = [BINARY, mode, "lrat", src, root, str(passes), str(width)]
     start = perf_counter()
     screen = min(cutoff, start+screen_ms/1000)
     deadline = screen
@@ -86,6 +87,8 @@ def adaptive(src, root, cutoff, screen_ms, emit_ms, passes, width):
     if seen is None:
         raise RuntimeError("rewrite finished without a verified plan")
     info = dict(zip(DECISION, map(int, ready.read_text().split()), strict=True))
+    if (root/"matrix").is_file():
+        info["action"] = "pairs"
     return "applied", dict(info, discovery_s=seen-start)
 
 
@@ -122,7 +125,7 @@ def solve(src, dest, mode, backend, *, seconds=10, cap_ms=250, seed=0, check_sec
     """A cap miss discards the entire prefix and uses the original file."""
     src, dest = Path(src).resolve(strict=True), Path(dest)
     if (mode not in MODES or backend not in ("cadical", "kissat", "ae", "cadical-factor") or
-            (backend in ("ae","cadical-factor") and mode not in ("stock","auto","adaptive")) or
+            (backend in ("ae","cadical-factor") and mode not in ("stock",*ADAPTIVE)) or
             (mode == "structural" and backend != "kissat") or not src.is_file() or
             not all(math.isfinite(x) and x > 0 for x in (seconds, cap_ms, check_seconds, screen_ms, emit_ms)) or
             not 0 <= passes <= 256 or not 0 <= width <= 4096 or
@@ -152,7 +155,8 @@ def solve(src, dest, mode, backend, *, seconds=10, cap_ms=250, seed=0, check_sec
     if not status and not eligible:
         stage = "size"
     elif not status and mode in ADAPTIVE:
-        stage, decision = adaptive(src, root, cutoff, screen_ms, emit_ms, passes, width)
+        stage, decision = adaptive(src, root, cutoff, screen_ms, emit_ms, passes, width,
+                                   mode if mode in PAIR_MODES else "adaptive")
         extra.update(decision)
     elif mode in ("bva", "sbva", "sym", "lex", "chain", "relabel"):
         deadline = min(cutoff, start+cap_ms/1000)

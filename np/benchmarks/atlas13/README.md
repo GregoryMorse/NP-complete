@@ -5,6 +5,10 @@ Both cyclic anti-bandwidth formulas that timed out on every arm of the
 refutations. These are development results on retired inputs. The 1.2
 table stays frozen.
 
+The [overlapping symmetry audit](PAIRS.md) covers eight further retired
+inputs. It explains why signed pair sorting cannot remove models on
+these files and checks a positive control above two million clauses.
+
 | Retired input | Result | Solve | Check | Peak solver RSS | LRAT additions | Proof bytes |
 |---|---|---:|---:|---:|---:|---:|
 | `c300445f` · distance 36 | Guarded Hall | 886 ms | 3.05 s | 223.4 MiB | 286,348 | 56,747,509 |

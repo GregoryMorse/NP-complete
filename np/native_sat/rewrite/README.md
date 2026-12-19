@@ -10,6 +10,8 @@ Build `python -m np.native_sat.build --frontend-only` as well for `auto`.
 
 See [certified block sorting](CHAIN.md) for the later `lex`, `chain`
 and `relabel` modes. The one-bit proof and counts below apply to `sym`.
+The [overlapping pair compiler](PAIRS.md) adds growing prefix keys,
+the `pairs` and `pairs-relabel` experiments and a fallback in `adaptive`.
 
 These are opt-in experiments for Atlas 0.6. They leave the default solver and
 the standalone 0.5 frontend unchanged. The [paired measurements](../../benchmarks/atlas06/README.md)

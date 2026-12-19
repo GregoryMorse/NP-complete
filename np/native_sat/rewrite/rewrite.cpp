@@ -1,6 +1,7 @@
 // Standalone equisatisfiable rewriting. Only the checked wrapper publishes answers.
 #include "../input.hpp"
 #include <array>
+#include <chrono>
 #include <fstream>
 #include <map>
 #include <numeric>
@@ -24,7 +25,52 @@ struct Hash {
         return h;
     }
 };
-using Index = std::unordered_map<Row, int, Hash>;
+// Original IDs remain stable as Trace grows. Store the sorted literals
+// contiguously, so a lookup does not chase a separately allocated key.
+// Never use a fingerprint match alone to authorize a clause image.
+struct Index {
+    std::vector<U> hash;
+    Row ids, offset{0}, data;
+    size_t mask;
+
+    Index(int m,int literals) {
+        size_t n=8;
+        while (n*3<size_t(m)*4) n*=2;
+        ids.resize(n);
+        hash.resize(n);
+        mask=n-1;
+        data.reserve(literals);
+        offset.reserve(m+1);
+    }
+    size_t locate(const Row &r,U h) const {
+        size_t pos=h&mask;
+        for (;ids[pos];pos=(pos+1)&mask) {
+            if (hash[pos]!=h) continue;
+            int id=ids[pos], start=offset[id-1];
+            if (offset[id]-start==int(r.size()) &&
+                std::equal(r.begin(),r.end(),data.begin()+start)) break;
+        }
+        return pos;
+    }
+    bool insert(const Row &r,int id) {
+        U h=Hash{}(r);
+        size_t pos=locate(r,h);
+        data.insert(data.end(),r.begin(),r.end());
+        offset.push_back(int(data.size()));
+        if (ids[pos]) return false;
+        hash[pos]=h;
+        ids[pos]=id;
+        return true;
+    }
+    int lookup(const Row &r) const { return ids[locate(r,Hash{}(r))]; }
+    bool count(const Row &r) const { return lookup(r)!=0; }
+    void clear() {
+        std::vector<U>().swap(hash);
+        Row().swap(ids);
+        Row().swap(data);
+        Row().swap(offset);
+    }
+};
 
 std::ofstream output(const fs::path &path) {
     std::ofstream out;
@@ -37,20 +83,26 @@ void write_row(std::ostream &out, const Row &r) {
     out << '0';
 }
 
+struct TooLarge {};
 struct Trace {
     Rows db{{}};                       // clause IDs are one based
     std::vector<bool> live;
+    int literals=0;
     int n, m, vars, moves = 0, touched = 0, ties = 0;
     Row decode;                        // old variable -> backend representative
     bool lrat;
     std::ofstream proof;
 
-    Trace(Dimacs &src, bool lr) : n(src.vars), m(src.clauses), vars(n), lrat(lr) {
-        db.reserve(m+1);
+    Trace(Dimacs &src, bool lr,int limit) : n(src.vars), m(src.clauses), vars(n), lrat(lr) {
+        // Avoid doubling a multi-million row vector on the first new gate.
+        db.reserve(m+1+(m>1200000 ? 450000 : 0));
         live.resize(m+1, true);
         Row c;
         src.read([&](int l) {
-            if (l) c.push_back(l);
+            if (l) {
+                if (++literals>limit) throw TooLarge{};
+                c.push_back(l);
+            }
             else { db.emplace_back(std::move(c)); c.clear(); }
         });
     }
@@ -114,9 +166,9 @@ bool involution(Trace &t, const Index &index, const Row &perm, int a) {
         Row s;
         for (int l:r) s.push_back(l>0 ? perm[l] : -perm[-l]);
         std::sort(s.begin(),s.end());
-        auto it=index.find(s);
-        if (it==index.end()) return false;
-        ids.push_back(i); images.push_back(it->second);
+        int image=index.lookup(s);
+        if (!image) return false;
+        ids.push_back(i); images.push_back(image);
     }
     if (ids.empty()) return false;
     t.moves=1; t.touched=int(ids.size());
@@ -263,7 +315,7 @@ struct Rectangles {
     bool structural;
 
     Rectangles(Trace &trace,bool tie):t(trace),incident(t.n+1),structural(tie) {
-        Index table;
+        std::unordered_map<Row,int,Hash> table;
         for (int id=1; id<=t.m; ++id) {
             const auto &c=t.db[id];
             if (structural) for (int l:c) incident[std::abs(l)].push_back(id);
@@ -377,7 +429,8 @@ void join(const fs::path &dir) {
     std::ofstream out(dir/"prefix",std::ios::binary|std::ios::app);
     out.exceptions(std::ios::badbit | std::ios::failbit);
     int m,last;
-    if (!(ids>>m>>last) || m<=0 || m>2000001 || last<m) throw std::runtime_error("invalid map");
+    // At most eight million input rows plus the adaptive addition cap.
+    if (!(ids>>m>>last) || m<=0 || m>8450000 || last<m) throw std::runtime_error("invalid map");
     Row retained(m+1);
     for (int i=1;i<=m;++i) if (!(ids>>retained[i]) || retained[i]<=retained[i-1] || retained[i]>last)
         throw std::runtime_error("invalid retained IDs");
@@ -410,20 +463,28 @@ void join(const fs::path &dir) {
 }
 
 void rewrite(Dimacs &src, const fs::path &dir, const std::string &op, bool lr, int passes, int width) {
-    if (src.large || src.clauses>2000000 || src.vars>2000000) return;
-    bool sorted=op=="adaptive" || op=="lex" || op=="chain" || op=="relabel";
+    bool pair=op=="pairs" || op=="pairs-relabel";
+    bool extended=(pair || op=="adaptive") && src.vars<=500000;
+    if ((src.large && !extended) || src.clauses>(extended?8000000:2000000) || src.vars>2000000) return;
+    bool sorted=pair || op=="adaptive" || op=="lex" || op=="chain" || op=="relabel";
     if (!sorted && op!="sym" && op!="sbva" && op!="bva") throw std::invalid_argument("unknown mode");
-    Trace t(src,lr);
-    Index index;
-    int64_t total=0;
+    Trace t(src,lr,extended?30000000:1200000);
+    auto start=std::chrono::steady_clock::now();
+    Index index(t.m,t.literals);
+    Row c;
     for (int i=1;i<=t.m;++i) {
-        Row c=t.db[i];
-        total+=int64_t(c.size());
-        if (c.empty() || total>1200000) return;
+        c=t.db[i];
+        if (c.empty()) return;
         std::sort(c.begin(),c.end());
         for (int l:c) if (l>0 && std::binary_search(c.begin(),c.end(),-l)) return;
         if (std::adjacent_find(c.begin(),c.end())!=c.end() ||
-            (!index.emplace(std::move(c),i).second && op!="adaptive")) return;
+            (!index.insert(c,i) && op!="adaptive" && !pair)) return;
+    }
+    if (extended) {
+        auto log=output(dir/"index");
+        auto elapsed=std::chrono::steady_clock::now()-start;
+        log << t.literals << ' ' << index.ids.size() << ' '
+            << std::chrono::duration_cast<std::chrono::microseconds>(elapsed).count() << '\n';
     }
     t.proof=output(dir/"prefix");
     if (sorted) lex::rewrite(t,index,op,dir,passes,width);
@@ -438,16 +499,20 @@ void rewrite(Dimacs &src, const fs::path &dir, const std::string &op, bool lr, i
 
 int main(int argc,char **argv) {
     try {
+        bool automatic=argc>=2 && (std::string(argv[1])=="adaptive" ||
+                      std::string(argv[1])=="pairs" || std::string(argv[1])=="pairs-relabel");
         if (argc==3 && std::string(argv[1])=="join") join(argv[2]);
-        else if ((argc==5 || (argc==7 && std::string(argv[1])=="adaptive")) && (std::string(argv[2])=="lrat" || std::string(argv[2])=="drat")) {
+        else if ((argc==5 || (argc==7 && automatic)) && (std::string(argv[2])=="lrat" || std::string(argv[2])=="drat")) {
             if (!fs::create_directory(argv[4])) throw std::runtime_error("output already exists");
             atlas::Dimacs src(argv[3]);
             int p=argc==7 ? std::stoi(argv[5]) : 0, w=argc==7 ? std::stoi(argv[6]) : 0;
             if (p<0 || w<0) throw std::invalid_argument("negative budget");
-            if (std::string(argv[1])=="adaptive" && std::string(argv[2])!="lrat")
+            if (automatic && std::string(argv[2])!="lrat")
                 throw std::invalid_argument("adaptive sorting requires LRAT");
             rewrite(src,argv[4],argv[1],std::string(argv[2])=="lrat",p,w);
         } else throw std::invalid_argument("expected mode format input new-directory or join directory");
+        return 0;
+    } catch (const TooLarge &) {
         return 0;
     } catch (const std::exception &e) {
         std::fprintf(stderr,"rewrite: %s\n",e.what());

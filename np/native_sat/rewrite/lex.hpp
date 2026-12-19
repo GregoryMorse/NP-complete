@@ -179,14 +179,20 @@ struct Search {
     int64_t fuel=12000000;
     Colours colour;
 
-    Search(Trace &trace,const Index &idx):t(trace),index(idx),incident(t.n+1),
-                                          perm(t.n+1),colour(refine_signed(t)) {
+    Search(Trace &trace,const Index &idx,bool pairs_only=false):t(trace),index(idx),incident(t.n+1),
+                                          perm(t.n+1),colour(pairs_only ? Colours{} : refine_signed(t)) {
         for (int i=1;i<=t.m;++i) for (int l:t.db[i]) incident[std::abs(l)].push_back(i);
     }
 
     bool check(const Row &a,const Row &b,Action &act) {
+        if (a.empty() || a.size()!=b.size()) return false;
         for (size_t i=0;i<a.size();++i) {
             int x=a[i],y=b[i];
+            if (x==y || perm[std::abs(x)] || perm[std::abs(y)]) {
+                for (int v:a) perm[std::abs(v)]=0;
+                for (int v:b) perm[std::abs(v)]=0;
+                return false;
+            }
             perm[std::abs(x)]=x>0 ? y : -y;
             perm[std::abs(y)]=y>0 ? x : -x;
         }
@@ -217,9 +223,9 @@ struct Search {
             if (fuel<0 || c.size()<2) break;
             for (int &l:c) if (int v=perm[std::abs(l)]) l=l>0 ? v : -v;
             std::sort(c.begin(),c.end());
-            auto found=index.find(c);
-            if (found==index.end()) break;
-            act.images.push_back(found->second);
+            int found=index.lookup(c);
+            if (!found) break;
+            act.images.push_back(found);
         }
         clear();
         return act.ids.size()==act.images.size();
@@ -372,16 +378,18 @@ struct Search {
 #include "adaptive.hpp"
 #include "individualize.hpp"
 
+#include "pairs.hpp"
+
 struct Compiler {
     Trace &t;
     const Plan &plan;
     const Rows &block;
-    Rows row;
+    const Matrix *matrix;
     Row live;                        // input ID -> its current image
     Wires link;                      // original variable -> current signed wire
 
-    Compiler(Trace &trace,const Plan &p,const Rows &group)
-        :t(trace),plan(p),block(group),row(group),live(t.m+1),link(t.n+1) {
+    Compiler(Trace &trace,const Plan &p,const Rows &group,const Matrix *matrix=nullptr)
+        :t(trace),plan(p),block(group),matrix(matrix),live(t.m+1),link(t.n+1) {
         std::iota(live.begin(),live.end(),0);
     }
 
@@ -407,57 +415,89 @@ struct Compiler {
         for (size_t j=0;j<changed.size();++j) live[act.ids[j]]=changed[j];
     }
 
-    Wires exchange(int i,int q,const Row &a,const Row &b) {
-        Wires out;
-        for (size_t k=0;k<a.size();++k) {
-            int v=++t.vars;
-            Wire w=mux(t,a[k]>0 ? v : -v,q,a[k],b[k]);
-            link[std::abs(block[i][k])]=w;
-            row[i][k]=w.lit;
-            out.push_back(w);
+    Wire read(int x) const {
+        Wire w=link[std::abs(x)];
+        if (!w.lit) return Wire{x};
+        if ((w.lit>0)!=(x>0)) {
+            w.lit=-w.lit;
+            std::swap(w.up,w.down);
         }
+        return w;
+    }
+    Row key(int i,int j,int width) const {
+        if (matrix) return matrix->key(i,j,width);
+        return Row(block[j].begin(),block[j].begin()+width);
+    }
+    Row current(const Row &r) const {
+        Row now;
+        for (int x:r) now.push_back(read(x).lit);
+        return now;
+    }
+    Wires wires(const Row &r) const {
+        Wires out;
+        for (int x:r) out.push_back(read(x));
         return out;
+    }
+    void move(int q,const Row &a,const Row &b) {
+        // Snapshot both sides before updating any representative. In a
+        // tournament the shared pair is one sign flip, not two wires.
+        Row x=current(a),y=current(b);
+        for (int side:{0,1}) for (size_t c=0;c<a.size();++c) {
+            if (side && a[c]==-b[c]) continue;
+            int orig=side ? b[c] : a[c];
+            int v=++t.vars;
+            link[std::abs(orig)]=mux(t,orig>0?v:-v,q,side?y[c]:x[c],side?x[c]:y[c]);
+        }
     }
 
     void compile(bool ordered,int passes,int width) {
-        int k=int(row.size());
+        int first=matrix ? 1 : 0;
+        int k=matrix ? matrix->size() : int(block.size());
         std::vector<Order> bound(k);
         Row keep;
-        for (int i=0;i<passes;++i) {
+        for (int i=first;i<first+passes;++i) {
             std::vector<Order> pair(k), decrease(k);
             Rows prior(k);
+            Row left=key(i,i,width);
             for (int j=i+1;j<k;++j) {
-                Row a=row[i], b=row[j];
-                Selector cmp(t,a,b,width);
-                Wires lo=exchange(i,cmp.q(),a,b), hi=exchange(j,cmp.q(),b,a);
+                Row right=key(i,j,width);
+                Row a=current(left),b=current(right);
+                Selector cmp(t,a,b,int(a.size()));
+                auto payload=matrix ? matrix->swap(i,j) : std::make_pair(block[i],block[j]);
+                move(cmp.q(),payload.first,payload.second);
+                Wires lo=wires(left),hi=wires(right);
                 transport(plan.at({i,j}),cmp);
-                for (int p:{i,j}) for (int x:block[p]) {
+                for (auto r:{&payload.first,&payload.second}) for (int x:*r) {
                     Wire &w=link[std::abs(x)];
-                    w=Wire{w.lit};  // stationary until this block moves again
+                    w=Wire{w.lit};
                 }
                 pair[j]=conditional(t,cmp.q(),lo,hi,&cmp.forward,cmp.reverse);
                 if (j>i+1) {
                     decrease[j]=conditional(t,cmp.q(),lo,fixed(a),nullptr,cmp.reverse);
                     prior[j]=std::move(a);
                 }
-                if (i) bound[i]=conditional(t,cmp.q(),fixed(row[i-1]),lo,&bound[i],bound[j]);
+                // The old comparison uses only the shorter prefix of lo.
+                // Its left endpoint touches two already fixed labels.
+                if (i>first) bound[i]=conditional(t,cmp.q(),
+                    fixed(current(key(i-1,i-1,width))),lo,&bound[i],bound[j]);
                 ++t.moves;
             }
-            if (i) keep.insert(keep.end(),bound[i].clauses.begin(),bound[i].clauses.end());
+            if (i>first) keep.insert(keep.end(),bound[i].clauses.begin(),bound[i].clauses.end());
             // Work backwards from the last minimum. Each old minimum
             // needs one link, independent of how many outputs follow it.
             bound[k-1]=std::move(pair[k-1]);
             if (i+2<k) {
                 Order path=std::move(decrease[k-1]);
+                Row minimum=current(left);
                 for (int j=k-2;j>i;--j) {
-                    bound[j]=transitive(t,row[i],row[j],path,pair[j]);
-                    if (j>i+1) path=transitive(t,row[i],prior[j],path,decrease[j]);
+                    bound[j]=transitive(t,minimum,current(key(i,j,width)),path,pair[j]);
+                    if (j>i+1) path=transitive(t,minimum,prior[j],path,decrease[j]);
                 }
             }
         }
         // The last selected minimum bounds every unselected row. No
         // comparison between two members of the tail is required.
-        for (int j=passes;j<k;++j)
+        for (int j=first+passes;j<k;++j)
             keep.insert(keep.end(),bound[j].clauses.begin(),bound[j].clauses.end());
         std::vector<bool> retain(t.last()+1);
         for (int i=1;i<=t.m;++i) retain[live[i]]=true;
@@ -466,17 +506,80 @@ struct Compiler {
         Row drop;
         for (int id=1;id<=t.last();++id) if (!retain[id]) drop.push_back(id);
         t.erase(drop);
-        for (auto &r:block) for (int l:r) {
-            t.decode.push_back(std::abs(l));
-            t.decode.push_back(std::abs(link[std::abs(l)].lit));
+        for (int v=1;v<=t.n;++v) if (link[v].lit) {
+            t.decode.push_back(v);
+            t.decode.push_back(std::abs(link[v].lit));
         }
     }
 };
 
+// Count and admit whole passes. A rejected or over-budget pass must
+// never leave a partial comparison or a partially transported star.
+bool pair_sort(Search &s,const fs::path &dir,int max_passes,int width,bool ordered) {
+    PairFinder finder{s};
+    s.fuel=16000000;
+    auto attempt=[&](const Matrix &a) {
+        Trace &t=s.t;
+        int n=a.size(),passes=0,total=0;
+        int limit=width ? width : a.arity*(n-2);
+        int touched=0,fresh=0,steps=0,moves=0;
+        Plan plan;
+        for (int i=1;i<n-1 && (!max_passes || i<=max_passes);++i) {
+            int m=n-i-1,w=std::min(limit,i*a.arity),prev=std::min(limit,(i-1)*a.arity);
+            int paths=2*m-3+(m==1);
+            int additions=(m-1)*(9*w-7)+paths*(6*w-5);
+            int vars=(m-1+paths)*(w-1);
+            if (prev) {
+                additions+=m*(10*prev-8);
+                vars+=m*(prev-1);
+            }
+            int cost=0;
+            for (int j=i+1;j<n;++j) {
+                auto [x,y]=a.swap(i,j);
+                auto &act=plan[{i,j}];
+                if (s.fuel<=0 || !s.check(x,y,act)) return false;
+                int support=int(x.size()+y.size())-(x.back()==-y.back());
+                cost+=int(act.ids.size());
+                additions+=4*support+16*w-11+2*int(act.ids.size());
+                vars+=support+2*w-1;
+                if (touched+cost>120000 || steps+additions>450000) break;
+            }
+            if (touched+cost>120000 || steps+additions>450000) break;
+            touched+=cost;
+            steps+=additions;
+            fresh+=vars;
+            moves+=m;
+            total=w;
+            ++passes;
+        }
+        if (!passes) return false;
+        auto meta=output(dir/"matrix");
+        for (int i=0;i<n;++i) {
+            for (int j=0;j<n;++j) if (i!=j) meta << a.edge[i][j] << ' ';
+            meta << "0\n";
+        }
+        meta.close();
+        auto ready=output(dir/"ready");
+        ready << n << ' ' << a.arity << ' ' << total << ' ' << passes << " 0 0 0 0 0\n";
+        ready.close();
+        Rows empty;
+        Compiler(t,plan,empty,&a).compile(ordered,passes,total);
+        if (t.moves!=moves || t.touched!=touched || t.last()-t.m!=steps || t.vars-t.n!=fresh)
+            throw std::logic_error("pair proof accounting");
+        return true;
+    };
+    return finder.stars(attempt) || finder.triangles(attempt);
+}
+
 void rewrite(Trace &t,const Index &idx,const std::string &mode,const fs::path &dir,
              int max_passes,int width) {
     const bool adaptive=mode=="adaptive";
-    Search search(t,idx);
+    bool pairs_only=mode=="pairs" || mode=="pairs-relabel" || t.literals>1200000;
+    Search search(t,idx,pairs_only);
+    if (pairs_only) {
+        pair_sort(search,dir,max_passes,width,mode!="pairs-relabel");
+        return;
+    }
     Rows group=search.discover(adaptive ? 256 : 64);
     bool slice=false;
     int ir=0;
@@ -497,7 +600,11 @@ void rewrite(Trace &t,const Index &idx,const std::string &mode,const fs::path &d
             slice=false;
         }
     }
-    if (group.empty() || (adaptive && group.size()<3)) return;
+    if (adaptive && group.size()<3) {
+        pair_sort(search,dir,max_passes,width,true);
+        return;
+    }
+    if (group.empty()) return;
     if (mode=="lex") group.resize(2);
     int k=int(group.size()), r=int(group.front().size());
     Ranking ranking=adaptive ? rank(search,group) : Ranking{r};

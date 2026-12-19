@@ -3805,3 +3805,28 @@ on sparse components reduced the [121-row tree fixture](tests/test_native_window
 from 85,131 to 24,651 additions. The 253-row case went from a
 formula-predicted 356,171 to a checked 55,643. This is a synthetic
 measurement of an ordering heuristic. No minimum layout claim is made.
+
+## RR154. Certified selection with overlapping pair actions
+
+Fix one label. Order the remaining labels by their signed edges to
+the already fixed prefix, extending comparison keys after each pass.
+Carry the entire vertex transposition as payload. Earlier comparisons
+transport at their original width. The [exact compiler costs](native_sat/rewrite/PAIRS.md)
+include shared-edge sign flips in tournaments, directed pairs and
+partial passes. [Lean](formal/NPFormal/StabilizerPrefix.lean) proves
+existence of a satisfying ordered representative and equivalence of
+the retained bounds to the full selected stars. The padded K₆ control
+used 1,309 prefix additions and passed joined LRAT checking. Priority,
+optimality and competition gains are open.
+
+## RR155. Testing whether a pair action can change a model
+
+Every variable moved by RR154 moves under some three-cycle generated
+by the first complete pass. This permits individualizing all classes
+of size at most two when bounding the payload of such an action.
+On [eight retired inputs](benchmarks/atlas13/PAIRS.md) six had discrete
+signed colours after exact clause deduplication. On each of the two
+others only 36 candidates remained, all determined by fixed literals.
+The [residual check](benchmarks/atlas13/test_pairs.py) and the Lean
+`determined` and `tied` lemmas explain why this action cannot discard
+models here. This is a scoped negative result for the original CNFs.

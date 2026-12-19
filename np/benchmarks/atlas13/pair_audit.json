@@ -1,0 +1,123 @@
+{
+  "rewrite": "68118d94959c8f132cb3ac6b751ca429742250e309e655a5646f89b06ac2f41b",
+  "cadical": "92689c6eb40fc6a50260344a940e1505c11a3c70e4defced23ffb972dd1414ec",
+  "checker": "ee95b802b7fc2dad4c8f83589fc40bab5a522abec073ec70384862571ee8f472",
+  "records": [
+    {
+      "gbd": "ca18feb7d2bb6bee7a8ab28673fe1d62",
+      "seconds": 0.7193441018462181,
+      "peak_kib": 240912,
+      "literals": 6907547,
+      "slots": 4194304,
+      "index_us": 276336,
+      "applied": false
+    },
+    {
+      "gbd": "c15b09b9a7ceff4d4c8fe705958f92ba",
+      "seconds": 1.0567907337099314,
+      "peak_kib": 312776,
+      "literals": 9001150,
+      "slots": 4194304,
+      "index_us": 440980,
+      "applied": false
+    },
+    {
+      "gbd": "d5949f26c5c5128ef2d4ac4d3b432cc2",
+      "seconds": 0.1654210351407528,
+      "peak_kib": 63120,
+      "literals": 1707844,
+      "slots": 1048576,
+      "index_us": 45578,
+      "applied": false
+    },
+    {
+      "gbd": "bfc825d1eb0670fd90805c546fea5c6b",
+      "seconds": 0.9556407909840345,
+      "peak_kib": 281812,
+      "literals": 8208970,
+      "slots": 4194304,
+      "index_us": 387446,
+      "applied": false
+    },
+    {
+      "gbd": "a78606fdfd6cf6ee8358bd35fa833be6",
+      "seconds": 0.2596281059086323,
+      "peak_kib": 94168,
+      "literals": 2714734,
+      "slots": 1048576,
+      "index_us": 70953,
+      "applied": false
+    },
+    {
+      "gbd": "67133027ab55906e3b757148ca7011dd",
+      "seconds": 0.6066568773239851,
+      "peak_kib": 200912,
+      "literals": 5315679,
+      "slots": 4194304,
+      "index_us": 241827,
+      "applied": false
+    },
+    {
+      "gbd": "aa62e8cb5d38ac1b2d9eeeb8394eadeb",
+      "seconds": 1.1244255006313324,
+      "peak_kib": 337424,
+      "literals": 10321438,
+      "slots": 4194304,
+      "index_us": 426360,
+      "applied": false
+    },
+    {
+      "gbd": "4430d3502b0b5e6f4ed473437519e609",
+      "seconds": 3.0108258724212646,
+      "peak_kib": 958144,
+      "literals": 27893606,
+      "slots": 16777216,
+      "index_us": 1225490,
+      "applied": false
+    }
+  ],
+  "controls": [
+    {
+      "seconds": 0.9980379529297352,
+      "peak_kib": 210028,
+      "literals": 4002120,
+      "slots": 4194304,
+      "index_us": 251457,
+      "applied": true,
+      "n": 2016,
+      "m": 2001040,
+      "variables": 2139,
+      "clauses": 2001062,
+      "moves": 10,
+      "touched": 320,
+      "additions": 1309,
+      "ties": 0,
+      "perturbed": false,
+      "source": "f4241737c6b598c91457261492cb189dfc5845277ca8bd50f3c507ea981b206f",
+      "solve": {
+        "seconds": 0.6222800221294165,
+        "peak_kib": 178060
+      },
+      "join": {
+        "seconds": 0.12701366655528545,
+        "peak_kib": 11116
+      },
+      "check": {
+        "seconds": 0.5346398800611496,
+        "peak_kib": 66880
+      },
+      "proof": "6249478e14701e480d7ed7ded99a061caab3f1d20ed1277aa3ebd8019772a2ed",
+      "proof_bytes": 76685
+    },
+    {
+      "seconds": 0.5245054420083761,
+      "peak_kib": 201804,
+      "literals": 4002122,
+      "slots": 4194304,
+      "index_us": 253006,
+      "applied": false,
+      "perturbed": true,
+      "source": "00ca235ccf3e04a42e7d90202d51dd95d73d0630aa5085bea33e4335ca5717df"
+    }
+  ]
+}
