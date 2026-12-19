@@ -3996,3 +3996,33 @@ projection, distance and disjointness rules. This is a computational
 diagnosis of the phase budgets. It does not establish unrestricted
 distances. The finite searches and decoder are outside the Lean proof.
 Both formulas remain UNKNOWN in the frontend without an LRAT certificate.
+
+## RR164. Two certified meets for the Cube planning encodings
+
+[The proof compiler](benchmarks/atlas23/README.md) closes both RR163
+inputs in standard LRAT. On 047c92e7 the forward census visits 202,377
+nodes and reaches 118 distinct cut states. On 446faa67 it visits
+2,302,777 and reaches 2,120. More than 70% of projection prunes occur
+with at least five turns remaining on each input.
+
+The proof avoids a distance-table assumption. It separates early and
+late move words at layer five with local conjunctions pulled back from
+the 48 cut literals. Exact move selectors retain the 60 and 677 shared
+signatures respectively. A second separator over raw bits at layer 13
+discharges surviving combinations. The [Lean module](formal/NPFormal/PlanningSeparator.lean)
+proves the local logical rules. The independent checker verifies
+concrete clauses against the original inputs. Both cases are retired
+targets and the compiler remains opt-in.
+
+## RR165. Cached symbol transport and selected suffix bits
+
+[The paired replay](benchmarks/atlas23/README.md#rr165--sharing-propagation-hints)
+uses ordinary guarded implications for blocks of up to three turns.
+Singleton goal preimages retain a sufficient subset of distinguishing
+bits. Together the changes reduce the 047c92e7 proof from 1.24 GB
+to 447 MB and the 446faa67 proof from 8.25 GB to 2.35 GB. The latter
+saves 71.5% of the bytes with less than 0.1% fewer additions. All four
+traces verified and the checker rejected all four corrupted controls.
+The potential contribution is the combination of signed local tests,
+selective exact-word retention and short proof hints. No priority,
+global size optimum or general planning speedup is established.

@@ -1,5 +1,11 @@
 # Atlas SAT
 
+The [2.3 planning experiment](../benchmarks/atlas23/README.md)
+produced independently checked LRAT refutations of both retired
+17-turn Cube cases. It runs separately from the default frontend.
+See the [replay instructions](../benchmarks/atlas23/README.md#reproduction)
+to generate and check the proofs.
+
 [Atlas 2.2](../benchmarks/atlas22/README.md) extends implication-path
 discovery to component Hall, clique Hall and finite-field rows. On
 constructed cases it produced 21 checked LRAT proofs and 15 verified

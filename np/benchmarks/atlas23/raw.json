@@ -1,0 +1,99 @@
+{
+  "emitter": "6b8abf7a8531802e27dd7ed3a9979415ad033c74a8d20047ecb8b9865f4d7e20",
+  "checker": "ee95b802b7fc2dad4c8f83589fc40bab5a522abec073ec70384862571ee8f472",
+  "raw": true,
+  "cases": {
+    "446faa6735e7611dddf64e64162d0156": {
+      "input": "f1c8b0678ae84700bdd5c753e475c41e186df350dd07f98b886400be699c361d",
+      "index": "5b203d465c34db0e07ed7f6b43663067aa04a1ecdfc6900b64bdf450c22f0223",
+      "proof": "31adaa0f142a397d2012d116754bca65320109b7ed7acca30c54c834043ff058",
+      "n": 3090,
+      "m": 62778,
+      "stages": {
+        "suffix": {
+          "additions": 464164,
+          "fresh": 6229,
+          "hints": 2745478,
+          "bytes": 30288284
+        },
+        "join": {
+          "front": 577368,
+          "back": 5137992,
+          "nodes": 501221,
+          "exceptions": 677,
+          "pairs": 2642,
+          "leaves": 109568
+        },
+        "tree": {
+          "additions": 2519656,
+          "fresh": 509994,
+          "hints": 34220698,
+          "bytes": 287229683
+        },
+        "future": {
+          "additions": 8073731,
+          "fresh": 509994,
+          "hints": 1194272453,
+          "bytes": 7571281616
+        },
+        "final": {
+          "additions": 8697855,
+          "fresh": 509994,
+          "hints": 1306990730,
+          "bytes": 8249233143
+        }
+      },
+      "index_s": 0.449186522513628,
+      "emit_s": 22.08616073988378,
+      "check_s": 88.71437039040029,
+      "verdict": "VERIFIED",
+      "rejected_hint": 1
+    },
+    "047c92e7c0a36a23d8107f4313517719": {
+      "input": "add984633b57eb8ab7e83f5c4e3217cb12c20e0bb83c1bf148d6240ad3ec2ec2",
+      "index": "d5a71390956b5d78a18b5221415ac474ec3a7df8ec2b73bd932f8d16bbb7f4e0",
+      "proof": "3705d88ed333d616a481dcf64b53de55468cd6b5e34f96e1e4639f416d878403",
+      "n": 3066,
+      "m": 62609,
+      "stages": {
+        "suffix": {
+          "additions": 464164,
+          "fresh": 6229,
+          "hints": 2745481,
+          "bytes": 30292747
+        },
+        "join": {
+          "front": 577368,
+          "back": 384912,
+          "nodes": 101057,
+          "exceptions": 60,
+          "pairs": 218,
+          "leaves": 38888
+        },
+        "tree": {
+          "additions": 868191,
+          "fresh": 107494,
+          "hints": 14930301,
+          "bytes": 115002463
+        },
+        "future": {
+          "additions": 1284274,
+          "fresh": 107494,
+          "hints": 88751232,
+          "bytes": 577347920
+        },
+        "final": {
+          "additions": 1908398,
+          "fresh": 107494,
+          "hints": 200286884,
+          "bytes": 1236328735
+        }
+      },
+      "index_s": 0.44675638899207115,
+      "emit_s": 3.4094768557697535,
+      "check_s": 14.060751663520932,
+      "verdict": "VERIFIED",
+      "rejected_hint": 1
+    }
+  }
+}

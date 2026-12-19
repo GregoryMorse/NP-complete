@@ -1,5 +1,12 @@
 # Local proof generation for Atlas SAT
 
+[Planning separators](../benchmarks/atlas23/README.md) close two
+retired Cube formulas with RAT definitions and RUP case splits.
+The [standalone driver](../benchmarks/atlas23/certify.py) requires
+independent replay against the original DIMACS before publishing
+a trace. The [Lean module](../formal/NPFormal/PlanningSeparator.lean)
+covers local selector and transport rules.
+
 [Projected choices](../benchmarks/atlas22/README.md) use RR160 paths
 between rows for Hall witnesses and within rows for one-hot field
 recognition. The Hall prefix replays before commitment. The field

@@ -250,4 +250,6 @@ struct Search {
     }
 };
 
+#ifndef ATLAS_PLAN_LIBRARY
 int main() { Search s; s.run(); }
+#endif
