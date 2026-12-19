@@ -37,6 +37,8 @@ struct Stats {
     int groups = 0, columns = 0, hall = 0, proof_steps = 0, guided = 0;
     int wide = 0, blocks = 0, rank = 0, order = 0, incidence = 0;
     int components = 0, sparse_cells = 0;
+    int closure = 0, implied = 0, longest = 0, normalized = 0, aliases = 0;
+    int barrier = 0, odd = 0, parity_steps = 0;
     int bit_width = 0, differences = 0, decoder = 0, mutexes = 0, bit_fresh = 0;
     bool factored = false;
     int graph = 0, flips = 0, phases = 0;
@@ -53,6 +55,7 @@ struct Options {
     bool phase = false, support = true;
     bool stream = false, match_phase = false, parity_core = false;
     bool unit_parity = false;
+    bool discover = true;
     int after = -1;
     Row hints;
     uint32_t seed = 0;
@@ -73,10 +76,12 @@ bool affine_model(const Formula &, Model &, Stats &, Options &);
 int field_scan(const Formula &, Model &, Stats &, FILE *, bool);
 bool lifted_hall(const Formula &,Stats &,FILE *,bool);
 bool projected_hall(const Formula &,Stats &,FILE *,bool);
-bool modular_cover(const Formula &,Stats &,FILE *,bool);
+bool modular_cover(const Formula &,Stats &,FILE *,bool,
+                   const Row *active=nullptr,const BeginProof &begin={});
 bool threshold_cover(const Formula &,Stats &,FILE *,bool);
 bool clique_hall(const Formula &,Stats &,FILE *,bool);
 bool binary_hall(const Formula &,Stats &,FILE *,bool);
+bool discover_matching(const Formula &,Stats &,FILE *,bool);
 bool mixed_model(const Formula &, Model &, Stats &);
 bool or_parity(const Formula &, Stats &, FILE *, bool);
 int table_scan(const Formula &, const Options &, Model &, Stats &, FILE *, const BeginProof &);

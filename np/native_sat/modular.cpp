@@ -1,7 +1,7 @@
 // A path of residue flags certifies an impossible sum of exact-one rows.
 // Each input literal updates only the interval between its extreme rows.
 // No one-hot constraints on the residue flags are needed.
-#include "domains.hpp"
+#include "barrier.hpp"
 #include "stream.hpp"
 #include <numeric>
 #include <unordered_map>
@@ -89,14 +89,15 @@ struct Prefix {
         hit.push_back(t.add({bit,-x},{-back.back()}));
         return {back.back(),up.back(),hit.back(),mutex};
     }
-    int finish(Emit &t,int alo) const {
+    int finish(Emit &t,int alo,Row exits) const {
         Row hints;
         for (int i=int(hit.size())-1;i>=0;--i) {
             hints.push_back(hit[i]);
             if (i) hints.push_back(up[i]);
         }
         hints.push_back(alo);
-        return t.add({bit},hints);
+        exits.push_back(bit);
+        return t.add(exits,hints);
     }
 };
 
@@ -194,26 +195,32 @@ struct Sweep {
         }
     }
 
-    void finish(const Row &ids) {
+    int finish(const Row &ids,const Rows &exits={},const Row &clause={}) {
         Row hints{start};
         for (int i=0;i<n;++i) {
-            hints.push_back(p[i].finish(t,ids[i]));
+            hints.push_back(p[i].finish(t,ids[i],exits.empty()?Row{}:exits[i]));
             hints.push_back(step[i][2*(i%q)+1]);
         }
         hints.push_back(target);
-        t.add({},hints);
-        t.flush();
+        return t.add(clause,hints);
     }
 };
 } // namespace
 
-bool modular_cover(const Formula &p,Stats &st,FILE *f,bool lrat) {
+bool modular_cover(const Formula &p,Stats &st,FILE *f,bool lrat,
+                   const Row *active,const BeginProof &begin) {
     if (p.vars>32000 || p.rows.size()>600000) return false;
     Row candidates;
     int binary=0;
     for (int id=1;id<=int(p.rows.size());++id) {
         int w=int(p.rows[id-1].size());
         if (w==2) ++binary;
+        if (!active && w>=3 && w<=256) candidates.push_back(id);
+    }
+    // A normalized view retains original proof IDs, including replacements.
+    // Only the active demand IDs participate in incidence counting.
+    if (active) for (int id:*active) {
+        size_t w=p.rows.at(id-1).size();
         if (w>=3 && w<=256) candidates.push_back(id);
     }
     if (candidates.size()<3 || candidates.size()>2048 || binary<3) return false;
@@ -280,10 +287,12 @@ bool modular_cover(const Formula &p,Stats &st,FILE *f,bool lrat) {
             work+=int64_t(q)*(rows.back()-rows.front()+1);
         }
         if (work>150000) continue;
+        if (f && begin) begin();
         Emit t{f,lrat,int(p.rows.size()),p.vars,{}};
         Sweep sweep(t,pairs,n,q);
         for (int x:literals) sweep.update(x,incident[slot(x)]);
         sweep.finish(component);
+        t.flush();
         st.modulus=q;
         st.groups=n;
         st.columns=int(literals.size());
@@ -291,5 +300,118 @@ bool modular_cover(const Formula &p,Stats &st,FILE *f,bool lrat) {
         return true;
     }
     return false;
+}
+// Conditional parity certificates for odd components of G - S.
+// Every internal edge updates two rows. Under the negated boundary clause
+// every row must select internally, which the unshifted final cut forbids.
+bool choices::certify_barrier(const Formula &p,const Barrier &b,FILE *f,bool lrat,
+                              Stats &st,const BeginProof &begin) {
+    const int k=b.slots;
+    if (k<0 || k>32 || int(b.components.size())!=k+1 ||
+        b.boundary.size()!=b.components.size()) return false;
+    Pairs pairs;
+    for (int id=1;id<=int(p.rows.size());++id) {
+        const auto &c=p.rows[id-1];
+        if (c.size()==2) pairs.emplace(pair_key(-c[0],-c[1]),id);
+    }
+
+    struct Part { Row ids,literals,clause; Rows exits; };
+    std::vector<Part> parts(k+1);
+    Rows incident(2*p.vars+2);
+    Row boundary(incident.size()),owner(p.vars+1,-1);
+    int64_t work=0;
+    for (int i=0;i<=k;++i) {
+        Part &part=parts[i];
+        part.ids=b.components[i];
+        int n=int(part.ids.size());
+        if (n%2!=1 || int(b.boundary[i].size())!=k) return false;
+        part.exits.resize(n);
+        for (const auto &group:b.boundary[i]) for (int x:group) {
+            if (++boundary[slot(x)]!=1) return false;
+            part.clause.push_back(x);
+        }
+        // Each component has its own internal edges and boundary literals.
+        for (int r=0;r<n;++r) {
+            const auto &row=p.rows[part.ids[r]-1];
+            for (int x:row) {
+                int &src=owner[std::abs(x)];
+                if (src>=0 && src!=i) return false;
+                src=i;
+                if (boundary[slot(x)]) {
+                    if (++boundary[slot(x)]!=2) return false;
+                    part.exits[r].push_back(x);
+                } else {
+                    auto &v=incident[slot(x)];
+                    if (v.empty()) part.literals.push_back(x);
+                    v.push_back(r);
+                }
+            }
+            for (int x:row) for (int y:row)
+                if (x<y && !pairs.count(pair_key(x,y))) return false;
+        }
+        for (int x:part.clause) if (boundary[slot(x)]!=2) return false;
+        for (int x:part.literals) {
+            auto &v=incident[slot(x)];
+            if (v.size()!=2 || v[0]==v[1]) return false;
+            work+=v[1]-v[0]+1;
+        }
+        if (work>40000) return false;
+    }
+    for (int j=0;j<k;++j) for (int i=1;i<=k;++i) for (int r=0;r<i;++r)
+        for (int x:b.boundary[i][j]) for (int y:b.boundary[r][j])
+            if (!pairs.count(pair_key(x,y))) return false;
+
+    if (f) begin();
+    const int first=int(p.rows.size());
+    Emit t{f,lrat,first,p.vars,{}};
+    Row boundary_ids;
+    for (auto &part:parts) {
+        if (part.ids.size()==1) boundary_ids.push_back(part.ids.front());
+        else {
+            Sweep sweep(t,pairs,int(part.ids.size()),2);
+            for (int x:part.literals) sweep.update(x,incident[slot(x)]);
+            boundary_ids.push_back(sweep.finish(part.ids,part.exits,part.clause));
+        }
+    }
+    st.parity_steps=t.id-first;
+    st.barrier=k;
+    st.odd=k+1;
+    st.groups=k+1;
+    if (k) {
+        // The slot need not be adjacent to every component. An empty
+        // disjunction gets its own fresh false wire. Nonempty cells can
+        // contain several original edges to the same cut vertex.
+        Rows cells(k+1,Row(k)),back(cells),exclude(k);
+        Row alo;
+        for (int i=0;i<=k;++i) {
+            Row hints;
+            for (int j=0;j<k;++j) {
+                Disjunction cell;
+                cell.define(t,b.boundary[i][j]);
+                cells[i][j]=cell.bit;
+                back[i][j]=cell.back;
+                hints.insert(hints.end(),cell.hits.begin(),cell.hits.end());
+            }
+            hints.push_back(boundary_ids[i]);
+            alo.push_back(t.add(cells[i],hints));
+        }
+        for (int j=0;j<k;++j) for (int i=1;i<=k;++i) for (int r=0;r<i;++r) {
+            Row hints;
+            for (int x:b.boundary[i][j]) {
+                Row reasons;
+                for (int y:b.boundary[r][j]) reasons.push_back(pairs.at(pair_key(x,y)));
+                reasons.push_back(back[r][j]);
+                hints.push_back(t.add({-x,-cells[r][j]},reasons));
+            }
+            hints.push_back(back[i][j]);
+            exclude[j].push_back(t.add({-cells[i][j],-cells[r][j]},hints));
+        }
+        certify(t,CertifiedChoices{cells,alo,exclude});
+        st.hall=k+1;
+        st.columns=k;
+    }
+    t.flush();
+    st.proof_steps=t.id-first;
+    return true;
 }
 } // namespace atlas

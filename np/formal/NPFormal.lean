@@ -181,6 +181,7 @@ import NPFormal.ChoiceCover
 import NPFormal.HallPrefix
 import NPFormal.BinaryHall
 import NPFormal.ComponentHall
+import NPFormal.MatchingDiscovery
 import NPFormal.LiveGuard
 import NPFormal.ModularSweep
 import NPFormal.WindowHall

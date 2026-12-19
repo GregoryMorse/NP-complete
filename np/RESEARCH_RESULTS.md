@@ -3924,3 +3924,40 @@ reduced an existing perfect-matching certificate from 964,765 to
 284,117 bytes. Binary Hall did not fire. With the 2.0 frontend,
 Kissat solved eight cases with two gains and one loss versus CaDiCaL.
 This comparison changes the backend and proof format.
+
+## RR160. Signed implication paths as Hall premises
+
+The [retired matching case](benchmarks/atlas21/README.md) 912b89dd
+timed out across all six Atlas 2.0 pilot arms. The incidence graph is
+bipartite with 19 demands and 18 slots. Only 303 of 775 slot exclusions
+are explicit. The new pass supplies the remaining 472 with shortest
+binary paths using 1,803 hint IDs, then spends 7,926 additions on
+RR136 contraction. Neither demand-side uniqueness nor a counter
+template is required. Five runs produced identical 395,727-byte LRAT
+proofs in median 7.84 ms plus 9.64 ms checking. Frozen 2.0 and 2.1
+with discovery disabled both returned UNKNOWN on this frontend test.
+
+The [63 frontend invocations](benchmarks/atlas21/replay.json) cover
+the retired 17-instance panel. This was the only added solve. A
+separate adaptive symmetry census completed zero rewrites. The new
+normalization also feeds RR148 on constructed triple-incidence rows.
+Transfer to unseen families remains unmeasured.
+
+## RR161. Conditional odd-component sweeps feeding certified Hall
+
+A [checked Tutte barrier](benchmarks/atlas21/README.md#rr161-odd-component-boundary-clauses)
+composes RR148 and RR145. Each odd component yields a boundary
+disjunction by a conditional modulus-two sweep. Grouped exits to
+each cut vertex give a Hall rectangle. The [Lean development](formal/NPFormal/MatchingDiscovery.lean)
+proves the conditional rules and exact addition counts. A nonsingleton
+component with n vertices, m internal edges and total endpoint span D
+costs `8n + 3 + 12m + 16D` additions. For k positive cut vertices
+and boundary counts b_i indexed from zero, the tail costs
+`(25k^3 - 9k^2 - 4k)/6 + (k+1)^2 + sum_i (i+1)b_i` more.
+
+The untrusted cut finder agreed with exact matching on 33,868 exhaustive
+and 20,000 sampled graphs. Constructed triangle examples replay at
+269 and 452 additions. This path has only constructed certificate
+evidence. The public case in RR160 did not need a non-bipartite cut.
+The candidate contribution is the certificate composition and
+accounting. Historical priority and optimality are open.

@@ -141,13 +141,13 @@ struct Matching {
         st.hall = int(path.size());
     }
 
-    bool refute(FILE *proof, Stats &st, const Formula &p, bool lrat, const BeginProof &begin) {
+    bool deficit(Row &best, Row &neighborhood) {
         if (d.rows.empty() || d.rows.size() > 512) return false;
         bool fixed = !columns.empty();
         if (fixed) mate.assign(columns.size(),-1);
         else partition();
-        st.columns = int(columns.size());
-        Row best, neighborhood;
+        best.clear();
+        neighborhood.clear();
         for (size_t i = 0; i < d.rows.size(); ++i) {
             Row path, visited(columns.size());
             if (augment(int(i),path,visited)) continue;
@@ -157,7 +157,15 @@ struct Matching {
             neighborhood = std::move(visited);
             if (best.size() <= 4) break;
         }
-        if (best.empty()) return false;
+        return !best.empty();
+    }
+
+    bool refute(FILE *proof, Stats &st, const Formula &p, bool lrat, const BeginProof &begin) {
+        bool fixed = !columns.empty();
+        Row best, neighborhood;
+        bool found = deficit(best,neighborhood);
+        if (!d.rows.empty() && d.rows.size()<=512) st.columns = int(columns.size());
+        if (!found) return false;
         if (best.size() <= 8 && !lrat && !fixed) {
             if (proof) begin();
             certificate(best,neighborhood,proof,st);

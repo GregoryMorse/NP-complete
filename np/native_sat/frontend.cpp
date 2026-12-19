@@ -165,6 +165,7 @@ int frontend(Dimacs &src, Options &opt, Model &m, Stats &st, FILE *proof) {
         clique_hall(formula,st,proof,opt.lrat)) return 20;
     if (opt.hall && lifted_hall(formula,st,proof,opt.lrat)) return 20;
     if (opt.hall && threshold_cover(formula,st,proof,opt.lrat)) return 20;
+    if (opt.hall && opt.discover && discover_matching(formula,st,proof,opt.lrat)) return 20;
     if (opt.affine) {
         result=field_scan(formula,m,st,proof,opt.lrat);
         if (result) return result;

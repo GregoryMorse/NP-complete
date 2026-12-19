@@ -1,5 +1,11 @@
 # Atlas SAT
 
+[Atlas 2.1](../benchmarks/atlas21/README.md) derives missing exclusions
+from signed implication paths. This closed the retired 19-to-18 matching
+case in 7.84 ms plus 9.64 ms for LRAT replay. The new odd-component
+compiler has constructed tests. Use `--no-discovery` in the standalone
+frontend or `atlas-sat --frontend` for the ablation.
+
 [Atlas 2.0](../benchmarks/atlas20/BINARY_HALL.md) decodes direct and
 difference-witness binary all-different encodings into certified Hall
 proofs. The retired 23-to-22 binary pigeonhole example took 12.07 ms

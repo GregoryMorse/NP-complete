@@ -33,12 +33,12 @@ int solve(int argc, char **argv) {
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
         if (arg == "--help") {
-            std::cout << "atlas-sat [--frontend] [--resume-only] [--checkpoint] [--no-tables] [--plain] [--no-affine] [--no-hall] [--guide] [--no-graph] [--phase] [--lrat] "
+            std::cout << "atlas-sat [--frontend] [--resume-only] [--checkpoint] [--no-tables] [--no-discovery] [--plain] [--no-affine] [--no-hall] [--guide] [--no-graph] [--phase] [--lrat] "
                          "[--stream] [--no-support] [--after=N] [--match-phase] [--parity-core] [--seed=N] INPUT.cnf|- [NEW-PROOF.drat]\n";
             return 0;
         } else if (arg == "--version") {
 #ifdef ATLAS_FRONT_ONLY
-            std::cout << "Atlas frontend 2.0\n";
+            std::cout << "Atlas frontend 2.1\n";
 #else
             std::cout << "Atlas SAT 0.5 / " << CaDiCaL::Solver::signature() << '\n';
 #endif
@@ -48,6 +48,7 @@ int solve(int argc, char **argv) {
         else if (arg == "--resume-only") opt.resume_only = true;
         else if (arg == "--checkpoint") opt.checkpoint = true;
         else if (arg == "--no-tables") opt.tables = false;
+        else if (arg == "--no-discovery") opt.discover = false;
         else if (arg == "--no-support") opt.support = false;
         else if (arg == "--stream") opt.stream = true;
         else if (arg == "--match-phase") opt.match_phase = true;
@@ -105,6 +106,7 @@ int solve(int argc, char **argv) {
     const auto checked = Clock::now();
     auto micros = [](auto dt) { return std::chrono::duration_cast<std::chrono::microseconds>(dt).count(); };
     std::cout << "c path " << (support ? "support" : s.empty ? "empty" : s.or_pairs ? "or-parity" :
+              s.odd ? "tutte" : s.closure && s.modulus ? "implied-modular" : s.closure ? "implied-hall" :
               s.windows ? "window-hall" : s.divisor ? "threshold" : s.modulus ? "modular" :
               s.bit_width ? "binary-hall" : s.components ? "component-hall" : s.twins ? "twin-hall" : s.bounds ? "counter-hall" :
               s.clique ? "clique-hall" : s.capacity ? "capacity" : s.lifted ? "colour-hall" :
@@ -118,6 +120,9 @@ int solve(int argc, char **argv) {
               << " wide " << s.wide << " blocks " << s.blocks << " rank " << s.rank
               << " order " << s.order << " incidence " << s.incidence
               << " components " << s.components << " sparse_cells " << s.sparse_cells
+              << " closure " << s.closure << " implied " << s.implied << " longest " << s.longest
+              << " normalized " << s.normalized << " aliases " << s.aliases << " barrier " << s.barrier
+              << " odd " << s.odd << " parity_steps " << s.parity_steps
               << " bit_width " << s.bit_width << " differences " << s.differences
               << " decoder " << s.decoder << " mutexes " << s.mutexes << " bit_fresh " << s.bit_fresh
               << " stream " << s.streaming << " warmup " << s.warmup << " scans " << s.scans

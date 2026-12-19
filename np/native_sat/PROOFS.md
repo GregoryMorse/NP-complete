@@ -1,5 +1,11 @@
 # Local proof generation for Atlas SAT
 
+[Matching discovery](../benchmarks/atlas21/README.md) supplies a delayed
+RUP prefix to sparse Hall and modular counting. [Odd-component sweeps](modular.cpp)
+also feed dense Hall through the same certified choices as binary Hall.
+The [Lean module](../formal/NPFormal/MatchingDiscovery.lean) covers the
+logical interfaces and symbolic cost identities.
+
 [Binary Hall](../benchmarks/atlas20/BINARY_HALL.md#certificate) supplies
 row covers and pair exclusions to [the dense Hall
 compiler](dense_hall.cpp). Its [Lean module](../formal/NPFormal/BinaryHall.lean)
