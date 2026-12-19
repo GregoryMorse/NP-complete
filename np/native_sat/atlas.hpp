@@ -36,6 +36,7 @@ struct Stats {
     int parity = 0, inputs = 0, forms = 0, hypotheses = 0, completions = 0;
     int groups = 0, columns = 0, hall = 0, proof_steps = 0, guided = 0;
     int wide = 0, blocks = 0, rank = 0, order = 0, incidence = 0;
+    int components = 0, sparse_cells = 0;
     bool factored = false;
     int graph = 0, flips = 0, phases = 0;
     int core_rows = 0, copies = 0, copy_steps = 0;

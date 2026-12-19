@@ -1,10 +1,15 @@
 # Atlas SAT
 
-[Atlas 1.3 development](../benchmarks/atlas13/README.md) adds guarded
-Hall proofs for circular packing, a sequential counter division rule
-and sparse modular row ordering. The two cyclic anti-bandwidth proofs
-are retired-input results. The [longer comparison](../benchmarks/atlas13/LONG.md)
-has a metadata selection and no scores yet.
+[Atlas 2.0 development](../benchmarks/atlas20/README.md) adds signed
+exclusion-component matching to the automatic frontend. It refuted
+all 20 retired interval-matching cases in 19–98 ms each with independent
+LRAT replay. The same study measures checker and memory limits on two
+hash table safety cases. A fresh comparison is still pending.
+
+[Atlas 1.3](../benchmarks/atlas13/README.md) adds guarded Hall proofs for
+circular packing, a sequential counter division rule and sparse modular
+row ordering. The [805-trial evaluation](../benchmarks/atlas13/RESULTS.md)
+found one paired gain over 1.2.1 at fixed CaDiCaL and no losses.
 
 [Atlas 1.2](../benchmarks/atlas12/README.md) adds modular counting
 certificates, streaming clique-colouring projection, grouped Hall

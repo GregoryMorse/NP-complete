@@ -131,7 +131,7 @@ void premises(const Formula &p, const Rows &x, Rows &amo, Rows &at_least) {
             int j = column[slot(-c[0])];
             if (j >= 0 && j == column[slot(-c[1])] && c[0] != c[1]) amo[j].push_back(r+1);
         }
-        if (c.size() >= 2) {
+        if (!c.empty()) {
             int i = row[slot(c.front())];
             if (i < 0 || !at_least[i].empty() || int(c.size()) != size[i]) continue;
             Row expected;
@@ -242,6 +242,7 @@ bool sparse_hall(const Formula &p, Rows x, FILE *proof, bool lrat,
     int cells=0;
     std::vector<Pivot> plan;
     if (!plan_sparse(x,plan,cells)) return false;
+    st.sparse_cells=cells;
     if (!proof) return true;
     Rows old(n),alo(n+1);
     premises(p,x,old,alo);

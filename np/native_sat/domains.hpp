@@ -175,7 +175,6 @@ struct Matching {
             }
             if (fixed) {
                 if (!sparse_hall(p,std::move(x),proof,lrat,st,begin)) return false;
-                st.incidence = n + 1;
             } else {
                 if (proof) begin();
                 hall_extension(p,std::move(x),proof,lrat,st);

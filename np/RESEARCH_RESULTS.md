@@ -3830,3 +3830,27 @@ others only 36 candidates remained, all determined by fixed literals.
 The [residual check](benchmarks/atlas13/test_pairs.py) and the Lean
 `determined` and `tied` lemmas explain why this action cannot discard
 models here. This is a scoped negative result for the original CNFs.
+
+## RR156. Root matching and necessary demands on interval-matching CNFs
+
+All 20 retired [interval-matching cases](benchmarks/atlas20/README.md)
+have a maximum matching one short after recovering signed slots from
+complete exclusion components. The witness sizes range from 36 rows
+against 35 slots to 66 against 65. In 17 cases the non-unit rows alone
+admit a full matching. Independently, 17 witnesses contain two rows
+with disjoint domains. On all 20 the ignored binaries have a pure
+literal cover. [Removing one witness demand](benchmarks/atlas20/models.json)
+at a time gave 1,032 models, each checked against every original clause
+and violating only the removed one. This establishes necessity of each
+listed demand with the rest of the CNF fixed.
+
+The automatic frontend now allows units and nonuniform rows in this
+route. It reuses RR136's sparse pivot proof. Independent LRAT checking
+verified [20 proofs](benchmarks/atlas20/interval.json) with 752,669
+additions in total. The [Lean proof](formal/NPFormal/ComponentHall.lean)
+covers slot-based contradiction and sparse pivot semantics. Hall matching
+and contraction are established techniques. The candidate contribution
+is the signed component extraction paired with sparse certification and
+the reproducible diagnosis of this family. Priority remains unassessed.
+All 140 historical trials timed out. These targeted results leave that
+frozen evaluation unchanged.

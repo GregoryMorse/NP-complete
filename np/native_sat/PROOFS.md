@@ -892,3 +892,57 @@ ceiling division, the gap and rank lemmas and the slot injection.
 It does not verify C++ extraction, arbitrary LRAT files or optimality.
 The [recorded replays](../benchmarks/atlas13/README.md) and small
 LRAT and DRAT tests cover executable certificates.
+
+## Atlas 2.0 development. Sparse Hall from exclusion components
+
+The automatic frontend tries this pass when Hall and table scans are enabled.
+The input bounds are 30,000 variables and 250,000 clauses. Take all nonbinary
+clauses as signed choice rows, including units. Require different widths,
+variable-disjoint rows, at most 512 rows, width at most 512 and at most
+8,192 choices. This sufficient condition leaves the existing detectors
+available if extraction fails.
+
+Use an edge between distinct choices a and b only for an input binary
+(¬a ∨ ¬b). Ignore binaries outside this signed graph. After deduplication
+a connected component of size s is a slot exactly when every vertex has
+degree s−1 and each comes from a different row. An isolated choice is a
+private slot. Check the full component before using it. Connectivity on
+its own would allow a path of length two to hide two compatible endpoints.
+
+A satisfying assignment selects at least one choice in each row. Picking
+any one true choice per row gives a matching since two chosen literals
+in one slot would violate their binary. The existing augmenting-path
+search supplies a failed alternating tree with k+1 rows and k slots.
+Every reached slot is occupied. Every reached row except the root is
+the distinct mate of one of those slots. The implementation can stop
+after a suitable failure. The [independent audit](../benchmarks/atlas20/interval.py)
+computes a maximum matching and checks a matching lower bound against
+the alternating-set upper bound.
+
+### Cost of the sparse proof
+
+Use the RR136 contraction with the original input IDs, even for one-literal
+rows. For pivot (r,c), let D be the other rows in c, d = |D|, and J the
+other columns in r. In each j in J, let a_j count old cells in D and
+b_j count occupied cells outside D and r. Replace the d cells by
+
+    y_ij ↔ x_ij ∨ (x_ic ∧ x_rj).
+
+Missing cells are false. An occupied old cell requires an extra forward
+clause. The exact counts at this pivot are
+
+    fresh variables = d |J|
+    additions = h + Σ_{j in J} (3d + a_j + d b_j + d(d−1)/2).
+
+Here h counts rewritten rows through the first empty clause, usually d.
+The four summands count three defining clauses per cell, the optional
+forward clauses, new versus stationary exclusions and new versus new
+exclusions. The final empty clause is already in h. Sum over the pivot
+plan. The 255-slot limit and 500,000 preflight work budget still apply.
+
+[ComponentHall.lean](../formal/NPFormal/ComponentHall.lean) proves the
+witness contradiction, the elimination of a forced slot from every other
+row and preservation of row coverage and mutexes under a pivot. The code
+for extraction, plan selection, accounting and hint generation remains
+outside this Lean result. The [replay records](../benchmarks/atlas20/README.md)
+use the original formula as the checker input.
