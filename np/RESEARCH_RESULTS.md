@@ -4098,3 +4098,39 @@ cost on matched misses. A [relaxation witness](benchmarks/atlas26/dining.json)
 separately rules out a contradiction from just the recovered choices,
 binary constraints, complete ternary XORs and long demand of retired
 dining-philosophers 744199df. It violates 700 omitted gate clauses.
+
+## RR170. Additive transport costs recovered from guarded permutations
+
+The [2.6 planning search](native_sat/transport_cost.hpp) aligns parallel
+wire orbits, recovers distinct token labels and partitions each action's
+unit cost by charging one departure position. Summing single-token
+distances on the product with the guard automaton gives a step lower
+bound. The [Lean argument](formal/NPFormal/TransportCost.lean) covers
+distinct occupancy and summation along bounded paths. A separate
+[CNF reader](benchmarks/atlas27/bound.py) checks guard coverage, all
+copies, possible goal times and local inequalities for three retired
+inputs without using the search's zero-cost contraction.
+
+The [replay](benchmarks/atlas27/README.md) found a checked 36-step
+model on 3dbec93f in 35.075 ms and a 32-step model on the older control
+in 31.128 ms. Both attain the bound. On ceed053b the initial sum of 35
+excludes all 17 permitted goal times through 33. That conclusion depends
+on separately checked premises. Atlas returns UNKNOWN pending an LRAT
+proof. The candidate contribution is automatic recovery of a useful
+cost partition from CNF, with no priority claim for additive heuristics.
+
+## RR171. Optional placement recovery for partial pattern coverage
+
+[Window completion](native_sat/packing.cpp) groups placements by the
+coordinates they fix via binary implications. It greedily picks distinct
+sign patterns in compatible windows, allows gaps and checks the resulting
+model on the original CNF. This reaches a case outside RR168's explicit
+demand representation. On retired 97f2d368 there are no clauses wider
+than three. The model encodes 123451234152341253412, covering 15 distinct
+five-symbol permutations in 17 windows. Median time was 9.495 ms.
+The [archived assignment](benchmarks/atlas27/results.json) passed
+independent clause replay. Disabling packing restored a miss. This is
+a candidate SAT heuristic from one development case, with no claim of
+optimality or priority for the word. [The same study](benchmarks/atlas27/README.md)
+records five unsolved verification controls and ten unsuccessful local
+search trials on two complete exact-one covers.

@@ -183,6 +183,7 @@ import NPFormal.BinaryHall
 import NPFormal.ComponentHall
 import NPFormal.MatchingDiscovery
 import NPFormal.PlanningProjection
+import NPFormal.TransportCost
 import NPFormal.PlanningSeparator
 import NPFormal.TransitionSearch
 import NPFormal.OrderedPacking

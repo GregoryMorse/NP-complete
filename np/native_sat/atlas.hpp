@@ -25,10 +25,43 @@ struct Formula {
         }
         return true;
     }
+
+    bool complete(const Row &q,Model &answer,int passes=32) const {
+        Model m(vars+1,0);
+        for (int x:q) {
+            if (m[std::abs(x)]*x<0) return false;
+            m[std::abs(x)]=x>0 ? 1:-1;
+        }
+        // A seed is only a proposal. Propagate on all original clauses,
+        // try false for remaining variables, then verify every clause.
+        for (int pass=0;pass<passes;++pass) {
+            bool changed=false;
+            for (const auto &c:rows) {
+                bool sat=false;
+                int left=0,free=0;
+                for (int x:c) {
+                    int b=m[std::abs(x)];
+                    if (!b) { ++left; free=x; }
+                    else if ((x>0)==(b>0)) { sat=true; break; }
+                }
+                if (sat) continue;
+                if (!left) return false;
+                if (left==1) {
+                    m[std::abs(free)]=free>0?1:-1;
+                    changed=true;
+                }
+            }
+            if (!changed) break;
+        }
+        for (auto &x:m) if (!x) x=-1;
+        if (!accepts(m)) return false;
+        answer=std::move(m);
+        return true;
+    }
 };
 
 struct Stats {
-    int patterns = 0;
+    int patterns = 0, distinct = 0, transport_bound = 0;
     int separators = 0, horizon = 0, wires = 0, forward_states = 0, backward_states = 0, reset_tries = 0;
     int windows = 0, anchors = 0, divisor = 0;
     int modulus = 0, twins = 0, bounds = 0;

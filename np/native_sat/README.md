@@ -1,5 +1,14 @@
 # Atlas SAT
 
+[Atlas 2.6](../benchmarks/atlas27/README.md) adds two bounded SAT
+searches. Guarded permutations can use additive token distances before
+the planning meet search. Binary-heavy formulas can use optional window
+placements before the ordered packing scan. Both paths validate complete
+models against the original CNF. Disable the respective families with
+`--no-planning` and `--no-packing`. The two new SAT models come from
+retired inputs. The separate 35-step lower bound for a 33-step instance
+has no LRAT certificate yet, so the frontend returns UNKNOWN there.
+
 [Atlas 2.5 held-out comparison](../benchmarks/atlas26/README.md)
 covers 32 new instances, three matched backends and 288 trials.
 With CaDiCaL, 2.5 verified 17 cases, 2.0 verified 12 and stock

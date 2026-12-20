@@ -1,5 +1,6 @@
 // Bounded transition systems. Return only complete models or proved conflicts.
 #include "stream.hpp"
+#include "transport_cost.hpp"
 #include <array>
 #include <map>
 #include <memory>
@@ -497,33 +498,62 @@ struct Planner {
         return true;
     }
 
-    bool finish(Row q,Model &answer) const {
-        Model m(p.vars+1,0);
-        for (int x:q) m[std::abs(x)]=x>0 ? 1:-1;
-        // The extracted program is only a candidate. Reconstruct gate
-        // values in the original CNF, including unselected move gates.
-        for (int pass=0;pass<32;++pass) {
-            bool changed=false;
-            for (const auto &c:p.rows) {
-                bool sat=false;
-                int left=0,free=0;
-                for (int x:c) {
-                    int b=m[std::abs(x)];
-                    if (!b) { ++left; free=x; }
-                    else if ((x>0)==(b>0)) { sat=true; break; }
+    // Long stationary chains can admit a cheaper projected search than
+    // building both balls. A projected miss never proves a contradiction.
+    bool stationary(const State &start,const State &goal,Row q,Model &answer,Stats &st) const {
+        int width=int(wires[0].size());
+        transport::Actions actions;
+        for (int t=0;t<int(order.size());++t) {
+            const auto &f=frames[order[t]];
+            if (f.count!=4) return false;
+            auto at=[&](int layer,int x) {
+                const auto &v=wires[layer];
+                auto it=std::lower_bound(v.begin(),v.end(),std::abs(x));
+                return it==v.end() || *it!=std::abs(x) ? -1:int(it-v.begin());
+            };
+            for (int a=0;a<4;++a) {
+                auto &m=f.moves[a];
+                if (m.requires_true.size()!=1) return false;
+                int lit=m.requires_true[0], k=at(t,lit);
+                Row dest(width,-1);
+                for (auto [x,y]:m.copy) {
+                    if ((x>0)==(y>0)) return false;
+                    if (at(t,x)<0) std::swap(x,y);
+                    int i=at(t,x),j=at(t+1,y);
+                    if (i<0 || j<0) return false;
+                    dest[i]=j;
                 }
-                if (sat) continue;
-                if (!left) return false;
-                if (left==1) {
-                    m[std::abs(free)]=free>0?1:-1;
-                    changed=true;
+                // If both endpoints are pinned either orientation may
+                // have been chosen. Pull an output guard back along the
+                // verified unsigned permutation in the reverse orientation.
+                if (k<0) {
+                    int j=at(t+1,lit);
+                    if (j<0) return false;
+                    auto it=std::find(dest.begin(),dest.end(),j);
+                    if (it==dest.end()) return false;
+                    k=int(it-dest.begin());
                 }
+                int guard=(lit>0?1:-1)*(k+1);
+                if (!t) actions[a]={dest,guard};
+                else if (guard!=actions[a].guard || dest!=actions[a].dest) return false;
             }
-            if (!changed) break;
         }
-        for (auto &x:m) if (!x) x=-1;
-        if (!p.accepts(m)) return false;
-        answer=std::move(m);
+        Row src,dst,word;
+        for (int x=0;x<width;++x) {
+            src.push_back((start[x/64]>>(x%64))&1);
+            dst.push_back((goal[x/64]>>(x%64))&1);
+        }
+        transport::Search search(actions);
+        if (!search.recover(src,dst) || !search.distances()) return false;
+        st.transport_bound=search.lower;
+        bool found=search.walk(0,search.initial,-1,int(order.size()),word);
+        st.nodes=search.work;
+        if (!found) return false;
+        for (size_t t=0;t<word.size();++t)
+            q.push_back(frames[order[t]].moves[word[t]].select);
+        if (!p.complete(q,answer,80)) return false;
+        st.horizon=int(order.size());
+        st.wires=width;
         return true;
     }
 
@@ -557,10 +587,12 @@ struct Planner {
         // Only a complete, oriented chain with actual transfers across
         // every adjacent frame qualifies for the longer wall budget.
         int last=0;
+        int longest=0;
         for (int t=0;t<int(order.size());++t) {
             const auto &f=frames[order[t]];
             const auto &src=wires[t];
-            if (src.size()!=wires[t+1].size() || t-last>=32) return false;
+            if (src.size()!=wires[t+1].size()) return false;
+            longest=std::max(longest,t+1-last);
             for (int k=0;k<f.count;++k) {
                 for (auto [x,y]:f.moves[k].copy)
                     if (std::binary_search(src.begin(),src.end(),std::abs(x))==
@@ -570,6 +602,14 @@ struct Planner {
             }
             State pinned{};
             if (pins(root,wires[t+1],pinned)) last=t+1;
+        }
+        // Beyond the two radius-14 balls, try additive distances before
+        // streaming a middle bridge. Keep the original fallback up to 32.
+        if (longest>28) {
+            Row seed=units;
+            if (target) seed.push_back(target);
+            if (stationary(start,goal,std::move(seed),answer,st)) return true;
+            if (longest>32) return false;
         }
         std::fputs("c transport-ready\n",stdout);
         std::fflush(stdout);
@@ -594,7 +634,7 @@ struct Planner {
             source=dest;
             from=i;
         }
-        if (!finish(q,answer)) return false;
+        if (!p.complete(q,answer)) return false;
         st.horizon=n;
         st.wires=int(wires[0].size());
         st.forward_states=left;

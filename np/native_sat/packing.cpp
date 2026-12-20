@@ -3,6 +3,7 @@
 #include "stream.hpp"
 #include <numeric>
 #include <map>
+#include <set>
 
 namespace atlas {
 namespace {
@@ -415,6 +416,94 @@ struct Words {
         return b.add(std::move(c),std::move(why));
     }
 };
+
+// Optional placements may feed counters rather than explicit demand rows.
+// Cluster short binary fanouts by the coordinates they jointly fix. Within
+// each window, prefer an unused sign pattern compatible with earlier picks.
+// Order is a heuristic only, and no clause or bound follows from a miss.
+bool window_model(const Formula &p,Model &answer,Stats &st) {
+    auto idx=[](int x){return 2*std::abs(x)+(x<0);};
+    Rows adj(2*p.vars+2);
+    Model leaf(p.vars+1);
+    Row units;
+    for (const auto &c:p.rows) {
+        if (c.size()==1) units.push_back(c[0]);
+        if (c.size()==3) for (int x:c) if (x>0) leaf[x]=1;
+        if (c.size()==2) for (int i:{0,1}) adj[idx(-c[i])].push_back(c[1-i]);
+    }
+    if (units.empty()) return false;
+    // Require a link from an OR clause, allowing a single-input alias
+    // at the start of an OR chain. Do not treat reverse binary conflicts
+    // of a coordinate as new placement decisions.
+    for (int x=1;x<=p.vars;++x) if (leaf[x]==1 && adj[idx(x)].size()==1) {
+        int y=adj[idx(x)][0];
+        if (y>0 && !leaf[y]) leaf[y]=2;
+    }
+    Row choices;
+    Model coordinate(p.vars+1);
+    for (int i=1;i<=p.vars;++i) {
+        const auto &a=adj[idx(i)];
+        if (!leaf[i] || a.size()<4 || a.size()>16) continue;
+        choices.push_back(i);
+        for (int y:a) coordinate[std::abs(y)]=1;
+    }
+    if (choices.size()<16 || choices.size()>4096 || 6*int(choices.size())<p.vars) return false;
+    // Index projected arcs once. Re-scanning all reverse exclusions
+    // for every placement would spend the budget on irrelevant targets.
+    Rows projected(adj.size());
+    for (size_t u=0;u<adj.size();++u) for (int y:adj[u])
+        if (coordinate[std::abs(y)]) projected[u].push_back(y);
+    int fuel=4000000;
+    Model mark(p.vars+1);
+    auto close=[&](Row &q,bool local) {
+        for (size_t j=0;j<q.size();++j) {
+            int v=std::abs(q[j]);
+            if (mark[v]*q[j]<0) return false;
+            if (mark[v]) continue;
+            mark[v]=q[j]>0 ? 1:-1;
+            for (int y:(local?projected:adj)[idx(q[j])]) {
+                if (--fuel<0) return false;
+                if (mark[std::abs(y)]*y<=0) q.push_back(y);
+            }
+        }
+        return true;
+    };
+    std::map<Row,std::map<Row,int>> groups;
+    for (int x:choices) {
+        if (coordinate[x]) continue;
+        Row q{x};
+        if (close(q,true)) {
+            Row key,sign;
+            for (int y:q) if (x!=y) key.push_back(std::abs(y));
+            std::sort(key.begin(),key.end());
+            key.erase(std::unique(key.begin(),key.end()),key.end());
+            if (key.size()>=4 && key.size()<=64) {
+                for (int v:key) sign.push_back(mark[v]);
+                groups[key].emplace(std::move(sign),x);
+            }
+        }
+        if (fuel<0) return false;
+        for (int y:q) mark[std::abs(y)]=0;
+    }
+    if (groups.size()<3 || groups.size()>128 || !close(units,false)) return false;
+    std::set<Row> seen;
+    Row placed;
+    for (const auto &group:groups) {
+        if (group.second.size()<4) return false;
+        for (const auto &[sign,x]:group.second) {
+            if (seen.count(sign) || mark[x]<0) continue;
+            Row q{x};
+            if (!close(q,false)) return false;
+            seen.insert(sign);
+            placed.push_back(x);
+            break;
+        }
+    }
+    if (placed.size()<3 || !p.complete(placed,answer,64)) return false;
+    st.distinct=int(placed.size());
+    st.columns=int(groups.size());
+    return true;
+}
 } // namespace
 
 int packing_scan(const Formula &p,Model &model,Stats &st,FILE *proof,bool lrat) {
@@ -428,6 +517,9 @@ int packing_scan(const Formula &p,Model &model,Stats &st,FILE *proof,bool lrat) 
         literals+=k;
     }
     if (pairs*2<p.rows.size() || literals>200000) return 0;
+    if (pairs*4>=3*p.rows.size() &&
+        std::all_of(p.rows.begin(),p.rows.end(),[](const Row &r){return r.size()<=3;}) &&
+        window_model(p,model,st)) return 10;
     for (int m=40;m>=4;--m) {
         int n=int(bucket[m].size());
         if (n<2 || n>=m || n*2<m || pairs<size_t(n*m)) continue;
