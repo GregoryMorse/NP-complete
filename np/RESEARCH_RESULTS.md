@@ -4236,3 +4236,37 @@ both recursive orders hit limits. Lean proves forward preservation
 and model restoration for any sequence of exact projection stages.
 No end-to-end verification of the native code or unrestricted
 subexponential SAT result is claimed.
+
+## RR176. Exact small-boundary projection before and after preprocessing
+
+The [25-case census](benchmarks/atlas31/README.md) measured connected
+elimination subtrees with 5 to 200 interior variables, boundary at most
+10 and induced width at most 14. Simple degree-three BVE left 76,526
+disjoint candidates. One round of stock CaDiCaL 3.1.0 instead left
+411, including 375 with smaller exact covers in both clauses and
+literal occurrences. Those covers remove only 2,468 of 2,830,697
+active residual variables. No selected pocket was locally UNSAT.
+
+After failed-literal and paired-assumption UP on the full residuals,
+one unit and 126 binaries survived on cellular automata and Hamiltonian
+cycle. RR175 applied to each falsifying restriction, followed by
+clause lifting and ancestor slicing, produced pure RUP prefixes.
+A separate raw-input proof forced 14 baseball lineup variables using
+114 original premises and 7,545 additions. The [prefix bundle](benchmarks/atlas31/certificates)
+can be replayed offline. Counterexample queries passed lrat-check on
+the complete relevant CNFs. These certify consequences only. A
+simplified-formula proof requires additional work to compose with the
+original preprocessing trace.
+
+[Lean](formal/NPFormal/PocketProjection.lean) proves simultaneous
+replacement with shared boundaries assuming exact covers, with SAT
+witness semantics. The candidate contribution is the measured
+comparison and replayable extraction. No novelty claim is made for
+variable elimination or the general projection principle. The
+census did not inject clauses into CDCL.
+
+A separate [66-trial timing control](benchmarks/atlas31/windows.json)
+gave the same frontend longer completion windows for sampled binary
+choice bundles or dense support. All three routing and all three GI
+repetitions then verified instead of timing out at 100 ms. The
+other 23 retired inputs used neither extension.

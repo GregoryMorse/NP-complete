@@ -1,0 +1,9 @@
+{
+  "cases": 138,
+  "preprocessing": 152,
+  "regions": 141,
+  "local_unsat": 2,
+  "units": 62,
+  "binaries": 326,
+  "conflicts": 30
+}

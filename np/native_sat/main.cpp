@@ -1,4 +1,4 @@
-#include "input.hpp"
+#include "completion.hpp"
 #ifndef ATLAS_FRONT_ONLY
 #include "cadical.hpp"
 #endif
@@ -99,6 +99,7 @@ int solve(int argc, char **argv) {
     if (path && !proof) throw std::runtime_error("proof file must be new and writable");
     Stats s;
     Model m;
+    if (front && width<0) completion_signal(input,opt,file);
     bool support = width<0 && !opt.resume_only && support_refutation(file,input.vars,input.clauses,proof.get(),opt,s);
     int status = 20;
     if (!support) {

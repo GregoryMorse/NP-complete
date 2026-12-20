@@ -1,5 +1,13 @@
 # Atlas SAT
 
+[Small-boundary projection study](../benchmarks/atlas31/README.md)
+compares 25 retired inputs before and after one stock preprocessing
+round. The offline scanner produced three replayable proof prefixes.
+It is experimental. The controller now grants a total of 600 ms to
+sampled binary-choice candidates and 6 s to dense support candidates,
+bounded by the solver deadline. Use `--binary-ms 0 --support-ms 0`
+to disable the two new windows.
+
 [Atlas 3.0 experiments](../benchmarks/atlas30/README.md) add opt-in
 `--width=W` bucket elimination, a planar separator planner and an
 uncapped [Python reference](bucket.py). The frontend also solves four
