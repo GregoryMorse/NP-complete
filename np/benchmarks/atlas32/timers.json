@@ -1,0 +1,578 @@
+{
+ "792b33e1-0-60-base": {
+  "process": 59.82,
+  "real": 60.2
+ },
+ "792b33e1-0-60-replay": {
+  "process": 59.75,
+  "real": 60.17
+ },
+ "792b33e1-0-60-units": {
+  "process": 60.12,
+  "real": 60.52
+ },
+ "cd361d33-2-60-raw": {
+  "process": 59.67,
+  "real": 60.06
+ },
+ "cd361d33-2-60-replay": {
+  "process": 59.63,
+  "real": 60.01
+ },
+ "cd361d33-2-60-units": {
+  "process": 59.6,
+  "real": 60.0
+ },
+ "cd361d33-2-60-base": {
+  "process": 59.65,
+  "real": 60.04
+ },
+ "cd361d33-2-60-full": {
+  "process": 59.66,
+  "real": 60.07
+ },
+ "7f3b4902-3-60-raw": {
+  "process": 59.57,
+  "real": 60.0
+ },
+ "7f3b4902-3-60-replay": {
+  "process": 59.56,
+  "real": 60.0
+ },
+ "7f3b4902-3-60-full": {
+  "process": 59.58,
+  "real": 60.02
+ },
+ "7f3b4902-3-60-base": {
+  "process": 59.6,
+  "real": 60.04
+ },
+ "7f3b4902-2-60-full": {
+  "process": 59.62,
+  "real": 60.0
+ },
+ "7f3b4902-2-60-raw": {
+  "process": 59.63,
+  "real": 60.02
+ },
+ "7f3b4902-2-60-replay": {
+  "process": 59.57,
+  "real": 60.0
+ },
+ "7f3b4902-2-60-base": {
+  "process": 59.63,
+  "real": 60.05
+ },
+ "792b33e1-3-60-base": {
+  "process": 59.71,
+  "real": 60.17
+ },
+ "792b33e1-3-60-replay": {
+  "process": 59.76,
+  "real": 60.19
+ },
+ "792b33e1-3-60-units": {
+  "process": 59.7,
+  "real": 60.13
+ },
+ "7f3b4902-1-60-raw": {
+  "process": 59.55,
+  "real": 60.01
+ },
+ "7f3b4902-1-60-replay": {
+  "process": 59.55,
+  "real": 60.0
+ },
+ "7f3b4902-1-60-base": {
+  "process": 59.57,
+  "real": 60.0
+ },
+ "7f3b4902-1-60-full": {
+  "process": 59.58,
+  "real": 60.0
+ },
+ "cd361d33-3-60-raw": {
+  "process": 59.79,
+  "real": 60.26
+ },
+ "cd361d33-3-60-units": {
+  "process": 59.77,
+  "real": 60.29
+ },
+ "cd361d33-3-60-replay": {
+  "process": 59.62,
+  "real": 60.07
+ },
+ "cd361d33-3-60-base": {
+  "process": 59.78,
+  "real": 60.22
+ },
+ "cd361d33-3-60-full": {
+  "process": 59.58,
+  "real": 60.01
+ },
+ "792b33e1-2-60-base": {
+  "process": 59.78,
+  "real": 60.19
+ },
+ "792b33e1-2-60-replay": {
+  "process": 59.71,
+  "real": 60.12
+ },
+ "792b33e1-2-60-units": {
+  "process": 60.1,
+  "real": 60.5
+ },
+ "cd361d33-1-60-units": {
+  "process": 59.54,
+  "real": 60.0
+ },
+ "cd361d33-1-60-full": {
+  "process": 59.62,
+  "real": 60.07
+ },
+ "cd361d33-1-60-base": {
+  "process": 59.55,
+  "real": 60.0
+ },
+ "cd361d33-1-60-raw": {
+  "process": 59.55,
+  "real": 60.0
+ },
+ "cd361d33-1-60-replay": {
+  "process": 59.56,
+  "real": 60.0
+ },
+ "7f3b4902-0-60-raw": {
+  "process": 59.63,
+  "real": 60.01
+ },
+ "7f3b4902-0-60-full": {
+  "process": 59.62,
+  "real": 60.0
+ },
+ "7f3b4902-0-60-replay": {
+  "process": 59.61,
+  "real": 60.02
+ },
+ "7f3b4902-0-60-base": {
+  "process": 59.61,
+  "real": 60.0
+ },
+ "792b33e1-1-60-units": {
+  "process": 60.01,
+  "real": 60.43
+ },
+ "792b33e1-1-60-replay": {
+  "process": 59.83,
+  "real": 60.25
+ },
+ "792b33e1-1-60-base": {
+  "process": 59.79,
+  "real": 60.23
+ },
+ "cd361d33-0-60-units": {
+  "process": 59.66,
+  "real": 60.07
+ },
+ "cd361d33-0-60-base": {
+  "process": 59.66,
+  "real": 60.02
+ },
+ "cd361d33-0-60-replay": {
+  "process": 59.64,
+  "real": 60.0
+ },
+ "cd361d33-0-60-raw": {
+  "process": 59.65,
+  "real": 60.06
+ },
+ "cd361d33-0-60-full": {
+  "process": 59.65,
+  "real": 60.03
+ },
+ "792b33e1-1-300-units": {
+  "process": 298.17,
+  "real": 300.0
+ },
+ "792b33e1-1-300-base": {
+  "process": 244.33,
+  "real": 245.83
+ },
+ "792b33e1-1-300-replay": {
+  "process": 241.72,
+  "real": 243.23
+ },
+ "7f3b4902-3-300-base": {
+  "process": 298.16,
+  "real": 300.0
+ },
+ "7f3b4902-3-300-replay": {
+  "process": 298.13,
+  "real": 300.0
+ },
+ "7f3b4902-3-300-raw": {
+  "process": 298.2,
+  "real": 300.03
+ },
+ "7f3b4902-3-300-full": {
+  "process": 298.16,
+  "real": 300.0
+ },
+ "cd361d33-1-300-units": {
+  "process": 249.72,
+  "real": 251.25
+ },
+ "cd361d33-1-300-raw": {
+  "process": 259.23,
+  "real": 260.87
+ },
+ "cd361d33-1-300-full": {
+  "process": 206.36,
+  "real": 207.66
+ },
+ "cd361d33-1-300-replay": {
+  "process": 256.49,
+  "real": 258.14
+ },
+ "cd361d33-1-300-base": {
+  "process": 267.29,
+  "real": 269.06
+ },
+ "792b33e1-3-300-replay": {
+  "process": 298.14,
+  "real": 300.01
+ },
+ "792b33e1-3-300-base": {
+  "process": 298.12,
+  "real": 300.0
+ },
+ "792b33e1-3-300-units": {
+  "process": 298.2,
+  "real": 300.01
+ },
+ "7f3b4902-0-300-raw": {
+  "process": 297.92,
+  "real": 300.0
+ },
+ "7f3b4902-0-300-base": {
+  "process": 297.69,
+  "real": 300.0
+ },
+ "7f3b4902-0-300-full": {
+  "process": 297.77,
+  "real": 300.0
+ },
+ "7f3b4902-0-300-replay": {
+  "process": 297.9,
+  "real": 300.0
+ },
+ "792b33e1-2-300-units": {
+  "process": 273.61,
+  "real": 275.59
+ },
+ "792b33e1-2-300-replay": {
+  "process": 270.34,
+  "real": 272.42
+ },
+ "792b33e1-2-300-base": {
+  "process": 219.37,
+  "real": 220.86
+ },
+ "cd361d33-0-300-units": {
+  "process": 225.85,
+  "real": 227.59
+ },
+ "cd361d33-0-300-full": {
+  "process": 281.53,
+  "real": 283.58
+ },
+ "cd361d33-0-300-replay": {
+  "process": 263.59,
+  "real": 265.48
+ },
+ "cd361d33-0-300-base": {
+  "process": 263.26,
+  "real": 265.26
+ },
+ "cd361d33-0-300-raw": {
+  "process": 280.87,
+  "real": 282.85
+ },
+ "cd361d33-2-300-full": {
+  "process": 276.35,
+  "real": 278.33
+ },
+ "cd361d33-2-300-units": {
+  "process": 267.75,
+  "real": 269.85
+ },
+ "cd361d33-2-300-base": {
+  "process": 205.09,
+  "real": 206.7
+ },
+ "cd361d33-2-300-replay": {
+  "process": 205.03,
+  "real": 206.62
+ },
+ "cd361d33-2-300-raw": {
+  "process": 231.48,
+  "real": 233.27
+ },
+ "7f3b4902-1-300-full": {
+  "process": 298.13,
+  "real": 300.0
+ },
+ "7f3b4902-1-300-replay": {
+  "process": 297.71,
+  "real": 300.0
+ },
+ "7f3b4902-1-300-raw": {
+  "process": 298.09,
+  "real": 300.0
+ },
+ "7f3b4902-1-300-base": {
+  "process": 298.17,
+  "real": 300.02
+ },
+ "cd361d33-3-300-units": {
+  "process": 266.52,
+  "real": 268.17
+ },
+ "cd361d33-3-300-base": {
+  "process": 246.38,
+  "real": 248.01
+ },
+ "cd361d33-3-300-replay": {
+  "process": 242.47,
+  "real": 243.98
+ },
+ "cd361d33-3-300-raw": {
+  "process": 277.37,
+  "real": 279.09
+ },
+ "cd361d33-3-300-full": {
+  "process": 289.71,
+  "real": 291.51
+ },
+ "7f3b4902-2-300-raw": {
+  "process": 297.89,
+  "real": 300.0
+ },
+ "7f3b4902-2-300-full": {
+  "process": 297.84,
+  "real": 300.02
+ },
+ "7f3b4902-2-300-base": {
+  "process": 297.71,
+  "real": 300.01
+ },
+ "7f3b4902-2-300-replay": {
+  "process": 297.8,
+  "real": 300.0
+ },
+ "792b33e1-0-300-units": {
+  "process": 297.67,
+  "real": 299.89
+ },
+ "792b33e1-0-300-replay": {
+  "process": 265.61,
+  "real": 267.61
+ },
+ "792b33e1-0-300-base": {
+  "process": 261.6,
+  "real": 263.56
+ },
+ "control-792b33e1-0-60-base": {
+  "process": 59.66,
+  "real": 60.0
+ },
+ "control-792b33e1-0-60-replay": {
+  "process": 59.66,
+  "real": 60.05
+ },
+ "control-792b33e1-0-60-units": {
+  "process": 59.63,
+  "real": 60.0
+ },
+ "control-cd361d33-2-60-raw": {
+  "process": 34.35,
+  "real": 34.56
+ },
+ "control-cd361d33-2-60-replay": {
+  "process": 32.71,
+  "real": 32.92
+ },
+ "control-cd361d33-2-60-units": {
+  "process": 36.01,
+  "real": 36.24
+ },
+ "control-cd361d33-2-60-base": {
+  "process": 33.99,
+  "real": 34.2
+ },
+ "control-cd361d33-2-60-full": {
+  "process": 37.19,
+  "real": 37.44
+ },
+ "control-7f3b4902-3-60-raw": {
+  "process": 17.31,
+  "real": 17.44
+ },
+ "control-7f3b4902-3-60-replay": {
+  "process": 19.18,
+  "real": 19.32
+ },
+ "control-7f3b4902-3-60-full": {
+  "process": 23.85,
+  "real": 24.04
+ },
+ "control-7f3b4902-3-60-base": {
+  "process": 22.44,
+  "real": 22.62
+ },
+ "control-7f3b4902-2-60-full": {
+  "process": 18.54,
+  "real": 18.66
+ },
+ "control-7f3b4902-2-60-raw": {
+  "process": 21.21,
+  "real": 21.34
+ },
+ "control-7f3b4902-2-60-replay": {
+  "process": 22.9,
+  "real": 23.06
+ },
+ "control-7f3b4902-2-60-base": {
+  "process": 21.91,
+  "real": 22.05
+ },
+ "control-792b33e1-3-60-base": {
+  "process": 59.58,
+  "real": 60.03
+ },
+ "control-792b33e1-3-60-replay": {
+  "process": 59.62,
+  "real": 60.01
+ },
+ "control-792b33e1-3-60-units": {
+  "process": 59.56,
+  "real": 60.0
+ },
+ "control-7f3b4902-1-60-raw": {
+  "process": 20.82,
+  "real": 20.99
+ },
+ "control-7f3b4902-1-60-replay": {
+  "process": 20.95,
+  "real": 21.11
+ },
+ "control-7f3b4902-1-60-base": {
+  "process": 20.79,
+  "real": 20.94
+ },
+ "control-7f3b4902-1-60-full": {
+  "process": 19.59,
+  "real": 19.73
+ },
+ "control-cd361d33-3-60-raw": {
+  "process": 37.0,
+  "real": 37.28
+ },
+ "control-cd361d33-3-60-units": {
+  "process": 36.85,
+  "real": 37.14
+ },
+ "control-cd361d33-3-60-replay": {
+  "process": 36.96,
+  "real": 37.23
+ },
+ "control-cd361d33-3-60-base": {
+  "process": 35.83,
+  "real": 36.1
+ },
+ "control-cd361d33-3-60-full": {
+  "process": 32.56,
+  "real": 32.79
+ },
+ "control-792b33e1-2-60-base": {
+  "process": 59.65,
+  "real": 60.04
+ },
+ "control-792b33e1-2-60-replay": {
+  "process": 59.65,
+  "real": 60.03
+ },
+ "control-792b33e1-2-60-units": {
+  "process": 59.67,
+  "real": 60.09
+ },
+ "control-cd361d33-1-60-units": {
+  "process": 35.42,
+  "real": 35.69
+ },
+ "control-cd361d33-1-60-full": {
+  "process": 35.99,
+  "real": 36.27
+ },
+ "control-cd361d33-1-60-base": {
+  "process": 34.43,
+  "real": 34.68
+ },
+ "control-cd361d33-1-60-raw": {
+  "process": 36.92,
+  "real": 37.18
+ },
+ "control-cd361d33-1-60-replay": {
+  "process": 35.84,
+  "real": 36.12
+ },
+ "control-7f3b4902-0-60-raw": {
+  "process": 19.99,
+  "real": 20.11
+ },
+ "control-7f3b4902-0-60-full": {
+  "process": 20.62,
+  "real": 20.75
+ },
+ "control-7f3b4902-0-60-replay": {
+  "process": 19.18,
+  "real": 19.3
+ },
+ "control-7f3b4902-0-60-base": {
+  "process": 18.2,
+  "real": 18.31
+ },
+ "control-792b33e1-1-60-units": {
+  "process": 59.61,
+  "real": 60.03
+ },
+ "control-792b33e1-1-60-replay": {
+  "process": 59.59,
+  "real": 60.0
+ },
+ "control-792b33e1-1-60-base": {
+  "process": 59.63,
+  "real": 60.02
+ },
+ "control-cd361d33-0-60-units": {
+  "process": 37.37,
+  "real": 37.6
+ },
+ "control-cd361d33-0-60-base": {
+  "process": 32.84,
+  "real": 33.04
+ },
+ "control-cd361d33-0-60-replay": {
+  "process": 31.73,
+  "real": 31.92
+ },
+ "control-cd361d33-0-60-raw": {
+  "process": 34.03,
+  "real": 34.25
+ },
+ "control-cd361d33-0-60-full": {
+  "process": 33.44,
+  "real": 33.65
+ }
+}

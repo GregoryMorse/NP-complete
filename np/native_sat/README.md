@@ -1,5 +1,10 @@
 # Atlas SAT
 
+[Matched pocket-clause experiment](../benchmarks/atlas32/README.md)
+tested the three saved prefixes under four seeds at 60 and 300 seconds.
+No treatment added verified solves over its unchanged controls.
+Clause injection stays offline.
+
 [Small-boundary projection study](../benchmarks/atlas31/README.md)
 compares 25 retired inputs before and after one stock preprocessing
 round. The offline scanner produced three replayable proof prefixes.

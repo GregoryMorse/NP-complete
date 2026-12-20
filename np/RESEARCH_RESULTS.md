@@ -4270,3 +4270,24 @@ gave the same frontend longer completion windows for sampled binary
 choice bundles or dense support. All three routing and all three GI
 repetitions then verified instead of timing out at 100 ms. The
 other 23 retired inputs used neither extension.
+
+## RR177. Certified pocket clauses in a matched CDCL experiment
+
+The [96-run comparison](benchmarks/atlas32/README.md) tested all
+141 conclusions of RR176 on three retired SAT inputs under four
+seeds at 60 and 300 seconds. It separated raw CaDiCaL, a restart on
+a fixed residual, prefix replay with no solver input change, and
+distinct units-only or combined treatments. Every cited premise was
+matched to its actual input clause. All 28 returned assignments
+verified on the original CNFs, including reconstructed models.
+One verified result exceeded the external cutoff by 0.04 seconds.
+
+No treatment added a solve over both unchanged controls. The 14 raw
+baseball units scored 1/4 at 300 seconds versus 3/4 unchanged, or 2/4
+using the internal solver clock. Cellular automata scored 4/4 across
+arms. The unit raised aggregate conflicts by 4.76% relative to the
+unchanged residual and the full treatment raised them by 12.00%.
+Hamiltonian cycle had only timeouts. This is negative evidence on
+these selected inputs for importing the short consequences as input
+clauses. It does not evaluate exact pocket replacement, clause
+learning during search or performance on an unseen panel.
