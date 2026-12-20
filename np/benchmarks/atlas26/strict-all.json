@@ -1,0 +1,82 @@
+{
+  "measurements": "ae01a90b3eb5ac8e26e9f33dd89758aac10fb83d1cdff26de5268ae1dea34971",
+  "records": [
+    {
+      "gbd": "0107f34364dfff8ab062193b2c71b4de",
+      "proofs": [
+        "e5cea736a328e634707482ad857d90d5db8ca82f83afb71e27f9c7082dec4e5a"
+      ],
+      "verified": {
+        "rup": 61222,
+        "rat": 53612,
+        "pure": 31896
+      }
+    },
+    {
+      "gbd": "973d699ec01b88da869233a79aaa1912",
+      "proofs": [
+        "94f2c422d806e47abc019a844d44b3914fc246c586555146d5ebf733f96d5162"
+      ],
+      "verified": {
+        "rup": 53314,
+        "rat": 2628,
+        "pure": 2448
+      }
+    },
+    {
+      "gbd": "167b736959aa8c9e5d38409755277a53",
+      "proofs": [
+        "e7062bb98967b843faa9c39d18894da9e04fb1bcf8e10fbd4a6dea15130db653"
+      ],
+      "verified": {
+        "rup": 2653,
+        "rat": 4277,
+        "pure": 2730
+      }
+    },
+    {
+      "gbd": "1527378fc216e0506bf8b63d0fad56be",
+      "proofs": [
+        "3d580cb3803364a4d3dc8d02158aec2f6e849984a4dc782d77ce4133cfb028df"
+      ],
+      "verified": {
+        "rup": 589,
+        "rat": 6258,
+        "pure": 1551
+      }
+    },
+    {
+      "gbd": "9a296539e33398c9ae36663371a63b39",
+      "proofs": [
+        "bbf29e2fe2184e2b177699471deb485bc80dab7884cce59cd537fd7665e27fdb"
+      ],
+      "verified": {
+        "rup": 472,
+        "rat": 4963,
+        "pure": 1227
+      }
+    },
+    {
+      "gbd": "50d081a4b18eecdd0bc120f634d57a26",
+      "proofs": [
+        "fbfd55c9e4a28920bfd841d0f85bc2ad11cc5485755b4d620e91c9122cc02500"
+      ],
+      "verified": {
+        "rup": 117,
+        "rat": 6258,
+        "pure": 1551
+      }
+    },
+    {
+      "gbd": "747955bb7addf0fb6fe4d465a9cbd035",
+      "proofs": [
+        "3d93349f314de6117ea974b6079d00302d212f37e80f92797fd1a486cd72cf42"
+      ],
+      "verified": {
+        "rup": 355,
+        "rat": 2520,
+        "pure": 718
+      }
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "sources": {
+    "https://benchmark-database.de/?context=cnf&track=main_2020": "1210a56e5638d3a2e942fdfeb3dfb68409032fb48d7f522e6aa04a6b0b4d72a8",
+    "https://benchmark-database.de/?context=cnf&track=main_2021": "071dd46f98d95e2408b71eea81070de9abdf29c177e2c20a6ce79434b116566a",
+    "https://benchmark-database.de/?context=cnf&track=main_2022": "40d5b9cdc38b781d2fc7c3a385bc199254771c0e01e2333537eb822601ef0fd8",
+    "https://benchmark-database.de/?context=cnf&track=main_2023": "9947072cb896b0a7c1142349e171cb599af13dfbd283f9eb0d4d4e6d36343be4",
+    "https://benchmark-database.de/?context=cnf&track=main_2024": "87f67b9b8276764db90f61330c1da4b31b70a4e7db9780a8a296ebdc9aef81ce",
+    "https://benchmark-database.de/?context=cnf&track=main_2025": "6c3c9d90500f3e75b8965096dffedd625ac2ab4eb41bdc29f4a2d0d4530b7a51",
+    "https://benchmark-database.de/?context=cnf&track=main_2026": "fd35d08a982d9850c051e83e1997f2165ccb2bcce37a7ce5ff0db271f411667b"
+  },
+  "excluded_locks": [
+    "atlas04/inputs.json",
+    "atlas08/inputs0.json",
+    "atlas08/inputs1.json",
+    "atlas10/inputs0.json",
+    "atlas10/inputs1.json",
+    "atlas11/inputs0.json",
+    "atlas11/inputs1.json",
+    "atlas12/inputs0.json",
+    "atlas12/inputs1.json",
+    "atlas13/long_inputs0.json",
+    "atlas13/long_inputs1.json",
+    "atlas20/panel/inputs.json",
+    "atlas20/transferinputs.json",
+    "blind25/inputs.json"
+  ],
+  "instances": [
+    {
+      "year": 2022,
+      "gbd": "51e4929accfa3a0e68bff09974c7f0f4",
+      "isohash": "063edef3481f9a6c8e06133b4eb398fa",
+      "family": "planning",
+      "result": "sat",
+      "filename": "SAT_MS_sat_nurikabe_p16.pddl_166.cnf.xz",
+      "stratum": "transfer"
+    },
+    {
+      "year": 2022,
+      "gbd": "e4128445a07bb86afca1f3590d9adfa9",
+      "isohash": "ff9331ac4f52717d632be632e31c98ab",
+      "family": "scheduling",
+      "result": "unsat",
+      "filename": "worker_80_80_80_0.8.cnf.xz",
+      "stratum": "controls"
+    },
+    {
+      "year": 2024,
+      "gbd": "e84b00b1f134e0e071a2baf54cfc90e8",
+      "isohash": "88fa559abf1ea11e10244afe0ae0b731",
+      "family": "argumentation",
+      "result": "unsat",
+      "filename": "ER_400_20_4.apx_2_DC-ST.cnf.xz",
+      "stratum": "controls"
+    },
+    {
+      "year": 2023,
+      "gbd": "f35ed23733431177436a1e7797c07dfe",
+      "isohash": "7cc158a9748c611b7ed8c97f82f8b727",
+      "family": "set-covering",
+      "result": "sat",
+      "filename": "SCPC-900-31.cnf.xz",
+      "stratum": "controls"
+    },
+    {
+      "year": 2021,
+      "gbd": "0107f34364dfff8ab062193b2c71b4de",
+      "isohash": "2bd0081d71b36b56448d72653dff77a0",
+      "family": "minimal-superpermutation",
+      "result": "unsat",
+      "filename": "sp4-33-bin-nons-flat-noid.cnf.xz",
+      "stratum": "transfer"
+    },
+    {
+      "year": 2024,
+      "gbd": "f7e855b18105170b0718086d3f5b5923",
+      "isohash": "a7bfeebae3721e0743932f28c6bdd3e7",
+      "family": "scheduling",
+      "result": "sat",
+      "filename": "j3045_10_rggt_b.cnf.xz",
+      "stratum": "controls"
+    },
+    {
+      "year": 2024,
+      "gbd": "02f6ca52f1ada872d82035088701b66a",
+      "isohash": "8b8d61596cf5e7d7ad9305fe4b9e0a58",
+      "family": "software-verification",
+      "result": "unsat",
+      "filename": "linked_list_swap_contents_safety_unwind69.cnf.xz",
+      "stratum": "controls"
+    },
+    {
+      "year": 2020,
+      "gbd": "c4640fb558ccbad86694363a933084a5",
+      "isohash": "c58185772fec6fdc3e6bfd7369c161b9",
+      "family": "hgen",
+      "result": "sat",
+      "filename": "170225515.cnf.xz",
+      "stratum": "controls"
+    },
+    {
+      "year": 2024,
+      "gbd": "973d699ec01b88da869233a79aaa1912",
+      "isohash": "0a62b2dfea97c9c80a83a490eead7058",
+      "family": "coloring",
+      "result": "unsat",
+      "filename": "cliquecolouring_n13_k9_c8.sanitized.cnf.xz",
+      "stratum": "transfer"
+    },
+    {
+      "year": 2023,
+      "gbd": "b5cede38496a803dcfa155a5f4295c47",
+      "isohash": "f8d1b1cf2ac67faaf81035a0e2587295",
+      "family": "school-timetabling",
+      "result": "sat",
+      "filename": "SC23_Timetable_C_476_E_50_Cl_32_D_6_T_50.cnf.xz",
+      "stratum": "transfer"
+    },
+    {
+      "year": 2021,
+      "gbd": "167b736959aa8c9e5d38409755277a53",
+      "isohash": "a8d056070ec4b86902d89bb21f5188a1",
+      "family": "petrinet-concurrency",
+      "result": "unsat",
+      "filename": "vlsat2_56_1042.cnf.xz",
+      "stratum": "transfer"
+    },
+    {
+      "year": 2023,
+      "gbd": "a552a058e6376a36b1f1b2724f228364",
+      "isohash": "379f78fe6520295e2bfcdc749de7a654",
+      "family": "hardware-verification",
+      "result": "unsat",
+      "filename": "IBM_FV_2004_rule_batch_1_31_1_SAT_dat.k40.debugged.cnf.xz",
+      "stratum": "controls"
+    },
+    {
+      "year": 2022,
+      "gbd": "eb8a25e0db5d0605e3e15670f7a07f27",
+      "isohash": "f1fb5232fa5848b5487f391a99a4631d",
+      "family": "coloring",
+      "result": "sat",
+      "filename": "grid-color-14-14-2-cb.cnf.xz",
+      "stratum": "transfer"
+    },
+    {
+      "year": 2021,
+      "gbd": "97f2d368a05228364b444ce71c1a5a24",
+      "isohash": "540b345b57a364bdd739992b3b577cd2",
+      "family": "minimal-superpermutation",
+      "result": "sat",
+      "filename": "sp5-21-15-una-stri-flat-noid.cnf.xz",
+      "stratum": "transfer"
+    },
+    {
+      "year": 2024,
+      "gbd": "ef330d1b144055436a2d576601191ea5",
+      "isohash": "65452e23fd3535022e84b233d6a1e73d",
+      "family": "automata-synchronization",
+      "result": "unsat",
+      "filename": "crn_11_99_u.cnf.xz",
+      "stratum": "transfer"
+    },
+    {
+      "year": 2024,
+      "gbd": "1427381a809c64c721838894ece6756d",
+      "isohash": "cb250e6e5c95917084bf940b8aa36153",
+      "family": "hardware-verification",
+      "result": "sat",
+      "filename": "shuffling-2-s25242449-of-bench-sat04-727.used-as.sat04-753.cnf.xz",
+      "stratum": "controls"
+    },
+    {
+      "year": 2022,
+      "gbd": "6a3e3d3a65a46608b44d81f9e4621087",
+      "isohash": "e3d5662de1d7b9fae8109e7814a3b613",
+      "family": "hardware-model-checking",
+      "result": "unsat",
+      "filename": "6s105_Iter35.cnf.xz",
+      "stratum": "controls"
+    },
+    {
+      "year": 2022,
+      "gbd": "5ff92b9fa31963608674761e0d71fce8",
+      "isohash": "7d6a2a4cb530506e1e1e305ebd0aaf92",
+      "family": "software-verification",
+      "result": "sat",
+      "filename": "sv-comp19_prop-reachsafety.triangular-longer_false-unreach-call.i-witness.cnf.xz",
+      "stratum": "controls"
+    },
+    {
+      "year": 2023,
+      "gbd": "911cbc796d15eb316d36c82c90fd7d11",
+      "isohash": "8f07b4e1cb694675029d247be30bfc0b",
+      "family": "fpga-routing",
+      "result": "sat",
+      "filename": "c499_gr_2pin_w6.shuffled.cnf.xz",
+      "stratum": "transfer"
+    },
+    {
+      "year": 2021,
+      "gbd": "1527378fc216e0506bf8b63d0fad56be",
+      "isohash": "dc809d53f467b96d77ef9c261f7b0c3f",
+      "family": "perfect-matching",
+      "result": "unsat",
+      "filename": "randomG-Mix-n18-d05.cnf.xz",
+      "stratum": "transfer"
+    },
+    {
+      "year": 2021,
+      "gbd": "3dbec93f8c175baca8de46833656c7bf",
+      "isohash": "6eebd8f9fe4bf48c701b216d4a9626c5",
+      "family": "sliding-puzzle",
+      "result": "sat",
+      "filename": "puzzle36_sat.cnf.xz",
+      "stratum": "transfer"
+    },
+    {
+      "year": 2022,
+      "gbd": "889b6d29998ade866e64c46f807a98bc",
+      "isohash": "bfb516aaab5723f76b83df272a00f3f2",
+      "family": "hardware-model-checking",
+      "result": "sat",
+      "filename": "6s320rb1_Iter9.cnf.xz",
+      "stratum": "controls"
+    },
+    {
+      "year": 2020,
+      "gbd": "ae17bcd042e6140aa72a2cd9f4c42b9c",
+      "isohash": "0e2b93f05bca0339ee9e9196dda4ea47",
+      "family": "petrinet-concurrency",
+      "result": "sat",
+      "filename": "vlsat2_37758_5364539.dimacs.cnf.xz",
+      "stratum": "transfer"
+    },
+    {
+      "year": 2022,
+      "gbd": "73ef1e87dbb7965ecb558e62dedb3a0c",
+      "isohash": "31304c9c87187f66738b2d43329eea9a",
+      "family": "set-covering",
+      "result": "unsat",
+      "filename": "SCPC-500-8.cnf.xz",
+      "stratum": "controls"
+    },
+    {
+      "year": 2020,
+      "gbd": "bd3f31c8c7ee0810b9853a88eb626b81",
+      "isohash": "e3c1ac60999fd977584a5aff03963052",
+      "family": "random-csp",
+      "result": "sat",
+      "filename": "frb59-26-1.used-as.sat04-891.cnf.xz",
+      "stratum": "controls"
+    },
+    {
+      "year": 2021,
+      "gbd": "c3d8096db125f4bade48cfd0dcf441f3",
+      "isohash": "99837fd1bc61404a2ebce1b7ba8bc5bc",
+      "family": "argumentation",
+      "result": "sat",
+      "filename": "SE_PR_stb_531_83.apx_1.cnf.xz",
+      "stratum": "controls"
+    },
+    {
+      "year": 2021,
+      "gbd": "9a296539e33398c9ae36663371a63b39",
+      "isohash": "9a5e96e195dfd47b3cbe111f744ada48",
+      "family": "perfect-matching",
+      "result": "unsat",
+      "filename": "randomG-Mix-n17-d05.cnf.xz",
+      "stratum": "transfer"
+    },
+    {
+      "year": 2021,
+      "gbd": "50d081a4b18eecdd0bc120f634d57a26",
+      "isohash": "96363b2b8ecba74ccb11e0977f42ca70",
+      "family": "perfect-matching",
+      "result": "unsat",
+      "filename": "randomG-n18-d05.cnf.xz",
+      "stratum": "transfer"
+    },
+    {
+      "year": 2020,
+      "gbd": "1c3ead67cae5d59d980d770049594c12",
+      "isohash": "736a8076dced75ec68ce4d6be1bc412f",
+      "family": "fixed-shape-random",
+      "result": "sat",
+      "filename": "fsf-300-354-2-2-3-2.23.opt.cnf.xz",
+      "stratum": "controls"
+    },
+    {
+      "year": 2021,
+      "gbd": "747955bb7addf0fb6fe4d465a9cbd035",
+      "isohash": "19513708cb06a8e59637eb7f7af81df8",
+      "family": "perfect-matching",
+      "result": "unsat",
+      "filename": "randomG-B-Mix-n15-d05.cnf.xz",
+      "stratum": "transfer"
+    },
+    {
+      "year": 2021,
+      "gbd": "ceed053b7c2e91dd761169faba1a5193",
+      "isohash": "72378297996a045c15d9e29f9caeea3f",
+      "family": "sliding-puzzle",
+      "result": "unsat",
+      "filename": "puzzle35_unsat.cnf.xz",
+      "stratum": "transfer"
+    },
+    {
+      "year": 2021,
+      "gbd": "790152d13323c14a7a1f0759ae3b5c28",
+      "isohash": "7876ac738e0887aa64aa5140d5677827",
+      "family": "sgen-balanced",
+      "result": "unsat",
+      "filename": "mp1-bsat210-739.cnf.xz",
+      "stratum": "controls"
+    }
+  ]
+}

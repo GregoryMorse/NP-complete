@@ -4078,3 +4078,23 @@ and reserved-slot argument under explicit premises. The proposed
 contribution is this proof compilation and its transfer between ordered
 CNFs. No historical priority, novelty of the minimum word, or general
 ATSP complexity improvement is claimed.
+
+## RR169. Held-out transfer of the Atlas 2.5 frontend
+
+The [frozen nine-arm comparison](benchmarks/atlas26/README.md)
+tested 32 previously unused Main 2020?24 CNFs from familiar families.
+With CaDiCaL, 2.5 verified 17/32, 2.0 verified 12 and stock verified 10.
+Three additional matching proofs used 278?472 implication-derived
+exclusions. Widened clique Hall closed a Petri-net instance. Ordered
+packing reproduced the 49-node, 146,730-addition count on a binary
+encoding of the same four-letter problem as RR168. All seven frontend
+proofs passed [independent strict replay](benchmarks/atlas26/strict-all.json).
+
+This is evidence of transfer across instances and encodings. All five
+new proofs were in the targeted half of the sample. No new SAT solves
+were observed. The [paired tables](benchmarks/atlas26/RESULTS.md)
+retain one loss to 2.0 with AE and show higher upper-tail screening
+cost on matched misses. A [relaxation witness](benchmarks/atlas26/dining.json)
+separately rules out a contradiction from just the recovered choices,
+binary constraints, complete ternary XORs and long demand of retired
+dining-philosophers 744199df. It violates 700 omitted gate clauses.

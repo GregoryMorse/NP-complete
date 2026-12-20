@@ -1,5 +1,11 @@
 # Atlas SAT
 
+[Atlas 2.5 held-out comparison](../benchmarks/atlas26/README.md)
+covers 32 new instances, three matched backends and 288 trials.
+With CaDiCaL, 2.5 verified 17 cases, 2.0 verified 12 and stock
+verified 10. The five additional solves used structural UNSAT proofs.
+See the [paired results and screening costs](../benchmarks/atlas26/RESULTS.md).
+
 [Atlas 2.5](../benchmarks/atlas25/README.md) adds a certified
 ordered packing pass for aligned demands with tight changeover gaps.
 Use `--no-packing` for the previous behavior. Verified transport chains

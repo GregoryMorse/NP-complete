@@ -1,0 +1,80 @@
+{
+  "binaries": {
+    "20": "ecbe14c453f21e622dd56db38aeab1d64ad50c46918b3d9a1f21397b635a448c",
+    "25": "c64932cbf3d0ac26cbf40c09d7ed3238facf94b2bc5697a9b61d32aa0a31739c",
+    "solver": "e395e5d7e4e2104a2a4ce1ed7939180926b334f5771cb72c95551326dcca8e6c",
+    "kissat": "c2f6ba5104ce8b66a22c722ddd1545eec20affa640fd151b378225c708e55687",
+    "ae": "60f1bcee6ebad2a45fb007694034366c01e93f1841eb1668e940debb1346e031",
+    "lrat": "bcfd9e63b3a05ded7198875dd31e7f5aaa6fb122d8dc133cdd06507b66520cb9",
+    "drat": "62edef0ac9fa44af3756b4243b31e4933148b0c8da4b73ae506278c76b1a9b21",
+    "decode": "9d86a612186049b8a7205eabe668c0bbf0aaf4cf0624183c33a098a3755bbd04"
+  },
+  "sources": {
+    "np/benchmarks/atlas26/run.py": "f8c146a8fe7d09b0354ed3e8ae66d983ed75ae9fed463cf1384ef391a3116bf5",
+    "np/benchmarks/atlas26/select_cases.py": "862c06b5fa54ca2e157fdbef6c4e399d2be019c5cc465acf193b9d3329eadc88",
+    "np/benchmarks/atlas26/build.sh": "563fa298e23319eb9824c3a923f8fbe074349ada1cd1630b2e714efad87d1cd2",
+    "np/benchmarks/atlas08/run.py": "a2ccc11b7aaadb9a0b43b26dc82095d6bd2fbaee70c4c142dd355292779d1850",
+    "np/native_sat/route.py": "20f4a6555bb8f8525e5b5770f9953a98a04894b2ce25134dd7158b1e7ace6337",
+    "np/native_sat/proof_io.py": "80c3ad6f199c2d6fcd5bdaf04096322a3077b7aeee437583289c3a0928691008",
+    "np/native_sat/bench.py": "a677eb9e2902329f77e793d8d2ad115692dff4faaa2d561c7cf66742307b90c1",
+    "np/competitive_sat.py": "a738d3cd117362ba8aa410d717f48b33bbdaea687b91ee7085cb586cd3b24f71",
+    "np/benchmarks/atlas08/panel.py": "614218a1f15482d348c7b219edb6d232335075ac3ae0bcfdadf37f7dd6ec522a"
+  },
+  "control": "69d9875ee92dead816db8011ecfb340dc93a3b6f",
+  "release": "c6d5abd8868cfb6cc7520cd8ba356852abc2e6c6",
+  "selection": "6759a434dc85aa32a18bf6e7e1945e8f587f621a8ee28dbc8ee1dbd832b8a278",
+  "front_ms": 1000,
+  "transport_ms": 3000,
+  "seconds": 60,
+  "check_s": 180,
+  "bytes": 4000000000,
+  "seed": 0,
+  "advice_bytes": 67108864,
+  "arms": {
+    "cadical": [
+      "",
+      "cadical",
+      "binary-drop"
+    ],
+    "kissat": [
+      "",
+      "kissat",
+      "binary-drop"
+    ],
+    "ae": [
+      "",
+      "ae",
+      "binary-drop"
+    ],
+    "20-cadical": [
+      "20",
+      "cadical",
+      "binary-drop"
+    ],
+    "20-kissat": [
+      "20",
+      "kissat",
+      "binary-drop"
+    ],
+    "20-ae": [
+      "20",
+      "ae",
+      "binary-drop"
+    ],
+    "25-cadical": [
+      "25",
+      "cadical",
+      "binary-drop"
+    ],
+    "25-kissat": [
+      "25",
+      "kissat",
+      "binary-drop"
+    ],
+    "25-ae": [
+      "25",
+      "ae",
+      "binary-drop"
+    ]
+  }
+}
