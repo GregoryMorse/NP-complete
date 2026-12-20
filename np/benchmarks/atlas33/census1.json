@@ -1,0 +1,499 @@
+{
+  "measurements": "1e21f8a727ba2b8785c99f5cc91894e46626d8627f558cfa017ae9b3c0fef04b",
+  "probe": "bab4536d720abb21ccb750d75e04b161bbf186479d4e9e307fc939b0a6deb609",
+  "records": [
+    {
+      "gbd": "d9e9100c382d44fb67af82f8d69814f1",
+      "marker": null,
+      "widths": {
+        "2": 11098944,
+        "144": 96
+      },
+      "support": {
+        "screened": true,
+        "passed": true,
+        "screen": 0.00013509,
+        "sample": 2048,
+        "sample_binary": 2048,
+        "priority": false,
+        "residual": null,
+        "vars": 6912,
+        "clauses": 11099040,
+        "eligible": 96,
+        "binaries": 11098944,
+        "edges": 11098944,
+        "active": 6912,
+        "groups": 2304,
+        "rows": 96,
+        "rounds": 1,
+        "calls": 500001,
+        "rounds_changed": 1,
+        "requests": 0,
+        "units": 0,
+        "pairs": 0,
+        "steps": 0,
+        "width": 0,
+        "scans": 2,
+        "truncated": false,
+        "dense": true,
+        "sweep_limit": true,
+        "exhausted": true,
+        "closed": false,
+        "extract": 1.20659,
+        "plan": 0.304264,
+        "proof": 0
+      }
+    },
+    {
+      "gbd": "0041051c73dcdd885d412a38e8b09fba",
+      "marker": null,
+      "widths": {
+        "2": 650,
+        "4": 6305,
+        "65": 4
+      }
+    },
+    {
+      "gbd": "2dd4b14a8a820e7baa073554ae2c6cb0",
+      "marker": null,
+      "widths": {
+        "2": 5760,
+        "4": 89040,
+        "8": 160,
+        "160": 8
+      }
+    },
+    {
+      "gbd": "c23aed727ae2d9cbb888d771991995aa",
+      "marker": null,
+      "widths": {
+        "2": 8,
+        "3": 224,
+        "4": 1568
+      }
+    },
+    {
+      "gbd": "4a3bee9d892a695c3d63191f4d1fbdff",
+      "marker": null,
+      "widths": {
+        "4": 10360
+      }
+    },
+    {
+      "gbd": "54ab5a53d2fdfcda16ec74768b29f901",
+      "marker": null,
+      "widths": {
+        "2": 13950,
+        "4": 12615,
+        "30": 60
+      }
+    },
+    {
+      "gbd": "161a73825fb50badeedbf8d12e1e043a",
+      "marker": "support-ready",
+      "widths": {
+        "2": 13864704,
+        "176": 176
+      },
+      "support": {
+        "screened": true,
+        "passed": true,
+        "screen": 0.000544642,
+        "sample": 2048,
+        "sample_binary": 1872,
+        "priority": false,
+        "residual": null,
+        "vars": 15488,
+        "clauses": 13864880,
+        "eligible": 176,
+        "binaries": 13864704,
+        "edges": 13864704,
+        "active": 15488,
+        "groups": 7744,
+        "rows": 176,
+        "rounds": 1,
+        "calls": 265454,
+        "rounds_changed": 1,
+        "requests": 0,
+        "units": 0,
+        "pairs": 0,
+        "steps": 0,
+        "width": 0,
+        "scans": 2,
+        "truncated": false,
+        "dense": false,
+        "sweep_limit": false,
+        "exhausted": true,
+        "closed": false,
+        "extract": 2.13017,
+        "plan": 1.56227,
+        "proof": 0
+      }
+    },
+    {
+      "gbd": "07b476c83150d3cb7e08f5d045e255ab",
+      "marker": null,
+      "widths": {
+        "3": 32,
+        "4": 192,
+        "5": 288
+      }
+    },
+    {
+      "gbd": "453e2197c9226f8c99b3a740c7711723",
+      "marker": null,
+      "widths": {
+        "2": 8569380,
+        "36": 144,
+        "96": 384
+      },
+      "support": {
+        "screened": true,
+        "passed": false,
+        "screen": 0.000726412,
+        "sample": 2048,
+        "sample_binary": 1520,
+        "priority": false,
+        "residual": null,
+        "vars": 42048,
+        "clauses": 8569908,
+        "eligible": 0,
+        "binaries": 0,
+        "edges": 0,
+        "active": 0,
+        "groups": 0,
+        "rows": 0,
+        "rounds": 0,
+        "calls": 0,
+        "rounds_changed": 0,
+        "requests": 0,
+        "units": 0,
+        "pairs": 0,
+        "steps": 0,
+        "width": 0,
+        "scans": 0,
+        "truncated": false,
+        "dense": false,
+        "sweep_limit": false,
+        "exhausted": false,
+        "closed": false,
+        "extract": 0,
+        "plan": 0,
+        "proof": 0
+      }
+    },
+    {
+      "gbd": "a0e98fd44b74e6f255ca1e5a20bc01fd",
+      "marker": null,
+      "widths": {
+        "2": 58489776,
+        "180": 360
+      },
+      "support": {
+        "screened": true,
+        "passed": false,
+        "screen": 0.00107035,
+        "sample": 485,
+        "sample_binary": 125,
+        "priority": false,
+        "residual": null,
+        "vars": 32400,
+        "clauses": 58490136,
+        "eligible": 0,
+        "binaries": 0,
+        "edges": 0,
+        "active": 0,
+        "groups": 0,
+        "rows": 0,
+        "rounds": 0,
+        "calls": 0,
+        "rounds_changed": 0,
+        "requests": 0,
+        "units": 0,
+        "pairs": 0,
+        "steps": 0,
+        "width": 0,
+        "scans": 0,
+        "truncated": false,
+        "dense": false,
+        "sweep_limit": false,
+        "exhausted": false,
+        "closed": false,
+        "extract": 0,
+        "plan": 0,
+        "proof": 0
+      }
+    },
+    {
+      "gbd": "2748e075d4b636ef260271a35302049b",
+      "marker": "support-ready",
+      "widths": {
+        "2": 11207232,
+        "144": 96
+      },
+      "support": {
+        "screened": true,
+        "passed": true,
+        "screen": 0.000282501,
+        "sample": 2048,
+        "sample_binary": 1952,
+        "priority": false,
+        "residual": null,
+        "vars": 6912,
+        "clauses": 11207328,
+        "eligible": 96,
+        "binaries": 11207232,
+        "edges": 11207232,
+        "active": 6912,
+        "groups": 2304,
+        "rows": 96,
+        "rounds": 7,
+        "calls": 500001,
+        "rounds_changed": 7,
+        "requests": 0,
+        "units": 0,
+        "pairs": 0,
+        "steps": 0,
+        "width": 0,
+        "scans": 2,
+        "truncated": false,
+        "dense": true,
+        "sweep_limit": true,
+        "exhausted": true,
+        "closed": false,
+        "extract": 0.942361,
+        "plan": 0.444767,
+        "proof": 0
+      }
+    },
+    {
+      "gbd": "7a700945b9efe7d98a64e6d5da3c1aa7",
+      "marker": null,
+      "widths": {
+        "2": 1716,
+        "11": 26
+      }
+    },
+    {
+      "gbd": "0fa8623240b5c14c1308f863a6dc88ab",
+      "marker": null,
+      "widths": {
+        "1": 102,
+        "2": 13912,
+        "3": 12954
+      }
+    },
+    {
+      "gbd": "942f082cc964537c8a03a8a926ea6c4a",
+      "marker": null,
+      "widths": {
+        "2": 15833632,
+        "48": 144,
+        "128": 384
+      },
+      "support": {
+        "screened": true,
+        "passed": false,
+        "screen": 0.00100233,
+        "sample": 2048,
+        "sample_binary": 1520,
+        "priority": false,
+        "residual": null,
+        "vars": 56064,
+        "clauses": 15834160,
+        "eligible": 0,
+        "binaries": 0,
+        "edges": 0,
+        "active": 0,
+        "groups": 0,
+        "rows": 0,
+        "rounds": 0,
+        "calls": 0,
+        "rounds_changed": 0,
+        "requests": 0,
+        "units": 0,
+        "pairs": 0,
+        "steps": 0,
+        "width": 0,
+        "scans": 0,
+        "truncated": false,
+        "dense": false,
+        "sweep_limit": false,
+        "exhausted": false,
+        "closed": false,
+        "extract": 0,
+        "plan": 0,
+        "proof": 0
+      }
+    },
+    {
+      "gbd": "835ac60ca83af6f334b64b61c4ad345b",
+      "marker": null,
+      "widths": {
+        "3": 640
+      }
+    },
+    {
+      "gbd": "36dbc206c7d9773bebb03f752070cee9",
+      "marker": null,
+      "widths": {
+        "2": 8,
+        "3": 216,
+        "4": 1296
+      }
+    },
+    {
+      "gbd": "faea4b579b0010b32f001ac4b5b9415a",
+      "marker": null,
+      "widths": {
+        "2": 900,
+        "4": 12105,
+        "90": 4
+      }
+    },
+    {
+      "gbd": "1156429862d3c03160406d6d1a786f11",
+      "marker": null,
+      "widths": {
+        "2": 6120,
+        "4": 100555,
+        "8": 170,
+        "170": 8
+      }
+    },
+    {
+      "gbd": "519ec7e2da48149991957836b84dda06",
+      "marker": "support-ready",
+      "widths": {
+        "2": 12696164,
+        "36": 36,
+        "48": 96,
+        "96": 96,
+        "128": 256
+      },
+      "support": {
+        "screened": true,
+        "passed": true,
+        "screen": 0.000861782,
+        "sample": 2048,
+        "sample_binary": 1564,
+        "priority": false,
+        "residual": {
+          "unary": {
+            "active": 26584,
+            "classes": 26584,
+            "dense": false,
+            "edges": 2156176,
+            "widths": {
+              "4": 40,
+              "6": 8,
+              "8": 56,
+              "10": 12,
+              "12": 8,
+              "14": 8,
+              "32": 32,
+              "64": 192,
+              "96": 128
+            }
+          },
+          "compacted": null,
+          "probes": 129,
+          "failed": 12,
+          "conditional": 1464,
+          "links": 0,
+          "bits": 0,
+          "tables": 0,
+          "equations": 0,
+          "lifted": 0,
+          "projection": [],
+          "core": 0,
+          "merges": 0
+        },
+        "vars": 47888,
+        "clauses": 12696648,
+        "eligible": 484,
+        "binaries": 12696164,
+        "edges": 12696164,
+        "active": 47888,
+        "groups": 47888,
+        "rows": 484,
+        "rounds": 11,
+        "calls": 0,
+        "rounds_changed": 10,
+        "requests": 0,
+        "units": 0,
+        "pairs": 0,
+        "steps": 0,
+        "width": 0,
+        "scans": 2,
+        "truncated": false,
+        "dense": false,
+        "sweep_limit": false,
+        "exhausted": true,
+        "closed": false,
+        "extract": 1.60066,
+        "plan": 0.579486,
+        "proof": 0
+      }
+    },
+    {
+      "gbd": "bcc62a99a3251d2ffbab83d65f8252a5",
+      "marker": null,
+      "widths": {
+        "2": 8569568,
+        "36": 144,
+        "96": 384
+      },
+      "support": {
+        "screened": true,
+        "passed": false,
+        "screen": 0.000734762,
+        "sample": 2048,
+        "sample_binary": 1520,
+        "priority": false,
+        "residual": null,
+        "vars": 42048,
+        "clauses": 8570096,
+        "eligible": 0,
+        "binaries": 0,
+        "edges": 0,
+        "active": 0,
+        "groups": 0,
+        "rows": 0,
+        "rounds": 0,
+        "calls": 0,
+        "rounds_changed": 0,
+        "requests": 0,
+        "units": 0,
+        "pairs": 0,
+        "steps": 0,
+        "width": 0,
+        "scans": 0,
+        "truncated": false,
+        "dense": false,
+        "sweep_limit": false,
+        "exhausted": false,
+        "closed": false,
+        "extract": 0,
+        "plan": 0,
+        "proof": 0
+      }
+    },
+    {
+      "gbd": "ef673597d33e9c4952ac883ceb96cbab",
+      "marker": null,
+      "widths": {
+        "2": 270136,
+        "8": 1257
+      }
+    },
+    {
+      "gbd": "44b249f51321a2bf38f730534b781bec",
+      "marker": null,
+      "widths": {
+        "2": 61089,
+        "7": 656
+      }
+    }
+  ]
+}

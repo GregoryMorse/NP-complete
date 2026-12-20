@@ -4291,3 +4291,27 @@ Hamiltonian cycle had only timeouts. This is negative evidence on
 these selected inputs for importing the short consequences as input
 clauses. It does not evaluate exact pocket replacement, clause
 learning during search or performance on an unseen panel.
+
+## RR178. Atlas 3.0 held-out comparison and conditional deadlines
+
+The [frozen comparison](benchmarks/atlas33/README.md) ran 486
+scored trials and 54 frontend controls on 54 held-out CNFs.
+Atlas 3.0 and 2.7 solved identical inputs per backend. On the
+32 broad inputs, CaDiCaL, Kissat and AE-Kissat-MAB verified
+9, 10 and 10 solves alone and 11, 12 and 11 respectively with
+either frontend. On 22 targeted inputs the corresponding scores
+were 2, 4 and 2 alone and 9, 10 and 9 with either frontend.
+One extra Kissat result was sensitive to the 60-second cutoff.
+Both releases reproduced the same structural SAT model and nine
+byte-identical LRAT proofs. A separate checker verified all
+153,424 additions across those nine proofs.
+
+The dense support extension produced no frontend answer on 12
+grants across four graph isomorphism inputs. All returned UNKNOWN
+within six seconds and diagnostic replay showed internal search
+exhaustion. The binary window had zero grants. The control with
+both new windows disabled reproduced every structural solve.
+No focused Tseitin input exceeded width five and all five
+relativized pigeonhole inputs exceeded the two-stage width cap.
+This study found no incremental solve gain and leaves the new
+passes untested on several of their intended encodings.

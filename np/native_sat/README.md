@@ -1,5 +1,11 @@
 # Atlas SAT
 
+[Atlas 3.0 held-out results](../benchmarks/atlas33/README.md)
+compare frozen 3.0, 2.7 and three stock engines on 54 inputs.
+The releases tied on solved inputs with each backend. All 12
+dense support extensions ended without a frontend answer.
+The binary extension never fired.
+
 [Matched pocket-clause experiment](../benchmarks/atlas32/README.md)
 tested the three saved prefixes under four seeds at 60 and 300 seconds.
 No treatment added verified solves over its unchanged controls.

@@ -1,0 +1,67 @@
+{
+  "measurements": "c82af29595e792771aac31bf2f10dda5063d9d4bf85021b2fb52a32b48d1f86d",
+  "records": [
+    {
+      "index": 14,
+      "gbd": "e0617083b92213c14131866cfee57dfb",
+      "30": {
+        "status": "UNSAT",
+        "path": "clique-hall",
+        "proof": "1345c8781b04893502e14fff3cd2fd9f9b25d2055e93df3110bae9ef62ff2a0a",
+        "size": 502072,
+        "strict": {
+          "rup": 3270,
+          "rat": 5285,
+          "pure": 3360,
+          "deleted": 0,
+          "retained": 1816
+        }
+      },
+      "27": {
+        "status": "UNSAT",
+        "path": "clique-hall",
+        "proof": "1345c8781b04893502e14fff3cd2fd9f9b25d2055e93df3110bae9ef62ff2a0a",
+        "size": 502072,
+        "duplicate_of": "30"
+      }
+    },
+    {
+      "index": 16,
+      "gbd": "8704094951693f99fd21403a039c8131",
+      "30": {
+        "status": "UNSAT",
+        "path": "hall",
+        "proof": "436f3e91bb57153b9be86a83d62a7719c06c29c93517b8ec83ed019d6b67decf",
+        "size": 1582907,
+        "strict": {
+          "rup": 534,
+          "rat": 26639,
+          "pure": 4955,
+          "deleted": 0,
+          "retained": 793
+        }
+      },
+      "27": {
+        "status": "UNSAT",
+        "path": "hall",
+        "proof": "436f3e91bb57153b9be86a83d62a7719c06c29c93517b8ec83ed019d6b67decf",
+        "size": 1582907,
+        "duplicate_of": "30"
+      }
+    },
+    {
+      "index": 17,
+      "gbd": "73063c6257a4ffc29f5bea7028403a64",
+      "30": {
+        "status": "SAT",
+        "path": "factored",
+        "assignment_le": "41b5d2320308b4f292779869c6161798012542240df8e60824fc110e261f4024aad72484850dc1800868c50100"
+      },
+      "27": {
+        "status": "SAT",
+        "path": "factored",
+        "assignment_le": "41b5d2320308b4f292779869c6161798012542240df8e60824fc110e261f4024aad72484850dc1800868c50100"
+      }
+    }
+  ]
+}

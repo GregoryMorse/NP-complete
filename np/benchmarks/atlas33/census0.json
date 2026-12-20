@@ -1,0 +1,201 @@
+{
+  "measurements": "c82af29595e792771aac31bf2f10dda5063d9d4bf85021b2fb52a32b48d1f86d",
+  "probe": "bab4536d720abb21ccb750d75e04b161bbf186479d4e9e307fc939b0a6deb609",
+  "records": [
+    {
+      "gbd": "430ba56a847b87445b66b9df28f14d05",
+      "marker": null
+    },
+    {
+      "gbd": "81392be4e5fc7aa2232c1f460321e0c6",
+      "marker": null
+    },
+    {
+      "gbd": "87ec32f70c5e3a279e636f7f62e70a19",
+      "marker": null
+    },
+    {
+      "gbd": "6a3cc897a1b02977a34988536d887280",
+      "marker": null
+    },
+    {
+      "gbd": "ae7e391be73431e5dddf2bbafe95758a",
+      "marker": null
+    },
+    {
+      "gbd": "af0b8f58d67dcf639232ac978defe6e3",
+      "marker": null
+    },
+    {
+      "gbd": "3859d592ef722f4f6e6a204a8f7fb30e",
+      "marker": null
+    },
+    {
+      "gbd": "24b93d0bf941e4b050c9109e4cb7faf4",
+      "marker": null
+    },
+    {
+      "gbd": "3ff114cc7bee4f39fa56a0325e605c2d",
+      "marker": null
+    },
+    {
+      "gbd": "4dfe7816c2c198f8fd0b328d1e9672c9",
+      "marker": "support-ready",
+      "widths": {
+        "2": 6477856,
+        "12": 12,
+        "32": 32,
+        "36": 108,
+        "96": 288
+      },
+      "support": {
+        "screened": true,
+        "passed": true,
+        "screen": 0.000454757,
+        "sample": 2048,
+        "sample_binary": 1608,
+        "priority": false,
+        "residual": {
+          "unary": {
+            "active": 16960,
+            "classes": 16960,
+            "dense": false,
+            "edges": 813696,
+            "widths": {
+              "2": 16,
+              "4": 72,
+              "8": 32,
+              "32": 128,
+              "64": 192
+            }
+          },
+          "compacted": null,
+          "probes": 129,
+          "failed": 0,
+          "conditional": 0,
+          "links": 0,
+          "bits": 0,
+          "tables": 0,
+          "equations": 0,
+          "lifted": 0,
+          "projection": [],
+          "core": 0,
+          "merges": 0
+        },
+        "vars": 32704,
+        "clauses": 6478296,
+        "eligible": 440,
+        "binaries": 6477856,
+        "edges": 6477856,
+        "active": 32704,
+        "groups": 32704,
+        "rows": 440,
+        "rounds": 11,
+        "calls": 0,
+        "rounds_changed": 10,
+        "requests": 0,
+        "units": 0,
+        "pairs": 0,
+        "steps": 0,
+        "width": 0,
+        "scans": 2,
+        "truncated": false,
+        "dense": false,
+        "sweep_limit": false,
+        "exhausted": true,
+        "closed": false,
+        "extract": 0.627309,
+        "plan": 0.197446,
+        "proof": 0
+      }
+    },
+    {
+      "gbd": "7acf6cf25ddaf2ab98106e0bb3b9ddb1",
+      "marker": null
+    },
+    {
+      "gbd": "78a0e76b68b536e2ea7d801fc6061cd2",
+      "marker": null
+    },
+    {
+      "gbd": "b172b4c218f1e44e205575d2b51e82c4",
+      "marker": null
+    },
+    {
+      "gbd": "048142b6048cb6c10415e08f68a2c3a3",
+      "marker": null
+    },
+    {
+      "gbd": "e0617083b92213c14131866cfee57dfb",
+      "marker": null
+    },
+    {
+      "gbd": "89b778a6b654bd3107b4fc10b3a0fdee",
+      "marker": null
+    },
+    {
+      "gbd": "8704094951693f99fd21403a039c8131",
+      "marker": null
+    },
+    {
+      "gbd": "73063c6257a4ffc29f5bea7028403a64",
+      "marker": null
+    },
+    {
+      "gbd": "29be431e9dee1550957c8483be4532e4",
+      "marker": null
+    },
+    {
+      "gbd": "d7627176604d5b86f34d2f5d14d8ee99",
+      "marker": null
+    },
+    {
+      "gbd": "8bf857909f1117a9e29a4788bf77d485",
+      "marker": null
+    },
+    {
+      "gbd": "918ca8da0cbca88dcd34b0a6dec2b770",
+      "marker": null
+    },
+    {
+      "gbd": "e8a188835a2623fb53f68b374a18edf0",
+      "marker": null
+    },
+    {
+      "gbd": "8d31ec9edeac705ffd1b23f0cc4f3256",
+      "marker": null
+    },
+    {
+      "gbd": "bf31eea5a8b87410f1fb83064e2cb82e",
+      "marker": null
+    },
+    {
+      "gbd": "e481a97a93fd6b4303f39024d19c2867",
+      "marker": null
+    },
+    {
+      "gbd": "39fba35826ce8c87cd8e8de1969b2dd2",
+      "marker": null
+    },
+    {
+      "gbd": "a3eaa99154b0f1668f8593264e6e304d",
+      "marker": null
+    },
+    {
+      "gbd": "51d9e3f41c95dfe6e1b73a525b8784be",
+      "marker": null
+    },
+    {
+      "gbd": "195852083a05edee1902233698eec14a",
+      "marker": null
+    },
+    {
+      "gbd": "aaa3654cc92d80da84ecf5d18040c634",
+      "marker": null
+    },
+    {
+      "gbd": "88a3bb7820b1ca7f189765bb1208f34a",
+      "marker": null
+    }
+  ]
+}

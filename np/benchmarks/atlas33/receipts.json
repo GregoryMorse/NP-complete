@@ -1,0 +1,12 @@
+{
+  "freeze.json": "9dfdc1ca594a168df77a1ef4bf250a778dbf33d6ee11fa84be8edc218ee7e4ba",
+  "inputs0.json": "52399d66b3d8fe48a32457836d7454c4bdb6b49504ef1c10134664abb0cfeddd",
+  "inputs1.json": "5fdd1d0c418ccd0c0d476a89e909c2b6dc32a811366f09df17e14ff0585bb07b",
+  "measurements0.json": "c82af29595e792771aac31bf2f10dda5063d9d4bf85021b2fb52a32b48d1f86d",
+  "measurements1.json": "1e21f8a727ba2b8785c99f5cc91894e46626d8627f558cfa017ae9b3c0fef04b",
+  "replay0.json": "ae380bd4902619d9289bbea7a30ddac642f92d1026c358a7a8510b297cbd78aa",
+  "replay1.json": "412b8a7315bc29aba4968cb97be0fee74d0c91d67e82b90d9df305272d033f93",
+  "cutoff.json": "e81c0c3dfc7314c82c079369156c8d30c6009f15c5025e02212bbc66263463fd",
+  "census0.json": "ec919ad96b96fd8a2399633cf7d2b88da066e30b8dec3dd14880cb2faf4c77be",
+  "census1.json": "864a3b6462dcd8c2497ae762aa3d21a9a109dad93624e0c1c8c2f795e610c170"
+}
