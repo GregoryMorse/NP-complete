@@ -1,5 +1,8 @@
 # Atlas 2.6 | Two new SAT models on retired benchmarks
 
+**Follow-up.** [Atlas 2.7](../atlas28/README.md) subsequently closed
+the 33-step case with LRAT. The measurements below describe 2.6.
+
 The 2.5 panel's five improvements over 2.0 with CaDiCaL were all UNSAT.
 This follow-up recovers complete models on two of its SAT misses.
 It also identifies a 35-move lower bound on a 33-step problem.
@@ -210,6 +213,6 @@ python3 -B -m np.native_sat.build --frontend-only
 python3 -B -m np.benchmarks.atlas27.measure > measured.json
 g++ -O3 -std=c++17 np/benchmarks/atlas27/domains.cpp -o domains
 python3 -B -m np.benchmarks.atlas27.local_search > measured-search.json
-g++ -O2 -std=c++17 np/benchmarks/atlas27/wires.cpp -o wires
+g++ -O2 -std=c++17 np/benchmarks/atlas27/wires.cpp np/native_sat/dense_hall.cpp -o wires
 ./wires cases/3dbec93f.cnf
 ```

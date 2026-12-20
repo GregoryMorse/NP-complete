@@ -61,7 +61,7 @@ struct Formula {
 };
 
 struct Stats {
-    int patterns = 0, distinct = 0, transport_bound = 0;
+    int patterns = 0, distinct = 0, transport_bound = 0, payments = 0;
     int separators = 0, horizon = 0, wires = 0, forward_states = 0, backward_states = 0, reset_tries = 0;
     int windows = 0, anchors = 0, divisor = 0;
     int modulus = 0, twins = 0, bounds = 0;

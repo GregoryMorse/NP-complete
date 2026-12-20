@@ -4134,3 +4134,32 @@ a candidate SAT heuristic from one development case, with no claim of
 optimality or priority for the word. [The same study](benchmarks/atlas27/README.md)
 records five unsolved verification controls and ten unsuccessful local
 search trials on two complete exact-one covers.
+
+## RR172. Compiling additive transport costs into a Hall refutation
+
+The [2.7 compiler](native_sat/transport_proof.hpp) selects n+1 payment
+ranks from the RR170 lower bound for a horizon of n steps. At each layer,
+a local RUP derivation relates the active control and token position to
+a minimum number of charges already incurred. Each goal alternative
+forces the required thresholds. Their first attainments form distinct
+demands on the n time slots, discharged by RR145.
+
+On [retired ceed053b](benchmarks/atlas28/README.md) the proposed lower
+bound is 35. Proving 34 charges sufficient to contradict 33 steps uses
+468,483 prefix additions and 129,569 Hall additions. All three default
+controller runs gave the same 598,052-addition LRAT proof. Median solve
+and check times were 0.580 and 1.031 seconds. Strict independent replay
+also verified the complete trace. Both checkers rejected an invalid
+final hint. [Lean](formal/NPFormal/TransportHall.lean) connects the
+per-token invariant and rank events to the Hall rectangle under explicit
+premises. The LRAT conclusion covers this CNF. The exact distance
+of longer-horizon variants remains open here. The candidate contribution is compiling
+the recovered charges into a single Hall certificate. Historical
+priority and held-out transfer remain untested.
+
+The [paired circuit study](benchmarks/atlas28/verification.json)
+separately verified 273,388 AND and 704 mux substitutions on linked-list
+safety. Import RSS fell by 18.1% versus raw, but the projected case
+still exceeded 4 GB in CaDiCaL. The hardware case gained only 18 wire
+identities and timed out. These offline checks certify the substitution
+and clause projection. Neither earned a new solve.

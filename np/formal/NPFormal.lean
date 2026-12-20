@@ -184,6 +184,7 @@ import NPFormal.ComponentHall
 import NPFormal.MatchingDiscovery
 import NPFormal.PlanningProjection
 import NPFormal.TransportCost
+import NPFormal.TransportHall
 import NPFormal.PlanningSeparator
 import NPFormal.TransitionSearch
 import NPFormal.OrderedPacking

@@ -1,6 +1,6 @@
 // Bounded transition systems. Return only complete models or proved conflicts.
 #include "stream.hpp"
-#include "transport_cost.hpp"
+#include "transport_proof.hpp"
 #include <array>
 #include <map>
 #include <memory>
@@ -499,8 +499,9 @@ struct Planner {
     }
 
     // Long stationary chains can admit a cheaper projected search than
-    // building both balls. A projected miss never proves a contradiction.
-    bool stationary(const State &start,const State &goal,Row q,Model &answer,Stats &st) const {
+    // building both balls. Only a separate checked proof can close a miss.
+    bool stationary(const State &start,const State &goal,Row q,Model &answer,Stats &st,
+                    int target,FILE *proof,bool lrat) {
         int width=int(wires[0].size());
         transport::Actions actions;
         for (int t=0;t<int(order.size());++t) {
@@ -548,6 +549,46 @@ struct Planner {
         st.transport_bound=search.lower;
         bool found=search.walk(0,search.initial,-1,int(order.size()),word);
         st.nodes=search.work;
+        if (!found && search.lower>int(order.size()) && target) {
+            // Check every alternative of the goal clause. All premises and
+            // all payments must replay before committing any proof output.
+            for (size_t id=0;id<p.rows.size();++id) {
+                const auto &c=p.rows[id];
+                if (c.size()<2 || c.size()>65 || *std::min_element(c.begin(),c.end())<1 ||
+                    std::find(c.begin(),c.end(),target)==c.end()) continue;
+                try {
+                    std::vector<std::pair<int,int>> goals;
+                    for (int g:c) {
+                        auto live=closure({g});
+                        State state{};
+                        int layer=-1;
+                        for (int i=0;i<int(wires.size());++i) if (pins(live,wires[i],state)) {
+                            if (layer>=0 || state!=goal) return false;
+                            layer=i;
+                        }
+                        if (layer<0) return false;
+                        goals.emplace_back(g,layer);
+                    }
+                    transport::Certificate cert(p,search,wires);
+                    cert.initialize();
+                    for (int i:order) {
+                        const auto &f=frames[i];
+                        Row select,guard;
+                        for (int a=0;a<4;++a) {
+                            select.push_back(f.moves[a].select);
+                            guard.push_back(f.moves[a].requires_true[0]);
+                        }
+                        cert.frame(int(cert.steps.size()),select,f.controls.first,f.controls.second,guard);
+                    }
+                    cert.finish(int(id)+1,goals,proof,lrat,st);
+                    st.horizon=int(order.size());
+                    st.wires=width;
+                    return true;
+                } catch (const transport::Invalid &) {
+                    return false;
+                }
+            }
+        }
         if (!found) return false;
         for (size_t t=0;t<word.size();++t)
             q.push_back(frames[order[t]].moves[word[t]].select);
@@ -605,14 +646,14 @@ struct Planner {
         }
         // Beyond the two radius-14 balls, try additive distances before
         // streaming a middle bridge. Keep the original fallback up to 32.
+        std::fputs("c transport-ready\n",stdout);
+        std::fflush(stdout);
         if (longest>28) {
             Row seed=units;
             if (target) seed.push_back(target);
-            if (stationary(start,goal,std::move(seed),answer,st)) return true;
+            if (stationary(start,goal,std::move(seed),answer,st,target,proof,lrat)) return true;
             if (longest>32) return false;
         }
-        std::fputs("c transport-ready\n",stdout);
-        std::fflush(stdout);
         // A fully pinned internal state separates two independent word
         // searches. Partial pins filter both forward and reverse images.
         Row q=units;
@@ -749,6 +790,6 @@ int planning_scan(const Formula &p,Model &m,Stats &st,FILE *proof,bool lrat) {
     if (pairs+ternary==p.rows.size()) return reset_word(p,m,st)?10:0;
     if (!units || ternary<16) return 0;
     if (!Planner(p).search(m,st,proof,lrat)) return 0;
-    return st.separators?20:10;
+    return (st.separators || st.payments)?20:10;
 }
 } // namespace atlas

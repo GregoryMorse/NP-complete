@@ -1,13 +1,20 @@
 # Atlas SAT
 
+[Atlas 2.7](../benchmarks/atlas28/README.md) compiles additive
+transport bounds into checked Hall refutations. On the retired
+33-step puzzle, the frontend proved UNSAT in 0.580 s with 1.031 s
+LRAT replay. Use `--no-planning` to disable the planning family.
+The separate wire-equivalence study reduced import memory on a
+linked-list check but gained no solves. It remains offline.
+
 [Atlas 2.6](../benchmarks/atlas27/README.md) adds two bounded SAT
 searches. Guarded permutations can use additive token distances before
 the planning meet search. Binary-heavy formulas can use optional window
 placements before the ordered packing scan. Both paths validate complete
 models against the original CNF. Disable the respective families with
 `--no-planning` and `--no-packing`. The two new SAT models come from
-retired inputs. The separate 35-step lower bound for a 33-step instance
-has no LRAT certificate yet, so the frontend returns UNKNOWN there.
+retired inputs. Version 2.6 returned UNKNOWN on the 33-step instance
+whose lower bound became the basis for the 2.7 proof.
 
 [Atlas 2.5 held-out comparison](../benchmarks/atlas26/README.md)
 covers 32 new instances, three matched backends and 288 trials.

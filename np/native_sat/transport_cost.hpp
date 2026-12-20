@@ -31,7 +31,8 @@ struct Search {
     const Actions &moves;
     int n=0,goal=-1,limit=500000;
     Row inverse=Row(4,-1), lane, initial;
-    Rows pos, step, cost;
+    Rows pos, step, cost, images;
+    Row guards,states,pay,labels;
     int lower=0,work=0;
     explicit Search(const Actions &a):moves(a),pos(4) {}
 
@@ -57,7 +58,7 @@ struct Search {
             if (inverse[a]<0 || inverse[a]==a) return false;
         }
         for (int i=0;i<4;++i) if (inverse[inverse[i]]!=i) return false;
-        Row control(w),index(w,-1),guards;
+        Row control(w),index(w,-1);
         for (auto &a:moves) control[orbit.find(std::abs(a.guard)-1)]=1;
         std::map<int,Row> blocks;
         for (int x=0;x<w;++x) {
@@ -97,11 +98,13 @@ struct Search {
                 if (valid && int(queue.size())==n) { matched=true; break; }
             }
             if (!matched) return false;
+            images.push_back(image);
             for (int i=0;i<n;++i) {
                 from[i]=2*from[i]+start[image[i]];
                 to[i]=2*to[i]+end[image[i]];
             }
         }
+        labels=to;
         initial.assign(n,-1);
         for (int i=0;i<n;++i) {
             int j=int(std::find(to.begin(),to.end(),from[i])-to.begin());
@@ -115,7 +118,7 @@ struct Search {
             src|=start[x]<<index[x];
             dst|=end[x]<<index[x];
         }
-        Row states{src};
+        states={src};
         for (size_t c=0;c<states.size();++c) {
             if (states.size()>64) return false;
             int bits=states[c];
@@ -141,7 +144,7 @@ struct Search {
         Row active;
         for (int a=0;a<4;++a) if (a<inverse[a]) active.push_back(a);
         for (int x=0;x<n;++x) for (int y=0;y<n;++y) {
-            Row pay(4);
+            pay.resize(4);
             pay[active[0]]=x;
             pay[active[1]]=y;
             for (int a:active) pay[inverse[a]]=pos[a][pay[a]];
