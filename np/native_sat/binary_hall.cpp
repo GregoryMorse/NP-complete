@@ -321,10 +321,84 @@ bool recognize(const Formula &p,const std::vector<Edge> &edges,int b,bool diff,
     Decoder d(p,b,diff);
     return d.partition(edges) && d.domains() && d.align() && d.prove(proof,lrat,st);
 }
+
+// Large direct encodings need only a small complete conflict subgraph.
+// Incidence classes and edge counts merely propose a candidate. The same
+// decoder as for a complete rectangle validates every actual exclusion.
+bool sparse_direct(const Formula &p,int b,Stats &st,FILE *proof,bool lrat) {
+    if (b<2 || b>6 || p.vars>20000 || p.rows.size()>450000) return false;
+    const int k=1<<b;
+    if (p.rows.size()%k || p.rows.size()<size_t(k*k*(k+1)/2)) return false;
+    Rows occ(p.vars+1);
+    for (int i=0;i<int(p.rows.size());++i)
+        for (int x:p.rows[i]) occ[std::abs(x)].push_back(i);
+    std::map<Row,Row> blocks;
+    for (int x=1;x<=p.vars;++x) if (int(occ[x].size())>=k*k)
+        blocks[std::move(occ[x])].push_back(x);
+    Row label(p.vars+1,-1);
+    int n=0;
+    for (const auto &block:blocks) if (int(block.second.size())==b) {
+        for (int x:block.second) label[x]=n;
+        ++n;
+    }
+    if (n<=k || n>4096) return false;
+    std::map<Pair,Row> candidates;
+    for (int i=0;i<int(p.rows.size());++i) {
+        int u=-1,v=-1;
+        bool ok=true;
+        for (int x:p.rows[i]) {
+            int t=label[std::abs(x)];
+            if (t<0) { ok=false; break; }
+            if (u<0) u=t;
+            else if (t!=u) {
+                if (v>=0 && t!=v) { ok=false; break; }
+                v=t;
+            }
+        }
+        if (ok && v>=0) candidates[std::minmax(u,v)].push_back(i);
+    }
+    Rows adj(n);
+    std::vector<std::vector<bool>> edge(n,std::vector<bool>(n));
+    for (const auto &[pair,ids]:candidates) if (int(ids.size())==k) {
+        auto [a,c]=pair;
+        adj[a].push_back(c);
+        adj[c].push_back(a);
+        edge[a][c]=edge[c][a]=true;
+    }
+    int fuel=12000000, attempts=0;
+    for (int root=0;root<n;++root) {
+        Row rem=adj[root], clique{root};
+        while (int(clique.size())<=k && rem.size()+clique.size()>size_t(k)) {
+            if ((fuel-=int(rem.size()*rem.size()))<0) return false;
+            int best=-1, degree=-1;
+            for (int x:rem) {
+                int score=0;
+                for (int y:rem) score+=edge[x][y];
+                if (score>degree) { degree=score; best=x; }
+            }
+            clique.push_back(best);
+            rem.erase(std::remove_if(rem.begin(),rem.end(),
+                      [&](int x){return !edge[best][x];}),rem.end());
+        }
+        if (int(clique.size())<=k) continue;
+        if (++attempts>8) return false;
+        std::vector<Edge> core;
+        for (int u:clique) for (int v:clique) if (u<v)
+            for (int i:candidates.at({u,v})) {
+                Row bits=p.rows[i];
+                for (int &x:bits) x=std::abs(x);
+                std::sort(bits.begin(),bits.end());
+                if (std::adjacent_find(bits.begin(),bits.end())!=bits.end()) return false;
+                core.push_back({i+1,std::move(bits),{}});
+            }
+        if (recognize(p,core,b,false,st,proof,lrat)) return true;
+    }
+    return false;
+}
 } // namespace
 
 bool binary_hall(const Formula &p,Stats &st,FILE *proof,bool lrat) {
-    if (p.vars<2 || p.vars>50000 || p.rows.size()<3 || p.rows.size()>250000) return false;
+    if (p.vars<2 || p.vars>50000 || p.rows.size()<3 || p.rows.size()>450000) return false;
     std::array<int,2*max_bits+1> count{};
     int width=0;
     for (const auto &c:p.rows) {
@@ -334,6 +408,9 @@ bool binary_hall(const Formula &p,Stats &st,FILE *proof,bool lrat) {
         ++count[w];
     }
     int b=width/2;
+    if (width%2==0 && count[width]==int(p.rows.size()) && p.vars>(1<<std::min(6,b))*b &&
+        sparse_direct(p,b,st,proof,lrat)) return true;
+    if (p.rows.size()>250000) return false;
     if (width%2==0 && p.vars<=128*b && count[width]>0) {
         bool direct=true;
         for (int w=b+1;w<width;++w) if (count[w]) direct=false;

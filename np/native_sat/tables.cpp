@@ -20,19 +20,24 @@ Blocks::Blocks(int n, const Index &index) : which(n+1,-1) {
 }
 
 namespace {
-Index collect(const Formula &p) {
+Index collect(const Formula &p, Index &large) {
     // Use fixed-size keys while grouping. Incomplete tables are harmless.
-    using Key = std::array<int,6>;
+    using Key = std::array<int,8>;
     std::map<Key,int> ids;
-    Index index;
+    Index small;
     for (int i=0; i<int(p.rows.size()); ++i) {
         const Row &c = p.rows[i];
-        if (c.empty() || c.size()>6) continue;
+        if (c.empty() || c.size()>8) continue;
+        // The model and ordering passes use 64-bit masks. Only the direct
+        // parity compiler consumes the larger tables, via their premise IDs.
+        bool wide = c.size()>6;
+        Index &index = wide ? large : small;
         Key vars{};
         for (size_t j=0; j<c.size(); ++j) vars[j] = std::abs(c[j]);
         std::sort(vars.begin(),vars.end());
         auto first = vars.end()-c.size();
         if (std::adjacent_find(first,vars.end())!=vars.end()) continue;
+        if (wide && large.size()>=8192 && !ids.count(vars)) continue;
         auto [it, fresh] = ids.emplace(vars,int(index.size()));
         if (fresh) {
             if (index.size()>=75000) return {};
@@ -42,17 +47,17 @@ Index collect(const Formula &p) {
         int m=0;
         for (int x : c) if (x<0) m |= 1 << (std::find(first,vars.end(),-x)-first);
         t.ids[m] = i+1;
-        t.bad |= uint64_t(1)<<m;
+        if (!wide) t.bad |= uint64_t(1)<<m;
     }
-    return index;
+    return small;
 }
 
-bool direct(const Formula &p, const Index &index, Stats &st, FILE *proof,
+bool direct(const Formula &p, const Index &small, const Index &large, Stats &st, FILE *proof,
             bool lrat, const BeginProof &begin) {
     std::vector<ParityTable> eq;
-    for (const Table &t : index) {
+    for (const Index *part : {&small,&large}) for (const Table &t : *part) {
         int n = int(t.ids.size());
-        if (__builtin_popcountll(t.bad)<n/2) continue;
+        if (n<=64 && __builtin_popcountll(t.bad)<n/2) continue;
         for (int rhs : {0,1}) {
             Row ids(n);
             int found=0;
@@ -175,11 +180,12 @@ int table_scan(const Formula &p, const Options &opt, Model &m, Stats &st,
                FILE *proof, const BeginProof &begin) {
     if (p.vars>50000 || p.rows.size()>600000 ||
         std::none_of(p.rows.begin(),p.rows.end(),[](const Row &c){
-            return c.size()>=4 && c.size()<=6;
+            return c.size()>=4 && c.size()<=8;
         })) return 0;
-    auto index = tables::collect(p);
+    tables::Index large;
+    auto index = tables::collect(p,large);
+    if (opt.graph && tables::direct(p,index,large,st,proof,opt.lrat,begin)) return 20;
     if (index.empty()) return 0;
-    if (opt.graph && tables::direct(p,index,st,proof,opt.lrat,begin)) return 20;
     tables::Blocks b(p.vars,index);
     st.blocks = int(b.vars.size());
     if (opt.affine && tables::model(p,index,b,m,st)) {

@@ -65,7 +65,8 @@ struct Stats {
     int separators = 0, horizon = 0, wires = 0, forward_states = 0, backward_states = 0, reset_tries = 0;
     int windows = 0, anchors = 0, divisor = 0;
     int modulus = 0, twins = 0, bounds = 0;
-    int clique = 0, capacity = 0, lifted = 0;
+    int induced = 0, cells = 0;
+    int activated = 0, clique = 0, capacity = 0, lifted = 0;
     int layers = 0, mixed = 0, nodes = 0;
     int field = 0, partial = 0, or_pairs = 0, or_steps = 0;
     int parity = 0, inputs = 0, forms = 0, hypotheses = 0, completions = 0;
@@ -117,6 +118,8 @@ bool modular_cover(const Formula &,Stats &,FILE *,bool,
                    const Row *active=nullptr,const BeginProof &begin={});
 bool threshold_cover(const Formula &,Stats &,FILE *,bool);
 bool clique_hall(const Formula &,Stats &,FILE *,bool,const BeginProof &begin={});
+int width_solve(const Formula &,int,const char *,Model &,Stats &,FILE *,bool);
+bool activation_hall(const Formula &,Stats &,FILE *,bool);
 bool binary_hall(const Formula &,Stats &,FILE *,bool);
 bool discover_matching(const Formula &,Stats &,FILE *,bool);
 int packing_scan(const Formula &, Model &, Stats &, FILE *, bool);

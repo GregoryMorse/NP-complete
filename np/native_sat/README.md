@@ -1,5 +1,12 @@
 # Atlas SAT
 
+[Atlas 3.0 experiments](../benchmarks/atlas30/README.md) add opt-in
+`--width=W` bucket elimination, a planar separator planner and an
+uncapped [Python reference](bucket.py). The frontend also solves four
+retired 2.7 cases with independently checked structural proofs under
+an eight-second budget. The report separates these experiments from
+held-out results and gives the limits and reproduction commands.
+
 [Held-out 2.7 evaluation](../benchmarks/atlas29/README.md) covers
 357 trials. With CaDiCaL, 2.7 tied 2.5 on the broad sample (7/32)
 and rose from 5/15 to 10/15 on puzzles and packing. All six scored

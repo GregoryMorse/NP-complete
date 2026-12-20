@@ -4,6 +4,7 @@
 #include "domains.hpp"
 #include "stream.hpp"
 #include <numeric>
+#include <map>
 
 namespace atlas {
 namespace {
@@ -229,5 +230,142 @@ bool clique_hall(const Formula &p,Stats &st,FILE *proof,bool lrat,const BeginPro
         }
     }
     return false;
+}
+
+// A square assignment activates every one of its columns. If each
+// activated column itself needs one of k-1 mutually exclusive choices,
+// compose k guarded Hall certificates and a final unguarded one.
+namespace {
+struct Activation {
+    const Formula &p;
+    Rows incident;
+    std::map<std::pair<int,int>,int> binary;
+    Rows first,second,bridge;
+    Row demands,guard,guarded;
+    Rows exclusions,other;
+    int k=0;
+
+    static int idx(int x) { return 2*std::abs(x)+(x<0); }
+    int lookup(int x,int y) const {
+        auto it=binary.find(std::minmax(x,y));
+        return it==binary.end()?0:it->second;
+    }
+    explicit Activation(const Formula &p):p(p),incident(2*p.vars+2) {}
+
+    bool recover() {
+        for (int id=1; id<=int(p.rows.size()); ++id) {
+            const auto &c=p.rows[id-1];
+            if (c.size()==2) {
+                binary[std::minmax(c[0],c[1])]=id;
+                for (int j:{0,1}) incident[idx(c[j])].push_back(c[1-j]);
+            } else if (c.size()>4) {
+                if (!k) k=int(c.size());
+                if (k>24 || int(c.size())!=k) return false;
+            }
+        }
+        if (!k || binary.size()<size_t(k*k*(k+1)/2)) return false;
+        Row occupied(p.vars+1);
+        for (int id=1;id<=int(p.rows.size());++id) {
+            const auto &c=p.rows[id-1];
+            if (int(c.size())!=k) continue;
+            Row marked,free;
+            for (int x:c) {
+                if (occupied[std::abs(x)]++) return false;
+                (incident[idx(-x)].empty()?free:marked).push_back(x);
+            }
+            if (int(marked.size())==k) demands.push_back(id);
+            else if (marked.size()==1) {
+                guard.push_back(-marked[0]);
+                guarded.push_back(id);
+                second.push_back(std::move(free));
+            } else return false;
+        }
+        if (int(demands.size())!=k || int(guard.size())!=k) return false;
+        exclusions.resize(k);
+        for (int id:demands) {
+            Row row,links;
+            for (int g:guard) {
+                auto &c=p.rows[id-1];
+                auto it=std::find_if(c.begin(),c.end(),[&](int x){return lookup(-x,g);});
+                if (it==c.end() || std::find(row.begin(),row.end(),*it)!=row.end()) return false;
+                row.push_back(*it);
+                links.push_back(lookup(-*it,g));
+            }
+            for (int j=0;j<k;++j) for (auto &old:first) {
+                int e=lookup(-row[j],-old[j]);
+                if (!e) return false;
+                exclusions[j].push_back(e);
+            }
+            first.push_back(std::move(row));
+            bridge.push_back(std::move(links));
+        }
+        // Match the second-stage slots to row zero. Check all earlier
+        // rows too. Each accepted mutex must cite the exact four literals.
+        std::map<Row,int> quads;
+        for (int id=1;id<=int(p.rows.size());++id) if (p.rows[id-1].size()==4) {
+            Row key=p.rows[id-1];
+            std::sort(key.begin(),key.end());
+            quads.emplace(key,id);
+        }
+        other.resize(k-1);
+        for (int i=1;i<k;++i) {
+            Row aligned;
+            for (int h=0;h<k-1;++h) {
+                for (int x:second[i]) {
+                    Row key{-guard[0],-guard[i],-second[0][h],-x};
+                    std::sort(key.begin(),key.end());
+                    if (quads.count(key)) { aligned.push_back(x); break; }
+                }
+                if (int(aligned.size())!=h+1 ||
+                    std::count(aligned.begin(),aligned.end(),aligned.back())!=1) return false;
+                for (int j=0;j<i;++j) {
+                    Row key{-guard[j],-guard[i],-second[j][h],-aligned.back()};
+                    std::sort(key.begin(),key.end());
+                    auto it=quads.find(key);
+                    if (it==quads.end()) return false;
+                    other[h].push_back(it->second);
+                }
+            }
+            second[i]=std::move(aligned);
+        }
+        return true;
+    }
+
+    void prove(Emit &t) {
+        Row unit,alo;
+        for (int g=0;g<k;++g) {
+            Rows cells=first, mutex=exclusions;
+            mutex.erase(mutex.begin()+g);
+            Row ids;
+            for (int i=0;i<k;++i) {
+                cells[i].erase(cells[i].begin()+g);
+                Row c=cells[i];
+                c.push_back(guard[g]);
+                ids.push_back(t.add(c,{bridge[i][g],demands[i]}));
+            }
+            unit.push_back(certify(t,cells,ids,mutex,-guard[g]));
+            alo.push_back(t.add(second[g],{unit[g],guarded[g]}));
+        }
+        for (int h=0;h<k-1;++h) for (int i=1;i<k;++i) for (int j=0;j<i;++j) {
+            auto &id=other[h][i*(i-1)/2+j];
+            id=t.add({-second[i][h],-second[j][h]},{unit[i],unit[j],id});
+        }
+        certify(t,second,alo,other);
+    }
+};
+} // namespace
+
+bool activation_hall(const Formula &p, Stats &st, FILE *proof, bool lrat) {
+    if (p.vars>10000 || p.rows.size()>32000 || p.rows.size()<100) return false;
+    int quads=0;
+    for (const auto &c:p.rows) quads+=c.size()==4;
+    if (quads<40) return false;
+    Activation a(p);
+    if (!a.recover()) return false;
+    Emit t{proof,lrat,int(p.rows.size()),p.vars,{}};
+    a.prove(t);
+    st.hall=st.activated=a.k;
+    st.proof_steps=t.id-int(p.rows.size());
+    return true;
 }
 } // namespace atlas

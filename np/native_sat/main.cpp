@@ -29,11 +29,12 @@ int solve(int argc, char **argv) {
 #else
     bool front = false;
 #endif
-    const char *file = nullptr, *path = nullptr;
+    const char *file = nullptr, *path = nullptr, *order = nullptr;
+    int width = -1;
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
         if (arg == "--help") {
-            std::cout << "atlas-sat [--frontend] [--resume-only] [--checkpoint] [--no-tables] [--no-discovery] [--no-planning] [--no-packing] [--plain] [--no-affine] [--no-hall] [--guide] [--no-graph] [--phase] [--lrat] "
+            std::cout << "atlas-sat [--frontend] [--width=0..20 [--order=FILE]] [--resume-only] [--checkpoint] [--no-tables] [--no-discovery] [--no-planning] [--no-packing] [--plain] [--no-affine] [--no-hall] [--guide] [--no-graph] [--phase] [--lrat] "
                          "[--stream] [--no-support] [--after=N] [--match-phase] [--parity-core] [--seed=N] INPUT.cnf|- [NEW-PROOF.drat]\n";
             return 0;
         } else if (arg == "--version") {
@@ -43,6 +44,12 @@ int solve(int argc, char **argv) {
             std::cout << "Atlas SAT 0.5 / " << CaDiCaL::Solver::signature() << '\n';
 #endif
             return 0;
+        } else if (arg.rfind("--width=",0)==0) {
+            width=integer(arg.substr(8));
+            if (width<0 || width>20) throw std::invalid_argument("width must be 0..20");
+            front=true;
+        } else if (arg.rfind("--order=",0)==0) {
+            order=argv[i]+8;
         } else if (arg == "--plain") opt.affine = opt.guide = opt.hall = opt.graph = false;
         else if (arg == "--frontend") front = true;
         else if (arg == "--resume-only") opt.resume_only = true;
@@ -74,6 +81,7 @@ int solve(int argc, char **argv) {
         else if (!path) path = argv[i];
         else throw std::invalid_argument("too many files");
     }
+    if (order && width<0) throw std::invalid_argument("--order requires --width");
     if (!file) throw std::invalid_argument("input required, see --help");
     if (opt.after > 0 && opt.guide) throw std::invalid_argument("live guide needs eager observation");
     if (opt.match_phase && (opt.guide || opt.after == 0))
@@ -91,10 +99,17 @@ int solve(int argc, char **argv) {
     if (path && !proof) throw std::runtime_error("proof file must be new and writable");
     Stats s;
     Model m;
-    bool support = !opt.resume_only && support_refutation(file,input.vars,input.clauses,proof.get(),opt,s);
+    bool support = width<0 && !opt.resume_only && support_refutation(file,input.vars,input.clauses,proof.get(),opt,s);
     int status = 20;
     if (!support) {
-        if (front) status = frontend(input,opt,m,s,proof.get());
+        if (width>=0) {
+            status=0;
+            if (!input.large && input.vars<=50000 && input.clauses<=200000) {
+                Arena arena;
+                arena.read(input);
+                status=width_solve(arena.unpack(input.vars),width,order,m,s,proof.get(),opt.lrat);
+            }
+        } else if (front) status = frontend(input,opt,m,s,proof.get());
 #ifndef ATLAS_FRONT_ONLY
         else status = search(input,opt,m,s,proof.get(),path);
 #endif
@@ -107,12 +122,12 @@ int solve(int argc, char **argv) {
     if (status == 10 && !input.accepts(m)) throw std::logic_error("model failed original formula");
     const auto checked = Clock::now();
     auto micros = [](auto dt) { return std::chrono::duration_cast<std::chrono::microseconds>(dt).count(); };
-    std::cout << "c path " << (support ? "support" : s.empty ? "empty" :
+    std::cout << "c path " << (width>=0 ? (status?"elimination":"width-limit") : support ? "support" : s.empty ? "empty" :
               s.distinct ? "window-model" : s.patterns ? "packing" : s.payments ? "transport-hall" : s.separators ? "separator" : s.reset_tries ? "synchronization" : s.horizon ? "planning" : s.or_pairs ? "or-parity" :
               s.recovered && s.components ? "implied-component" : s.recovered && s.clique ? "implied-clique" :
               s.recovered && s.field ? "implied-field" : s.odd ? "tutte" : s.closure && s.modulus ? "implied-modular" : s.closure ? "implied-hall" :
               s.windows ? "window-hall" : s.divisor ? "threshold" : s.modulus ? "modular" :
-              s.bit_width ? "binary-hall" : s.components ? "component-hall" : s.twins ? "twin-hall" : s.bounds ? "counter-hall" :
+              s.activated ? "activation-hall" : s.bit_width ? "binary-hall" : s.components ? "component-hall" : s.twins ? "twin-hall" : s.bounds ? "counter-hall" :
               s.clique ? "clique-hall" : s.capacity ? "capacity" : s.lifted ? "colour-hall" :
               s.layers ? "cover" : s.mixed ? "mixed" : s.field==2 && s.blocks ? "field2" : s.field>3 ? "prime" : s.field==3 ? "field3" : s.field==2 ? (s.partial ? "shortened" : "xor") : s.graph ? "graph" :
               s.affine ? "affine" : s.hall ? "hall" : s.order ? "order" : s.factored ? "factored" : front ? "miss" : "cdcl")
@@ -121,7 +136,8 @@ int solve(int argc, char **argv) {
               << " forward_states " << s.forward_states << " backward_states " << s.backward_states
               << " windows " << s.windows << " anchors " << s.anchors << " divisor " << s.divisor
               << " modulus " << s.modulus << " twins " << s.twins << " bounds " << s.bounds
-              << " clique " << s.clique << " capacity " << s.capacity << " lifted " << s.lifted
+              << " induced " << s.induced << " cells " << s.cells
+              << " activated " << s.activated << " clique " << s.clique << " capacity " << s.capacity << " lifted " << s.lifted
               << " layers " << s.layers << " mixed " << s.mixed << " nodes " << s.nodes
               << " field " << s.field << " partial " << s.partial << " or_pairs " << s.or_pairs << " or_steps " << s.or_steps
               << " wide " << s.wide << " blocks " << s.blocks << " rank " << s.rank

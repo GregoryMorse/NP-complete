@@ -1,0 +1,843 @@
+{
+  "front": "65f73cccff248c981433fe13b31da502498716304bb75f56f115330b38fea48d",
+  "checker": "bcfd9e63b3a05ded7198875dd31e7f5aaa6fb122d8dc133cdd06507b66520cb9",
+  "summary": {
+    "10": 447,
+    "truth": 886,
+    "20": 509,
+    "lrat_check": 371,
+    "strict_only": 138,
+    "normalized": 36,
+    "strict": 493,
+    "1": 8,
+    "0": 31
+  },
+  "grid": [
+    {
+      "side": 3,
+      "defect": false,
+      "mode": "degree",
+      "cells": 47,
+      "induced": 3,
+      "proof_steps": 0,
+      "solve_us": 147
+    },
+    {
+      "side": 3,
+      "defect": false,
+      "mode": "nested",
+      "cells": 47,
+      "induced": 3,
+      "proof_steps": 0,
+      "solve_us": 167
+    },
+    {
+      "side": 3,
+      "defect": true,
+      "mode": "degree",
+      "cells": 47,
+      "induced": 3,
+      "proof_steps": 17,
+      "solve_us": 186
+    },
+    {
+      "side": 3,
+      "defect": true,
+      "mode": "nested",
+      "cells": 47,
+      "induced": 3,
+      "proof_steps": 21,
+      "solve_us": 190
+    },
+    {
+      "side": 4,
+      "defect": false,
+      "mode": "degree",
+      "cells": 135,
+      "induced": 4,
+      "proof_steps": 0,
+      "solve_us": 184
+    },
+    {
+      "side": 4,
+      "defect": false,
+      "mode": "nested",
+      "cells": 311,
+      "induced": 6,
+      "proof_steps": 0,
+      "solve_us": 203
+    },
+    {
+      "side": 4,
+      "defect": true,
+      "mode": "degree",
+      "cells": 135,
+      "induced": 4,
+      "proof_steps": 27,
+      "solve_us": 209
+    },
+    {
+      "side": 4,
+      "defect": true,
+      "mode": "nested",
+      "cells": 311,
+      "induced": 6,
+      "proof_steps": 97,
+      "solve_us": 223
+    },
+    {
+      "side": 5,
+      "defect": false,
+      "mode": "degree",
+      "cells": 407,
+      "induced": 6,
+      "proof_steps": 0,
+      "solve_us": 223
+    },
+    {
+      "side": 5,
+      "defect": false,
+      "mode": "nested",
+      "cells": 1319,
+      "induced": 8,
+      "proof_steps": 0,
+      "solve_us": 313
+    },
+    {
+      "side": 5,
+      "defect": true,
+      "mode": "degree",
+      "cells": 407,
+      "induced": 6,
+      "proof_steps": 35,
+      "solve_us": 248
+    },
+    {
+      "side": 5,
+      "defect": true,
+      "mode": "nested",
+      "cells": 1319,
+      "induced": 8,
+      "proof_steps": 533,
+      "solve_us": 409
+    },
+    {
+      "side": 6,
+      "defect": false,
+      "mode": "degree",
+      "cells": 1047,
+      "induced": 7,
+      "proof_steps": 0,
+      "solve_us": 284
+    },
+    {
+      "side": 6,
+      "defect": false,
+      "mode": "nested",
+      "cells": 4743,
+      "induced": 10,
+      "proof_steps": 0,
+      "solve_us": 453
+    },
+    {
+      "side": 6,
+      "defect": true,
+      "mode": "degree",
+      "cells": 1047,
+      "induced": 7,
+      "proof_steps": 67,
+      "solve_us": 320
+    },
+    {
+      "side": 6,
+      "defect": true,
+      "mode": "nested",
+      "cells": 4743,
+      "induced": 10,
+      "proof_steps": 1139,
+      "solve_us": 726
+    },
+    {
+      "side": 7,
+      "defect": false,
+      "mode": "degree",
+      "cells": 2967,
+      "induced": 9,
+      "proof_steps": 0,
+      "solve_us": 473
+    },
+    {
+      "side": 7,
+      "defect": false,
+      "mode": "nested",
+      "cells": 18375,
+      "induced": 12,
+      "proof_steps": 0,
+      "solve_us": 1036
+    },
+    {
+      "side": 7,
+      "defect": true,
+      "mode": "degree",
+      "cells": 2967,
+      "induced": 9,
+      "proof_steps": 65,
+      "solve_us": 451
+    },
+    {
+      "side": 7,
+      "defect": true,
+      "mode": "nested",
+      "cells": 18375,
+      "induced": 12,
+      "proof_steps": 4597,
+      "solve_us": 2686
+    },
+    {
+      "side": 8,
+      "defect": false,
+      "mode": "degree",
+      "cells": 10039,
+      "induced": 11,
+      "proof_steps": 0,
+      "solve_us": 783
+    },
+    {
+      "side": 8,
+      "defect": false,
+      "mode": "nested",
+      "cells": 72807,
+      "induced": 14,
+      "proof_steps": 0,
+      "solve_us": 2987
+    },
+    {
+      "side": 8,
+      "defect": true,
+      "mode": "degree",
+      "cells": 10039,
+      "induced": 11,
+      "proof_steps": 103,
+      "solve_us": 838
+    },
+    {
+      "side": 8,
+      "defect": true,
+      "mode": "nested",
+      "cells": 72807,
+      "induced": 14,
+      "proof_steps": 8429,
+      "solve_us": 5461
+    },
+    {
+      "side": 9,
+      "defect": false,
+      "mode": "degree",
+      "cells": 24343,
+      "induced": 12,
+      "proof_steps": 0,
+      "solve_us": 1326
+    },
+    {
+      "side": 9,
+      "defect": false,
+      "mode": "nested",
+      "cells": 278055,
+      "induced": 16,
+      "proof_steps": 0,
+      "solve_us": 9173
+    },
+    {
+      "side": 9,
+      "defect": true,
+      "mode": "degree",
+      "cells": 24343,
+      "induced": 12,
+      "proof_steps": 129,
+      "solve_us": 1435
+    },
+    {
+      "side": 9,
+      "defect": true,
+      "mode": "nested",
+      "cells": 278055,
+      "induced": 16,
+      "proof_steps": 82383,
+      "solve_us": 35963
+    },
+    {
+      "side": 10,
+      "defect": false,
+      "mode": "degree",
+      "cells": 137463,
+      "induced": 15,
+      "proof_steps": 0,
+      "solve_us": 4217
+    },
+    {
+      "side": 10,
+      "defect": false,
+      "mode": "nested",
+      "cells": 1088423,
+      "induced": 18,
+      "proof_steps": 0,
+      "solve_us": 26411
+    },
+    {
+      "side": 10,
+      "defect": true,
+      "mode": "degree",
+      "cells": 137463,
+      "induced": 15,
+      "proof_steps": 215,
+      "solve_us": 6259
+    },
+    {
+      "side": 10,
+      "defect": true,
+      "mode": "nested",
+      "cells": 1088423,
+      "induced": 18,
+      "proof_steps": 135277,
+      "solve_us": 72194
+    }
+  ],
+  "cubic": [
+    {
+      "side": 3,
+      "n": 15,
+      "defect": false,
+      "mode": "degree",
+      "path": "elimination",
+      "cells": 215,
+      "induced": 5,
+      "proof_steps": 0,
+      "solve_us": 251
+    },
+    {
+      "side": 3,
+      "n": 15,
+      "defect": false,
+      "mode": "nested",
+      "path": "elimination",
+      "cells": 639,
+      "induced": 8,
+      "proof_steps": 0,
+      "solve_us": 259
+    },
+    {
+      "side": 3,
+      "n": 15,
+      "defect": false,
+      "mode": "incidence",
+      "path": "elimination",
+      "cells": 335,
+      "induced": 6,
+      "proof_steps": 0,
+      "solve_us": 200
+    },
+    {
+      "side": 3,
+      "n": 15,
+      "defect": true,
+      "mode": "degree",
+      "path": "elimination",
+      "cells": 215,
+      "induced": 5,
+      "proof_steps": 123,
+      "solve_us": 263
+    },
+    {
+      "side": 3,
+      "n": 15,
+      "defect": true,
+      "mode": "nested",
+      "path": "elimination",
+      "cells": 639,
+      "induced": 8,
+      "proof_steps": 263,
+      "solve_us": 363
+    },
+    {
+      "side": 3,
+      "n": 15,
+      "defect": true,
+      "mode": "incidence",
+      "path": "elimination",
+      "cells": 335,
+      "induced": 6,
+      "proof_steps": 199,
+      "solve_us": 258
+    },
+    {
+      "side": 4,
+      "n": 30,
+      "defect": false,
+      "mode": "degree",
+      "path": "elimination",
+      "cells": 559,
+      "induced": 5,
+      "proof_steps": 0,
+      "solve_us": 247
+    },
+    {
+      "side": 4,
+      "n": 30,
+      "defect": false,
+      "mode": "nested",
+      "path": "elimination",
+      "cells": 11343,
+      "induced": 12,
+      "proof_steps": 0,
+      "solve_us": 671
+    },
+    {
+      "side": 4,
+      "n": 30,
+      "defect": false,
+      "mode": "incidence",
+      "path": "elimination",
+      "cells": 7279,
+      "induced": 11,
+      "proof_steps": 0,
+      "solve_us": 511
+    },
+    {
+      "side": 4,
+      "n": 30,
+      "defect": true,
+      "mode": "degree",
+      "path": "elimination",
+      "cells": 559,
+      "induced": 5,
+      "proof_steps": 287,
+      "solve_us": 312
+    },
+    {
+      "side": 4,
+      "n": 30,
+      "defect": true,
+      "mode": "nested",
+      "path": "elimination",
+      "cells": 11343,
+      "induced": 12,
+      "proof_steps": 3243,
+      "solve_us": 1702
+    },
+    {
+      "side": 4,
+      "n": 30,
+      "defect": true,
+      "mode": "incidence",
+      "path": "elimination",
+      "cells": 7279,
+      "induced": 11,
+      "proof_steps": 2759,
+      "solve_us": 1314
+    },
+    {
+      "side": 5,
+      "n": 51,
+      "defect": false,
+      "mode": "degree",
+      "path": "elimination",
+      "cells": 2991,
+      "induced": 8,
+      "proof_steps": 0,
+      "solve_us": 451
+    },
+    {
+      "side": 5,
+      "n": 51,
+      "defect": false,
+      "mode": "nested",
+      "path": "elimination",
+      "cells": 569199,
+      "induced": 18,
+      "proof_steps": 0,
+      "solve_us": 26614
+    },
+    {
+      "side": 5,
+      "n": 51,
+      "defect": false,
+      "mode": "incidence",
+      "path": "elimination",
+      "cells": 90607,
+      "induced": 14,
+      "proof_steps": 0,
+      "solve_us": 3554
+    },
+    {
+      "side": 5,
+      "n": 51,
+      "defect": true,
+      "mode": "degree",
+      "path": "elimination",
+      "cells": 2991,
+      "induced": 8,
+      "proof_steps": 1623,
+      "solve_us": 839
+    },
+    {
+      "side": 5,
+      "n": 51,
+      "defect": true,
+      "mode": "nested",
+      "path": "elimination",
+      "cells": 569199,
+      "induced": 18,
+      "proof_steps": 161751,
+      "solve_us": 81197
+    },
+    {
+      "side": 5,
+      "n": 51,
+      "defect": true,
+      "mode": "incidence",
+      "path": "elimination",
+      "cells": 90607,
+      "induced": 14,
+      "proof_steps": 39159,
+      "solve_us": 15848
+    },
+    {
+      "side": 6,
+      "n": 78,
+      "defect": false,
+      "mode": "degree",
+      "path": "elimination",
+      "cells": 7359,
+      "induced": 9,
+      "proof_steps": 0,
+      "solve_us": 692
+    },
+    {
+      "side": 6,
+      "n": 78,
+      "defect": false,
+      "mode": "nested",
+      "path": "width-limit",
+      "cells": 2794608,
+      "induced": 22,
+      "proof_steps": 0,
+      "solve_us": 375
+    },
+    {
+      "side": 6,
+      "n": 78,
+      "defect": false,
+      "mode": "incidence",
+      "path": "elimination",
+      "cells": 721455,
+      "induced": 18,
+      "proof_steps": 0,
+      "solve_us": 29692
+    },
+    {
+      "side": 6,
+      "n": 78,
+      "defect": true,
+      "mode": "degree",
+      "path": "elimination",
+      "cells": 7359,
+      "induced": 9,
+      "proof_steps": 3935,
+      "solve_us": 2115
+    },
+    {
+      "side": 6,
+      "n": 78,
+      "defect": true,
+      "mode": "nested",
+      "path": "width-limit",
+      "cells": 2794608,
+      "induced": 22,
+      "proof_steps": 0,
+      "solve_us": 420
+    },
+    {
+      "side": 6,
+      "n": 78,
+      "defect": true,
+      "mode": "incidence",
+      "path": "elimination",
+      "cells": 721455,
+      "induced": 18,
+      "proof_steps": 162615,
+      "solve_us": 82335
+    },
+    {
+      "side": 7,
+      "n": 111,
+      "defect": false,
+      "mode": "degree",
+      "path": "elimination",
+      "cells": 26895,
+      "induced": 12,
+      "proof_steps": 0,
+      "solve_us": 1494
+    },
+    {
+      "side": 7,
+      "n": 111,
+      "defect": false,
+      "mode": "nested",
+      "path": "width-limit",
+      "cells": 867040,
+      "induced": 26,
+      "proof_steps": 0,
+      "solve_us": 495
+    },
+    {
+      "side": 7,
+      "n": 111,
+      "defect": false,
+      "mode": "incidence",
+      "path": "width-limit",
+      "cells": 4014640,
+      "induced": 20,
+      "proof_steps": 0,
+      "solve_us": 574
+    },
+    {
+      "side": 7,
+      "n": 111,
+      "defect": true,
+      "mode": "degree",
+      "path": "elimination",
+      "cells": 26895,
+      "induced": 12,
+      "proof_steps": 14471,
+      "solve_us": 5604
+    },
+    {
+      "side": 7,
+      "n": 111,
+      "defect": true,
+      "mode": "nested",
+      "path": "width-limit",
+      "cells": 867040,
+      "induced": 26,
+      "proof_steps": 0,
+      "solve_us": 505
+    },
+    {
+      "side": 7,
+      "n": 111,
+      "defect": true,
+      "mode": "incidence",
+      "path": "width-limit",
+      "cells": 4014640,
+      "induced": 20,
+      "proof_steps": 0,
+      "solve_us": 590
+    }
+  ],
+  "controls": [
+    [
+      "activation-hall",
+      0,
+      "",
+      "activation-hall"
+    ],
+    [
+      "activation-hall",
+      0,
+      "delete",
+      "miss"
+    ],
+    [
+      "activation-hall",
+      0,
+      "duplicate",
+      "miss"
+    ],
+    [
+      "activation-hall",
+      1,
+      "",
+      "activation-hall"
+    ],
+    [
+      "activation-hall",
+      1,
+      "delete",
+      "miss"
+    ],
+    [
+      "activation-hall",
+      1,
+      "duplicate",
+      "miss"
+    ],
+    [
+      "activation-hall",
+      2,
+      "",
+      "activation-hall"
+    ],
+    [
+      "activation-hall",
+      2,
+      "delete",
+      "miss"
+    ],
+    [
+      "activation-hall",
+      2,
+      "duplicate",
+      "miss"
+    ],
+    [
+      "activation-hall",
+      3,
+      "",
+      "activation-hall"
+    ],
+    [
+      "activation-hall",
+      3,
+      "delete",
+      "miss"
+    ],
+    [
+      "activation-hall",
+      3,
+      "duplicate",
+      "miss"
+    ],
+    [
+      "activation-hall",
+      4,
+      "",
+      "activation-hall"
+    ],
+    [
+      "activation-hall",
+      4,
+      "delete",
+      "miss"
+    ],
+    [
+      "activation-hall",
+      4,
+      "duplicate",
+      "miss"
+    ],
+    [
+      "binary-hall",
+      0,
+      "",
+      "binary-hall"
+    ],
+    [
+      "binary-hall",
+      0,
+      "delete",
+      "miss"
+    ],
+    [
+      "binary-hall",
+      0,
+      "duplicate",
+      "miss"
+    ],
+    [
+      "binary-hall",
+      1,
+      "",
+      "binary-hall"
+    ],
+    [
+      "binary-hall",
+      1,
+      "delete",
+      "miss"
+    ],
+    [
+      "binary-hall",
+      1,
+      "duplicate",
+      "miss"
+    ],
+    [
+      "binary-hall",
+      2,
+      "",
+      "binary-hall"
+    ],
+    [
+      "binary-hall",
+      2,
+      "delete",
+      "miss"
+    ],
+    [
+      "binary-hall",
+      2,
+      "duplicate",
+      "miss"
+    ],
+    [
+      "binary-hall",
+      3,
+      "",
+      "binary-hall"
+    ],
+    [
+      "binary-hall",
+      3,
+      "delete",
+      "miss"
+    ],
+    [
+      "binary-hall",
+      3,
+      "duplicate",
+      "miss"
+    ],
+    [
+      "binary-hall",
+      4,
+      "",
+      "binary-hall"
+    ],
+    [
+      "binary-hall",
+      4,
+      "delete",
+      "miss"
+    ],
+    [
+      "binary-hall",
+      4,
+      "duplicate",
+      "miss"
+    ],
+    [
+      "parity",
+      7,
+      false,
+      "graph"
+    ],
+    [
+      "parity",
+      7,
+      true,
+      "miss"
+    ],
+    [
+      "parity",
+      8,
+      false,
+      "graph"
+    ],
+    [
+      "parity",
+      8,
+      true,
+      "miss"
+    ]
+  ]
+}

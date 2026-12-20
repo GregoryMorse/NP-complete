@@ -4192,3 +4192,47 @@ The candidate contribution is the combination of certified transport
 extraction, additive distances and a checked finite state cover.
 No historical priority or competition credit for this follow-up
 is claimed.
+
+## RR174. Forcing a square assignment before a second Hall refutation
+
+In the [retired four-case study](benchmarks/atlas30/README.md), two
+symmetry rewrites of 189e5991 reached their 15-second limits. Instead,
+for each intermediate column derive its activation by a guarded Hall
+proof on the other k-1 columns. Remove the guards from the final
+demands and pair exclusions. One final Hall refutation suffices.
+No within-row uniqueness premise is needed.
+
+For the RR145 schedule H(d) = (11d^3 - 6d^2 - 2d)/3 the cost is
+(k+1)H(k-1) + k^2 + k + (k-1)binom(k,2) additions. The [Lean
+lemmas](formal/NPFormal/BucketElimination.lean) prove the two logical
+steps and check the arithmetic at k=20. Both checkers accepted the
+516,745 additions on the 800-variable CNF. Median generation took
+70.21 ms. The candidate contribution is the signed extraction and
+reusable certificate composition, with no priority or optimality claim.
+
+Three further [checked runs](benchmarks/atlas30/verified.json) recovered
+seven-bit parity tables, a nine-row three-bit conflict clique inside
+a routing instance and a projected GI contradiction beyond the old
+edge budget. These are engineering extensions on inspected instances.
+
+## RR175. Boolean elimination with sparse LRAT replay and reverse witnesses
+
+[Atlas width mode](benchmarks/atlas30/README.md) records a witness bit
+or two reasons for each separator valuation. Keep only the ancestors
+of the final conflict for replay. For simple nonempty input clauses,
+the number of new clauses is bounded by the sum of 2^d over filled
+neighborhood sizes d. Each addition has two RUP hints and width at
+most the induced width. Duplicate pivots can require normalization.
+The unrestricted recurrence, planar separator bound and treewidth
+methods draw on established algorithms. The implementation and checks
+are the research record here.
+
+The [reference](native_sat/bucket.py) has no fixed width cap. The
+[native solver](native_sat/width.cpp) declines orders outside its
+resource limits. Across 886 small runs both orders agreed with
+exhaustive truth tables. On the 111-variable planar cubic control,
+minimum degree needed 26,895 cells and 14,471 RUP additions while
+both recursive orders hit limits. Lean proves forward preservation
+and model restoration for any sequence of exact projection stages.
+No end-to-end verification of the native code or unrestricted
+subexponential SAT result is claimed.

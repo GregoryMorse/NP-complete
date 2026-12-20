@@ -214,7 +214,7 @@ struct Graph {
                 dense[a*stride+b/64] |= bit(b);
                 dense[b*stride+a/64] |= bit(a);
             } else {
-                if (st.edges>=12000000) { st.truncated=true; return; }
+                if (st.edges>=16000000) { st.truncated=true; return; }
                 sparse[a].push_back(b);
                 sparse[b].push_back(a);
             }
