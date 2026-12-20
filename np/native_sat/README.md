@@ -1,5 +1,11 @@
 # Atlas SAT
 
+[Held-out 2.7 evaluation](../benchmarks/atlas29/README.md) covers
+357 trials. With CaDiCaL, 2.7 tied 2.5 on the broad sample (7/32)
+and rose from 5/15 to 10/15 on puzzles and packing. All six scored
+sliding puzzles closed before CDCL. The study also includes separate
+post-score replay scripts and a checker for the saved SAT models.
+
 [Atlas 2.7](../benchmarks/atlas28/README.md) compiles additive
 transport bounds into checked Hall refutations. On the retired
 33-step puzzle, the frontend proved UNSAT in 0.580 s with 1.031 s

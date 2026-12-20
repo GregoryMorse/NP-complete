@@ -1,0 +1,43 @@
+{
+  "measurements": "abc916a82381d1a5e33d4c30d9cdf0e9b9351b50fcb78887fead7ab1b46edc69",
+  "records": [
+    {
+      "index": 5,
+      "gbd": "18c0eb461bda29214bd43b84199a3b61",
+      "27": {
+        "status": "UNSAT",
+        "proof": "05cb8039a73ea3286b19de014fe350aaa49c0a45bf7798fe36cabc86ba6480ec",
+        "size": 2509444,
+        "strict": {
+          "rup": 39938,
+          "rat": 1322,
+          "pure": 1320
+        }
+      }
+    },
+    {
+      "index": 19,
+      "gbd": "7aaf3275cbe217044ef305f0a1ca8eb5",
+      "27": {
+        "status": "UNSAT",
+        "proof": "4654fa8fd468bd38095c42500d2d28e97064006192d12aa82c4cdf6fbe1993f1",
+        "size": 285568,
+        "strict": {
+          "rup": 78,
+          "rat": 2333,
+          "pure": 1314
+        }
+      }
+    },
+    {
+      "index": 25,
+      "gbd": "4d2f74ef97b6d40ebd71f85dcb75c543",
+      "27": {
+        "status": "UNSAT",
+        "proof": "bc0396b9d3fd64f7b6984f30e56331dc10e3b29ddeb3d401ed618c4e1036714b",
+        "size": 3403920,
+        "skip": "deletion"
+      }
+    }
+  ]
+}

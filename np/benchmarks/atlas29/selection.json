@@ -1,0 +1,490 @@
+{
+  "sources": {
+    "https://benchmark-database.de/?context=cnf&track=main_2020": "1210a56e5638d3a2e942fdfeb3dfb68409032fb48d7f522e6aa04a6b0b4d72a8",
+    "https://benchmark-database.de/?context=cnf&track=main_2021": "071dd46f98d95e2408b71eea81070de9abdf29c177e2c20a6ce79434b116566a",
+    "https://benchmark-database.de/?context=cnf&track=main_2022": "40d5b9cdc38b781d2fc7c3a385bc199254771c0e01e2333537eb822601ef0fd8",
+    "https://benchmark-database.de/?context=cnf&track=main_2023": "9947072cb896b0a7c1142349e171cb599af13dfbd283f9eb0d4d4e6d36343be4",
+    "https://benchmark-database.de/?context=cnf&track=main_2024": "87f67b9b8276764db90f61330c1da4b31b70a4e7db9780a8a296ebdc9aef81ce",
+    "https://benchmark-database.de/?context=cnf&track=main_2025": "6c3c9d90500f3e75b8965096dffedd625ac2ab4eb41bdc29f4a2d0d4530b7a51",
+    "https://benchmark-database.de/?context=cnf&track=main_2026": "fd35d08a982d9850c051e83e1997f2165ccb2bcce37a7ce5ff0db271f411667b"
+  },
+  "excluded_locks": [
+    "atlas04/inputs.json",
+    "atlas08/inputs0.json",
+    "atlas08/inputs1.json",
+    "atlas10/inputs0.json",
+    "atlas10/inputs1.json",
+    "atlas11/inputs0.json",
+    "atlas11/inputs1.json",
+    "atlas12/inputs0.json",
+    "atlas12/inputs1.json",
+    "atlas13/long_inputs0.json",
+    "atlas13/long_inputs1.json",
+    "atlas20/panel/inputs.json",
+    "atlas20/transferinputs.json",
+    "blind25/inputs.json",
+    "atlas26/inputs.json"
+  ],
+  "eligible_broad": 905,
+  "instances": [
+    {
+      "year": 2020,
+      "gbd": "b400f2362d15334aa6d05ef99e315fc1",
+      "isohash": "9287304eb2a60e2d28e89fc4a1e40c9c",
+      "family": "fpga-routing",
+      "result": "unsat",
+      "filename": "k2fix_gr_2pinvar_w8.shuffled.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2021,
+      "gbd": "7df8389c5b329a2e118a50a94c254e7d",
+      "isohash": "b2199a813488bfc448ce89a1959c389d",
+      "family": "planning",
+      "result": "sat",
+      "filename": "blocks-blocks-36-0.180-SAT.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2024,
+      "gbd": "e99e266b422513a2898c13898a1de501",
+      "isohash": "cbfc5ab3bcec9723015ef5c52c47a347",
+      "family": "rbsat",
+      "result": "sat",
+      "filename": "rbsat-v760c43649gyes9.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2020,
+      "gbd": "98c53d2e6e9cbf4a78a258adc529770a",
+      "isohash": "8f10c0b6c0ad3e5b794fa27a484289fe",
+      "family": "influence-maximization",
+      "result": "unsat",
+      "filename": "DLTM_twitter304_77_11.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2022,
+      "gbd": "cd361d33986dccd7f2d86016d6c35241",
+      "isohash": "d1b110ceb948ef954b44d7ee03cc081c",
+      "family": "cellular-automata",
+      "result": "sat",
+      "filename": "ecarev-110-4099-22-30-7.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2024,
+      "gbd": "18c0eb461bda29214bd43b84199a3b61",
+      "isohash": "b83326d05df9ad323e23064c48249233",
+      "family": "coloring",
+      "result": "unsat",
+      "filename": "cliquecolouring_n31_k5_c4.sanitized.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2023,
+      "gbd": "727cd7c528ac106f134cc882c9202108",
+      "isohash": "b9f7a1923530fc824c87fd9b49da9fa4",
+      "family": "hardware-verification",
+      "result": "unsat",
+      "filename": "15pipe_q0_k.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2020,
+      "gbd": "0a11a3dcc342fba24aeda274ad56d478",
+      "isohash": "f8c834bb4e249307d6eda1075fcd1208",
+      "family": "graph-isomorphism",
+      "result": "unsat",
+      "filename": "crafted_n11_d6_c4_num19.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2020,
+      "gbd": "792b33e1963e294682d2188f36554008",
+      "isohash": "fb4ce657f08263b3d1d90761e1128d6f",
+      "family": "baseball-lineup",
+      "result": "sat",
+      "filename": "baseballcover12with24_and2positions.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2024,
+      "gbd": "c3e53c353f30d9e2eb54ed93d6ce4f02",
+      "isohash": "5b33c3bd76392e342f308912a76fad1f",
+      "family": "hamiltonian",
+      "result": "unsat",
+      "filename": "x9-09007.sat.sanitized.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2022,
+      "gbd": "2c7cb0ff324a42a0699c23317c97a29a",
+      "isohash": "3c3d9d755bfd16ba8af623d4c6e8c7e5",
+      "family": "hardware-model-checking",
+      "result": "unsat",
+      "filename": "6s320rb1_Iter8.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2024,
+      "gbd": "6008b958ff6877f32c26b72728df4523",
+      "isohash": "5ad5587c8856d3475c6fa3a67e6c4fbb",
+      "family": "software-verification",
+      "result": "unsat",
+      "filename": "linked_list_swap_contents_safety_unwind76.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2022,
+      "gbd": "48e9f29a92930f1b367efc5754cb679b",
+      "isohash": "238ff7d8b53b6380f592f4f31f5a4f77",
+      "family": "maxsat-optimum",
+      "result": "sat",
+      "filename": "af-synthesis_stb_50_80_7_sat.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2020,
+      "gbd": "04157f716c1e9606c6a530657bf8f957",
+      "isohash": "4e00eb5cd670da17e963192207423345",
+      "family": "hypertree-decomposition",
+      "result": "unsat",
+      "filename": "Kakuro-easy-125-ext.xml.hg_4.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2021,
+      "gbd": "e8209cd050c81226a57e93a0a83220d4",
+      "isohash": "fa0898acd0d2cd74852a15be266d0396",
+      "family": "software-verification",
+      "result": "unsat",
+      "filename": "string_compare_safety_cbmc_unwinding_700.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2022,
+      "gbd": "00aefd1fc30c425075166ca051e57218",
+      "isohash": "fdf55e1b02a137ed2884650e1b991092",
+      "family": "planning",
+      "result": "unsat",
+      "filename": "barman-pfile10-038.sas.ex.15.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2023,
+      "gbd": "ff5170c690129f8c94658e82b6aab05c",
+      "isohash": "a38abc67ef64449cc46666c3b832d01e",
+      "family": "tseitin-formulas",
+      "result": "unsat",
+      "filename": "Urquhart-s5-b4.shuffled.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2024,
+      "gbd": "d195412a62cdcbb851136f60af76f463",
+      "isohash": "637c15ba57ae19c0f9e0cc4946f59df9",
+      "family": "hamiltonian",
+      "result": "unsat",
+      "filename": "x9-09098.sat.sanitized.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2022,
+      "gbd": "622787535593269d5e9a1dc4fe01c4af",
+      "isohash": "fc5a57f292fed97d0428a8aedb9538ca",
+      "family": "scheduling",
+      "result": "sat",
+      "filename": "atco_enc1_opt2_10_16-sc2014.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2023,
+      "gbd": "7aaf3275cbe217044ef305f0a1ca8eb5",
+      "isohash": "a75fdaddb634105e3572635bb92d225d",
+      "family": "register-allocation",
+      "result": "unsat",
+      "filename": "CNFPlus_from_fp_12.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2022,
+      "gbd": "a4bffff28417d6b4d72f7b9122988ba5",
+      "isohash": "bd268d5d22acb1dcd2cfa2eae3a3edd3",
+      "family": "independent-set-reconfiguration",
+      "result": "sat",
+      "filename": "reconf10_68_queen15_2.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2022,
+      "gbd": "a33d32bb816c0da62c7d946c18286a0d",
+      "isohash": "84dd7f3acaf30078fce6d6390341744b",
+      "family": "set-covering",
+      "result": "unsat",
+      "filename": "SCPC-500-2.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2024,
+      "gbd": "af05a6b68a1cff165b684d9ff0ae3b3b",
+      "isohash": "38051f3e502c9775d9b5bbbc55b1ccac",
+      "family": "hamiltonian",
+      "result": "sat",
+      "filename": "x9-12098.sat.sanitized.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2023,
+      "gbd": "189e5991b041a89700513106988e720d",
+      "isohash": "f99ccb26e9016d653647cd0fd123550d",
+      "family": "relativized-pigeon-hole",
+      "result": "unsat",
+      "filename": "rphp_p20_r20.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2024,
+      "gbd": "b44ea915362c3a140269003d45b1d053",
+      "isohash": "6938d247017c3581a59e2def88f968f2",
+      "family": "hamiltonian",
+      "result": "sat",
+      "filename": "x9-11034.sat.sanitized.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2023,
+      "gbd": "4d2f74ef97b6d40ebd71f85dcb75c543",
+      "isohash": "ecf06afc1abc0c6fe633ea100b08a30c",
+      "family": "tseitin-formulas",
+      "result": "unsat",
+      "filename": "tseitingrid7x160_shuffled-sc2016.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2022,
+      "gbd": "eb659cd21250abdc8c9cec49073c32c6",
+      "isohash": "3e619c7db14018a85b81734855ce147f",
+      "family": "software-verification",
+      "result": "unsat",
+      "filename": "linked_list_swap_contents_safety_unwind59.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2023,
+      "gbd": "70ce0cff914efdc48f2a8fe86b5c68c6",
+      "isohash": "9e7c25a1a5c2210702fb48fe00f4bd0d",
+      "family": "social-golfer",
+      "result": "sat",
+      "filename": "TableModel_output_8_4_7.bul_.dimacs.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2021,
+      "gbd": "8932cf87c4dfe7aeab8b3ca55eebee64",
+      "isohash": "a98e29bc668de0c9ed3eba9e6e765ac5",
+      "family": "relational-dependencies",
+      "result": "unsat",
+      "filename": "MVD_ADS_S5_6_6.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2021,
+      "gbd": "7f3b49026cf0ec9d2d76b0d9b2c61f8e",
+      "isohash": "a2770e4a59b0a0f5c0009ecbb8c98349",
+      "family": "hamiltonian-cycle",
+      "result": "sat",
+      "filename": "HCP-424-60.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2020,
+      "gbd": "2aab943d5ee5d7b3888f1ca30a453c4f",
+      "isohash": "91cae71052ef8dfb335868e05cd1b3d3",
+      "family": "planning",
+      "result": "unsat",
+      "filename": "logistics-unsat-logistics-rotate-11t5.sat05-1141.reshuffled-07.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2021,
+      "gbd": "3334919f6e241ce87c5b91ed90fc0c1c",
+      "isohash": "6a0ac53049ea55455b2f34bd780d5428",
+      "family": "edit-distance",
+      "result": "unsat",
+      "filename": "edit_distance031_284.cnf.xz",
+      "stratum": "broad"
+    },
+    {
+      "year": 2021,
+      "gbd": "b2c92aebc75da8a15a5388b559b85623",
+      "isohash": "e8a729b92459b6312ecce13c90ae2add",
+      "family": "minimal-superpermutation",
+      "result": "unsat",
+      "filename": "sp4-33-una-stri-flat-noid.cnf.xz",
+      "stratum": "focus"
+    },
+    {
+      "year": 2021,
+      "gbd": "889f6aa7fd1664a350683f3de5f6a647",
+      "isohash": "e5c1555ee06b231477881552d7a34463",
+      "family": "minimal-superpermutation",
+      "result": "sat",
+      "filename": "sp5-21-15-bin-stri-flat-noid.cnf.xz",
+      "stratum": "focus"
+    },
+    {
+      "year": 2021,
+      "gbd": "eb09e5484eaf494d6c1abe60c5b38b7e",
+      "isohash": "dee0f4b1485f54c15a341e4d49a8b619",
+      "family": "minimal-superpermutation",
+      "result": "sat",
+      "filename": "sp5-26-19-bin-nons-tree-noid.cnf.xz",
+      "stratum": "focus"
+    },
+    {
+      "year": 2021,
+      "gbd": "31311e688a1ec28c827c0878786e3c18",
+      "isohash": "31f8509d43a136ece777bb597a2c2ec2",
+      "family": "sliding-puzzle",
+      "result": "sat",
+      "filename": "puzzle42_sat.cnf.xz",
+      "stratum": "focus"
+    },
+    {
+      "year": 2021,
+      "gbd": "3bdc1cbc7fde3c8f1ca958dc82a75b72",
+      "isohash": "98e16bbfccf28ea35b0ca99ec0e310c3",
+      "family": "sliding-puzzle",
+      "result": "sat",
+      "filename": "puzzle39_sat.cnf.xz",
+      "stratum": "focus"
+    },
+    {
+      "year": 2021,
+      "gbd": "07c3cce524e2b85d8315ac4397ef08c4",
+      "isohash": "c60c852f5f0e051895a70100c72a0580",
+      "family": "sliding-puzzle",
+      "result": "sat",
+      "filename": "puzzle47_sat.cnf.xz",
+      "stratum": "focus"
+    },
+    {
+      "year": 2021,
+      "gbd": "bf423e868f17d482233adb880abfb92a",
+      "isohash": "05e2291eea63382bc86bf980968bd4ab",
+      "family": "minimal-superpermutation",
+      "result": "sat",
+      "filename": "sp5-26-19-bin-stri-flat-noid.cnf.xz",
+      "stratum": "focus"
+    },
+    {
+      "year": 2021,
+      "gbd": "6c34b7032712e16b08d97a0449d610e2",
+      "isohash": "019f45434d86826455225878c1cf5d59",
+      "family": "sliding-puzzle",
+      "result": "sat",
+      "filename": "puzzle30_sat.cnf.xz",
+      "stratum": "focus"
+    },
+    {
+      "year": 2021,
+      "gbd": "e6510ed99dc7c4549ac41772305d004b",
+      "isohash": "2a751c03ed79aaacaa394095bccec172",
+      "family": "minimal-superpermutation",
+      "result": "sat",
+      "filename": "sp5-21-15-one-nons-tree-noid.cnf.xz",
+      "stratum": "focus"
+    },
+    {
+      "year": 2021,
+      "gbd": "cac3197a79f7b0166f8a22367b86c02a",
+      "isohash": "00aee251de9132d457d2e6e73d0e1c89",
+      "family": "minimal-superpermutation",
+      "result": "sat",
+      "filename": "sp5-21-15-una-nons-tree-noid.cnf.xz",
+      "stratum": "focus"
+    },
+    {
+      "year": 2021,
+      "gbd": "5584cc467c09d0cab489238275c2b92e",
+      "isohash": "497862b918d4c795cbbaf44a97c4a56d",
+      "family": "minimal-superpermutation",
+      "result": "sat",
+      "filename": "sp5-21-15-one-stri-tree-noid.cnf.xz",
+      "stratum": "focus"
+    },
+    {
+      "year": 2021,
+      "gbd": "6b1d903a4f4178e0b3bb7dc2c8a98be6",
+      "isohash": "41b2000b8bc9db9f771411282aee0edd",
+      "family": "sliding-puzzle",
+      "result": "unsat",
+      "filename": "puzzle37_unsat.cnf.xz",
+      "stratum": "focus"
+    },
+    {
+      "year": 2021,
+      "gbd": "3d8792b5f559f33ea583a09c33f683b1",
+      "isohash": "ffdcf5d401a505e1e925a1d6caf189b1",
+      "family": "sliding-puzzle",
+      "result": "sat",
+      "filename": "puzzle34_sat.cnf.xz",
+      "stratum": "focus"
+    },
+    {
+      "year": 2021,
+      "gbd": "5ea9d54e4eb8eeab1ff058471b9c83ca",
+      "isohash": "344ee05dcbd049eda9f516f9212cf03d",
+      "family": "minimal-superpermutation",
+      "result": "sat",
+      "filename": "sp4-33-one-nons-flat-noid.cnf.xz",
+      "stratum": "focus"
+    },
+    {
+      "year": 2021,
+      "gbd": "89656622f153983b0415cef2aadaadee",
+      "isohash": "1cb21599f8760edf8165a0161016bf2f",
+      "family": "minimal-superpermutation",
+      "result": "sat",
+      "filename": "sp5-26-19-una-nons-tree-noid.cnf.xz",
+      "stratum": "focus"
+    },
+    {
+      "year": 2021,
+      "gbd": "064ba3c61c5f105104edec8305853711",
+      "isohash": "41b2000b8bc9db9f771411282aee0edd",
+      "family": "sliding-puzzle",
+      "result": "sat",
+      "filename": "puzzle35_sat.cnf.xz",
+      "stratum": "diagnostic"
+    },
+    {
+      "year": 2021,
+      "gbd": "c5905895a64fbbfb8a60b18bf77b7054",
+      "isohash": "b4c73ed8d16173eff6966bca53c6496a",
+      "family": "sliding-puzzle",
+      "result": "unknown",
+      "filename": "puzzle60_sat.cnf.xz",
+      "stratum": "diagnostic"
+    },
+    {
+      "year": 2021,
+      "gbd": "65a5bf7228eb1d89159bc7aa431931b9",
+      "isohash": "31f8509d43a136ece777bb597a2c2ec2",
+      "family": "sliding-puzzle",
+      "result": "unknown",
+      "filename": "puzzle44_unsat.cnf.xz",
+      "stratum": "diagnostic"
+    },
+    {
+      "year": 2021,
+      "gbd": "25cfa39c61494e9e793f6c6a9ec44be3",
+      "isohash": "acc2d26b1c2db1893166ed910d471378",
+      "family": "sliding-puzzle",
+      "result": "unknown",
+      "filename": "puzzle51_unsat.cnf.xz",
+      "stratum": "diagnostic"
+    }
+  ]
+}

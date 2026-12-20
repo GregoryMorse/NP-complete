@@ -4163,3 +4163,32 @@ safety. Import RSS fell by 18.1% versus raw, but the projected case
 still exceeded 4 GB in CaDiCaL. The hardware case gained only 18 wire
 identities and timed out. These offline checks certify the substitution
 and clause projection. Neither earned a new solve.
+
+## RR173. Held-out transport bounds and a finite reachability check
+
+In the [frozen 2.7 evaluation](benchmarks/atlas29/README.md), 2.7 with
+CaDiCaL matched 2.5 on the same seven of 32 broadly sampled cases.
+The focused comparison improved from 5 to 10 of 15, with six wins
+and one loss. All six scored sliding puzzles closed structurally.
+A separate replay of 2.6 reproduced five of the six gains. RR172
+accounts for the sixth, a 688,157-addition proof on 6b1d903a using
+a 37-step bound against the latest permitted goal at step 35.
+All three stock solvers timed out there.
+
+Three archived unknown cases were outside both scores. Two isolated
+changes each recovered a checked answer. Raising the proof horizon
+guard from 40 to 48 gave a 1,083,932-addition refutation of 65a5bf72.
+Both lrat-check and strict replay accepted it and rejected a corrupt
+final hint. Raising the visit limit separately recovered a total SAT
+model on c5905895 after 2,547,506 visits. Neither experiment changed
+the frozen solver.
+
+For 25cfa39c the 45-step additive bound leaves four steps of slack.
+The [semantic check](benchmarks/atlas29/closure.py) retains 3,841
+projected states and verifies closure up to the distance cutoff
+against the recovered transitions. It excludes every goal time
+through 49. This is a semantic UNSAT argument without LRAT or Lean.
+The candidate contribution is the combination of certified transport
+extraction, additive distances and a checked finite state cover.
+No historical priority or competition credit for this follow-up
+is claimed.
