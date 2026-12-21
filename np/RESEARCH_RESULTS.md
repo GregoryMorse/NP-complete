@@ -4575,3 +4575,40 @@ proof grant per arm verified a 9,740,740-addition Tseitin proof in
 both versions after increasing the completion window. The scored
 runs and default deadline are unchanged. No CDCL fallback or 3.5.1
 changes were part of the comparison.
+
+## RR195. Committed proof completion
+
+The [controller](native_sat/route.py) now allows 5 s total frontend
+time for a committed proof, clipped by the outer deadline. The 100 ms
+discovery budget is unchanged. The [Tseitin replay](benchmarks/atlas43/late.json)
+of 5f686105 verified the earlier 9,740,740-addition trace by hash
+in 2.23 s solve and 9.69 s check. RR194 keeps its frozen score.
+
+## RR196. Multi-year workload and backend overlap
+
+On a [120-input retrospective sample](benchmarks/atlas43/README.md)
+across 74 labels from Main 2020 through 2026, all three configurations
+of Atlas 3.5.1 with the new controller verified 40/120 under 60 s and
+4 GB. Each contributed three unique solves. The union reached 49,
+including two clique-coloring proofs on inputs labeled unknown.
+Strict replay checked 744,141 additions across the 13 distinct
+structural proofs. The frontend also found one SAT model.
+Thirty inputs matched prior locks. No stock-only arm was measured.
+
+The [family table](benchmarks/atlas43/RESULTS.md) records 71 shared
+misses across 51 labels. Eighteen are in a post-score grouping of
+verification and equivalence labels. Fifteen of 18 cases with differing
+solve coverage were SAT. The fixed size rule projected 41/120. Of 22
+memory kills repeated at 12 GB, 18 timed out and four exhausted memory
+again. Neither diagnostic alters the primary scores.
+
+## RR197. Nonempty boundaries for signed choice cycles
+
+A [longer screen](benchmarks/atlas43/screen.py) on the 32 inputs that
+hit the discovery deadline exposed a crash on 11f7856b. A guarded
+transition graph can reach the complement of every starting literal,
+leaving the first candidate boundary empty. [Atlas 3.5.2](native_sat/flow.cpp)
+selects the smaller nonempty boundary. Four-variable SAT and UNSAT
+controls exercise the fix. On a [separate replay](benchmarks/atlas43/corrected.py)
+of all 120 inputs with 2 s discovery, the frontend kept the same
+14 verified decisions and all 13 proof hashes. It found no extra solves.

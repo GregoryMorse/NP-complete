@@ -48,7 +48,8 @@ returned identical verified graph-parity proofs of 9,740,740 additions
 and 701,872,667 bytes. Version 3.4 took 2.062 s to solve and 9.56 s
 to check. Version 3.5 took 2.027 s and 9.59 s. This isolates a
 completion deadline loss. Neither score includes the rerun.
-The default window remains unchanged.
+The scored runs used the original 1 s default. A [later controller
+update](../atlas43/README.md) raised it to 5 s.
 
 ## Reproduction
 

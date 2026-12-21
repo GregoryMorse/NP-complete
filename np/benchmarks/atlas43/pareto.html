@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas SAT · Competition coverage</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:32px 18px 56px;max-width:1060px;background:#f7f7f4;color:#142e38;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{border-top:5px solid #006c63;padding-top:20px}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.13;letter-spacing:-.04em;margin:8px 0}
+p{margin:8px 0 18px;max-width:75ch;color:#495f66}
+small,label{font-size:13px;font-weight:650}
+small{color:#006c63;letter-spacing:.1em}
+form{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:24px 0 12px}
+select,input,button{display:block;color:inherit;background:white;font:15px system-ui;border:1px solid #aebcbc;border-radius:5px;padding:8px;min-height:40px;margin-top:3px;max-width:100%}
+button,summary,select{cursor:pointer}
+button{color:white;background:#15454d;padding-inline:16px}
+:focus-visible{outline:3px solid #e29b34}
+#totals{padding:10px 0;font-weight:630}
+details{border-bottom:1px solid #d5deda}
+details[open]{background:#fff}
+summary,.head{display:grid;grid-template-columns: minmax(0,1.3fr) minmax(0,1fr) 80px 84px;gap:18px;align-items:center;padding:11px 10px}
+.head{font-size:13px;font-weight:600;background:#dae6e3}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:#e5efeb}
+summary span:first-child{overflow-wrap:anywhere}
+summary span:first-child:before{content:"+ ";color:#006c63;font-weight:bold}
+details[open] summary span:first-child:before{content:"− "}
+summary b,.head span:nth-child(n+3){text-align:right}
+.track{display:block;background:#e4e9e7;height:13px}
+.track i{display:block;background:#00766b;height:100%}
+.scroll{overflow:auto;padding:0 10px 12px}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
+th,td{text-align:right;padding:6px;border-bottom:1px solid #d5deda}
+th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}
+tr.lost{background:#fff3dc}
+@media(max-width:630px){.head,summary{font-size:13px;grid-template-columns:minmax(0,1fr) 16% 58px 54px;gap:6px;padding:9px 3px}.head{font-size:11px}}
+</style>
+<header>
+<small>ATLAS SAT &nbsp;·&nbsp; STUDY 43</small>
+<h1>Where did Atlas miss?</h1>
+<p>120 Main Track inputs from 2020–2026. Each run used the same frontend, a 60 s solve limit and 4 GB of memory. Shared misses count an input once when none of the three configurations verified an answer.</p>
+</header>
+<form id="filters">
+<label>Count misses for<select id="arm"><option value="all">All three together</option><option value="0">Atlas + CaDiCaL</option><option value="1">Atlas + Kissat</option><option value="2">Atlas + AE</option></select></label>
+<label>Year<select id="year"><option value="">All years</option></select></label>
+<label>Archive status<select id="status"><option value="">All statuses</option><option>SAT</option><option>UNSAT</option><option>UNKNOWN</option></select></label>
+<label>Past input locks<select id="prior"><option value="">Either</option><option value="0">No match</option><option value="1">Match</option></select></label>
+<label>Family or GBD ID<input type="search" id="query" placeholder="Filter inputs"></label>
+<button type="reset">Reset</button>
+</form>
+<div id="totals" aria-live="polite"></div>
+<p>Bars compare miss counts with the largest count in view. Share is cumulative across families. Open a row for individual results in seconds. Shading marks misses. F means the frontend decided the case. OOM means memory limit. CT means proof check timeout.</p>
+<div class="head"><span>Family</span><span>Misses</span><span>Miss / N</span><span>Share</span></div>
+<main id="families"></main>
+<noscript>Open RESULTS.md for the static tables.</noscript>
+<script id="data" type="application/json">
+[
+{"year":2020,"family":"miter","gbd":"b7f30726f549bf71492647d7e386c1f3","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2026,"family":"multiplier-circuit-miters","gbd":"c7449e5bc5ef75a69f8a454c13d371de","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2026,"family":"cyclic-anti-bandwidth","gbd":"8456155de4cd22425ec479f75af089c2","status":"SAT","answer":"SAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2021,"family":"argumentation","gbd":"9754fc1acf450ee2ed2083a211cfa487","status":"SAT","answer":"SAT","prior":0,"hits":[true,false,false],"values":["14.006","TO","TO"],"path":"CDCL"},
+{"year":2023,"family":"modcircuits","gbd":"0336f81b60baac5b8f481dd3c32861a5","status":"SAT","answer":"SAT","prior":0,"hits":[true,true,false],"values":["39.653","25.451","TO"],"path":"CDCL"},
+{"year":2020,"family":"miter","gbd":"770180d477dbbf2d68c8812bb0a235e5","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[true,true,true],"values":["29.827","13.594","14.732"],"path":"CDCL"},
+{"year":2026,"family":"mosoi-289","gbd":"f8a3fae231fe11905d91db3fb6c42449","status":"UNKNOWN","answer":"UNKNOWN","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2026,"family":"trigonometric-functions","gbd":"bd0b055b890a9ace598a0c4aba40de30","status":"UNSAT","answer":"UNSAT","prior":1,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2020,"family":"stedman-triples","gbd":"11f7856b53db9263e48e81a61b0573fd","status":"SAT","answer":"SAT","prior":0,"hits":[false,false,true],"values":["TO","TO","13.782"],"path":"CDCL"},
+{"year":2020,"family":"antibandwidth","gbd":"32076b11a5d315b752dfdc106c861cb1","status":"SAT","answer":"SAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2023,"family":"hashtable-safety","gbd":"bc7dc7a83b442a2bf4cf8cae3f0e0faa","status":"UNSAT","answer":"UNSAT","prior":1,"hits":[false,false,false],"values":["OOM","OOM","OOM"],"path":"CDCL"},
+{"year":2023,"family":"hashtable-safety","gbd":"6e31e88a5dadaa3876eb5ff4293134c2","status":"UNSAT","answer":"UNSAT","prior":1,"hits":[false,false,false],"values":["OOM","OOM","OOM"],"path":"CDCL"},
+{"year":2024,"family":"hamiltonian","gbd":"57f4ea7ab160d996e38e69fac59869c4","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,true,true],"values":["TO","28.033","33.017"],"path":"CDCL"},
+{"year":2021,"family":"tree-decomposition","gbd":"82cad197a0b7919f1f51ec51f7267e6f","status":"UNSAT","answer":"UNSAT","prior":1,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2022,"family":"hardware-model-checking","gbd":"925c82e25f5391fc2f1f7a4a9e093cec","status":"UNKNOWN","answer":"UNKNOWN","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2022,"family":"independent-set-reconfiguration","gbd":"6901858f1edbe3b1d327902dab720326","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2021,"family":"scheduling","gbd":"ba5451cace1bb09e2d36b9f34c19146e","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2021,"family":"sum-of-3-cubes","gbd":"8d0d8d3bf320c710d2691ff31032dc01","status":"UNKNOWN","answer":"UNKNOWN","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2025,"family":"algorithm-equivalence-checking","gbd":"8e1f70e59050693ef128bee0092a7f5f","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2025,"family":"ordering-principle-xor","gbd":"22c8d6aa86d51e15ef5ab37479eda22b","status":"UNSAT","answer":"UNSAT","prior":1,"hits":[true,true,true],"values":["F 0.098","F 0.096","F 0.092"],"path":"order"},
+{"year":2023,"family":"risc-instruction-removal-golcrest","gbd":"2e808d215e4155379a847b146ef38b34","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2020,"family":"random-csp","gbd":"bd3f31c8c7ee0810b9853a88eb626b81","status":"SAT","answer":"SAT","prior":1,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2023,"family":"interval-matching","gbd":"b6c6f1081dbb672e8294685d03326b09","status":"UNSAT","answer":"UNSAT","prior":1,"hits":[true,true,true],"values":["F 0.057","F 0.054","F 0.050"],"path":"component-hall"},
+{"year":2020,"family":"scheduling","gbd":"ba71e5c87a5d9db532d1c60299dea50c","status":"SAT","answer":"SAT","prior":0,"hits":[false,false,true],"values":["TO","TO","40.406"],"path":"CDCL"},
+{"year":2024,"family":"miter","gbd":"c8e64404361f2426490d39459832c66a","status":"SAT","answer":"SAT","prior":0,"hits":[true,true,true],"values":["8.970","10.181","21.765"],"path":"CDCL"},
+{"year":2023,"family":"profitable-robust-production","gbd":"d66ab8bce1b8979dbd26b3c220e817be","status":"SAT","answer":"SAT","prior":1,"hits":[false,false,false],"values":["OOM","TO","TO"],"path":"CDCL"},
+{"year":2024,"family":"scheduling","gbd":"2a15a30186afdad41a49c5c5366d01be","status":"SAT","answer":"SAT","prior":0,"hits":[true,true,true],"values":["22.380","16.754","33.546"],"path":"CDCL"},
+{"year":2025,"family":"purdom-instances","gbd":"e318e2ac78b473091c3c2197afd7fc98","status":"SAT","answer":"SAT","prior":0,"hits":[true,true,true],"values":["23.012","12.473","21.047"],"path":"CDCL"},
+{"year":2026,"family":"lights-out","gbd":"0efcbd10294eb001b16b4d126923372f","status":"UNSAT","answer":"UNSAT","prior":1,"hits":[true,true,true],"values":["F 0.011","F 0.013","F 0.010"],"path":"graph"},
+{"year":2025,"family":"scheduling","gbd":"081f111af59344b61346367a930e24f6","status":"SAT","answer":"SAT","prior":0,"hits":[true,true,true],"values":["0.010","0.023","0.021"],"path":"CDCL"},
+{"year":2021,"family":"at-least-two-sol","gbd":"070fde310eca4ddf6967896052efcb30","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[true,true,true],"values":["12.543","1.632","3.515"],"path":"CDCL"},
+{"year":2021,"family":"ktf","gbd":"15ba9eb4b0035fb6ed11a03c7df21870","status":"UNKNOWN","answer":"UNKNOWN","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2025,"family":"belpyramid-puzzle","gbd":"f37757b26c83935780be4f814f8ea401","status":"SAT","answer":"SAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2025,"family":"set-covering","gbd":"663bb5659e42c2c75f74354f48895302","status":"UNSAT","answer":"UNSAT","prior":1,"hits":[true,true,true],"values":["9.690","9.174","19.445"],"path":"CDCL"},
+{"year":2025,"family":"algorithm-equivalence-checking","gbd":"d4256f750a8db53113c128b397722443","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2020,"family":"coloring","gbd":"cdd131110acc861a5a01fae6c4936c91","status":"SAT","answer":"SAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2020,"family":"influence-maximization","gbd":"f32bb347996c351bc3e9a91c58e8601d","status":"SAT","answer":"SAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2021,"family":"perfect-matching","gbd":"9a296539e33398c9ae36663371a63b39","status":"UNSAT","answer":"UNSAT","prior":1,"hits":[true,true,true],"values":["F 0.010","F 0.009","F 0.011"],"path":"implied-component"},
+{"year":2021,"family":"hypertree-decomposition","gbd":"5e933a625099cc1ec6a8299a7848a2ae","status":"SAT","answer":"SAT","prior":1,"hits":[false,false,false],"values":["OOM","TO","TO"],"path":"CDCL"},
+{"year":2024,"family":"scheduling","gbd":"1afa2d7a3d817c3149da432eece66da8","status":"SAT","answer":"SAT","prior":0,"hits":[true,true,true],"values":["21.970","16.709","16.020"],"path":"CDCL"},
+{"year":2021,"family":"sorting-networks","gbd":"74acaa627ddc5fdab40d62172f56a827","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2021,"family":"stedman-triples","gbd":"d42c9f674dcabd62a43c0d4b9b495c2a","status":"SAT","answer":"SAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2026,"family":"allowable-seqence","gbd":"776ff89b72b0f6290d69af6f95e13182","status":"SAT","answer":"SAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2020,"family":"hypertree-decomposition","gbd":"6b4f076f8ed55503b6a417dfe76dd35b","status":"SAT","answer":"SAT","prior":0,"hits":[false,false,false],"values":["OOM","TO","TO"],"path":"CDCL"},
+{"year":2024,"family":"scheduling","gbd":"44c25de7963c45e92a2407ad839f6e8b","status":"SAT","answer":"SAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2022,"family":"hardware-model-checking","gbd":"e436f6303d3f499969eafe05b0914a4b","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,false,false],"values":["OOM","TO","TO"],"path":"CDCL"},
+{"year":2024,"family":"subgraph-isomorphism","gbd":"39fba35826ce8c87cd8e8de1969b2dd2","status":"UNSAT","answer":"UNSAT","prior":1,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2023,"family":"long-learned-clauses","gbd":"a64f3c1afd7e0f6165efbe9fc2fc8003","status":"UNSAT","answer":"UNSAT","prior":1,"hits":[true,true,true],"values":["F 0.006","F 0.006","F 0.005"],"path":"graph"},
+{"year":2025,"family":"equivalence-checking","gbd":"f626408ec204fd8e1a7924d0e59672e9","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2024,"family":"hamiltonian","gbd":"f296fe701a562022c0de0cf565fbca7d","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[true,true,true],"values":["35.383","13.373","19.916"],"path":"CDCL"},
+{"year":2024,"family":"random-circuits","gbd":"71ec94c233016219e12d671594dc88e5","status":"SAT","answer":"SAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2021,"family":"minimal-superpermutation","gbd":"5584cc467c09d0cab489238275c2b92e","status":"SAT","answer":"SAT","prior":1,"hits":[true,false,true],"values":["58.236","TO","12.424"],"path":"CDCL"},
+{"year":2025,"family":"hamiltonian","gbd":"a497d784c61c330f012dcd80d44dcd43","status":"SAT","answer":"SAT","prior":0,"hits":[true,true,true],"values":["0.835","0.090","0.508"],"path":"CDCL"},
+{"year":2023,"family":"trigonometric-functions","gbd":"8fa526d20599ca8c3d613e9066d62e61","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2023,"family":"social-golfer","gbd":"10196804504080e7107809a2e5b3bfcc","status":"SAT","answer":"SAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2025,"family":"belpyramid-puzzle","gbd":"fdc4dd704e4d93a50fafb1debd8a6789","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2024,"family":"scheduling","gbd":"7f7109dce621ef361a72b3e8cee9a962","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[true,true,true],"values":["0.809","0.665","1.016"],"path":"CDCL"},
+{"year":2022,"family":"hardware-model-checking","gbd":"c2596b3f0d779d532a667962b1e54b42","status":"SAT","answer":"SAT","prior":0,"hits":[false,false,false],"values":["OOM","OOM","OOM"],"path":"CDCL"},
+{"year":2022,"family":"tseitin-formulas","gbd":"c23aed727ae2d9cbb888d771991995aa","status":"UNSAT","answer":"UNSAT","prior":1,"hits":[true,true,true],"values":["F 0.008","F 0.008","F 0.006"],"path":"graph"},
+{"year":2020,"family":"influence-maximization","gbd":"f26488d372f40f324eda70753bcc66ec","status":"SAT","answer":"SAT","prior":0,"hits":[true,true,false],"values":["47.386","34.583","TO"],"path":"CDCL"},
+{"year":2026,"family":"graph-coloring","gbd":"fbbfbee9e6cba8bca18fbcfc23dcfcb6","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[true,true,true],"values":["F 0.020","F 0.021","F 0.020"],"path":"clique-hall"},
+{"year":2025,"family":"rbsat","gbd":"a8608545f9ae0462c7426e71a0e3e634","status":"SAT","answer":"SAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2024,"family":"independent-set","gbd":"2b032f8a8976a302ad125eb50a3e8445","status":"SAT","answer":"SAT","prior":1,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2022,"family":"software-verification","gbd":"16a0949c23ac67c57c5773403daaca60","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2025,"family":"belpyramid-puzzle","gbd":"27cb3a6ca772613c5998d7f78a55ba45","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2023,"family":"profitable-robust-production","gbd":"150b5f8cac40bb4e0fcbdd65c3c04701","status":"UNKNOWN","answer":"UNKNOWN","prior":0,"hits":[false,false,false],"values":["OOM","OOM","OOM"],"path":"CDCL"},
+{"year":2025,"family":"argumentation","gbd":"674affb219c049cdbff1b65a6b7bedcc","status":"SAT","answer":"SAT","prior":0,"hits":[false,true,false],"values":["TO","13.473","TO"],"path":"CDCL"},
+{"year":2022,"family":"random-csp","gbd":"b8e3b884886922343f5cb72d92c24b97","status":"SAT","answer":"SAT","prior":0,"hits":[true,false,false],"values":["6.253","TO","TO"],"path":"CDCL"},
+{"year":2021,"family":"hardware-verification","gbd":"594129eb92220cd847e7073b03840458","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2022,"family":"tensors","gbd":"7a67847b81b414d659f005200cf56f6b","status":"SAT","answer":"SAT","prior":1,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2020,"family":"petrinet-concurrency","gbd":"21fc09c6badfc60aaa85cae664023cc6","status":"UNKNOWN","answer":"UNKNOWN","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2026,"family":"stable-semantics","gbd":"958fd8bd1936e5bad8cbccae492edd81","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[true,false,false],"values":["26.878","CT","TO"],"path":"CDCL"},
+{"year":2020,"family":"termination-analysis","gbd":"d8e3290dab78fcd69c92a73c03f70630","status":"SAT","answer":"SAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2020,"family":"hgen","gbd":"c4640fb558ccbad86694363a933084a5","status":"SAT","answer":"SAT","prior":1,"hits":[true,true,false],"values":["9.077","41.454","TO"],"path":"CDCL"},
+{"year":2020,"family":"cover","gbd":"4e6ed02919858555623b578af7bb9ce5","status":"UNKNOWN","answer":"UNKNOWN","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2026,"family":"school-timetabling","gbd":"1680176921bab3f01c4f7c33791c8c23","status":"UNKNOWN","answer":"UNKNOWN","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2024,"family":"rbsat","gbd":"5e5fe73a2e0ffc8e19873298566919fb","status":"SAT","answer":"SAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2026,"family":"greentao","gbd":"d4a6b1a299c7a8ad6ea9769abcc60507","status":"UNKNOWN","answer":"UNKNOWN","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2026,"family":"count","gbd":"fbd9968f5067604694f11f14c07c5527","status":"UNSAT","answer":"UNSAT","prior":1,"hits":[true,true,true],"values":["F 0.058","F 0.061","F 0.061"],"path":"modular"},
+{"year":2021,"family":"at-least-two-sol","gbd":"cdf559a186b55457ce49516ec323e907","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2022,"family":"hardware-model-checking","gbd":"3cbd82017c4a304c014dd87a69f6028c","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,false,false],"values":["OOM","TO","TO"],"path":"CDCL"},
+{"year":2021,"family":"petrinet-concurrency","gbd":"d2ec1de194269f98dff6608ff097d031","status":"SAT","answer":"SAT","prior":0,"hits":[true,true,true],"values":["5.516","2.854","5.249"],"path":"CDCL"},
+{"year":2022,"family":"scheduling","gbd":"372021735d9e46002b862aa2a038a818","status":"UNSAT","answer":"UNSAT","prior":1,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2024,"family":"pythagorean-triples","gbd":"f561c52b987bdb9031a477864070b759","status":"SAT","answer":"SAT","prior":0,"hits":[true,false,true],"values":["1.562","TO","31.508"],"path":"CDCL"},
+{"year":2024,"family":"subgraph-isomorphism","gbd":"af750c18578d52e60472315692ad83c0","status":"SAT","answer":"SAT","prior":0,"hits":[true,true,true],"values":["4.239","3.704","3.945"],"path":"CDCL"},
+{"year":2021,"family":"test-configuration","gbd":"8ab56bb3b674e4afae5a61b2bf3a747a","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2025,"family":"oddball-weighing","gbd":"296fd43ed40e242875984420f29be73f","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2022,"family":"software-verification","gbd":"c98459d6a1763d809729e276b9c4cbbd","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,false,false],"values":["OOM","TO","TO"],"path":"CDCL"},
+{"year":2026,"family":"graph-coloring","gbd":"7372171e2e794a98cda6540676608f32","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[true,true,true],"values":["F 0.040","F 0.040","F 0.041"],"path":"clique-hall"},
+{"year":2025,"family":"ramsey-numbers","gbd":"99bd0555ca704df05fcaf6f9b84c7eef","status":"UNKNOWN","answer":"UNKNOWN","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2025,"family":"tournament","gbd":"f4ca5fca83e870d2ed56f2b00b074ed4","status":"SAT","answer":"SAT","prior":1,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2024,"family":"miter","gbd":"e371cd7cdde3e7ccb9834290fd4a92d0","status":"SAT","answer":"SAT","prior":0,"hits":[false,false,false],"values":["OOM","OOM","OOM"],"path":"CDCL"},
+{"year":2021,"family":"planning","gbd":"1a3320d3cf32f211b3e7b875745713e2","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2024,"family":"scheduling","gbd":"74f145bb935650f5c982d7eec6967945","status":"SAT","answer":"SAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2022,"family":"software-verification","gbd":"b3cf73d0383f781adf09a2192fa03a15","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2023,"family":"brent-equations","gbd":"6e9cae5108bd423666c73aaace197769","status":"SAT","answer":"SAT","prior":1,"hits":[false,true,false],"values":["TO","49.632","TO"],"path":"CDCL"},
+{"year":2025,"family":"clique-coloring","gbd":"110f8eb8b9b80204fe955ea0973bbb00","status":"UNKNOWN","answer":"UNSAT","prior":0,"hits":[true,true,true],"values":["F 0.082","F 0.082","F 0.082"],"path":"colour-hall"},
+{"year":2025,"family":"mechanical-master-key","gbd":"5d62e4d7ab116c477c8d4f5bd36907de","status":"UNKNOWN","answer":"UNKNOWN","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2021,"family":"relational-dependencies","gbd":"9c4892c9ac4e9f5d83d33b5210e7af4e","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[true,true,true],"values":["0.440","2.281","2.533"],"path":"CDCL"},
+{"year":2020,"family":"clique-width","gbd":"172ecb98a80b859e62612ff192a53729","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2020,"family":"coloring","gbd":"aff1b7e42aafff200fb43c5654004d72","status":"SAT","answer":"SAT","prior":0,"hits":[false,true,false],"values":["OOM","31.109","TO"],"path":"CDCL"},
+{"year":2026,"family":"hardware-verification","gbd":"12cd0c3196589ac8105653cbfe613fc6","status":"UNSAT","answer":"UNSAT","prior":1,"hits":[true,true,true],"values":["11.157","4.398","4.008"],"path":"CDCL"},
+{"year":2021,"family":"pigeon-hole","gbd":"3aef3d8d02941ba7ddb18adc128259ae","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2023,"family":"brent-equations","gbd":"eca3692344e30ae83a49158b5baf3372","status":"SAT","answer":"SAT","prior":1,"hits":[true,true,true],"values":["0.320","8.642","1.112"],"path":"CDCL"},
+{"year":2026,"family":"boxfolding","gbd":"da6fae94ae1b1cedcced7169df02a762","status":"SAT","answer":"SAT","prior":1,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2024,"family":"argumentation","gbd":"e84b00b1f134e0e071a2baf54cfc90e8","status":"UNSAT","answer":"UNSAT","prior":1,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2021,"family":"hamiltonian-cycle","gbd":"d21b66364fecc9fc7aabbbb981274612","status":"SAT","answer":"SAT","prior":0,"hits":[false,true,true],"values":["TO","45.725","49.600"],"path":"CDCL"},
+{"year":2021,"family":"scheduling","gbd":"8226a866770c4e3da127e54ca0dbd496","status":"SAT","answer":"SAT","prior":0,"hits":[false,true,true],"values":["TO","25.598","44.215"],"path":"CDCL"},
+{"year":2025,"family":"multiplier-verification","gbd":"a70883771fd1c210d94a916d52510a3a","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[true,true,true],"values":["0.619","21.105","1.752"],"path":"CDCL"},
+{"year":2021,"family":"sliding-puzzle","gbd":"3d8792b5f559f33ea583a09c33f683b1","status":"SAT","answer":"SAT","prior":1,"hits":[true,true,true],"values":["F 0.050","F 0.050","F 0.052"],"path":"planning"},
+{"year":2023,"family":"tseitin-formulas","gbd":"ff5170c690129f8c94658e82b6aab05c","status":"UNSAT","answer":"UNSAT","prior":1,"hits":[true,true,true],"values":["F 0.006","F 0.006","F 0.006"],"path":"graph"},
+{"year":2023,"family":"miter","gbd":"0811f761eee5e4ef28196fd98884a67b","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2024,"family":"heule-folkman","gbd":"461df1a7056560279d532bc2743022b6","status":"SAT","answer":"SAT","prior":1,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2023,"family":"set-covering","gbd":"63159b6b10c3d6832bd5944e05d78b11","status":"SAT","answer":"SAT","prior":0,"hits":[true,false,true],"values":["1.505","TO","48.771"],"path":"CDCL"},
+{"year":2025,"family":"clique-coloring","gbd":"21415e807689ea75536e846a24623de1","status":"UNKNOWN","answer":"UNSAT","prior":0,"hits":[true,true,true],"values":["F 0.149","F 0.147","F 0.148"],"path":"colour-hall"},
+{"year":2026,"family":"graph-coloring","gbd":"1fac905143027e3bf0932c09f427aa15","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[true,true,true],"values":["F 0.019","F 0.018","F 0.019"],"path":"clique-hall"},
+{"year":2024,"family":"hypertree-decomposition","gbd":"a5fc113e7d4899f4e4af14b87b6fd6ae","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2022,"family":"cellular-automata","gbd":"02627689047d06fbb642eef14768d751","status":"UNSAT","answer":"UNSAT","prior":0,"hits":[false,false,true],"values":["TO","TO","32.600"],"path":"CDCL"},
+{"year":2026,"family":"school-timetabling","gbd":"fa3e27fb7209620b792d5c75a75d669b","status":"UNKNOWN","answer":"UNKNOWN","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"},
+{"year":2026,"family":"ntil","gbd":"553b056f2651fdc182ca74174aa8ea10","status":"UNKNOWN","answer":"UNKNOWN","prior":0,"hits":[false,false,false],"values":["TO","TO","TO"],"path":"CDCL"}
+]
+</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const source=JSON.parse(el("data").textContent);
+const put=(parent,type,text,cls)=>{
+  const node=document.createElement(type);
+  if(text!==undefined) node.textContent=text;
+  if(cls) node.className=cls;
+  parent.append(node);
+  return node;
+};
+for(const year of [...new Set(source.map(c=>c.year))].sort()) put(el("year"),"option",year);
+function render(){
+  const arm=el("arm").value, year=el("year").value, status=el("status").value;
+  const prior=el("prior").value, query=el("query").value.trim().toLowerCase();
+  const grouped=new Map();
+  let total=0, lost=0;
+  for(const c of source){
+    if(year && String(c.year)!==year || status && status!==c.status || prior && prior!==String(c.prior)) continue;
+    if(query && !(c.family+" "+c.gbd).toLowerCase().includes(query)) continue;
+    if(!grouped.has(c.family)) grouped.set(c.family,{name:c.family,miss:0,items:[]});
+    const group=grouped.get(c.family);
+    const miss=arm==="all" ? !c.hits.includes(true) : !c.hits[Number(arm)];
+    group.items.push({c,miss});
+    total++;
+    if(miss){ group.miss++; lost++; }
+  }
+  el("totals").textContent=lost+" misses · "+(total-lost)+" verified · "+total+" inputs · "+grouped.size+" families";
+  const list=[...grouped.values()].sort((a,b)=>b.miss-a.miss || (a.name<b.name?-1:1));
+  const root=el("families");
+  root.replaceChildren();
+  let cum=0;
+  for(const group of list){
+    cum+=group.miss;
+    const det=put(root,"details"), row=put(det,"summary");
+    put(row,"span",group.name);
+    put(put(row,"span",undefined,"track"),"i").style.width=(100*group.miss/Math.max(1,list[0].miss))+"%";
+    put(row,"b",group.miss+" / "+group.items.length);
+    put(row,"b",lost ? (100*cum/lost).toFixed(1)+"%" : "–");
+    const table=put(put(det,"div",undefined,"scroll"),"table");
+    const header=put(table,"tr");
+    for(const title of ["Year","GBD ID","Answer","CaDiCaL","Kissat","AE","Path"]) put(header,"th",title);
+    for(const {c,miss} of group.items){
+      const tr=put(table,"tr",undefined,miss?"lost":"");
+      for(const field of [c.year,c.gbd,c.answer,...c.values,c.path]) put(tr,"td",field);
+    }
+  }
+}
+el("filters").addEventListener("input",render);
+el("filters").addEventListener("reset",()=>setTimeout(render,0));
+render();
+</script>
+</html>

@@ -1,5 +1,14 @@
 # Atlas SAT
 
+[Atlas 3.5.2](../benchmarks/atlas43/README.md) fixes a choice-cycle
+crash found during a longer discovery test. The controller now allows
+5 s total for a committed proof while keeping discovery at 100 ms.
+In the [seven-year workload sample](../benchmarks/atlas43/RESULTS.md)
+the frozen 3.5.1 frontend with the new controller verified 40/120
+with each of three backends, covering 49 distinct inputs between them.
+A separate 3.5.2 frontend replay preserved all 14 structural decisions.
+[Explore the family breakdown offline](../benchmarks/atlas43/pareto.html).
+
 [Atlas 3.5 and 3.5.1](../benchmarks/atlas41/README.md) use folded
 clique slots for exact counts and forward sequential counters. The
 3.5 frontend closed 32/32 retired exact-count UNSAT neighbors and

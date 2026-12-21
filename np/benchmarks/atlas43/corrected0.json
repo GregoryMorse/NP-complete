@@ -1,0 +1,487 @@
+{
+  "primary": "2311b2506f87636463a873282f22759f219ebe9865fe990b8f098bbc09f180c4",
+  "front_ms": 2000,
+  "front": "cf2c42878c8e6619032031983192e6e32e40db15680d1d985b53fb884faf5202",
+  "trials": [
+    {
+      "gbd": "b7f30726f549bf71492647d7e386c1f3",
+      "status": "UNKNOWN",
+      "seconds": 0.06169186346232891,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "c7449e5bc5ef75a69f8a454c13d371de",
+      "status": "UNKNOWN",
+      "seconds": 0.1017085574567318,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "8456155de4cd22425ec479f75af089c2",
+      "status": "UNKNOWN",
+      "seconds": 0.002973930910229683,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "9754fc1acf450ee2ed2083a211cfa487",
+      "status": "UNKNOWN",
+      "seconds": 0.030066385865211487,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "0336f81b60baac5b8f481dd3c32861a5",
+      "status": "UNKNOWN",
+      "seconds": 0.12008212134242058,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "770180d477dbbf2d68c8812bb0a235e5",
+      "status": "UNKNOWN",
+      "seconds": 0.030896427109837532,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "f8a3fae231fe11905d91db3fb6c42449",
+      "status": "UNKNOWN",
+      "seconds": 0.08079442754387856,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "bd0b055b890a9ace598a0c4aba40de30",
+      "status": "UNKNOWN",
+      "seconds": 0.002956511452794075,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "11f7856b53db9263e48e81a61b0573fd",
+      "status": "UNKNOWN",
+      "seconds": 0.05197681114077568,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "32076b11a5d315b752dfdc106c861cb1",
+      "status": "UNKNOWN",
+      "seconds": 0.0029500238597393036,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "bc7dc7a83b442a2bf4cf8cae3f0e0faa",
+      "status": "UNKNOWN",
+      "seconds": 0.002538427710533142,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "6e31e88a5dadaa3876eb5ff4293134c2",
+      "status": "UNKNOWN",
+      "seconds": 0.0025521349161863327,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "57f4ea7ab160d996e38e69fac59869c4",
+      "status": "UNKNOWN",
+      "seconds": 0.008400695398449898,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "82cad197a0b7919f1f51ec51f7267e6f",
+      "status": "UNKNOWN",
+      "seconds": 0.0029143448919057846,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "925c82e25f5391fc2f1f7a4a9e093cec",
+      "status": "UNKNOWN",
+      "seconds": 0.0503119844943285,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "6901858f1edbe3b1d327902dab720326",
+      "status": "UNKNOWN",
+      "seconds": 0.060932571068406105,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "ba5451cace1bb09e2d36b9f34c19146e",
+      "status": "UNKNOWN",
+      "seconds": 0.07563957199454308,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "8d0d8d3bf320c710d2691ff31032dc01",
+      "status": "UNKNOWN",
+      "seconds": 0.003748144954442978,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "8e1f70e59050693ef128bee0092a7f5f",
+      "status": "UNKNOWN",
+      "seconds": 0.034927425906062126,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "22c8d6aa86d51e15ef5ab37479eda22b",
+      "status": "UNSAT",
+      "seconds": 0.07303973101079464,
+      "path": "order",
+      "proof": "07cbaa65bed3209775a88645226c15a2a90d52fe06294b91d474f0c12a04d9ee",
+      "certificate": "LRAT"
+    },
+    {
+      "gbd": "2e808d215e4155379a847b146ef38b34",
+      "status": "UNKNOWN",
+      "seconds": 0.0028325915336608887,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "bd3f31c8c7ee0810b9853a88eb626b81",
+      "status": "UNKNOWN",
+      "seconds": 0.02660871110856533,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "b6c6f1081dbb672e8294685d03326b09",
+      "status": "UNSAT",
+      "seconds": 0.03413909673690796,
+      "path": "component-hall",
+      "proof": "875903a869c4f46d5b320452489445235bdb001e154c8e0c20e9984dfa724bc5",
+      "certificate": "LRAT"
+    },
+    {
+      "gbd": "ba71e5c87a5d9db532d1c60299dea50c",
+      "status": "UNKNOWN",
+      "seconds": 0.0034115593880414963,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "c8e64404361f2426490d39459832c66a",
+      "status": "UNKNOWN",
+      "seconds": 0.0022965241223573685,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "d66ab8bce1b8979dbd26b3c220e817be",
+      "status": "UNKNOWN",
+      "seconds": 0.0023737456649541855,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "2a15a30186afdad41a49c5c5366d01be",
+      "status": "UNKNOWN",
+      "seconds": 0.002489296719431877,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "e318e2ac78b473091c3c2197afd7fc98",
+      "status": "UNKNOWN",
+      "seconds": 0.014731127768754959,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "0efcbd10294eb001b16b4d126923372f",
+      "status": "UNSAT",
+      "seconds": 0.009441211819648743,
+      "path": "graph",
+      "proof": "148d70b4dd31cbf63d73f053da60ca595e0a31751522018fc6d595eea4fbf80e",
+      "certificate": "LRAT"
+    },
+    {
+      "gbd": "081f111af59344b61346367a930e24f6",
+      "status": "UNKNOWN",
+      "seconds": 0.0050004832446575165,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "070fde310eca4ddf6967896052efcb30",
+      "status": "UNKNOWN",
+      "seconds": 0.09278376586735249,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "15ba9eb4b0035fb6ed11a03c7df21870",
+      "status": "UNKNOWN",
+      "seconds": 0.044925594702363014,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "f37757b26c83935780be4f814f8ea401",
+      "status": "UNKNOWN",
+      "seconds": 0.16191143728792667,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "663bb5659e42c2c75f74354f48895302",
+      "status": "UNKNOWN",
+      "seconds": 0.028346600010991096,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "d4256f750a8db53113c128b397722443",
+      "status": "UNKNOWN",
+      "seconds": 0.030730996280908585,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "cdd131110acc861a5a01fae6c4936c91",
+      "status": "UNKNOWN",
+      "seconds": 0.0037870556116104126,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "f32bb347996c351bc3e9a91c58e8601d",
+      "status": "UNKNOWN",
+      "seconds": 0.07204635813832283,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "9a296539e33398c9ae36663371a63b39",
+      "status": "UNSAT",
+      "seconds": 0.007225066423416138,
+      "path": "implied-component",
+      "proof": "bbf29e2fe2184e2b177699471deb485bc80dab7884cce59cd537fd7665e27fdb",
+      "certificate": "LRAT"
+    },
+    {
+      "gbd": "5e933a625099cc1ec6a8299a7848a2ae",
+      "status": "UNKNOWN",
+      "seconds": 0.0032962672412395477,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "1afa2d7a3d817c3149da432eece66da8",
+      "status": "UNKNOWN",
+      "seconds": 1.650529706850648,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "74acaa627ddc5fdab40d62172f56a827",
+      "status": "UNKNOWN",
+      "seconds": 0.15749960392713547,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "d42c9f674dcabd62a43c0d4b9b495c2a",
+      "status": "UNKNOWN",
+      "seconds": 0.08232649974524975,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "776ff89b72b0f6290d69af6f95e13182",
+      "status": "UNKNOWN",
+      "seconds": 0.061850255355238914,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "6b4f076f8ed55503b6a417dfe76dd35b",
+      "status": "UNKNOWN",
+      "seconds": 0.0030159838497638702,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "44c25de7963c45e92a2407ad839f6e8b",
+      "status": "UNKNOWN",
+      "seconds": 0.02743266336619854,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "e436f6303d3f499969eafe05b0914a4b",
+      "status": "UNKNOWN",
+      "seconds": 0.002966923639178276,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "39fba35826ce8c87cd8e8de1969b2dd2",
+      "status": "UNKNOWN",
+      "seconds": 0.031033480539917946,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "a64f3c1afd7e0f6165efbe9fc2fc8003",
+      "status": "UNSAT",
+      "seconds": 0.003644082695245743,
+      "path": "graph",
+      "proof": "c31f7d9829b09b8716da584d43011d9433ae3dfbb743a4a8e428e937896198d5",
+      "certificate": "LRAT"
+    },
+    {
+      "gbd": "f626408ec204fd8e1a7924d0e59672e9",
+      "status": "UNKNOWN",
+      "seconds": 0.0019300878047943115,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "f296fe701a562022c0de0cf565fbca7d",
+      "status": "UNKNOWN",
+      "seconds": 0.008269814774394035,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "71ec94c233016219e12d671594dc88e5",
+      "status": "UNKNOWN",
+      "seconds": 0.25603590346872807,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "5584cc467c09d0cab489238275c2b92e",
+      "status": "UNKNOWN",
+      "seconds": 0.024758806452155113,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "a497d784c61c330f012dcd80d44dcd43",
+      "status": "UNKNOWN",
+      "seconds": 0.007854146882891655,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "8fa526d20599ca8c3d613e9066d62e61",
+      "status": "UNKNOWN",
+      "seconds": 0.0021644122898578644,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "10196804504080e7107809a2e5b3bfcc",
+      "status": "UNKNOWN",
+      "seconds": 0.09731389209628105,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "fdc4dd704e4d93a50fafb1debd8a6789",
+      "status": "UNKNOWN",
+      "seconds": 0.14562088623642921,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "7f7109dce621ef361a72b3e8cee9a962",
+      "status": "UNKNOWN",
+      "seconds": 0.017184756696224213,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "c2596b3f0d779d532a667962b1e54b42",
+      "status": "UNKNOWN",
+      "seconds": 0.002674359828233719,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    },
+    {
+      "gbd": "c23aed727ae2d9cbb888d771991995aa",
+      "status": "UNSAT",
+      "seconds": 0.004244023934006691,
+      "path": "graph",
+      "proof": "228ec2676a988535be5e9e23cbc8d7f8bf85f8c08254ac6ebd2d330d82264a23",
+      "certificate": "LRAT"
+    },
+    {
+      "gbd": "f26488d372f40f324eda70753bcc66ec",
+      "status": "UNKNOWN",
+      "seconds": 0.07536200806498528,
+      "path": "miss",
+      "proof": null,
+      "certificate": null
+    }
+  ]
+}

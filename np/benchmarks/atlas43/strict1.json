@@ -1,0 +1,68 @@
+{
+  "primary": "1366418a9cb8602c91229cc4b462d583b1a4425f3553d26c3cf126ac5d00a375",
+  "traces": [
+    {
+      "gbd": "110f8eb8b9b80204fe955ea0973bbb00",
+      "proof_sha256": "e862cc64015cdc8365b18740184445a2fbd04d00d599f3250e47c54932e2ad8f",
+      "rup": 117724,
+      "rat": 2825,
+      "pure": 2772,
+      "deleted": 0,
+      "retained": 21547
+    },
+    {
+      "gbd": "1fac905143027e3bf0932c09f427aa15",
+      "proof_sha256": "6c6d92ba5d0ebeb6112b23d3bff14bcb608138d21b4321edc072943ec15204d2",
+      "rup": 955,
+      "rat": 1515,
+      "pure": 990,
+      "deleted": 0,
+      "retained": 561
+    },
+    {
+      "gbd": "21415e807689ea75536e846a24623de1",
+      "proof_sha256": "045aae5d9820c3a57ba14de4c8d7b22c19f68ef8229f06862075355ba1f6defe",
+      "rup": 191746,
+      "rat": 3170,
+      "pure": 3150,
+      "deleted": 0,
+      "retained": 43681
+    },
+    {
+      "gbd": "7372171e2e794a98cda6540676608f32",
+      "proof_sha256": "45ee5863d1dee011a09f71f0f336e68fb669b7a71b6583794b31c0d41b4ee357",
+      "rup": 15325,
+      "rat": 25100,
+      "pure": 15600,
+      "deleted": 0,
+      "retained": 8151
+    },
+    {
+      "gbd": "fbbfbee9e6cba8bca18fbcfc23dcfcb6",
+      "proof_sha256": "7152faf90f42fb4d62a9018d3bbb9feaa2d47ea2a0623b92e2388d8b4719ace3",
+      "rup": 1276,
+      "rat": 2035,
+      "pure": 1320,
+      "deleted": 0,
+      "retained": 738
+    },
+    {
+      "gbd": "fbd9968f5067604694f11f14c07c5527",
+      "proof_sha256": "b43b1a3d586780b48c8a39cfd85dfbeabc7ceb42f382f8ba93295d92aae7f383",
+      "rup": 127606,
+      "rat": 64680,
+      "pure": 62837,
+      "deleted": 0,
+      "retained": 42615
+    },
+    {
+      "gbd": "ff5170c690129f8c94658e82b6aab05c",
+      "proof_sha256": "de8cd00ae23aa7b880b5327294d9804aecd8707196a85e54789873957dc7c883",
+      "rup": 3852,
+      "rat": 648,
+      "pure": 648,
+      "deleted": 3961,
+      "retained": 888
+    }
+  ]
+}
