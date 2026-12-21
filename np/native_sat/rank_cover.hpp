@@ -106,6 +106,35 @@ public:
             for (int j=1;j<=n;++j) if (edges[i][j]) adj[i].set(j);
         }
     }
+    // Each copy of a clique consumes one unit of the residual demand
+    // of every unsaturated member. Ties favor fresh incidences. Copies
+    // are allowed and need not form a Krausz decomposition.
+    bool multi(const Row &part,int d,int cap,Rows &groups,int &budget) const {
+        Row need(n+1);
+        for (int v:part) need[v]=d;
+        int left=d*int(part.size());
+        while (left && int(groups.size())<cap) {
+            int best=-1,size=0,score=0;
+            for (int j=0;j<int(cliques.size());++j) {
+                if ((budget-=n)<0) return false;
+                int a=0,b=0;
+                for (int v:part) if (need[v] && cliques[j][v]) {
+                    ++a;
+                    b+=need[v];
+                }
+                if (a>size || (a==size && b>score)) { best=j; size=a; score=b; }
+            }
+            if (best<0) return false;
+            groups.emplace_back();
+            for (int v:part) if (need[v] && cliques[best][v]) {
+                groups.back().push_back(v);
+                --need[v];
+                --left;
+            }
+        }
+        return !left;
+    }
+
     bool find(Rows &members) {
         try {
             enumerate({},all,{});

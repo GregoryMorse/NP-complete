@@ -183,6 +183,7 @@ import NPFormal.HallTransport
 import NPFormal.PrefixRanks
 import NPFormal.SharedRanks
 import NPFormal.BranchSlots
+import NPFormal.FoldedSlots
 import NPFormal.CliqueDual
 import NPFormal.BinaryHall
 import NPFormal.ComponentHall

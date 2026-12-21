@@ -3,7 +3,7 @@
 // sequential threshold counter supplies u mutually exclusive ranks.
 // Combine rank with occurrence number and certify the resulting Hall core.
 #include "domains.hpp"
-#include "stream.hpp"
+#include "rank_projection.hpp"
 
 namespace atlas {
 namespace {
@@ -222,9 +222,12 @@ struct Omission {
     Chain chain;
     Rows edge;
     int count=0;
+    Row selected;
+    Rows exclusions;
+    ranks::Projection routing;
     explicit Omission(const Formula &p):p(p),chain(p,demands) {}
 
-    bool recover() {
+    bool recover(Stats &st) {
         Row degree(2*p.vars+2);
         int ternary=0;
         for (auto &row:p.rows) {
@@ -258,6 +261,29 @@ struct Omission {
             int i=index[std::abs(r[0])],j=index[std::abs(r[1])];
             edge[i][j]=edge[j][i]=id;
         }
+        if (partition(n,k)) return true;
+
+        // A drop selects a false input. Lift the same signed exclusions
+        // to the one-based branch/fold interface used by exact counts.
+        selected.resize(n+1);
+        exclusions.assign(n+1,Row(n+1));
+        for (int i=0;i<n;++i) {
+            selected[i+1]=-chain.ordered[i];
+            for (int j=0;j<n;++j) exclusions[i+1][j+1]=edge[i][j];
+        }
+        if (!routing.prepare(exclusions,selected,k+1,int(p.rows.size()),p.vars,st)) return false;
+        int h=routing.h,L=chain.limit,r=routing.rank(h+1);
+        // Upper bounds for repair, gap definitions and conflicts,
+        // projection, demand resolution and the final Hall contraction.
+        int64_t cost=routing.prefix+5*n*L+4*r*(L+1)+n*r*(r-1)/2+
+            2*(h+1)*routing.roles+h*h*(h+1)/2+(h+1)*(L+2)+
+            (11*h*h*h-6*h*h-2*h)/3;
+        if (cost>2000000) return false;
+        routing.report(st);
+        return true;
+    }
+
+    bool partition(int n,int k) {
         group.assign(n,-1);
         Row deg(n);
         int fuel=100000;
@@ -300,7 +326,94 @@ struct Omission {
     // Close each row under conjunction before taking diagonal gaps.
     struct Prefix { int bit=0,lower=0,raw=0,carry=0,step=0; };
     struct Gap { int bit,start,stop,missing; };
-    void prove(Emit &t) const {
+    using Columns=std::vector<std::vector<Prefix>>;
+    using Events=std::vector<std::vector<Gap>>;
+
+    void diagonal(Emit &t,const Columns &m,Events &gaps,int r,Row &cover) const {
+        const int L=chain.limit;
+        for (int j=0;j<=L;++j) {
+            int i=r+j;
+            int a=j?m[i-1][j].bit:0,b=j<L?m[i][j+1].bit:0;
+            int v=++t.vars;
+            auto &e=gaps[r][i];
+            e={v,0,0,0};
+            Row def{v},rat,hints;
+            if (a) {
+                e.start=t.add({-v,a});
+                def.push_back(-a);
+                rat.push_back(-e.start);
+                hints.push_back(e.start);
+            }
+            if (b) {
+                e.stop=t.add({-v,-b});
+                def.push_back(b);
+                rat.push_back(-e.stop);
+                hints.push_back(e.stop);
+            }
+            cover.push_back(t.add(def,rat));
+            if (b) hints.push_back(m[i][j+1].step);
+            else {
+                if (m[i-1][j].raw) hints.push_back(m[i-1][j].raw);
+                hints.push_back(chain.overflow[i]);
+            }
+            e.missing=t.add({-v,-chain.ordered[i]},hints);
+        }
+    }
+
+    // The later diagonal stops below the earlier diagonal's start.
+    static void clash(const Columns &m,int i,int r,int s,const Gap &e,const Gap &d,Row &why) {
+        int j=i-r+1;
+        why.push_back(e.stop);
+        why.push_back(m[i][j].carry);
+        for (int u=j+1;u<=i-s;++u) why.push_back(m[i-1][u].lower);
+        why.push_back(d.start);
+    }
+
+    void project(Emit &t,const Columns &m) {
+        int n=int(group.size()),L=chain.limit,h=routing.h,p=h+1,ranks=routing.rank(p);
+        if (routing.prefix && !routing.compile(exclusions,selected,t))
+            throw std::logic_error("omission join changed");
+        Events gaps(ranks,std::vector<Gap>(n));
+        Rows cover(ranks);
+        for (int r=0;r<ranks;++r) diagonal(t,m,gaps,r,cover[r]);
+        Rows y(p,Row(h)),mutex(h),cache(n,Row(ranks*ranks));
+        using Projection=ranks::Projection;
+        Projection::Writers writers(p+1,std::vector<std::vector<Projection::Writer>>(n+1));
+        routing.tag(t,y,mutex,writers,
+            [&](int v,int rank){return gaps[rank-1][v-1].bit;},
+            [&](int v,int rank,int old){
+                int i=v-1,r=rank-1,s=old-1;
+                int &id=cache[i][r*ranks+s];
+                if (!id) {
+                    const auto &e=gaps[r][i],&d=gaps[s][i];
+                    Row why;
+                    clash(m,i,r,s,e,d,why);
+                    id=t.add({-e.bit,-d.bit},why);
+                }
+                return id;
+            });
+        Row alo;
+        for (int q=1;q<=p;++q) {
+            int r=routing.rank(q)-1;
+            Row hints;
+            for (int i=r;i<=r+L;++i) {
+                const auto &gap=gaps[r][i];
+                Row def{-gap.bit},why{gap.missing};
+                for (auto w:writers[q][i+1]) {
+                    def.push_back(y[q-1][w.slot]);
+                    why.push_back(w.id);
+                }
+                int demand=routing.routes.demand[i+1];
+                if (demand) why.push_back(demand);
+                hints.push_back(t.add(def,why));
+            }
+            hints.insert(hints.end(),cover[r].begin(),cover[r].end());
+            alo.push_back(t.add(y[q-1],hints));
+        }
+        certify(t,y,alo,mutex);
+    }
+
+    void prove(Emit &t) {
         int n=int(group.size()),L=chain.limit;
         std::vector<std::vector<Prefix>> m(n,std::vector<Prefix>(L+1));
         for (int i=0;i<n-1;++i) for (int j=1;j<=std::min(L,i+1);++j) {
@@ -324,6 +437,7 @@ struct Omission {
                               {above.lower,here.carry,above.raw,f.carry,both});
             }
         }
+        if (routing.h) return project(t,m);
         // For each skipped rank r, the diagonal starts at true (j=0)
         // and ends at false (j=L+1). Every drop witnesses a false x_i.
         std::vector<std::vector<Gap>> gaps(count+1,std::vector<Gap>(n));
@@ -333,32 +447,9 @@ struct Omission {
         for (int r=0;r<=count;++r) {
             Rows positions(count),ids(count);
             Row cover;
-            for (int j=0;j<=L;++j) {
-                int i=r+j;
-                int a=j?m[i-1][j].bit:0,b=j<L?m[i][j+1].bit:0;
-                int v=++t.vars;
-                auto &e=gaps[r][i];
-                e={v,0,0,0};
-                Row def{v},rat,hints;
-                if (a) {
-                    e.start=t.add({-v,a});
-                    def.push_back(-a);
-                    rat.push_back(-e.start);
-                    hints.push_back(e.start);
-                }
-                if (b) {
-                    e.stop=t.add({-v,-b});
-                    def.push_back(b);
-                    rat.push_back(-e.stop);
-                    hints.push_back(e.stop);
-                }
-                cover.push_back(t.add(def,rat));
-                if (b) hints.push_back(m[i][j+1].step);
-                else {
-                    if (m[i-1][j].raw) hints.push_back(m[i-1][j].raw);
-                    hints.push_back(chain.overflow[i]);
-                }
-                e.missing=t.add({-v,-chain.ordered[i]},hints);
+            diagonal(t,m,gaps,r,cover);
+            for (int i=r;i<=r+L;++i) {
+                int v=gaps[r][i].bit;
                 positions[group[i]].push_back(i);
                 ids[group[i]].push_back(v);
             }
@@ -383,13 +474,7 @@ struct Omission {
                             why.push_back(edge[v][i]);
                             why.push_back(d.missing);
                         } else {
-                            // s<r means the old event starts above the new
-                            // stop. A single carry and prefix nesting clash.
-                            int j=i-r+1;
-                            why.push_back(e.stop);
-                            why.push_back(m[i][j].carry);
-                            for (int u=j+1;u<=i-s;++u) why.push_back(m[i-1][u].lower);
-                            why.push_back(d.start);
+                            clash(m,i,r,s,e,d,why);
                         }
                     }
                     why.push_back(old.back);
@@ -409,13 +494,14 @@ bool threshold_cover(const Formula &p,Stats &st,FILE *f,bool lrat) {
     if (p.vars>30000 || p.rows.size()>50000) return false;
     if (std::any_of(p.rows.begin(),p.rows.end(),[](auto &r){return r.size()==3;})) {
         Omission cover(p);
-        if (cover.recover()) {
+        if (cover.recover(st)) {
             st.proof_ready(f);
             Emit t{f,lrat,int(p.rows.size()),p.vars,{}};
             cover.prove(t);
-            st.omission=cover.count;
+            st.omission=cover.routing.h?cover.routing.h:cover.count;
+            if (cover.routing.h) st.columns=st.omission;
             st.capacity=cover.chain.limit;
-            st.hall=cover.count+1;
+            st.hall=st.omission+1;
             st.proof_steps=t.id-int(p.rows.size());
             return true;
         }

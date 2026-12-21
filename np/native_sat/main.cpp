@@ -125,7 +125,7 @@ int solve(int argc, char **argv) {
     const auto checked = Clock::now();
     auto micros = [](auto dt) { return std::chrono::duration_cast<std::chrono::microseconds>(dt).count(); };
     std::cout << "c path " << (width>=0 ? (status?"elimination":"width-limit") : support ? "support" : s.empty ? "empty" :
-              s.rank_leaves ? "branch-hall" : s.prefix ? "prefix-hall" : s.distinct ? "window-model" : s.patterns ? "packing" : s.payments ? "transport-hall" : s.separators ? "separator" : s.reset_tries ? "synchronization" : s.horizon ? "planning" : s.or_pairs ? "or-parity" :
+              s.rank_fold>1 ? "fold-hall" : s.rank_leaves ? "branch-hall" : s.prefix ? "prefix-hall" : s.distinct ? "window-model" : s.patterns ? "packing" : s.payments ? "transport-hall" : s.separators ? "separator" : s.reset_tries ? "synchronization" : s.horizon ? "planning" : s.or_pairs ? "or-parity" :
               s.recovered && s.components ? "implied-component" : s.recovered && s.clique ? "implied-clique" :
               s.recovered && s.field ? "implied-field" : s.odd ? "tutte" : s.closure && s.modulus ? "implied-modular" : s.closure ? "implied-hall" :
               s.windows ? "window-hall" : s.divisor ? "threshold" : s.modulus ? "modular" :
@@ -133,7 +133,7 @@ int solve(int argc, char **argv) {
               s.clique ? "clique-hall" : s.capacity ? "capacity" : s.lifted ? "colour-hall" :
               s.layers ? "cover" : s.mixed ? "mixed" : s.field==2 && s.blocks ? "field2" : s.field>3 ? "prime" : s.field==3 ? "field3" : s.field==2 ? (s.partial ? "shortened" : "xor") : s.graph ? "graph" :
               s.affine ? "affine" : s.hall ? "hall" : s.order ? "order" : s.factored ? "factored" : front ? "miss" : "cdcl")
-              << " rank_leaves " << s.rank_leaves << " rank_roles " << s.rank_roles
+              << " rank_fold " << s.rank_fold << " rank_leaves " << s.rank_leaves << " rank_roles " << s.rank_roles
               << " join_steps " << s.join_steps
               << " layout_us " << s.layout_us << " cover_us " << s.cover_us
               << " payments " << s.payments << " distinct " << s.distinct << " transport_bound " << s.transport_bound

@@ -21,10 +21,9 @@ struct Routing {
 struct Forest {
     std::vector<Tree> trees;
     int h=0, leaves=0;
-    bool find(const Rows &edges,int limit) {
+    bool find(const Rows &edges,int limit,const Rows &parts) {
         Search s(edges,6000);
         s.clique=true;
-        const auto parts=s.components();
         for (auto &v:parts) if (v.size()>96) return false;
         int lower=0;
         for (auto &v:parts) {
@@ -221,9 +220,8 @@ class Join {
 
 public:
     Join(const Rows &edge,const Row &x,Emit &out):edge(edge),x(x),n(int(x.size())-1),out(out) {}
-    bool compile(const Forest &forest,Routing &r) {
+    bool compile(const Forest &forest,Routing &r,Set seen={}) {
         try {
-            Set seen;
             for (auto &t:forest.trees) {
                 Set live;
                 for (int i:t.vertices) {

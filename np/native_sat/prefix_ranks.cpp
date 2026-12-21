@@ -1,8 +1,7 @@
 // Exact-count automata with a deficient clique partition. All search
 // happens on original literals and IDs, before committing any LRAT.
 #include "input.hpp"
-#include "rank_cover.hpp"
-#include "rank_slots.hpp"
+#include "rank_projection.hpp"
 #include <chrono>
 
 namespace atlas::ranks {
@@ -26,6 +25,7 @@ struct Machine {
     const int vars,m;
     int n=0,k=0,h=0,goal=0,first=0;
     int64_t steps=0;
+    int excludedZero=0;
     Row triples,x,alo;
     Rows state,edge,mutex;
     std::vector<State> info;
@@ -55,6 +55,9 @@ struct Machine {
         for (int i=1;i<=vars;++i) {
             if (pos[i]==neg[i]) {
                 if (!pos[i]) continue;
+                // A short final diagonal can balance at three occurrences
+                // per sign. Resolve its polarity from the state ALO below.
+                if (pos[i]==3) continue;
                 if (pos[i]<6) return false;
                 if (pos[i]==6) {
                     if (start) return false;
@@ -64,7 +67,16 @@ struct Machine {
                 ++n;
             } else info[i].lit=pos[i]<neg[i]?i:-i;
         }
-        if (!start || n<6 || n>512) return false;
+        if (!start || n<5 || n>512) return false;
+        for (int id:triples) {
+            const int *c=row(id);
+            if (controls[std::abs(c[0])] || controls[std::abs(c[1])] ||
+                controls[std::abs(c[2])]) continue;
+            for (int j=0;j<3;++j) {
+                int w=std::abs(c[j]);
+                if (!info[w].lit && pos[w]==3 && neg[w]==3) info[w].lit=c[j];
+            }
+        }
         Rows touched(vars+1);
         for (int id:triples) {
             const int *c=row(id);
@@ -110,7 +122,7 @@ struct Machine {
             layers[s.layer].push_back(s.lit);
         }
         k=int(layers[n].size())-1;
-        if (k<3 || k>96 || 2*k>n) return false;
+        if (k<3 || k>96 || 2*k>n+1) return false;
         for (int i=1;i<=n;++i) if (int(layers[i].size())!=std::min(i,k)+1) return false;
 
         // Record forward and reverse arcs by the signed control in
@@ -217,6 +229,7 @@ struct Machine {
             const int *c=row(id);
             int w=width(id);
             if (w==1 && *c==state[n][k]) goal=id;
+            if (w==1 && *c==-state[k][0]) excludedZero=id;
             if (w<2) continue;
             const auto &a=info[std::abs(c[0])];
             if (w==2) {
@@ -239,7 +252,7 @@ struct Machine {
                 if (exact) alo[i]=id;
             }
         }
-        if (!goal) return false;
+        if (!goal || (low(k) && !excludedZero)) return false;
         for (int i=1;i<=n;++i) {
             if (i<k && !alo[i]) return false;
             for (int t=low(i);t<=std::min(i,k);++t) {
@@ -250,95 +263,36 @@ struct Machine {
         return true;
     }
 
-    Forest forest;
-    Routing routes{0,0};
-
+    Projection plan_;
     bool plan(Stats &st) {
-        const int limit=std::min(k-1,75);
-        Cover cover(edge,limit);
-        Rows members;
-        int prefix=0;
-        if (cover.find(members)) {
-            // A static partition is a forest of one leaf.
-            Tree tree;
-            for (int i=1;i<=n;++i) tree.vertices.push_back(i);
-            tree.slots=forest.h=int(members.size());
-            tree.nodes.emplace_back();
-            tree.nodes[0].groups=std::move(members);
-            forest.trees.push_back(std::move(tree));
-        } else if (!forest.find(edge,limit)) return false;
-        h=forest.h;
-        if (h<1 || h>limit) return false;
-        Emit dry{nullptr,true,m,vars,{}};
-        routes=Routing(0,n);
-        if (!Join(edge,x,dry).compile(forest,routes)) return false;
-        prefix=dry.id-m;
-
-        // Count actual live writer/slot pairs. Cap work for the
-        // variable-length exclusion lists separately from additions.
-        int ranks=h+1,roles=0;
-        int64_t hintWork=0;
-        steps=prefix+h*h*ranks/2+h*ranks+ranks+h+
-              2*k*(n-k+1)+2*ranks+(11*h*h*h-6*h*h-2*h)/3;
-        for (auto &s:routes.slots) {
-            int size=int(s.vertex.size());
-            roles+=size;
-            hintWork+=int64_t(ranks)*size*(size+ranks);
-            steps+=ranks*size;
-            for (int i:s.vertex)
-                steps+=std::max(0,std::min(i,ranks)-std::max(1,low(i))+1);
+        if (!plan_.prepare(edge,x,k,m,vars,st)) return false;
+        h=plan_.h;
+        const int p=h+1,d=plan_.d;
+        steps=plan_.prefix+h*h*p/2+h*p+p+h+2*k*(n-k+1)+2*p+
+              (11*h*h*h-6*h*h-2*h)/3+p*plan_.roles;
+        for (int g=0;g<h;++g) {
+            auto &slot=plan_.routes.slots[g];
+            for (size_t a=0;a<slot.vertex.size();++a) {
+                int i=slot.vertex[a],last=(p+d-1-plan_.side[g][a])/d;
+                steps+=std::max(0,std::min(i,last)-std::max(1,low(i))+1);
+            }
         }
-        if (steps>2000000 || hintWork>16000000) return false;
-        st.nodes=cover.nodes;
-        st.rank_leaves=forest.leaves;
-        st.rank_roles=roles;
-        st.join_steps=prefix;
+        // Intermediate flags for conditional writers need one extra
+        // implication per nonfinal side. The last side closes directly.
+        if (d>1) for (int i=1;i<=n;++i) if (plan_.routes.demand[i])
+            for (int t=std::max(1,low(i));t<=std::min(i,plan_.rank(p));++t)
+                steps+=std::min(p,d*t)-d*(t-1)-1;
+        if (steps>2000000) return false;
+        plan_.report(st);
         return true;
-    }
-
-    // One writer per (live count, input, possible slot). Each slot
-    // provides the exact pairwise exclusions between its occupants.
-    struct Writer { int slot,id; };
-    using Writers=std::vector<std::vector<std::vector<Writer>>>;
-    void tag(Emit &out,Rows &y,Rows &exclude,Writers &writers) const {
-        std::vector<Rows> read;
-        for (auto &s:routes.slots) read.emplace_back(h+2,Row(s.vertex.size()));
-        for (int r=1;r<=h+1;++r) for (int g=0;g<h;++g) {
-            const Slot &slot=routes.slots[g];
-            int z=y[r-1][g]=++out.vars, size=int(slot.vertex.size());
-            Row hit(size);
-            for (int a=0;a<size;++a) {
-                int i=slot.vertex[a];
-                if (!live(i,r)) continue;
-                hit[a]=out.add({z,-slot.lit[a],-state[i][r]});
-                writers[r][i].push_back({g,hit[a]});
-            }
-            for (int a=0;a<size;++a) {
-                int i=slot.vertex[a];
-                Row clause{-z,-slot.lit[a]}, hints;
-                if (live(i,r)) clause.push_back(state[i][r]);
-                for (int b=0;b<size;++b) if (hit[b]) {
-                    hints.push_back(-hit[b]);
-                    if (a!=b) hints.push_back(slot.exclude(a,b));
-                }
-                read[g][r][a]=out.add(clause,hints);
-            }
-            for (int s=1;s<r;++s) {
-                Row hints;
-                for (int a=0;a<size;++a) if (hit[a]) {
-                    int i=slot.vertex[a];
-                    hints.push_back(-hit[a]);
-                    hints.push_back(read[g][s][a]);
-                    if (live(i,s)) hints.push_back(mutex[i][pair(r,s)]);
-                }
-                exclude[g].push_back(out.add({-z,-y[s-1][g]},hints));
-            }
-        }
     }
 
     int diagonal(Emit &out,int i) const {
         Row hints;
-        for (int j=0;j<i;++j) hints.push_back(mutex[i][pair(i,j)]);
+        // When n=2k-1, state (k,0) is already dead. Its negative
+        // unit replaces the absent pairwise exclusion at that diagonal.
+        if (low(i)) hints.push_back(excludedZero);
+        for (int j=low(i);j<i;++j) hints.push_back(mutex[i][pair(i,j)]);
         if (i==1) hints.push_back(first);
         else {
             for (int j=0;j<i;++j) hints.push_back(cell(i-1,j).carry);
@@ -348,14 +302,14 @@ struct Machine {
     }
 
     void prove(Emit &out) {
-        if (forest.leaves) {
-            routes=Routing(0,n);
-            if (!Join(edge,x,out).compile(forest,routes)) throw std::logic_error("join changed");
-        }
-        int p=h+1;
+        if (plan_.prefix && !plan_.compile(edge,x,out)) throw std::logic_error("join changed");
+        const auto &routes=plan_.routes;
+        int p=h+1,d=plan_.d;
         Rows y(p,Row(h)), exclude(h);
-        Writers writers(p+1,std::vector<std::vector<Writer>>(n+1));
-        tag(out,y,exclude,writers);
+        Projection::Writers writers(p+1,std::vector<std::vector<Projection::Writer>>(n+1));
+        plan_.tag(out,y,exclude,writers,
+                  [&](int i,int r){return live(i,r)?state[i][r]:0;},
+                  [&](int i,int r,int s){return mutex[i][pair(r,s)];});
         // F[r] iff F[r-1] and some clique receives r. The reverse
         // direction has only tautological RAT resolvents.
         Row flag(p+1),expand(p+1),down(p+1);
@@ -375,7 +329,7 @@ struct Machine {
             expand[r]=out.add(clause,hints);
         }
 
-        // Prove S[i,t] -> F[min(t,p)] once per live positive state.
+        // Prove S[i,t] -> F[min(d*t,p)] once per live positive state.
         // On a stay, use the predecessor at t. On an increment, combine
         // its previous flag with the new writer (or keep the saturated flag).
         Row prev(k+1);
@@ -383,7 +337,7 @@ struct Machine {
             Row next(k+1);
             for (int t=std::max(1,low(i));t<=std::min(i,k);++t) {
                 const auto &s=cell(i,t);
-                int f=flag[std::min(t,p)];
+                int last=std::min(d*t,p),f=flag[last];
                 int select=t==i?diagonal(out,i):
                     out.add({-s.lit,x[i],f},{prev[t],s.stay});
                 Row hints{select};
@@ -391,19 +345,24 @@ struct Machine {
                     hints.push_back(s.take);
                     hints.push_back(prev[t-1]);
                 }
-                if (t<=p) {
+                for (int q=d*(t-1)+1;q<=last;++q) {
                     if (!routes.demand[i]) {
-                        const auto &w=writers[t][i].at(0);
+                        const auto &w=writers[q][i].at(0);
                         hints.push_back(w.id);
-                        hints.push_back(up[t][w.slot]);
+                        hints.push_back(up[q][w.slot]);
                     } else {
-                        // F[t] false and F[t-1] true preclude every
-                        // possible writer. The routing demand closes.
-                        for (auto w:writers[t][i]) {
-                            hints.push_back(up[t][w.slot]);
-                            hints.push_back(w.id);
+                        Row why;
+                        for (auto w:writers[q][i]) {
+                            why.push_back(up[q][w.slot]);
+                            why.push_back(w.id);
                         }
-                        hints.push_back(routes.demand[i]);
+                        why.push_back(routes.demand[i]);
+                        if (q==last) hints.insert(hints.end(),why.begin(),why.end());
+                        else {
+                            Row advance{-s.lit,-x[i],flag[q]};
+                            if (q>1) advance.push_back(-flag[q-1]);
+                            hints.push_back(out.add(advance,why));
+                        }
                     }
                 }
                 next[t]=out.add({-s.lit,f},hints);
