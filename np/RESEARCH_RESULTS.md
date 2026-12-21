@@ -4454,3 +4454,38 @@ counter subformulas project exactly to caps of 27/63 and 35/66.
 The remaining demands are 308 positive quadruples and 315 positive
 triples. Neither uses a direct primary exclusion graph or the
 forward counter expected by RR180. Neither cover was solved here.
+
+## RR187. Share one saturated flag per rank in exact-count Hall proofs
+
+[SharedRanks](formal/NPFormal/SharedRanks.lean) proves that a live state
+of count t implies a flag at min(t,h+1), where h cliques cover the
+selection graph. Descending once through the flags yields all h+1
+demands. [The emitter](native_sat/prefix_ranks.cpp) combines RR185
+rank tags with this shared induction and one RR145 tail. There are
+2k(n-k+1) propagation additions for n inputs and terminal count k.
+The [full schedule](benchmarks/atlas37/README.md#rr187-one-flag-per-rank)
+matches the three kernel-evaluated examples. The three original traces
+use 4,038,787 additions against the offline 4,959,230, with one change
+in partition size. This is a candidate construction with priority
+unassessed. Neither the parser nor the serializer is formalized.
+
+## RR188. Signed prefix recovery and the limit of graph partition transfer
+
+[Study 37](benchmarks/atlas37/README.md) recovered the control order
+and signed state layout from ternary incidence and verified a bounded
+native clique partition against input clauses. The timed frontend
+advanced from 16 to 19 verified refutations on 29 retired inputs
+in each of three repeats. Every shuffled copy of the three wins
+signaled in under 57 ms. Without proof completion all nine timed
+wins on the originals expired. All 28 distinct traces across the
+regression and layout checks passed strict replay.
+
+[Study 38](benchmarks/atlas38/README.md) then tested the four remaining
+independent-set formulas under a frozen protocol. Both versions
+scored 0/4. The thresholds were new and all graphs were reused.
+[Integer witnesses](benchmarks/atlas38/bounds.json) require 58 and
+64 cliques on the two UNSAT graphs, against allowable maxima of 54
+and 63. [CliqueDual](formal/NPFormal/CliqueDual.lean) proves the
+partition inequality given the clique caps. The source and clique
+checks run in Python. This excludes the single-partition strategy
+for these inputs, with no claim about other refutations.

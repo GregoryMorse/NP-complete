@@ -1,11 +1,18 @@
 # Atlas SAT
 
+[Atlas 3.3](../benchmarks/atlas37/README.md) recovers signed exact-count
+state machines, checks a clique partition and emits a shared rank proof
+on the default frontend path. The retired focus panel rose from 16 to
+19 verified decisions out of 29. On the [four remaining independent-set
+inputs](../benchmarks/atlas38/README.md) both versions scored 0/4.
+Integer witnesses rule out this type of partition on all four.
+
 [Atlas 3.2 development results](../benchmarks/atlas36/README.md)
 cover proof completion and the 64-demand activation Hall boundary.
 On the retired 29-case focus panel the frontend verified 16 cases
 versus 15 on frozen 3.1. A separate offline experiment refuted
 three independent-set inputs with supplied clique partitions.
-It does not run on the default path.
+That experiment required an external partition in 3.2.
 
 [Atlas 3.1 held-out evaluation](../benchmarks/atlas35/README.md)
 compares the frozen release with 3.0 and three stock engines.

@@ -182,6 +182,7 @@ import NPFormal.HallPrefix
 import NPFormal.HallTransport
 import NPFormal.PrefixRanks
 import NPFormal.SharedRanks
+import NPFormal.CliqueDual
 import NPFormal.BinaryHall
 import NPFormal.ComponentHall
 import NPFormal.MatchingDiscovery

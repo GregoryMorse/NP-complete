@@ -69,6 +69,18 @@ class PrefixTests(unittest.TestCase):
                 self.assertEqual(tuple(int(s[t]) for t in ("inputs","rank","columns")),(n,k,h))
                 self.assertEqual(int(s["proof_steps"]),cost(n,k,h))
 
+    def test_branch_after_peeling(self):
+        # The four peeling orders all miss the partition
+        # {1,3,5}, {2,4,6}, {7,8}. Exercise bounded branching on both layouts.
+        edges = [(1,3),(2,3),(2,4),(3,4),(1,5),(2,5),(3,5),(1,6),
+                 (2,6),(4,6),(1,7),(2,7),(5,7),(4,8),(7,8)]
+        rows = list(machine(8,4)) + [(-a,-b) for a,b in edges]
+        for seed in (None, 188):
+            status, stats = self.run_case(8,4,rows,seed)
+            self.assertEqual((status, stats["path"], int(stats["columns"])), (20, "prefix-hall", 3))
+            self.assertGreater(int(stats["nodes"]), 0)
+            self.assertEqual(int(stats["proof_steps"]), cost(8,4,3))
+
     def test_no_commit(self):
         n,k,h=12,5,4
         rows=graph(n,k,h)

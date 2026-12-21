@@ -1,5 +1,14 @@
 # Local proof generation for Atlas SAT
 
+[Exact-count Hall](prefix_ranks.cpp) reconstructs signed prefix
+layers and checks every edge of a proposed clique partition against
+original clauses. A shared flag for each rank transfers the final
+state to one dense Hall contradiction. The frontend signals proof
+completion eligibility only after checking the required premises,
+partition and projected trace size. See the [addition counts and
+replay evidence](../benchmarks/atlas37/README.md) and the
+[limits of the partition criterion](../benchmarks/atlas38/README.md).
+
 [Ordered packing](packing.cpp) selects first occurrences with fresh
 prefixes, then reserves one slot after each group's last selected start.
 A guarded Hall proof excludes excess idle slots before case splitting.
