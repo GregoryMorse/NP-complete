@@ -1,0 +1,65 @@
+{
+  "selection": "a96f4cdd0ddeced6c21cec984fdd75d12416ceed2a3d44e086d7010213dee4a8",
+  "instances": [
+    {
+      "year": 2024,
+      "gbd": "2b032f8a8976a302ad125eb50a3e8445",
+      "isohash": "4121dc778d7aa6dd309ba54f0bc0149b",
+      "family": "independent-set",
+      "result": "sat",
+      "filename": "1-ZC-512-K-60.sanitized.cnf.xz",
+      "stratum": "focus",
+      "sha256": "40556bcafab63ef64f401e454cfa7ab02e4a7a4be3ea7ca59960b11e5768949c",
+      "bytes": 15720840,
+      "n": 29974,
+      "m": 976832,
+      "xz_sha256": "a826d91bc9da8f114cffcb7b82a13db044cb90f08e600ea977646504a65237a0",
+      "xz_bytes": 475088
+    },
+    {
+      "year": 2024,
+      "gbd": "ff9e9b01d50d01ecb6740472d7dd36cd",
+      "isohash": "56714d8529d4d571c5a3e2d2bed22b49",
+      "family": "independent-set",
+      "result": "sat",
+      "filename": "1-ZC-512-K-61.sanitized.cnf.xz",
+      "stratum": "focus",
+      "sha256": "286cf4f2a2514d8425bfcdd1f3f9e16e091c83a05f3aaf8b7438c160c2d73193",
+      "bytes": 16151208,
+      "n": 30426,
+      "m": 1003450,
+      "xz_sha256": "72434ed165c08ede3f1a8ff714b4640e50fe0231a02d46883fdeac59674bff82",
+      "xz_bytes": 487400
+    },
+    {
+      "year": 2024,
+      "gbd": "a6ed647f85f20be4aedd1e9ce31cbdcd",
+      "isohash": "8db0a03d70d117a6f2aa6d32c73cceb1",
+      "family": "independent-set",
+      "result": "unsat",
+      "filename": "1-ET-256-K-55.sanitized.cnf.xz",
+      "stratum": "focus",
+      "sha256": "d16de17aa95a6b48cf1bd4e4ebd7ad8094dd6ed296330a61d9799fa388916375",
+      "bytes": 5445752,
+      "n": 13107,
+      "m": 362052,
+      "xz_sha256": "9e505014b69ae6482439066fbf0efcf48cace5afaed35e27c0e31c45118a002d",
+      "xz_bytes": 183664
+    },
+    {
+      "year": 2024,
+      "gbd": "46d75199933980fdb856f13e5b1817dd",
+      "isohash": "3f525feb3c2b48b36445e05deb2b9b2a",
+      "family": "independent-set",
+      "result": "unsat",
+      "filename": "1-TC-256-K-64.sanitized.cnf.xz",
+      "stratum": "focus",
+      "sha256": "15ee7f15c261239784b41c2476da690c6350913719b78e8c4d8d0045f3c56913",
+      "bytes": 6772559,
+      "n": 14880,
+      "m": 446684,
+      "xz_sha256": "768229dc65b8e6348997a563c8492b1dd1d54a82a1b10e40d3e1cd5656eaff1f",
+      "xz_bytes": 220740
+    }
+  ]
+}
