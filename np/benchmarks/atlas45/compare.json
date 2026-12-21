@@ -1,0 +1,700 @@
+{
+  "binaries": {
+    "solver": "e395e5d7e4e2104a2a4ce1ed7939180926b334f5771cb72c95551326dcca8e6c",
+    "kissat": "c2f6ba5104ce8b66a22c722ddd1545eec20affa640fd151b378225c708e55687",
+    "lrat": "bcfd9e63b3a05ded7198875dd31e7f5aaa6fb122d8dc133cdd06507b66520cb9",
+    "drat": "62edef0ac9fa44af3756b4243b31e4933148b0c8da4b73ae506278c76b1a9b21"
+  },
+  "sweep": "bd69b9a26964b922d695dd7c9f74249e38ed7b3876e5922b85c613b2e4e2daef",
+  "join": "68118d94959c8f132cb3ac6b751ca429742250e309e655a5646f89b06ac2f41b",
+  "source": "caf875f046008f2da835480c21ee96f3c661c18d16c4418c60555dc46ed808fb",
+  "runner": "8e6671fc4bd595d14b4d8615fd4cc7ba25d65e5f61696f8940f36097767ec585",
+  "trials": [
+    {
+      "projection": {
+        "merged": 41,
+        "structural": 0,
+        "semantic": 41,
+        "local": 0,
+        "rounds": 2,
+        "later": 0,
+        "attempts": 80,
+        "failed": 39,
+        "examples": 36,
+        "confirmed": 29,
+        "filtered": 33,
+        "splits": 90,
+        "stop": 0,
+        "limit": 0,
+        "steps": 318,
+        "output": 19242,
+        "seconds": 0.028392519801855087
+      },
+      "status": "TIMEOUT",
+      "seconds": 60.00946129672229,
+      "index": 18,
+      "seed": 0,
+      "gbd": "8e1f70e59050693ef128bee0092a7f5f",
+      "arm": "full",
+      "cpu": 54,
+      "peak": 591425536
+    },
+    {
+      "status": "TIMEOUT",
+      "seconds": 60.011605171486735,
+      "stages": [
+        {
+          "engine": "kissat",
+          "status": "TIMEOUT",
+          "seconds": 60.00846359692514,
+          "stats": {
+            "advised": 134217728
+          },
+          "proof_mode": "binary-drop"
+        }
+      ],
+      "index": 18,
+      "seed": 0,
+      "gbd": "8e1f70e59050693ef128bee0092a7f5f",
+      "arm": "kissat",
+      "cpu": 54,
+      "peak": 106221568
+    },
+    {
+      "status": "TIMEOUT",
+      "seconds": 60.109560150653124,
+      "stages": [
+        {
+          "engine": "cadical",
+          "status": "TIMEOUT",
+          "seconds": 60.00871845707297,
+          "stats": {},
+          "proof_mode": "text"
+        }
+      ],
+      "index": 18,
+      "seed": 0,
+      "gbd": "8e1f70e59050693ef128bee0092a7f5f",
+      "arm": "cadical",
+      "cpu": 54,
+      "peak": 595656704
+    },
+    {
+      "projection": {
+        "merged": 41,
+        "structural": 0,
+        "semantic": 41,
+        "local": 0,
+        "rounds": 1,
+        "later": 0,
+        "attempts": 77,
+        "failed": 36,
+        "examples": 0,
+        "confirmed": 0,
+        "filtered": 0,
+        "splits": 0,
+        "stop": 0,
+        "limit": 0,
+        "steps": 315,
+        "output": 19242,
+        "seconds": 0.026479875668883324
+      },
+      "status": "TIMEOUT",
+      "seconds": 60.00841370783746,
+      "index": 18,
+      "seed": 0,
+      "gbd": "8e1f70e59050693ef128bee0092a7f5f",
+      "arm": "rup",
+      "cpu": 54,
+      "peak": 596692992
+    },
+    {
+      "projection": {
+        "merged": 38,
+        "structural": 0,
+        "semantic": 38,
+        "local": 0,
+        "rounds": 1,
+        "later": 0,
+        "attempts": 55,
+        "failed": 17,
+        "examples": 0,
+        "confirmed": 0,
+        "filtered": 0,
+        "splits": 0,
+        "stop": 0,
+        "limit": 0,
+        "steps": 279,
+        "output": 12254,
+        "seconds": 0.01933714561164379
+      },
+      "status": "TIMEOUT",
+      "seconds": 60.00940842740238,
+      "index": 34,
+      "seed": 0,
+      "gbd": "d4256f750a8db53113c128b397722443",
+      "arm": "rup",
+      "cpu": 55,
+      "peak": 594698240
+    },
+    {
+      "status": "TIMEOUT",
+      "seconds": 60.0143486764282,
+      "stages": [
+        {
+          "engine": "kissat",
+          "status": "TIMEOUT",
+          "seconds": 60.00933244265616,
+          "stats": {
+            "advised": 134217728
+          },
+          "proof_mode": "binary-drop"
+        }
+      ],
+      "index": 34,
+      "seed": 0,
+      "gbd": "d4256f750a8db53113c128b397722443",
+      "arm": "kissat",
+      "cpu": 55,
+      "peak": 104308736
+    },
+    {
+      "status": "TIMEOUT",
+      "seconds": 60.11311741359532,
+      "stages": [
+        {
+          "engine": "cadical",
+          "status": "TIMEOUT",
+          "seconds": 60.00905754417181,
+          "stats": {},
+          "proof_mode": "text"
+        }
+      ],
+      "index": 34,
+      "seed": 0,
+      "gbd": "d4256f750a8db53113c128b397722443",
+      "arm": "cadical",
+      "cpu": 55,
+      "peak": 598663168
+    },
+    {
+      "projection": {
+        "merged": 38,
+        "structural": 0,
+        "semantic": 38,
+        "local": 0,
+        "rounds": 2,
+        "later": 0,
+        "attempts": 56,
+        "failed": 18,
+        "examples": 17,
+        "confirmed": 15,
+        "filtered": 16,
+        "splits": 42,
+        "stop": 0,
+        "limit": 0,
+        "steps": 280,
+        "output": 12254,
+        "seconds": 0.019521567970514297
+      },
+      "status": "TIMEOUT",
+      "seconds": 60.00834458321333,
+      "index": 34,
+      "seed": 0,
+      "gbd": "d4256f750a8db53113c128b397722443",
+      "arm": "full",
+      "cpu": 55,
+      "peak": 598839296
+    },
+    {
+      "status": "TIMEOUT",
+      "seconds": 60.0331206060946,
+      "stages": [
+        {
+          "engine": "kissat",
+          "status": "TIMEOUT",
+          "seconds": 60.02883943915367,
+          "stats": {
+            "advised": 67108864
+          },
+          "proof_mode": "binary-drop"
+        }
+      ],
+      "index": 48,
+      "seed": 0,
+      "gbd": "f626408ec204fd8e1a7924d0e59672e9",
+      "arm": "kissat",
+      "cpu": 56,
+      "peak": 373669888
+    },
+    {
+      "projection": {
+        "merged": 63138,
+        "structural": 60258,
+        "semantic": 2880,
+        "local": 0,
+        "rounds": 1,
+        "later": 0,
+        "attempts": 67560,
+        "failed": 4422,
+        "examples": 0,
+        "confirmed": 0,
+        "filtered": 0,
+        "splits": 0,
+        "stop": 1,
+        "limit": 0,
+        "steps": 519138,
+        "output": 1549541,
+        "seconds": 3.5545562505722046
+      },
+      "status": "TIMEOUT",
+      "seconds": 60.03428064100444,
+      "index": 48,
+      "seed": 0,
+      "gbd": "f626408ec204fd8e1a7924d0e59672e9",
+      "arm": "rup",
+      "cpu": 56,
+      "peak": 649412608
+    },
+    {
+      "status": "TIMEOUT",
+      "seconds": 60.0641944874078,
+      "stages": [
+        {
+          "engine": "cadical",
+          "status": "TIMEOUT",
+          "seconds": 60.038038183003664,
+          "stats": {},
+          "proof_mode": "text"
+        }
+      ],
+      "index": 48,
+      "seed": 0,
+      "gbd": "f626408ec204fd8e1a7924d0e59672e9",
+      "arm": "cadical",
+      "cpu": 56,
+      "peak": 638074880
+    },
+    {
+      "projection": {
+        "merged": 67772,
+        "structural": 64055,
+        "semantic": 3717,
+        "local": 4268,
+        "rounds": 2,
+        "later": 0,
+        "attempts": 68151,
+        "failed": 379,
+        "examples": 64,
+        "confirmed": 63,
+        "filtered": 0,
+        "splits": 9688,
+        "stop": 1,
+        "limit": 0,
+        "steps": 568218,
+        "output": 1549033,
+        "seconds": 4.275058411061764
+      },
+      "status": "TIMEOUT",
+      "seconds": 60.03469294682145,
+      "index": 48,
+      "seed": 0,
+      "gbd": "f626408ec204fd8e1a7924d0e59672e9",
+      "arm": "full",
+      "cpu": 56,
+      "peak": 630206464
+    },
+    {
+      "projection": {
+        "merged": 4,
+        "structural": 0,
+        "semantic": 4,
+        "local": 0,
+        "rounds": 1,
+        "later": 0,
+        "attempts": 43,
+        "failed": 39,
+        "examples": 0,
+        "confirmed": 0,
+        "filtered": 0,
+        "splits": 0,
+        "stop": 0,
+        "limit": 1,
+        "steps": 124,
+        "output": 2465731,
+        "seconds": 1.9905714113265276
+      },
+      "status": "TIMEOUT",
+      "seconds": 60.05536748468876,
+      "index": 68,
+      "seed": 0,
+      "gbd": "594129eb92220cd847e7073b03840458",
+      "arm": "rup",
+      "cpu": 57,
+      "peak": 920576000
+    },
+    {
+      "projection": {
+        "merged": 1,
+        "structural": 0,
+        "semantic": 1,
+        "local": 0,
+        "rounds": 1,
+        "later": 0,
+        "attempts": 31,
+        "failed": 30,
+        "examples": 0,
+        "confirmed": 0,
+        "filtered": 0,
+        "splits": 122,
+        "stop": 0,
+        "limit": 1,
+        "steps": 11,
+        "output": 2465731,
+        "seconds": 2.011542731896043
+      },
+      "status": "TIMEOUT",
+      "seconds": 60.042423663660884,
+      "index": 68,
+      "seed": 0,
+      "gbd": "594129eb92220cd847e7073b03840458",
+      "arm": "full",
+      "cpu": 57,
+      "peak": 932052992
+    },
+    {
+      "status": "TIMEOUT",
+      "seconds": 60.01979905180633,
+      "stages": [
+        {
+          "engine": "kissat",
+          "status": "TIMEOUT",
+          "seconds": 60.01941679045558,
+          "stats": {
+            "advised": 134217728
+          },
+          "proof_mode": "binary-drop"
+        }
+      ],
+      "index": 68,
+      "seed": 0,
+      "gbd": "594129eb92220cd847e7073b03840458",
+      "arm": "kissat",
+      "cpu": 57,
+      "peak": 254566400
+    },
+    {
+      "status": "TIMEOUT",
+      "seconds": 60.09641036577523,
+      "stages": [
+        {
+          "engine": "cadical",
+          "status": "TIMEOUT",
+          "seconds": 60.04693593643606,
+          "stats": {},
+          "proof_mode": "text"
+        }
+      ],
+      "index": 68,
+      "seed": 0,
+      "gbd": "594129eb92220cd847e7073b03840458",
+      "arm": "cadical",
+      "cpu": 57,
+      "peak": 855130112
+    },
+    {
+      "projection": {
+        "merged": 2038,
+        "structural": 2038,
+        "semantic": 0,
+        "local": 0,
+        "rounds": 1,
+        "later": 0,
+        "attempts": 2039,
+        "failed": 1,
+        "examples": 0,
+        "confirmed": 0,
+        "filtered": 0,
+        "splits": 0,
+        "stop": 0,
+        "limit": 1,
+        "steps": 12229,
+        "output": 684664,
+        "seconds": 0.7419112678617239
+      },
+      "status": "TIMEOUT",
+      "seconds": 60.031322706490755,
+      "index": 0,
+      "seed": 0,
+      "gbd": "b7f30726f549bf71492647d7e386c1f3",
+      "arm": "rup",
+      "cpu": 58,
+      "peak": 323371008
+    },
+    {
+      "status": "TIMEOUT",
+      "seconds": 60.03416011668742,
+      "stages": [
+        {
+          "engine": "cadical",
+          "status": "TIMEOUT",
+          "seconds": 60.027000937610865,
+          "stats": {},
+          "proof_mode": "text"
+        }
+      ],
+      "index": 0,
+      "seed": 0,
+      "gbd": "b7f30726f549bf71492647d7e386c1f3",
+      "arm": "cadical",
+      "cpu": 58,
+      "peak": 303329280
+    },
+    {
+      "status": "TIMEOUT",
+      "seconds": 60.01721457205713,
+      "stages": [
+        {
+          "engine": "kissat",
+          "status": "TIMEOUT",
+          "seconds": 60.016749577596784,
+          "stats": {
+            "advised": 0
+          },
+          "proof_mode": "binary-drop"
+        }
+      ],
+      "index": 0,
+      "seed": 0,
+      "gbd": "b7f30726f549bf71492647d7e386c1f3",
+      "arm": "kissat",
+      "cpu": 58,
+      "peak": 106721280
+    },
+    {
+      "projection": {
+        "merged": 2038,
+        "structural": 2038,
+        "semantic": 0,
+        "local": 0,
+        "rounds": 1,
+        "later": 0,
+        "attempts": 2039,
+        "failed": 1,
+        "examples": 0,
+        "confirmed": 0,
+        "filtered": 0,
+        "splits": 0,
+        "stop": 0,
+        "limit": 1,
+        "steps": 12229,
+        "output": 684664,
+        "seconds": 0.7278025671839714
+      },
+      "status": "TIMEOUT",
+      "seconds": 60.027918472886086,
+      "index": 0,
+      "seed": 0,
+      "gbd": "b7f30726f549bf71492647d7e386c1f3",
+      "arm": "full",
+      "cpu": 58,
+      "peak": 323678208
+    },
+    {
+      "projection": {
+        "merged": 0,
+        "structural": 0,
+        "semantic": 0,
+        "local": 0,
+        "rounds": 1,
+        "later": 0,
+        "attempts": 10,
+        "failed": 10,
+        "examples": 0,
+        "confirmed": 0,
+        "filtered": 0,
+        "splits": 0,
+        "stop": 0,
+        "limit": 0,
+        "steps": 9,
+        "output": 0,
+        "seconds": 0.014294544234871864
+      },
+      "status": "TIMEOUT",
+      "seconds": 60.0080048609525,
+      "index": 1,
+      "seed": 0,
+      "gbd": "c7449e5bc5ef75a69f8a454c13d371de",
+      "arm": "rup",
+      "cpu": 59,
+      "peak": 488792064
+    },
+    {
+      "status": "TIMEOUT",
+      "seconds": 60.01718341559172,
+      "stages": [
+        {
+          "engine": "kissat",
+          "status": "TIMEOUT",
+          "seconds": 60.009232038632035,
+          "stats": {
+            "advised": 67108864
+          },
+          "proof_mode": "binary-drop"
+        }
+      ],
+      "index": 1,
+      "seed": 0,
+      "gbd": "c7449e5bc5ef75a69f8a454c13d371de",
+      "arm": "kissat",
+      "cpu": 59,
+      "peak": 99966976
+    },
+    {
+      "projection": {
+        "merged": 0,
+        "structural": 0,
+        "semantic": 0,
+        "local": 0,
+        "rounds": 1,
+        "later": 0,
+        "attempts": 10,
+        "failed": 10,
+        "examples": 0,
+        "confirmed": 0,
+        "filtered": 0,
+        "splits": 55,
+        "stop": 0,
+        "limit": 0,
+        "steps": 17,
+        "output": 0,
+        "seconds": 0.015309898182749748
+      },
+      "status": "TIMEOUT",
+      "seconds": 60.01055440492928,
+      "index": 1,
+      "seed": 0,
+      "gbd": "c7449e5bc5ef75a69f8a454c13d371de",
+      "arm": "full",
+      "cpu": 59,
+      "peak": 500551680
+    },
+    {
+      "status": "TIMEOUT",
+      "seconds": 60.092236030846834,
+      "stages": [
+        {
+          "engine": "cadical",
+          "status": "TIMEOUT",
+          "seconds": 60.008500110358,
+          "stats": {},
+          "proof_mode": "text"
+        }
+      ],
+      "index": 1,
+      "seed": 0,
+      "gbd": "c7449e5bc5ef75a69f8a454c13d371de",
+      "arm": "cadical",
+      "cpu": 59,
+      "peak": 496828416
+    },
+    {
+      "status": "TIMEOUT",
+      "seconds": 60.014331959187984,
+      "stages": [
+        {
+          "engine": "kissat",
+          "status": "TIMEOUT",
+          "seconds": 60.00835367292166,
+          "stats": {
+            "advised": 67108864
+          },
+          "proof_mode": "binary-drop"
+        }
+      ],
+      "index": 111,
+      "seed": 0,
+      "gbd": "0811f761eee5e4ef28196fd98884a67b",
+      "arm": "kissat",
+      "cpu": 60,
+      "peak": 97542144
+    },
+    {
+      "projection": {
+        "merged": 20,
+        "structural": 0,
+        "semantic": 20,
+        "local": 0,
+        "rounds": 1,
+        "later": 0,
+        "attempts": 60,
+        "failed": 40,
+        "examples": 0,
+        "confirmed": 0,
+        "filtered": 0,
+        "splits": 0,
+        "stop": 0,
+        "limit": 0,
+        "steps": 190,
+        "output": 11048,
+        "seconds": 0.0170277189463377
+      },
+      "status": "TIMEOUT",
+      "seconds": 60.00903206691146,
+      "index": 111,
+      "seed": 0,
+      "gbd": "0811f761eee5e4ef28196fd98884a67b",
+      "arm": "rup",
+      "cpu": 60,
+      "peak": 558448640
+    },
+    {
+      "status": "TIMEOUT",
+      "seconds": 60.105572471395135,
+      "stages": [
+        {
+          "engine": "cadical",
+          "status": "TIMEOUT",
+          "seconds": 60.00886834412813,
+          "stats": {},
+          "proof_mode": "text"
+        }
+      ],
+      "index": 111,
+      "seed": 0,
+      "gbd": "0811f761eee5e4ef28196fd98884a67b",
+      "arm": "cadical",
+      "cpu": 60,
+      "peak": 567595008
+    },
+    {
+      "projection": {
+        "merged": 40,
+        "structural": 0,
+        "semantic": 40,
+        "local": 20,
+        "rounds": 2,
+        "later": 0,
+        "attempts": 79,
+        "failed": 39,
+        "examples": 20,
+        "confirmed": 1,
+        "filtered": 1,
+        "splits": 250,
+        "stop": 0,
+        "limit": 0,
+        "steps": 505,
+        "output": 11028,
+        "seconds": 0.020570388063788414
+      },
+      "status": "TIMEOUT",
+      "seconds": 60.0086760930717,
+      "index": 111,
+      "seed": 0,
+      "gbd": "0811f761eee5e4ef28196fd98884a67b",
+      "arm": "full",
+      "cpu": 60,
+      "peak": 504635392
+    }
+  ]
+}

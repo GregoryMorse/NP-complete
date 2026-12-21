@@ -1,0 +1,64 @@
+{
+  "source": "56d108962ad6e702c77f9d71316fc8cbaddb5e0a6742a72e160b83464bb2ba3d",
+  "cuts": "20981a6b3407416b19a2edbe4d29b00aec3ec43ad465911d36357282e6472a60",
+  "binary": "e74d171b41500e0508b21f8672420d83393970b8bfeda53e214fd9899874d51d",
+  "checker": "bcfd9e63b3a05ded7198875dd31e7f5aaa6fb122d8dc133cdd06507b66520cb9",
+  "records": [
+    {
+      "index": 1,
+      "gbd": "c7449e5bc5ef75a69f8a454c13d371de",
+      "seconds": 1.1201950963586569,
+      "check_seconds": 1.1968749780207872,
+      "bytes": 10435272,
+      "prefix": "7a71f08921def6e284c59f083f5d45833e9e8138c16818022985679d9b31c56a",
+      "checked": {
+        "rup": 161878,
+        "rat": 36416
+      },
+      "challenge": {
+        "extended_cnf": "c6d05486b8392480b0ce7efe1f00e607c3e1852974fa1ec7781bb39f87455de3",
+        "lrat": "b80f669946e44d0be709073b708dcae4c242448afd397ba920aabfebc0871fca",
+        "steps": 167321
+      },
+      "half": 467,
+      "full": 287,
+      "reject": 0,
+      "linked": {
+        "4": 169,
+        "5": 158,
+        "3": 116
+      },
+      "equivalences": 2721,
+      "definitions": 3475,
+      "steps": 198294
+    },
+    {
+      "index": 111,
+      "gbd": "0811f761eee5e4ef28196fd98884a67b",
+      "seconds": 1.216226376593113,
+      "check_seconds": 1.2006681505590677,
+      "bytes": 10062461,
+      "prefix": "f48b9a3347af50f398e824e5ddf1ccad112e0a9501bcb8fab8a09306bebdf377",
+      "checked": {
+        "rup": 169696,
+        "rat": 39780
+      },
+      "challenge": {
+        "extended_cnf": "5f3d2323044ca97bc3f0c9daa77adebf31b1c6283e886053bd95152046c7f786",
+        "lrat": "7c17b0b3b9f3f07d66c1bb21a1ac5744581a44f1a7c91306ae83cad5c41cc4c8",
+        "steps": 176801
+      },
+      "half": 620,
+      "full": 283,
+      "reject": 0,
+      "linked": {
+        "3": 177,
+        "4": 448,
+        "5": 16
+      },
+      "equivalences": 3552,
+      "definitions": 4657,
+      "steps": 209476
+    }
+  ]
+}

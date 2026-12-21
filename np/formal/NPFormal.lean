@@ -180,6 +180,7 @@ import NPFormal.OrProjection
 import NPFormal.ChoiceCover
 import NPFormal.HallPrefix
 import NPFormal.RestoredHall
+import NPFormal.ColumnCounts
 import NPFormal.HallTransport
 import NPFormal.PrefixRanks
 import NPFormal.SharedRanks

@@ -1,5 +1,11 @@
 # Atlas SAT
 
+[Study 45](../benchmarks/atlas45/README.md) tests signed wire
+substitution and bounded adder-column normalization on retired
+verification inputs. Both remain offline after zero incremental
+verified solves. CaDiCaL target mode 2 gained two and lost three
+paired UNSAT trials. Backend defaults remain unchanged.
+
 [Atlas 3.6 development](../benchmarks/atlas44/README.md) restores
 disjoint eliminated choices before Hall contraction. On the retired
 php12e12 input, the frontend emitted 6,196 checked LRAT additions

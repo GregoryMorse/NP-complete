@@ -4643,3 +4643,34 @@ gave 21/70 vs 17/70. Restricting both samples to seeds 0 and 1
 gave 39/100 vs 33/100, eleven paired wins and five losses. These
 are retrospective backend-only comparisons. No default was changed
 and no UNSAT performance was measured by the option trials.
+
+## RR201. What certified wire substitution adds over existing sweeping
+
+[Study 45](benchmarks/atlas45/README.md) measured seven retired
+verification inputs on stock CaDiCaL, stock Kissat, one RUP pass and
+iterated projection with bounded case splits. All 28 trials timed out
+at 60 seconds. Independent replay checked 1,113,862 RUP additions.
+The signed closure of two passes in a separate instrumented Kissat run
+already contained 72/79 sorting links and all 72,679 structural
+duplicates on b7f30726. On f626408e the full variant added 4,634
+merges over RUP alone. No later pass added a merge on these cases.
+
+## RR202. Target phases on the retired UNSAT inputs
+
+In [228 backend-only trials](benchmarks/atlas45/RESULTS.md), CaDiCaL
+verified 19/114 with the default and 18/114 with target 2. Two paired
+gains and three losses cost target 2 a net 187.19 seconds PAR-2.
+All 37 answers verified. Combined descriptively with the two common
+SAT seeds from RR200 the totals are 52/214 vs 57/214. Selection on
+the SAT sample prevents treating this as a fresh comparison.
+
+## RR203. Count bits for adjacent signed adder cells
+
+[ColumnCounts.lean](formal/NPFormal/ColumnCounts.lean) proves how two
+equal-weight carries recompose with the low bit, including inversion
+of all pins on a full adder. [The bounded compiler](benchmarks/atlas45/columns.py)
+certified 6,273 bit equalities across two retired multiplier miters,
+including 1,084 linked groups with up to five inputs. All 407,770
+prefix additions passed replay. Both separate disagreement challenges
+passed lrat-check. Neither original miter closed with either encoding
+in 60 seconds. No shared reference joined two distinct original outputs.
