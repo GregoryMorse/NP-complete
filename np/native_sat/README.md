@@ -1,5 +1,12 @@
 # Atlas SAT
 
+[Atlas 3.4](../benchmarks/atlas39/README.md) adds conditional clique
+partitions to the exact-count frontend. Component branching followed
+by one shared Hall proof closed two more retired independent-set cases
+in 217-223 ms. On [32 new synthetic graphs](../benchmarks/atlas40/README.md)
+the frontend verified 30 UNSAT neighbors versus 8 on 3.3. Both versions
+left all 32 SAT controls for the backend.
+
 [Atlas 3.3](../benchmarks/atlas37/README.md) recovers signed exact-count
 state machines, checks a clique partition and emits a shared rank proof
 on the default frontend path. The retired focus panel rose from 16 to

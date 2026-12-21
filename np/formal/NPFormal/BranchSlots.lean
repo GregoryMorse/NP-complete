@@ -109,4 +109,32 @@ theorem obstruction {edge : Edge} {n k h : Nat}
   simp only [f, dite_eq_left (And.intro hi ti), dite_eq_left (And.intro hj tj)] at same
   exact inject i j hi hj ti tj same
 
+/-- Conditional occupants of one slot inherit both child exclusions,
+even if the candidates for that slot differ between children. -/
+theorem conditionalMutex {V : Type} (pivot : Prop) (a b : V → Prop)
+    (yes : ∀ i j, a i → a j → i = j)
+    (no : ∀ i j, b i → b j → i = j)
+    (i j : V) (left : (pivot ∧ a i) ∨ (¬pivot ∧ b i))
+    (right : (pivot ∧ a j) ∨ (¬pivot ∧ b j)) : i = j := by
+  rcases left with ⟨p,u⟩ | ⟨p,u⟩ <;> rcases right with ⟨q,v⟩ | ⟨q,v⟩
+  · exact yes i j u v
+  · exact False.elim (q p)
+  · exact False.elim (p q)
+  · exact no i j u v
+
+/-- Schedule after the join. The number of root roles, live writers
+and join clauses are supplied by the checked native trace schedule. -/
+def additions (n k h roles writes joins : Nat) : Nat :=
+  let p := h+1
+  joins + writes + p*roles + h*(h*p/2) + (h*p+p+h) +
+    2*k*(n-k+1) + 2*p + HallPrefix.additions h
+
+theorem staticSchedule (n k h : Nat) :
+    additions n k h n ((h+1)*(n-k+1)) 0 = SharedRanks.additions n k h := by
+  simp only [additions, SharedRanks.additions, Nat.zero_add]
+
+set_option maxRecDepth 4096
+example : additions 256 64 63 658 33904 103666 = 1244540 := by decide +kernel
+example : additions 256 55 54 950 43507 201886 = 974742 := by decide +kernel
+
 end NPFormal.BranchSlots

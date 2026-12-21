@@ -4489,3 +4489,48 @@ and 63. [CliqueDual](formal/NPFormal/CliqueDual.lean) proves the
 partition inequality given the clique caps. The source and clique
 checks run in Python. This excludes the single-partition strategy
 for these inputs, with no claim about other refutations.
+
+## RR189. Component bounds and one-pivot obstructions on independent-set CNFs
+
+[Study 39](benchmarks/atlas39/README.md) independently checked exact
+independence numbers 63 for TC-256 and 50 for ET-256. With binary
+clique branching, separate component certificates used 91 and 1,168
+leaves. A whole-graph TC tree used 14,742 leaves. Whole-graph ET and
+ZC-512 searches hit 100,000 visits. These counts are heuristic results.
+
+The [integer pivot audit](benchmarks/atlas39/lower.py) excludes every
+one-vertex split followed by two static clique partitions for targets
+64, 55 and 67 respectively. On TC two exceptional positive branches
+use extra weights of total 43 and maximum clique weight 3 on the
+central residual. The resulting depth lower bounds are 2, 5 and 3
+within the stated binary branching class. No unrestricted lower
+bound or minimum tree size is claimed.
+
+## RR190. Join conditional slot assignments before one rank proof
+
+A [native LRAT compiler](native_sat/rank_slots.hpp) aligns child
+slots and conditionally selects their occupant literals. Each join
+proves an unconditional demand per selected vertex and an exclusion
+for every pair of occupants of a slot. Disjoint component capacities
+add. The whole forest then needs only one RR187 rank induction and one
+RR145 Hall tail. [Lean](formal/NPFormal/BranchSlots.lean) proves
+the semantic composition, conditional exclusion and static schedule
+specialization. The candidate construction is unassessed for priority.
+
+[Paired public trials](benchmarks/atlas39/regression.json) added two
+decisions over frozen 3.3 in every repeat. TC-256 at 64 used 91 leaves
+and 1,244,540 additions. ET-256 at 55 stopped at capacity 54 with
+155 leaves and 974,742 additions. The median frontend times were
+223 and 217 ms respectively. Both proofs and four shuffled versions
+passed lrat-check and strict replay. ZC-512 at 67 remains open here.
+
+## RR191. Transfer across 32 distinct synthetic graphs
+
+The [preregistered comparison](benchmarks/atlas40/README.md) used 32
+pairwise nonisomorphic graphs in eight families, with two signed
+counter encodings per graph at its maximum independent-set size
+and one higher. The 3.4 frontend verified 30/32 UNSAT cases versus
+8/32 on 3.3. All 22 gains used conditional slots. Neither frontend
+solved a SAT control. All 30 proof digests passed independent replay.
+The two UNSAT misses were the line graphs of K11 and K13. This
+measures graph transfer within a single encoding before CDCL.

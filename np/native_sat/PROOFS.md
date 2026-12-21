@@ -1,5 +1,13 @@
 # Local proof generation for Atlas SAT
 
+[Conditional slots](rank_slots.hpp) extend the static partition rule.
+At a vertex split, the positive branch reserves a slot for the pivot.
+Fresh conditional wires combine the child occupants, with RUP steps
+for the unconditional demands and pair exclusions. The resulting
+slots feed a single shared rank proof. [Study 39](../benchmarks/atlas39/README.md)
+gives the exact counts, independently checked clause traces and scope
+of the [Lean proof](../formal/NPFormal/BranchSlots.lean).
+
 [Exact-count Hall](prefix_ranks.cpp) reconstructs signed prefix
 layers and checks every edge of a proposed clique partition against
 original clauses. A shared flag for each rank transfers the final
