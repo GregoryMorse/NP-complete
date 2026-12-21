@@ -22,20 +22,25 @@ def sites(p, n):
     return 2*p*n, rows
 
 
-def counter(groups, size, delta=0):
+def counter(groups, size, delta=0, *, triangular=False, dual=False):
     # Interleave clique members in counter order. At most one false per group.
     n = groups*size
     limit = n-groups-1+delta
     def s(i,j):
         return n+1+i*limit+j
     rows = [[i,j] for i,j in combinations(range(1,n+1),2) if (j-i)%groups==0]
-    rows += [[-s(0,j)] for j in range(1,limit)]
+    if not triangular:
+        rows += [[-s(0,j)] for j in range(1,limit)]
     for i in range(n-1):
         rows.append([-(i+1),s(i,0)])
         if i:
-            rows += [[-s(i-1,j),s(i,j)] for j in range(limit)]
-            rows += [[-(i+1),-s(i-1,j-1),s(i,j)] for j in range(1,limit)]
-    rows += [[-(i+1),-s(i-1,limit-1)] for i in range(1,n)]
+            width = min(i,limit) if triangular else limit
+            rows += [[-s(i-1,j),s(i,j)] for j in range(width)]
+            rows += [[-(i+1),-s(i-1,j-1),s(i,j)] for j in range(1,min(width+1,limit))]
+    rows += [[-(i+1),-s(i-1,limit-1)] for i in range(limit if triangular else 1,n)]
+    if dual:
+        # y = not x. The edge demands are independent-set exclusions.
+        rows = [[-x if abs(x)<=n else x for x in r] for r in rows]
     return n+(n-1)*limit,rows
 
 
@@ -89,6 +94,24 @@ class RecoveredHall(TestCase):
         for i in (0, len(rows)-1, next(j for j,r in enumerate(rows)
                                         if len(r)==3 and r[0]==-3 and r[1]==-27)):
             self.checked(encode(n,rows[:i]+rows[i+1:],seed=i),0)
+
+    def test_unpadded_counters(self):
+        for dual in (False, True):
+            for triangular in (False, True):
+                for delta in (0,1):
+                    n,rows = counter(3,5,delta,triangular=triangular,dual=dual)
+                    rows = [r for r in rows if len(r)>1]
+                    # A surplus unit, if present, says nothing about the limit.
+                    for seed,extra in ((None,[]),(48,[[n+1]])):
+                        stats = self.checked(encode(n+len(extra),rows+extra,seed),0 if delta else 20)
+                        if not delta:
+                            self.assertEqual(stats["path"],"omission-hall")
+                            self.assertEqual(int(stats["capacity"]),11)
+        n,rows = counter(4,4,triangular=True,dual=True)
+        self.checked(encode(n,rows,seed=8),20,lrat=False)
+        for size in (2,3):
+            missing = next(i for i,row in enumerate(rows) if len(row)==size and (size==3 or row[-1]<-16))
+            self.checked(encode(n,rows[:missing]+rows[missing+1:],seed=size),0)
 
     def test_short_rows(self):
         n,rows = short_rows()

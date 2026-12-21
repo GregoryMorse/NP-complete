@@ -22,7 +22,7 @@ struct Chain {
     Chain(const Formula &p,const Row &ids):p(p),demand(ids),choice(p.vars+1),
         out(2*p.vars+2),trios(p.vars+1) {}
 
-    bool index(int proposed=0) {
+    bool index(bool omissions=false) {
         Row freq(choice.size()),last(choice.size());
         for (int id:demand) for (int x:p.rows[id-1]) {
             int v=std::abs(x);
@@ -34,9 +34,10 @@ struct Chain {
         }
         if (!d) return false;
         limit=(int(demand.size())-1)/d;
-        if (proposed) limit=proposed;
-        else if (d<2 || limit<2 || limit>24 || d*limit>48 ||
-            inputs.size()>100 || int(inputs.size())<=limit) return false;
+        if (omissions) {
+            if (inputs.size()>160) return false;
+        } else if (d<2 || limit<2 || limit>24 || d*limit>48 ||
+                   inputs.size()>100 || int(inputs.size())<=limit) return false;
         for (int id=1;id<=int(p.rows.size());++id) {
             const Row &r=p.rows[id-1];
             if (r.size()==2 && std::abs(r[0])!=std::abs(r[1])) {
@@ -47,9 +48,16 @@ struct Chain {
             }
         }
         for (auto &row:out) if (row.size()>64) return false;
+        size_t increments=0;
         for (int x:inputs) {
-            if (out[slot(x)].size()>2 || trios[std::abs(x)].size()>(proposed?160u:32u)) return false;
+            increments=std::max(increments,trios[std::abs(x)].size());
+            if (out[slot(x)].size()>2 || increments>(omissions?159u:32u)) return false;
         }
+        // A full internal step has one binary implication for threshold
+        // one and L-1 ternary increments containing the negated signed
+        // input. Use the maximum even when early columns are triangular.
+        // This only proposes L. recover checks every required clause.
+        if (omissions) limit=int(increments)+1;
         return true;
     }
 
@@ -218,26 +226,26 @@ struct Omission {
 
     bool recover() {
         Row degree(2*p.vars+2);
-        int units=0,ternary=0;
+        int ternary=0;
         for (auto &row:p.rows) {
             if (row.size()==2) for (int x:row) ++degree[slot(x)];
-            units+=row.size()==1;
             ternary+=row.size()==3;
         }
-        // The padded sequential encoding sets unreachable thresholds
-        // 2..L in the first column to false. This only proposes L.
-        if (!units || units>159 || !ternary) return false;
-        int limit=units+1;
+        if (!ternary) return false;
         for (int id=1;id<=int(p.rows.size());++id) {
             auto &r=p.rows[id-1];
             if (r.size()==2 && degree[slot(r[0])]>=3 && degree[slot(r[1])]>=3)
                 demands.push_back(id);
         }
-        if (demands.empty() || !chain.index(limit)) return false;
-        int n=int(chain.inputs.size()),k=n-limit-1;
-        if (k<2 || k>30 || n>160) return false;
+        if (demands.empty() || !chain.index(true)) return false;
+        int n=int(chain.inputs.size()),k=n-chain.limit-1;
+        if (chain.limit<2 || k<2 || k>30) return false;
+        // In triangular encodings many early inputs have only one arc.
+        // The first has no increment predecessor. The last can also
+        // match this screen, so still verify the complete path.
         int starts=0;
-        for (int x:chain.inputs) if (chain.out[slot(x)].size()==1) {
+        for (int x:chain.inputs) if (chain.out[slot(x)].size()==1 &&
+                                    chain.trios[std::abs(x)].empty()) {
             if (++starts>4) return false;
             if (chain.recover(x)) break;
         }
@@ -399,7 +407,7 @@ struct Omission {
 
 bool threshold_cover(const Formula &p,Stats &st,FILE *f,bool lrat) {
     if (p.vars>30000 || p.rows.size()>50000) return false;
-    if (std::any_of(p.rows.begin(),p.rows.end(),[](auto &r){return r.size()==1;})) {
+    if (std::any_of(p.rows.begin(),p.rows.end(),[](auto &r){return r.size()==3;})) {
         Omission cover(p);
         if (cover.recover()) {
             Emit t{f,lrat,int(p.rows.size()),p.vars,{}};
