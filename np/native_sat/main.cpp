@@ -39,7 +39,7 @@ int solve(int argc, char **argv) {
             return 0;
         } else if (arg == "--version") {
 #ifdef ATLAS_FRONT_ONLY
-            std::cout << "Atlas frontend 3.4\n";
+            std::cout << "Atlas frontend 3.5.2\n";
 #else
             std::cout << "Atlas SAT 0.5 / " << CaDiCaL::Solver::signature() << '\n';
 #endif

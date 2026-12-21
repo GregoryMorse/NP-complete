@@ -29,6 +29,19 @@ def triangles(p,unsat):
 class FiniteDomain(unittest.TestCase):
     checked=front.FrontTests.checked
 
+    def test_choice_cycle_all_negated_roots_reachable(self):
+        # The union of the guarded arcs has a path 1 -> 4 -> -1.
+        # In the first formula the two guards cannot hold together.
+        rows = [[1], [2,3], [-2,-3], [-1,-2,4], [-4,-3,-1]]
+        closed = rows + [[-1,-3,4], [-4,-2,-1]]
+        self.assertEqual(len(list(models(4,rows))),2)
+        self.assertFalse(list(models(4,closed)))
+        args = ("--no-hall","--no-graph")
+        self.checked(encode(4,rows),0,args=args)
+        for lrat in (True,False):
+            stats = self.checked(encode(4,closed),20,lrat=lrat,args=args)
+            self.assertEqual(stats["path"],"cover")
+
     def test_signed_chains(self):
         for k,d in [(3,1),(3,2),(4,3),(5,2)]:
             n,rows=chain(k,d)

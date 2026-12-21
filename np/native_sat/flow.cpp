@@ -92,6 +92,7 @@ struct Walk {
     // covered bins to the same image, that image is covered unconditionally.
     // Otherwise take the union of possible images of each source bin.
     void advance(const Cover &old,std::vector<Cover> &out) {
+        if (old.bins.empty()) throw Limit{};
         std::vector<int> switches;
         for (const auto &entry:old.bins)
             switches.push_back(covered(next[slot(entry.first.front())]));
@@ -247,7 +248,9 @@ bool propagate(const Cells &c,Stats &st,FILE *proof,bool lrat) {
             if (!live[slot(y)]) { live[slot(y)]=true; queue.push_back(y); }
         }
     for (int x:roots) (live[slot(-x)]?b:a).push_back(x);
-    if (!b.empty() && b.size()<a.size()) a.swap(b);
+    // A cycle can reach every negated root, including the first one's.
+    // Choose the smaller nonempty boundary even when all roots went to b.
+    if (a.empty() || (!b.empty() && b.size()<a.size())) a.swap(b);
     if (!w.solve(a) || !w.t.finish(proof,lrat,st)) return false;
     st.layers=w.layers;
     st.blocks=int(c.ids.size());
