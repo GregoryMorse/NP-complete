@@ -22,7 +22,7 @@ struct Chain {
     Chain(const Formula &p,const Row &ids):p(p),demand(ids),choice(p.vars+1),
         out(2*p.vars+2),trios(p.vars+1) {}
 
-    bool index(bool omissions=false) {
+    bool index(bool omissions=false,const Row &isolated={}) {
         Row freq(choice.size()),last(choice.size());
         for (int id:demand) for (int x:p.rows[id-1]) {
             int v=std::abs(x);
@@ -33,6 +33,11 @@ struct Chain {
             d=std::max(d,++freq[v]);
         }
         if (!d) return false;
+        for (int x:isolated) {
+            int v=std::abs(x);
+            if (choice[v] && choice[v]!=x) return false;
+            if (!choice[v]) { inputs.push_back(x); choice[v]=x; }
+        }
         limit=(int(demand.size())-1)/d;
         if (omissions) {
             if (inputs.size()>160) return false;
@@ -227,22 +232,39 @@ struct Omission {
     ranks::Projection routing;
     explicit Omission(const Formula &p):p(p),chain(p,demands) {}
 
-    bool recover(Stats &st) {
-        Row degree(2*p.vars+2);
+    bool recover(Stats &st,bool sparse) {
+        Row degree(2*p.vars+2),triple(sparse?degree.size():0);
         int ternary=0;
         for (auto &row:p.rows) {
             if (row.size()==2) for (int x:row) ++degree[slot(x)];
+            if (sparse && row.size()==3) for (int x:row) ++triple[slot(x)];
             ternary+=row.size()==3;
         }
         if (!ternary) return false;
         for (int id=1;id<=int(p.rows.size());++id) {
             auto &r=p.rows[id-1];
-            if (r.size()==2 && degree[slot(r[0])]>=3 && degree[slot(r[1])]>=3)
+            if (r.size()!=2) continue;
+            int a=slot(r[0]),b=slot(r[1]);
+            if (!sparse) {
+                if (degree[a]>=3 && degree[b]>=3) demands.push_back(id);
+            } else if (!triple[a] && !triple[b] && degree[a]+degree[b]>=4) {
+                // In a forward counter the selected signs occur in
+                // increments, their opposites in candidate edge clauses.
+                // Permit leaf edges and pairs of degree-two endpoints.
                 demands.push_back(id);
+            }
         }
-        if (demands.empty() || !chain.index(true)) return false;
+        Row isolated;
+        if (sparse) {
+            // A threshold flag has at most one outgoing ternary
+            // increment. Repeated same-sign increments propose inputs
+            // even without graph edges. Check the entire chain below.
+            for (int v=1;v<=p.vars;++v) for (int x:{v,-v})
+                if (!triple[slot(x)] && triple[slot(-x)]>=2) isolated.push_back(x);
+        }
+        if (demands.empty() || !chain.index(true,isolated)) return false;
         int n=int(chain.inputs.size()),k=n-chain.limit-1;
-        if (chain.limit<2 || k<2 || k>30) return false;
+        if (chain.limit<2 || k<2 || k>(sparse?74:30)) return false;
         // In triangular encodings many early inputs have only one arc.
         // The first has no increment predecessor. The last can also
         // match this screen, so still verify the complete path.
@@ -256,12 +278,16 @@ struct Omission {
         Row index(p.vars+1);
         for (int i=0;i<n;++i) index[std::abs(chain.ordered[i])]=i;
         edge.assign(n,Row(n));
-        for (int id:demands) {
+        // Include low-degree pairs omitted from the proposal only
+        // after both signs and positions have been verified.
+        for (int id=1;id<=int(p.rows.size());++id) {
             const auto &r=p.rows[id-1];
+            if (r.size()!=2) continue;
             int i=index[std::abs(r[0])],j=index[std::abs(r[1])];
-            edge[i][j]=edge[j][i]=id;
+            if (i!=j && chain.ordered[i]==r[0] && chain.ordered[j]==r[1])
+                edge[i][j]=edge[j][i]=id;
         }
-        if (partition(n,k)) return true;
+        if (k<=30 && partition(n,k)) return true;
 
         // A drop selects a false input. Lift the same signed exclusions
         // to the one-based branch/fold interface used by exact counts.
@@ -370,7 +396,7 @@ struct Omission {
     }
 
     void project(Emit &t,const Columns &m) {
-        int n=int(group.size()),L=chain.limit,h=routing.h,p=h+1,ranks=routing.rank(p);
+        int n=int(chain.ordered.size()),L=chain.limit,h=routing.h,p=h+1,ranks=routing.rank(p);
         if (routing.prefix && !routing.compile(exclusions,selected,t))
             throw std::logic_error("omission join changed");
         Events gaps(ranks,std::vector<Gap>(n));
@@ -414,7 +440,7 @@ struct Omission {
     }
 
     void prove(Emit &t) {
-        int n=int(group.size()),L=chain.limit;
+        int n=int(chain.ordered.size()),L=chain.limit;
         std::vector<std::vector<Prefix>> m(n,std::vector<Prefix>(L+1));
         for (int i=0;i<n-1;++i) for (int j=1;j<=std::min(L,i+1);++j) {
             auto &z=m[i][j];
@@ -493,8 +519,12 @@ struct Omission {
 bool threshold_cover(const Formula &p,Stats &st,FILE *f,bool lrat) {
     if (p.vars>30000 || p.rows.size()>50000) return false;
     if (std::any_of(p.rows.begin(),p.rows.end(),[](auto &r){return r.size()==3;})) {
-        Omission cover(p);
-        if (cover.recover(st)) {
+        for (bool sparse:{false,true}) {
+            Omission cover(p);
+            if (!cover.recover(st,sparse)) {
+                if (!cover.group.empty()) break; // already checked the complete graph
+                continue;
+            }
             st.proof_ready(f);
             Emit t{f,lrat,int(p.rows.size()),p.vars,{}};
             cover.prove(t);

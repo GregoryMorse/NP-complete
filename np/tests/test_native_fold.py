@@ -76,3 +76,13 @@ class FoldTests(TestCase):
                 self.assertEqual(s["path"],path)
                 self.checked(data,20,lrat=False)
                 self.checked(base.encode(*sinz(n,k-1,edges,tri,dual),seed=193),0)
+
+    def test_sparse_omissions(self):
+        edges=[(i,(i+1)%7) for i in range(7)]
+        # A cycle with no high-degree anchors. Also put an isolate
+        # inside the chain, where only its increments reveal it.
+        for n,k,arcs in ((7,4,edges),(8,5,[(a+(a>=3),b+(b>=3)) for a,b in edges])):
+            for seed in (191,192):
+                data=base.encode(*sinz(n,k,arcs,True,True),seed)
+                self.checked(data,20)
+                self.checked(base.encode(*sinz(n,k-1,arcs,True,True),seed),0)
