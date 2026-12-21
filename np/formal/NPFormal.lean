@@ -181,6 +181,7 @@ import NPFormal.ChoiceCover
 import NPFormal.HallPrefix
 import NPFormal.HallTransport
 import NPFormal.PrefixRanks
+import NPFormal.SharedRanks
 import NPFormal.BinaryHall
 import NPFormal.ComponentHall
 import NPFormal.MatchingDiscovery
