@@ -148,6 +148,8 @@ int frontend(Dimacs &src, Options &opt, Model &m, Stats &st, FILE *proof) {
         }
         return 20;
     }
+    if (opt.hall && opt.tables && opt.discover &&
+        prefix_ranks(arena,src.vars,st,proof,opt.lrat)) return 20;
     if (opt.hall && opt.tables && arena.ternary &&
         circle_hall(arena,src.vars,st,proof,opt.lrat)) return 20;
     if (opt.graph && opt.tables && tables::grouped_order(src.vars,arena,st,proof,opt.lrat)) return 20;

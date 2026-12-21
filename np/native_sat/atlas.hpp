@@ -72,6 +72,8 @@ struct Stats {
         std::fflush(stdout);
     }
 
+    bool prefix = false;
+    int64_t layout_us = 0, cover_us = 0;
     int patterns = 0, distinct = 0, transport_bound = 0, payments = 0;
     int separators = 0, horizon = 0, wires = 0, forward_states = 0, backward_states = 0, reset_tries = 0;
     int windows = 0, anchors = 0, divisor = 0;
@@ -140,6 +142,7 @@ bool or_parity(const Formula &, Stats &, FILE *, bool);
 int table_scan(const Formula &, const Options &, Model &, Stats &, FILE *, const BeginProof &);
 class Dimacs;
 struct Arena;
+bool prefix_ranks(const Arena &,int,Stats &,FILE *,bool);
 bool circle_hall(const Arena &,int,Stats &,FILE *,bool);
 int frontend(Dimacs &, Options &, Model &, Stats &, FILE *);
 int search(Dimacs &, Options &, Model &, Stats &, FILE *, const char *);

@@ -39,7 +39,7 @@ int solve(int argc, char **argv) {
             return 0;
         } else if (arg == "--version") {
 #ifdef ATLAS_FRONT_ONLY
-            std::cout << "Atlas frontend 3.2\n";
+            std::cout << "Atlas frontend 3.3\n";
 #else
             std::cout << "Atlas SAT 0.5 / " << CaDiCaL::Solver::signature() << '\n';
 #endif
@@ -125,7 +125,7 @@ int solve(int argc, char **argv) {
     const auto checked = Clock::now();
     auto micros = [](auto dt) { return std::chrono::duration_cast<std::chrono::microseconds>(dt).count(); };
     std::cout << "c path " << (width>=0 ? (status?"elimination":"width-limit") : support ? "support" : s.empty ? "empty" :
-              s.distinct ? "window-model" : s.patterns ? "packing" : s.payments ? "transport-hall" : s.separators ? "separator" : s.reset_tries ? "synchronization" : s.horizon ? "planning" : s.or_pairs ? "or-parity" :
+              s.prefix ? "prefix-hall" : s.distinct ? "window-model" : s.patterns ? "packing" : s.payments ? "transport-hall" : s.separators ? "separator" : s.reset_tries ? "synchronization" : s.horizon ? "planning" : s.or_pairs ? "or-parity" :
               s.recovered && s.components ? "implied-component" : s.recovered && s.clique ? "implied-clique" :
               s.recovered && s.field ? "implied-field" : s.odd ? "tutte" : s.closure && s.modulus ? "implied-modular" : s.closure ? "implied-hall" :
               s.windows ? "window-hall" : s.divisor ? "threshold" : s.modulus ? "modular" :
@@ -133,6 +133,7 @@ int solve(int argc, char **argv) {
               s.clique ? "clique-hall" : s.capacity ? "capacity" : s.lifted ? "colour-hall" :
               s.layers ? "cover" : s.mixed ? "mixed" : s.field==2 && s.blocks ? "field2" : s.field>3 ? "prime" : s.field==3 ? "field3" : s.field==2 ? (s.partial ? "shortened" : "xor") : s.graph ? "graph" :
               s.affine ? "affine" : s.hall ? "hall" : s.order ? "order" : s.factored ? "factored" : front ? "miss" : "cdcl")
+              << " layout_us " << s.layout_us << " cover_us " << s.cover_us
               << " payments " << s.payments << " distinct " << s.distinct << " transport_bound " << s.transport_bound
               << " patterns " << s.patterns << " separators " << s.separators << " horizon " << s.horizon << " wires " << s.wires << " reset_tries " << s.reset_tries
               << " forward_states " << s.forward_states << " backward_states " << s.backward_states
