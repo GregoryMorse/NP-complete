@@ -4315,3 +4315,55 @@ No focused Tseitin input exceeded width five and all five
 relativized pigeonhole inputs exceeded the two-stage width cap.
 This study found no incremental solve gain and leaves the new
 passes untested on several of their intended encodings.
+
+## RR179. Binary addresses through two exclusive relations
+
+[Atlas 3.1](benchmarks/atlas34/README.md) replaces the square RR174
+argument by transporting a demand ID from a chosen site to an active
+colour. Both relations are exclusive at the receiving end. Neither
+needs a unique outgoing choice. Colour addresses equal to a particular
+ID give a single dense Hall witness. With p demands, n sites, c = p-1
+colours and b = ceil(log2 p), the implementation uses
+
+    npb + 2ncb + pc(b+1) + c binom(p,2) + npc + np + p + H(c)
+
+additions and nb + cb + pc + F(c) fresh variables, using RR145's
+H and F. The O(np^2 + p^3) bound counts additions. The transport
+still references quadratically many site pairs in its RAT hints.
+[Lean](formal/NPFormal/HallTransport.lean) checks the transport,
+address separation and contradiction and evaluates six concrete
+sizes. The old 20 by 20 control fell from 516,745 to 44,125
+additions. All five missed study 33 instances now have verified
+proofs, including eight demands on 170 sites with seven colours.
+
+## RR180. Diagonal omission ranks from a forward counter
+
+[The same study](benchmarks/atlas34/README.md) found a vertex cover
+obstruction on the Tseitin-labelled 0fa86232. Conjoining each row's
+lower threshold flags enforces nesting while retaining forward
+increments and carries. Each diagonal from threshold zero to overflow
+must drop, forcing an omitted input. Distinct diagonals cannot drop
+at the same position. Grouping by cliques of binary cover clauses
+turns the drops into Hall demands. There are 26 demands and 25 slots
+on the 129-input, at-most-103 case. The LRAT proof uses 151,007
+additions. The abstract argument and normalization are checked in
+[HallTransport](formal/NPFormal/HallTransport.lean).
+
+## RR181. Mixed-width choice rows and sparse slot recovery
+
+[Binary choices](benchmarks/atlas34/README.md) on previously unused
+variables complete the 236 longer demands of chessboard 87ec32f7
+to 242. Excluding these six rows from implication discovery gives
+459 additional exclusions. Retaining triangle-supported edges and
+checking every surviving component for completeness recovers 240
+slots. A fill-sensitive sparse pivot schedule gives 90,926 additions
+including closure. Median solve and check times were 67.80 and 77.68 ms.
+
+The paired development regression verified 13/18 for the 3.1 frontend
+and 5/18 for frozen 3.0 across three repeats each. Independent strict
+replay accepted all 439,643 additions across the seven new study 33
+proofs. On four GI misses, the two-incidence deadline screen and the
+32-probe progress test reduced wasted grants from 12 to 6 and total
+frontend time from 23.41 to 9.45 s. None of those four closed.
+These are retired inputs. Generalization and end-to-end effects on
+CDCL remain unmeasured.

@@ -212,11 +212,48 @@ bool discover_matching(const Formula &p,Stats &st,FILE *proof,bool lrat) {
     return false;
 }
 
+
+// Short choices can look just like binary mutexes. Propose a disjoint
+// subset on unused variables with unique signed occurrences. Keep them
+// out of the implication index so paths cannot traverse the choice rows.
+static bool short_choices(const Formula &p,const Row &owners,Stats &st,FILE *f,bool lrat) {
+    if (p.rows.size()>30000 || p.vars>100000) return false;
+    Row count(owners.size()),owner=owners;
+    for (const auto &row:p.rows) for (int x:row) ++count[slot(x)];
+    Row demand(p.rows.size()+1);
+    int found=0;
+    for (int id=1;id<=int(p.rows.size());++id) {
+        const auto &r=p.rows[id-1];
+        if (r.size()!=2 || std::abs(r[0])==std::abs(r[1])) continue;
+        auto free=[&](int x){
+            return owner[slot(x)]<0 && owner[slot(-x)]<0 &&
+                   count[slot(x)]==1 && count[slot(-x)]>0;
+        };
+        if (!free(r[0]) || !free(r[1])) continue;
+        owner[slot(r[0])]=owner[slot(r[1])]=id;
+        demand[id]=1;
+        if (++found>256) return false;
+    }
+    if (!found) return false;
+    choices::Implications facts(p);
+    facts.build_binary(&demand);
+    facts.project(owner);
+    Formula q=facts.materialize();
+    Stats hit=st;
+    BeginProof begin=[&]{facts.trace.write(f,lrat);};
+    if (!component_hall(q,hit,f,lrat,begin,&demand)) return false;
+    hit.recovered=hit.implied=hit.closure=facts.expanded;
+    hit.longest=facts.depth;
+    hit.proof_steps+=hit.closure;
+    st=hit;
+    return true;
+}
+
 // For disjoint choices the signed projection can recover nonuniform
 // resource columns and fixed-width conflict cliques. Skip overlap only
 // in the affected width group. All published IDs refer to the full CNF.
 bool implied_hall(const Formula &p,Stats &st,FILE *f,bool lrat) {
-    if (p.vars>32000 || p.rows.size()>100000) return false;
+    if (p.vars>100000 || p.rows.size()>100000 || (p.vars>32000 && p.rows.size()>30000)) return false;
     int cells=0,binaries=0;
     Rows buckets(81);
     Row ids;
@@ -248,6 +285,8 @@ bool implied_hall(const Formula &p,Stats &st,FILE *f,bool lrat) {
         if (selected.empty() || !disjoint(selected)) return false;
     }
     try {
+        if (all && short_choices(p,owners,st,f,lrat)) return true;
+        if (p.vars>32000) return false;
         choices::Implications facts(p);
         facts.build_binary();
         facts.project(owners);

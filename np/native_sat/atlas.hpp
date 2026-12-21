@@ -66,7 +66,7 @@ struct Stats {
     int windows = 0, anchors = 0, divisor = 0;
     int modulus = 0, twins = 0, bounds = 0;
     int induced = 0, cells = 0;
-    int activated = 0, clique = 0, capacity = 0, lifted = 0;
+    int omission = 0, activated = 0, clique = 0, capacity = 0, lifted = 0;
     int layers = 0, mixed = 0, nodes = 0;
     int field = 0, partial = 0, or_pairs = 0, or_steps = 0;
     int parity = 0, inputs = 0, forms = 0, hypotheses = 0, completions = 0;
@@ -107,7 +107,7 @@ bool projected_parity(const std::vector<ParityTable> &, int vars, int prefix_las
 bool support_refutation(const char *, int vars, int clauses, FILE *, const Options &, Stats &);
 void hall_extension(const Formula &, Rows, FILE *, bool lrat, Stats &);
 using BeginProof = std::function<void()>;
-bool sparse_hall(const Formula &, Rows, FILE *, bool, Stats &, const BeginProof &);
+bool sparse_hall(const Formula &, Rows, FILE *, bool, Stats &, const BeginProof &, bool weighted=false);
 bool parity_refutation(const Formula &, FILE *, const Options &, Stats &, const BeginProof &);
 bool affine_model(const Formula &, Model &, Stats &, Options &);
 int field_scan(const Formula &, Model &, Stats &, FILE *, bool, bool discover);

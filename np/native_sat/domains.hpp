@@ -160,7 +160,7 @@ struct Matching {
         return !best.empty();
     }
 
-    bool refute(FILE *proof, Stats &st, const Formula &p, bool lrat, const BeginProof &begin) {
+    bool refute(FILE *proof, Stats &st, const Formula &p, bool lrat, const BeginProof &begin, bool weighted=false) {
         bool fixed = !columns.empty();
         Row best, neighborhood;
         bool found = deficit(best,neighborhood);
@@ -182,7 +182,7 @@ struct Matching {
                 x[i][j] = v;
             }
             if (fixed) {
-                if (!sparse_hall(p,std::move(x),proof,lrat,st,begin)) return false;
+                if (!sparse_hall(p,std::move(x),proof,lrat,st,begin,weighted)) return false;
             } else {
                 if (proof) begin();
                 hall_extension(p,std::move(x),proof,lrat,st);

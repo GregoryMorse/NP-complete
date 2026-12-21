@@ -201,8 +201,9 @@ public:
 
     // Unmodified input graph for consumers that retain the raw choice
     // clauses, including mandatory singleton rows.
-    void build_binary() {
+    void build_binary(const Row *omit=nullptr) {
         for (int id=1;id<=trace.offset;++id) {
+            if (omit && omit->at(id)) continue;
             const Row &c=p.rows[id-1];
             if (c.size()!=2 || std::abs(c[0])==std::abs(c[1])) continue;
             link(-c[0],c[1],id);

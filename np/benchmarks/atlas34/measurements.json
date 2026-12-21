@@ -1,0 +1,2697 @@
+{
+  "binaries": {
+    "checker": "bcfd9e63b3a05ded7198875dd31e7f5aaa6fb122d8dc133cdd06507b66520cb9",
+    "new-front": "36c49fb3576bb7bc46d2a3f74ca291f857feb1545db6b16ea4dc40bdf2e620f7",
+    "old-front": "5637ba4c80dd26980dfa60d4d1bc15ec79573d86cefed0ef066c7badfd6be51d",
+    "new-probe": "85e93ede3c4e64cfb41f4d8a9182a6ce2a75581a13305ab851595268705adf11",
+    "old-probe": "bab4536d720abb21ccb750d75e04b161bbf186479d4e9e307fc939b0a6deb609"
+  },
+  "targets": "4ae5d3668d105b9d2e596bbe8aa70ca6d63550c094f6bacedf3696a509a05956",
+  "cases": {
+    "87040949": {
+      "timed": [
+        {
+          "version": "old",
+          "status": "UNSAT",
+          "seconds": 0.02493511699140072,
+          "stats": {
+            "path": "hall",
+            "blocks": 480,
+            "rank": 3,
+            "incidence": 127,
+            "sparse_cells": 2835,
+            "scans": 1,
+            "solve_us": 22134,
+            "parity": 10,
+            "groups": 128,
+            "columns": 126,
+            "hall": 127,
+            "proof_steps": 32128
+          },
+          "check": 0.028661364689469337,
+          "digest": "436f3e91bb57153b9be86a83d62a7719c06c29c93517b8ec83ed019d6b67decf",
+          "size": 1582907
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.02251269295811653,
+          "stats": {
+            "path": "hall",
+            "blocks": 480,
+            "rank": 3,
+            "incidence": 127,
+            "sparse_cells": 2835,
+            "scans": 1,
+            "solve_us": 19267,
+            "parity": 10,
+            "groups": 128,
+            "columns": 126,
+            "hall": 127,
+            "proof_steps": 32128
+          },
+          "check": 0.02751971408724785,
+          "digest": "436f3e91bb57153b9be86a83d62a7719c06c29c93517b8ec83ed019d6b67decf",
+          "size": 1582907
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.022061793133616447,
+          "stats": {
+            "path": "hall",
+            "blocks": 480,
+            "rank": 3,
+            "incidence": 127,
+            "sparse_cells": 2835,
+            "scans": 1,
+            "solve_us": 19027,
+            "parity": 10,
+            "groups": 128,
+            "columns": 126,
+            "hall": 127,
+            "proof_steps": 32128
+          },
+          "check": 0.02740711346268654,
+          "digest": "436f3e91bb57153b9be86a83d62a7719c06c29c93517b8ec83ed019d6b67decf",
+          "size": 1582907
+        },
+        {
+          "version": "old",
+          "status": "UNSAT",
+          "seconds": 0.02433875761926174,
+          "stats": {
+            "path": "hall",
+            "blocks": 480,
+            "rank": 3,
+            "incidence": 127,
+            "sparse_cells": 2835,
+            "scans": 1,
+            "solve_us": 21435,
+            "parity": 10,
+            "groups": 128,
+            "columns": 126,
+            "hall": 127,
+            "proof_steps": 32128
+          },
+          "check": 0.02730892039835453,
+          "digest": "436f3e91bb57153b9be86a83d62a7719c06c29c93517b8ec83ed019d6b67decf",
+          "size": 1582907
+        },
+        {
+          "version": "old",
+          "status": "UNSAT",
+          "seconds": 0.02403302490711212,
+          "stats": {
+            "path": "hall",
+            "blocks": 480,
+            "rank": 3,
+            "incidence": 127,
+            "sparse_cells": 2835,
+            "scans": 1,
+            "solve_us": 21337,
+            "parity": 10,
+            "groups": 128,
+            "columns": 126,
+            "hall": 127,
+            "proof_steps": 32128
+          },
+          "check": 0.027340132743120193,
+          "digest": "436f3e91bb57153b9be86a83d62a7719c06c29c93517b8ec83ed019d6b67decf",
+          "size": 1582907
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.021568868309259415,
+          "stats": {
+            "path": "hall",
+            "blocks": 480,
+            "rank": 3,
+            "incidence": 127,
+            "sparse_cells": 2835,
+            "scans": 1,
+            "solve_us": 18819,
+            "parity": 10,
+            "groups": 128,
+            "columns": 126,
+            "hall": 127,
+            "proof_steps": 32128
+          },
+          "check": 0.027125658467411995,
+          "digest": "436f3e91bb57153b9be86a83d62a7719c06c29c93517b8ec83ed019d6b67decf",
+          "size": 1582907
+        }
+      ],
+      "direct": {
+        "version": "new",
+        "status": "UNSAT",
+        "seconds": 0.021434465423226357,
+        "stats": {
+          "path": "hall",
+          "blocks": 480,
+          "rank": 3,
+          "incidence": 127,
+          "sparse_cells": 2835,
+          "scans": 1,
+          "solve_us": 18862,
+          "parity": 10,
+          "groups": 128,
+          "columns": 126,
+          "hall": 127,
+          "proof_steps": 32128
+        },
+        "check": 0.027156708762049675,
+        "digest": "436f3e91bb57153b9be86a83d62a7719c06c29c93517b8ec83ed019d6b67decf",
+        "size": 1582907
+      }
+    },
+    "87ec32f7": {
+      "timed": [
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 0.0038028471171855927,
+          "stats": {
+            "path": "miss",
+            "scans": 1,
+            "solve_us": 1438
+          }
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.0678042583167553,
+          "stats": {
+            "path": "implied-component",
+            "components": 240,
+            "sparse_cells": 8014,
+            "closure": 459,
+            "implied": 459,
+            "longest": 4,
+            "recovered": 459,
+            "scans": 1,
+            "solve_us": 65487,
+            "groups": 242,
+            "columns": 240,
+            "hall": 241,
+            "proof_steps": 90926
+          },
+          "check": 0.07778552174568176,
+          "digest": "22cf419fc2d645aec1b6e68e369c47400514a61408bb67a42bcc24fd8063b3d1",
+          "size": 5077443
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.06901999562978745,
+          "stats": {
+            "path": "implied-component",
+            "components": 240,
+            "sparse_cells": 8014,
+            "closure": 459,
+            "implied": 459,
+            "longest": 4,
+            "recovered": 459,
+            "scans": 1,
+            "solve_us": 64999,
+            "groups": 242,
+            "columns": 240,
+            "hall": 241,
+            "proof_steps": 90926
+          },
+          "check": 0.07767911441624165,
+          "digest": "22cf419fc2d645aec1b6e68e369c47400514a61408bb67a42bcc24fd8063b3d1",
+          "size": 5077443
+        },
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 0.004687078297138214,
+          "stats": {
+            "path": "miss",
+            "scans": 1,
+            "solve_us": 1474
+          }
+        },
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 0.0028482917696237564,
+          "stats": {
+            "path": "miss",
+            "scans": 1,
+            "solve_us": 1455
+          }
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.06733119115233421,
+          "stats": {
+            "path": "implied-component",
+            "components": 240,
+            "sparse_cells": 8014,
+            "closure": 459,
+            "implied": 459,
+            "longest": 4,
+            "recovered": 459,
+            "scans": 1,
+            "solve_us": 64999,
+            "groups": 242,
+            "columns": 240,
+            "hall": 241,
+            "proof_steps": 90926
+          },
+          "check": 0.07760201953351498,
+          "digest": "22cf419fc2d645aec1b6e68e369c47400514a61408bb67a42bcc24fd8063b3d1",
+          "size": 5077443
+        }
+      ],
+      "direct": {
+        "version": "new",
+        "status": "UNSAT",
+        "seconds": 0.06892922334372997,
+        "stats": {
+          "path": "implied-component",
+          "components": 240,
+          "sparse_cells": 8014,
+          "closure": 459,
+          "implied": 459,
+          "longest": 4,
+          "recovered": 459,
+          "scans": 1,
+          "solve_us": 64904,
+          "groups": 242,
+          "columns": 240,
+          "hall": 241,
+          "proof_steps": 90926
+        },
+        "check": 0.07819216698408127,
+        "digest": "22cf419fc2d645aec1b6e68e369c47400514a61408bb67a42bcc24fd8063b3d1",
+        "size": 5077443
+      },
+      "strict": {
+        "rup": 1713,
+        "rat": 74929,
+        "pure": 14284,
+        "deleted": 0,
+        "retained": 1726
+      }
+    },
+    "cb950b9a": {
+      "timed": [
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 0.008640484884381294,
+          "stats": {
+            "path": "miss",
+            "blocks": 500,
+            "scans": 1,
+            "solve_us": 5148,
+            "groups": 5,
+            "columns": 50
+          }
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.00446702353656292,
+          "stats": {
+            "path": "activation-hall",
+            "activated": 5,
+            "solve_us": 2906,
+            "hall": 5,
+            "proof_steps": 3525
+          },
+          "check": 0.012221518903970718,
+          "digest": "92c1e0ec03b51d18a7ce4dcbbce720a71f253e8b7b4f8b8ae4625f005829c645",
+          "size": 462426
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.005731623619794846,
+          "stats": {
+            "path": "activation-hall",
+            "activated": 5,
+            "solve_us": 3008,
+            "hall": 5,
+            "proof_steps": 3525
+          },
+          "check": 0.011627702042460442,
+          "digest": "92c1e0ec03b51d18a7ce4dcbbce720a71f253e8b7b4f8b8ae4625f005829c645",
+          "size": 462426
+        },
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 0.007676934823393822,
+          "stats": {
+            "path": "miss",
+            "blocks": 500,
+            "scans": 1,
+            "solve_us": 5150,
+            "groups": 5,
+            "columns": 50
+          }
+        },
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 0.00643397681415081,
+          "stats": {
+            "path": "miss",
+            "blocks": 500,
+            "scans": 1,
+            "solve_us": 4889,
+            "groups": 5,
+            "columns": 50
+          }
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.004361825063824654,
+          "stats": {
+            "path": "activation-hall",
+            "activated": 5,
+            "solve_us": 2921,
+            "hall": 5,
+            "proof_steps": 3525
+          },
+          "check": 0.011329036206007004,
+          "digest": "92c1e0ec03b51d18a7ce4dcbbce720a71f253e8b7b4f8b8ae4625f005829c645",
+          "size": 462426
+        }
+      ],
+      "direct": {
+        "version": "new",
+        "status": "UNSAT",
+        "seconds": 0.005369929596781731,
+        "stats": {
+          "path": "activation-hall",
+          "activated": 5,
+          "solve_us": 3167,
+          "hall": 5,
+          "proof_steps": 3525
+        },
+        "check": 0.010941199958324432,
+        "digest": "92c1e0ec03b51d18a7ce4dcbbce720a71f253e8b7b4f8b8ae4625f005829c645",
+        "size": 462426
+      }
+    },
+    "0041051c": {
+      "timed": [
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 0.008060935884714127,
+          "stats": {
+            "path": "miss",
+            "blocks": 520,
+            "scans": 1,
+            "solve_us": 5944
+          }
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.004335813224315643,
+          "stats": {
+            "path": "activation-hall",
+            "activated": 4,
+            "solve_us": 2925,
+            "hall": 4,
+            "proof_steps": 2477
+          },
+          "check": 0.010351693257689476,
+          "digest": "aabc1d1e192fd0df337786597243eb23f8dd66fbb9e165cf4d02eb6549c24255",
+          "size": 366872
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.005003774538636208,
+          "stats": {
+            "path": "activation-hall",
+            "activated": 4,
+            "solve_us": 2998,
+            "hall": 4,
+            "proof_steps": 2477
+          },
+          "check": 0.009996596723794937,
+          "digest": "aabc1d1e192fd0df337786597243eb23f8dd66fbb9e165cf4d02eb6549c24255",
+          "size": 366872
+        },
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 0.008102517575025558,
+          "stats": {
+            "path": "miss",
+            "blocks": 520,
+            "scans": 1,
+            "solve_us": 5992
+          }
+        },
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 0.007292097434401512,
+          "stats": {
+            "path": "miss",
+            "blocks": 520,
+            "scans": 1,
+            "solve_us": 5821
+          }
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.004303833469748497,
+          "stats": {
+            "path": "activation-hall",
+            "activated": 4,
+            "solve_us": 2928,
+            "hall": 4,
+            "proof_steps": 2477
+          },
+          "check": 0.010346313938498497,
+          "digest": "aabc1d1e192fd0df337786597243eb23f8dd66fbb9e165cf4d02eb6549c24255",
+          "size": 366872
+        }
+      ],
+      "direct": {
+        "version": "new",
+        "status": "UNSAT",
+        "seconds": 0.005089504644274712,
+        "stats": {
+          "path": "activation-hall",
+          "activated": 4,
+          "solve_us": 2881,
+          "hall": 4,
+          "proof_steps": 2477
+        },
+        "check": 0.009972544386982918,
+        "digest": "aabc1d1e192fd0df337786597243eb23f8dd66fbb9e165cf4d02eb6549c24255",
+        "size": 366872
+      },
+      "strict": {
+        "rup": 1086,
+        "rat": 705,
+        "pure": 686,
+        "deleted": 0,
+        "retained": 6959
+      }
+    },
+    "189e5991": {
+      "timed": [
+        {
+          "version": "old",
+          "status": "UNSAT",
+          "seconds": 0.0538964718580246,
+          "stats": {
+            "path": "activation-hall",
+            "activated": 20,
+            "solve_us": 52253,
+            "hall": 20,
+            "proof_steps": 516745
+          },
+          "check": 0.3080973420292139,
+          "digest": "22259340286d0b26d673be2ff1604ee4a34bc1e32466e7bf8398a4e2dc6b2986",
+          "size": 24582658
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.01159290038049221,
+          "stats": {
+            "path": "activation-hall",
+            "activated": 20,
+            "solve_us": 8615,
+            "hall": 20,
+            "proof_steps": 44125
+          },
+          "check": 0.04059721529483795,
+          "digest": "ecd9a66c234d7ec7a302758fe23a55253417b548cce8b004f39daad4d54a5e09",
+          "size": 2709518
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.012063128873705864,
+          "stats": {
+            "path": "activation-hall",
+            "activated": 20,
+            "solve_us": 9106,
+            "hall": 20,
+            "proof_steps": 44125
+          },
+          "check": 0.03997567668557167,
+          "digest": "ecd9a66c234d7ec7a302758fe23a55253417b548cce8b004f39daad4d54a5e09",
+          "size": 2709518
+        },
+        {
+          "version": "old",
+          "status": "UNSAT",
+          "seconds": 0.05433004908263683,
+          "stats": {
+            "path": "activation-hall",
+            "activated": 20,
+            "solve_us": 51726,
+            "hall": 20,
+            "proof_steps": 516745
+          },
+          "check": 0.3070873860269785,
+          "digest": "22259340286d0b26d673be2ff1604ee4a34bc1e32466e7bf8398a4e2dc6b2986",
+          "size": 24582658
+        },
+        {
+          "version": "old",
+          "status": "UNSAT",
+          "seconds": 0.054858095943927765,
+          "stats": {
+            "path": "activation-hall",
+            "activated": 20,
+            "solve_us": 51730,
+            "hall": 20,
+            "proof_steps": 516745
+          },
+          "check": 0.30922967568039894,
+          "digest": "22259340286d0b26d673be2ff1604ee4a34bc1e32466e7bf8398a4e2dc6b2986",
+          "size": 24582658
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.01199064776301384,
+          "stats": {
+            "path": "activation-hall",
+            "activated": 20,
+            "solve_us": 8814,
+            "hall": 20,
+            "proof_steps": 44125
+          },
+          "check": 0.041725194081664085,
+          "digest": "ecd9a66c234d7ec7a302758fe23a55253417b548cce8b004f39daad4d54a5e09",
+          "size": 2709518
+        }
+      ],
+      "direct": {
+        "version": "new",
+        "status": "UNSAT",
+        "seconds": 0.01141214556992054,
+        "stats": {
+          "path": "activation-hall",
+          "activated": 20,
+          "solve_us": 8689,
+          "hall": 20,
+          "proof_steps": 44125
+        },
+        "check": 0.03978552669286728,
+        "digest": "ecd9a66c234d7ec7a302758fe23a55253417b548cce8b004f39daad4d54a5e09",
+        "size": 2709518
+      }
+    },
+    "faea4b57": {
+      "timed": [
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 0.013812031596899033,
+          "stats": {
+            "path": "miss",
+            "blocks": 720,
+            "scans": 1,
+            "solve_us": 11106
+          }
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.007046805694699287,
+          "stats": {
+            "path": "activation-hall",
+            "activated": 4,
+            "solve_us": 5171,
+            "hall": 4,
+            "proof_steps": 3377
+          },
+          "check": 0.016633395105600357,
+          "digest": "7b26fb4dd89ef0fd188d668aa788cb760f041368f26f506ff156189142c8563c",
+          "size": 728451
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.007596321403980255,
+          "stats": {
+            "path": "activation-hall",
+            "activated": 4,
+            "solve_us": 5091,
+            "hall": 4,
+            "proof_steps": 3377
+          },
+          "check": 0.016103457659482956,
+          "digest": "7b26fb4dd89ef0fd188d668aa788cb760f041368f26f506ff156189142c8563c",
+          "size": 728451
+        },
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 0.013268625363707542,
+          "stats": {
+            "path": "miss",
+            "blocks": 720,
+            "scans": 1,
+            "solve_us": 10884
+          }
+        },
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 0.012119779363274574,
+          "stats": {
+            "path": "miss",
+            "blocks": 720,
+            "scans": 1,
+            "solve_us": 10562
+          }
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.00655241496860981,
+          "stats": {
+            "path": "activation-hall",
+            "activated": 4,
+            "solve_us": 5116,
+            "hall": 4,
+            "proof_steps": 3377
+          },
+          "check": 0.01639941893517971,
+          "digest": "7b26fb4dd89ef0fd188d668aa788cb760f041368f26f506ff156189142c8563c",
+          "size": 728451
+        }
+      ],
+      "direct": {
+        "version": "new",
+        "status": "UNSAT",
+        "seconds": 0.0074736811220645905,
+        "stats": {
+          "path": "activation-hall",
+          "activated": 4,
+          "solve_us": 5091,
+          "hall": 4,
+          "proof_steps": 3377
+        },
+        "check": 0.015982314944267273,
+        "digest": "7b26fb4dd89ef0fd188d668aa788cb760f041368f26f506ff156189142c8563c",
+        "size": 728451
+      },
+      "strict": {
+        "rup": 1486,
+        "rat": 955,
+        "pure": 936,
+        "deleted": 0,
+        "retained": 13009
+      }
+    },
+    "54ab5a53": {
+      "timed": [
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 0.0230953898280859,
+          "stats": {
+            "path": "miss",
+            "blocks": 1800,
+            "scans": 1,
+            "solve_us": 21018,
+            "groups": 30,
+            "columns": 30
+          }
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.030613020062446594,
+          "stats": {
+            "path": "activation-hall",
+            "activated": 30,
+            "solve_us": 29009,
+            "hall": 30,
+            "proof_steps": 145790
+          },
+          "check": 0.13297909498214722,
+          "digest": "1cdb8bb85b632f9f2e805ccbd708a646f9380cbbc18257715d63f6da480d1eaa",
+          "size": 10088184
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.03208833187818527,
+          "stats": {
+            "path": "activation-hall",
+            "activated": 30,
+            "solve_us": 28982,
+            "hall": 30,
+            "proof_steps": 145790
+          },
+          "check": 0.13101039454340935,
+          "digest": "1cdb8bb85b632f9f2e805ccbd708a646f9380cbbc18257715d63f6da480d1eaa",
+          "size": 10088184
+        },
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 0.024282407015562057,
+          "stats": {
+            "path": "miss",
+            "blocks": 1800,
+            "scans": 1,
+            "solve_us": 20867,
+            "groups": 30,
+            "columns": 30
+          }
+        },
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 0.02222972922027111,
+          "stats": {
+            "path": "miss",
+            "blocks": 1800,
+            "scans": 1,
+            "solve_us": 20549,
+            "groups": 30,
+            "columns": 30
+          }
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.030564678832888603,
+          "stats": {
+            "path": "activation-hall",
+            "activated": 30,
+            "solve_us": 29065,
+            "hall": 30,
+            "proof_steps": 145790
+          },
+          "check": 0.13066945038735867,
+          "digest": "1cdb8bb85b632f9f2e805ccbd708a646f9380cbbc18257715d63f6da480d1eaa",
+          "size": 10088184
+        }
+      ],
+      "direct": {
+        "version": "new",
+        "status": "UNSAT",
+        "seconds": 0.032695138826966286,
+        "stats": {
+          "path": "activation-hall",
+          "activated": 30,
+          "solve_us": 29397,
+          "hall": 30,
+          "proof_steps": 145790
+        },
+        "check": 0.1303918268531561,
+        "digest": "1cdb8bb85b632f9f2e805ccbd708a646f9380cbbc18257715d63f6da480d1eaa",
+        "size": 10088184
+      },
+      "strict": {
+        "rup": 63628,
+        "rat": 50452,
+        "pure": 31710,
+        "deleted": 0,
+        "retained": 26625
+      }
+    },
+    "0fa86232": {
+      "timed": [
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 0.02226443774998188,
+          "stats": {
+            "path": "miss",
+            "scans": 1,
+            "solve_us": 18201,
+            "parity": 102
+          }
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.04575794190168381,
+          "stats": {
+            "path": "omission-hall",
+            "omission": 25,
+            "capacity": 103,
+            "scans": 1,
+            "solve_us": 43042,
+            "parity": 102,
+            "hall": 26,
+            "proof_steps": 151007
+          },
+          "check": 0.12801174446940422,
+          "digest": "0269bca399afdf24a77baeef93fb1b733c18b129f031bae2b8c7b02b4e3f9b7b",
+          "size": 9868310
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.045993655920028687,
+          "stats": {
+            "path": "omission-hall",
+            "omission": 25,
+            "capacity": 103,
+            "scans": 1,
+            "solve_us": 42605,
+            "parity": 102,
+            "hall": 26,
+            "proof_steps": 151007
+          },
+          "check": 0.12590963207185268,
+          "digest": "0269bca399afdf24a77baeef93fb1b733c18b129f031bae2b8c7b02b4e3f9b7b",
+          "size": 9868310
+        },
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 0.020689643919467926,
+          "stats": {
+            "path": "miss",
+            "scans": 1,
+            "solve_us": 17257,
+            "parity": 102
+          }
+        },
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 0.01898721046745777,
+          "stats": {
+            "path": "miss",
+            "scans": 1,
+            "solve_us": 16948,
+            "parity": 102
+          }
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.04438477195799351,
+          "stats": {
+            "path": "omission-hall",
+            "omission": 25,
+            "capacity": 103,
+            "scans": 1,
+            "solve_us": 42572,
+            "parity": 102,
+            "hall": 26,
+            "proof_steps": 151007
+          },
+          "check": 0.12693065777420998,
+          "digest": "0269bca399afdf24a77baeef93fb1b733c18b129f031bae2b8c7b02b4e3f9b7b",
+          "size": 9868310
+        }
+      ],
+      "direct": {
+        "version": "new",
+        "status": "UNSAT",
+        "seconds": 0.046316251158714294,
+        "stats": {
+          "path": "omission-hall",
+          "omission": 25,
+          "capacity": 103,
+          "scans": 1,
+          "solve_us": 42824,
+          "parity": 102,
+          "hall": 26,
+          "proof_steps": 151007
+        },
+        "check": 0.12741323187947273,
+        "digest": "0269bca399afdf24a77baeef93fb1b733c18b129f031bae2b8c7b02b4e3f9b7b",
+        "size": 9868310
+      },
+      "strict": {
+        "rup": 75484,
+        "rat": 38311,
+        "pure": 37212,
+        "deleted": 0,
+        "retained": 15957
+      }
+    },
+    "2dd4b14a": {
+      "timed": [
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 0.04982222057878971,
+          "stats": {
+            "path": "miss",
+            "scans": 1,
+            "solve_us": 45134
+          }
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.03940477967262268,
+          "stats": {
+            "path": "activation-hall",
+            "activated": 8,
+            "solve_us": 36524,
+            "hall": 8,
+            "proof_steps": 22383
+          },
+          "check": 0.1237031277269125,
+          "digest": "061903da5b48517d8bb0389a28e81df50c11ee91c5b0f6b62f61d33245bfba24",
+          "size": 8591558
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.039556870236992836,
+          "stats": {
+            "path": "activation-hall",
+            "activated": 8,
+            "solve_us": 36153,
+            "hall": 8,
+            "proof_steps": 22383
+          },
+          "check": 0.1235337145626545,
+          "digest": "061903da5b48517d8bb0389a28e81df50c11ee91c5b0f6b62f61d33245bfba24",
+          "size": 8591558
+        },
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 0.04959503002464771,
+          "stats": {
+            "path": "miss",
+            "scans": 1,
+            "solve_us": 45276
+          }
+        },
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 0.04855779558420181,
+          "stats": {
+            "path": "miss",
+            "scans": 1,
+            "solve_us": 44607
+          }
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.038781968876719475,
+          "stats": {
+            "path": "activation-hall",
+            "activated": 8,
+            "solve_us": 35957,
+            "hall": 8,
+            "proof_steps": 22383
+          },
+          "check": 0.12299882993102074,
+          "digest": "061903da5b48517d8bb0389a28e81df50c11ee91c5b0f6b62f61d33245bfba24",
+          "size": 8591558
+        }
+      ],
+      "direct": {
+        "version": "new",
+        "status": "UNSAT",
+        "seconds": 0.04018262214958668,
+        "stats": {
+          "path": "activation-hall",
+          "activated": 8,
+          "solve_us": 36676,
+          "hall": 8,
+          "proof_steps": 22383
+        },
+        "check": 0.12275230512022972,
+        "digest": "061903da5b48517d8bb0389a28e81df50c11ee91c5b0f6b62f61d33245bfba24",
+        "size": 8591558
+      },
+      "strict": {
+        "rup": 10766,
+        "rat": 5945,
+        "pure": 5672,
+        "deleted": 0,
+        "retained": 94968
+      }
+    },
+    "11564298": {
+      "timed": [
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 0.04711621440947056,
+          "stats": {
+            "path": "miss",
+            "scans": 1,
+            "solve_us": 42527
+          }
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.04532255604863167,
+          "stats": {
+            "path": "activation-hall",
+            "activated": 8,
+            "solve_us": 42155,
+            "hall": 8,
+            "proof_steps": 23683
+          },
+          "check": 0.13808143883943558,
+          "digest": "d1e553e07d32933eb77794eb550deb11af1bdf7a2ada8c17be61a24669e1f8fc",
+          "size": 9927877
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.045195892453193665,
+          "stats": {
+            "path": "activation-hall",
+            "activated": 8,
+            "solve_us": 41833,
+            "hall": 8,
+            "proof_steps": 23683
+          },
+          "check": 0.13963683135807514,
+          "digest": "d1e553e07d32933eb77794eb550deb11af1bdf7a2ada8c17be61a24669e1f8fc",
+          "size": 9927877
+        },
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 0.046007875353097916,
+          "stats": {
+            "path": "miss",
+            "scans": 1,
+            "solve_us": 41480
+          }
+        },
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 0.044635726138949394,
+          "stats": {
+            "path": "miss",
+            "scans": 1,
+            "solve_us": 40547
+          }
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.04448201507329941,
+          "stats": {
+            "path": "activation-hall",
+            "activated": 8,
+            "solve_us": 41489,
+            "hall": 8,
+            "proof_steps": 23683
+          },
+          "check": 0.13861980848014355,
+          "digest": "d1e553e07d32933eb77794eb550deb11af1bdf7a2ada8c17be61a24669e1f8fc",
+          "size": 9927877
+        }
+      ],
+      "direct": {
+        "version": "new",
+        "status": "UNSAT",
+        "seconds": 0.04522435553371906,
+        "stats": {
+          "path": "activation-hall",
+          "activated": 8,
+          "solve_us": 41825,
+          "hall": 8,
+          "proof_steps": 23683
+        },
+        "check": 0.13929327577352524,
+        "digest": "d1e553e07d32933eb77794eb550deb11af1bdf7a2ada8c17be61a24669e1f8fc",
+        "size": 9927877
+      },
+      "strict": {
+        "rup": 11406,
+        "rat": 6275,
+        "pure": 6002,
+        "deleted": 0,
+        "retained": 106853
+      }
+    },
+    "b400f236": {
+      "timed": [
+        {
+          "version": "old",
+          "status": "UNSAT",
+          "seconds": 0.1337402556091547,
+          "stats": {
+            "path": "binary-hall",
+            "bit_width": 3,
+            "decoder": 423,
+            "mutexes": 288,
+            "bit_fresh": 462,
+            "solve_us": 128783,
+            "screen_us": 338,
+            "groups": 9,
+            "columns": 8,
+            "hall": 9,
+            "proof_steps": 2455,
+            "binary_extension": 1
+          },
+          "check": 0.13872424885630608,
+          "digest": "a44eea11cb841b15d5a95657e7f1d65ebab31b9b9fb9d7289667b7dc8f20fede",
+          "size": 120820
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.13377098739147186,
+          "stats": {
+            "path": "binary-hall",
+            "bit_width": 3,
+            "decoder": 423,
+            "mutexes": 288,
+            "bit_fresh": 462,
+            "solve_us": 128794,
+            "screen_us": 253,
+            "groups": 9,
+            "columns": 8,
+            "hall": 9,
+            "proof_steps": 2455,
+            "binary_extension": 1
+          },
+          "check": 0.1496850624680519,
+          "digest": "a44eea11cb841b15d5a95657e7f1d65ebab31b9b9fb9d7289667b7dc8f20fede",
+          "size": 120820
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.13301985524594784,
+          "stats": {
+            "path": "binary-hall",
+            "bit_width": 3,
+            "decoder": 423,
+            "mutexes": 288,
+            "bit_fresh": 462,
+            "solve_us": 128051,
+            "screen_us": 255,
+            "groups": 9,
+            "columns": 8,
+            "hall": 9,
+            "proof_steps": 2455,
+            "binary_extension": 1
+          },
+          "check": 0.13926179520785809,
+          "digest": "a44eea11cb841b15d5a95657e7f1d65ebab31b9b9fb9d7289667b7dc8f20fede",
+          "size": 120820
+        },
+        {
+          "version": "old",
+          "status": "UNSAT",
+          "seconds": 0.13235926628112793,
+          "stats": {
+            "path": "binary-hall",
+            "bit_width": 3,
+            "decoder": 423,
+            "mutexes": 288,
+            "bit_fresh": 462,
+            "solve_us": 127276,
+            "screen_us": 247,
+            "groups": 9,
+            "columns": 8,
+            "hall": 9,
+            "proof_steps": 2455,
+            "binary_extension": 1
+          },
+          "check": 0.13906858302652836,
+          "digest": "a44eea11cb841b15d5a95657e7f1d65ebab31b9b9fb9d7289667b7dc8f20fede",
+          "size": 120820
+        },
+        {
+          "version": "old",
+          "status": "UNSAT",
+          "seconds": 0.13224299624562263,
+          "stats": {
+            "path": "binary-hall",
+            "bit_width": 3,
+            "decoder": 423,
+            "mutexes": 288,
+            "bit_fresh": 462,
+            "solve_us": 127202,
+            "screen_us": 252,
+            "groups": 9,
+            "columns": 8,
+            "hall": 9,
+            "proof_steps": 2455,
+            "binary_extension": 1
+          },
+          "check": 0.1392770167440176,
+          "digest": "a44eea11cb841b15d5a95657e7f1d65ebab31b9b9fb9d7289667b7dc8f20fede",
+          "size": 120820
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 0.13314703851938248,
+          "stats": {
+            "path": "binary-hall",
+            "bit_width": 3,
+            "decoder": 423,
+            "mutexes": 288,
+            "bit_fresh": 462,
+            "solve_us": 128104,
+            "screen_us": 265,
+            "groups": 9,
+            "columns": 8,
+            "hall": 9,
+            "proof_steps": 2455,
+            "binary_extension": 1
+          },
+          "check": 0.13986291736364365,
+          "digest": "a44eea11cb841b15d5a95657e7f1d65ebab31b9b9fb9d7289667b7dc8f20fede",
+          "size": 120820
+        }
+      ],
+      "direct": {
+        "version": "new",
+        "status": "UNSAT",
+        "seconds": 0.13332995027303696,
+        "stats": {
+          "path": "binary-hall",
+          "bit_width": 3,
+          "decoder": 423,
+          "mutexes": 288,
+          "bit_fresh": 462,
+          "solve_us": 128183,
+          "screen_us": 264,
+          "groups": 9,
+          "columns": 8,
+          "hall": 9,
+          "proof_steps": 2455
+        },
+        "check": 0.13946061208844185,
+        "digest": "a44eea11cb841b15d5a95657e7f1d65ebab31b9b9fb9d7289667b7dc8f20fede",
+        "size": 120820
+      }
+    },
+    "4dfe7816": {
+      "timed": [
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 1.0178028456866741,
+          "stats": {
+            "path": "miss",
+            "solve_us": 1006302,
+            "screen_us": 418,
+            "support_rows": 440,
+            "support_extension": 1
+          }
+        },
+        {
+          "version": "new",
+          "status": "UNKNOWN",
+          "seconds": 0.8920036479830742,
+          "stats": {
+            "path": "miss",
+            "solve_us": 880689,
+            "screen_us": 421,
+            "support_rows": 440,
+            "support_extension": 1
+          }
+        },
+        {
+          "version": "new",
+          "status": "UNKNOWN",
+          "seconds": 0.8876503147184849,
+          "stats": {
+            "path": "miss",
+            "solve_us": 876465,
+            "screen_us": 426,
+            "support_rows": 440,
+            "support_extension": 1
+          }
+        },
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 1.0201622899621725,
+          "stats": {
+            "path": "miss",
+            "solve_us": 1008849,
+            "screen_us": 404,
+            "support_rows": 440,
+            "support_extension": 1
+          }
+        },
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 1.0185340773314238,
+          "stats": {
+            "path": "miss",
+            "solve_us": 1007333,
+            "screen_us": 415,
+            "support_rows": 440,
+            "support_extension": 1
+          }
+        },
+        {
+          "version": "new",
+          "status": "UNKNOWN",
+          "seconds": 0.8962124194949865,
+          "stats": {
+            "path": "miss",
+            "solve_us": 884909,
+            "screen_us": 429,
+            "support_rows": 440,
+            "support_extension": 1
+          }
+        }
+      ],
+      "probe": {
+        "old": {
+          "screened": true,
+          "passed": true,
+          "screen": 0.000550218,
+          "sample": 2048,
+          "sample_binary": 1608,
+          "priority": false,
+          "residual": {
+            "unary": {
+              "active": 16960,
+              "classes": 16960,
+              "dense": false,
+              "edges": 813696,
+              "widths": {
+                "2": 16,
+                "4": 72,
+                "8": 32,
+                "32": 128,
+                "64": 192
+              }
+            },
+            "compacted": null,
+            "probes": 129,
+            "failed": 0,
+            "conditional": 0,
+            "links": 0,
+            "bits": 0,
+            "tables": 0,
+            "equations": 0,
+            "lifted": 0,
+            "core": 0,
+            "merges": 0
+          },
+          "vars": 32704,
+          "clauses": 6478296,
+          "eligible": 440,
+          "binaries": 6477856,
+          "edges": 6477856,
+          "active": 32704,
+          "groups": 32704,
+          "rows": 440,
+          "rounds": 11,
+          "calls": 0,
+          "rounds_changed": 10,
+          "requests": 0,
+          "units": 0,
+          "pairs": 0,
+          "steps": 0,
+          "width": 0,
+          "scans": 2,
+          "truncated": false,
+          "dense": false,
+          "sweep_limit": false,
+          "exhausted": true,
+          "closed": false,
+          "extract": 0.625784,
+          "plan": 0.1979,
+          "proof": 0,
+          "ready": true
+        },
+        "new": {
+          "screened": true,
+          "passed": true,
+          "screen": 0.000518447,
+          "sample": 2048,
+          "sample_binary": 1608,
+          "priority": false,
+          "residual": {
+            "unary": {
+              "active": 16960,
+              "classes": 16960,
+              "dense": false,
+              "edges": 813696,
+              "widths": {
+                "2": 16,
+                "4": 72,
+                "8": 32,
+                "32": 128,
+                "64": 192
+              }
+            },
+            "compacted": null,
+            "stalled": 16960,
+            "probes": 32,
+            "failed": 0,
+            "conditional": 0,
+            "links": 0,
+            "bits": 0,
+            "tables": 0,
+            "equations": 0,
+            "lifted": 0,
+            "core": 0,
+            "merges": 0
+          },
+          "vars": 32704,
+          "clauses": 6478296,
+          "eligible": 440,
+          "binaries": 6477856,
+          "edges": 6477856,
+          "active": 32704,
+          "groups": 32704,
+          "rows": 440,
+          "rounds": 11,
+          "calls": 0,
+          "rounds_changed": 10,
+          "requests": 0,
+          "units": 0,
+          "pairs": 0,
+          "steps": 0,
+          "width": 0,
+          "scans": 2,
+          "truncated": false,
+          "dense": false,
+          "sweep_limit": false,
+          "exhausted": false,
+          "closed": false,
+          "extract": 0.622655,
+          "plan": 0.194405,
+          "proof": 0,
+          "ready": true
+        }
+      }
+    },
+    "6ff70a3a": {
+      "timed": [
+        {
+          "version": "old",
+          "status": "UNSAT",
+          "seconds": 2.5303880386054516,
+          "stats": {
+            "path": "support",
+            "solve_us": 2513076,
+            "screen_us": 610,
+            "support_rows": 440,
+            "projected": 10,
+            "gates": 40,
+            "split_steps": 680,
+            "flips": 38,
+            "core_rows": 40,
+            "proof_steps": 34554,
+            "support_extension": 1
+          },
+          "check": 2.2892867643386126,
+          "digest": "c54323a21ed81a3bc219c9fe3cf0a433ddfe769fd72675d3f13cd773ea590846",
+          "size": 15064132
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 2.5461913533508778,
+          "stats": {
+            "path": "support",
+            "solve_us": 2527487,
+            "screen_us": 544,
+            "support_rows": 440,
+            "projected": 10,
+            "gates": 40,
+            "split_steps": 680,
+            "flips": 38,
+            "core_rows": 40,
+            "proof_steps": 34554,
+            "support_extension": 1
+          },
+          "check": 2.2868628688156605,
+          "digest": "c54323a21ed81a3bc219c9fe3cf0a433ddfe769fd72675d3f13cd773ea590846",
+          "size": 15064132
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 2.54045501537621,
+          "stats": {
+            "path": "support",
+            "solve_us": 2522882,
+            "screen_us": 537,
+            "support_rows": 440,
+            "projected": 10,
+            "gates": 40,
+            "split_steps": 680,
+            "flips": 38,
+            "core_rows": 40,
+            "proof_steps": 34554,
+            "support_extension": 1
+          },
+          "check": 2.2957193292677402,
+          "digest": "c54323a21ed81a3bc219c9fe3cf0a433ddfe769fd72675d3f13cd773ea590846",
+          "size": 15064132
+        },
+        {
+          "version": "old",
+          "status": "UNSAT",
+          "seconds": 2.545505980029702,
+          "stats": {
+            "path": "support",
+            "solve_us": 2527721,
+            "screen_us": 516,
+            "support_rows": 440,
+            "projected": 10,
+            "gates": 40,
+            "split_steps": 680,
+            "flips": 38,
+            "core_rows": 40,
+            "proof_steps": 34554,
+            "support_extension": 1
+          },
+          "check": 2.2959290128201246,
+          "digest": "c54323a21ed81a3bc219c9fe3cf0a433ddfe769fd72675d3f13cd773ea590846",
+          "size": 15064132
+        },
+        {
+          "version": "old",
+          "status": "UNSAT",
+          "seconds": 2.534530470147729,
+          "stats": {
+            "path": "support",
+            "solve_us": 2517403,
+            "screen_us": 521,
+            "support_rows": 440,
+            "projected": 10,
+            "gates": 40,
+            "split_steps": 680,
+            "flips": 38,
+            "core_rows": 40,
+            "proof_steps": 34554,
+            "support_extension": 1
+          },
+          "check": 2.3417014852166176,
+          "digest": "c54323a21ed81a3bc219c9fe3cf0a433ddfe769fd72675d3f13cd773ea590846",
+          "size": 15064132
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 2.532223079353571,
+          "stats": {
+            "path": "support",
+            "solve_us": 2514432,
+            "screen_us": 541,
+            "support_rows": 440,
+            "projected": 10,
+            "gates": 40,
+            "split_steps": 680,
+            "flips": 38,
+            "core_rows": 40,
+            "proof_steps": 34554,
+            "support_extension": 1
+          },
+          "check": 2.295349283143878,
+          "digest": "c54323a21ed81a3bc219c9fe3cf0a433ddfe769fd72675d3f13cd773ea590846",
+          "size": 15064132
+        }
+      ],
+      "probe": {
+        "old": {
+          "screened": true,
+          "passed": true,
+          "screen": 0.000731071,
+          "sample": 2048,
+          "sample_binary": 1608,
+          "priority": false,
+          "residual": {
+            "unary": {
+              "active": 35400,
+              "classes": 35400,
+              "dense": false,
+              "edges": 4356528,
+              "widths": {
+                "10": 40,
+                "12": 12,
+                "14": 28,
+                "16": 24,
+                "18": 16,
+                "64": 64,
+                "96": 96,
+                "128": 160
+              }
+            },
+            "compacted": {
+              "active": 10480,
+              "classes": 10480,
+              "dense": true,
+              "edges": 220400,
+              "widths": {
+                "2": 120,
+                "32": 320
+              }
+            },
+            "probes": 10,
+            "failed": 8,
+            "conditional": 1164,
+            "links": 90,
+            "bits": 30,
+            "tables": 320,
+            "equations": 10,
+            "lifted": 320,
+            "core": 0,
+            "merges": 0
+          },
+          "vars": 42048,
+          "clauses": 11133828,
+          "eligible": 440,
+          "binaries": 11133388,
+          "edges": 11133388,
+          "active": 42048,
+          "groups": 42048,
+          "rows": 440,
+          "rounds": 5,
+          "calls": 0,
+          "rounds_changed": 4,
+          "requests": 0,
+          "units": 0,
+          "pairs": 0,
+          "steps": 0,
+          "width": 0,
+          "scans": 2,
+          "truncated": false,
+          "dense": false,
+          "sweep_limit": false,
+          "exhausted": false,
+          "closed": true,
+          "extract": 1.19776,
+          "plan": 0.281001,
+          "proof": 0,
+          "ready": true
+        },
+        "new": {
+          "screened": true,
+          "passed": true,
+          "screen": 0.000732431,
+          "sample": 2048,
+          "sample_binary": 1608,
+          "priority": false,
+          "residual": {
+            "unary": {
+              "active": 35400,
+              "classes": 35400,
+              "dense": false,
+              "edges": 4356528,
+              "widths": {
+                "10": 40,
+                "12": 12,
+                "14": 28,
+                "16": 24,
+                "18": 16,
+                "64": 64,
+                "96": 96,
+                "128": 160
+              }
+            },
+            "compacted": {
+              "active": 10480,
+              "classes": 10480,
+              "dense": true,
+              "edges": 220400,
+              "widths": {
+                "2": 120,
+                "32": 320
+              }
+            },
+            "stalled": 0,
+            "probes": 10,
+            "failed": 8,
+            "conditional": 1164,
+            "links": 90,
+            "bits": 30,
+            "tables": 320,
+            "equations": 10,
+            "lifted": 320,
+            "core": 0,
+            "merges": 0
+          },
+          "vars": 42048,
+          "clauses": 11133828,
+          "eligible": 440,
+          "binaries": 11133388,
+          "edges": 11133388,
+          "active": 42048,
+          "groups": 42048,
+          "rows": 440,
+          "rounds": 5,
+          "calls": 0,
+          "rounds_changed": 4,
+          "requests": 0,
+          "units": 0,
+          "pairs": 0,
+          "steps": 0,
+          "width": 0,
+          "scans": 2,
+          "truncated": false,
+          "dense": false,
+          "sweep_limit": false,
+          "exhausted": false,
+          "closed": true,
+          "extract": 1.17903,
+          "plan": 0.279063,
+          "proof": 0,
+          "ready": true
+        }
+      },
+      "direct": {
+        "version": "new",
+        "status": "UNSAT",
+        "seconds": 2.5187135078012943,
+        "stats": {
+          "path": "support",
+          "solve_us": 2501955,
+          "screen_us": 532,
+          "support_rows": 440,
+          "projected": 10,
+          "gates": 40,
+          "split_steps": 680,
+          "flips": 38,
+          "core_rows": 40,
+          "proof_steps": 34554
+        },
+        "check": 2.318421943113208,
+        "digest": "c54323a21ed81a3bc219c9fe3cf0a433ddfe769fd72675d3f13cd773ea590846",
+        "size": 15064132
+      }
+    },
+    "2748e075": {
+      "timed": [
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 1.5909004230052233,
+          "stats": {
+            "path": "miss",
+            "solve_us": 1586782,
+            "screen_us": 233,
+            "support_rows": 96,
+            "support_extension": 1
+          }
+        },
+        {
+          "version": "new",
+          "status": "TIMEOUT",
+          "seconds": 0.10945128835737705,
+          "stats": {}
+        },
+        {
+          "version": "new",
+          "status": "TIMEOUT",
+          "seconds": 0.10845812410116196,
+          "stats": {}
+        },
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 1.5884080063551664,
+          "stats": {
+            "path": "miss",
+            "solve_us": 1585907,
+            "screen_us": 232,
+            "support_rows": 96,
+            "support_extension": 1
+          }
+        },
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 1.5921881813555956,
+          "stats": {
+            "path": "miss",
+            "solve_us": 1588444,
+            "screen_us": 187,
+            "support_rows": 96,
+            "support_extension": 1
+          }
+        },
+        {
+          "version": "new",
+          "status": "TIMEOUT",
+          "seconds": 0.11026716977357864,
+          "stats": {}
+        }
+      ],
+      "probe": {
+        "old": {
+          "screened": true,
+          "passed": true,
+          "screen": 0.000323624,
+          "sample": 2048,
+          "sample_binary": 1952,
+          "priority": false,
+          "residual": null,
+          "vars": 6912,
+          "clauses": 11207328,
+          "eligible": 96,
+          "binaries": 11207232,
+          "edges": 11207232,
+          "active": 6912,
+          "groups": 2304,
+          "rows": 96,
+          "rounds": 7,
+          "calls": 500001,
+          "rounds_changed": 7,
+          "requests": 0,
+          "units": 0,
+          "pairs": 0,
+          "steps": 0,
+          "width": 0,
+          "scans": 2,
+          "truncated": false,
+          "dense": true,
+          "sweep_limit": true,
+          "exhausted": true,
+          "closed": false,
+          "extract": 0.823325,
+          "plan": 0.362538,
+          "proof": 0,
+          "ready": true
+        },
+        "new": {
+          "screened": true,
+          "passed": true,
+          "screen": 0.000305334,
+          "sample": 2048,
+          "sample_binary": 1952,
+          "priority": false,
+          "residual": null,
+          "vars": 6912,
+          "clauses": 11207328,
+          "eligible": 96,
+          "binaries": 11207232,
+          "edges": 11207232,
+          "active": 6912,
+          "groups": 2304,
+          "rows": 96,
+          "rounds": 7,
+          "calls": 500001,
+          "rounds_changed": 7,
+          "requests": 0,
+          "units": 0,
+          "pairs": 0,
+          "steps": 0,
+          "width": 0,
+          "scans": 2,
+          "truncated": false,
+          "dense": true,
+          "sweep_limit": true,
+          "exhausted": true,
+          "closed": false,
+          "extract": 0.826929,
+          "plan": 0.387709,
+          "proof": 0,
+          "ready": false
+        }
+      }
+    },
+    "519ec7e2": {
+      "timed": [
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 2.256579004228115,
+          "stats": {
+            "path": "miss",
+            "solve_us": 2238326,
+            "screen_us": 821,
+            "support_rows": 484,
+            "support_extension": 1
+          }
+        },
+        {
+          "version": "new",
+          "status": "UNKNOWN",
+          "seconds": 2.0464998241513968,
+          "stats": {
+            "path": "miss",
+            "solve_us": 2029326,
+            "screen_us": 745,
+            "support_rows": 484,
+            "support_extension": 1
+          }
+        },
+        {
+          "version": "new",
+          "status": "UNKNOWN",
+          "seconds": 2.0336374826729298,
+          "stats": {
+            "path": "miss",
+            "solve_us": 2017869,
+            "screen_us": 740,
+            "support_rows": 484,
+            "support_extension": 1
+          }
+        },
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 2.2647208608686924,
+          "stats": {
+            "path": "miss",
+            "solve_us": 2247730,
+            "screen_us": 706,
+            "support_rows": 484,
+            "support_extension": 1
+          }
+        },
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 2.2574983835220337,
+          "stats": {
+            "path": "miss",
+            "solve_us": 2239990,
+            "screen_us": 728,
+            "support_rows": 484,
+            "support_extension": 1
+          }
+        },
+        {
+          "version": "new",
+          "status": "UNKNOWN",
+          "seconds": 2.0326996706426144,
+          "stats": {
+            "path": "miss",
+            "solve_us": 2016751,
+            "screen_us": 652,
+            "support_rows": 484,
+            "support_extension": 1
+          }
+        }
+      ],
+      "probe": {
+        "old": {
+          "screened": true,
+          "passed": true,
+          "screen": 0.000856043,
+          "sample": 2048,
+          "sample_binary": 1564,
+          "priority": false,
+          "residual": {
+            "unary": {
+              "active": 26584,
+              "classes": 26584,
+              "dense": false,
+              "edges": 2156176,
+              "widths": {
+                "4": 40,
+                "6": 8,
+                "8": 56,
+                "10": 12,
+                "12": 8,
+                "14": 8,
+                "32": 32,
+                "64": 192,
+                "96": 128
+              }
+            },
+            "compacted": null,
+            "probes": 129,
+            "failed": 12,
+            "conditional": 1464,
+            "links": 0,
+            "bits": 0,
+            "tables": 0,
+            "equations": 0,
+            "lifted": 0,
+            "core": 0,
+            "merges": 0
+          },
+          "vars": 47888,
+          "clauses": 12696648,
+          "eligible": 484,
+          "binaries": 12696164,
+          "edges": 12696164,
+          "active": 47888,
+          "groups": 47888,
+          "rows": 484,
+          "rounds": 11,
+          "calls": 0,
+          "rounds_changed": 10,
+          "requests": 0,
+          "units": 0,
+          "pairs": 0,
+          "steps": 0,
+          "width": 0,
+          "scans": 2,
+          "truncated": false,
+          "dense": false,
+          "sweep_limit": false,
+          "exhausted": true,
+          "closed": false,
+          "extract": 1.38146,
+          "plan": 0.488898,
+          "proof": 0,
+          "ready": true
+        },
+        "new": {
+          "screened": true,
+          "passed": true,
+          "screen": 0.000881793,
+          "sample": 2048,
+          "sample_binary": 1564,
+          "priority": false,
+          "residual": {
+            "unary": {
+              "active": 26584,
+              "classes": 26584,
+              "dense": false,
+              "edges": 2156176,
+              "widths": {
+                "4": 40,
+                "6": 8,
+                "8": 56,
+                "10": 12,
+                "12": 8,
+                "14": 8,
+                "32": 32,
+                "64": 192,
+                "96": 128
+              }
+            },
+            "compacted": null,
+            "stalled": 17944,
+            "probes": 32,
+            "failed": 12,
+            "conditional": 1464,
+            "links": 0,
+            "bits": 0,
+            "tables": 0,
+            "equations": 0,
+            "lifted": 0,
+            "core": 0,
+            "merges": 0
+          },
+          "vars": 47888,
+          "clauses": 12696648,
+          "eligible": 484,
+          "binaries": 12696164,
+          "edges": 12696164,
+          "active": 47888,
+          "groups": 47888,
+          "rows": 484,
+          "rounds": 11,
+          "calls": 0,
+          "rounds_changed": 10,
+          "requests": 0,
+          "units": 0,
+          "pairs": 0,
+          "steps": 0,
+          "width": 0,
+          "scans": 2,
+          "truncated": false,
+          "dense": false,
+          "sweep_limit": false,
+          "exhausted": false,
+          "closed": false,
+          "extract": 1.36263,
+          "plan": 0.48759,
+          "proof": 0,
+          "ready": true
+        }
+      }
+    },
+    "0a11a3dc": {
+      "timed": [
+        {
+          "version": "old",
+          "status": "UNSAT",
+          "seconds": 2.85432200320065,
+          "stats": {
+            "path": "support",
+            "solve_us": 2835294,
+            "screen_us": 589,
+            "support_rows": 484,
+            "projected": 11,
+            "gates": 44,
+            "split_steps": 748,
+            "flips": 49,
+            "core_rows": 44,
+            "proof_steps": 38938,
+            "support_extension": 1
+          },
+          "check": 2.536035133525729,
+          "digest": "c9f57a26e9cb415202dd8e77d46444dc4489ae253c19f92fc705a75af379b947",
+          "size": 16976896
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 2.830015664920211,
+          "stats": {
+            "path": "support",
+            "solve_us": 2811079,
+            "screen_us": 606,
+            "support_rows": 484,
+            "projected": 11,
+            "gates": 44,
+            "split_steps": 748,
+            "flips": 49,
+            "core_rows": 44,
+            "proof_steps": 38938,
+            "support_extension": 1
+          },
+          "check": 2.530985174700618,
+          "digest": "c9f57a26e9cb415202dd8e77d46444dc4489ae253c19f92fc705a75af379b947",
+          "size": 16976896
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 2.8545573372393847,
+          "stats": {
+            "path": "support",
+            "solve_us": 2835498,
+            "screen_us": 602,
+            "support_rows": 484,
+            "projected": 11,
+            "gates": 44,
+            "split_steps": 748,
+            "flips": 49,
+            "core_rows": 44,
+            "proof_steps": 38938,
+            "support_extension": 1
+          },
+          "check": 2.5404471177607775,
+          "digest": "c9f57a26e9cb415202dd8e77d46444dc4489ae253c19f92fc705a75af379b947",
+          "size": 16976896
+        },
+        {
+          "version": "old",
+          "status": "UNSAT",
+          "seconds": 2.848713720217347,
+          "stats": {
+            "path": "support",
+            "solve_us": 2830301,
+            "screen_us": 572,
+            "support_rows": 484,
+            "projected": 11,
+            "gates": 44,
+            "split_steps": 748,
+            "flips": 49,
+            "core_rows": 44,
+            "proof_steps": 38938,
+            "support_extension": 1
+          },
+          "check": 2.713558580726385,
+          "digest": "c9f57a26e9cb415202dd8e77d46444dc4489ae253c19f92fc705a75af379b947",
+          "size": 16976896
+        },
+        {
+          "version": "old",
+          "status": "UNSAT",
+          "seconds": 2.8540921173989773,
+          "stats": {
+            "path": "support",
+            "solve_us": 2834777,
+            "screen_us": 573,
+            "support_rows": 484,
+            "projected": 11,
+            "gates": 44,
+            "split_steps": 748,
+            "flips": 49,
+            "core_rows": 44,
+            "proof_steps": 38938,
+            "support_extension": 1
+          },
+          "check": 2.540461925789714,
+          "digest": "c9f57a26e9cb415202dd8e77d46444dc4489ae253c19f92fc705a75af379b947",
+          "size": 16976896
+        },
+        {
+          "version": "new",
+          "status": "UNSAT",
+          "seconds": 2.846794819459319,
+          "stats": {
+            "path": "support",
+            "solve_us": 2828347,
+            "screen_us": 598,
+            "support_rows": 484,
+            "projected": 11,
+            "gates": 44,
+            "split_steps": 748,
+            "flips": 49,
+            "core_rows": 44,
+            "proof_steps": 38938,
+            "support_extension": 1
+          },
+          "check": 2.544857632368803,
+          "digest": "c9f57a26e9cb415202dd8e77d46444dc4489ae253c19f92fc705a75af379b947",
+          "size": 16976896
+        }
+      ],
+      "probe": {
+        "old": {
+          "screened": true,
+          "passed": true,
+          "screen": 0.000727101,
+          "sample": 2048,
+          "sample_binary": 1564,
+          "priority": false,
+          "residual": {
+            "unary": {
+              "active": 28704,
+              "classes": 28704,
+              "dense": false,
+              "edges": 2536216,
+              "widths": {
+                "4": 12,
+                "6": 44,
+                "8": 36,
+                "10": 24,
+                "12": 8,
+                "14": 4,
+                "16": 4,
+                "64": 192,
+                "96": 160
+              }
+            },
+            "compacted": {
+              "active": 11528,
+              "classes": 11528,
+              "dense": true,
+              "edges": 242440,
+              "widths": {
+                "2": 132,
+                "32": 352
+              }
+            },
+            "probes": 6,
+            "failed": 4,
+            "conditional": 487,
+            "links": 99,
+            "bits": 33,
+            "tables": 352,
+            "equations": 11,
+            "lifted": 352,
+            "core": 0,
+            "merges": 0
+          },
+          "vars": 47888,
+          "clauses": 12696716,
+          "eligible": 484,
+          "binaries": 12696232,
+          "edges": 12696232,
+          "active": 47888,
+          "groups": 47888,
+          "rows": 484,
+          "rounds": 17,
+          "calls": 0,
+          "rounds_changed": 16,
+          "requests": 0,
+          "units": 0,
+          "pairs": 0,
+          "steps": 0,
+          "width": 0,
+          "scans": 2,
+          "truncated": false,
+          "dense": false,
+          "sweep_limit": false,
+          "exhausted": false,
+          "closed": true,
+          "extract": 1.20551,
+          "plan": 0.772354,
+          "proof": 0,
+          "ready": true
+        },
+        "new": {
+          "screened": true,
+          "passed": true,
+          "screen": 0.000734991,
+          "sample": 2048,
+          "sample_binary": 1564,
+          "priority": false,
+          "residual": {
+            "unary": {
+              "active": 28704,
+              "classes": 28704,
+              "dense": false,
+              "edges": 2536216,
+              "widths": {
+                "4": 12,
+                "6": 44,
+                "8": 36,
+                "10": 24,
+                "12": 8,
+                "14": 4,
+                "16": 4,
+                "64": 192,
+                "96": 160
+              }
+            },
+            "compacted": {
+              "active": 11528,
+              "classes": 11528,
+              "dense": true,
+              "edges": 242440,
+              "widths": {
+                "2": 132,
+                "32": 352
+              }
+            },
+            "stalled": 0,
+            "probes": 6,
+            "failed": 4,
+            "conditional": 487,
+            "links": 99,
+            "bits": 33,
+            "tables": 352,
+            "equations": 11,
+            "lifted": 352,
+            "core": 0,
+            "merges": 0
+          },
+          "vars": 47888,
+          "clauses": 12696716,
+          "eligible": 484,
+          "binaries": 12696232,
+          "edges": 12696232,
+          "active": 47888,
+          "groups": 47888,
+          "rows": 484,
+          "rounds": 17,
+          "calls": 0,
+          "rounds_changed": 16,
+          "requests": 0,
+          "units": 0,
+          "pairs": 0,
+          "steps": 0,
+          "width": 0,
+          "scans": 2,
+          "truncated": false,
+          "dense": false,
+          "sweep_limit": false,
+          "exhausted": false,
+          "closed": true,
+          "extract": 1.19968,
+          "plan": 0.766473,
+          "proof": 0,
+          "ready": true
+        }
+      },
+      "direct": {
+        "version": "new",
+        "status": "UNSAT",
+        "seconds": 2.8403740879148245,
+        "stats": {
+          "path": "support",
+          "solve_us": 2821692,
+          "screen_us": 714,
+          "support_rows": 484,
+          "projected": 11,
+          "gates": 44,
+          "split_steps": 748,
+          "flips": 49,
+          "core_rows": 44,
+          "proof_steps": 38938
+        },
+        "check": 2.539437212049961,
+        "digest": "c9f57a26e9cb415202dd8e77d46444dc4489ae253c19f92fc705a75af379b947",
+        "size": 16976896
+      }
+    },
+    "161a7382": {
+      "timed": [
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 2.9315050281584263,
+          "stats": {
+            "path": "miss",
+            "solve_us": 2921957,
+            "screen_us": 435,
+            "support_rows": 176,
+            "support_extension": 1
+          }
+        },
+        {
+          "version": "new",
+          "status": "TIMEOUT",
+          "seconds": 0.10988103598356247,
+          "stats": {}
+        },
+        {
+          "version": "new",
+          "status": "TIMEOUT",
+          "seconds": 0.10933465883135796,
+          "stats": {}
+        },
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 2.935724411159754,
+          "stats": {
+            "path": "miss",
+            "solve_us": 2927165,
+            "screen_us": 376,
+            "support_rows": 176,
+            "support_extension": 1
+          }
+        },
+        {
+          "version": "old",
+          "status": "UNKNOWN",
+          "seconds": 2.9361548852175474,
+          "stats": {
+            "path": "miss",
+            "solve_us": 2926932,
+            "screen_us": 439,
+            "support_rows": 176,
+            "support_extension": 1
+          }
+        },
+        {
+          "version": "new",
+          "status": "TIMEOUT",
+          "seconds": 0.10894935205578804,
+          "stats": {}
+        }
+      ],
+      "probe": {
+        "old": {
+          "screened": true,
+          "passed": true,
+          "screen": 0.000581168,
+          "sample": 2048,
+          "sample_binary": 1872,
+          "priority": false,
+          "residual": null,
+          "vars": 15488,
+          "clauses": 13864880,
+          "eligible": 176,
+          "binaries": 13864704,
+          "edges": 13864704,
+          "active": 15488,
+          "groups": 7744,
+          "rows": 176,
+          "rounds": 1,
+          "calls": 265454,
+          "rounds_changed": 1,
+          "requests": 0,
+          "units": 0,
+          "pairs": 0,
+          "steps": 0,
+          "width": 0,
+          "scans": 2,
+          "truncated": false,
+          "dense": false,
+          "sweep_limit": false,
+          "exhausted": true,
+          "closed": false,
+          "extract": 1.75002,
+          "plan": 1.06,
+          "proof": 0,
+          "ready": true
+        },
+        "new": {
+          "screened": true,
+          "passed": true,
+          "screen": 0.000497877,
+          "sample": 2048,
+          "sample_binary": 1872,
+          "priority": false,
+          "residual": null,
+          "vars": 15488,
+          "clauses": 13864880,
+          "eligible": 176,
+          "binaries": 13864704,
+          "edges": 13864704,
+          "active": 15488,
+          "groups": 7744,
+          "rows": 176,
+          "rounds": 1,
+          "calls": 265454,
+          "rounds_changed": 1,
+          "requests": 0,
+          "units": 0,
+          "pairs": 0,
+          "steps": 0,
+          "width": 0,
+          "scans": 2,
+          "truncated": false,
+          "dense": false,
+          "sweep_limit": false,
+          "exhausted": true,
+          "closed": false,
+          "extract": 1.72643,
+          "plan": 1.06381,
+          "proof": 0,
+          "ready": false
+        }
+      }
+    },
+    "0ed8c064": {
+      "timed": [
+        {
+          "version": "old",
+          "status": "TIMEOUT",
+          "seconds": 0.10699210315942764,
+          "stats": {}
+        },
+        {
+          "version": "new",
+          "status": "TIMEOUT",
+          "seconds": 0.10880397073924541,
+          "stats": {}
+        },
+        {
+          "version": "new",
+          "status": "TIMEOUT",
+          "seconds": 0.10886285081505775,
+          "stats": {}
+        },
+        {
+          "version": "old",
+          "status": "TIMEOUT",
+          "seconds": 0.10872574709355831,
+          "stats": {}
+        },
+        {
+          "version": "old",
+          "status": "TIMEOUT",
+          "seconds": 0.10883403941988945,
+          "stats": {}
+        },
+        {
+          "version": "new",
+          "status": "TIMEOUT",
+          "seconds": 0.10877596028149128,
+          "stats": {}
+        }
+      ],
+      "probe": {
+        "old": {
+          "screened": true,
+          "passed": true,
+          "screen": 0.000152072,
+          "sample": 2048,
+          "sample_binary": 2048,
+          "priority": false,
+          "residual": null,
+          "vars": 8192,
+          "clauses": 15027328,
+          "eligible": 128,
+          "binaries": 15027200,
+          "edges": 15027200,
+          "active": 8192,
+          "groups": 4096,
+          "rows": 128,
+          "rounds": 1,
+          "calls": 82706,
+          "rounds_changed": 0,
+          "requests": 0,
+          "units": 0,
+          "pairs": 0,
+          "steps": 0,
+          "width": 0,
+          "scans": 2,
+          "truncated": false,
+          "dense": true,
+          "sweep_limit": true,
+          "exhausted": false,
+          "closed": true,
+          "extract": 1.42759,
+          "plan": 0.188461,
+          "proof": 0,
+          "ready": false
+        },
+        "new": {
+          "screened": true,
+          "passed": true,
+          "screen": 0.000139662,
+          "sample": 2048,
+          "sample_binary": 2048,
+          "priority": false,
+          "residual": null,
+          "vars": 8192,
+          "clauses": 15027328,
+          "eligible": 128,
+          "binaries": 15027200,
+          "edges": 15027200,
+          "active": 8192,
+          "groups": 4096,
+          "rows": 128,
+          "rounds": 1,
+          "calls": 82706,
+          "rounds_changed": 0,
+          "requests": 0,
+          "units": 0,
+          "pairs": 0,
+          "steps": 0,
+          "width": 0,
+          "scans": 2,
+          "truncated": false,
+          "dense": true,
+          "sweep_limit": true,
+          "exhausted": false,
+          "closed": true,
+          "extract": 1.41008,
+          "plan": 0.191988,
+          "proof": 0,
+          "ready": false
+        }
+      },
+      "direct": {
+        "version": "new",
+        "status": "UNSAT",
+        "seconds": 2.8596597723662853,
+        "stats": {
+          "path": "support",
+          "solve_us": 2856490,
+          "screen_us": 89,
+          "support_rows": 128,
+          "proof_steps": 86981
+        },
+        "check": 4.0513449646532536,
+        "digest": "46e7f7ea9b067bef03b15e8d30344495911de75856727f7b5dda10f64547a463",
+        "size": 95258903
+      }
+    }
+  }
+}

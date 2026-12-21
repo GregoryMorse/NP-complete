@@ -22,7 +22,7 @@ struct Chain {
     Chain(const Formula &p,const Row &ids):p(p),demand(ids),choice(p.vars+1),
         out(2*p.vars+2),trios(p.vars+1) {}
 
-    bool index() {
+    bool index(int proposed=0) {
         Row freq(choice.size()),last(choice.size());
         for (int id:demand) for (int x:p.rows[id-1]) {
             int v=std::abs(x);
@@ -32,8 +32,10 @@ struct Chain {
             else if (choice[v]!=x) return false;
             d=std::max(d,++freq[v]);
         }
+        if (!d) return false;
         limit=(int(demand.size())-1)/d;
-        if (d<2 || limit<2 || limit>24 || d*limit>48 ||
+        if (proposed) limit=proposed;
+        else if (d<2 || limit<2 || limit>24 || d*limit>48 ||
             inputs.size()>100 || int(inputs.size())<=limit) return false;
         for (int id=1;id<=int(p.rows.size());++id) {
             const Row &r=p.rows[id-1];
@@ -46,7 +48,7 @@ struct Chain {
         }
         for (auto &row:out) if (row.size()>64) return false;
         for (int x:inputs) {
-            if (out[slot(x)].size()>2 || trios[std::abs(x)].size()>32) return false;
+            if (out[slot(x)].size()>2 || trios[std::abs(x)].size()>(proposed?160u:32u)) return false;
         }
         return true;
     }
@@ -202,9 +204,213 @@ struct Chain {
         certify(t,rect,alo,exclude);
     }
 };
+
+// Extract disjoint cliques of binary demands (x OR y). Each clique
+// permits at most one omitted input. The ordered counter may interleave
+// these cliques arbitrarily.
+struct Omission {
+    const Formula &p;
+    Row demands,group;
+    Chain chain;
+    Rows edge;
+    int count=0;
+    explicit Omission(const Formula &p):p(p),chain(p,demands) {}
+
+    bool recover() {
+        Row degree(2*p.vars+2);
+        int units=0,ternary=0;
+        for (auto &row:p.rows) {
+            if (row.size()==2) for (int x:row) ++degree[slot(x)];
+            units+=row.size()==1;
+            ternary+=row.size()==3;
+        }
+        // The padded sequential encoding sets unreachable thresholds
+        // 2..L in the first column to false. This only proposes L.
+        if (!units || units>159 || !ternary) return false;
+        int limit=units+1;
+        for (int id=1;id<=int(p.rows.size());++id) {
+            auto &r=p.rows[id-1];
+            if (r.size()==2 && degree[slot(r[0])]>=3 && degree[slot(r[1])]>=3)
+                demands.push_back(id);
+        }
+        if (demands.empty() || !chain.index(limit)) return false;
+        int n=int(chain.inputs.size()),k=n-limit-1;
+        if (k<2 || k>30 || n>160) return false;
+        int starts=0;
+        for (int x:chain.inputs) if (chain.out[slot(x)].size()==1) {
+            if (++starts>4) return false;
+            if (chain.recover(x)) break;
+        }
+        if (int(chain.ordered.size())!=n) return false;
+        Row index(p.vars+1);
+        for (int i=0;i<n;++i) index[std::abs(chain.ordered[i])]=i;
+        edge.assign(n,Row(n));
+        for (int id:demands) {
+            const auto &r=p.rows[id-1];
+            int i=index[std::abs(r[0])],j=index[std::abs(r[1])];
+            edge[i][j]=edge[j][i]=id;
+        }
+        group.assign(n,-1);
+        Row deg(n);
+        int fuel=100000;
+        for (int left=n;left;) {
+            if (count>=k) return false;
+            int seed=-1;
+            for (int i=0;i<n;++i) if (group[i]<0) {
+                deg[i]=0;
+                for (int j=0;j<n;++j) if (group[j]<0 && edge[i][j]) ++deg[i];
+                if (seed<0 || deg[i]<deg[seed]) seed=i;
+            }
+            Row neighbors, best, chosen{seed};
+            for (int j=0;j<n;++j) if (group[j]<0 && edge[seed][j]) neighbors.push_back(j);
+            if (neighbors.size()>20) return false;
+            int cost=0;
+            auto grow=[&](auto &self,size_t first,int sum)->void {
+                if (--fuel<0) return;
+                if (chosen.size()>best.size() || (chosen.size()==best.size() && sum<cost)) {
+                    best=chosen;
+                    cost=sum;
+                }
+                for (size_t j=first;j<neighbors.size() && fuel>0;++j) {
+                    if (chosen.size()+neighbors.size()-j<best.size()) break;
+                    int x=neighbors[j];
+                    if (std::any_of(chosen.begin(),chosen.end(),[&](int i){return !edge[i][x];})) continue;
+                    chosen.push_back(x);
+                    self(self,j+1,sum+deg[x]);
+                    chosen.pop_back();
+                }
+            };
+            grow(grow,0,0);
+            if (fuel<=0) return false;
+            for (int i:best) { group[i]=count; --left; }
+            ++count;
+        }
+        return count==k;
+    }
+
+    // A one-way sequential counter need not be monotone across a row.
+    // Close each row under conjunction before taking diagonal gaps.
+    struct Prefix { int bit=0,lower=0,raw=0,carry=0,step=0; };
+    struct Gap { int bit,start,stop,missing; };
+    void prove(Emit &t) const {
+        int n=int(group.size()),L=chain.limit;
+        std::vector<std::vector<Prefix>> m(n,std::vector<Prefix>(L+1));
+        for (int i=0;i<n-1;++i) for (int j=1;j<=std::min(L,i+1);++j) {
+            auto &z=m[i][j];
+            auto f=chain.flags[i][j-1];
+            if (j==1) { z={f.lit,0,0,f.carry,f.step}; continue; }
+            const auto &prev=m[i-1][j-1];
+            const auto &here=m[i][j-1];
+            z.bit=++t.vars;
+            z.lower=t.add({-z.bit,here.bit});
+            z.raw=t.add({-z.bit,f.lit});
+            int both=t.add({z.bit,-here.bit,-f.lit},{-z.lower,-z.raw});
+            Row hints{here.carry};
+            if (prev.raw) hints.push_back(prev.raw);
+            hints.push_back(f.step);
+            hints.push_back(both);
+            z.step=t.add({-chain.ordered[i],-prev.bit,z.bit},hints);
+            if (j<=i) {
+                auto above=m[i-1][j];
+                z.carry=t.add({-above.bit,z.bit},
+                              {above.lower,here.carry,above.raw,f.carry,both});
+            }
+        }
+        // For each skipped rank r, the diagonal starts at true (j=0)
+        // and ends at false (j=L+1). Every drop witnesses a false x_i.
+        std::vector<std::vector<Gap>> gaps(count+1,std::vector<Gap>(n));
+        std::vector<std::vector<Disjunction>> cells(count+1,std::vector<Disjunction>(count));
+        Rows y(count+1,Row(count)),mutex(count);
+        Row alo;
+        for (int r=0;r<=count;++r) {
+            Rows positions(count),ids(count);
+            Row cover;
+            for (int j=0;j<=L;++j) {
+                int i=r+j;
+                int a=j?m[i-1][j].bit:0,b=j<L?m[i][j+1].bit:0;
+                int v=++t.vars;
+                auto &e=gaps[r][i];
+                e={v,0,0,0};
+                Row def{v},rat,hints;
+                if (a) {
+                    e.start=t.add({-v,a});
+                    def.push_back(-a);
+                    rat.push_back(-e.start);
+                    hints.push_back(e.start);
+                }
+                if (b) {
+                    e.stop=t.add({-v,-b});
+                    def.push_back(b);
+                    rat.push_back(-e.stop);
+                    hints.push_back(e.stop);
+                }
+                cover.push_back(t.add(def,rat));
+                if (b) hints.push_back(m[i][j+1].step);
+                else {
+                    if (m[i-1][j].raw) hints.push_back(m[i-1][j].raw);
+                    hints.push_back(chain.overflow[i]);
+                }
+                e.missing=t.add({-v,-chain.ordered[i]},hints);
+                positions[group[i]].push_back(i);
+                ids[group[i]].push_back(v);
+            }
+            Row forward;
+            for (int h=0;h<count;++h) {
+                auto &cell=cells[r][h];
+                cell.define(t,ids[h]);
+                y[r][h]=cell.bit;
+                forward.insert(forward.end(),cell.hits.begin(),cell.hits.end());
+            }
+            forward.insert(forward.end(),cover.begin(),cover.end());
+            alo.push_back(t.add(y[r],forward));
+            for (int h=0;h<count;++h) for (int s=0;s<r;++s) {
+                const auto &old=cells[s][h];
+                Row outer;
+                for (int i:positions[h]) {
+                    const auto &e=gaps[r][i];
+                    Row why{e.missing};
+                    for (int v=s;v<=s+L;++v) if (group[v]==h) {
+                        auto &d=gaps[s][v];
+                        if (v!=i) {
+                            why.push_back(edge[v][i]);
+                            why.push_back(d.missing);
+                        } else {
+                            // s<r means the old event starts above the new
+                            // stop. A single carry and prefix nesting clash.
+                            int j=i-r+1;
+                            why.push_back(e.stop);
+                            why.push_back(m[i][j].carry);
+                            for (int u=j+1;u<=i-s;++u) why.push_back(m[i-1][u].lower);
+                            why.push_back(d.start);
+                        }
+                    }
+                    why.push_back(old.back);
+                    outer.push_back(t.add({-e.bit,-old.bit},why));
+                }
+                outer.push_back(cells[r][h].back);
+                mutex[h].push_back(t.add({-y[r][h],-old.bit},outer));
+            }
+        }
+        certify(t,y,alo,mutex);
+    }
+};
+
 } // namespace
 
 bool threshold_cover(const Formula &p,Stats &st,FILE *f,bool lrat) {
+    if (p.vars>30000 || p.rows.size()>50000) return false;
+    if (std::any_of(p.rows.begin(),p.rows.end(),[](auto &r){return r.size()==1;})) {
+        Omission cover(p);
+        if (cover.recover()) {
+            Emit t{f,lrat,int(p.rows.size()),p.vars,{}};
+            cover.prove(t);
+            st.omission=cover.count;
+            st.capacity=cover.chain.limit;
+            st.hall=cover.count+1;
+            st.proof_steps=t.id-int(p.rows.size());
+            return true;
+        }
+    }
     if (p.vars>4096 || p.rows.size()>30000) return false;
     Rows bucket(17);
     for (int id=1;id<=int(p.rows.size());++id) {

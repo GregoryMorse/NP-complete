@@ -203,32 +203,54 @@ void hall_extension(const Formula &p, Rows x, FILE *proof, bool lrat, Stats &st)
 // and pair work before taking ownership of a delayed proof stream.
 namespace {
 struct Pivot { int r,c; Row across,down; };
-bool plan_sparse(Rows x, std::vector<Pivot> &plan, int &cells) {
+bool plan_sparse(Rows x, std::vector<Pivot> &plan, int &cells,bool weighted) {
     int n=int(x.size())-1;
     Row live(n+1,1);
-    int64_t budget=500000;
+    Rows rows(n+1),cols(n);
+    auto link=[&](int i,int j) {
+        rows[i].push_back(j);
+        cols[j].push_back(i);
+    };
+    for (int i=0;i<=n;++i) for (int j=0;j<n;++j) if (x[i][j]) link(i,j);
+    int64_t budget=500000, lookahead=8000000;
     while (true) {
-        Row rd(n+1),cd(n);
-        for (int i=0;i<=n;++i) for (int j=0;j<n;++j)
-            if (x[i][j]) { ++rd[i]; ++cd[j]; }
-        for (int i=0;i<=n;++i) if (live[i] && !rd[i]) return true;
+        for (int i=0;i<=n;++i) if (live[i] && rows[i].empty()) return true;
         int r=-1,c=-1,score=INT_MAX;
-        for (int i=0;i<=n;++i) for (int j=0;j<n;++j) if (x[i][j]) {
-            int fill=(rd[i]-1)*(cd[j]-1);
+        for (int i=0;i<=n;++i) for (int j:rows[i]) {
+            int fill=(int(rows[i].size())-1)*(int(cols[j].size())-1);
+            if (fill>=score) continue;
+            // Each new cell competes with the surviving members of its
+            // column. Penalize growth of columns that are already dense.
+            if (weighted) {
+                if ((lookahead-=fill+int(rows[i].size()))<0) return false;
+                for (int v:rows[i]) if (v!=j)
+                    for (int u:cols[j]) if (!x[u][v]) fill+=int(cols[v].size());
+            }
             if (fill<score) { score=fill; r=i; c=j; }
         }
         if (r<0) return false;
-        Pivot step{r,c,{},{}};
-        for (int j=0;j<n;++j) if (j!=c && x[r][j]) step.across.push_back(j);
-        for (int i=0;i<=n;++i) if (i!=r && x[i][c]) step.down.push_back(i);
-        for (int i : step.down) for (int j : step.across) {
-            ++cells;
-            budget-=4+cd[j]+int(step.down.size());
+        Pivot step{r,c,rows[r],cols[c]};
+        auto remove=[](Row &v,int a) {v.erase(std::lower_bound(v.begin(),v.end(),a));};
+        remove(step.across,c);
+        remove(step.down,r);
+        for (int j:step.across) {
+            budget-=(4+int(cols[j].size())+int(step.down.size()))*int(step.down.size());
             if (budget<0) return false;
-            x[i][j]=1;
         }
-        for (auto &row : x) row[c]=0;
-        x[r].assign(n,0);
+        for (int i:step.down) {
+            remove(rows[i],c);
+            for (int j:step.across) {
+                ++cells;
+                if (!x[i][j]) { link(i,j); x[i][j]=1; }
+            }
+            std::sort(rows[i].begin(),rows[i].end());
+        }
+        for (int j:step.across) {
+            std::sort(cols[j].begin(),cols[j].end());
+            remove(cols[j],r);
+        }
+        rows[r].clear();
+        cols[c].clear();
         live[r]=0;
         plan.push_back(std::move(step));
     }
@@ -236,12 +258,12 @@ bool plan_sparse(Rows x, std::vector<Pivot> &plan, int &cells) {
 } // namespace
 
 bool sparse_hall(const Formula &p, Rows x, FILE *proof, bool lrat,
-                 Stats &st, const BeginProof &begin) {
+                 Stats &st, const BeginProof &begin, bool weighted) {
     const int n=int(x.size())-1;
     if (n<1 || n>255) return false;
     int cells=0;
     std::vector<Pivot> plan;
-    if (!plan_sparse(x,plan,cells)) return false;
+    if (!plan_sparse(x,plan,cells,weighted)) return false;
     st.sparse_cells=cells;
     if (!proof) return true;
     Rows old(n),alo(n+1);

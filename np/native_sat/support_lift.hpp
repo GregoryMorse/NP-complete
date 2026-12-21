@@ -11,6 +11,7 @@ struct Lift {
     List unit;
     int64_t fuel=300000000;
     size_t positions=0;
+    int stalled=0;
     int probes=0, failed=0, conditional=0, links=0, tables=0, bits=0, equations=0;
     int lifted=0, merges=0, odd=0;
     std::string first, second;
@@ -380,7 +381,7 @@ struct Lift {
               cost[goal]==int(steps.size())-before);
     }
     std::string projection="[]";
-    bool run(std::vector<Eq> *tables_out) {
+    bool run(std::vector<Eq> *tables_out, bool adaptive) {
         for (int a=0;a<g.st.active;++a)
             need(g.incidence[a].size()==1 && g.opposite[a]<0);
         {
@@ -395,6 +396,18 @@ struct Lift {
                     if (std::count_if(row.begin(),row.end(),[&](int a){
                         return !unit[v.slot[a]];
                     })<=2) break;
+                    // In auto mode, stop if the first quarter of the probe
+                    // budget left a sparse residual with little progress.
+                    // Measure against the post-unary population. Large
+                    // populations alone can still collapse after a probe.
+                    if (adaptive && probes==32 && stats.active>12288) {
+                        int live=0;
+                        for (int a:v.slot) if (!unit[a]) ++live;
+                        if (live>12288 && 2*live>stats.active) {
+                            stalled=live;
+                            return false;
+                        }
+                    }
                     need(++probes<=128);
                     if (propagate(v,x)) {
                         ++failed;
@@ -431,7 +444,7 @@ struct Lift {
         std::ostringstream s;
         s<<"{\"unary\":"<<(first.empty()?"null":first)
          <<",\"compacted\":"<<(second.empty()?"null":second)
-         <<",\"probes\":"<<probes<<",\"failed\":"<<failed
+         <<",\"stalled\":"<<stalled<<",\"probes\":"<<probes<<",\"failed\":"<<failed
          <<",\"conditional\":"<<conditional<<",\"links\":"<<links
          <<",\"bits\":"<<bits<<",\"tables\":"<<tables
          <<",\"equations\":"<<equations<<",\"lifted\":"<<lifted

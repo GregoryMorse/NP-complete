@@ -23,6 +23,8 @@ inline void completion_signal(const Dimacs &in,const Options &opt,const char *pa
     std::vector<char> seen(support?n+1:0);
     Rows occ(direct?n+1:0);
     bool uniform=direct;
+    int first_width=0, twice=0;
+    bool equal_width=true;
     try {
         sample.read([&](int x){
             if (++tokens>65536) throw Stop{};
@@ -33,8 +35,15 @@ inline void completion_signal(const Dimacs &in,const Options &opt,const char *pa
             if (uniform) for (int v:row) occ[v].push_back(rows);
             pairs+=d==2;
             if (support && d>=4 && d<=256) {
+                if (!wide) first_width=d;
                 ++wide;
-                for (int v:row) if (!seen[v]) { seen[v]=1; ++covered; }
+                equal_width &= d==first_width;
+                for (int v:row) {
+                    if (!seen[v]) ++covered;
+                    if (seen[v]==1) ++twice;
+                    if (seen[v]==2) --twice;
+                    if (seen[v]<3) ++seen[v];
+                }
             }
             row.clear();
             if (++rows==2048 || (!support && !uniform)) throw Stop{};
@@ -42,6 +51,13 @@ inline void completion_signal(const Dimacs &in,const Options &opt,const char *pa
     } catch (const Stop &) {}
     if (rows!=2048) return;
     if (support && pairs*4>=rows*3 && wide>=4 && 2*covered>=n) {
+        // A complete, uniform two-incidence sample suggests an expanded
+        // assignment. In an m-fold square encoding width^2 / n = m.
+        // Overlapping rows cannot use the disjoint parity lift. Keep
+        // the base deadline outside dense, low-multiplicity search.
+        // This is a timing policy only. The standalone search still runs.
+        if (twice==n && equal_width &&
+            (n>12288 || first_width*first_width>2*n)) return;
         std::fputs("c support-ready\n",stdout);
         std::fflush(stdout);
     } else if (uniform && m%(1<<(width/2))==0) {

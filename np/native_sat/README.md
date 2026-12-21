@@ -1,5 +1,12 @@
 # Atlas SAT
 
+[Atlas 3.1 development results](../benchmarks/atlas34/README.md)
+cover address transport for rectangular Hall, omission ranks in
+sequential counters, and binary demands in sparse choice problems.
+The frontend verified 13/18 retired inputs against 5/18 for frozen
+3.0. Two support budget checks cut wasted grants on four GI misses
+from 12 to 6. These results exclude CDCL fallback.
+
 [Atlas 3.0 held-out results](../benchmarks/atlas33/README.md)
 compare frozen 3.0, 2.7 and three stock engines on 54 inputs.
 The releases tied on solved inputs with each backend. All 12

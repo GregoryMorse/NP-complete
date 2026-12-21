@@ -232,9 +232,10 @@ bool clique_hall(const Formula &p,Stats &st,FILE *proof,bool lrat,const BeginPro
     return false;
 }
 
-// A square assignment activates every one of its columns. If each
-// activated column itself needs one of k-1 mutually exclusive choices,
-// compose k guarded Hall certificates and a final unguarded one.
+// A demand chooses a site, activating its guarded palette. Distinct
+// demands cannot share a site, and active sites cannot share a colour.
+// Carry the demand's binary address through both relations. One Hall
+// rectangle on demand x colour suffices even for a non-square first stage.
 namespace {
 struct Activation {
     const Formula &p;
@@ -243,9 +244,13 @@ struct Activation {
     Rows first,second,bridge;
     Row demands,guard,guarded;
     Rows exclusions,other;
-    int k=0;
+    int k=0,n=0;
 
     static int idx(int x) { return 2*std::abs(x)+(x<0); }
+    static int pair(int a,int b) {
+        if (a<b) std::swap(a,b);
+        return a*(a-1)/2+b;
+    }
     int lookup(int x,int y) const {
         auto it=binary.find(std::minmax(x,y));
         return it==binary.end()?0:it->second;
@@ -258,40 +263,51 @@ struct Activation {
             if (c.size()==2) {
                 binary[std::minmax(c[0],c[1])]=id;
                 for (int j:{0,1}) incident[idx(c[j])].push_back(c[1-j]);
-            } else if (c.size()>4) {
-                if (!k) k=int(c.size());
-                if (k>24 || int(c.size())!=k) return false;
             }
         }
-        if (!k || binary.size()<size_t(k*k*(k+1)/2)) return false;
+        // Width four can be either a guarded 3-colour demand or a mutex.
+        // Classify by binary incidence first, then verify every witness.
         Row occupied(p.vars+1);
         for (int id=1;id<=int(p.rows.size());++id) {
             const auto &c=p.rows[id-1];
-            if (int(c.size())!=k) continue;
+            if (c.size()<4) continue;
             Row marked,free;
-            for (int x:c) {
-                if (occupied[std::abs(x)]++) return false;
-                (incident[idx(-x)].empty()?free:marked).push_back(x);
-            }
-            if (int(marked.size())==k) demands.push_back(id);
+            for (int x:c) (incident[idx(-x)].empty()?free:marked).push_back(x);
+            if (marked.size()==2 && c.size()==4) continue;
+            for (int x:c) if (occupied[std::abs(x)]++) return false;
+            if (marked.size()==c.size()) demands.push_back(id);
             else if (marked.size()==1) {
                 guard.push_back(-marked[0]);
                 guarded.push_back(id);
                 second.push_back(std::move(free));
             } else return false;
         }
-        if (int(demands.size())!=k || int(guard.size())!=k) return false;
-        exclusions.resize(k);
+        k=int(demands.size());
+        n=int(guard.size());
+        if (k<4 || k>48 || n<k || n>256 ||
+            int(binary.size())<n*k*(k+1)/2 ||
+            int(p.rows.size())<(k-1)*n*(n-1)/2) return false;
+        Row site(incident.size(),-1);
+        for (int j=0;j<n;++j) {
+            if (int(second[j].size())!=k-1) return false;
+            site[idx(guard[j])]=j;
+        }
+        exclusions.resize(n);
         for (int id:demands) {
-            Row row,links;
-            for (int g:guard) {
-                auto &c=p.rows[id-1];
-                auto it=std::find_if(c.begin(),c.end(),[&](int x){return lookup(-x,g);});
-                if (it==c.end() || std::find(row.begin(),row.end(),*it)!=row.end()) return false;
-                row.push_back(*it);
-                links.push_back(lookup(-*it,g));
+            const auto &c=p.rows[id-1];
+            if (int(c.size())!=n) return false;
+            Row row(n),links(n);
+            for (int x:c) {
+                int j=-1;
+                for (int a:incident[idx(-x)]) if (site[idx(a)]>=0) {
+                    if (j>=0) return false;
+                    j=site[idx(a)];
+                }
+                if (j<0 || row[j]) return false;
+                row[j]=x;
+                links[j]=lookup(-x,guard[j]);
             }
-            for (int j=0;j<k;++j) for (auto &old:first) {
+            for (int j=0;j<n;++j) for (auto &old:first) {
                 int e=lookup(-row[j],-old[j]);
                 if (!e) return false;
                 exclusions[j].push_back(e);
@@ -299,67 +315,142 @@ struct Activation {
             first.push_back(std::move(row));
             bridge.push_back(std::move(links));
         }
-        // Match the second-stage slots to row zero. Check all earlier
-        // rows too. Each accepted mutex must cite the exact four literals.
-        std::map<Row,int> quads;
-        for (int id=1;id<=int(p.rows.size());++id) if (p.rows[id-1].size()==4) {
-            Row key=p.rows[id-1];
-            std::sort(key.begin(),key.end());
-            quads.emplace(key,id);
-        }
-        other.resize(k-1);
-        for (int i=1;i<k;++i) {
-            Row aligned;
-            for (int h=0;h<k-1;++h) {
-                for (int x:second[i]) {
-                    Row key{-guard[0],-guard[i],-second[0][h],-x};
-                    std::sort(key.begin(),key.end());
-                    if (quads.count(key)) { aligned.push_back(x); break; }
+        return align();
+    }
+
+    // Decode each guarded mutex twice. Pairs touching site zero propose
+    // the palette alignment. All pairs must then cover every colour.
+    bool align() {
+        Row owner(incident.size(),-1),colour(incident.size(),-1);
+        for (int j=0;j<n;++j)
+            for (int q:second[j]) owner[idx(q)]=j;
+        for (int h=0;h<k-1;++h) colour[idx(second[0][h])]=h;
+        other.assign(k-1,Row(n*(n-1)/2));
+        for (int pass:{0,1}) {
+            for (int id=1;id<=int(p.rows.size());++id) {
+                const auto &c=p.rows[id-1];
+                if (c.size()!=4) continue;
+                int a=0,b=0;
+                for (int x:c) if (owner[idx(-x)]>=0) {
+                    if (!a) a=-x;
+                    else if (!b) b=-x;
+                    else { b=0; break; }
                 }
-                if (int(aligned.size())!=h+1 ||
-                    std::count(aligned.begin(),aligned.end(),aligned.back())!=1) return false;
-                for (int j=0;j<i;++j) {
-                    Row key{-guard[j],-guard[i],-second[j][h],-aligned.back()};
-                    std::sort(key.begin(),key.end());
-                    auto it=quads.find(key);
-                    if (it==quads.end()) return false;
-                    other[h].push_back(it->second);
-                }
+                if (!b) continue;
+                int i=owner[idx(a)],j=owner[idx(b)];
+                if (i==j) continue;
+                if (i>j) { std::swap(i,j); std::swap(a,b); }
+                if (std::find(c.begin(),c.end(),-guard[i])==c.end() ||
+                    std::find(c.begin(),c.end(),-guard[j])==c.end()) continue;
+                int h=colour[idx(a)];
+                if (!pass) {
+                    if (i==0) colour[idx(b)]=h;
+                } else if (h>=0 && colour[idx(b)]==h) other[h][pair(i,j)]=id;
             }
-            second[i]=std::move(aligned);
+            if (!pass) for (auto &row:second) {
+                Row aligned(k-1);
+                for (int x:row) {
+                    int h=colour[idx(x)];
+                    if (h<0 || aligned[h]) return false;
+                    aligned[h]=x;
+                }
+                row.swap(aligned);
+            }
         }
+        for (const auto &ids:other)
+            if (std::find(ids.begin(),ids.end(),0)!=ids.end()) return false;
         return true;
     }
 
-    void prove(Emit &t) {
-        Row unit,alo;
-        for (int g=0;g<k;++g) {
-            Rows cells=first, mutex=exclusions;
-            mutex.erase(mutex.begin()+g);
-            Row ids;
-            for (int i=0;i<k;++i) {
-                cells[i].erase(cells[i].begin()+g);
-                Row c=cells[i];
-                c.push_back(guard[g]);
-                ids.push_back(t.add(c,{bridge[i][g],demands[i]}));
+    void prove(Emit &t) const {
+        int bits=0;
+        while ((1<<bits)<k) ++bits;
+        int c=k-1;
+        Rows from(k,Row(n*bits)),to(c,Row(2*n*bits)),address(c,Row(bits));
+        for (int b=0;b<bits;++b) {
+            Row tag(n);
+            for (int j=0;j<n;++j) {
+                tag[j]=++t.vars;
+                // Write the positive half before mentioning the negative
+                // pivot. Each cross-bit RAT resolvent is an input mutex.
+                for (int sign:{1,0}) for (int i=0;i<k;++i) if (((i>>b)&1)==sign) {
+                    Row hints;
+                    if (!sign) for (int v=0;v<k;++v) if ((v>>b)&1) {
+                        hints.push_back(-from[v][j*bits+b]);
+                        hints.push_back(exclusions[j][pair(i,v)]);
+                    }
+                    from[i][j*bits+b]=t.add({sign?tag[j]:-tag[j],-first[i][j]},hints);
+                }
             }
-            unit.push_back(certify(t,cells,ids,mutex,-guard[g]));
-            alo.push_back(t.add(second[g],{unit[g],guarded[g]}));
+            for (int h=0;h<c;++h) {
+                int out=address[h][b]=++t.vars;
+                // An active site using h copies its tag into h. The same
+                // site gives a tautology. Every other site cites one quad.
+                for (int sign:{1,0}) for (int j=0;j<n;++j) {
+                    Row hints;
+                    if (!sign) for (int l=0;l<n;++l) {
+                        hints.push_back(-to[h][(n+l)*bits+b]);
+                        if (j!=l) hints.push_back(other[h][pair(j,l)]);
+                    }
+                    to[h][(sign*n+j)*bits+b]=t.add({sign?out:-out,-guard[j],
+                                                    -second[j][h],sign?-tag[j]:tag[j]},hints);
+                }
+            }
         }
-        for (int h=0;h<k-1;++h) for (int i=1;i<k;++i) for (int j=0;j<i;++j) {
-            auto &id=other[h][i*(i-1)/2+j];
-            id=t.add({-second[i][h],-second[j][h]},{unit[i],unit[j],id});
+
+        Rows y(k,Row(c)),mutex(c),unpack(k,Row(c*bits));
+        Row alo;
+        for (int i=0;i<k;++i) {
+            Rows choices(n);
+            for (int h=0;h<c;++h) {
+                int z=y[i][h]=++t.vars;
+                Row encode{z};
+                for (int b=0;b<bits;++b)
+                    encode.push_back(((i>>b)&1)?-address[h][b]:address[h][b]);
+                int code=t.add(encode);
+                for (int b=0;b<bits;++b)
+                    unpack[i][h*bits+b]=t.add({-z,-encode[b+1]},{-code});
+                for (int v=0;v<i;++v) {
+                    int b=0;
+                    while (!(((i^v)>>b)&1)) ++b;
+                    mutex[h].push_back(t.add({-z,-y[v][h]},
+                        {unpack[i][h*bits+b],unpack[v][h*bits+b]}));
+                }
+                for (int j=0;j<n;++j) {
+                    Row hints{bridge[i][j]};
+                    for (int b=0;b<bits;++b) {
+                        hints.push_back(from[i][j*bits+b]);
+                        hints.push_back(to[h][(((i>>b)&1)*n+j)*bits+b]);
+                    }
+                    hints.push_back(code);
+                    choices[j].push_back(t.add({-first[i][j],-second[j][h],z},hints));
+                }
+            }
+            Row hints;
+            for (int j=0;j<n;++j) {
+                Row row=y[i], ids{bridge[i][j]};
+                row.push_back(-first[i][j]);
+                ids.insert(ids.end(),choices[j].begin(),choices[j].end());
+                ids.push_back(guarded[j]);
+                hints.push_back(t.add(row,ids));
+            }
+            hints.push_back(demands[i]);
+            alo.push_back(t.add(y[i],hints));
         }
-        certify(t,second,alo,other);
+        certify(t,y,alo,mutex);
     }
 };
 } // namespace
 
 bool activation_hall(const Formula &p, Stats &st, FILE *proof, bool lrat) {
-    if (p.vars>10000 || p.rows.size()>32000 || p.rows.size()<100) return false;
-    int quads=0;
-    for (const auto &c:p.rows) quads+=c.size()==4;
-    if (quads<40) return false;
+    if (p.vars>30000 || p.rows.size()>250000 || p.rows.size()<40) return false;
+    int quads=0,wide=0,binaries=0;
+    for (const auto &c:p.rows) {
+        if (c.size()==4) ++quads;
+        if (c.size()==2) ++binaries;
+        if (c.size()>4) ++wide;
+    }
+    if (quads<18 || wide>304 || binaries<40 || (wide<4 && p.rows.size()>128)) return false;
     Activation a(p);
     if (!a.recover()) return false;
     Emit t{proof,lrat,int(p.rows.size()),p.vars,{}};

@@ -847,7 +847,7 @@ inline void solve(const char *file,const char *proof,std::string mode,Stats &st,
     if (lift && disjoint && !st.closed && !st.exhausted && !st.truncated) {
         extra=std::make_unique<Lift>(g,sources,plans);
         try {
-            st.closed=extra->run(finish?&equations:nullptr);
+            st.closed=extra->run(finish?&equations:nullptr,mode=="auto");
             if (!equations.empty())
                 st.closed=finish(equations,extra->start+int(extra->steps.size()),nullptr);
         }
