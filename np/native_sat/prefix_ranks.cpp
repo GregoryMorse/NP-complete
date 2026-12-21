@@ -2,7 +2,7 @@
 // happens on original literals and IDs, before committing any LRAT.
 #include "input.hpp"
 #include "rank_cover.hpp"
-#include "stream.hpp"
+#include "rank_slots.hpp"
 #include <chrono>
 
 namespace atlas::ranks {
@@ -26,8 +26,8 @@ struct Machine {
     const int vars,m;
     int n=0,k=0,h=0,goal=0,first=0;
     int64_t steps=0;
-    Row triples,x,alo,group;
-    Rows state,edge,members,mutex;
+    Row triples,x,alo;
+    Rows state,edge,mutex;
     std::vector<State> info;
 
     explicit Machine(const Arena &p,int vars):p(p),vars(vars),m(int(p.offsets.size())-1),
@@ -250,53 +250,85 @@ struct Machine {
         return true;
     }
 
+    Forest forest;
+    Routing routes{0,0};
+
     bool plan(Stats &st) {
-        Cover cover(edge,std::min(k-1,75));
-        if (!cover.find(members)) return false;
-        h=int(members.size());
-        if (h<1 || h>=k || h>75) return false;
-        group.assign(n+1,-1);
-        for (int g=0;g<h;++g) {
-            if (members[g].empty()) return false;
-            for (int i:members[g]) {
-                if (group[i]!=-1) return false;
-                group[i]=g;
-                for (int j:members[g]) if (j<i && !edge[i][j]) return false;
-            }
-        }
-        if (std::find(group.begin()+1,group.end(),-1)!=group.end()) return false;
-        // h+1 writer rows, n reads per row, cross-rank mutexes, flags,
-        // two steps per live positive state, final units/rows and RR145.
-        int ranks=h+1;
-        steps=ranks*(n-k+1+n)+h*h*ranks/2+h*ranks+ranks+h+
+        const int limit=std::min(k-1,75);
+        Cover cover(edge,limit);
+        Rows members;
+        int prefix=0;
+        if (cover.find(members)) {
+            // A static partition is a forest of one leaf.
+            Tree tree;
+            for (int i=1;i<=n;++i) tree.vertices.push_back(i);
+            tree.slots=forest.h=int(members.size());
+            tree.nodes.emplace_back();
+            tree.nodes[0].groups=std::move(members);
+            forest.trees.push_back(std::move(tree));
+        } else if (!forest.find(edge,limit)) return false;
+        h=forest.h;
+        if (h<1 || h>limit) return false;
+        Emit dry{nullptr,true,m,vars,{}};
+        routes=Routing(0,n);
+        if (!Join(edge,x,dry).compile(forest,routes)) return false;
+        prefix=dry.id-m;
+
+        // Count actual live writer/slot pairs. Cap work for the
+        // variable-length exclusion lists separately from additions.
+        int ranks=h+1,roles=0;
+        int64_t hintWork=0;
+        steps=prefix+h*h*ranks/2+h*ranks+ranks+h+
               2*k*(n-k+1)+2*ranks+(11*h*h*h-6*h*h-2*h)/3;
-        if (steps>2000000) return false;
+        for (auto &s:routes.slots) {
+            int size=int(s.vertex.size());
+            roles+=size;
+            hintWork+=int64_t(ranks)*size*(size+ranks);
+            steps+=ranks*size;
+            for (int i:s.vertex)
+                steps+=std::max(0,std::min(i,ranks)-std::max(1,low(i))+1);
+        }
+        if (steps>2000000 || hintWork>16000000) return false;
         st.nodes=cover.nodes;
+        st.rank_leaves=forest.leaves;
+        st.rank_roles=roles;
+        st.join_steps=prefix;
         return true;
     }
 
-    // RR185. A selected vertex writes its rank. Reading from a different
-    // vertex in the same clique is justified by an original exclusion.
-    void tag(Emit &out,Rows &y,Rows &exclude,Rows &hit) const {
-        Rows read(h+2,Row(n+1));
+    // One writer per (live count, input, possible slot). Each slot
+    // provides the exact pairwise exclusions between its occupants.
+    struct Writer { int slot,id; };
+    using Writers=std::vector<std::vector<std::vector<Writer>>>;
+    void tag(Emit &out,Rows &y,Rows &exclude,Writers &writers) const {
+        std::vector<Rows> read;
+        for (auto &s:routes.slots) read.emplace_back(h+2,Row(s.vertex.size()));
         for (int r=1;r<=h+1;++r) for (int g=0;g<h;++g) {
-            int z=y[r-1][g]=++out.vars;
-            for (int i:members[g]) if (live(i,r))
-                hit[r][i]=out.add({z,-x[i],-state[i][r]});
-            for (int i:members[g]) {
-                Row clause{-z,-x[i]}, hints;
+            const Slot &slot=routes.slots[g];
+            int z=y[r-1][g]=++out.vars, size=int(slot.vertex.size());
+            Row hit(size);
+            for (int a=0;a<size;++a) {
+                int i=slot.vertex[a];
+                if (!live(i,r)) continue;
+                hit[a]=out.add({z,-slot.lit[a],-state[i][r]});
+                writers[r][i].push_back({g,hit[a]});
+            }
+            for (int a=0;a<size;++a) {
+                int i=slot.vertex[a];
+                Row clause{-z,-slot.lit[a]}, hints;
                 if (live(i,r)) clause.push_back(state[i][r]);
-                for (int j:members[g]) if (hit[r][j]) {
-                    hints.push_back(-hit[r][j]);
-                    if (i!=j) hints.push_back(edge[i][j]);
+                for (int b=0;b<size;++b) if (hit[b]) {
+                    hints.push_back(-hit[b]);
+                    if (a!=b) hints.push_back(slot.exclude(a,b));
                 }
-                read[r][i]=out.add(clause,hints);
+                read[g][r][a]=out.add(clause,hints);
             }
             for (int s=1;s<r;++s) {
                 Row hints;
-                for (int i:members[g]) if (hit[r][i]) {
-                    hints.push_back(-hit[r][i]);
-                    hints.push_back(read[s][i]);
+                for (int a=0;a<size;++a) if (hit[a]) {
+                    int i=slot.vertex[a];
+                    hints.push_back(-hit[a]);
+                    hints.push_back(read[g][s][a]);
                     if (live(i,s)) hints.push_back(mutex[i][pair(r,s)]);
                 }
                 exclude[g].push_back(out.add({-z,-y[s-1][g]},hints));
@@ -315,10 +347,15 @@ struct Machine {
         return out.add({-state[i][i],x[i]},hints);
     }
 
-    void prove(Emit &out) const {
+    void prove(Emit &out) {
+        if (forest.leaves) {
+            routes=Routing(0,n);
+            if (!Join(edge,x,out).compile(forest,routes)) throw std::logic_error("join changed");
+        }
         int p=h+1;
-        Rows y(p,Row(h)), exclude(h), hit(p+1,Row(n+1));
-        tag(out,y,exclude,hit);
+        Rows y(p,Row(h)), exclude(h);
+        Writers writers(p+1,std::vector<std::vector<Writer>>(n+1));
+        tag(out,y,exclude,writers);
         // F[r] iff F[r-1] and some clique receives r. The reverse
         // direction has only tautological RAT resolvents.
         Row flag(p+1),expand(p+1),down(p+1);
@@ -355,8 +392,19 @@ struct Machine {
                     hints.push_back(prev[t-1]);
                 }
                 if (t<=p) {
-                    hints.push_back(hit[t][i]);
-                    hints.push_back(up[t][group[i]]);
+                    if (!routes.demand[i]) {
+                        const auto &w=writers[t][i].at(0);
+                        hints.push_back(w.id);
+                        hints.push_back(up[t][w.slot]);
+                    } else {
+                        // F[t] false and F[t-1] true preclude every
+                        // possible writer. The routing demand closes.
+                        for (auto w:writers[t][i]) {
+                            hints.push_back(up[t][w.slot]);
+                            hints.push_back(w.id);
+                        }
+                        hints.push_back(routes.demand[i]);
+                    }
                 }
                 next[t]=out.add({-s.lit,f},hints);
             }

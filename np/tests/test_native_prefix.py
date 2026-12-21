@@ -81,6 +81,28 @@ class PrefixTests(unittest.TestCase):
             self.assertGreater(int(stats["nodes"]), 0)
             self.assertEqual(int(stats["proof_steps"]), cost(8,4,3))
 
+    def test_branch_routing(self):
+        # C_(2m+1) needs m+1 cliques despite having independence number m.
+        # A disjoint triangle makes the requested count exactly n/2.
+        for n in (8, 10, 16, 24):
+            k = n//2
+            edges = [(i, i%(n-3)+1) for i in range(1, n-2)]
+            edges += list(combinations(range(n-2, n+1), 2))
+            rows = list(machine(n,k)) + [(-a,-b) for a,b in edges]
+            for seed in (None,711):
+                status, stats = self.run_case(n,k,rows,seed)
+                self.assertEqual((status, stats["path"]), (20, "branch-hall"))
+                self.assertEqual(int(stats["columns"]), k-1)
+                self.assertGreater(int(stats["rank_roles"]), n)
+                self.assertGreater(int(stats["join_steps"]), 0)
+                self.assertLess(int(stats["proof_steps"]), 2*cost(n,k,k-1))
+            # Opening the cycle removes the obstruction.
+            rows.remove((-(n-3),-1))
+            selected = list(range(1,n-2,2)) + [n-2]
+            self.assertEqual(len(selected),k)
+            self.assertTrue(accepts(rows,n,k,selected))
+            self.assertNotEqual(self.run_case(n,k,rows,712)[0],20)
+
     def test_no_commit(self):
         n,k,h=12,5,4
         rows=graph(n,k,h)
