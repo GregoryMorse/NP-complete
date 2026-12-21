@@ -4367,3 +4367,39 @@ proofs. On four GI misses, the two-incidence deadline screen and the
 frontend time from 23.41 to 9.45 s. None of those four closed.
 These are retired inputs. Generalization and end-to-end effects on
 CDCL remain unmeasured.
+
+## RR182. Omission recovery without padding units
+
+The [3.1 counter reader](native_sat/threshold.cpp) proposes the
+capacity from the largest ternary increment fanout of a signed
+input. Testing for the absence of an increment predecessor keeps
+the initial step discoverable when many inputs have just one
+outgoing binary arc. The original signed path and clique proof
+still require all the actual implications and exclusions. On
+[three controls](benchmarks/atlas35/profile.json), the full
+0fa86232, its relaxation without 102 units and the complemented
+relaxation each produced a checked proof with 151,007 additions.
+The original proof digest is unchanged. This is a recognizer
+extension to RR180, with no change to the abstract theorem.
+
+## RR183. Held-out evidence for address transport and mixed choices
+
+[Study 35](benchmarks/atlas35/README.md) measured 549 scored trials
+and 61 frontend controls. In the 29-input targeted sample, Atlas
+3.1 gained the same four solves over frozen 3.0 with each backend.
+RR179 closed two rectangular relativized pigeonholes and RR181
+closed two mixed chessboards. A third mixed board was a new
+frontend decision already solved by all backends. Paired counts
+rose from 13 to 17 with CaDiCaL and from 12 to 16 with either
+Kissat or AE-Kissat-MAB. Each stock engine solved five. Independent
+strict replay checked 359,221 additions across the 15 distinct
+structural proofs from both releases. A separate 600 ms frontend
+control closed one further rectangular case three times in
+110-114 ms. No targeted input passed the initial omission screens,
+so RR182 has no held-out validation on this draw.
+
+On the 32-input broad sample, neither frontend decided an instance.
+The primary comparison tied at 9 with CaDiCaL. The small differences
+from stock and between releases on the broad draw disappeared in
+separate longer-budget controls. No completion extension fired in
+either sample. Gains are confined to the targeted comparison.

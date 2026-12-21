@@ -1,0 +1,157 @@
+{
+  "binaries": {
+    "30": "5637ba4c80dd26980dfa60d4d1bc15ec79573d86cefed0ef066c7badfd6be51d",
+    "31": "f086775ebefe748f6ab96265b2e261be6317141a0ba14f47952cfbff6410971e",
+    "solver": "e395e5d7e4e2104a2a4ce1ed7939180926b334f5771cb72c95551326dcca8e6c",
+    "kissat": "c2f6ba5104ce8b66a22c722ddd1545eec20affa640fd151b378225c708e55687",
+    "ae": "60f1bcee6ebad2a45fb007694034366c01e93f1841eb1668e940debb1346e031",
+    "lrat": "bcfd9e63b3a05ded7198875dd31e7f5aaa6fb122d8dc133cdd06507b66520cb9",
+    "drat": "62edef0ac9fa44af3756b4243b31e4933148b0c8da4b73ae506278c76b1a9b21",
+    "decode": "9d86a612186049b8a7205eabe668c0bbf0aaf4cf0624183c33a098a3755bbd04"
+  },
+  "sources": {
+    "old/np/native_sat/route.py": "e0940c25cac21edb7ebe3496539a1358e41bcc6e65c0f0c0c29ed87c01695f9b",
+    "np/benchmarks/atlas35/run.py": "8e7dbac89d8c0bf3613a981246dac59c05959f8085a0113687ae44c819a05998",
+    "np/benchmarks/atlas35/select_cases.py": "ee02392e32ee4ccfffcf47e8b35fe4230b73b94437200a176a26c4c19f32d426",
+    "np/benchmarks/atlas35/replay.py": "50e990b78ada4776911952b0946df7bb3e61fcf4a78366aae0a3fa769cdf71bd",
+    "np/benchmarks/atlas33/strict.py": "720063b5a6f30ebc131b564ff9163378f9c33df6fcba32a2b0ee2ac02f1648dd",
+    "np/benchmarks/atlas26/build.sh": "563fa298e23319eb9824c3a923f8fbe074349ada1cd1630b2e714efad87d1cd2",
+    "np/benchmarks/blind25/build.py": "c59ddb97f243c5f5066b7ef6570f788b2b80864a329d70b1f38d2a028698bedc",
+    "np/benchmarks/atlas08/run.py": "a2ccc11b7aaadb9a0b43b26dc82095d6bd2fbaee70c4c142dd355292779d1850",
+    "np/native_sat/route.py": "e0940c25cac21edb7ebe3496539a1358e41bcc6e65c0f0c0c29ed87c01695f9b",
+    "np/native_sat/proof_io.py": "80c3ad6f199c2d6fcd5bdaf04096322a3077b7aeee437583289c3a0928691008",
+    "np/native_sat/bench.py": "a677eb9e2902329f77e793d8d2ad115692dff4faaa2d561c7cf66742307b90c1",
+    "np/competitive_sat.py": "a738d3cd117362ba8aa410d717f48b33bbdaea687b91ee7085cb586cd3b24f71",
+    "np/benchmarks/atlas08/panel.py": "614218a1f15482d348c7b219edb6d232335075ac3ae0bcfdadf37f7dd6ec522a"
+  },
+  "control": "20252994f61678f5c6348e830b6d497e47d0b93f",
+  "release": "ac85fc1d7d36254391cc30fd29a7906964d5a8fe",
+  "selection": "5e8aa4e30ce680299a18d47c8795cc8983c190e7de4cba12e2ce434dbf79a1a2",
+  "front_ms": 100,
+  "transport_ms": 3000,
+  "binary_ms": 600,
+  "support_ms": 6000,
+  "seconds": 60,
+  "check_s": 180,
+  "bytes": 4000000000,
+  "seed": 0,
+  "advice_bytes": 67108864,
+  "shards": [
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    [
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60
+    ]
+  ],
+  "prior_hashes": "9297266bb55ee891f810f180efbed55a48ebb22bbb912068b537b76f8d77eb65",
+  "primary": "Broad verified solves, then summed PAR-2. 31-cadical vs 30-cadical and cadical.",
+  "secondary": "All backends separately. Focus panel never pooled with broad scores.",
+  "windows": "False if granted without a checked frontend answer, even if CDCL solves. Report per trial, per input and per grant. Extra 31-off run has neither extension.",
+  "arms": {
+    "cadical": [
+      "",
+      "cadical",
+      "binary-drop"
+    ],
+    "kissat": [
+      "",
+      "kissat",
+      "binary-drop"
+    ],
+    "ae": [
+      "",
+      "ae",
+      "binary-drop"
+    ],
+    "30-cadical": [
+      "30",
+      "cadical",
+      "binary-drop"
+    ],
+    "30-kissat": [
+      "30",
+      "kissat",
+      "binary-drop"
+    ],
+    "30-ae": [
+      "30",
+      "ae",
+      "binary-drop"
+    ],
+    "31-cadical": [
+      "31",
+      "cadical",
+      "binary-drop"
+    ],
+    "31-kissat": [
+      "31",
+      "kissat",
+      "binary-drop"
+    ],
+    "31-ae": [
+      "31",
+      "ae",
+      "binary-drop"
+    ]
+  }
+}

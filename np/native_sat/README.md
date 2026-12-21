@@ -1,5 +1,12 @@
 # Atlas SAT
 
+[Atlas 3.1 held-out evaluation](../benchmarks/atlas35/README.md)
+compares the frozen release with 3.0 and three stock engines.
+Across 29 targeted inputs the new frontend added four verified
+solves per backend. Neither version made a structural decision
+on the 32 broad inputs. The release includes signed unpadded
+counter recovery, separately validated on [counter controls](../benchmarks/atlas35/profile.json).
+
 [Atlas 3.1 development results](../benchmarks/atlas34/README.md)
 cover address transport for rectangular Hall, omission ranks in
 sequential counters, and binary demands in sparse choice problems.
