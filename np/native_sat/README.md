@@ -1,5 +1,11 @@
 # Atlas SAT
 
+[Study 46](../benchmarks/atlas46/README.md) refutes both retired
+multiplier miters on their original clauses. A column proof equates
+carry counts even when the two circuits use different adder trees.
+The radix-4 case needs additional sign corrections. Both compilers
+remain offline and use the known circuit layouts.
+
 [Study 45](../benchmarks/atlas45/README.md) tests signed wire
 substitution and bounded adder-column normalization on retired
 verification inputs. Both remain offline after zero incremental

@@ -1,0 +1,302 @@
+{
+  "index": 111,
+  "gbd": "0811f761eee5e4ef28196fd98884a67b",
+  "original": "9af4bed9f0300796d158edefd8b48a3b4d39d4f951c3bed61b911206bde319b6",
+  "seconds": 6.420062810182571,
+  "lrat_seconds": 0.48229230009019375,
+  "strict_seconds": 4.1631852351129055,
+  "checked": {
+    "rup": 394966,
+    "rat": 97584,
+    "pure": 34597,
+    "deleted": 0,
+    "retained": 7689
+  },
+  "proof": "757c35b6ecdc1a604e7e3fd9b4333218ad918a527b1a5212fd16d549eeebc7ff",
+  "bytes": 25798107,
+  "fresh": 34564,
+  "steps": 527147,
+  "stats": {
+    "definition": 132181,
+    "original": 3672,
+    "derived": 391294,
+    "swaps": 2523,
+    "half": 36,
+    "full": 196
+  },
+  "columns": [
+    {
+      "column": 0,
+      "products": 1,
+      "carry": [
+        0,
+        0
+      ],
+      "output": [
+        27,
+        1847
+      ],
+      "steps": 10,
+      "bit_ids": [
+        11092,
+        11093
+      ]
+    },
+    {
+      "column": 1,
+      "products": 2,
+      "carry": [
+        1,
+        1
+      ],
+      "output": [
+        -32,
+        -1852
+      ],
+      "steps": 102,
+      "bit_ids": [
+        11194,
+        11195
+      ]
+    },
+    {
+      "column": 2,
+      "products": 3,
+      "carry": [
+        2,
+        2
+      ],
+      "output": [
+        -45,
+        -1865
+      ],
+      "steps": 578,
+      "bit_ids": [
+        11772,
+        11773
+      ]
+    },
+    {
+      "column": 3,
+      "products": 4,
+      "carry": [
+        3,
+        3
+      ],
+      "output": [
+        -70,
+        -1890
+      ],
+      "steps": 1900,
+      "bit_ids": [
+        13672,
+        13673
+      ]
+    },
+    {
+      "column": 4,
+      "products": 5,
+      "carry": [
+        4,
+        5
+      ],
+      "output": [
+        -107,
+        -1927
+      ],
+      "steps": 4423,
+      "bit_ids": [
+        18095,
+        18096
+      ]
+    },
+    {
+      "column": 5,
+      "products": 6,
+      "carry": [
+        5,
+        6
+      ],
+      "output": [
+        -156,
+        -1976
+      ],
+      "steps": 8131,
+      "bit_ids": [
+        26226,
+        26227
+      ]
+    },
+    {
+      "column": 6,
+      "products": 7,
+      "carry": [
+        6,
+        8
+      ],
+      "output": [
+        -217,
+        -2041
+      ],
+      "steps": 13911,
+      "bit_ids": [
+        40137,
+        40138
+      ]
+    },
+    {
+      "column": 7,
+      "products": 8,
+      "carry": [
+        7,
+        9
+      ],
+      "output": [
+        -290,
+        -2118
+      ],
+      "steps": 24206,
+      "bit_ids": [
+        64343,
+        64344
+      ]
+    },
+    {
+      "column": 8,
+      "products": 9,
+      "carry": [
+        8,
+        9
+      ],
+      "output": [
+        -375,
+        -2211
+      ],
+      "steps": 30291,
+      "bit_ids": [
+        94634,
+        94635
+      ]
+    },
+    {
+      "column": 9,
+      "products": 10,
+      "carry": [
+        9,
+        10
+      ],
+      "output": [
+        -472,
+        -2316
+      ],
+      "steps": 39859,
+      "bit_ids": [
+        134493,
+        134494
+      ]
+    },
+    {
+      "column": 10,
+      "products": 11,
+      "carry": [
+        10,
+        11
+      ],
+      "output": [
+        -581,
+        -2429
+      ],
+      "steps": 54506,
+      "bit_ids": [
+        188999,
+        189000
+      ]
+    },
+    {
+      "column": 11,
+      "products": 12,
+      "carry": [
+        11,
+        12
+      ],
+      "output": [
+        -702,
+        -2554
+      ],
+      "steps": 69179,
+      "bit_ids": [
+        258178,
+        258179
+      ]
+    },
+    {
+      "column": 12,
+      "products": 13,
+      "carry": [
+        12,
+        12
+      ],
+      "output": [
+        -835,
+        -2691
+      ],
+      "steps": 83175,
+      "bit_ids": [
+        341353,
+        341354
+      ]
+    },
+    {
+      "column": 13,
+      "products": 12,
+      "carry": [
+        12,
+        12
+      ],
+      "output": [
+        -972,
+        -2832
+      ],
+      "steps": 78832,
+      "bit_ids": [
+        420185,
+        420186
+      ]
+    },
+    {
+      "column": 14,
+      "products": 11,
+      "carry": [
+        11,
+        11
+      ],
+      "output": [
+        -1105,
+        -2965
+      ],
+      "steps": 66690,
+      "bit_ids": [
+        486875,
+        486876
+      ]
+    },
+    {
+      "column": 15,
+      "products": 10,
+      "carry": [
+        10,
+        10
+      ],
+      "output": [
+        -1230,
+        -3090
+      ],
+      "steps": 51352,
+      "bit_ids": [
+        538227,
+        538228
+      ]
+    }
+  ],
+  "checker": "bcfd9e63b3a05ded7198875dd31e7f5aaa6fb122d8dc133cdd06507b66520cb9"
+}

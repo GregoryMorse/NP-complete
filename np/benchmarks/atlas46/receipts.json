@@ -1,0 +1,19 @@
+{
+  "base": "9c818adbfe040bfa568a113243306cecf9a318aa",
+  "source_sha256": {
+    "booth.py": "f35c3a130d97f7ee75aae86a6586cd87ac1284fc9d22913b6afc020988e3dded",
+    "circuit.py": "aa35ef5ce5dad54d405a0a74da03c41534124dcc3666e68cb1df0d2fcd1235a5",
+    "diagnose.py": "62b196ed8d277da27ecf7e564645532fbf99eb2d593145b4d8447d7cb29bf87f",
+    "gates.py": "65688528142b4cbe6c6dc631e7c8b36a4090da0d55c1b37d1c19d2ed6b6c46aa",
+    "propose.py": "96cdbdd27a3c8eab6ecac971b79989131745432f1477e389c000bd750b7476aa",
+    "replay.py": "a8c5051b08ff4d3d73cae5a97aaffddbff4bc9a0a398ce28dfbe9c1bc27f293f",
+    "run.py": "4a3cd8a4b6bdadcfaa0ead403364f7f907901aa09659e52434ed90be18f3f1e4",
+    "transport.py": "14cce0efecbc880855202ec87be46822bfc50a21da46dd6ff6365c8a1c18f26d"
+  },
+  "transfers_sha256": {
+    "product13.json": "d45507457a9c4be0e515482c69572a09388726e864ca525e6f26ee8df0985254",
+    "product16.json": "7c86562c409a492e1c547dc5cdbe83f420fec36d3a1557e7bad877339cc26b76",
+    "whole13.lrat.xz": "09de8482c5188afba24a9daf54e19661659701e5d28bbeeee20a7222e84d14ed",
+    "whole16.lrat.xz": "b02774b2603bf70643c50b2e356a949d530b27eaa87a27a24694af6234afaef6"
+  }
+}

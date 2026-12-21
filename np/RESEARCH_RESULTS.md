@@ -4674,3 +4674,26 @@ including 1,084 linked groups with up to five inputs. All 407,770
 prefix additions passed replay. Both separate disagreement challenges
 passed lrat-check. Neither original miter closed with either encoding
 in 60 seconds. No shared reference joined two distinct original outputs.
+
+## RR204. Carry counts across different compressor trees
+
+[Study 46](benchmarks/atlas46/README.md) connects unlike adder trees
+by proving equality of their threshold registers after local swaps
+and compression. Even ports transfer carry counts. Odd ports recover
+the compared bit. On 0811f761 the 52 apparent inputs include 26 pairs
+of aliases. The [13-bit trace](benchmarks/atlas46/product13.json)
+refutes the original bit-15 disagreement in 527,147 additions, 6.42 s
+generation and 0.48 s external checking. The 2,523 swaps for 232 cells
+must be counted separately from the cell cost.
+
+## RR205. Radix-4 correction across column boundaries
+
+[ColumnTransport.lean](formal/NPFormal/ColumnTransport.lean) proves
+the local threshold and signed-digit identities. Eight recoded rows,
+an unsigned correction and five carry checkpoints connect the two
+bit-27 cones on c7449e5b. The [16-bit trace](benchmarks/atlas46/product16.json)
+refutes the unmodified CNF in 4,383,890 additions. Generation took
+232.90 s, beyond the previous 60 s solver cutoff. External checking
+took 4.26 s. Both traces also passed strict RAT and RUP replay.
+The recipes are layout-specific and offline. Automatic discovery
+on unfamiliar architectures and complete word comparisons remain open.

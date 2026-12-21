@@ -1,0 +1,83 @@
+[
+  {
+    "gbd": "0811f761eee5e4ef28196fd98884a67b",
+    "n": 3728,
+    "m": 11082,
+    "primary_wires": 52,
+    "input_aliases": 26,
+    "operands": [
+      13,
+      13
+    ],
+    "gates": {
+      "and": 3676
+    },
+    "units": [
+      1230,
+      -3090
+    ],
+    "output_literals": [
+      -1230,
+      -3090
+    ],
+    "cone_sizes": [
+      1181,
+      1203
+    ],
+    "shared_internal": 0,
+    "direct_products": [
+      123,
+      123
+    ],
+    "shared_coordinates": 123,
+    "samples": 4099,
+    "signedness_and_bit_matches": [
+      [
+        0,
+        0,
+        15
+      ]
+    ]
+  },
+  {
+    "gbd": "c7449e5bc5ef75a69f8a454c13d371de",
+    "n": 2926,
+    "m": 9495,
+    "primary_wires": 32,
+    "input_aliases": 0,
+    "operands": [
+      16,
+      16
+    ],
+    "gates": {
+      "and": 2080,
+      "xnor": 409,
+      "xor": 404
+    },
+    "units": [
+      2926
+    ],
+    "output_literals": [
+      1379,
+      2925
+    ],
+    "cone_sizes": [
+      1379,
+      1605
+    ],
+    "shared_internal": 27,
+    "direct_products": [
+      28,
+      248
+    ],
+    "shared_coordinates": 27,
+    "samples": 4099,
+    "signedness_and_bit_matches": [
+      [
+        0,
+        0,
+        27
+      ]
+    ]
+  }
+]
