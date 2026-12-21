@@ -1,0 +1,50 @@
+{
+  "parent": "atlas35/selection.json",
+  "sources": {
+    "https://benchmark-database.de/?context=cnf&track=main_2020": "1210a56e5638d3a2e942fdfeb3dfb68409032fb48d7f522e6aa04a6b0b4d72a8",
+    "https://benchmark-database.de/?context=cnf&track=main_2021": "071dd46f98d95e2408b71eea81070de9abdf29c177e2c20a6ce79434b116566a",
+    "https://benchmark-database.de/?context=cnf&track=main_2022": "40d5b9cdc38b781d2fc7c3a385bc199254771c0e01e2333537eb822601ef0fd8",
+    "https://benchmark-database.de/?context=cnf&track=main_2023": "9947072cb896b0a7c1142349e171cb599af13dfbd283f9eb0d4d4e6d36343be4",
+    "https://benchmark-database.de/?context=cnf&track=main_2024": "87f67b9b8276764db90f61330c1da4b31b70a4e7db9780a8a296ebdc9aef81ce",
+    "https://benchmark-database.de/?context=cnf&track=main_2025": "6c3c9d90500f3e75b8965096dffedd625ac2ab4eb41bdc29f4a2d0d4530b7a51",
+    "https://benchmark-database.de/?context=cnf&track=main_2026": "fd35d08a982d9850c051e83e1997f2165ccb2bcce37a7ce5ff0db271f411667b"
+  },
+  "instances": [
+    {
+      "year": 2024,
+      "gbd": "2b032f8a8976a302ad125eb50a3e8445",
+      "isohash": "4121dc778d7aa6dd309ba54f0bc0149b",
+      "family": "independent-set",
+      "result": "sat",
+      "filename": "1-ZC-512-K-60.sanitized.cnf.xz",
+      "stratum": "focus"
+    },
+    {
+      "year": 2024,
+      "gbd": "ff9e9b01d50d01ecb6740472d7dd36cd",
+      "isohash": "56714d8529d4d571c5a3e2d2bed22b49",
+      "family": "independent-set",
+      "result": "sat",
+      "filename": "1-ZC-512-K-61.sanitized.cnf.xz",
+      "stratum": "focus"
+    },
+    {
+      "year": 2024,
+      "gbd": "a6ed647f85f20be4aedd1e9ce31cbdcd",
+      "isohash": "8db0a03d70d117a6f2aa6d32c73cceb1",
+      "family": "independent-set",
+      "result": "unsat",
+      "filename": "1-ET-256-K-55.sanitized.cnf.xz",
+      "stratum": "focus"
+    },
+    {
+      "year": 2024,
+      "gbd": "46d75199933980fdb856f13e5b1817dd",
+      "isohash": "3f525feb3c2b48b36445e05deb2b9b2a",
+      "family": "independent-set",
+      "result": "unsat",
+      "filename": "1-TC-256-K-64.sanitized.cnf.xz",
+      "stratum": "focus"
+    }
+  ]
+}
