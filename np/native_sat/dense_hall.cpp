@@ -456,7 +456,8 @@ struct Activation {
 } // namespace
 
 bool activation_hall(const Formula &p, Stats &st, FILE *proof, bool lrat) {
-    if (p.vars>30000 || p.rows.size()>250000 || p.rows.size()<40) return false;
+    // A fully populated 64 x 64 x 63 witness alone takes 260,256 clauses.
+    if (p.vars>30000 || p.rows.size()>270000 || p.rows.size()<40) return false;
     int quads=0,wide=0,binaries=0;
     for (const auto &c:p.rows) {
         if (c.size()==4) ++quads;

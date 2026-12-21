@@ -70,6 +70,16 @@ class RecoveredHall(TestCase):
                 self.assertEqual(int(stats["proof_steps"]), expected)
         self.checked(encode(*sites(5,9),seed=4),20,lrat=False)
 
+    def test_activation_limit(self):
+        # The old input screen excluded the top of the new range.
+        nv, rows = sites(64,64)
+        self.assertEqual(len(rows),260256)
+        stats = self.checked(encode(nv,rows),20)
+        self.assertEqual((stats["path"],int(stats["activated"]),int(stats["proof_steps"])),
+                         ("activation-hall",64,1399259))
+        # One missing guarded exclusion must leave no committed trace.
+        self.checked(encode(nv,rows[:-1]),0)
+
     def test_each_premise_kind(self):
         p,n = 5,7
         nv,rows = sites(p,n)
