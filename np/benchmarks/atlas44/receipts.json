@@ -1,0 +1,12 @@
+{
+  "base": "0acf95bb6ea1e64e945159b11c19b6c502b60a27",
+  "sha256": {
+    "control0.json": "16eaf537bbbad760f05d7cbff758b3379cbf85283d5895f3dd3b67891000b2f7",
+    "control1.json": "89fbd0bb6f11613b1842e874f8814892748ba1ae7750b6fa978e6857fe1a0859",
+    "phase0.json": "9235ce69c3bf48dcbf93ec0fcb59f83abc5c7c2fcab8b4ae649b3abb08ad5884",
+    "phase1.json": "c244ea70fcba1e8d8cd29346ca7fe003ee2e4e5f88f6c4a5141267fcbb4378ee",
+    "original.json": "35ce5c58538fa8922456d10acf81fb5d4338c3f43dc441186d930c2afc9042cb",
+    "study.json": "940665543b5b10d1de9d7d79784e6d08465660af4c9287dff6397387e5fb2b90",
+    "hall.json": "57408a01331c2275cb45177bf93498f1b5b4b52880ec5ae4533a91a3d34010ea"
+  }
+}

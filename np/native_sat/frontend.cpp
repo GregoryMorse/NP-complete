@@ -164,6 +164,7 @@ int frontend(Dimacs &src, Options &opt, Model &m, Stats &st, FILE *proof) {
         if (result) return result;
     }
     if (opt.hall && opt.tables && binary_hall(formula,st,proof,opt.lrat)) return 20;
+    if (opt.hall && opt.tables && restored_hall(formula,st,proof,opt.lrat)) return 20;
     if (opt.hall && opt.tables && activation_hall(formula,st,proof,opt.lrat)) return 20;
     if (opt.hall && opt.tables && component_hall(formula,st,proof,opt.lrat)) return 20;
     if (opt.hall && opt.tables && formula.rows.size()>30000 &&

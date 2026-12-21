@@ -179,6 +179,7 @@ import NPFormal.PartialSelection
 import NPFormal.OrProjection
 import NPFormal.ChoiceCover
 import NPFormal.HallPrefix
+import NPFormal.RestoredHall
 import NPFormal.HallTransport
 import NPFormal.PrefixRanks
 import NPFormal.SharedRanks

@@ -39,7 +39,7 @@ int solve(int argc, char **argv) {
             return 0;
         } else if (arg == "--version") {
 #ifdef ATLAS_FRONT_ONLY
-            std::cout << "Atlas frontend 3.5.2\n";
+            std::cout << "Atlas frontend 3.6-dev\n";
 #else
             std::cout << "Atlas SAT 0.5 / " << CaDiCaL::Solver::signature() << '\n';
 #endif
@@ -129,7 +129,7 @@ int solve(int argc, char **argv) {
               s.recovered && s.components ? "implied-component" : s.recovered && s.clique ? "implied-clique" :
               s.recovered && s.field ? "implied-field" : s.odd ? "tutte" : s.closure && s.modulus ? "implied-modular" : s.closure ? "implied-hall" :
               s.windows ? "window-hall" : s.divisor ? "threshold" : s.modulus ? "modular" :
-              s.omission ? "omission-hall" : s.activated ? "activation-hall" : s.bit_width ? "binary-hall" : s.components ? "component-hall" : s.twins ? "twin-hall" : s.bounds ? "counter-hall" :
+              s.restored ? "restored-hall" : s.omission ? "omission-hall" : s.activated ? "activation-hall" : s.bit_width ? "binary-hall" : s.components ? "component-hall" : s.twins ? "twin-hall" : s.bounds ? "counter-hall" :
               s.clique ? "clique-hall" : s.capacity ? "capacity" : s.lifted ? "colour-hall" :
               s.layers ? "cover" : s.mixed ? "mixed" : s.field==2 && s.blocks ? "field2" : s.field>3 ? "prime" : s.field==3 ? "field3" : s.field==2 ? (s.partial ? "shortened" : "xor") : s.graph ? "graph" :
               s.affine ? "affine" : s.hall ? "hall" : s.order ? "order" : s.factored ? "factored" : front ? "miss" : "cdcl")
@@ -142,7 +142,7 @@ int solve(int argc, char **argv) {
               << " windows " << s.windows << " anchors " << s.anchors << " divisor " << s.divisor
               << " modulus " << s.modulus << " twins " << s.twins << " bounds " << s.bounds
               << " induced " << s.induced << " cells " << s.cells
-              << " omission " << s.omission << " activated " << s.activated << " clique " << s.clique << " capacity " << s.capacity << " lifted " << s.lifted
+              << " restored " << s.restored << " omission " << s.omission << " activated " << s.activated << " clique " << s.clique << " capacity " << s.capacity << " lifted " << s.lifted
               << " layers " << s.layers << " mixed " << s.mixed << " nodes " << s.nodes
               << " field " << s.field << " partial " << s.partial << " or_pairs " << s.or_pairs << " or_steps " << s.or_steps
               << " wide " << s.wide << " blocks " << s.blocks << " rank " << s.rank

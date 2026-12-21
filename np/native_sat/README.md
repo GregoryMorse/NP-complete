@@ -1,5 +1,11 @@
 # Atlas SAT
 
+[Atlas 3.6 development](../benchmarks/atlas44/README.md) restores
+disjoint eliminated choices before Hall contraction. On the retired
+php12e12 input, the frontend emitted 6,196 checked LRAT additions
+in 4.55 ms median. The [circuit census and SAT option trials](../benchmarks/atlas44/RESULTS.md)
+remain offline. Backend defaults are unchanged.
+
 [Atlas 3.5.2](../benchmarks/atlas43/README.md) fixes a choice-cycle
 crash found during a longer discovery test. The controller now allows
 5 s total for a committed proof while keeping discovery at 100 ms.

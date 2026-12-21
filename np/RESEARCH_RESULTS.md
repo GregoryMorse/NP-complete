@@ -4612,3 +4612,34 @@ selects the smaller nonempty boundary. Four-variable SAT and UNSAT
 controls exercise the fix. On a [separate replay](benchmarks/atlas43/corrected.py)
 of all 120 inputs with 2 s discovery, the frontend kept the same
 14 verified decisions and all 13 proof hashes. It found no extra solves.
+
+## RR198. Testing wire matches on retired verification inputs
+
+The [circuit census](benchmarks/atlas44/README.md) recovered 287 and
+283 full-adder pairs on two multiplier miters. On the two sorting
+circuits, 79/132 signed links passed both directions of original-clause
+unit replay. Across all 15 inputs, 165/1,035 sampled links had LRAT
+proofs on six-level cones. The [original-clause follow-up](benchmarks/atlas44/original.json)
+checked 779 links on ten inputs. Both directions passed for 163,
+including 49 with a counterexample in the relaxed cone. These are
+independently checked implications, with no measured CDCL speedup.
+
+## RR199. Restore eliminated cells in a Hall rectangle
+
+[RestoredHall.lean](formal/NPFormal/RestoredHall.lean) proves local
+resolution elimination, the rectangle contradiction and the cost
+H(k) + e(k+1) for e disjoint missing cells. The [native recognizer](native_sat/restored.cpp)
+restores a fresh demand literal with one vacuous RAT clause and k
+single-resolvent RAT exclusions per missing cell. Three [replays](benchmarks/atlas44/hall.json)
+on retired php12e12 verified the same 6,196 additions by LRAT and
+strict replay, 4.55 ms median solve and 11.10 ms median check.
+
+## RR200. Search controls across the seven-year SAT slice
+
+In [315 CaDiCaL trials](benchmarks/atlas44/RESULTS.md) on 15 SAT
+backend disagreements, target 2 solved 27/45 vs default 23/45.
+After selecting this setting, 140 trials on the other 35 SAT inputs
+gave 21/70 vs 17/70. Restricting both samples to seeds 0 and 1
+gave 39/100 vs 33/100, eleven paired wins and five losses. These
+are retrospective backend-only comparisons. No default was changed
+and no UNSAT performance was measured by the option trials.
