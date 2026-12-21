@@ -4,10 +4,12 @@ from hashlib import sha256
 from pathlib import Path
 from random import Random
 import tempfile
+import subprocess
+from time import perf_counter
 
 from np.benchmarks.atlas36.audit import certify, graph, maximal
 from np.benchmarks.atlas39.regression import (
-    NEW as OLD, CONTROL, CHECKER, WORK, clauses, cnf, direct, get, route, sha, trial,
+    NEW as OLD, CONTROL, CHECKER, WORK, clauses, cnf, replay, get, route, sha, trial,
 )
 from np.benchmarks.atlas40.generate import cases, graph as synthetic, FAMILIES
 from np.tests.test_native_fold import sinz
@@ -47,6 +49,34 @@ def zc():
         table.append(dict(d=d, minimum=(d*w+b-1)//b, allowed=h,
                           min_negative_depth=(d*w-h*b+d*peak-1)//(d*peak)))
     return case,src,dict(**bound,peak=peak,maximal=len(sets),bounds=table)
+
+
+def direct(src,case,seen):
+    # A short proof can finish before a buffered readline of the
+    # marker. Read marker and stats together in this untimed diagnostic.
+    with tempfile.TemporaryDirectory(dir=WORK) as tmp:
+        proof = Path(tmp)/"proof"
+        start = perf_counter()
+        proc = subprocess.run([route.FRONT,"--lrat",src,proof],capture_output=True,timeout=8)
+        out = dict(seconds=perf_counter()-start, code=proc.returncode)
+        lines = proc.stdout.decode().splitlines()
+        marker = lines.count("c proof-ready")
+        if not proc.returncode and not marker and proof.stat().st_size==0:
+            return out
+        if proc.returncode!=20 or marker!=1 or case["result"]!="unsat":
+            raise ValueError((proc.returncode,lines,proc.stderr))
+        row, = [l.split()[1:] for l in lines if l.startswith("c path ")]
+        fields = dict(zip(row[::2],row[1::2],strict=True))
+        out.update(path=fields["path"],size=proof.stat().st_size)
+        for key in ("layout_us","cover_us","rank_fold","rank_leaves","rank_roles",
+                    "join_steps","rank","inputs","columns","proof_steps"):
+            out[key] = int(fields[key])
+        route.verify_lrat(src,proof,timeout=120)
+        digest = sha(proof)
+        out.update(sha256=digest)
+        if digest not in seen:
+            seen[digest] = replay(src,case,proof)
+        return out
 
 
 def main():
