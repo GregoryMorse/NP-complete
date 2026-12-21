@@ -4403,3 +4403,54 @@ The primary comparison tied at 9 with CaDiCaL. The small differences
 from stock and between releases on the broad draw disappeared in
 separate longer-budget controls. No completion extension fired in
 either sample. Gains are confined to the targeted comparison.
+
+## RR184. Bounded completion for committed structural proofs
+
+[Study 36](benchmarks/atlas36/README.md) keeps the 100 ms discovery
+deadline. The standalone frontend can now request up to one second
+total after committing to a checked obstruction and before replay.
+Address transport admits 64 demands subject to separate proof and
+input limits. A 64 by 64 boundary control took 1,399,259 additions.
+Deleting one required guarded mutex prevented commitment.
+
+In 261 frontend trials on the retired study 35 focus panel, the new
+default verified 16/29 on all three repeats. Frozen 3.1 and 3.2 with
+the new extension disabled both got 15/29. Only the 60 by 60 case
+23c4e178 used the window, finishing three times in 240-242 ms.
+The 8 by 250 case fit the ordinary cutoff in every arm. A separate
+75 ms sensitivity test on it gave 0/3 without the extension and
+3/3 with it. All 16 distinct proofs passed independent strict replay.
+These are frontend regressions on known instances. No new held-out
+or backend score is claimed.
+
+## RR185. Rank witnesses for one-hot prefix counts
+
+A selected input writes its exact post-count to its clique. Earlier
+writers of the same rank in that clique justify conditional reads by
+edge exclusions. Pivoting on a later rank then uses the earlier read
+and one state-row mutex per possible writer. If rank r were absent,
+inductively block all states at least r with one shared guard. This
+gives h+1 rank disjunctions against h cliques. The [Lean proof](formal/NPFormal/PrefixRanks.lean) reduces rank attainment and
+exclusivity to RR145. The [offline compiler](benchmarks/atlas36/prefix.cpp)
+checks original clause IDs and emits LRAT for a supplied layout and
+partition. The reader and certificate code are outside the Lean theorem.
+
+On retired inputs 4a8285a5, 6c52aca5 and dd5fc8da, partitions of
+67, 67 and 62 cliques obstruct counts of 68, 71 and 70. All three
+[certificates](benchmarks/atlas36/certificates.json) passed lrat-check
+and strict replay on the original CNFs, totaling 4,959,230 additions.
+Emission took 0.48-0.53 s after discovery. This candidate proof
+construction is unassessed for priority. It is not in the timed frontend.
+
+## RR186. Limits of clique partitions on the retired counting panel
+
+[Exact reconstruction](benchmarks/atlas36/audit.py) matched every
+counter clause in five independent-set inputs. On a917b02a and
+cccee4b0 the [integer dual witnesses](benchmarks/atlas36/audit.json)
+require at least 69 and 107 cliques respectively, against targets of
+67 and 96. This rules out a deficient partition of the input graph.
+For 5a0120a4 and f293dc11, reduced Boolean diagrams prove that the
+counter subformulas project exactly to caps of 27/63 and 35/66.
+The remaining demands are 308 positive quadruples and 315 positive
+triples. Neither uses a direct primary exclusion graph or the
+forward counter expected by RR180. Neither cover was solved here.

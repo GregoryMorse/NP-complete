@@ -53,6 +53,7 @@ class BinaryHallTests(unittest.TestCase):
                              timeout=20,capture_output=True)
             self.assertIn(p.returncode,(0,10,20),p.stderr)
             lines=p.stdout.decode().splitlines()
+            self.assertEqual(lines.count("c proof-ready"),int(lrat and p.returncode==20))
             fields=next(x for x in lines if x.startswith("c path ")).split()[1:]
             stats=dict(zip(fields[::2],fields[1::2],strict=True))
             if p.returncode==20:

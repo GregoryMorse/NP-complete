@@ -1,5 +1,12 @@
 # Atlas SAT
 
+[Atlas 3.2 development results](../benchmarks/atlas36/README.md)
+cover proof completion and the 64-demand activation Hall boundary.
+On the retired 29-case focus panel the frontend verified 16 cases
+versus 15 on frozen 3.1. A separate offline experiment refuted
+three independent-set inputs with supplied clique partitions.
+It does not run on the default path.
+
 [Atlas 3.1 held-out evaluation](../benchmarks/atlas35/README.md)
 compares the frozen release with 3.0 and three stock engines.
 Across 29 targeted inputs the new frontend added four verified
@@ -72,7 +79,7 @@ See the [paired results and screening costs](../benchmarks/atlas26/RESULTS.md).
 ordered packing pass for aligned demands with tight changeover gaps.
 Use `--no-packing` for the previous behavior. Verified transport chains
 can use up to three seconds total within the controller's overall limit.
-Use `--planning-ms 0` in `route.py` for the fixed frontend cutoff.
+Use `--planning-ms 0` in `route.py` to disable the transport window.
 
 [Atlas 2.4](../benchmarks/atlas24/README.md) adds two bounded transition
 searches to `atlas-front`. Both models pass original-clause checks.
@@ -246,9 +253,13 @@ to request binary output with advice, or `text` for the older format.
 Published certificates use `.blrat`, `.bdrat`, `.lrat` or `.drat`. Allow
 scratch space for a temporary text copy during binary LRAT checking.
 
-The default 100 ms frontend budget can miss larger binary Hall and GI
-proofs. Use `--front-ms 1000` for the Atlas 2.0 pilot setting. The
-integrated CLI keeps its CDCL engine.
+The default 100 ms discovery window can extend to 1,000 ms total on
+`c proof-ready` once an obstruction is established. Use `--proof-ms 0`
+to disable that window. Candidate windows for planning, dense support
+and binary choices remain independent. The largest applicable deadline
+wins, limited by `--seconds`. To enforce a fixed 100 ms budget use
+`--front-ms 100 --planning-ms 0 --support-ms 0 --binary-ms 0 --proof-ms 0`.
+A marker never substitutes for the final model or checked proof.
 
 The integrated CLI also accepts `--no-tables` to skip the new table and
 incidence passes, `--resume-only` for the 256-conflict control without
