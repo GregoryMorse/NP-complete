@@ -4,7 +4,7 @@
 #include "domains.hpp"
 #include "stream.hpp"
 #include <numeric>
-#include <map>
+#include <unordered_map>
 
 namespace atlas {
 namespace {
@@ -190,6 +190,7 @@ struct Graph {
         }
         st.clique=st.hall=k+1;
         if (proof) {
+            st.proof_ready(proof);
             if (begin) begin();
             int first=int(p.rows.size());
             Emit t{proof,lrat,first,p.vars,{}};
@@ -240,7 +241,7 @@ namespace {
 struct Activation {
     const Formula &p;
     Rows incident;
-    std::map<std::pair<int,int>,int> binary;
+    std::unordered_map<uint64_t,int> binary;
     Rows first,second,bridge;
     Row demands,guard,guarded;
     Rows exclusions,other;
@@ -251,8 +252,12 @@ struct Activation {
         if (a<b) std::swap(a,b);
         return a*(a-1)/2+b;
     }
+    static uint64_t key(int x,int y) {
+        if (x>y) std::swap(x,y);
+        return (uint64_t(idx(x))<<32) | idx(y);
+    }
     int lookup(int x,int y) const {
-        auto it=binary.find(std::minmax(x,y));
+        auto it=binary.find(key(x,y));
         return it==binary.end()?0:it->second;
     }
     explicit Activation(const Formula &p):p(p),incident(2*p.vars+2) {}
@@ -261,7 +266,7 @@ struct Activation {
         for (int id=1; id<=int(p.rows.size()); ++id) {
             const auto &c=p.rows[id-1];
             if (c.size()==2) {
-                binary[std::minmax(c[0],c[1])]=id;
+                binary[key(c[0],c[1])]=id;
                 for (int j:{0,1}) incident[idx(c[j])].push_back(c[1-j]);
             }
         }
@@ -284,9 +289,17 @@ struct Activation {
         }
         k=int(demands.size());
         n=int(guard.size());
-        if (k<4 || k>48 || n<k || n>256 ||
+        if (k<4 || k>64 || n<k || n>256 ||
             int(binary.size())<n*k*(k+1)/2 ||
             int(p.rows.size())<(k-1)*n*(n-1)/2) return false;
+        // RR179 plus the dense Hall tail. Cap proof work separately
+        // from the demand and input bounds, before building the plan.
+        const int64_t c=k-1;
+        int b=0;
+        while ((1<<b)<k) ++b;
+        int64_t cost=n*k*b+2*n*c*b+k*c*(b+1)+c*k*(k-1)/2+n*k*c+n*k+k
+                     +(11*c*c*c-6*c*c-2*c)/3;
+        if (cost>1500000) return false;
         Row site(incident.size(),-1);
         for (int j=0;j<n;++j) {
             if (int(second[j].size())!=k-1) return false;
@@ -452,7 +465,9 @@ bool activation_hall(const Formula &p, Stats &st, FILE *proof, bool lrat) {
     }
     if (quads<18 || wide>304 || binaries<40 || (wide<4 && p.rows.size()>128)) return false;
     Activation a(p);
+    a.binary.reserve(binaries);
     if (!a.recover()) return false;
+    st.proof_ready(proof);
     Emit t{proof,lrat,int(p.rows.size()),p.vars,{}};
     a.prove(t);
     st.hall=st.activated=a.k;

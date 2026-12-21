@@ -141,6 +141,7 @@ int frontend(Dimacs &src, Options &opt, Model &m, Stats &st, FILE *proof) {
     }
     if (arena.empty) {
         st.empty = true;
+        st.proof_ready(proof);
         if (proof) {
             if (opt.lrat) std::fprintf(proof,"%d 0 %d 0\n",src.clauses+1,arena.empty);
             else std::fputs("0\n",proof);
@@ -168,7 +169,7 @@ int frontend(Dimacs &src, Options &opt, Model &m, Stats &st, FILE *proof) {
     if (opt.hall && opt.tables && modular_cover(formula,st,proof,opt.lrat)) return 20;
     if (opt.hall && opt.tables && projected_hall(formula,st,proof,opt.lrat)) return 20;
     opt.unit_parity = opt.tables && formula.vars<=8192 && formula.rows.size()<=100000;
-    int result = scan(formula,opt,m,st,proof,domains,[]{});
+    int result = scan(formula,opt,m,st,proof,domains,[&]{st.proof_ready(proof);});
     if (result || !opt.tables) return result;
     if (opt.hall && formula.rows.size()<=30000 &&
         clique_hall(formula,st,proof,opt.lrat)) return 20;

@@ -806,7 +806,8 @@ inline bool screen(const char *file,Stats &st) {
 // already-open proof and a continuation, and never exports a partial prefix.
 using Finish = std::function<bool(const std::vector<atlas::ParityTable> &,int,FILE *)>;
 inline void solve(const char *file,const char *proof,std::string mode,Stats &st,
-                  FILE *stream=nullptr,bool lrat=true,const Finish &finish={}) {
+                  FILE *stream=nullptr,bool lrat=true,const Finish &finish={},
+                  atlas::Stats *frontend=nullptr) {
     if (mode=="auto" || mode=="gate") {
         if (!screen(file,st) || mode=="gate") return;
     }
@@ -857,6 +858,7 @@ inline void solve(const char *file,const char *proof,std::string mode,Stats &st,
     if (finish && (!st.closed || !stream)) return;
     if (plans.empty() && (!extra || extra->steps.empty())) return;
     sources.recover();
+    if (frontend && st.closed) frontend->proof_ready(stream);
     atlas::File out(proof?std::fopen(proof,"wbx"):nullptr,std::fclose);
     if (proof && !out) throw std::runtime_error("proof path must be new and writable");
     Trace trace(g,sources,proof?out.get():stream);

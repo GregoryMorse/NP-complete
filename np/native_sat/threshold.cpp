@@ -410,6 +410,7 @@ bool threshold_cover(const Formula &p,Stats &st,FILE *f,bool lrat) {
     if (std::any_of(p.rows.begin(),p.rows.end(),[](auto &r){return r.size()==3;})) {
         Omission cover(p);
         if (cover.recover()) {
+            st.proof_ready(f);
             Emit t{f,lrat,int(p.rows.size()),p.vars,{}};
             cover.prove(t);
             st.omission=cover.count;
@@ -429,6 +430,7 @@ bool threshold_cover(const Formula &p,Stats &st,FILE *f,bool lrat) {
         Chain c(p,demand);
         if (!c.index()) continue;
         for (int start:c.inputs) if (c.out[slot(start)].size()==1 && c.recover(start)) {
+            st.proof_ready(f);
             Emit t{f,lrat,int(p.rows.size()),p.vars,{}};
             c.prove(t);
             st.divisor=c.d;

@@ -37,6 +37,7 @@ bool close(Trace &t,Rows matrix,Stats &st,FILE *proof,bool lrat) {
         if (row.size()<2 || !db.count(row)) return false;
     }
     if (proof) {
+        st.proof_ready(proof);
         t.write(proof,lrat);
         st.proof_steps=0;
         hall_extension(p,std::move(matrix),proof,lrat,st);
@@ -175,6 +176,7 @@ struct Palette {
         for (int i=1;i<=k;++i) for (int j=0;j<i;++j) for (int h=0;h<k;++h)
             for (const auto &a:cells[i][h]) for (const auto &b:cells[j][h])
                 if (!pair_proof(a,b,why)) return false;
+        st.proof_ready(f);
         t.write(f,lrat);
         Emit stream{f,lrat,t.offset+int(t.steps.size()),t.vars,{}};
         Rows exclude(k);
@@ -292,6 +294,7 @@ bool bundled(const Formula &p,Stats &st,FILE *f,bool lrat) {
         }
     }
     if (!t.replay()) return false;
+    st.proof_ready(f);
     t.write(f,lrat);
     Emit stream{f,lrat,t.offset+int(t.steps.size()),t.vars,{}};
     certify(stream,hall,alo,exclude);

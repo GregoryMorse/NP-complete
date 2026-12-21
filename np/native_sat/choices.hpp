@@ -106,6 +106,7 @@ struct Trace {
     }
     bool finish(FILE *file,bool lrat,Stats &st) const {
         if (steps.empty() || !steps.back().clause.empty() || !replay()) return false;
+        st.proof_ready(file);
         write(file,lrat);
         st.proof_steps=int(steps.size());
         return true;

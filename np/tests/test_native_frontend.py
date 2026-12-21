@@ -96,6 +96,8 @@ class FrontTests(unittest.TestCase):
             result=subprocess.run(cmd,capture_output=True,timeout=15)
             self.assertEqual(result.returncode,answer,result.stderr)
             lines=result.stdout.decode().splitlines()
+            armed = lrat and not integrated
+            self.assertEqual(lines.count("c proof-ready"), int(armed and answer==20), lines[:3])
             if answer==20:
                 if lrat:
                     verify_lrat(src,proof,timeout=15)

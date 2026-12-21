@@ -275,7 +275,7 @@ bool grouped_order(int vars, const Arena &arena, Stats &st, FILE *proof, bool lr
         index.push_back(std::move(t));
     }
     Blocks b(vars,index);
-    if (!ordering(vars,count,index,b,st,proof,lrat,[]{})) return false;
+    if (!ordering(vars,count,index,b,st,proof,lrat,[&]{st.proof_ready(proof);})) return false;
     ++st.scans;
     st.blocks=int(b.vars.size());
     return true;

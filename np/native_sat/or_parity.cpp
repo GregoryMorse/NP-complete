@@ -170,6 +170,7 @@ bool or_parity(const Formula &p, Stats &st, FILE *proof,bool lrat) {
     Stats tail;
     if (!lift.recover() || !lift.prove(nullptr,lrat,tail)) return false;
     if (proof) {
+        st.proof_ready(proof);
         tail=Stats{};
         if (!lift.prove(proof,lrat,tail)) throw std::logic_error("OR parity replay diverged");
     }

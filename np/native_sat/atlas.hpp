@@ -61,6 +61,17 @@ struct Formula {
 };
 
 struct Stats {
+    // Only the standalone frontend arms its final LRAT destination.
+    // Call after the witness and budgets are checked, before replay.
+    // Dry runs and speculative traces must never extend discovery.
+    FILE *completion_target = nullptr;
+    void proof_ready(FILE *out) {
+        if (!out || out!=completion_target) return;
+        completion_target=nullptr;
+        std::fputs("c proof-ready\n",stdout);
+        std::fflush(stdout);
+    }
+
     int patterns = 0, distinct = 0, transport_bound = 0, payments = 0;
     int separators = 0, horizon = 0, wires = 0, forward_states = 0, backward_states = 0, reset_tries = 0;
     int windows = 0, anchors = 0, divisor = 0;

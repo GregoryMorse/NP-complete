@@ -446,6 +446,7 @@ struct Certificate {
             }
         }
         hall(goal_id,goals);
+        st.proof_ready(proof);
         Emit out{proof,lrat,int(b.p.rows.size()),b.p.vars,{}};
         b.write(out);
         atlas::certify(out,cells,demands,mutex);

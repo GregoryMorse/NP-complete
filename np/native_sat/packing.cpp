@@ -344,6 +344,7 @@ struct Budget : Trace {
     }
 
     void write(FILE *f,bool lrat,Stats &st) const {
+        st.proof_ready(f);
         Emit out{f,lrat,int(p.rows.size()),fresh,{}};
         for (int id=out.id+1;id<virtual_id;++id) out.add(rows[id],hints[id]);
         int shift=certify(out,cell,demands,mutexes,guard)-virtual_id;

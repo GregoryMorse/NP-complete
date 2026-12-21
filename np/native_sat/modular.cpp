@@ -287,6 +287,7 @@ bool modular_cover(const Formula &p,Stats &st,FILE *f,bool lrat,
             work+=int64_t(q)*(rows.back()-rows.front()+1);
         }
         if (work>150000) continue;
+        st.proof_ready(f);
         if (f && begin) begin();
         Emit t{f,lrat,int(p.rows.size()),p.vars,{}};
         Sweep sweep(t,pairs,n,q);
@@ -361,6 +362,7 @@ bool choices::certify_barrier(const Formula &p,const Barrier &b,FILE *f,bool lra
         for (int x:b.boundary[i][j]) for (int y:b.boundary[r][j])
             if (!pairs.count(pair_key(x,y))) return false;
 
+    st.proof_ready(f);
     if (f) begin();
     const int first=int(p.rows.size());
     Emit t{f,lrat,first,p.vars,{}};

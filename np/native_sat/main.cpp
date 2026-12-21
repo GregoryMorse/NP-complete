@@ -39,7 +39,7 @@ int solve(int argc, char **argv) {
             return 0;
         } else if (arg == "--version") {
 #ifdef ATLAS_FRONT_ONLY
-            std::cout << "Atlas frontend 2.2\n";
+            std::cout << "Atlas frontend 3.2\n";
 #else
             std::cout << "Atlas SAT 0.5 / " << CaDiCaL::Solver::signature() << '\n';
 #endif
@@ -98,6 +98,7 @@ int solve(int argc, char **argv) {
     File proof(path ? std::fopen(path, "wbx") : nullptr, std::fclose);
     if (path && !proof) throw std::runtime_error("proof file must be new and writable");
     Stats s;
+    if (front && opt.lrat) s.completion_target=proof.get();
     Model m;
     if (front && width<0) completion_signal(input,opt,file);
     bool support = width<0 && !opt.resume_only && support_refutation(file,input.vars,input.clauses,proof.get(),opt,s);

@@ -307,6 +307,7 @@ struct Separator {
     }
 
     void write(FILE *proof,bool lrat,Stats &st) const {
+        st.proof_ready(proof);
         Emit out{proof,lrat,int(p.rows.size()),p.vars,{}};
         for (size_t j=0;j<added.size();++j) out.add(added[j],hints[j]);
         out.flush();

@@ -149,6 +149,7 @@ int width_solve(const Formula &p,int limit,const char *file,Model &answer,
     Row order=read_order(file,p.vars);
     Emit out{proof,lrat,int(p.rows.size()),p.vars,{}};
     for (int i=0;i<int(p.rows.size());++i) if (p.rows[i].empty()) {
+        st.proof_ready(proof);
         out.add({},{i+1});
         out.flush();
         st.proof_steps=1;
@@ -202,6 +203,7 @@ int width_solve(const Formula &p,int limit,const char *file,Model &answer,
             } else bag.table[a]=lo?-1:0;
         }
         if (len==1 && bag.table[0]>0) {
+            st.proof_ready(proof);
             emit(p,b,steps,out,st);
             return 20;
         }

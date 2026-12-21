@@ -184,6 +184,7 @@ struct Matching {
             if (fixed) {
                 if (!sparse_hall(p,std::move(x),proof,lrat,st,begin,weighted)) return false;
             } else {
+                st.proof_ready(proof);
                 if (proof) begin();
                 hall_extension(p,std::move(x),proof,lrat,st);
             }

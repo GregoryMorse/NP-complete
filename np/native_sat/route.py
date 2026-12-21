@@ -25,7 +25,8 @@ FLAGS = {"front": ["--lrat"], "cadical": ["-q", "--no-binary", "--modelalllits",
 
 
 def attempt(engine, src, dest, deadline, seed, *, options=(), proof_mode="text",
-            completion_deadline=None, support_deadline=None, binary_deadline=None):
+            completion_deadline=None, support_deadline=None, binary_deadline=None,
+            proof_deadline=None):
     """Each attempt has private streams. Kill and reap on a wall timeout."""
     if engine=="ae":
         from np.benchmarks.blind25.build import binary
@@ -46,23 +47,32 @@ def attempt(engine, src, dest, deadline, seed, *, options=(), proof_mode="text",
 
             def expire():
                 nonlocal deadline
-                # One read at the discovery deadline. Never poll quick
-                # misses or grant the extension for a backend process.
+                # Read only at deadlines. A proof may commit after an earlier
+                # candidate marker. All limits are absolute, never additive.
                 windows = {b"c transport-ready": ("planning",completion_deadline),
                            b"c support-ready": ("support",support_deadline),
-                           b"c binary-ready": ("binary",binary_deadline)}
-                if engine=="front" and any(t and t>deadline for _,t in windows.values()):
+                           b"c binary-ready": ("binary",binary_deadline),
+                           b"c proof-ready": ("proof",proof_deadline)}
+                while engine=="front" and any(t and t>deadline for _,t in windows.values()):
                     try:
                         with (dest/"answer").open("rb") as stream:
-                            marker = stream.readline(64).rstrip(b"\r\n")
+                            lines = stream.read(256).split(b"\n")[:-1]
                     except OSError:
-                        marker = b""
-                    name, until = windows.get(marker,(None,None))
-                    if until and until>deadline:
-                        deadline = until
-                        io_stats[name+"_extension"] = 1
-                        if stopped.wait(max(0,deadline-perf_counter())):
-                            return
+                        break
+                    until = deadline
+                    for line in lines:
+                        key = line.removesuffix(b"\r")
+                        if key not in windows:
+                            break
+                        name, limit = windows[key]
+                        if limit and limit>until:
+                            grant, until = name, limit
+                    if until<=deadline:
+                        break
+                    deadline = until
+                    io_stats[grant+"_extension"] = 1
+                    if stopped.wait(max(0,deadline-perf_counter())):
+                        return
                 child.kill()
 
             timer = Timer(max(0, deadline-perf_counter()), expire)
@@ -99,13 +109,13 @@ def attempt(engine, src, dest, deadline, seed, *, options=(), proof_mode="text",
 
 
 def solve(src, dest, *, backend="cadical", front_ms=100, seconds=60, seed=0, check_seconds=300,
-          proof_mode="auto", planning_ms=3000, support_ms=6000, binary_ms=600):
+          proof_mode="auto", planning_ms=3000, support_ms=6000, binary_ms=600, proof_ms=1000):
     """Write the final attempt to a new directory. No preprocessor output reaches CDCL."""
     src, dest = Path(src).resolve(strict=True), Path(dest)
     if (backend not in ("cadical", "kissat", "ae", "none") or proof_mode not in proof_io.MODES or not src.is_file() or
             not 0 <= seed <= 2_000_000_000 or seconds <= 0 or check_seconds <= 0 or
-            min(front_ms,planning_ms,support_ms,binary_ms)<0 or
-            not all(math.isfinite(x) for x in (seconds, front_ms, planning_ms, support_ms, binary_ms, check_seconds)) or
+            min(front_ms,planning_ms,support_ms,binary_ms,proof_ms)<0 or
+            not all(math.isfinite(x) for x in (seconds, front_ms, planning_ms, support_ms, binary_ms, proof_ms, check_seconds)) or
             (backend == "none" and not front_ms)):
         raise ValueError("invalid input, backend or budget")
     dest.mkdir()
@@ -123,7 +133,8 @@ def solve(src, dest, *, backend="cadical", front_ms=100, seconds=60, seed=0, che
         status, end, stats = attempt(engine,src,stage,deadline,seed,proof_mode=mode,
                                      completion_deadline=min(cutoff,first+planning_ms/1000),
                                      support_deadline=min(cutoff,first+support_ms/1000),
-                                     binary_deadline=min(cutoff,first+binary_ms/1000))
+                                     binary_deadline=min(cutoff,first+binary_ms/1000),
+                                     proof_deadline=min(cutoff,first+proof_ms/1000))
         stages.append(dict(engine=engine, status=status, seconds=end-start, stats=stats, proof_mode=mode))
         if status in ("TIMEOUT", "UNKNOWN"):
             # Never reuse, publish or append to a partial trace.
@@ -168,6 +179,8 @@ def main():
                         help="total time for dense support candidates (0 disables extension)")
     parser.add_argument("--binary-ms", type=int, default=600,
                         help="total time for binary choice candidates (0 disables extension)")
+    parser.add_argument("--proof-ms", type=int, default=1000,
+                        help="total time for a committed structural proof (0 disables extension)")
     parser.add_argument("--seconds", type=float, default=60)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--proof-mode",choices=proof_io.MODES,default="auto")
@@ -177,7 +190,7 @@ def main():
         dest=Path(work)/"result"
         result=solve(args.src, dest, backend=args.backend, front_ms=args.front_ms,
                      seconds=args.seconds, seed=args.seed, proof_mode=args.proof_mode, planning_ms=args.planning_ms,
-                     support_ms=args.support_ms, binary_ms=args.binary_ms)
+                     support_ms=args.support_ms, binary_ms=args.binary_ms, proof_ms=args.proof_ms)
         for stage in result["stages"]:
             print("c stage", stage["engine"], stage["status"], f"{stage['seconds']:.6f}")
         if result["status"]=="SAT":

@@ -281,6 +281,7 @@ struct Decoder {
         st.decoder=decoder;
         st.mutexes=mutex;
         int base=int(p.rows.size());
+        st.proof_ready(proof);
         Emit t{proof,lrat,base,p.vars,{}};
         Rows cells(k+1), exclusions(k);
         Row alo;

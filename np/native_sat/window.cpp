@@ -316,6 +316,7 @@ bool circle_hall(const Arena &arena,int vars,Stats &st,FILE *proof,bool lrat) {
         if (!g.build()) continue;
         Emit t{proof,lrat,v.m,v.n,{}};
         if (g.find(k+1)) {
+            st.proof_ready(proof);
             g.direct(t);
             st.hall=st.clique=k+1;
         } else {
@@ -324,6 +325,7 @@ bool circle_hall(const Arena &arena,int vars,Stats &st,FILE *proof,bool lrat) {
             for (int i:g.chosen) roots.push_back(bucket[k][i]);
             Circle c(v,k,n);
             if (!c.recover(positions,roots) || !c.plan()) continue;
+            st.proof_ready(proof);
             c.prove(t);
             st.anchors=c.b;
             st.clique=k;

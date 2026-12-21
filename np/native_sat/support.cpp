@@ -15,7 +15,7 @@ bool support_refutation(const char *file,int vars,int clauses,FILE *proof,
         tail=Stats{};
         return projected_parity(tables,vars,last,out,opt.lrat,tail);
     };
-    support::solve(file,nullptr,"auto",s,proof,opt.lrat,finish);
+    support::solve(file,nullptr,"auto",s,proof,opt.lrat,finish,&stats);
     stats.screen_us=int(s.screen*1e6);
     stats.support=s.rows;
     if (!s.closed) return false;

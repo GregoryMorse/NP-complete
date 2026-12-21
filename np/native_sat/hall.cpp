@@ -275,6 +275,7 @@ bool sparse_hall(const Formula &p, Rows x, FILE *proof, bool lrat,
         const Row &cl=p.rows[k-1];
         exclusion.emplace(edge(-cl[0],-cl[1]),k);
     }
+    st.proof_ready(proof);
     begin();
     HallTrace t(p,proof,lrat,st,p.vars+cells);
     int fresh=p.vars;
