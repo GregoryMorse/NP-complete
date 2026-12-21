@@ -1,5 +1,13 @@
 # Atlas SAT
 
+[Atlas 3.5 and 3.5.1](../benchmarks/atlas41/README.md) use folded
+clique slots for exact counts and forward sequential counters. The
+3.5 frontend closed 32/32 retired exact-count UNSAT neighbors and
+22/32 re-encodings. Sparse input recovery in 3.5.1 closed all 32
+re-encodings on replay. The 64 SAT controls stayed undecided.
+On [32 fresh competition inputs](../benchmarks/atlas42/README.md)
+the frozen 3.4 and 3.5 frontends verified the same 11 proofs.
+
 [Atlas 3.4](../benchmarks/atlas39/README.md) adds conditional clique
 partitions to the exact-count frontend. Component branching followed
 by one shared Hall proof closed two more retired independent-set cases

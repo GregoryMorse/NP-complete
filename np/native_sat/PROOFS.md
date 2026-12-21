@@ -1,5 +1,13 @@
 # Local proof generation for Atlas SAT
 
+[Folded slots](rank_projection.hpp) give each rank up to four distinct
+slot demands. A side is assigned per vertex-clique incidence. The
+compiler checks the original exclusions and can copy conditional
+slot assignments across sides without duplicating their muxes.
+[Exact counts](prefix_ranks.cpp) and [sequential counter drops](threshold.cpp)
+use the same projection. [Study 41](../benchmarks/atlas41/README.md)
+reports the proofs, controls, bounds and [Lean scope](../formal/NPFormal/FoldedSlots.lean).
+
 [Conditional slots](rank_slots.hpp) extend the static partition rule.
 At a vertex split, the positive branch reserves a slot for the pivot.
 Fresh conditional wires combine the child occupants, with RUP steps

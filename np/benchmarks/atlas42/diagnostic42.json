@@ -1,0 +1,24 @@
+[
+  {
+    "gbd": "5f6861053fb4ed4fc0b997cd6b505ef4",
+    "arm": "35",
+    "path": "graph",
+    "status": "UNSAT",
+    "steps": 9740740,
+    "seconds": 2.0273199677467346,
+    "check_seconds": 9.586839970201254,
+    "trace_bytes": 701872667,
+    "proof": "804b480a6165760f737ff6c45b462b604b60b6fe42dd5bb2110a64975572e36f"
+  },
+  {
+    "gbd": "5f6861053fb4ed4fc0b997cd6b505ef4",
+    "arm": "34",
+    "path": "graph",
+    "status": "UNSAT",
+    "steps": 9740740,
+    "seconds": 2.061819240450859,
+    "check_seconds": 9.55947663076222,
+    "trace_bytes": 701872667,
+    "proof": "804b480a6165760f737ff6c45b462b604b60b6fe42dd5bb2110a64975572e36f"
+  }
+]

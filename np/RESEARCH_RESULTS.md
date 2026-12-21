@@ -4534,3 +4534,44 @@ and one higher. The 3.4 frontend verified 30/32 UNSAT cases versus
 solved a SAT control. All 30 proof digests passed independent replay.
 The two UNSAT misses were the line graphs of K11 and K13. This
 measures graph transfer within a single encoding before CDCL.
+
+## RR192. Folded clique slots in a single rank proof
+
+A selected input can occupy d distinct clique slots. A demand is a
+rank and a side. Only the first h+1 demands are needed when h < d k.
+Conditional components reuse one set of routing wires in d copies of
+their slots. [Lean](formal/NPFormal/FoldedSlots.lean) checks the general
+obstruction, copying and the dual bound. The [3.5 regression](benchmarks/atlas41/README.md)
+closed the two remaining retired line graphs of K11 and K13 in
+5.63 and 7.24 ms with 8,056 and 13,329 additions. This took the
+exact-count result from 30/32 to 32/32 UNSAT neighbors.
+
+ZC-512 remained open. The original weights sum to 6,874,997 and
+each clique weighs at most 100,002. A static d-fold cover would
+need at least ceil(d*6874997/100002) slots. This already exceeds
+67d for all positive d before rounding. Branching is a separate
+proof class.
+
+## RR193. Conditional and folded omissions
+
+[Sequential counter drops](native_sat/threshold.cpp) supply both
+rank witnesses and local rank exclusions to the same projection.
+On [the same 32 graphs](benchmarks/atlas41/results41.json) with
+signed triangular forward counters, verified UNSAT decisions rose
+from 2 to 22. A [post-score repair](benchmarks/atlas41/sparse41.json)
+for low-degree vertices, internal isolates and a proposal cap reached
+32/32 in 3.5.1. All 64 SAT neighbors across the two encodings stayed
+undecided. Across the comparisons, lrat-check accepted every reported
+proof and strict replay checked 72 distinct traces with 3,730,471
+additions. This is cross-encoding evidence on retired graphs.
+
+## RR194. Paired 3.5 competition transfer
+
+The [frozen study](benchmarks/atlas42/README.md) sampled two previously
+unused main-track inputs from each of 16 labels. Both 3.4 and 3.5
+verified the same 11/32 instances, with identical proof hashes and
+no new rank hits. A separate diagnostic on the one unsuccessful
+proof grant per arm verified a 9,740,740-addition Tseitin proof in
+both versions after increasing the completion window. The scored
+runs and default deadline are unchanged. No CDCL fallback or 3.5.1
+changes were part of the comparison.
