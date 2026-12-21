@@ -1,0 +1,34 @@
+{
+  "46d75199": {
+    "n": 256,
+    "k": 64,
+    "root": 64,
+    "blocked": {
+      "yes": 44,
+      "no": 210,
+      "extra_yes": 2
+    },
+    "min_depth": 2,
+    "min_leaves": 3
+  },
+  "a6ed647f": {
+    "n": 256,
+    "k": 55,
+    "root": 59,
+    "blocked": {
+      "no": 256
+    },
+    "min_depth": 5,
+    "min_leaves": 6
+  },
+  "a917b02a": {
+    "n": 512,
+    "k": 67,
+    "root": 69,
+    "blocked": {
+      "no": 512
+    },
+    "min_depth": 3,
+    "min_leaves": 4
+  }
+}
