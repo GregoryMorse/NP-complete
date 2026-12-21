@@ -65,3 +65,14 @@ class CompletionTests(unittest.TestCase):
             route.solve(__file__, root/"run", backend="none", seconds=.2)
             self.assertEqual(attempt.call_args.kwargs["proof_deadline"], 1.2)
             self.assertFalse((root/"run/front").exists())
+            route.solve(__file__, root/"default", backend="none", seconds=10)
+            self.assertEqual(attempt.call_args.kwargs["proof_deadline"], 6)
+            self.assertEqual(attempt.call_args.args[3], 1.1)
+            route.solve(__file__, root/"legacy", backend="none", proof_ms=1000)
+            self.assertEqual(attempt.call_args.kwargs["proof_deadline"], 2)
+
+    def test_cli_default(self):
+        with patch.object(route, "solve", return_value={"stages": [], "status":"UNKNOWN"}) as solve, \
+             patch.object(route.sys, "argv", ["atlas", __file__]), patch("builtins.print"):
+            self.assertEqual(route.main(), 0)
+            self.assertEqual(solve.call_args.kwargs["proof_ms"], 5000)

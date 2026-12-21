@@ -275,7 +275,7 @@ to request binary output with advice, or `text` for the older format.
 Published certificates use `.blrat`, `.bdrat`, `.lrat` or `.drat`. Allow
 scratch space for a temporary text copy during binary LRAT checking.
 
-The default 100 ms discovery window can extend to 1,000 ms total on
+The default 100 ms discovery window can extend to 5,000 ms total on
 `c proof-ready` once an obstruction is established. Use `--proof-ms 0`
 to disable that window. Candidate windows for planning, dense support
 and binary choices remain independent. The largest applicable deadline

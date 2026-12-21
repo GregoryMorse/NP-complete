@@ -14,6 +14,7 @@ from . import proof_io
 from .bench import checker, verify_lrat, verify_model
 from .build import EXE, WORK, sha
 
+PROOF_MS = 5000  # Absolute frontend window, clipped to the remaining solve budget.
 FRONT = WORK / ("atlas-front"+EXE)
 BINARIES = {
     "front": FRONT,
@@ -109,7 +110,7 @@ def attempt(engine, src, dest, deadline, seed, *, options=(), proof_mode="text",
 
 
 def solve(src, dest, *, backend="cadical", front_ms=100, seconds=60, seed=0, check_seconds=300,
-          proof_mode="auto", planning_ms=3000, support_ms=6000, binary_ms=600, proof_ms=1000):
+          proof_mode="auto", planning_ms=3000, support_ms=6000, binary_ms=600, proof_ms=PROOF_MS):
     """Write the final attempt to a new directory. No preprocessor output reaches CDCL."""
     src, dest = Path(src).resolve(strict=True), Path(dest)
     if (backend not in ("cadical", "kissat", "ae", "none") or proof_mode not in proof_io.MODES or not src.is_file() or
@@ -179,8 +180,8 @@ def main():
                         help="total time for dense support candidates (0 disables extension)")
     parser.add_argument("--binary-ms", type=int, default=600,
                         help="total time for binary choice candidates (0 disables extension)")
-    parser.add_argument("--proof-ms", type=int, default=1000,
-                        help="total time for a committed structural proof (0 disables extension)")
+    parser.add_argument("--proof-ms", type=int, default=PROOF_MS,
+                        help="total time for a committed structural proof (default %(default)s ms, 0 disables extension)")
     parser.add_argument("--seconds", type=float, default=60)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--proof-mode",choices=proof_io.MODES,default="auto")

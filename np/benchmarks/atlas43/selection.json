@@ -1,0 +1,1142 @@
+{
+  "sources": {
+    "https://benchmark-database.de/?context=cnf&track=main_2020": "1210a56e5638d3a2e942fdfeb3dfb68409032fb48d7f522e6aa04a6b0b4d72a8",
+    "https://benchmark-database.de/?context=cnf&track=main_2021": "071dd46f98d95e2408b71eea81070de9abdf29c177e2c20a6ce79434b116566a",
+    "https://benchmark-database.de/?context=cnf&track=main_2022": "40d5b9cdc38b781d2fc7c3a385bc199254771c0e01e2333537eb822601ef0fd8",
+    "https://benchmark-database.de/?context=cnf&track=main_2023": "9947072cb896b0a7c1142349e171cb599af13dfbd283f9eb0d4d4e6d36343be4",
+    "https://benchmark-database.de/?context=cnf&track=main_2024": "87f67b9b8276764db90f61330c1da4b31b70a4e7db9780a8a296ebdc9aef81ce",
+    "https://benchmark-database.de/?context=cnf&track=main_2025": "6c3c9d90500f3e75b8965096dffedd625ac2ab4eb41bdc29f4a2d0d4530b7a51",
+    "https://benchmark-database.de/?context=cnf&track=main_2026": "fd35d08a982d9850c051e83e1997f2165ccb2bcce37a7ce5ff0db271f411667b"
+  },
+  "entries": 2800,
+  "eligible_entries": 2439,
+  "exclusions": {
+    "cryptography": 78,
+    "unknown": 13,
+    "discrete-logarithm": 8,
+    "fermat": 8,
+    "polynomial-multiplication": 26,
+    "cryptography-cbmc": 5,
+    "prime-testing": 16,
+    "circuit-multiplier": 17,
+    "prime-factoring": 9,
+    "minimum-disagreement-parity": 34,
+    "multiplier-circuits": 16,
+    "software-verification": 3,
+    "cryptography-simon": 34,
+    "cryptography-ascon": 28,
+    "satcoin": 16,
+    "minimal-disagreement-parity": 4,
+    "md5-equivalence-checking": 13,
+    "xor-shifting": 11,
+    "syndrome-decoding": 12,
+    "ecc-equivalence-checking": 10
+  },
+  "prior_locks": [
+    "atlas04/inputs.json",
+    "atlas08/inputs0.json",
+    "atlas08/inputs1.json",
+    "atlas10/inputs0.json",
+    "atlas10/inputs1.json",
+    "atlas11/inputs0.json",
+    "atlas11/inputs1.json",
+    "atlas12/inputs0.json",
+    "atlas12/inputs1.json",
+    "atlas13/long_inputs0.json",
+    "atlas13/long_inputs1.json",
+    "atlas20/panel/inputs.json",
+    "atlas20/transferinputs.json",
+    "blind25/inputs.json",
+    "atlas26/inputs.json",
+    "atlas29/inputs0.json",
+    "atlas29/inputs1.json",
+    "atlas33/inputs0.json",
+    "atlas33/inputs1.json",
+    "atlas35/inputs0.json",
+    "atlas35/inputs1.json",
+    "atlas38/inputs.json",
+    "atlas42/inputs42.json"
+  ],
+  "instances": [
+    {
+      "year": 2020,
+      "gbd": "b7f30726f549bf71492647d7e386c1f3",
+      "isohash": "e78dd1100bd110499108f9a422400bc5",
+      "family": "miter",
+      "result": "unsat",
+      "filename": "lang23.cnf.gz.CP3-cnfmiter.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2026,
+      "gbd": "c7449e5bc5ef75a69f8a454c13d371de",
+      "isohash": "eefe3ad7bd2ac28d7ad67b389b9f6ec4",
+      "family": "multiplier-circuit-miters",
+      "result": "unsat",
+      "filename": "bdoawm_28_4.sanitized.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2026,
+      "gbd": "8456155de4cd22425ec479f75af089c2",
+      "isohash": "5b25c244253994e61a993ecd02b34200",
+      "family": "cyclic-anti-bandwidth",
+      "result": "sat",
+      "filename": "cabp-X-can__715.mtx.rnd-k118.sanitized.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2021,
+      "gbd": "9754fc1acf450ee2ed2083a211cfa487",
+      "isohash": "d9b5a4c332cc3f552a65f89e12a7b43c",
+      "family": "argumentation",
+      "result": "sat",
+      "filename": "stb_792_333.apx_0.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2023,
+      "gbd": "0336f81b60baac5b8f481dd3c32861a5",
+      "isohash": "c691b5d79fe4f81e65352d1a0e97bcaa",
+      "family": "modcircuits",
+      "result": "sat",
+      "filename": "mod4block_2vars_10gates_u2_autoenc-sc2009.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2020,
+      "gbd": "770180d477dbbf2d68c8812bb0a235e5",
+      "isohash": "b343c1a2a7375656a83825769a235f5d",
+      "family": "miter",
+      "result": "unsat",
+      "filename": "fclqcolor-20-15-12.cnf.gz.CP3-cnfmiter.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2026,
+      "gbd": "f8a3fae231fe11905d91db3fb6c42449",
+      "isohash": "16267255e428f2c90288d4567e0e2b94",
+      "family": "mosoi-289",
+      "result": "unknown",
+      "filename": "289-unsat-13x32.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2026,
+      "gbd": "bd0b055b890a9ace598a0c4aba40de30",
+      "isohash": "b6f0b46d85aca7002427631e81f96b22",
+      "family": "trigonometric-functions",
+      "result": "unsat",
+      "filename": "sat-bench-trig-bhaskara.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2020,
+      "gbd": "11f7856b53db9263e48e81a61b0573fd",
+      "isohash": "5d9239384e01f38abfe24320b66101ed",
+      "family": "stedman-triples",
+      "result": "sat",
+      "filename": "sted5_0x0-157.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2020,
+      "gbd": "32076b11a5d315b752dfdc106c861cb1",
+      "isohash": "c974c405a848c9089da98d111483f750",
+      "family": "antibandwidth",
+      "result": "sat",
+      "filename": "abw-N-bcsstk07.mtx-w35.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2023,
+      "gbd": "bc7dc7a83b442a2bf4cf8cae3f0e0faa",
+      "isohash": "e0a34cf4952cc4597a81b2bea301b514",
+      "family": "hashtable-safety",
+      "result": "unsat",
+      "filename": "hash_table_find_safety_size_18.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2023,
+      "gbd": "6e31e88a5dadaa3876eb5ff4293134c2",
+      "isohash": "431d9e9eb0e652e26e0082b83bd4e7ce",
+      "family": "hashtable-safety",
+      "result": "unsat",
+      "filename": "hash_table_find_safety_size_21.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2024,
+      "gbd": "57f4ea7ab160d996e38e69fac59869c4",
+      "isohash": "a038dc2354347b98a6a2ac0f4e93c900",
+      "family": "hamiltonian",
+      "result": "unsat",
+      "filename": "x9-09047.sat.sanitized.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2021,
+      "gbd": "82cad197a0b7919f1f51ec51f7267e6f",
+      "isohash": "db809b8856144ad46537dcabd5fdf8b4",
+      "family": "tree-decomposition",
+      "result": "unsat",
+      "filename": "ex095_8.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2022,
+      "gbd": "925c82e25f5391fc2f1f7a4a9e093cec",
+      "isohash": "afe6c11b2a81c08ca7e1d5abd343aa2e",
+      "family": "hardware-model-checking",
+      "result": "unknown",
+      "filename": "6s186_Iter99.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2022,
+      "gbd": "6901858f1edbe3b1d327902dab720326",
+      "isohash": "a861725d8853d32bcb8a944269468ab6",
+      "family": "independent-set-reconfiguration",
+      "result": "unsat",
+      "filename": "reconf20_20_grid10_4_4957.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2021,
+      "gbd": "ba5451cace1bb09e2d36b9f34c19146e",
+      "isohash": "af2b9592a078ce9523fd1c0cfd1734ae",
+      "family": "scheduling",
+      "result": "unsat",
+      "filename": "ctl_4291_567_6_unsat_pre.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2021,
+      "gbd": "8d0d8d3bf320c710d2691ff31032dc01",
+      "isohash": "f0ded62c1328cf2df6be2e26d626155c",
+      "family": "sum-of-3-cubes",
+      "result": "unknown",
+      "filename": "sum_of_3_cubes_145_bits_74.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2025,
+      "gbd": "8e1f70e59050693ef128bee0092a7f5f",
+      "isohash": "4a0bb88cb06d7c5c7ddb1d8ababe81fe",
+      "family": "algorithm-equivalence-checking",
+      "result": "unsat",
+      "filename": "PancakeVsSelectionSort_6_8.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2025,
+      "gbd": "22c8d6aa86d51e15ef5ab37479eda22b",
+      "isohash": "b67f5c82d57605a83da4a5e1fa6d1da9",
+      "family": "ordering-principle-xor",
+      "result": "unsat",
+      "filename": "xor_op_n40_d3.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2023,
+      "gbd": "2e808d215e4155379a847b146ef38b34",
+      "isohash": "0feff3ded5fb1fc03599ef98f9144908",
+      "family": "risc-instruction-removal-golcrest",
+      "result": "unsat",
+      "filename": "goldcrest-and-16.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2020,
+      "gbd": "bd3f31c8c7ee0810b9853a88eb626b81",
+      "isohash": "e3c1ac60999fd977584a5aff03963052",
+      "family": "random-csp",
+      "result": "sat",
+      "filename": "frb59-26-1.used-as.sat04-891.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2023,
+      "gbd": "b6c6f1081dbb672e8294685d03326b09",
+      "isohash": "58e4fd9ef7b5e47f6f0befaf25018f13",
+      "family": "interval-matching",
+      "result": "unsat",
+      "filename": "intervals80.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2020,
+      "gbd": "ba71e5c87a5d9db532d1c60299dea50c",
+      "isohash": "7458ae25c56ed4658d2b35da42b39233",
+      "family": "scheduling",
+      "result": "sat",
+      "filename": "Timetable_C_392_E_50_Cl_26_S_26.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2024,
+      "gbd": "c8e64404361f2426490d39459832c66a",
+      "isohash": "e35066586aae48fc31c184fb50600508",
+      "family": "miter",
+      "result": "sat",
+      "filename": "64_25.sanitized.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2023,
+      "gbd": "d66ab8bce1b8979dbd26b3c220e817be",
+      "isohash": "c3cddb13d477cc8a7d76edabad92eff8",
+      "family": "profitable-robust-production",
+      "result": "sat",
+      "filename": "PRP_200_100.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2024,
+      "gbd": "2a15a30186afdad41a49c5c5366d01be",
+      "isohash": "ab85b516dc0c52ed3479c8a68478b95f",
+      "family": "scheduling",
+      "result": "sat",
+      "filename": "Timetable_C_392_E_62_Cl_26_S_28.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2025,
+      "gbd": "e318e2ac78b473091c3c2197afd7fc98",
+      "isohash": "4b140f847ca673e19b1ee98a8baed0a2",
+      "family": "purdom-instances",
+      "result": "sat",
+      "filename": "544707209399nw.shuffled-as.sat03-1671.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2026,
+      "gbd": "0efcbd10294eb001b16b4d126923372f",
+      "isohash": "81deeef64dce494fe5a20b648a0e140d",
+      "family": "lights-out",
+      "result": "unsat",
+      "filename": "lightsout_sat_23_unbounded_direct_random50_2_unsat.sanitized.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2025,
+      "gbd": "081f111af59344b61346367a930e24f6",
+      "isohash": "140226a8c6f6bc83654444e7f445162c",
+      "family": "scheduling",
+      "result": "sat",
+      "filename": "Break_triple_04_06.xml.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2021,
+      "gbd": "070fde310eca4ddf6967896052efcb30",
+      "isohash": "24ac848655ad80b30bffccdbaa39d9d9",
+      "family": "at-least-two-sol",
+      "result": "unsat",
+      "filename": "at-least-two-smtlib-qfbv-aigs-ext_con_032_008_0256-tseitin.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2021,
+      "gbd": "15ba9eb4b0035fb6ed11a03c7df21870",
+      "isohash": "f26ed588e7931be691272859dc11a9bc",
+      "family": "ktf",
+      "result": "unknown",
+      "filename": "ktf_TF-6.tf_4_0.04_51.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2025,
+      "gbd": "f37757b26c83935780be4f814f8ea401",
+      "isohash": "ed9141aa9f71689ac487818833da834a",
+      "family": "belpyramid-puzzle",
+      "result": "sat",
+      "filename": "bp4_TCO_IXA_FPBLE_ZR.normalised.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2025,
+      "gbd": "663bb5659e42c2c75f74354f48895302",
+      "isohash": "234c51f2a4a871445f31bf6e1fa1246e",
+      "family": "set-covering",
+      "result": "unsat",
+      "filename": "SCPC-500-13.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2025,
+      "gbd": "d4256f750a8db53113c128b397722443",
+      "isohash": "bd60fd6a6ea9b4ea7258b808cbc9ce7c",
+      "family": "algorithm-equivalence-checking",
+      "result": "unsat",
+      "filename": "PancakeVsSelectionSort_6_6.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2020,
+      "gbd": "cdd131110acc861a5a01fae6c4936c91",
+      "isohash": "1f50d29c58657fb62efa3e9470226427",
+      "family": "coloring",
+      "result": "sat",
+      "filename": "6g_6color_366_050_04.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2020,
+      "gbd": "f32bb347996c351bc3e9a91c58e8601d",
+      "isohash": "1514db180a74d0c2121b65f2643a46dd",
+      "family": "influence-maximization",
+      "result": "sat",
+      "filename": "DLTM_twitter774_83_17.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2021,
+      "gbd": "9a296539e33398c9ae36663371a63b39",
+      "isohash": "9a5e96e195dfd47b3cbe111f744ada48",
+      "family": "perfect-matching",
+      "result": "unsat",
+      "filename": "randomG-Mix-n17-d05.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2021,
+      "gbd": "5e933a625099cc1ec6a8299a7848a2ae",
+      "isohash": "61ecdbc8c9ffea46aad2b0156bc6a93c",
+      "family": "hypertree-decomposition",
+      "result": "sat",
+      "filename": "Kakuro-easy-112-ext.xml.hg_7.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2024,
+      "gbd": "1afa2d7a3d817c3149da432eece66da8",
+      "isohash": "3e28a2b467e571d0e9556237884dda59",
+      "family": "scheduling",
+      "result": "sat",
+      "filename": "worker_550_550_550_0.3.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2021,
+      "gbd": "74acaa627ddc5fdab40d62172f56a827",
+      "isohash": "a334f02da8008361f81f7fb6dc41b3a1",
+      "family": "sorting-networks",
+      "result": "unsat",
+      "filename": "snw_13_8_pre-sc2016.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2021,
+      "gbd": "d42c9f674dcabd62a43c0d4b9b495c2a",
+      "isohash": "5efe15d465db2103ff94e2607c7d2f98",
+      "family": "stedman-triples",
+      "result": "sat",
+      "filename": "sted1_0x0-380.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2026,
+      "gbd": "776ff89b72b0f6290d69af6f95e13182",
+      "isohash": "58f0e01dd5f43b079996266198aa38e3",
+      "family": "allowable-seqence",
+      "result": "sat",
+      "filename": "as-p43-l16-o9-567.sanitized.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2020,
+      "gbd": "6b4f076f8ed55503b6a417dfe76dd35b",
+      "isohash": "02a93fce85f80c9ee6e5574a1e44da3b",
+      "family": "hypertree-decomposition",
+      "result": "sat",
+      "filename": "Kakuro-easy-127-ext.xml.hg_6.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2024,
+      "gbd": "44c25de7963c45e92a2407ad839f6e8b",
+      "isohash": "886f53b24ea0b99f9f81218b0c2a078b",
+      "family": "scheduling",
+      "result": "sat",
+      "filename": "Break_20_72.xml.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2022,
+      "gbd": "e436f6303d3f499969eafe05b0914a4b",
+      "isohash": "60ccdf6a9cd7e636cf3c94b98388dbd9",
+      "family": "hardware-model-checking",
+      "result": "unsat",
+      "filename": "bmc_QICE_snp_vld_50.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2024,
+      "gbd": "39fba35826ce8c87cd8e8de1969b2dd2",
+      "isohash": "de92e19f3315224743338cc1698f70fb",
+      "family": "subgraph-isomorphism",
+      "result": "unsat",
+      "filename": "SGI_30_80_26_70_4-log.shuffled-as.sat03-208.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2023,
+      "gbd": "a64f3c1afd7e0f6165efbe9fc2fc8003",
+      "isohash": "1fac3892a191b13e2a03310bebc065be",
+      "family": "long-learned-clauses",
+      "result": "unsat",
+      "filename": "pmg-12-UNSAT.sat05-3940.reshuffled-07.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2025,
+      "gbd": "f626408ec204fd8e1a7924d0e59672e9",
+      "isohash": "5cb58d00be295a5e8796a3b9f80b2551",
+      "family": "equivalence-checking",
+      "result": "unsat",
+      "filename": "oski15a01b41s_opt.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2024,
+      "gbd": "f296fe701a562022c0de0cf565fbca7d",
+      "isohash": "e9b57d3319daf4ec4ca0e469bf4a62ad",
+      "family": "hamiltonian",
+      "result": "unsat",
+      "filename": "x9-08014.sat.sanitized.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2024,
+      "gbd": "71ec94c233016219e12d671594dc88e5",
+      "isohash": "b06ef2b1f1d63093f271ee7a92558903",
+      "family": "random-circuits",
+      "result": "sat",
+      "filename": "circuit_32in32out_with_70gates_7in7out_dist128_seed1.sanitized.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2021,
+      "gbd": "5584cc467c09d0cab489238275c2b92e",
+      "isohash": "497862b918d4c795cbbaf44a97c4a56d",
+      "family": "minimal-superpermutation",
+      "result": "sat",
+      "filename": "sp5-21-15-one-stri-tree-noid.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2025,
+      "gbd": "a497d784c61c330f012dcd80d44dcd43",
+      "isohash": "5ef58ee5c4d5a065dac4da3602100281",
+      "family": "hamiltonian",
+      "result": "sat",
+      "filename": "x9-06099.sat.sanitized.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2023,
+      "gbd": "8fa526d20599ca8c3d613e9066d62e61",
+      "isohash": "db572322542e6560d3eca178823398c0",
+      "family": "trigonometric-functions",
+      "result": "unsat",
+      "filename": "sat-bench-trig-taylor2.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2023,
+      "gbd": "10196804504080e7107809a2e5b3bfcc",
+      "isohash": "110c172c555d13e95934fac08a23a48f",
+      "family": "social-golfer",
+      "result": "sat",
+      "filename": "ContextModel_output_6_5_6.bul_.dimacs.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2025,
+      "gbd": "fdc4dd704e4d93a50fafb1debd8a6789",
+      "isohash": "ce3e799de09d4447f3f26a5c83738002",
+      "family": "belpyramid-puzzle",
+      "result": "unsat",
+      "filename": "bp4_CB_LP_FPBLE.normalised.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2024,
+      "gbd": "7f7109dce621ef361a72b3e8cee9a962",
+      "isohash": "46543100a9b6f6774d703b7131ac4be9",
+      "family": "scheduling",
+      "result": "unsat",
+      "filename": "Break_unsat_06_07.xml.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2022,
+      "gbd": "c2596b3f0d779d532a667962b1e54b42",
+      "isohash": "68a04d20a4ae4ccd3557b77dcaacdd13",
+      "family": "hardware-model-checking",
+      "result": "sat",
+      "filename": "pj2008_k300.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2022,
+      "gbd": "c23aed727ae2d9cbb888d771991995aa",
+      "isohash": "2d8c03b4142a6d87e2b0bae73c5525b2",
+      "family": "tseitin-formulas",
+      "result": "unsat",
+      "filename": "tseitin_grid_n16_m16.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2020,
+      "gbd": "f26488d372f40f324eda70753bcc66ec",
+      "isohash": "eff432699593acbc796185af068c7b6c",
+      "family": "influence-maximization",
+      "result": "sat",
+      "filename": "DLTM_twitter634_77_14.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2026,
+      "gbd": "fbbfbee9e6cba8bca18fbcfc23dcfcb6",
+      "isohash": "c716c843309984f0cb5c78d9894c60e2",
+      "family": "graph-coloring",
+      "result": "unsat",
+      "filename": "adv_gc_n100_k11_UNSAT_s42.sanitized.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2025,
+      "gbd": "a8608545f9ae0462c7426e71a0e3e634",
+      "isohash": "413aece97bec1bb500b38c8cc56add46",
+      "family": "rbsat",
+      "result": "sat",
+      "filename": "rbsat-v945c61409g3.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2024,
+      "gbd": "2b032f8a8976a302ad125eb50a3e8445",
+      "isohash": "4121dc778d7aa6dd309ba54f0bc0149b",
+      "family": "independent-set",
+      "result": "sat",
+      "filename": "1-ZC-512-K-60.sanitized.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2022,
+      "gbd": "16a0949c23ac67c57c5773403daaca60",
+      "isohash": "d3b4b5df056206215b07eb2cce568d0b",
+      "family": "software-verification",
+      "result": "unsat",
+      "filename": "coreMQTT:MQTT_Connect.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2025,
+      "gbd": "27cb3a6ca772613c5998d7f78a55ba45",
+      "isohash": "8398f2592a1b6906454dde2d2e9d5d27",
+      "family": "belpyramid-puzzle",
+      "result": "unsat",
+      "filename": "bp4_AM_IXA_FPBLE.normalised.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2023,
+      "gbd": "150b5f8cac40bb4e0fcbdd65c3c04701",
+      "isohash": "ad5f0617ef7877d8af86579e7297873d",
+      "family": "profitable-robust-production",
+      "result": "unknown",
+      "filename": "PRP_100_550.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2025,
+      "gbd": "674affb219c049cdbff1b65a6b7bedcc",
+      "isohash": "df3ee0cde839e21537516c11604e4811",
+      "family": "argumentation",
+      "result": "sat",
+      "filename": "crusti_g2io_250_0.2_255_18.normalised.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2022,
+      "gbd": "b8e3b884886922343f5cb72d92c24b97",
+      "isohash": "a8ab82302c586144b1130d00373a711b",
+      "family": "random-csp",
+      "result": "sat",
+      "filename": "frb75-13-2.used-as.sat04-878.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2021,
+      "gbd": "594129eb92220cd847e7073b03840458",
+      "isohash": "7473c204b657cb70669d896859eecbd0",
+      "family": "hardware-verification",
+      "result": "unsat",
+      "filename": "9dlx_vliw_at_b_iq5.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2022,
+      "gbd": "7a67847b81b414d659f005200cf56f6b",
+      "isohash": "06cffde9dcefe44821dfd181777e5066",
+      "family": "tensors",
+      "result": "sat",
+      "filename": "size_5_5_5_i198_r12.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2020,
+      "gbd": "21fc09c6badfc60aaa85cae664023cc6",
+      "isohash": "bc8b45f290dacccea094dc94fb314c5a",
+      "family": "petrinet-concurrency",
+      "result": "unknown",
+      "filename": "vlsat2_30195_3855554.dimacs.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2026,
+      "gbd": "958fd8bd1936e5bad8cbccae492edd81",
+      "isohash": "a07eecc6baeb2a419e4ee3141eff8ef8",
+      "family": "stable-semantics",
+      "result": "unsat",
+      "filename": "crusti_g2io_200_0.1_127_14.af_151.sanitized.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2020,
+      "gbd": "d8e3290dab78fcd69c92a73c03f70630",
+      "isohash": "c4e10afcdc7964c277989d3467f303e9",
+      "family": "termination-analysis",
+      "result": "sat",
+      "filename": "full-bg-gb-7-ce.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2020,
+      "gbd": "c4640fb558ccbad86694363a933084a5",
+      "isohash": "c58185772fec6fdc3e6bfd7369c161b9",
+      "family": "hgen",
+      "result": "sat",
+      "filename": "170225515.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2020,
+      "gbd": "4e6ed02919858555623b578af7bb9ce5",
+      "isohash": "cc38d289671f7e7edf0bbba8fad939fc",
+      "family": "cover",
+      "result": "unknown",
+      "filename": "Steiner-135-33-bce.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2026,
+      "gbd": "1680176921bab3f01c4f7c33791c8c23",
+      "isohash": "7145498183658b4da121605e0d18b2ec",
+      "family": "school-timetabling",
+      "result": "unknown",
+      "filename": "schooltt-5-5-9-2-4-5-10-0.1-0.2-seed2.sanitized.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2024,
+      "gbd": "5e5fe73a2e0ffc8e19873298566919fb",
+      "isohash": "832979c374591183a9dfcd78ef326079",
+      "family": "rbsat",
+      "result": "sat",
+      "filename": "rbsat-v760c43649gyes3.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2026,
+      "gbd": "d4a6b1a299c7a8ad6ea9769abcc60507",
+      "isohash": "8167e485f49456087d0424f6705504d1",
+      "family": "greentao",
+      "result": "unknown",
+      "filename": "GreenTao_2-3-7_13850.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2026,
+      "gbd": "fbd9968f5067604694f11f14c07c5527",
+      "isohash": "194a59b1585af59a29eaed8639486107",
+      "family": "count",
+      "result": "unsat",
+      "filename": "count_p2_M45.sanitized.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2021,
+      "gbd": "cdf559a186b55457ce49516ec323e907",
+      "isohash": "41130b9ca9ad55edabfbd1ac431dc4a9",
+      "family": "at-least-two-sol",
+      "result": "unsat",
+      "filename": "at-least-two-traffic_kkb_unknown.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2022,
+      "gbd": "3cbd82017c4a304c014dd87a69f6028c",
+      "isohash": "cc2aa15b68fb07d2609d996574dac2ae",
+      "family": "hardware-model-checking",
+      "result": "unsat",
+      "filename": "bmc_QICE_req_sfl_30.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2021,
+      "gbd": "d2ec1de194269f98dff6608ff097d031",
+      "isohash": "5734892106ded12a8ca61878acd7968b",
+      "family": "petrinet-concurrency",
+      "result": "sat",
+      "filename": "vlsat2_111_1186.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2022,
+      "gbd": "372021735d9e46002b862aa2a038a818",
+      "isohash": "0c78aa3a8684090b0746df11432e024a",
+      "family": "scheduling",
+      "result": "unsat",
+      "filename": "j3045_4_rggt_bm1.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2024,
+      "gbd": "f561c52b987bdb9031a477864070b759",
+      "isohash": "e6611db530208e4f550eef4f51c112f2",
+      "family": "pythagorean-triples",
+      "result": "sat",
+      "filename": "Ptn-7824-b18.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2024,
+      "gbd": "af750c18578d52e60472315692ad83c0",
+      "isohash": "3dfb9312388b47546fafb171decb8af7",
+      "family": "subgraph-isomorphism",
+      "result": "sat",
+      "filename": "si2-b03m-m800-03.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2021,
+      "gbd": "8ab56bb3b674e4afae5a61b2bf3a747a",
+      "isohash": "8295c0532c83d73904dfcdb0ad9ddcd2",
+      "family": "test-configuration",
+      "result": "unsat",
+      "filename": "satch2ways15.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2025,
+      "gbd": "296fd43ed40e242875984420f29be73f",
+      "isohash": "4eef2462a26e345e7b99407056d4787d",
+      "family": "oddball-weighing",
+      "result": "unsat",
+      "filename": "oddball_24_5_ttf.normalised.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2022,
+      "gbd": "c98459d6a1763d809729e276b9c4cbbd",
+      "isohash": "6104c74e1b7e611389cbca9527ac4a60",
+      "family": "software-verification",
+      "result": "unsat",
+      "filename": "linked_list_swap_contents_safety_unwind74.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2026,
+      "gbd": "7372171e2e794a98cda6540676608f32",
+      "isohash": "c21d925b22d387aec63de3e53ceda850",
+      "family": "graph-coloring",
+      "result": "unsat",
+      "filename": "DSC125.9.25.sanitized.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2025,
+      "gbd": "99bd0555ca704df05fcaf6f9b84c7eef",
+      "isohash": "6f61c618076847a148f3e37229710d3e",
+      "family": "ramsey-numbers",
+      "result": "unknown",
+      "filename": "ramsey_3_7_24.normalised.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2025,
+      "gbd": "f4ca5fca83e870d2ed56f2b00b074ed4",
+      "isohash": "dc12923023c25d56f7cdad44e763cccb",
+      "family": "tournament",
+      "result": "sat",
+      "filename": "TT7F-33-24B.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2024,
+      "gbd": "e371cd7cdde3e7ccb9834290fd4a92d0",
+      "isohash": "372611ba12c1247cadc8304766157a65",
+      "family": "miter",
+      "result": "sat",
+      "filename": "32_350.sanitized.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2021,
+      "gbd": "1a3320d3cf32f211b3e7b875745713e2",
+      "isohash": "09fbc66c1e87eaaa8544a2070bd33094",
+      "family": "planning",
+      "result": "unsat",
+      "filename": "sokoban-p20.sas.cr.21.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2024,
+      "gbd": "74f145bb935650f5c982d7eec6967945",
+      "isohash": "3eaac8a3651f75beae562b41922419cf",
+      "family": "scheduling",
+      "result": "sat",
+      "filename": "pcmax-scheduling-m43-38782-385402-SAT.sanitized.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2022,
+      "gbd": "b3cf73d0383f781adf09a2192fa03a15",
+      "isohash": "7e0ebafe6c4911875ae622f4e583753b",
+      "family": "software-verification",
+      "result": "unsat",
+      "filename": "string_compare_safety_cbmc_unwinding_670.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2023,
+      "gbd": "6e9cae5108bd423666c73aaace197769",
+      "isohash": "bfae098a8e6577c85f44e2f78769af2e",
+      "family": "brent-equations",
+      "result": "sat",
+      "filename": "brent_51_0.28.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2025,
+      "gbd": "110f8eb8b9b80204fe955ea0973bbb00",
+      "isohash": "dce8da853dd7d3124b978c73886ed3a5",
+      "family": "clique-coloring",
+      "result": "unknown",
+      "filename": "clqcl_30_7_6.normalised.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2025,
+      "gbd": "5d62e4d7ab116c477c8d4f5bd36907de",
+      "isohash": "661383e8f4d3e1023cf2eec3d1ef9b1e",
+      "family": "mechanical-master-key",
+      "result": "unknown",
+      "filename": "lockchart-group2-rnd0.3-L19-K38-P8D4J1_2.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2021,
+      "gbd": "9c4892c9ac4e9f5d83d33b5210e7af4e",
+      "isohash": "f7d400dc53078e0fd0a85d2fd4ca3726",
+      "family": "relational-dependencies",
+      "result": "unsat",
+      "filename": "MVD_ADS_S6_6_5.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2020,
+      "gbd": "172ecb98a80b859e62612ff192a53729",
+      "isohash": "5b39aa808c233505ca4a63010e5c3baa",
+      "family": "clique-width",
+      "result": "unsat",
+      "filename": "Kittell-k7.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2020,
+      "gbd": "aff1b7e42aafff200fb43c5654004d72",
+      "isohash": "391d340ce4e9b82678488a6503a44b4d",
+      "family": "coloring",
+      "result": "sat",
+      "filename": "6g_5color_164_100_01.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2026,
+      "gbd": "12cd0c3196589ac8105653cbfe613fc6",
+      "isohash": "812467ff995bb34b702762f38ce6032b",
+      "family": "hardware-verification",
+      "result": "unsat",
+      "filename": "4pipe.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2021,
+      "gbd": "3aef3d8d02941ba7ddb18adc128259ae",
+      "isohash": "1d8c80be8bc21e27d097ba5a9009633d",
+      "family": "pigeon-hole",
+      "result": "unsat",
+      "filename": "php12e12.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2023,
+      "gbd": "eca3692344e30ae83a49158b5baf3372",
+      "isohash": "41f19599af0eae103cea1a69f2ed2dd8",
+      "family": "brent-equations",
+      "result": "sat",
+      "filename": "brent_65_0.1.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2026,
+      "gbd": "da6fae94ae1b1cedcced7169df02a762",
+      "isohash": "4f57a6de70d5e84b2fe4dfff801fc5d8",
+      "family": "boxfolding",
+      "result": "sat",
+      "filename": "1x1x13_1x3x6_pair_2_2_1_3_4_0.sanitized.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2024,
+      "gbd": "e84b00b1f134e0e071a2baf54cfc90e8",
+      "isohash": "88fa559abf1ea11e10244afe0ae0b731",
+      "family": "argumentation",
+      "result": "unsat",
+      "filename": "ER_400_20_4.apx_2_DC-ST.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2021,
+      "gbd": "d21b66364fecc9fc7aabbbb981274612",
+      "isohash": "8af59ff2565e06664bad04765df79f62",
+      "family": "hamiltonian-cycle",
+      "result": "sat",
+      "filename": "HCP-526-105.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2021,
+      "gbd": "8226a866770c4e3da127e54ca0dbd496",
+      "isohash": "7eb52bae113cfc51d3e77f1395c3acbf",
+      "family": "scheduling",
+      "result": "sat",
+      "filename": "SC21_Timetable_C_466_E_62_Cl_31_S_30.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2025,
+      "gbd": "a70883771fd1c210d94a916d52510a3a",
+      "isohash": "b2aa0e05bf0df954d59b840b0f3844b8",
+      "family": "multiplier-verification",
+      "result": "unsat",
+      "filename": "gm28sparrc.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2021,
+      "gbd": "3d8792b5f559f33ea583a09c33f683b1",
+      "isohash": "ffdcf5d401a505e1e925a1d6caf189b1",
+      "family": "sliding-puzzle",
+      "result": "sat",
+      "filename": "puzzle34_sat.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2023,
+      "gbd": "ff5170c690129f8c94658e82b6aab05c",
+      "isohash": "a38abc67ef64449cc46666c3b832d01e",
+      "family": "tseitin-formulas",
+      "result": "unsat",
+      "filename": "Urquhart-s5-b4.shuffled.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2023,
+      "gbd": "0811f761eee5e4ef28196fd98884a67b",
+      "isohash": "ef7e4b236989f4f48ef53037762f697c",
+      "family": "miter",
+      "result": "unsat",
+      "filename": "multiplier_13bits__miter_15.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2024,
+      "gbd": "461df1a7056560279d532bc2743022b6",
+      "isohash": "bdaacb2f044efd81fdcfcb36642a0a0e",
+      "family": "heule-folkman",
+      "result": "sat",
+      "filename": "Folkman-185-75415683.sanitized.cnf.xz",
+      "prior": true
+    },
+    {
+      "year": 2023,
+      "gbd": "63159b6b10c3d6832bd5944e05d78b11",
+      "isohash": "1423aa0d20fceee3a5f84eabef7d0760",
+      "family": "set-covering",
+      "result": "sat",
+      "filename": "SCPC-700-80.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2025,
+      "gbd": "21415e807689ea75536e846a24623de1",
+      "isohash": "97d983a5fb9b7a115082be818d1b46f9",
+      "family": "clique-coloring",
+      "result": "unknown",
+      "filename": "clqcl_50_6_5.normalised.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2026,
+      "gbd": "1fac905143027e3bf0932c09f427aa15",
+      "isohash": "b514e8eb30a5b3a280d0b58fc420d9b1",
+      "family": "graph-coloring",
+      "result": "unsat",
+      "filename": "adv_gc_n100_k10_UNSAT_s42.sanitized.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2024,
+      "gbd": "a5fc113e7d4899f4e4af14b87b6fd6ae",
+      "isohash": "95f89118d2353e1c0c55637833825370",
+      "family": "hypertree-decomposition",
+      "result": "unsat",
+      "filename": "Kakuro-easy-097-ext.xml.hg_4.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2022,
+      "gbd": "02627689047d06fbb642eef14768d751",
+      "isohash": "27b1edece5e3a30d93ad05a3a97abb60",
+      "family": "cellular-automata",
+      "result": "unsat",
+      "filename": "ps_200_300_70.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2026,
+      "gbd": "fa3e27fb7209620b792d5c75a75d669b",
+      "isohash": "c7e635a3e55ac68c67f8695f6f808fdc",
+      "family": "school-timetabling",
+      "result": "unknown",
+      "filename": "schooltt-5-5-10-2-4-5-10-0.1-0.2-seed5.sanitized.cnf.xz",
+      "prior": false
+    },
+    {
+      "year": 2026,
+      "gbd": "553b056f2651fdc182ca74174aa8ea10",
+      "isohash": "2d67d4cc62042bca675883dc964892bf",
+      "family": "ntil",
+      "result": "unknown",
+      "filename": "ntil-90d-46.sanitized.cnf.xz",
+      "prior": false
+    }
+  ]
+}
